@@ -5644,3 +5644,16 @@ K 20: 11.6 / 5.9 %, changed); J1_s065 vs J1 approach 1 5.2 / 4.0 / 2.7 % (change
 the correction 3.5–19 % and not changed at K 13). Every Holm p = 0.0003 (null tight under shared starts): the 5 %
 minimum decides. Flags to the owner: J2_logdamp approach 1 (band only), J1_s065 and J2_s065 in both approaches. Owner:
 damping arm planned for study B; study A first.
+
+### RL-436 — 2026-11-28 — D1 part 4b read: 0.65 semantic-share arms; check of the corrected M2
+Corrected M2 (RL-435) does not inflate: splitting the binary-journal arm's 5 seeds into two pseudo-arms (all 2-vs-3
+splits, different-seed pairs only) gives mean drop −0.001 to −0.002 (approach × K 1/5, 1/13, 2/5, 2/13); the paired
+null is centred on 0 (5th–95th percentile ±0.01–0.02). 0.65 arms (binary journals at 0.65 vs at W1) at the candidate K:
+semantic held-out −5 to −8 % of the reference's gain (approach 1, inconclusive) / −20 to −36 % (approach 2, misleads);
+memberships changed 20–24 %; journal-shaped communities +1.0 / +1.5 / +2.8 per fit (approach 1) and +0.8 / +1.2 / +1.6
+(approach 2), 17–28 % of article membership in them (Frontiers in Psychology in almost every fit); affiliation held-out
+gain approach 2 +0.0062 to +0.0077 (×2.4–3.0), people coherence approach 2 +0.16 to +0.19. Without journals at 0.65 vs
+W1: approach 1 −8 to −11 % (misleads), approach 2 −29 to −42 % (misleads). Journals vs none at 0.65: approach 2 adds
+information (+13 to +25 %), approach 1 inconclusive; journal problem at every candidate K in both approaches. Dominance
+(RL-404): not strictly inferior (social readings better) → stage-3 0.65 arm runs. Flags to the owner: bands moved and
+memberships changed.
