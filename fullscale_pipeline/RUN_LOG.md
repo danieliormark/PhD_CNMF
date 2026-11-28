@@ -5668,3 +5668,11 @@ with journals; child×parent 91–94 % → 96–108 %. The loss from lowering th
 recovery, sit in child×article. **Step 2** job `bash fit/slurm/d1_journal_semantic.sh` (child×article gain by article
 subset: Frontiers in Psychology + Scientific Reports, 330 articles; journals ≥ 50 trial articles, 11 journals, 927
 articles; others; 1,200 saved fits, ≈ 1–2 CPU-h) — tested on 2 fits, not submitted.
+
+### RL-438 — 2026-11-28 — Stages 2–4 design decisions (owner)
+Owner: "for the clarity this final refit could be refered as stage 4"; "I approve with your hold out design proposal";
+"I approve your proposal on arms and the arm settings for the 0.65 semantics domain weighting arm". Stage 4 = final refit
+(+ optional swap); stage 2 at least at K₁, K₂ with 10 hold-out groups × 5 seeds; D1 re-check arms J1 and idf journals
+(J4, the second-best J* in both approaches, `d1_extra.second_best`); 3d at J* and without journals. Staged plan
+regenerated: always-run fits stage 2 1,000, stage 3 700 (3d up to 400 if K₁, K₂ are not coarse), stage 4 20; total 10,177.
+Open: refined K grid at 5 or 10 groups.

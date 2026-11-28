@@ -2959,3 +2959,13 @@ pairs whose same-seed fits share a start (J2_logdamp vs J2, J1_s065 vs J1, J2_s0
 with different seeds, and the permutation null swaps arm labels within seed pairs (seed = block); J arms vs J1 keep the
 decided test (no shared starts, RL-434). **Damping arm in study B — planned** (owner: "I would plan the damping study
 for study B. However we still focus on study A now"). RL-435.]*
+
+*[2026-11-28, **stages 2–4 — DECIDED** (owner: "for the clarity this final refit could be refered as stage 4"; "I approve
+with your hold out design proposal"; "I approve your proposal on arms and the arm settings for the 0.65 semantics domain
+weighting arm"). (1) **Stage 4** = the final refit on all data (no hidden cells) at the settings chosen in stages 1–3,
+with the optional graded swap; stage 3 = the pre-registered comparisons 3a–3d. (2) **Stage-2 hold-out design:** 10
+hold-out groups × 5 seeds at least at K₁, K₂ (so the approach comparison 3a, which reuses stage-2 fits, and the D1
+re-check match stage 1's design); whether the refined K grid also uses 10 × 5 is open (owner asked whether 5 groups
+suffice). (3) **D1 re-check arms in stage 2:** J1 and the second-best J* = idf-weighted journals (J4) in both approaches,
+besides J* = binary journals. (4) **3d (semantic share 0.65)** at J* and without the journal matrix, both approaches.
+`plans/ticket107_layer2/test_architecture.py/.txt` updated (always-run fits 10,177). RL-438.]*

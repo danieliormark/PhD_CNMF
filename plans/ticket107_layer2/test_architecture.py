@@ -121,30 +121,37 @@ stages.append(("STAGE 1 — journal ablation (chosen loss and λ's; A0; all 10 h
 s2 = [(f"approach {a} · J*: refine every integer K inside the band(s) of the coarse curve + K = 32 always; extend to ~50 if 32 is "
        f"best or in the band", weights(a), ["~" + str(K_REFINE) + " new K", 32]) for a in (1, 2)]
 s2 += [("re-check of the loss at K₁, K₂ with final terms on (losing loss refitted, λ transferred by loss share)", None, ["K₁", "K₂"]),
-       ("re-check of D1 at K₁, K₂: J1 and runner-up (J* reused)", None, ["K₁", "K₂"])]
+       ("re-check of D1 at K₁, K₂: J1 and the second-best J* — idf-weighted journals (J4) in both approaches; J* reused; "
+        "contradiction → owner (RL-430, RL-438)", None, ["K₁", "K₂"])]
 count["stage 2"] = 2 * (K_REFINE + 1) * FITS_PER_CELL + 2 * FITS_PER_CELL + 2 * 2 * FITS_PER_CELL
-stages.append(("STAGE 2 — choice of K at J* (groups 1–5), coarse-to-fine", s2,
+stages.append(("STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds at least at K₁, K₂: owner 2026-11-28, RL-438)", s2,
                "DECISION D2 (K protocol §6.8 + step 11): band = all K with score ≤ best + SE of the best (computed from all K) → exclude "
                "K failing the gate, a veto or convergence (0.2 counting) → inspection and text check choose among the rest → if none: "
                "largest smaller K (below the band on the K axis) that passes everything, flagged → if none: 'no K qualifies' with the "
                "status of every K above the band, owner decides. Contradictions in the re-checks go to the owner."))
 
-# Stage 3 — comparisons at J*, at K₁ and K₂; final refit
+# Stage 3 — comparisons at J*, at K₁ and K₂ (the final refit is stage 4: owner 2026-11-28, RL-438)
 s3 = [("3a approach 1 vs approach 2 — reuses stage-2 fits at K₁ and K₂", None, []),
       ("3b A1 arm, approach 1", weights(1, semantic_split=(0.7, 0.3)), ["K₁", "K₂"]),
       ("3b A1 arm, approach 2", weights(2, semantic_split=(0.7, 0.3)), ["K₁", "K₂"]),
       ("3c approach 2 without article×article (arm N)", weights(2, drop=("article×article",)), ["K₁", "K₂"]),
-      ("final refit on all data (no hidden cells) at the chosen settings, S seeds per approach; reported model = converged seed with "
-       "the lowest training loss that passes both vetoes (else flagged, next seed); its Track A/B agreement with the other seeds and "
-       "the medoid seed reported (owner 2026-11-09)", None, ["K₁", "K₂"]),
-      ("OPTIONAL graded swap at the final settings (confirmation only)", None, ["K₁", "K₂"])]
-s3.insert(-2, ("3d semantic share 0.65 at J*, both approaches (matched approach comparison; owner 2026-11-26, RL-403: runs unless "
-               "stage 1 shows 0.65 strictly inferior or superior to W1 (dominance, RL-404); reuses stage-1 cells where possible)", None, ["K₁", "K₂"]))
-count["stage 3"] = 3 * 2 * FITS_PER_CELL + 2 * SEEDS + 2 * 2 * FITS_PER_CELL
-cond["stage 3: optional graded swap"] = 4 * 2 * ONE_GROUP
-stages.append(("STAGE 3 — pre-registered comparisons at J*, at K₁ and K₂; final models", s3,
+      ("3d semantic share 0.65, both approaches, at J* AND without the journal matrix (owner 2026-11-28, RL-438: separates the "
+       "weighting effect from the journal effect; at 0.65 binary journals form journal-shaped communities, RL-436); matched approach "
+       "comparison; runs unless stage 1 shows 0.65 strictly inferior or superior to W1 (dominance, RL-404; not dominated, RL-436); "
+       "reuses stage-1 cells where K₁ / K₂ are coarse", None, ["K₁", "K₂"])]
+count["stage 3"] = 3 * 2 * FITS_PER_CELL + 2 * 2 * 2 * FITS_PER_CELL
+stages.append(("STAGE 3 — pre-registered comparisons at J*, at K₁ and K₂", s3,
                "DECISIONS: 3a L2.5 classes × membership agreement (an approach failing the stability gate is not ranked); 3b A1 "
                "criteria (A1 never replaces A0 automatically); 3c L2.4 classes × team-shaped communities. (weights shown for J2 binary)"))
+
+# Stage 4 — final models (owner 2026-11-28: "for the clarity this final refit could be refered as stage 4"; RL-438)
+s4 = [("final refit on all data (no hidden cells) at the settings chosen in stages 1–3, S seeds per approach; reported model = "
+       "converged seed with the lowest training loss that passes both vetoes (else flagged, next seed); its Track A/B agreement with "
+       "the other seeds and the medoid seed reported (owner 2026-11-09)", None, ["K₁", "K₂"]),
+      ("OPTIONAL graded swap at the final settings (confirmation only)", None, ["K₁", "K₂"])]
+count["stage 4"] = 2 * SEEDS
+cond["stage 4: optional graded swap"] = 4 * 2 * ONE_GROUP
+stages.append(("STAGE 4 — final models", s4, "Reported models per approach at K₁, K₂; no further decision rule."))
 
 LATER = ["background component (deferred robustness arm; planted test first)",
          "ticket 35 (reformulated): how several outer scores would be combined, only if stage 0 shows one is needed",
@@ -167,7 +174,7 @@ LATER = ["background component (deferred robustness arm; planted test first)",
          "readings (crossing child×article weight, article–idea co-membership)",
          "weighting arm at semantic share 0.65 in both approaches (owner 2026-11-24; RL-368/370): robustness of stage-1 / 3 "
          "conclusions to the relation weighting (FINDINGS §33) and a matched point for the approach comparison; dropped for "
-         "an approach disqualified before it is planned; DESIGNED 2026-11-26 (RL-403): stage 1 at J1 + J2, 5 K, study A (B conditional); stage 3 at J*, K₁, K₂",
+         "an approach disqualified before it is planned; DESIGNED 2026-11-26 (RL-403): stage 1 at J1 + J2, 5 K, study A (B conditional); stage 3 at J* and without journals, K₁, K₂ (RL-438)",
          "text check of idea-led (W1) vs people-led (0.65) communities (deferred until stages 1 and 2 are done, owner "
          "2026-11-24; RL-370): blind readers, topical / social coherence, classification, intrusion tests"]
 
