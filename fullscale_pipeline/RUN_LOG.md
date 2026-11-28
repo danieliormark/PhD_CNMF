@@ -5685,3 +5685,14 @@ the one the job runs. Proposed: paired-seed membership comparisons for every bet
 ### RL-440 — 2026-11-28 — Paired-seed rule decided; journal–semantic step-2 job submitted (owner)
 Owner: "I approve the general paired-seed rule from stage 2 on"; "journal–semantic job 25493786 submitted" →
 `fit/results/stage1/d1_journal_semantic_subsets.json`.
+
+### RL-441 — 2026-11-28 — D1 text-check material prepared (owner: "prepare the D1 text-check material")
+`fit/d1_extra.py text --arms J2,J4,J1,J2_s065 --Ks 5,8,13,20` → `fit/results/stage1/d1_text_check.{md,json}` (hold-out
+group 1, seeds 1–5, 160 saved fits). Overview table of journal-shaped communities per fit (D1-M4 test on each fit's
+covered articles) for binary journals, idf journals and no journals at the main weighting and binary journals at
+semantic share 0.65, K 5 / 8 / 13 / 20; for seed 1 of each setting every journal-shaped community with the articles
+carrying most of its membership mass (title, journal, share), the journal's own such articles, and the child hyperedges
+with membership share ≥ 0.5 carrying most of its child mass. Changed while preparing: ranking by membership mass, not
+share (many shares are 1.00), and hyperedges restricted to share ≥ 0.5 (otherwise generic words). Binary journals at the
+main weighting: none at K 5–13; at K 20 0–2 per fit; idf journals 0 (K 5–13), 0–1 (K 20); binary journals at 0.65:
+1–10 per fit. Titles (OpenAlex) and journal names (NLM) only; no author data.

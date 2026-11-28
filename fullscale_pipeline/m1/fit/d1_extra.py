@@ -349,62 +349,97 @@ def text_fit(f, rng, n_sh=A.N_COMM_SHUFFLES, n_art=10, n_child=15):
     keep = cov["article"] >= A.COVERAGE_C; kj = keep & (jour >= 0)
     uj, lab = np.unique(jour[kj], return_inverse=True)
     P = wm["article"]["P"]; res = A.journal_shaped(P[kj], lab, len(uj), rng, n_sh)
-    arts = np.nonzero(kj)[0]; Yc = wm["child"]["Y"]
+    arts = np.nonzero(kj)[0]; Yc = wm["child"]["Y"]; Pc = wm["child"]["P"]; Ya = wm["article"]["Y"]
     comms = []
     for d in res["shaped_detail"]:
         k = d["k"]; jid = int(uj[d["journal"]])
-        top = arts[np.argsort(-P[arts, k])[:n_art]]
-        mine = arts[jour[arts] == jid]; topj = mine[np.argsort(-P[mine, k])[:n_art]]
-        ch = np.argsort(-Yc[:, k])[:n_child]; tot = max(Yc[:, k].sum(), 1e-300)
-        comms.append({**d, "journal_nlm": b.index["journals"][jid],
+        # articles ranked by the membership mass they carry in k (Y = normalised values × community weight), not by
+        # share: many shares are 1.00, so a ranking by share alone is arbitrary
+        top = arts[np.argsort(-Ya[arts, k])[:n_art]]
+        mine = arts[jour[arts] == jid]; topj = mine[np.argsort(-Ya[mine, k])[:n_art]]
+        # child hyperedges mostly in k (share ≥ 0.5), ranked by their mass in k: characteristic of k, not generic words
+        cand = np.nonzero(Pc[:, k] >= 0.5)[0]; ch = cand[np.argsort(-Yc[cand, k])[:n_child]]; tot = max(Yc[:, k].sum(), 1e-300)
+        comms.append({**d, "journal_nlm": b.index["journals"][jid], "children_share_ge_0.5": int(len(cand)),
                       "top_articles": [{"pmcid": b.index["articles"][i], "share": float(P[i, k]),
                                         "journal_nlm": b.index["journals"][jour[i]] if jour[i] >= 0 else None,
                                         "same_journal": bool(jour[i] == jid)} for i in top],
                       "top_journal_articles": [{"pmcid": b.index["articles"][i], "share": float(P[i, k])} for i in topj],
                       "top_children": [{"id": b.index["children"][i], "atoms": b.index["child_atoms"][b.index["children"][i]],
-                                        "share_of_k_child_mass": float(Yc[i, k] / tot)} for i in ch]})
+                                        "share": float(Pc[i, k]), "share_of_k_child_mass": float(Yc[i, k] / tot)} for i in ch]})
     return {"journal_shaped": res["journal_shaped"], "communities": comms, "covered_with_journal": int(kj.sum())}
 
 
-def run_text(d1_path, root, stage, arms_extra=(), group=0, out_prefix=None):
+ARM_TEXT = {"J1": "no journal matrix", "J2": "binary journal matrix", "J3a": "binary journals × 1/4", "J3b": "binary journals × 1/8",
+            "J4": "idf-weighted journals", "J5": "journals weighted 1/n_j", "J2_logdamp": "binary journals, social log-damping",
+            "J1_s065": "no journal matrix, semantic share 0.65", "J2_s065": "binary journals, semantic share 0.65"}
+
+
+def run_text(d1_path, root, stage, arms=None, Ks=None, group=0, out_prefix=None):
+    """arms: default J* and J1 per approach; Ks: default the approach's candidate K. Detailed communities for the first
+    seed of each (approach, K, arm); counts and journals for every seed."""
     d1 = json.load(open(d1_path)); pmid, tit, jn = _metadata()
-    units, _ = A.collect(root, stage)
+    units, _ = A.collect(root, stage, groups=[group])
     rep = {}
     for a in (1, 2):
         ra = d1.get(f"approach_{a}")
         if not ra:
             continue
-        arms = list(dict.fromkeys([ra["decision"]["J_star"], "J1", *arms_extra]))
-        for K in ra["candidate_K"]:
-            for arm in arms:
+        arm_list = arms or list(dict.fromkeys([ra["decision"]["J_star"], "J1"]))
+        for K in (Ks or ra["candidate_K"]):
+            for arm in arm_list:
                 fits = (units.get((a, K, group)) or {}).get(arm) or []
                 for f in fits:
                     rng = np.random.default_rng([a, K, group, 107, f["job"]["seed"]])
-                    rep[f"approach {a} | K {K} | {arm} | group {group + 1} | seed {f['job']['seed']}"] = text_fit(f, rng)
+                    rep[(a, K, arm, f["job"]["seed"])] = text_fit(f, rng)
+    title = lambda p: tit.get(pmid.get(p, ""), "").replace("|", "/") or "(title not in the OpenAlex cache)"
+    jname = lambda x: (jn.get(x) or x or "").rstrip(".")
     md = ["# D1 text-check material (pre-registration §5 step 5)", "",
-          f"Source: `{d1_path}`; fits of hold-out group {group + 1}; journal-shaped = D1-M4 test (p < 0.05, j_k ≥ 0.25) on the "
-          "articles covered in that fit. Shares: an article's membership share in community k; a child hyperedge's share "
-          "of k's weighted child mass. Titles: OpenAlex; journal names: NLM catalogue.", ""]
-    for name, r in rep.items():
-        md.append(f"## {name} — {r['journal_shaped']} journal-shaped communities")
+          "**Purpose.** The D1 rule gives a default journal setting (J* = binary journal matrix in both approaches); you decide "
+          "after reading the journal-shaped communities: are they about a journal (venue, house style, a broad mixed "
+          "readership) or about a coherent set of ideas and people that happens to publish there?", "",
+          f"**What is shown.** Hold-out group {group + 1}, seeds 1–5 of each setting. A community is *journal-shaped* if at least 25 % "
+          "of its article membership mass comes from one journal, beyond 95 % of 999 shuffles of journal labels (the D1-M4 test, on "
+          "the articles covered in that fit). For the first seed of each setting every journal-shaped community is listed with "
+          "(i) the 10 articles with the largest membership share in it, (ii) the 10 articles of its journal with the largest share, "
+          "(iii) the 15 child hyperedges with membership share ≥ 0.5 in it that carry most of its child mass (hyperedges mostly "
+          "in this community, so generic words drop out). Articles are ranked by the membership mass they carry in the community, "
+          "since many membership shares are 1.00. *Share* = membership share in that community (0–1). Titles: OpenAlex; journal names: NLM catalogue.", "",
+          f"Source: `{d1_path}`.", "", "## Overview: journal-shaped communities per fit", "",
+          "| Approach | K | Setting | Per seed (seeds 1–5) | Journals involved (communities over the 5 seeds) |", "|---|---|---|---|---|"]
+    keys = sorted({k[:3] for k in rep})
+    for (a, K, arm) in keys:
+        seeds = sorted(s_ for (a_, K_, arm_, s_) in rep if (a_, K_, arm_) == (a, K, arm))
+        cnt = [rep[(a, K, arm, s_)]["journal_shaped"] for s_ in seeds]
+        js = defaultdict(int)
+        for s_ in seeds:
+            for cm in rep[(a, K, arm, s_)]["communities"]:
+                js[jname(cm["journal_nlm"])] += 1
+        md.append(f"| {a} | {K} | {ARM_TEXT.get(arm, arm)} | {' / '.join(map(str, cnt))} | "
+                  + ("; ".join(f"{j} ({n})" for j, n in sorted(js.items(), key=lambda x: -x[1])) or "—") + " |")
+    for (a, K, arm) in keys:
+        s0 = min(s_ for (a_, K_, arm_, s_) in rep if (a_, K_, arm_) == (a, K, arm)); r = rep[(a, K, arm, s0)]
+        if not r["communities"]:
+            continue
+        md += ["", f"## Approach {a}, K {K}, {ARM_TEXT.get(arm, arm)} — seed {s0}: {r['journal_shaped']} journal-shaped communities"]
         for cm in r["communities"]:
-            md += ["", f"### Community {cm['k']}: {jn.get(cm['journal_nlm'], cm['journal_nlm'])} (j_k {cm['j_k']:.2f}; "
-                       f"size {cm['size']:.3f}; {cm['journal_articles']} journal articles, {cm['share_ge_0.3']:.0%} with share ≥ 0.3)",
-                   "", "| Article | Title | Journal | Share | Same journal |", "|---|---|---|---|---|"]
+            md += ["", f"### Community {cm['k']}: {jname(cm['journal_nlm'])} — {cm['j_k']:.0%} of its article mass from this journal; "
+                       f"community size {cm['size']:.1%} of all article membership; {cm['share_ge_0.3']:.0%} of the journal's "
+                       f"{cm['journal_articles']} articles have share ≥ 0.3",
+                   "", "Articles carrying the most membership mass in the community:", "",
+                   "| Article | Title | Journal | Share |", "|---|---|---|---|"]
             for t in cm["top_articles"]:
-                md.append(f"| {t['pmcid']} | {tit.get(pmid.get(t['pmcid'], ''), '').replace('|', '/')} | "
-                          f"{jn.get(t['journal_nlm'], t['journal_nlm'] or '')} | {t['share']:.2f} | {'yes' if t['same_journal'] else ''} |")
-            md += ["", f"Articles of {jn.get(cm['journal_nlm'], cm['journal_nlm'])} with the largest share in k:", "",
+                md.append(f"| {t['pmcid']} | {title(t['pmcid'])} | {jname(t['journal_nlm'])} | {t['share']:.2f} |")
+            md += ["", f"Articles of {jname(cm['journal_nlm'])} carrying the most membership mass in the community:", "",
                    "| Article | Title | Share |", "|---|---|---|"]
             for t in cm["top_journal_articles"]:
-                md.append(f"| {t['pmcid']} | {tit.get(pmid.get(t['pmcid'], ''), '').replace('|', '/')} | {t['share']:.2f} |")
-            md += ["", "| Child hyperedge (typed atoms) | Share of k's child mass |", "|---|---|"]
+                md.append(f"| {t['pmcid']} | {title(t['pmcid'])} | {t['share']:.2f} |")
+            md += ["", f"Child hyperedges mostly in the community (share ≥ 0.5; {cm['children_share_ge_0.5']} in all), largest mass first:", "",
+                   "| Child hyperedge (typed atoms) | Share | Share of the community's child mass |", "|---|---|---|"]
             for ch in cm["top_children"]:
-                md.append(f"| {' '.join(ch['atoms'])} | {ch['share_of_k_child_mass']:.4f} |")
-        md.append("")
+                md.append(f"| {' '.join(ch['atoms'])} | {ch['share']:.2f} | {ch['share_of_k_child_mass']:.4f} |")
     if out_prefix:
-        json.dump(rep, open(out_prefix + ".json", "w"), indent=1, default=_json_default)
-        open(out_prefix + ".md", "w").write("\n".join(md))
+        json.dump({"|".join(map(str, k)): v for k, v in rep.items()}, open(out_prefix + ".json", "w"), indent=1, default=_json_default)
+        open(out_prefix + ".md", "w").write("\n".join(md) + "\n")
     return rep
 
 
@@ -428,7 +463,7 @@ def main():
     p.add_argument("--arms", required=True); p.add_argument("--lambda-child", type=float, required=True)
     p.add_argument("--study", default="A"); p.add_argument("--out", required=True)
     p = sub.add_parser("text"); p.add_argument("--d1", required=True); p.add_argument("--root", default=ROOT)
-    p.add_argument("--stage", default="stage1"); p.add_argument("--arms-extra", default="")
+    p.add_argument("--stage", default="stage1"); p.add_argument("--arms", default=""); p.add_argument("--Ks", default="")
     p.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cmd != "recheck-jobs":
@@ -452,7 +487,8 @@ def main():
                 fh.write(json.dumps(j) + "\n")
         print(f"{len(jobs)} jobs → {a.out} (not submitted)")
     elif a.cmd == "text":
-        rep = run_text(a.d1, a.root, a.stage, [x for x in a.arms_extra.split(",") if x], out_prefix=a.out)
+        rep = run_text(a.d1, a.root, a.stage, [x for x in a.arms.split(",") if x] or None,
+                       [int(x) for x in a.Ks.split(",") if x] or None, out_prefix=a.out)
         print(f"{len(rep)} fits; wrote {a.out}.md / .json")
 
 
