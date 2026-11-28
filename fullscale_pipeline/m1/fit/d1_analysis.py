@@ -23,7 +23,8 @@
 # D1-M2 (RL-394/395): per group the fits of J1 and Jx; agreement of a fit pair = Track A on covered articles (1 − JS
 #   distance of weighted memberships after Hungarian matching on the facets both arms share), chance-adjusted
 #   (real − chance)/(1 − chance), chance = fit 2's rows shuffled; statistic = mean over groups of (mean cross-arm − mean
-#   within-arm agreement); null: arm labels reshuffled within groups (all label splits of each group enumerated, 9,999
+#   within-arm agreement) [for arm pairs sharing starts (SHARED_START, RL-434): pairs of fits with different seeds only,
+#   labels swapped within seed pairs]; null: arm labels reshuffled within groups (all label splits of each group enumerated, 9,999
 #   random combinations across groups), one-sided; Holm across the five arms per approach and K (RL-397). "Changed" =
 #   Holm p < 0.05 and drop (within − cross) ≥ 5 % of within (10 % reported). Track A decides; Track B (mass-weighted
 #   cosine), model-level Track A/B and co-membership agreement (R2, membership_readings) reported.
@@ -585,8 +586,35 @@ def _group_fits(units, approach, K, A, B):
     return out
 
 
-def m2_test(units, approach, K, A, B, measures=("A_article", "B_article", "A_model", "B_model", "R2_article")):
-    """D1-M2 (RL-394/395): within-group label permutation of (mean cross − mean within agreement), one-sided (lower)."""
+# Arm pairs whose fits with the same seed share a start (same facets and data shape; RL-434): M2 for them uses only pairs
+# of fits with different seeds and swaps arm labels within seed pairs (owner 2026-11-28: "I approve the M2 correction")
+SHARED_START = {frozenset(p) for p in (("J2_logdamp", "J2"), ("J1_s065", "J1"), ("J2_s065", "J2"))}
+
+
+def label_stats_agreement_paired(S, labels, seeds):
+    """Paired (seed-block) relabelling: for every pattern of swapping the two arms' labels within the seed pairs, mean
+    cross-arm − mean within-arm agreement over pairs of fits with DIFFERENT seeds only."""
+    n = S.shape[0]; iu = np.triu_indices(n, 1)
+    diff = (seeds[:, None] != seeds[None, :])[iu]
+    blocks = [np.nonzero(seeds == s)[0] for s in np.unique(seeds)]
+    blocks = [b for b in blocks if len(b) == 2 and labels[b[0]] != labels[b[1]]]
+    out = []
+    for flips in itertools.product((False, True), repeat=len(blocks)):
+        L = labels.copy()
+        for b, fl in zip(blocks, flips):
+            if fl:
+                L[b] = L[b[::-1]]
+        same = (L[:, None] == L[None, :])[iu]
+        out.append(S[iu][~same & diff].mean() - S[iu][same & diff].mean())
+    return np.array(out)
+
+
+def m2_test(units, approach, K, A, B, measures=("A_article", "B_article", "A_model", "B_model", "R2_article"), paired_seeds=None):
+    """D1-M2 (RL-394/395): within-group label permutation of (mean cross − mean within agreement), one-sided (lower).
+    paired_seeds (default: the pair is in SHARED_START): only pairs of fits with different seeds; labels swapped within
+    seed pairs (RL-434)."""
+    if paired_seeds is None:
+        paired_seeds = frozenset((A, B)) in SHARED_START
     gf = _group_fits(units, approach, K, A, B)
     if len(gf) < 2:
         return None
@@ -602,9 +630,15 @@ def m2_test(units, approach, K, A, B, measures=("A_article", "B_article", "A_mod
             if np.isnan(S[np.triu_indices(n, 1)]).any():
                 continue
             iu = np.triu_indices(n, 1); L = np.arange(n) < len(ia); same = (L[:, None] == L[None, :])[iu]
-            within_g[g] = float(S[iu][same].mean()); cross_g[g] = float(S[iu][~same].mean())
+            if paired_seeds:
+                sd = np.array([units[(approach, K, g)]["fits"][i]["seed"] for i in ids])
+                keep = (sd[:, None] != sd[None, :])[iu]
+                within_g[g] = float(S[iu][same & keep].mean()); cross_g[g] = float(S[iu][~same & keep].mean())
+                stats_g.append(label_stats_agreement_paired(S, L.copy(), sd))
+            else:
+                within_g[g] = float(S[iu][same].mean()); cross_g[g] = float(S[iu][~same].mean())
+                stats_g.append(label_stats_agreement(S, len(ia)))
             obs_g[g] = cross_g[g] - within_g[g]
-            stats_g.append(label_stats_agreement(S, len(ia)))
         if len(obs_g) < 2:
             continue
         obs = float(np.mean(list(obs_g.values())))
@@ -619,6 +653,7 @@ def m2_test(units, approach, K, A, B, measures=("A_article", "B_article", "A_mod
         return None
     out = dict(res["A_article"]); out["reported"] = {m: {k: v for k, v in r.items() if k != "per_group_drop"}
                                                     for m, r in res.items() if m != "A_article"}
+    out["paired_seeds"] = bool(paired_seeds)
     return out
 
 

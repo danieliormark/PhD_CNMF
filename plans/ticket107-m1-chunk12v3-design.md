@@ -2953,3 +2953,9 @@ misleads (D1-M1), or (2) J* has a journal problem (D1-M4 "more" and D1-M2 "chang
 chooses another arm. A contradiction goes to the owner with both results; no automatic switch. **Edge case:** if J* = J1,
 the second-best J* is J2 (the decided default), and a contradiction means the rule would now choose J2 at the final K.
 Code: `fit/d1_extra.py recheck`. RL-430.]*
+
+*[2026-11-28, **D1-M2 for arm pairs sharing a start — DECIDED** (owner: "I approve the M2 correction"): for robustness
+pairs whose same-seed fits share a start (J2_logdamp vs J2, J1_s065 vs J1, J2_s065 vs J2), M2 uses only pairs of fits
+with different seeds, and the permutation null swaps arm labels within seed pairs (seed = block); J arms vs J1 keep the
+decided test (no shared starts, RL-434). **Damping arm in study B — planned** (owner: "I would plan the damping study
+for study B. However we still focus on study A now"). RL-435.]*

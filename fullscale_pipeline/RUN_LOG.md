@@ -5633,3 +5633,14 @@ drop J2_logdamp vs J2 3.0–5.0 %, J1_s065 vs J1 2.5–5.2 % (approach 1) and 13
 flags are fragile: approach 1 J2's K 13 misses its cutoff by 0.0001 (0.0961 vs 0.0962), J2_logdamp's K 13 is inside by
 0.0005. Proposed (owner to decide): for pairs sharing starts, M2 uses only pairs of fits with different seeds, in the
 observed statistic and in every relabelling.
+
+### RL-435 — 2026-11-28 — D1-M2 shared-start correction implemented and re-read (owner: "I approve the M2 correction")
+`fit/d1_analysis.py`: `SHARED_START`, `label_stats_agreement_paired`, `m2_test(paired_seeds=…)` (default on for the three
+robustness pairs); test `test_m2_paired_seeds` (passes; all D1 tests pass). Re-read from the saved JSON
+(`fit/d1_robust_m2.py` → `fit/results/stage1/d1_robust_m2.json`), Holm across the three pairs per approach and K. Drop at
+the candidate K 5 / 8 / 13: J2_logdamp vs J2 approach 1 3.9 / 3.0 / 3.1 %, approach 2 5.0 / 3.7 / 4.3 % (not changed;
+K 20: 11.6 / 5.9 %, changed); J1_s065 vs J1 approach 1 5.2 / 4.0 / 2.7 % (changed at K 5), approach 2 17.7 / 13.2 / 13.3 %
+(changed at all); J2_s065 vs J2 approach 1 23.0 / 22.5 / 21.5 %, approach 2 23.5 / 22.0 / 20.0 % (changed at all; before
+the correction 3.5–19 % and not changed at K 13). Every Holm p = 0.0003 (null tight under shared starts): the 5 %
+minimum decides. Flags to the owner: J2_logdamp approach 1 (band only), J1_s065 and J2_s065 in both approaches. Owner:
+damping arm planned for study B; study A first.

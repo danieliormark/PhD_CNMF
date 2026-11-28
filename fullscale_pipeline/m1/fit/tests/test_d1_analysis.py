@@ -163,6 +163,19 @@ def test_decide():
     assert D.decide(_rep(per), [5])[1]["J_star"] == "J1"
 
 
+def test_m2_paired_seeds():
+    # two arms, 5 seeds; same-seed pairs agree 0.9 (shared start), others 0.4 → unpaired cross is inflated,
+    # paired version (different-seed pairs only) gives cross − within = 0 and a null centred on 0
+    seeds = np.array([1, 2, 3, 4, 5, 1, 2, 3, 4, 5]); L = np.arange(10) < 5
+    S = np.full((10, 10), 0.4); np.fill_diagonal(S, 1.0)
+    for i in range(5):
+        S[i, i + 5] = S[i + 5, i] = 0.9
+    iu = np.triu_indices(10, 1); same = (L[:, None] == L[None, :])[iu]
+    assert S[iu][~same].mean() - S[iu][same].mean() > 0.05            # the inflation the correction removes
+    st = D.label_stats_agreement_paired(S, L.copy(), seeds)
+    assert len(st) == 32 and np.allclose(st, 0.0), st
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
