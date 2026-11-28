@@ -5681,3 +5681,7 @@ Open: refined K grid at 5 or 10 groups.
 Staged plan regenerated. Step-2 job of the journal–semantic exploration: no log and no output yet in
 `fit/slurm/logs` / `fit/results/stage1` (a queued job writes no log until it starts); the committed script (RL-437) is
 the one the job runs. Proposed: paired-seed membership comparisons for every between-arm comparison from stage 2 on.
+
+### RL-440 — 2026-11-28 — Paired-seed rule decided; journal–semantic step-2 job submitted (owner)
+Owner: "I approve the general paired-seed rule from stage 2 on"; "journal–semantic job 25493786 submitted" →
+`fit/results/stage1/d1_journal_semantic_subsets.json`.

@@ -2975,3 +2975,8 @@ to 10 × 5"); same 50 fits per (approach, K) as 5 × 10; held-out score SE about
 decomposition). Proposed, open (owner asked about comparing the same seeds): from stage 2 on, every between-arm membership
 comparison uses only pairs of fits with different seeds and relabels arms within seed pairs (as RL-435), whether or not
 the arms share starts. RL-439.]*
+
+*[2026-11-28, **paired-seed rule for membership comparisons — DECIDED** (owner: "I approve the general paired-seed rule
+from stage 2 on"): from stage 2 on, every between-arm comparison of memberships uses only pairs of fits with different
+seeds, and the permutation null swaps arm labels within seed pairs, whether or not the arms share starts. Held-out
+comparisons stay paired by hold-out group. RL-440.]*
