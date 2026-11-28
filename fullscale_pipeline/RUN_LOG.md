@@ -5657,3 +5657,14 @@ W1: approach 1 −8 to −11 % (misleads), approach 2 −29 to −42 % (misleads
 information (+13 to +25 %), approach 1 inconclusive; journal problem at every candidate K in both approaches. Dominance
 (RL-404): not strictly inferior (social readings better) → stage-3 0.65 arm runs. Flags to the owner: bands moved and
 memberships changed.
+
+### RL-437 — 2026-11-28 — Journals and semantic prediction at the lower semantic share: step 1 read, step 2 job ready
+Owner: "do step 1 and prepare step 2 as a job". `fit/d1_journal_semantic.py`. **Step 1** (saved measures) →
+`fit/results/stage1/d1_journal_semantic_relations.json`: semantic held-out gain per relation as % of the no-journal
+main-weighting gain (approach 2, K 5 / 8 / 13): child×article — no journals at 0.65: 39 / 54 / 39 %, binary journals at
+0.65: 56 / 70 / 54 % (journals +17.5 ± 2.8 / +16.0 ± 4.3 / +14.7 ± 3.3 points; at the main weighting +9.0 / +7.1 / +4.3);
+child×parent — 92 / 97 / 83 % and 101 / 97 / 87 % (journal effect within 2 SE). Approach 1: child×article 87–92 % → 93–103 %
+with journals; child×parent 91–94 % → 96–108 %. The loss from lowering the semantic share, and the journals' partial
+recovery, sit in child×article. **Step 2** job `bash fit/slurm/d1_journal_semantic.sh` (child×article gain by article
+subset: Frontiers in Psychology + Scientific Reports, 330 articles; journals ≥ 50 trial articles, 11 journals, 927
+articles; others; 1,200 saved fits, ≈ 1–2 CPU-h) — tested on 2 fits, not submitted.
