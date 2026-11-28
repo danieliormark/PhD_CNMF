@@ -124,7 +124,7 @@ s2 += [("re-check of the loss at K₁, K₂ with final terms on (losing loss ref
        ("re-check of D1 at K₁, K₂: J1 and the second-best J* — idf-weighted journals (J4) in both approaches; J* reused; "
         "contradiction → owner (RL-430, RL-438)", None, ["K₁", "K₂"])]
 count["stage 2"] = 2 * (K_REFINE + 1) * FITS_PER_CELL + 2 * FITS_PER_CELL + 2 * 2 * FITS_PER_CELL
-stages.append(("STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds at least at K₁, K₂: owner 2026-11-28, RL-438)", s2,
+stages.append(("STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds throughout: owner 2026-11-28, RL-438/439)", s2,
                "DECISION D2 (K protocol §6.8 + step 11): band = all K with score ≤ best + SE of the best (computed from all K) → exclude "
                "K failing the gate, a veto or convergence (0.2 counting) → inspection and text check choose among the rest → if none: "
                "largest smaller K (below the band on the K axis) that passes everything, flagged → if none: 'no K qualifies' with the "

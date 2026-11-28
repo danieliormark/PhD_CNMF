@@ -2969,3 +2969,9 @@ re-check match stage 1's design); whether the refined K grid also uses 10 × 5 i
 suffice). (3) **D1 re-check arms in stage 2:** J1 and the second-best J* = idf-weighted journals (J4) in both approaches,
 besides J* = binary journals. (4) **3d (semantic share 0.65)** at J* and without the journal matrix, both approaches.
 `plans/ticket107_layer2/test_architecture.py/.txt` updated (always-run fits 10,177). RL-438.]*
+
+*[2026-11-28, **stage 2 — whole grid at 10 hold-out groups × 5 seeds — DECIDED** (owner: "yes, set the whole stage-2 grid
+to 10 × 5"); same 50 fits per (approach, K) as 5 × 10; held-out score SE about 25–30 % smaller (stage-1 variance
+decomposition). Proposed, open (owner asked about comparing the same seeds): from stage 2 on, every between-arm membership
+comparison uses only pairs of fits with different seeds and relabels arms within seed pairs (as RL-435), whether or not
+the arms share starts. RL-439.]*

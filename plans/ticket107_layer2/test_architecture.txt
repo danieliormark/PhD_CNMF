@@ -67,7 +67,7 @@ STAGE 1 — journal ablation (chosen loss and λ's; A0; all 10 hold-out groups)
 └── approach 2 · J2 binary (current, P4) at semantic share 0.65 (robustness; λ_child as W1; vs the same arm at W1)   K = [3, 5, 8, 13, 20]
     ▼ DECISION D1 (pre-registered, D1_journal_preregistration.md): J* per approach; read at all candidate K, also reported with vetoed K dropped and the veto outcome per journal arm (auto-accepted). BINDING on the coarse band: stability gate (Track A/B on weighted memberships; A over placed entities), ghost veto, alignment veto, convergence check — each counted: a group fails if > 20% of its seeds fail; K fails if > 20% of groups or > 20% of all fits fail (provisional, fixed from stage 0 before stage-1 results are read); non-convergence alone → owner before exclusion.
 
-STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds at least at K₁, K₂: owner 2026-11-28, RL-438)
+STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds throughout: owner 2026-11-28, RL-438/439)
 ├── approach 1 · J*: refine every integer K inside the band(s) of the coarse curve + K = 32 always; extend to ~50 if 32 is best or in the band   K = ['~6 new K', 32]
 │       weights: child×parent 0.250, child×article 0.250, author×article 0.167, author×affiliation 0.167, article×journal 0.167
 ├── approach 2 · J*: refine every integer K inside the band(s) of the coarse curve + K = 32 always; extend to ~50 if 32 is best or in the band   K = ['~6 new K', 32]

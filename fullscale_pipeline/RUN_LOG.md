@@ -5676,3 +5676,8 @@ Owner: "for the clarity this final refit could be refered as stage 4"; "I approv
 (J4, the second-best J* in both approaches, `d1_extra.second_best`); 3d at J* and without journals. Staged plan
 regenerated: always-run fits stage 2 1,000, stage 3 700 (3d up to 400 if K₁, K₂ are not coarse), stage 4 20; total 10,177.
 Open: refined K grid at 5 or 10 groups.
+
+### RL-439 — 2026-11-28 — Stage 2: whole grid at 10 × 5 (owner: "yes, set the whole stage-2 grid to 10 × 5")
+Staged plan regenerated. Step-2 job of the journal–semantic exploration: no log and no output yet in
+`fit/slurm/logs` / `fit/results/stage1` (a queued job writes no log until it starts); the committed script (RL-437) is
+the one the job runs. Proposed: paired-seed membership comparisons for every between-arm comparison from stage 2 on.
