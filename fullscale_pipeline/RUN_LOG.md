@@ -5741,3 +5741,7 @@ arm records r, J* and the basis used; r = 0 without the term. `fit/slurm/stage2.
 then alignment + aggregation (job name m1_stage2_post). Smoke test: one job (approach 1 K 6 r 0.3, 30 epochs) runs end to
 end with λ_child 650.4. Estimated ≈ 2,100 CPU-hours. Not yet written: the stage-2 analysis (rule C at each new K with
 the measured basis, then the K protocol over coarse + new K) — to be written before results are read.
+
+### RL-446 — 2026-11-29 — Stage 2 (study A) submitted (owner: "I submitted stage 2"; job id not given)
+`bash fit/slurm/stage2.sh`: 2,400 fits + post-processing (m1_stage2_post). Next: the stage-2 analysis, written before
+results are read.
