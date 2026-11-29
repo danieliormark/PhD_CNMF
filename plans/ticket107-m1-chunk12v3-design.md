@@ -3000,3 +3000,8 @@ each new K; 10 hold-out groups × 5 seeds; λ_child = r × basis interpolated on
 basis from each K's r = 0 fits, actual r recorded; one submission. 2,400 fits (≈ 2,100 CPU-hours) + re-checks at K₁, K₂
 (≤ 500) — below stage 1's 4,500 fits. `fit/plan.py stage2`, `fit/slurm/jobs_stage2.jsonl`, `fit/slurm/stage2.sh`.
 RL-445.]*
+
+*[2026-11-29, **stage-2 analysis written before results** (`fit/stage2_analysis.py`, RL-447): rule C at each new K, then the
+K protocol D2 over J*'s coarse (stage 1) and new (stage 2) K, candidates to the owner for inspection and the text check.
+**Open for the owner:** band reading B1 (every K judged at its r*) instead of stage 0's B2 (best existence over r), because
+stage 1 fitted the coarse K at r* only; B2 reported beside it.]*

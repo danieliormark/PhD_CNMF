@@ -5745,3 +5745,16 @@ the measured basis, then the K protocol over coarse + new K) — to be written b
 ### RL-446 — 2026-11-29 — Stage 2 (study A) submitted (owner: "I submitted stage 2"; job id not given)
 `bash fit/slurm/stage2.sh`: 2,400 fits + post-processing (m1_stage2_post). Next: the stage-2 analysis, written before
 results are read.
+
+### RL-447 — 2026-11-29 — Stage-2 analysis written (owner: "please write the stage-2 analysis"), before any result is read
+`fit/stage2_analysis.py`: (1) rule C with its amendment at each new K over its r grid (`rule_r2c`, child×article gains
+from the fits); (2) the K protocol D2 (`aggregate.choose_k`, option b) over J*'s coarse K from stage 1 (at r*) and the new
+K at their r*; (3) candidates → owner (inspection, text check) → re-checks. Reported: per-K table (existence, value,
+Track A/B, checks), K curve, B2 band beside B1, flags (K 32 in the band → decided extension; lowest K), basis check
+(basis on each new K's r = 0 fits of group 1 vs the interpolated one; actual r), and with --journal the journal-shaped
+communities per fit at each candidate K (owner's contingency, RL-444). Proposed, for the owner: band reading B1 (every K
+at its r*), since stage 1 fitted the coarse K at r* only. Tests (`--test-lambda-cal`): rule C on stage-0 pass 3 + λ
+calibration reproduces the decided r* in both approaches; the K protocol on stage 1's J2 cells reproduces D1's bands
+(approach 1 [5, 8], approach 2 [5, 8, 13]; candidates the same); the journal check gives 1.02 per fit at approach 1
+K 20 (D1-M4: 1.00). Run after stage 2 and its post-processing: `PYTHONPATH=. python -m fit.stage2_analysis --journal
+--out fit/results/stage2/stage2_analysis.json`.
