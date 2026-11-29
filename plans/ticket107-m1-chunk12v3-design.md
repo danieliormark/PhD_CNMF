@@ -3005,3 +3005,7 @@ RL-445.]*
 K protocol D2 over J*'s coarse (stage 1) and new (stage 2) K, candidates to the owner for inspection and the text check.
 **Open for the owner:** band reading B1 (every K judged at its r*) instead of stage 0's B2 (best existence over r), because
 stage 1 fitted the coarse K at r* only; B2 reported beside it.]*
+
+*[2026-11-29, **stage-2 band reading B1 — DECIDED** (owner: "I agree with B1"): in the stage-2 K protocol every K is judged
+at its own r* (coarse K from stage 1 at r*, new K at their rule-C r*); B2 (best existence over r) is reported beside it.
+RL-448.]*

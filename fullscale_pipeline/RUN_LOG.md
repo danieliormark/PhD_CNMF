@@ -5758,3 +5758,7 @@ calibration reproduces the decided r* in both approaches; the K protocol on stag
 (approach 1 [5, 8], approach 2 [5, 8, 13]; candidates the same); the journal check gives 1.02 per fit at approach 1
 K 20 (D1-M4: 1.00). Run after stage 2 and its post-processing: `PYTHONPATH=. python -m fit.stage2_analysis --journal
 --out fit/results/stage2/stage2_analysis.json`.
+
+### RL-448 — 2026-11-29 — Stage-2 band reading B1 decided (owner: "I agree with B1")
+`fit/stage2_analysis.py` already uses B1 as the primary reading (B2 reported). Next: run it once stage 2 and
+m1_stage2_post have finished.
