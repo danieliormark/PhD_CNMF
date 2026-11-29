@@ -2991,3 +2991,12 @@ journal-shaped communities, we can consider making a mechanism to prevent it or 
 But now I think we can proceed."): stage 2 runs at J* = binary journal matrix in both approaches. Contingency: if the
 final K₁ or K₂ falls where journal-shaped communities are frequent (at the main weighting: K 20, not yet known for 14–19),
 a preventing mechanism or removing the journal facet is considered. RL-444.]*
+
+*[2026-11-29, **stage 2 — λ_child at the new K: option A DECIDED** (owner: "if under option A the compined option a + stage 2
+won't require more fits than stage 1 required, we can use option a"; "yes, build the stage-2 job list with option A").
+λ_child is calibrated at every new K: approach 1 K 6, 7, 32; approach 2 K 6, 7, 9–12, 32 (integers inside binary journals'
+stage-1 bands, plus K 32); r grid 0 / 0.3 / 0.45 / 0.6 / 1.0 (K 32: 0 / 1 / 1.5 / 2); rule C with its amendment picks r* at
+each new K; 10 hold-out groups × 5 seeds; λ_child = r × basis interpolated on log K (leave-one-out error ≤ 2 %), exact
+basis from each K's r = 0 fits, actual r recorded; one submission. 2,400 fits (≈ 2,100 CPU-hours) + re-checks at K₁, K₂
+(≤ 500) — below stage 1's 4,500 fits. `fit/plan.py stage2`, `fit/slurm/jobs_stage2.jsonl`, `fit/slurm/stage2.sh`.
+RL-445.]*

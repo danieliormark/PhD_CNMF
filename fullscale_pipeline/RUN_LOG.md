@@ -5731,3 +5731,13 @@ text-check material and the quantitative checks (RL-441–443): "If the final k 
 journal-shaped communities, we can consider making a mechanism to prevent it or removing journal facet in the worst
 case. But now I think we can proceed." Read as: stage 2 proceeds at the rule's default J* = binary journals in both
 approaches; the contingency is recorded for the stage-2 re-check.
+
+### RL-445 — 2026-11-29 — Stage-2 job list built (option A), not submitted
+Owner: "yes, build the stage-2 job list with option A". `fit/plan.py`: `basis_at` (pass-1 basis at coarse K; log-log
+interpolation between coarse K; K > 20 extrapolated from the K 8–20 trend), `stage2_new_K` (integers between consecutive
+coarse K both in J*'s stage-1 band, plus 32: approach 1 [6, 7, 32], approach 2 [6, 7, 9, 10, 11, 12, 32]), `stage2`.
+`fit/slurm/jobs_stage2.jsonl`: 2,400 jobs (250 per new K ≤ 12, 200 per K 32), sorted by K (296 of 300 tasks single-K);
+arm records r, J* and the basis used; r = 0 without the term. `fit/slurm/stage2.sh`: array of 300 tasks × 8 fits, 24 h,
+then alignment + aggregation (job name m1_stage2_post). Smoke test: one job (approach 1 K 6 r 0.3, 30 epochs) runs end to
+end with λ_child 650.4. Estimated ≈ 2,100 CPU-hours. Not yet written: the stage-2 analysis (rule C at each new K with
+the measured basis, then the K protocol over coarse + new K) — to be written before results are read.

@@ -68,9 +68,9 @@ STAGE 1 — journal ablation (chosen loss and λ's; A0; all 10 hold-out groups)
     ▼ DECISION D1 (pre-registered, D1_journal_preregistration.md): J* per approach; read at all candidate K, also reported with vetoed K dropped and the veto outcome per journal arm (auto-accepted). BINDING on the coarse band: stability gate (Track A/B on weighted memberships; A over placed entities), ghost veto, alignment veto, convergence check — each counted: a group fails if > 20% of its seeds fail; K fails if > 20% of groups or > 20% of all fits fail (provisional, fixed from stage 0 before stage-1 results are read); non-convergence alone → owner before exclusion.
 
 STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds throughout: owner 2026-11-28, RL-438/439)
-├── approach 1 · J*: refine every integer K inside the band(s) of the coarse curve + K = 32 always; extend to ~50 if 32 is best or in the band   K = ['~6 new K', 32]
+├── approach 1 · J* = binary journals: new K 6, 7 (inside the stage-1 band 5–8) + K 32; λ_child calibrated at every new K (option A, owner 2026-11-29, RL-445): r 0 / 0.3 / 0.45 / 0.6 / 1.0 (K 32: 0 / 1 / 1.5 / 2), rule C picks r*; extend to ~50 if 32 is best or in the band   K = [6, 7, 32]
 │       weights: child×parent 0.250, child×article 0.250, author×article 0.167, author×affiliation 0.167, article×journal 0.167
-├── approach 2 · J*: refine every integer K inside the band(s) of the coarse curve + K = 32 always; extend to ~50 if 32 is best or in the band   K = ['~6 new K', 32]
+├── approach 2 · J* = binary journals: new K 6, 7, 9, 10, 11, 12 (inside the band 5–13) + K 32; same λ calibration   K = [6, 7, 9, 10, 11, 12, 32]
 │       weights: child×parent 0.250, child×article 0.250, article×affiliation 0.167, article×article 0.167, article×journal 0.167
 ├── re-check of the loss at K₁, K₂ with final terms on (losing loss refitted, λ transferred by loss share)   K = ['K₁', 'K₂']
 └── re-check of D1 at K₁, K₂: J1 and the second-best J* — idf-weighted journals (J4) in both approaches; J* reused; contradiction → owner (RL-430, RL-438)   K = ['K₁', 'K₂']
@@ -103,7 +103,7 @@ NOT YET DESIGNED:
   • scientometric and career attributes of authors in journal-shaped vs other communities (owner 2026-11-29; RL-443; after stage 3 or 4): whether submitting to certain journals carries a signal the model was not built to reconstruct — e.g. career age, productivity, citation impact, organisation type, country, field of origin, at the level of authors and author collectives (teams); from OpenAlex for authors whose OpenAlex ID we know, computed on RDS only (author data stay on the cluster; API key from the environment)
   • text check of idea-led (W1) vs people-led (0.65) communities (deferred until stages 1 and 2 are done, owner 2026-11-24; RL-370): blind readers, topical / social coherence, classification, intrusion tests
 
-Fits that always run: build 17, stage 0 2,360, λ calibration 1,580, stage 1 4,500, stage 2 1,000, stage 3 700, stage 4 20; total 10,177
+Fits that always run: build 17, stage 0 2,360, λ calibration 1,580, stage 1 4,500, stage 2 3,150, stage 3 700, stage 4 20; total 12,327
 Conditional fits: stage 0: K = 32 if a band reaches 20 200; stage 0: graded swap at each further candidate K if the curve is ambiguous (per K) 160; stage 0: floor pass (grid deferred; option a) 3,000; λ calibration: floor recalibration, S3, O3, interaction test (sized after stage 0) 3,000; λ calibration: graded swap for the floor, if kept 80; stage 4: optional graded swap 80; all conditions 6,520
-Range at S = 10: 10,177 to 16,697 (floor pass option c instead of a: +4,200)
-Scaling with S (fits ∝ S): S=10: 10,177–16,697, S=15: 15,265–25,045, S=20: 20,354–33,394
+Range at S = 10: 12,327 to 18,847 (floor pass option c instead of a: +4,200)
+Scaling with S (fits ∝ S): S=10: 12,327–18,847, S=15: 18,490–28,270, S=20: 24,654–37,694

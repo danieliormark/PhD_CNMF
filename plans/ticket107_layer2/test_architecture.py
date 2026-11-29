@@ -118,12 +118,15 @@ stages.append(("STAGE 1 — journal ablation (chosen loss and λ's; A0; all 10 h
                "fixed from stage 0 before stage-1 results are read); non-convergence alone → owner before exclusion."))
 
 # Stage 2 — K search at J*, both approaches
-s2 = [(f"approach {a} · J*: refine every integer K inside the band(s) of the coarse curve + K = 32 always; extend to ~50 if 32 is "
-       f"best or in the band", weights(a), ["~" + str(K_REFINE) + " new K", 32]) for a in (1, 2)]
+s2 = [("approach 1 · J* = binary journals: new K 6, 7 (inside the stage-1 band 5–8) + K 32; λ_child calibrated at every new K "
+       "(option A, owner 2026-11-29, RL-445): r 0 / 0.3 / 0.45 / 0.6 / 1.0 (K 32: 0 / 1 / 1.5 / 2), rule C picks r*; extend to ~50 if 32 "
+       "is best or in the band", weights(1), [6, 7, 32]),
+      ("approach 2 · J* = binary journals: new K 6, 7, 9, 10, 11, 12 (inside the band 5–13) + K 32; same λ calibration",
+       weights(2), [6, 7, 9, 10, 11, 12, 32])]
 s2 += [("re-check of the loss at K₁, K₂ with final terms on (losing loss refitted, λ transferred by loss share)", None, ["K₁", "K₂"]),
        ("re-check of D1 at K₁, K₂: J1 and the second-best J* — idf-weighted journals (J4) in both approaches; J* reused; "
         "contradiction → owner (RL-430, RL-438)", None, ["K₁", "K₂"])]
-count["stage 2"] = 2 * (K_REFINE + 1) * FITS_PER_CELL + 2 * FITS_PER_CELL + 2 * 2 * FITS_PER_CELL
+count["stage 2"] = 9 * 5 * FITS_PER_CELL + 2 * 4 * FITS_PER_CELL + 2 * FITS_PER_CELL + 2 * 2 * 2 * FITS_PER_CELL   # 2,400 calibration fits + re-checks
 stages.append(("STAGE 2 — choice of K at J*, coarse-to-fine (10 hold-out groups × 5 seeds throughout: owner 2026-11-28, RL-438/439)", s2,
                "DECISION D2 (K protocol §6.8 + step 11): band = all K with score ≤ best + SE of the best (computed from all K) → exclude "
                "K failing the gate, a veto or convergence (0.2 counting) → inspection and text check choose among the rest → if none: "
