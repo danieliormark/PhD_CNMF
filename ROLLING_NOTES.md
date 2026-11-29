@@ -45,7 +45,9 @@ contradiction definition, J* = J1 → J2. D1 READ (parts 1–4a, RL-431–435): 
 M2 shared-start correction DECIDED (RL-435); damping arm planned for study B. D1 report complete (4b, RL-436);
 journal–semantic step 1 read, step 2 job `fit/slurm/d1_journal_semantic.sh` awaits the owner (RL-437). Stages 2–4
 decisions RL-438 (stage 4 = final refit; 10 × 5 at K₁, K₂; re-check arms J1 + J4; 3d at J* and without journals).
-Open: refined K grid 5 or 10 groups; D1 text check (step 5) before J* is final; stage-2 code not written. Content-dependence check run (RL-421).
+Stage 2 at 10 × 5 throughout (RL-439); paired-seed rule (RL-440); D1 text check + quantitative checks done (RL-441–443);
+owner proceeds with J* = binary journals (RL-444, contingency for K ≥ 20). Next: stage-2 code (open: λ_child at
+non-coarse K), study B plan, reports. Content-dependence check run (RL-421).
 
 ## State (2026-11-25, ticket 107 M1 — stage 0 closed except λ-calibration extras; designing stage 1 (D1))
 

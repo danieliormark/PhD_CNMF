@@ -2985,3 +2985,9 @@ comparisons stay paired by hold-out group. RL-440.]*
 attributes of authors and author collectives in journal-shaped vs other communities, after stage 3 or 4 (owner: "Perhaps,
 submitting papers to certain journals still carries some signal, yet the one our model was not purposed to
 reconstruct"). Listed under NOT YET DESIGNED in the staged plan. RL-443.]*
+
+*[2026-11-29, **D1 step 5 — owner proceeds with the rule's default** (owner: "If the final k will be in the area with frequent
+journal-shaped communities, we can consider making a mechanism to prevent it or removing journal facet in the worst case.
+But now I think we can proceed."): stage 2 runs at J* = binary journal matrix in both approaches. Contingency: if the
+final K₁ or K₂ falls where journal-shaped communities are frequent (at the main weighting: K 20, not yet known for 14–19),
+a preventing mechanism or removing the journal facet is considered. RL-444.]*

@@ -5719,3 +5719,15 @@ organisation 0.0036 vs 0.0106 (z −3.8, 5/5); journal members among themselves 
 z −0.7 / −0.8. At semantic share 0.65: z −1.7 to −4.5. Ordinary communities: z −0.1 to −1.1. Owner's proposal (career
 and scientometric attributes of authors in journal-shaped vs other communities, after stage 3 or 4) recorded in the
 design doc and the staged plan (NOT YET DESIGNED).
+
+### RL-444 — 2026-11-29 — Journal–semantic step 2 read; owner proceeds after the D1 text check
+Job 25493786 (also 25493570, same output) → `fit/results/stage1/d1_journal_semantic_subsets.json` (1,200 fits; "all"
+reproduces step 1). Journal effect on child×article held-out gain at semantic share 0.65, % of each subset's own
+no-journal main-weighting gain, approach 2 K 5 / 8 / 13: Frontiers in Psychology + Scientific Reports (330 articles)
++21.7 / +18.3 / +19.1 (SE 5.0–7.8); journals with ≥ 50 articles (927) +21.2 / +16.2 / +13.6; other articles (1,209)
++16.9 / +17.9 / +18.0 — spread over all articles, not concentrated in the large journals. Approach 1: concentrated in the
+large journals at K 8 (+15.0 vs other +2.1), similar across subsets at K 5 and K 13. **D1 step 5:** owner, after the
+text-check material and the quantitative checks (RL-441–443): "If the final k will be in the area with frequent
+journal-shaped communities, we can consider making a mechanism to prevent it or removing journal facet in the worst
+case. But now I think we can proceed." Read as: stage 2 proceeds at the rule's default J* = binary journals in both
+approaches; the contingency is recorded for the stage-2 re-check.
