@@ -5696,3 +5696,15 @@ with membership share ≥ 0.5 carrying most of its child mass. Changed while pre
 share (many shares are 1.00), and hyperedges restricted to share ≥ 0.5 (otherwise generic words). Binary journals at the
 main weighting: none at K 5–13; at K 20 0–2 per fit; idf journals 0 (K 5–13), 0–1 (K 20); binary journals at 0.65:
 1–10 per fit. Titles (OpenAlex) and journal names (NLM) only; no author data.
+
+### RL-442 — 2026-11-29 — Journal-shaped communities assessed quantitatively (owner: "I agree with your proposals")
+`fit/d1_journal_community.py` → `fit/results/stage1/d1_journal_community.json` (hold-out group 1, seeds 1–5; binary and
+idf journals at the main weighting, binary journals at semantic share 0.65; K 5 / 8 / 13 / 20; counterfactual = the
+no-journal fit of the same weighting and seed). Measures per community: (a) j_k, lift, share of clear members (≥ 0.5)
+from the leading journal; (b) capture of the journal's mass and articles; (c) content gap (W-aware similarity of the
+journal's clear members to the other members − the others among themselves; label-shuffle z); (d) journal effect vs the
+matched no-journal community (match quality 0.19–0.51) and vs the largest share any no-journal community draws from the
+same journal. Journal-shaped communities (J2 at K 20: 5 in approach 1, 2 in approach 2; J4 at K 20: 2 in approach 1;
+J2 at 0.65 everywhere): content gap z −2.0 to −4.9 on average (p < 0.05 in most), against −0.0 to −1.1 for ordinary
+communities; j_k exceeds the no-journal maximum for the same journal by +0.11 to +0.29 (no-journal maximum 0.09–0.15).
+Reading given to the owner; no decision.
