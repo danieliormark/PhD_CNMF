@@ -175,6 +175,11 @@ LATER = ["background component (deferred robustness arm; planted test first)",
          "weighting arm at semantic share 0.65 in both approaches (owner 2026-11-24; RL-368/370): robustness of stage-1 / 3 "
          "conclusions to the relation weighting (FINDINGS §33) and a matched point for the approach comparison; dropped for "
          "an approach disqualified before it is planned; DESIGNED 2026-11-26 (RL-403): stage 1 at J1 + J2, 5 K, study A (B conditional); stage 3 at J* and without journals, K₁, K₂ (RL-438)",
+         "scientometric and career attributes of authors in journal-shaped vs other communities (owner 2026-11-29; RL-443; "
+         "after stage 3 or 4): whether submitting to certain journals carries a signal the model was not built to reconstruct "
+         "— e.g. career age, productivity, citation impact, organisation type, country, field of origin, at the level of "
+         "authors and author collectives (teams); from OpenAlex for authors whose OpenAlex ID we know, computed on RDS only "
+         "(author data stay on the cluster; API key from the environment)",
          "text check of idea-led (W1) vs people-led (0.65) communities (deferred until stages 1 and 2 are done, owner "
          "2026-11-24; RL-370): blind readers, topical / social coherence, classification, intrusion tests"]
 

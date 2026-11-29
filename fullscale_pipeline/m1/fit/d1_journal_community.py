@@ -16,6 +16,9 @@
 #       communities' article-membership profiles, i.e. columns of p normalised to sum 1); match quality = 1 − JS distance;
 #       journal effect = j_k(J) − j_l(J), J = k's leading journal; robust to weak matches (added after the first test, match
 #       quality 0.24–0.51): the largest j_l(J) over ALL communities l of the no-journal fit, and j_k(J) − that maximum.
+#   (e) people check (added 2026-11-29, owner: "what about author-related similarity"): among clear members, the rate of
+#       pairs sharing a person (approach 1: a common author; approach 2: a co-author tie) or an organisation between the
+#       journal's members and the others − the others among themselves; journal-label shuffle z as in (c).
 # Usage (from fullscale_pipeline/m1): PYTHONPATH=. python -m fit.d1_journal_community fit/results/stage1/d1_journal_community.json
 import os
 os.environ.setdefault("M1_ALIGNED", "0")
@@ -43,6 +46,27 @@ def _gram(f):
         Xm = sp.csr_matrix((np.ones(len(ca.tie_row)), (ca.tie_row, ca.tie_col)), shape=ca.shape)
         Xw = (Xm + Xm @ _WN).tocsr(); nw = np.sqrt(np.asarray(Xw.multiply(Xw).sum(1)).ravel())
         _G[key] = (Xw @ Xw.T).toarray() / np.maximum(np.outer(nw, nw), 1e-300)
+    return _G[key]
+
+
+def _people(f):
+    """Article × article: share a person (approach 1: a common author; approach 2: a co-author tie — the same pairs) and
+    share an organisation (approach 1: through their authors; approach 2: article×organisation). Dense booleans."""
+    from .aggregate import _rds_of
+    from .swap_link_measure import incidence
+    key = ("people", f["job"]["approach"])
+    if key not in _G:
+        rds = {r.name: r for r in _rds_of(f["job"])}; n = rds["child_article"].shape[0]
+        if f["job"]["approach"] == 1:
+            Ea = incidence(rds["author_article"], n); A2 = rds["author_affiliation"]
+            Eo = sp.csr_matrix((Ea @ sp.csr_matrix((np.ones(len(A2.tie_row)), (A2.tie_row, A2.tie_col)), shape=A2.shape)) > 0, dtype=float)
+            Sp = (Ea @ Ea.T).toarray() > 0
+        else:
+            Eo = incidence(rds["article_affiliation"], n); T = incidence(rds["article_article"], n)
+            Sp = (T + T.T).toarray() > 0
+        So = (Eo @ Eo.T).toarray() > 0
+        np.fill_diagonal(Sp, False); np.fill_diagonal(So, False)
+        _G[key] = {"person": Sp, "organisation": So}
     return _G[key]
 
 
@@ -111,6 +135,24 @@ def one(task):
             r.update({"content_sim_J_others": float(sjo), "content_sim_others": float(soo), "content_gap": float(g),
                       "content_gap_null_mean": float(null.mean()), "content_gap_z": float((g - null.mean()) / max(null.std(), 1e-12)),
                       "content_gap_p_lower": float((1 + (null <= g).sum()) / (1 + N_SH))})
+        # (e) people check (owner 2026-11-29: "what about author-related similarity"): among clear members, the rate of
+        #     pairs sharing a person / an organisation between the journal's members and the others, against the others
+        #     among themselves; yardstick: the journal label reassigned at random among the clear members (999 times)
+        if len(mj) >= 2 and len(mo) >= 3:
+            for name, Sx in _people(f).items():
+                Sg = Sx[np.ix_(arts, arts)].astype(float)
+                def pg(jset, oset, Sg=Sg):
+                    m = len(oset); Soo = Sg[np.ix_(oset, oset)]
+                    return Sg[np.ix_(jset, oset)].mean() - Soo.sum() / (m * (m - 1)), Sg[np.ix_(jset, oset)].mean(), Soo.sum() / (m * (m - 1))
+                g, rjo, roo = pg(mj, mo); mjj = len(mj)
+                rjj = Sg[np.ix_(mj, mj)].sum() / (mjj * (mjj - 1))
+                null = []
+                for _ in range(N_SH):
+                    perm = rng.permutation(mem); null.append(pg(perm[:len(mj)], perm[len(mj):])[0])
+                null = np.array(null)
+                r.update({f"{name}_rate_J_others": float(rjo), f"{name}_rate_others": float(roo), f"{name}_rate_J_J": float(rjj),
+                          f"{name}_gap": float(g), f"{name}_gap_z": float((g - null.mean()) / max(null.std(), 1e-12)),
+                          f"{name}_gap_p_lower": float((1 + (null <= g).sum()) / (1 + N_SH))})
         l = match[k]
         r.update({"matched_quality": float(1 - cost[k, l]), "j_matched_same_journal": float(S0[Jl, l]),
                   "journal_effect": float(jk[k] - S0[Jl, l]),
@@ -141,7 +183,8 @@ def main(dst):
         summ[(r["approach"], r["K"], r["arm"], r["class"])]["_"].append(r)
     keys = ("j_k", "lift", "member_share_from_J_0.5", "J_articles_share_ge_0.5", "capture_mass", "content_gap",
             "content_gap_z", "matched_quality", "journal_effect", "j_matched_same_journal", "j_max_no_journal_same_journal",
-            "journal_effect_vs_max")
+            "journal_effect_vs_max", "person_rate_J_others", "person_rate_others", "person_rate_J_J", "person_gap_z",
+            "organisation_rate_J_others", "organisation_rate_others", "organisation_rate_J_J", "organisation_gap_z")
     out = {"per_community": rows, "summary": {}}
     for (ap_, K, arm, c), d in sorted(summ.items()):
         rs = d["_"]
@@ -151,6 +194,8 @@ def main(dst):
             e[k] = [float(v.mean()), float(v.min()), float(v.max())] if len(v) else None
         e["content_gap_p_lower_below_0.05"] = int(sum(1 for x in rs if x.get("content_gap_p_lower", 1) < 0.05))
         e["content_checked"] = int(sum(1 for x in rs if "content_gap" in x))
+        for nm in ("person", "organisation"):
+            e[f"{nm}_gap_p_lower_below_0.05"] = int(sum(1 for x in rs if x.get(f"{nm}_gap_p_lower", 1) < 0.05))
         out["summary"][f"A{ap_} K{K} {arm} {c}"] = e
     json.dump(out, open(dst, "w"), indent=1)
     f = lambda v: "—" if v is None else f"{v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]"

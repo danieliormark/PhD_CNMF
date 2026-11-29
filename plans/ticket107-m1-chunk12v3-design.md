@@ -2980,3 +2980,8 @@ the arms share starts. RL-439.]*
 from stage 2 on"): from stage 2 on, every between-arm comparison of memberships uses only pairs of fits with different
 seeds, and the permutation null swaps arm labels within seed pairs, whether or not the arms share starts. Held-out
 comparisons stay paired by hold-out group. RL-440.]*
+
+*[2026-11-29, **later-stage check proposed by the owner — recorded, not designed**: compare scientometric and career
+attributes of authors and author collectives in journal-shaped vs other communities, after stage 3 or 4 (owner: "Perhaps,
+submitting papers to certain journals still carries some signal, yet the one our model was not purposed to
+reconstruct"). Listed under NOT YET DESIGNED in the staged plan. RL-443.]*

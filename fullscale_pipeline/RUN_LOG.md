@@ -5708,3 +5708,14 @@ same journal. Journal-shaped communities (J2 at K 20: 5 in approach 1, 2 in appr
 J2 at 0.65 everywhere): content gap z −2.0 to −4.9 on average (p < 0.05 in most), against −0.0 to −1.1 for ordinary
 communities; j_k exceeds the no-journal maximum for the same journal by +0.11 to +0.29 (no-journal maximum 0.09–0.15).
 Reading given to the owner; no decision.
+
+### RL-443 — 2026-11-29 — Journal-shaped communities: people check; owner's later-stage proposal recorded
+Owner asked "what about author-related similarity in journal based and not-journal based communities?". Added (e) to
+`fit/d1_journal_community.py` (re-run, same JSON): among a community's clear members (share ≥ 0.5), the rate of article
+pairs sharing a person (approach 1 a common author, approach 2 a co-author tie) or an organisation between the leading
+journal's members and the others, against the others among themselves; journal-label shuffle z. Journal-shaped, binary
+journals, main weighting, approach 1 K 20 (5 communities): person 0.0002 vs 0.0020 (z −2.9, p < 0.05 in 4/5),
+organisation 0.0036 vs 0.0106 (z −3.8, 5/5); journal members among themselves 0.0025 / 0.0066. Approach 2 K 20 (2):
+z −0.7 / −0.8. At semantic share 0.65: z −1.7 to −4.5. Ordinary communities: z −0.1 to −1.1. Owner's proposal (career
+and scientometric attributes of authors in journal-shaped vs other communities, after stage 3 or 4) recorded in the
+design doc and the staged plan (NOT YET DESIGNED).
