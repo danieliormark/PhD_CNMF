@@ -103,7 +103,7 @@ NOT YET DESIGNED:
   • scientometric and career attributes of authors in journal-shaped vs other communities (owner 2026-11-29; RL-443; after stage 3 or 4): whether submitting to certain journals carries a signal the model was not built to reconstruct — e.g. career age, productivity, citation impact, organisation type, country, field of origin, at the level of authors and author collectives (teams); from OpenAlex for authors whose OpenAlex ID we know, computed on RDS only (author data stay on the cluster; API key from the environment)
   • text check of idea-led (W1) vs people-led (0.65) communities (deferred until stages 1 and 2 are done, owner 2026-11-24; RL-370): blind readers, topical / social coherence, classification, intrusion tests
 
-Fits that always run: build 17, stage 0 2,360, λ calibration 1,580, stage 1 4,500, stage 2 3,150, stage 3 700, stage 4 20; total 12,327
+Fits that always run: build 17, stage 0 2,360, λ calibration 1,580, stage 1 4,500, stage 2 2,900, stage 3 700, stage 4 20; total 12,077
 Conditional fits: stage 0: K = 32 if a band reaches 20 200; stage 0: graded swap at each further candidate K if the curve is ambiguous (per K) 160; stage 0: floor pass (grid deferred; option a) 3,000; λ calibration: floor recalibration, S3, O3, interaction test (sized after stage 0) 3,000; λ calibration: graded swap for the floor, if kept 80; stage 4: optional graded swap 80; all conditions 6,520
-Range at S = 10: 12,327 to 18,847 (floor pass option c instead of a: +4,200)
-Scaling with S (fits ∝ S): S=10: 12,327–18,847, S=15: 18,490–28,270, S=20: 24,654–37,694
+Range at S = 10: 12,077 to 18,597 (floor pass option c instead of a: +4,200)
+Scaling with S (fits ∝ S): S=10: 12,077–18,597, S=15: 18,115–27,895, S=20: 24,154–37,194
