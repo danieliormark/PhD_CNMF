@@ -5762,3 +5762,25 @@ K 20 (D1-M4: 1.00). Run after stage 2 and its post-processing: `PYTHONPATH=. pyt
 ### RL-448 — 2026-11-29 — Stage-2 band reading B1 decided (owner: "I agree with B1")
 `fit/stage2_analysis.py` already uses B1 as the primary reading (B2 reported). Next: run it once stage 2 and
 m1_stage2_post have finished.
+
+### RL-449 — 2026-11-30 — Idea coherence of the stage-1 arms read (reading only; no decision)
+Owner: "Please proceed with the idea coherence report". Job `fit/slurm/d1_extra_idea.sh` (submitted by the owner,
+finished 2026-11-30 11:47) → `fit/results/stage1/d1_idea_coherence.json`: 4,500 of 4,500 fits, 0 errors. Readings
+(RL-429): reference = Pearson over all article pairs of co-membership Σ_k p_ik p_jk with the W-aware cosine of the two
+articles' child-hyperedge sets (FINDINGS §33); size-partialled Spearman of the membership-vector cosine with the W-aware
+cosine (both articles' log child-hyperedge counts partialled, RL-421); excess = mean co-membership of pairs sharing ≥ 1
+child hyperedge − all-pairs mean. Differences paired by hold-out group (mean over 5 seeds), mean ± SE over 10 groups, as %
+of the reference arm and in its seed SD. **Binary journals − no journals** (K 5 / 8 / 13): reference approach 1 −1 / +1 /
+−1 %, approach 2 0 / +4 / 0 % (≤ 0.7 seed SD); size-partialled Spearman approach 1 +14 / −2 / −1 %, approach 2 +22 / +27 /
++24 % (1.6–4.1 seed SD); excess approach 1 −10 / −8 / −14 %, approach 2 −11 / −5 / −22 % (0.8–2.4 seed SD). K 20: every
+reading lower (reference −16 % approach 1, 4.5 seed SD; −7 % approach 2; excess −46 / −44 %). All-pairs mean cosine of
+membership vectors rises with binary journals (approach 2 K 13 0.118 → 0.137). idf journals (J4) between none and
+binary (K 20 excess −27 / −25 %). **Damping − binary journals:** reference +3 to +10 % at K 5–13, +23 / +20 % at K 20
+(back to the no-journal level); excess +10 to +40 %, +80 / +99 % at K 20; size-partialled Spearman −3 to −9 %.
+**Semantic share 0.65:** no journals − main weighting, reference approach 1 −8 to −13 %, approach 2 −24 to −45 %; binary −
+no journals at 0.65, reference approach 1 −22 to −55 %, approach 2 −2 to −63 %; excess at 0.65 with binary journals turns
+negative at approach 2 K 13 / 20 (pairs sharing a child hyperedge grouped less than an average pair). Reading (proposed,
+not tested): binary journals add grouping of articles of one journal that follows graded, broad content overlap and
+dilutes grouping by exactly shared child hyperedges; at K ≥ 20 and at 0.65 they displace idea grouping. Consistent with
+D1 (no reading changes the decision; idea coherence is reported only) and with the owner's contingency for K ≥ 20
+(RL-444). Not run (offered): excess by band of W-aware content overlap, to test the reading.
