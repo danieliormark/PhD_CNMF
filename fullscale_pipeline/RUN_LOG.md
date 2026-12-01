@@ -5839,3 +5839,14 @@ article mass), 64 % of the journal's 184 articles with membership ≥ 0.3; gener
 12: small (3.7–6.0 % of article mass), 63–83 % of the journal's articles < 0.1 (a subset of the journal's articles).
 Reading: the owner's contingency (RL-444, K in the zone with frequent journal-shaped communities) is not triggered at
 any candidate K.
+
+### RL-455 — 2026-12-01 — Stage-2 part 4 (idea coherence at the candidate K) reported
+Owner: "yes, proceed with part 4". J* at each candidate K's r*, 10 groups × 5 seeds (`stage2_analysis` (f); table
+`fit/stage2_idea_table.py` → `fit/results/stage2/stage2_idea_table.json`; paired by group against the band's lowest K, 5).
+Reference reading (Pearson co-membership × W-aware overlap): flat — approach 1 0.158–0.177 (−7 to +4 % of K 5),
+approach 2 0.131–0.148 (−4 to +9 %). Size-partialled Spearman: highest at K 5 — approach 1 −17 to −27 % at K 6–8, −4 % at
+K 13; approach 2 −21 to −35 % at K 6–13 (15–19 SE). Absolute excess falls with K (all-pairs co-membership 0.21 → 0.09–0.10);
+relative excess (÷ all-pairs mean) rises: approach 1 +7 to +35 %, approach 2 +12 to +36 %. Across K the readings mix K
+with r* (0.3–1.0; the word-similarity term flattens memberships, RL-364). Reading: idea coherence singles out no K in
+the band; K 5 is highest on the size-partialled reading in both approaches; approach 1 above approach 2 on every reading
+(for part 5).
