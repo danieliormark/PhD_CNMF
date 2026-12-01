@@ -5850,3 +5850,16 @@ relative excess (÷ all-pairs mean) rises: approach 1 +7 to +35 %, approach 2 +1
 with r* (0.3–1.0; the word-similarity term flattens memberships, RL-364). Reading: idea coherence singles out no K in
 the band; K 5 is highest on the size-partialled reading in both approaches; approach 1 above approach 2 on every reading
 (for part 5).
+
+### RL-456 — 2026-12-01 — Stage-2 part 5: approach 1 vs approach 2 preview (reading only, not 3a)
+Owner: "yes, proceed with part 5". `fit/stage2_approach_preview.py` → `fit/results/stage2/stage2_approach_preview.json`.
+Gate: both approaches pass every check at every K (part 2). Semantic held-out existence gain (semantic-equal within-class
+AP − degree-only reference; reference identical per group in both approaches — shared hold-out cells confirmed),
+Δ = approach 2 − approach 1, 10 groups, 95 % t-interval, δ = 10 % of approach 1's gain (D1-M1 convention; 3a's δ not
+fixed): K 3 −0.0013 [−0.0024, −0.0003] inconclusive; K 5 −0.0012 equivalent; K 6 −0.0018 inconclusive; K 7 −0.0006
+equivalent; K 8 −0.0029 [−0.0049, −0.0010] inconclusive (δ 0.0030); K 13 −0.0007 equivalent; K 20 −0.0016, K 32
+−0.0007 inconclusive. Approach 1 marginally ahead at every K (2–10 % of a gain of ≈ 0.03; approach 2 higher in 1–5 of 10
+groups), never by δ. Semantic value: approach 1 ahead at K 6, 8, 20, 32 (−0.004 to −0.009). Reading: no superiority
+evident on 3a's primary measure; idea coherence (part 4) higher in approach 1, expected from approach 2's larger social
+pull (L2.5 Part 1). Both approaches go forward to the K choice and 3a. Cross-fits for 3a: none if K₁ ∈ {5–8, 13}
+(approach 2 has every such K); if K₂ ∈ {9–12}, approach 1 needs fits there (50 at an interpolated r*, or 250 with rule C).
