@@ -3009,3 +3009,9 @@ stage 1 fitted the coarse K at r* only; B2 reported beside it.]*
 *[2026-11-29, **stage-2 band reading B1 — DECIDED** (owner: "I agree with B1"): in the stage-2 K protocol every K is judged
 at its own r* (coarse K from stage 1 at r*, new K at their rule-C r*); B2 (best existence over r) is reported beside it.
 RL-448.]*
+
+*[2026-12-01, **K choice within the stage-2 band — owner's rule and K 4** (owner: "the most parsimonious model in this case
+with fewer communities should be selected if it is not worse"; before concluding: "shall we inspect which checks from stage
+1 or from other stages we may consider applying"; then "plese prepare the code for calibrating and fitting at k=4"). K 4 was
+never fitted, so the smallest K in the band is 4 or 5; K 4 is calibrated and fitted as a stage-2 new K (option A design,
+own stage `stage2_K4`, 500 fits) and the K protocol re-run over all K. K₁, K₂ not yet recorded. RL-458.]*

@@ -5878,3 +5878,20 @@ large themes persist (75–80 % of their mass from one K-5 community; reproducib
 reproducibility 0.44–0.62 (chance 0.13–0.24). K 13: the 5 largest persist (0.53–0.74); the 8 smallest (sizes 0.03–0.07)
 are mixtures with reproducibility 0.23–0.47 (chance 0.11–0.21), 3–4 per approach within 0.2 of chance, characteristic
 child hyperedges partly generic.
+
+### RL-458 — 2026-12-01 — K 4 (band edge below K 5): jobs and code prepared, not submitted
+Owner's choice rule within the band (owner: "the most parsimonious model in this case with fewer communities should be
+selected if it is not worse"); before concluding on K 5 the owner asked which unapplied checks could matter. Found: K 4
+was never fitted (coarse grid 3, 5, 8, 13, 20; stage 2 filled only integers inside stage 1's bands, K 3 outside), so the
+smallest K in the band is 4 or 5. Owner: "plese prepare the code for calibrating and fitting at k=4". Built:
+`fit/plan.py stage2_K4` → `fit/slurm/jobs_stage2_K4.jsonl` (500 fits: both approaches × r 0 / 0.3 / 0.45 / 0.6 / 1.0 × 10
+groups × 5 seeds; J* = binary journals; λ_child = r × basis interpolated on log K between the measured K 3 and K 5 bases —
+approach 1 2342.68, approach 2 2153.75; every other setting identical to stage 2's jobs, checked key by key);
+`fit/slurm/stage2_K4.sh` chains fits (63 tasks × 8) → alignment + aggregation → `stage2_K4_analysis.sh`
+(`fit.stage2_analysis --extra-stage stage2_K4 --journal` → `fit/results/stage2/stage2_analysis_K4.{json,log}`: rule C at
+K 4, the K protocol over every K including K 4, journal check and idea coherence at the candidates). The rule-C fits ARE
+the K-4 fits (no second fitting round). `stage2_analysis.py`: `--extra-stage`; `measured_basis` reads the job list instead
+of globbing RDS (re-read of approach 1 K 6 reproduces the recorded basis exactly, 2187.3416, 5 fits). Rough cost ≈ 150
+CPU-hours (stage 2's K 6–12 averaged ≈ 0.35 CPU-h per fit; K 4 fits are smaller). Not submitted: owner runs
+`bash fit/slurm/stage2_K4.sh`. Other unapplied checks listed to the owner (mono-domain counts — veto from stage 2 still
+open since RL-300; sufficient members / member-mass; membership readings; text check; neighbouring-K check), not decided.

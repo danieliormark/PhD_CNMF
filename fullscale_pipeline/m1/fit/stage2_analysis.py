@@ -24,6 +24,9 @@
 #       J* at the candidate's r, per fit, mean ± SE over hold-out groups (mean over seeds), with --journal.
 # Usage (from fullscale_pipeline/m1, PYTHONPATH=.):
 #   python -m fit.stage2_analysis --out fit/results/stage2/stage2_analysis.json [--journal]
+#   with K 4 (owner 2026-12-01; fit/slurm/stage2_K4.sh): ... --extra-stage stage2_K4 --out fit/results/stage2/stage2_analysis_K4.json
+#   (g) K 4 (owner 2026-12-01): the band edge below K 5 — K 4 at its rule-C r* joins the K curve; the K protocol is re-run
+#       over all K. If K 4 becomes the best K and the band then reaches K 3, the decided edge rule (add K 2) is flagged.
 #   test (no stage-2 data): python -m fit.stage2_analysis --test-lambda-cal --out /tmp/x.json
 import os
 os.environ.setdefault("M1_ALIGNED", "1")
@@ -82,11 +85,9 @@ def measured_basis(stage_dir, approach, K, build_path):
     W = sp.load_npz(build.path + "W_child_child.npz").tocsr(); W.eliminate_zeros()
     d = np.asarray(W.sum(1)).ravel(); coo = W.tocoo(); v = coo.data / d[coo.row]; N = int((d > 0).sum())
     xs = []
-    for sd in glob.glob(os.path.join(stage_dir, "*", "spec.json")):
-        j = json.load(open(sd))["job"]
+    for j, dd in _jobs_of(stage_dir):
         if j["approach"] != approach or j["K"] != K or j["group"] != 0 or float((j.get("arm") or {}).get("r", -1)) != 0.0:
             continue
-        dd = os.path.dirname(sd)
         if not os.path.exists(dd + "/result.json"):
             continue
         res = json.load(open(dd + "/result.json"))
@@ -227,7 +228,8 @@ def run(stage2_aggs, stage2_dirs, stage1_agg, plan_K, journal=False, test=False)
             out["basis_check"] = {}
             for K in new:
                 from . import data as D
-                m = measured_basis(stage2_dirs[0], a, K, D.BUILD) if stage2_dirs else None
+                sd_K = next((sd for sd in stage2_dirs if any(j["approach"] == a and j["K"] == K for j, _ in _jobs_of(sd))), None)
+                m = measured_basis(sd_K, a, K, D.BUILD) if sd_K else None
                 interp = PL.basis_at("A", a, K)
                 out["basis_check"][str(K)] = {"interpolated": interp, "measured": m and m["basis"], "n": m and m["n"],
                                               "ratio": (m["basis"] / interp) if m else None,
@@ -271,6 +273,8 @@ def main():
     ap.add_argument("--test-lambda-cal", action="store_true",
                     help="no stage-2 data: apply rule C to stage 0 pass 3 + λ calibration at the coarse K (must reproduce the "
                          "decided r*) and the K protocol to stage 1's J* cells")
+    ap.add_argument("--extra-stage", action="append", default=[],
+                    help="further stage-2 stage directories whose K join the new K (e.g. stage2_K4, owner 2026-12-01)")
     a = ap.parse_args()
     if a.test_lambda_cal:
         aggs = [os.path.join(ROOT, "stage0_pass3", "_aggregate_aligned.json"), os.path.join(ROOT, "lambda_cal", "_aggregate_aligned.json")]
@@ -288,7 +292,13 @@ def main():
     else:
         aggs = [os.path.join(ROOT, "stage2", "_aggregate_aligned.json")]
         dirs = [os.path.join(ROOT, "stage2")]
-        rep = run(aggs, dirs, os.path.join(ROOT, "stage1", "_aggregate_aligned.json"), PL.stage2_new_K("A"), journal=a.journal)
+        plan_K = PL.stage2_new_K("A")
+        for st in a.extra_stage:                     # e.g. stage2_K4: its K join the new K (rule C at each), same J*
+            sd = os.path.join(ROOT, st); aggs.append(os.path.join(sd, "_aggregate_aligned.json")); dirs.append(sd)
+            for j, _ in _jobs_of(sd):
+                if j["K"] not in plan_K[j["approach"]]["new_K"]:
+                    plan_K[j["approach"]]["new_K"] = sorted(plan_K[j["approach"]]["new_K"] + [j["K"]])
+        rep = run(aggs, dirs, os.path.join(ROOT, "stage1", "_aggregate_aligned.json"), plan_K, journal=a.journal)
         print_report(rep)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(rep, open(a.out, "w"), indent=1, default=lambda x: x.tolist() if isinstance(x, np.ndarray) else str(x))

@@ -541,6 +541,35 @@ def stage2(study="A"):
     return out
 
 
+STAGE2_K4 = (4,)
+
+
+def stage2_K4(study="A"):
+    """Stage 2, band edge below K 5 (owner 2026-12-01: "plese prepare the code for calibrating and fitting at k=4"): K 4 was
+    never fitted (coarse grid 3, 5, 8, …; stage 2 filled only integers inside stage 1's bands, and K 3 lies outside them),
+    so under the owner's parsimony rule (smallest K not worse) the smallest K in the band is 4 or 5. Same design as the
+    stage-2 new K (option A, RL-445): r grid STAGE2_R, λ_child = r × basis_at(K) (interpolated on log K between the measured
+    K 3 and K 5 bases; exact basis from the K-4 r = 0 fits), 10 hold-out groups × 5 seeds, settings as stage 1. The fits at
+    the r* that rule C picks are the K-4 fits (no second fitting round). Own stage directory, so stage 2's list is unchanged."""
+    stage = "stage2_K4" if study == "A" else "B_stage2_K4"
+    js = stage2_new_K(study); out = []
+    for a in (1, 2):
+        for K in STAGE2_K4:
+            bas = basis_at(study, a, K)
+            for r in STAGE2_R:
+                terms = {"lambda_child": r * bas, "w_form": "contrast"} if r > 0 else {}
+                arm = dict(STAGE1_ARMS[js[a]["J_star"]], r=r, j=js[a]["J_star"], basis=round(bas, 4), basis_source="interpolated")
+                for g in range(10):
+                    for s_ in range(1, 6):
+                        j = dict(job(stage, a, g, K, 1, s_, FRACTION[1], dtype="float32", terms=terms, arm=arm, max_epochs=8000),
+                                 social_link_start="diagonal", offdiag_level=0.1, offdiag_semantic=True, lambda_from_r=True)
+                        if study == "B":
+                            j["build"] = BUILD_B
+                        out.append(j)
+    out.sort(key=lambda j: (j["K"], j["approach"], j["arm"]["r"], j["group"], j["seed"]))
+    return out
+
+
 def rehearsal():
     """CSF3 rehearsal (owner 2026-11-10): 16 tiny real-data fits (K = 3; stopping tolerance 1.0 so every fit stops at
     epoch 21 and counts as converged, letting the aggregation run every check) — approach 1, hold-out groups 0 and 1,
@@ -553,10 +582,10 @@ def rehearsal():
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("which", choices=("checkpoint3", "stage0_pass1", "rehearsal", "kl_fraction_extension", "timing_terms", "stage0_extension", "stage0_pass2", "w_form_test", "binary_test", "swap_bare", "stage0_pass2_kl_r1", "stage0_pass2_se_r01", "swap_followup", "start_test", "damping_test", "start_test2", "B_stage0_pass1", "stage0_pass3", "B_stage0_pass3", "stage0_pass3_K3", "B_repeats", "B_stage0_pass3_full", "lambda_cal", "weight_check", "weight_curve", "cc_test", "w4_swap", "stage1", "stage2"))
+    ap = argparse.ArgumentParser(); ap.add_argument("which", choices=("checkpoint3", "stage0_pass1", "rehearsal", "kl_fraction_extension", "timing_terms", "stage0_extension", "stage0_pass2", "w_form_test", "binary_test", "swap_bare", "stage0_pass2_kl_r1", "stage0_pass2_se_r01", "swap_followup", "start_test", "damping_test", "start_test2", "B_stage0_pass1", "stage0_pass3", "B_stage0_pass3", "stage0_pass3_K3", "B_repeats", "B_stage0_pass3_full", "lambda_cal", "weight_check", "weight_curve", "cc_test", "w4_swap", "stage1", "stage2", "stage2_K4"))
     ap.add_argument("--seeds", type=int, default=10)
     a = ap.parse_args()
-    jobs = {"checkpoint3": checkpoint3, "rehearsal": rehearsal, "kl_fraction_extension": kl_fraction_extension, "timing_terms": timing_terms, "stage0_extension": stage0_extension, "stage0_pass2": stage0_pass2, "w_form_test": w_form_test, "binary_test": binary_test, "swap_bare": swap_bare, "stage0_pass2_kl_r1": stage0_pass2_kl_r1, "stage0_pass2_se_r01": stage0_pass2_se_r01, "swap_followup": swap_followup, "start_test": start_test, "damping_test": damping_test, "start_test2": start_test2, "B_stage0_pass1": B_stage0_pass1, "stage0_pass3": lambda: stage0_pass3("A"), "B_stage0_pass3": lambda: stage0_pass3("B"), "stage0_pass3_K3": lambda: stage0_pass3("A", Ks=(3,)), "B_repeats": B_repeats, "B_stage0_pass3_full": lambda: stage0_pass3("B", Ks=(3,) + PASS3_K), "lambda_cal": lambda: lambda_cal("A"), "weight_check": weight_check, "weight_curve": weight_curve, "cc_test": cc_test, "w4_swap": w4_swap, "stage1": lambda: stage1("A"), "stage2": lambda: stage2("A")}.get(a.which, lambda: stage0_pass1(a.seeds))()
+    jobs = {"checkpoint3": checkpoint3, "rehearsal": rehearsal, "kl_fraction_extension": kl_fraction_extension, "timing_terms": timing_terms, "stage0_extension": stage0_extension, "stage0_pass2": stage0_pass2, "w_form_test": w_form_test, "binary_test": binary_test, "swap_bare": swap_bare, "stage0_pass2_kl_r1": stage0_pass2_kl_r1, "stage0_pass2_se_r01": stage0_pass2_se_r01, "swap_followup": swap_followup, "start_test": start_test, "damping_test": damping_test, "start_test2": start_test2, "B_stage0_pass1": B_stage0_pass1, "stage0_pass3": lambda: stage0_pass3("A"), "B_stage0_pass3": lambda: stage0_pass3("B"), "stage0_pass3_K3": lambda: stage0_pass3("A", Ks=(3,)), "B_repeats": B_repeats, "B_stage0_pass3_full": lambda: stage0_pass3("B", Ks=(3,) + PASS3_K), "lambda_cal": lambda: lambda_cal("A"), "weight_check": weight_check, "weight_curve": weight_curve, "cc_test": cc_test, "w4_swap": w4_swap, "stage1": lambda: stage1("A"), "stage2": lambda: stage2("A"), "stage2_K4": lambda: stage2_K4("A")}.get(a.which, lambda: stage0_pass1(a.seeds))()
     for j in jobs:
         print(json.dumps(j, sort_keys=True))
     print(f"{len(jobs)} jobs", file=sys.stderr)
