@@ -5863,3 +5863,18 @@ groups), never by δ. Semantic value: approach 1 ahead at K 6, 8, 20, 32 (−0.0
 evident on 3a's primary measure; idea coherence (part 4) higher in approach 1, expected from approach 2's larger social
 pull (L2.5 Part 1). Both approaches go forward to the K choice and 3a. Cross-fits for 3a: none if K₁ ∈ {5–8, 13}
 (approach 2 has every such K); if K₂ ∈ {9–12}, approach 1 needs fits there (50 at an interpolated r*, or 250 with rule C).
+
+### RL-457 — 2026-12-01 — Stage-2 inspection material prepared (approach 1 K 5 / 8 / 13, approach 2 K 5 / 9 / 13)
+Owner: "yes, prepare the inspection material for those K". `fit/stage2_inspection.py` →
+`fit/results/stage2/inspection/inspection_approach{1,2}.md` + `inspection.json` (12 s; saved fits; titles and journal names
+only, authors and organisations as counts). Per K the lowest-loss seed of hold-out group 1; per community size (mean
+article membership), members per facet (≥ 0.3 / ≥ 0.5), reproducibility (best article-column cosine in the group's other
+4 seeds) with its chance level (articles shuffled), origin in the previous inspected K, leading journals, top 8
+articles, 12 characteristic child hyperedges. Summary: K 5 gives the same five themes in both approaches (BERT /
+transformer applications 0.29–0.30; LLM chatbots and tools 0.19–0.22; GPT models vs humans 0.17–0.19; ChatGPT users'
+perceptions 0.17–0.21; benchmarking recent LLMs 0.12–0.14), reproducibility 0.68–0.83 (chance 0.23–0.34). K 8 / 9: the
+large themes persist (75–80 % of their mass from one K-5 community; reproducibility 0.65–0.78); new smaller communities
+(mental-health chatbots, LLM vs human ratings, psycholinguistic norms / surprisal) are mixtures of 2–3 K-5 communities,
+reproducibility 0.44–0.62 (chance 0.13–0.24). K 13: the 5 largest persist (0.53–0.74); the 8 smallest (sizes 0.03–0.07)
+are mixtures with reproducibility 0.23–0.47 (chance 0.11–0.21), 3–4 per approach within 0.2 of chance, characteristic
+child hyperedges partly generic.
