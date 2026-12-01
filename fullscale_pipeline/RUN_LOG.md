@@ -5817,3 +5817,12 @@ No check fails at any K; no flag. Inside the bands existence differs by ≤ 1 SE
 approach 1 gains K 6, 7 and K 13 (cutoff now set by K 6's larger SE); approach 2 gains K 6, 7, 9–12. Noted from the
 design record: K₁ = approach 1's chosen K, K₂ = approach 2's (L2.5, 2026-11-02); 3a needs cross-fits where the other
 approach has no fits (approach 1 has none at K 9–12).
+
+### RL-453 — 2026-12-01 — Is K 6 the best? Existence differences paired by hold-out group (reading only)
+Owner: "so do I correctly understand that under both approaches K=6 is the best?". `fit/stage2_paired_K.py` →
+`fit/results/stage2/stage2_paired_K.json` (1 min). K 6 minus each K, paired by group, mean ± SE over 10 groups: approach 1
+K 5 +0.0004 ± 0.0007, K 7 +0.0011 ± 0.0008, K 8 +0.0001 ± 0.0010, K 13 +0.0020 ± 0.0015; outside: K 3 +0.0059 (7.2 SE),
+K 20 +0.0046 (3.0 SE), K 32 +0.0057 (4.0 SE). Approach 2 K 5 +0.0001, K 7 +0.0003, K 9 +0.0005, K 11 +0.0010 (≤ 0.8 SE),
+K 10 +0.0015 (1.6 SE), K 12 +0.0019 (1.8 SE), K 8 +0.0016 (2.5 SE), K 13 +0.0019 (2.2 SE); outside: K 3 (8.5 SE), K 20
+(3.6 SE), K 32 (5.2 SE). Reading: K 6 is the formal best in both approaches but is not distinguishable from K 5, 7, 8
+(approach 1) or K 5, 7, 9, 11 (approach 2); the K inside the bands differ by ≤ 2 % of existence.
