@@ -134,12 +134,16 @@ def choose_k(cells, value_guard=True):
     # reported (removed_by_value lists what rule b would remove) but removes no K; an optional "v1_fails" key acts as a
     # further veto when present
     vf = value_fails if value_guard else (lambda k: False)
+    # "mono_fails" (optional): mono-domain veto from stage 2 on (owner 2026-12-01: "I approve option a for the mono-domain
+    # veto"; RL-460); absent = no veto, so earlier callers are unchanged
     fails = lambda k, conv=True: (cells[k]["gate_fails"] or cells[k]["ghost_fails"] or cells[k]["alignment_fails"]
+                                  or cells[k].get("mono_fails", False)
                                   or cells[k].get("v1_fails", False) or vf(k) or (conv and cells[k]["convergence_fails"]))
     cand = [k for k in band if not fails(k)]
     owner = [k for k in band if fails(k) and not fails(k, conv=False)]       # excluded by non-convergence alone
     out = {"best": best, "cutoff": cut, "band": band, "removed_by_value": [k for k in band if value_fails(k)],
            "value_guard": value_guard, "removed_by_v1": [k for k in band if cells[k].get("v1_fails", False)],
+           "removed_by_mono": [k for k in band if cells[k].get("mono_fails", False)],
            "value_reference": vb, "value_se": vse, "candidates": cand, "convergence_only_to_owner": owner,
            "fallback": None, "no_K_qualifies": False, "above_band_status": None}
     if not cand:

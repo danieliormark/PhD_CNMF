@@ -5899,3 +5899,15 @@ open since RL-300; sufficient members / member-mass; membership readings; text c
 ### RL-459 — 2026-12-01 — K 4 SUBMITTED by the owner
 `bash fit/slurm/stage2_K4.sh`: fit array 25642946 (500 fits, 63 tasks), post-processing 25642947 (afterany), analysis
 25642948 (afterok) → `fit/results/stage2/stage2_analysis_K4.{json,log}`.
+
+### RL-460 — 2026-12-01 — Mono-domain veto from stage 2 on: DECIDED (option a), implemented, measured at the saved K
+Owner: "I approve option a for the mono-domain veto" (open since RL-300). Rule (2026-11-07): community mono-domain if
+presence < 0.1 in one domain and ≥ 0.5 in the other; a converged fit fails if it has ≥ 1 such community (aligned per-fit
+flags); a K fails by the ghost/alignment counting rule at fraction 0.2. Decided before the K-4 results are read (veto
+before the decision it can veto, 2026-11-06). Code: `stage2_analysis.mono_veto` (every K at its r*), `aggregate.choose_k`
+accepts an optional `mono_fails` (absent = no veto; other callers unchanged; `removed_by_mono` reported); an exclusion
+raises a flag to check the rule's exception (low domain's relations all at chance), which the per-fit flags do not
+evaluate. Picked up by the queued analysis job 25642948. Test: toy cells (veto removes the flagged K; no key → unchanged);
+saved fits, J* binary journals at r*, 50 fits each: approach 1 K 5 / 6 / 13 / 20 and approach 2 K 5 / 13 → 0 fits with a
+mono-domain community, no K fails. Reader check on the child×child ties-only arm (cc_test, first 200 fits): K 5 0 of 43
+fits, K 13 25 of 40 fits with ≥ 1 mono-domain community (matches RL-388's 0.6–0.7 per fit).

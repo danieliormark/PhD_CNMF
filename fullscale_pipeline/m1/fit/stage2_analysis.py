@@ -25,6 +25,8 @@
 # Usage (from fullscale_pipeline/m1, PYTHONPATH=.):
 #   python -m fit.stage2_analysis --out fit/results/stage2/stage2_analysis.json [--journal]
 #   with K 4 (owner 2026-12-01; fit/slurm/stage2_K4.sh): ... --extra-stage stage2_K4 --out fit/results/stage2/stage2_analysis_K4.json
+#   (h) mono-domain veto (owner 2026-12-01: "I approve option a for the mono-domain veto"; RL-460): every K at its r*,
+#       per-fit aligned flags, the ghost/alignment counting rule at fraction 0.2; acts in the K protocol (mono_veto).
 #   (g) K 4 (owner 2026-12-01): the band edge below K 5 — K 4 at its rule-C r* joins the K curve; the K protocol is re-run
 #       over all K. If K 4 becomes the best K and the band then reaches K 3, the decided edge rule (add K 2) is flagged.
 #   test (no stage-2 data): python -m fit.stage2_analysis --test-lambda-cal --out /tmp/x.json
@@ -152,6 +154,28 @@ def idea_at(dirs):
     return {"fits": len(rows), "groups": len(by_g), "summary": summ, "per_fit": rows}
 
 
+def mono_veto(stage_dirs, approach, K, arm_j, r, fraction=0.2):
+    """Mono-domain veto (owner 2026-12-01: "I approve option a for the mono-domain veto"; RL-460): a converged fit fails if
+    it has at least one mono-domain community (decided rule 2026-11-07: presence < 0.1 in one domain and ≥ 0.5 in the
+    other; aligned per-fit flags, measures.mono_flags); the K fails by the counting rule of the ghost and alignment vetoes
+    (aggregate.count: a group fails if > fraction of its evaluated seeds fail; K fails if > fraction of groups or of all
+    evaluated fits fail). The rule's exception (the low domain's relations all fitted only at chance) is not evaluated
+    in the per-fit flags; if the veto fires, it is checked before the K is excluded (flag)."""
+    from .aggregate import count, _aligned
+    byg = defaultdict(list); n_comm = []
+    for d in _matching_dirs(stage_dirs, approach, K, arm_j, r):
+        res = json.load(open(d + "/result.json")); job = json.load(open(d + "/spec.json"))["job"]
+        if not res["converged"]:
+            byg[job["group"]].append(None); continue
+        md = _aligned(d)["mono_flags"]["mono_domain"]
+        byg[job["group"]].append(len(md) > 0); n_comm.append(len(md))
+    groups = [{"mono_fails": v} for _, v in sorted(byg.items())]
+    c = count(groups, "mono_fails", fraction) if groups else None
+    return {"fits": len(n_comm), "fits_with_any": int(sum(x > 0 for x in n_comm)),
+            "mono_communities_per_fit": float(np.mean(n_comm)) if n_comm else None, "count": c,
+            "K_fails": bool(c["K_fails"]) if c else False}
+
+
 def journal_counts(stage_dirs, approach, K, arm_j, r):
     """Journal-shaped communities per fit (D1-M4 test on each fit's covered articles) for (approach, K, J*, r)."""
     from . import d1_extra as X
@@ -192,6 +216,12 @@ def run(stage2_aggs, stage2_dirs, stage1_agg, plan_K, journal=False, test=False)
                     **{c: k_fails(e, c) for c in CHECKS}}
         cellsK = {K: cell(e) for K, e in coarse.items()}
         cellsK.update({K: cell(byr[r][str(K)]) for K, r in r_star.items()})
+        mono = {}
+        if not test:          # mono-domain veto from stage 2 on (RL-460), every K at its r*
+            sdirs_all = stage2_dirs + [os.path.join(ROOT, "stage1")]
+            for K in cellsK:
+                mono[K] = mono_veto(sdirs_all, a, K, js, PL.R_STAR[a][K] if K in coarse else r_star[K])
+                cellsK[K]["mono_fails"] = mono[K]["K_fails"]
         sel = choose_k(cellsK, value_guard=False) if len(cellsK) >= 2 else None
         # B2 reading beside it: new K at their best existence over r (coarse K at r*, the only r fitted in stage 1)
         cellsB2 = dict(cellsK)
@@ -203,7 +233,7 @@ def run(stage2_aggs, stage2_dirs, stage1_agg, plan_K, journal=False, test=False)
         out = {"J_star": js, "new_K": new, "lambda_rule_per_new_K": lam, "r_star_new_K": r_star, "table_new_K": table,
                "K_curve": {str(K): {**c, "source": "stage 1" if K in coarse else "stage 2",
                                     "r": PL.R_STAR[a][K] if K in coarse else r_star.get(K)} for K, c in sorted(cellsK.items())},
-               "K_protocol_B1": sel, "K_protocol_B2_reported": selB2}
+               "K_protocol_B1": sel, "K_protocol_B2_reported": selB2, "mono_domain_veto": {str(K): v for K, v in sorted(mono.items())}}
         if sel:
             cand = sel["candidates"] or ([sel["fallback"]] if sel["fallback"] else [])
             flags = []
@@ -213,6 +243,9 @@ def run(stage2_aggs, stage2_dirs, stage1_agg, plan_K, journal=False, test=False)
                 top = max(r for r in byr if str(K) in byr[r])
                 if rr == top:
                     flags.append(f"K {K}: rule C chose the highest r fitted ({top}): highest-grid-value rule — extension fits put to the owner")
+            for K in sel.get("removed_by_mono", []):
+                flags.append(f"K {K}: excluded by the mono-domain veto — check the rule's exception (low domain's relations "
+                             "all fitted only at chance) before the exclusion stands")
             if cand and min(cand) == min(cellsK):
                 flags.append(f"candidates reach the lowest fitted K ({min(cellsK)})")
             out["candidates"] = [{"K": K, "r": PL.R_STAR[a][K] if K in coarse else r_star.get(K), "source": "stage 1" if K in coarse else "stage 2"}
@@ -258,6 +291,9 @@ def print_report(rep):
         s2 = o["K_protocol_B2_reported"]
         if s2:
             print(f"  B2 reported: band {s2['band']} candidates {s2['candidates']}")
+        for K, v in (o.get("mono_domain_veto") or {}).items():
+            print(f"  mono-domain K {K}: {v['fits_with_any']}/{v['fits']} fits with any, {v['mono_communities_per_fit']} per fit,"
+                  f" K fails {v['K_fails']}")
         for f in o.get("flags", []):
             print("  FLAG:", f)
         if o.get("basis_check"):

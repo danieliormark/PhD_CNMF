@@ -3015,3 +3015,8 @@ with fewer communities should be selected if it is not worse"; before concluding
 1 or from other stages we may consider applying"; then "plese prepare the code for calibrating and fitting at k=4"). K 4 was
 never fitted, so the smallest K in the band is 4 or 5; K 4 is calibrated and fitted as a stage-2 new K (option A design,
 own stage `stage2_K4`, 500 fits) and the K protocol re-run over all K. K₁, K₂ not yet recorded. RL-458.]*
+
+*[2026-12-01, **mono-domain veto from stage 2 on — DECIDED: option (a)** (owner: "I approve option a for the mono-domain
+veto"): the decided mono-domain rule (2026-11-07) acts as a veto on candidate K like the ghost and alignment vetoes (a fit
+fails with ≥ 1 mono-domain community; counting rule at fraction 0.2), from stage 2 on, decided before the K-4 results.
+Closes the open item of RL-300. RL-460.]*
