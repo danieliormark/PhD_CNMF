@@ -5826,3 +5826,16 @@ K 20 +0.0046 (3.0 SE), K 32 +0.0057 (4.0 SE). Approach 2 K 5 +0.0001, K 7 +0.000
 K 10 +0.0015 (1.6 SE), K 12 +0.0019 (1.8 SE), K 8 +0.0016 (2.5 SE), K 13 +0.0019 (2.2 SE); outside: K 3 (8.5 SE), K 20
 (3.6 SE), K 32 (5.2 SE). Reading: K 6 is the formal best in both approaches but is not distinguishable from K 5, 7, 8
 (approach 1) or K 5, 7, 9, 11 (approach 2); the K inside the bands differ by ≤ 2 % of existence.
+
+### RL-454 — 2026-12-01 — Stage-2 part 3 (journal check at the candidates) reported
+Owner: "yes, proceed with part 3". D1-M4 community test (p_k < 0.05 over 999 journal-label shuffles and j_k ≥ 0.25) on
+every fit of J* (binary journals) at each candidate K at r* (10 groups × 5 seeds): approach 1 K 5 / 6 / 7 / 8: 0 per fit,
+K 13: 0.04 (2 of 50 fits); approach 2 K 5–8, 10, 11, 13: 0; K 9: 0.02 (1 fit); K 12: 0.04 (2 fits). Stage 1 for
+reference: no journal matrix 0 at every K; binary journals K 20 1.00 (approach 1) / 0.52 (approach 2); D1-M4 "more than
+J1" needs Δ̄ ≥ 0.2. Detail (`fit/stage2_journal_detail.py` → `fit/results/stage2/stage2_journal_detail.json`): all five
+communities have j_k 0.254–0.269 (threshold 0.25; K 20 largest 0.533 / 0.352); journals Frontiers in Psychology (4) and
+Scientific Reports (1), the K-20 journals. Approach 1 K 13 (group 5, seeds 3 and 5, the same community): large (15.6 % of
+article mass), 64 % of the journal's 184 articles with membership ≥ 0.3; generic top child hyperedges. Approach 2 K 9 /
+12: small (3.7–6.0 % of article mass), 63–83 % of the journal's articles < 0.1 (a subset of the journal's articles).
+Reading: the owner's contingency (RL-444, K in the zone with frequent journal-shaped communities) is not triggered at
+any candidate K.

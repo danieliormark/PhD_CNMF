@@ -1,0 +1,133 @@
+{
+ "approach 1 K 13 r 0.3": [
+  {
+   "group": 5,
+   "seed": 5,
+   "k": 4,
+   "j_k": 0.2557338162033815,
+   "journal_nlm": "101550902",
+   "journal_articles": 184,
+   "size": 0.15553609019872375,
+   "share_ge_0.3": 0.6467391304347826,
+   "share_ge_0.5": 0.44021739130434784,
+   "share_lt_0.1": 0.1956521739130435,
+   "children_share_ge_0.5": 1480,
+   "top_children": [
+    "be/P/en",
+    "clear/C/en",
+    "bertagent/C/focal",
+    "health/C/en incumbent/C/en mental/M/en professional/C/en",
+    "dynamic/M/en masking/C/en pre_training/C/en",
+    "worry/C/en",
+    "absent/C/en",
+    "iemf/C/en",
+    "supersede/P/en",
+    "paligemma/C/focal"
+   ]
+  },
+  {
+   "group": 5,
+   "seed": 3,
+   "k": 4,
+   "j_k": 0.25428442734329537,
+   "journal_nlm": "101550902",
+   "journal_articles": 183,
+   "size": 0.15572493087763106,
+   "share_ge_0.3": 0.6338797814207651,
+   "share_ge_0.5": 0.4262295081967213,
+   "share_lt_0.1": 0.19672131147540983,
+   "children_share_ge_0.5": 1349,
+   "top_children": [
+    "be/P/en",
+    "clear/C/en",
+    "avhubert/C/focal",
+    "behavioral/C/en change/C/en intervention/C/en social/M/en",
+    "mitigation/C/en",
+    "gai/C/en tool/C/en use/P/en",
+    "llm/C/focal so_called/M/en",
+    "paligemma/C/focal",
+    "gpt_j/C/focal",
+    "avhubert/C/focal mcgurk/C/en response/C/en syllable/C/en"
+   ]
+  }
+ ],
+ "approach 2 K 9 r 0.6": [
+  {
+   "group": 9,
+   "seed": 4,
+   "k": 6,
+   "j_k": 0.26401036072342066,
+   "journal_nlm": "101563288",
+   "journal_articles": 145,
+   "size": 0.03699812563993748,
+   "share_ge_0.3": 0.15862068965517243,
+   "share_ge_0.5": 0.15172413793103448,
+   "share_lt_0.1": 0.8275862068965517,
+   "children_share_ge_0.5": 8706,
+   "top_children": [
+    "correlate/P/en",
+    "gemini/C/focal",
+    "generated/M/en llm/C/focal norm/C/en",
+    "gpt_3_5_turbo/C/focal",
+    "human/M/en participant/C/en",
+    "average/C/en",
+    "correlation/C/en",
+    "gpt_3_5/C/focal gpt_4/C/focal",
+    "human/M/en rating/C/en",
+    "gpt_4/C/focal response/C/en"
+   ]
+  }
+ ],
+ "approach 2 K 12 r 0.6": [
+  {
+   "group": 1,
+   "seed": 2,
+   "k": 7,
+   "j_k": 0.26884244579282257,
+   "journal_nlm": "101550902",
+   "journal_articles": 184,
+   "size": 0.04901866961241758,
+   "share_ge_0.3": 0.16304347826086957,
+   "share_ge_0.5": 0.15217391304347827,
+   "share_lt_0.1": 0.7989130434782609,
+   "children_share_ge_0.5": 5144,
+   "top_children": [
+    "seem/P/en",
+    "come/P/en",
+    "bring/P/en",
+    "constitute/P/en",
+    "assume/P/en",
+    "exploit/P/en",
+    "interesting/C/en",
+    "joke/C/en",
+    "convey/P/en",
+    "acquire/P/en"
+   ]
+  },
+  {
+   "group": 7,
+   "seed": 4,
+   "k": 7,
+   "j_k": 0.2601802675579959,
+   "journal_nlm": "101550902",
+   "journal_articles": 183,
+   "size": 0.05998100612877133,
+   "share_ge_0.3": 0.20218579234972678,
+   "share_ge_0.5": 0.13114754098360656,
+   "share_lt_0.1": 0.6338797814207651,
+   "children_share_ge_0.5": 4922,
+   "top_children": [
+    "shift/P/en",
+    "arise/P/en",
+    "constitute/P/en",
+    "llm/C/focal naive/M/en",
+    "unlikely/C/en",
+    "formulate/P/en",
+    "turn/C/en",
+    "chatgpt/C/focal release/C/en",
+    "view/C/en",
+    "bert/C/focal context_free/M/en embedding/C/en"
+   ]
+  }
+ ]
+}
