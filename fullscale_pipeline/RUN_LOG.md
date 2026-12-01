@@ -5895,3 +5895,7 @@ of globbing RDS (re-read of approach 1 K 6 reproduces the recorded basis exactly
 CPU-hours (stage 2's K 6–12 averaged ≈ 0.35 CPU-h per fit; K 4 fits are smaller). Not submitted: owner runs
 `bash fit/slurm/stage2_K4.sh`. Other unapplied checks listed to the owner (mono-domain counts — veto from stage 2 still
 open since RL-300; sufficient members / member-mass; membership readings; text check; neighbouring-K check), not decided.
+
+### RL-459 — 2026-12-01 — K 4 SUBMITTED by the owner
+`bash fit/slurm/stage2_K4.sh`: fit array 25642946 (500 fits, 63 tasks), post-processing 25642947 (afterany), analysis
+25642948 (afterok) → `fit/results/stage2/stage2_analysis_K4.{json,log}`.
