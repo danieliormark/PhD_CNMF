@@ -18,6 +18,10 @@
 #   (c) grid-end: K 32 best or in the band → the decided extension towards ~50 (flag); the band reaching K 3 → flag.
 #   (d) journal check for the owner's contingency (RL-444): at every candidate K, journal-shaped communities per fit of J*
 #       (D1-M4 test on each fit's covered articles, all 10 groups × 5 seeds), with --journal.
+#   (e) r-grid top (owner 2026-12-01: "I agree with points 1–3"): rule C choosing the highest r fitted at a new K → flag
+#       (the λ calibration's highest-grid-value rule); extension fits are put to the owner, never fitted automatically.
+#   (f) idea coherence at every candidate K (owner 2026-12-01; reading only): the RL-429 readings (d1_extra.idea_one) on
+#       J* at the candidate's r, per fit, mean ± SE over hold-out groups (mean over seeds), with --journal.
 # Usage (from fullscale_pipeline/m1, PYTHONPATH=.):
 #   python -m fit.stage2_analysis --out fit/results/stage2/stage2_analysis.json [--journal]
 #   test (no stage-2 data): python -m fit.stage2_analysis --test-lambda-cal --out /tmp/x.json
@@ -101,24 +105,64 @@ def measured_basis(stage_dir, approach, K, build_path):
     return {"n": len(x), "basis": float(x[:, 0].mean() / x[:, 1].mean())}
 
 
+def _jobs_of(sd):
+    """(job, dir) for a stage directory: from fit/slurm/jobs_<stage>.jsonl when it exists (dir = job_id; avoids reading
+    thousands of spec files on RDS), else from the spec files."""
+    from .run_fit import job_id
+    jl = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slurm", f"jobs_{os.path.basename(sd.rstrip('/'))}.jsonl")
+    if os.path.exists(jl):
+        return [(j, os.path.join(sd, job_id(j))) for j in map(json.loads, open(jl))]
+    return [(json.load(open(p))["job"], os.path.dirname(p)) for p in glob.glob(os.path.join(sd, "*", "spec.json"))]
+
+
+def _matching_dirs(stage_dirs, approach, K, arm_j, r):
+    out = []
+    for sd in stage_dirs:
+        for j, d in _jobs_of(sd):
+            arm = j.get("arm") or {}
+            if j["approach"] == approach and j["K"] == K and arm.get("j") == arm_j and abs(float(arm.get("r", -1)) - r) <= 1e-9:
+                if os.path.exists(d + "/result.json"):
+                    out.append(d)
+    return sorted(out)
+
+
+def idea_at(dirs):
+    """Idea-coherence readings (RL-429) per fit; summary mean ± SE over hold-out groups of the per-group seed means."""
+    from . import d1_extra as X
+    from .aggregate import load_fit, _rds_of
+    by_g = defaultdict(list)
+    for d in dirs:
+        f = load_fit(d)
+        if f["result"]["converged"]:
+            by_g[f["job"]["group"]].append(f)
+    rows = []
+    for g, fs in sorted(by_g.items()):
+        c = None
+        for f in fs:
+            rds = {rd.name: rd for rd in _rds_of(f["job"])}
+            c = c or X._content(rds)
+            rows.append({"group": g, "seed": f["job"]["seed"], **X.idea_one(f, rds, c)})
+    summ = {}
+    for k in X.IDEA_KEYS:
+        gm = np.array([np.mean([x[k] for x in rows if x["group"] == g]) for g in sorted(by_g)])
+        summ[k] = {"mean": float(gm.mean()), "se": float(gm.std(ddof=1) / math.sqrt(len(gm))) if len(gm) > 1 else None,
+                   "seed_sd": float(np.mean([np.std([x[k] for x in rows if x["group"] == g], ddof=1) for g in sorted(by_g)
+                                             if sum(x["group"] == g for x in rows) > 1]))}
+    return {"fits": len(rows), "groups": len(by_g), "summary": summ, "per_fit": rows}
+
+
 def journal_counts(stage_dirs, approach, K, arm_j, r):
     """Journal-shaped communities per fit (D1-M4 test on each fit's covered articles) for (approach, K, J*, r)."""
     from . import d1_extra as X
     from .aggregate import load_fit
     n = []
-    for sd in stage_dirs:
-        for p in glob.glob(os.path.join(sd, "*", "spec.json")):
-            j = json.load(open(p))["job"]; arm = j.get("arm") or {}
-            if j["approach"] != approach or j["K"] != K or arm.get("j") != arm_j or abs(float(arm.get("r", -1)) - r) > 1e-9:
-                continue
-            d = os.path.dirname(p)
-            if not os.path.exists(d + "/result.json"):
-                continue
-            f = load_fit(d)
-            if not f["result"]["converged"]:
-                continue
-            rng = np.random.default_rng([approach, K, j["group"], j["seed"], 107])
-            n.append(X.text_fit(f, rng, n_art=0, n_child=0)["journal_shaped"])
+    for d in _matching_dirs(stage_dirs, approach, K, arm_j, r):
+        f = load_fit(d)
+        if not f["result"]["converged"]:
+            continue
+        j = f["job"]
+        rng = np.random.default_rng([approach, K, j["group"], j["seed"], 107])
+        n.append(X.text_fit(f, rng, n_art=0, n_child=0)["journal_shaped"])
     return {"fits": len(n), "mean_per_fit": float(np.mean(n)) if n else None, "share_of_fits_with_any": float(np.mean([x > 0 for x in n])) if n else None}
 
 
@@ -164,6 +208,10 @@ def run(stage2_aggs, stage2_dirs, stage1_agg, plan_K, journal=False, test=False)
             flags = []
             if 32 in cand or sel["best"] == 32:
                 flags.append("K 32 is best or a candidate: the decided extension towards ~50 applies (owner before fitting)")
+            for K, rr in r_star.items():
+                top = max(r for r in byr if str(K) in byr[r])
+                if rr == top:
+                    flags.append(f"K {K}: rule C chose the highest r fitted ({top}): highest-grid-value rule — extension fits put to the owner")
             if cand and min(cand) == min(cellsK):
                 flags.append(f"candidates reach the lowest fitted K ({min(cellsK)})")
             out["candidates"] = [{"K": K, "r": PL.R_STAR[a][K] if K in coarse else r_star.get(K), "source": "stage 1" if K in coarse else "stage 2"}
@@ -172,7 +220,9 @@ def run(stage2_aggs, stage2_dirs, stage1_agg, plan_K, journal=False, test=False)
             out["next"] = ("inspection and the text check choose K₁, K₂ among the candidates (owner); then the re-checks at K₁, "
                            "K₂: loss re-check, and the D1 re-check with J1 and the second-best J* (idf journals) — free at a coarse K")
             if journal and not test:
-                out["journal_check"] = {str(c["K"]): journal_counts(stage2_dirs + [os.path.join(ROOT, "stage1")], a, c["K"], js, c["r"]) for c in out["candidates"]}
+                sdirs = stage2_dirs + [os.path.join(ROOT, "stage1")]
+                out["journal_check"] = {str(c["K"]): journal_counts(sdirs, a, c["K"], js, c["r"]) for c in out["candidates"]}
+                out["idea_coherence"] = {str(c["K"]): idea_at(_matching_dirs(sdirs, a, c["K"], js, c["r"])) for c in out["candidates"]}
         if not test:
             out["basis_check"] = {}
             for K in new:
@@ -210,6 +260,8 @@ def print_report(rep):
             print("  FLAG:", f)
         if o.get("basis_check"):
             print("  basis check:", {K: (round(v["ratio"], 4) if v["ratio"] else None) for K, v in o["basis_check"].items()})
+        for K, v in (o.get("idea_coherence") or {}).items():
+            print(f"  idea coherence K {K} ({v['fits']} fits):", {k: (round(x['mean'], 4), round(x['se'] or 0, 4)) for k, x in v["summary"].items()})
         if o.get("journal_check"):
             print("  journal-shaped per fit at the candidates:", o["journal_check"])
 

@@ -5792,3 +5792,15 @@ Median epochs 1,014–1,694 at K ≤ 12, 3,199–4,251 at K 32; median time per 
 m1_stage2_post 25495257 → `m1_fits/stage2/_aggregate.json` (30 Nov 23:09) and `_aggregate_aligned.json` (1 Dec 03:44).
 Gap found before the analysis is run: `fit/stage2_analysis.py` flags the K-grid ends but not r* at the top of a new K's r
 grid (the λ calibration's highest-grid-value rule); put to the owner. Stage-2 analysis not yet run.
+
+### RL-451 — 2026-12-01 — Stage-2 analysis run; part 1 (λ at each new K) reported
+Owner: "I agree with points 1–3, go ahead". `fit/stage2_analysis.py`: (e) flag when rule C picks the highest r fitted at a
+new K (highest-grid-value rule; extension fits to the owner); (f) idea coherence (RL-429 readings) at every candidate K;
+fit directories located from `fit/slurm/jobs_<stage>.jsonl` (job_id), not by reading every spec file. `--test-lambda-cal`
+still reproduces the decided r* and stage-1 bands. Run → `fit/results/stage2/stage2_analysis.{json,log}` (~35 min, login
+node). **No flag fired** (no r* at a grid top; K 32 not in a band; bands do not reach K 3). **Part 1 — rule C r*:**
+approach 1 K 6 0.3, K 7 0.45, K 32 1.0; approach 2 K 6 0.3, K 7 0.45, K 9–12 0.6, K 32 1.0. Basis check: measured ÷
+interpolated 0.992–1.017 (K 32 extrapolated: 0.994 / 0.992) → actual r* within 1.7 % of nominal. Existence differences
+across r inside each band < 1 SE (band = within one SE of the best r); r* set by the child×article held-out gain (peak and
+ties by 1 paired SE). Owner's question (approach 1 vs 2 now?) answered: the decision is comparison 3a at K₁, K₂;
+a preview at the K both approaches fitted proposed as report part 5.
