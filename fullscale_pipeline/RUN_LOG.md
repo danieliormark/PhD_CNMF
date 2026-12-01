@@ -5784,3 +5784,11 @@ not tested): binary journals add grouping of articles of one journal that follow
 dilutes grouping by exactly shared child hyperedges; at K ≥ 20 and at 0.65 they displace idea grouping. Consistent with
 D1 (no reading changes the decision; idea coherence is reported only) and with the owner's contingency for K ≥ 20
 (RL-444). Not run (offered): excess by band of W-aware content overlap, to test the reading.
+
+### RL-450 — 2026-12-01 — Stage 2 (study A) finished, post-processing done
+Array 25495256: 2,400 of 2,400 fits finished, 0 failed, 0 convergence failures, every cell 10 hold-out groups scored (48
+cells: approach 1 K 6, 7 × r 0 / 0.3 / 0.45 / 0.6 / 1, K 32 × r 0 / 1 / 1.5 / 2; approach 2 K 6, 7, 9–12 and K 32 likewise).
+Median epochs 1,014–1,694 at K ≤ 12, 3,199–4,251 at K 32; median time per fit 0.14–0.49 h at K ≤ 12, 2.6–3.7 h at K 32.
+m1_stage2_post 25495257 → `m1_fits/stage2/_aggregate.json` (30 Nov 23:09) and `_aggregate_aligned.json` (1 Dec 03:44).
+Gap found before the analysis is run: `fit/stage2_analysis.py` flags the K-grid ends but not r* at the top of a new K's r
+grid (the λ calibration's highest-grid-value rule); put to the owner. Stage-2 analysis not yet run.
