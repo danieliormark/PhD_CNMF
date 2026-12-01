@@ -5804,3 +5804,16 @@ interpolated 0.992–1.017 (K 32 extrapolated: 0.994 / 0.992) → actual r* with
 across r inside each band < 1 SE (band = within one SE of the best r); r* set by the child×article held-out gain (peak and
 ties by 1 paired SE). Owner's question (approach 1 vs 2 now?) answered: the decision is comparison 3a at K₁, K₂;
 a preview at the K both approaches fitted proposed as report part 5.
+
+### RL-452 — 2026-12-01 — Stage-2 part 2 (K curve and band) reported; part 5 (approach preview) added
+Owner: "I approve part 1 and part 5, proceed with part 2". Part 5 = approach 1 vs 2 preview (gate status, paired semantic
+held-out difference at the K both approaches fitted; 3a's classes for orientation only), after part 4, before the K
+choice. **Part 2 (B1; B2 identical):** approach 1 best K 6 (existence 0.0981 ± 0.0022), cutoff 0.0959, band = candidates
+[5, 6, 7, 8, 13] (K 13 0.0961, 0.1 SE above the cutoff; out: K 3 0.0922, K 20 0.0936, K 32 0.0924); approach 2 best K 6
+(0.0994 ± 0.0022), cutoff 0.0972, band = candidates [5–13] (K 13 / 12 0.0975; out: K 3 0.0938, K 20 0.0941, K 32 0.0935).
+No check fails at any K; no flag. Inside the bands existence differs by ≤ 1 SE (flat); value and stability fall with K
+(reported only, option b): approach 1 K 5 → 13 value 0.1050 → 0.0845, Track A (chance-adjusted) 0.572 → 0.353; approach 2
+0.1037 → 0.0855, 0.607 → 0.380; rule (a) would have removed approach 1 K 8, 13 and approach 2 K 8–13. Change from stage 1:
+approach 1 gains K 6, 7 and K 13 (cutoff now set by K 6's larger SE); approach 2 gains K 6, 7, 9–12. Noted from the
+design record: K₁ = approach 1's chosen K, K₂ = approach 2's (L2.5, 2026-11-02); 3a needs cross-fits where the other
+approach has no fits (approach 1 has none at K 9–12).
