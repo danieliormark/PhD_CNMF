@@ -260,7 +260,7 @@ def run(args):
     tasks = []
     for a in ([args.approach] if args.approach else (1, 2)):
         Ks = [K for K in B[a]["Ks"] if not args.K or K in args.K]
-        for g in (args.groups or range(1, 11)):
+        for g in (args.groups if args.groups is not None else range(10)):          # hold-out groups 0-9 (plan.py)
             tasks.append((a, g, Ks, B[a]["J"], B[a]["r"]))
     with Pool(args.workers) as p:
         rows = []
@@ -273,9 +273,33 @@ def run(args):
     print("wrote", args.out)
 
 
+def report(path):
+    """Markdown tables from the run's JSON: per approach and reading, the comparisons (mean ± SE over hold-out groups)."""
+    d = json.load(open(path)); S = d["summary"]
+    f = lambda x: "—" if x is None else f"{x['mean']:+.4f} ± {x['se']:.4f}"
+    lines = []
+    for a, sa in S.items():
+        for rd in READINGS:
+            lines.append(f"\n### {a}, {rd} text\n")
+            lines.append("| comparison | variant | increment | reverse | replicate | split increment | excess | articles |")
+            lines.append("|---|---|---|---|---|---|---|---|")
+            for v in VARIANTS:
+                for c, x in sa["readings"][rd][v]["comparisons"].items():
+                    lines.append(f"| {c} | {v} | {f(x['increment'])} | {f(x['reverse'])} | {f(x['replicate'])} | "
+                                 f"{f(x['split_inc'])} | {f(x['excess'])} | {x['articles_mean']:.0f} |")
+            lines.append("\n| K | level plain | level masked | level no_overlap | coverage min | median | max | communities < half |")
+            lines.append("|---|---|---|---|---|---|---|---|")
+            for K in sa["readings"][rd]["plain"]["level"]:
+                cv = sa["coverage"][rd].get(K) or sa["coverage"][rd].get(str(K))
+                lv = [sa["readings"][rd][v]["level"].get(K) for v in VARIANTS]
+                lines.append(f"| {K} | " + " | ".join(f(x) for x in lv) + " | " +
+                             " | ".join(f"{cv[q]['mean']:.3f}" for q in ("min", "median", "max", "below_half_overall")) + " |")
+    print("\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("text", "run"))
+    ap.add_argument("cmd", choices=("text", "run", "report"))
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--approach", type=int)
     ap.add_argument("--groups", type=lambda s: [int(x) for x in s.split(",")])
@@ -284,6 +308,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "text":
         text()
+    elif a.cmd == "report":
+        report(a.out)
     else:
         run(a)
 

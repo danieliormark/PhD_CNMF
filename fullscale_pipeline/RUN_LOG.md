@@ -5989,3 +5989,29 @@ against the finer K from the same split (excess = split increment − replicate)
 Test, approach 1, group 1, K 4 vs 5 only (one group, no SE — not a result): runs in 13 s; all 1,916 / 599 articles
 covered; excess −0.007 (whole, plain) / −0.010 (focal, plain). Full run (≈ 800 fits, ≈ 2–3 CPU-h, ≈ 20 min with 10
 workers) awaits the owner's permission.
+
+### RL-466 — 2026-12-02 — Abstract-similarity check: full run (owner: "yes, run the full analysis")
+`textcheck/abstract_similarity.py run --workers 10` (≈ 20 min, incline) → `fit/results/stage2/abstract_similarity.{json,log}`,
+tables `abstract_similarity_tables.md`. Bug found and fixed: the run iterated hold-out groups 1–10 instead of 0–9 (group 10
+has no fits and dropped out of every summary); group 0 run separately (1.5 min) and merged; summary recomputed over all 10
+groups, 50 fits per K. Excess = (finer K's co-membership added to text similarity beyond K_s, seeds 4–5 given 1–3) −
+(a second estimate of K_s added, same split); ×10⁻³, (excess ÷ SE over groups):
+* approach 1, K 4 vs finer K, plain: whole 5 −2.7 (−0.8), 6 −1.2 (−0.5), 7 −0.8 (−0.4), 8 +1.8 (+0.8), 13 −24.5 (−8.4);
+  focal 5 +2.6 (+0.6), 6 +4.6 (+1.2), 7 +3.7 (+1.1), 8 +7.5 (+2.0), 13 −8.5 (−1.9). Masked: whole 6–8 +2.8 to +6.4 (1.2–2.8
+  SE); focal 5–8 +6.4 to +18.8 (2.4–7.1 SE). No-overlap: whole 8 +4.9 (2.3), focal 5 +8.1 (2.1), others < 2 SE.
+* approach 2, plain: whole 5 −0.4, 6 +3.0 (0.9), 7 +1.8 (0.5), 8 −4.3 (−2.0), 9 +9.7 (+5.3), 10 +0.2, 11 −0.5, 12 −9.8
+  (−4.7), 13 −5.5 (−1.4); focal 5 +0.4 (0.2), 6 +10.8 (4.8), 7 +9.4 (4.2), 8 +4.3 (1.7), 9 +17.7 (8.0), 10 +6.1 (2.6),
+  11 +8.0 (2.5), 12 +5.6 (3.1), 13 +11.5 (5.9). K 9 holds in every variant (whole masked 8.1, no-overlap 7.2; focal masked
+  15.6, no-overlap 7.7 SE); consecutive 8→9 +16.6 (8.3 SE) whole, +20.9 (8.0) focal; 9→10 −10.3 (−4.2) / −13.7 (−6.6).
+* K 5 vs K 4: no plain reading in either approach shows an excess (|excess| ≤ 0.8 SE).
+* Level Spearman(T, C_K) is highest at K 4 in every reading and approach (e.g. whole plain approach 1 0.090 → 0.054 at
+  K 13; focal plain approach 2 0.173 → 0.115). Reverse (K_s added beyond K_l) exceeds the increment in every comparison
+  from K 4 (e.g. approach 2 whole 4→9 increment 0.046, reverse 0.062); no seed-split yardstick computed for the reverse.
+* Coverage per community: whole abstracts carry ≥ 0.82 of every community's article mass at every K. Focal text (overall
+  0.28): minimum community share 0.23 (K 4) → 0.20 (K 6) → 0.16–0.17 (K 8–9) → 0.12–0.13 (K 13); communities below half the
+  overall share per fit: 0 at K 4–5, 0.02 at K 6–7, 0.07–0.18 at K 8, 0.11 at K 9 (approach 2), 0.36–0.76 at K 10–13
+  (approach 2), 0.98 at K 13 (approach 1).
+* Confound to state: band K are compared at their own r* (reading B1), so r differs across K (approach 2: K 4–8 r 0.3
+  except K 7 0.45; K 9–12 0.6; K 13 1.0); K 10–12 share K 9's r without its excess.
+No rule for reading the excess (threshold, which readings) was fixed before the run; interpretation and the K choice are
+the owner's.
