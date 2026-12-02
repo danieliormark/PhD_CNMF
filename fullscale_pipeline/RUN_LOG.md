@@ -6015,3 +6015,12 @@ groups, 50 fits per K. Excess = (finer K's co-membership added to text similarit
   except K 7 0.45; K 9–12 0.6; K 13 1.0); K 10–12 share K 9's r without its excess.
 No rule for reading the excess (threshold, which readings) was fixed before the run; interpretation and the K choice are
 the owner's.
+
+### RL-467 — 2026-12-02 — Abstract check: approach 2, K 6 vs K 9 (owner: "yes, run the K 6 vs K 9 comparison")
+`abstract_similarity.py run --approach 2 --K 6,9` (16 s) → `fit/results/stage2/abstract_similarity_A2_K6_K9.{json,log}`;
+10 groups, 50 fits per K, 1,916 / 599 articles. Excess of K 9 over K 6 (×10⁻³, mean ± SE over groups; ÷ SE): whole plain
++7.0 ± 2.8 (2.5), masked +7.5 ± 2.8 (2.7), no-overlap +8.1 ± 2.8 (2.9); focal plain +7.4 ± 3.4 (2.2), masked +10.7 ± 3.0
+(3.6), no-overlap +5.8 ± 3.0 (1.9). Relative to the replicate (a second estimate of K 6): whole 0.0368 vs 0.0298 (+23 %),
+focal 0.0728 vs 0.0653 (+11 %). Reverse (K 6 beyond K 9): whole 0.0412 vs increment 0.0436; focal 0.1006 vs 0.0768.
+Smaller than K 9 over K 4 (whole +9.7, 5.3 SE; focal +17.7, 8.0 SE). Focal text covers K 9's communities (0.11 per fit
+under half the overall share).
