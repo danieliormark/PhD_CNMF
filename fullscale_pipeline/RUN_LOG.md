@@ -5973,3 +5973,19 @@ Abstract check, build step run (`textcheck/abstracts.py build`, 7 min): 1,916 ab
 sections dropped (Supplementary Information, trial / systematic-review registration, IRRID, graphical-abstract
 captions); P2 (v3.1 matcher, anchoring from content regions + abstract) 599 ok, 1,317 no focal sentence — 1,014 blocks,
 3,395 sentences. P6 run script `textcheck/run_abstract_coref.sh` written, not run (owner's permission needed).
+
+### RL-465 — 2026-12-02 — Abstract check: coreference run (owner: "yes, run the coreference step"), text features, test
+`textcheck/run_abstract_coref.sh` on incline (6 shards × 3 threads, ≈ 20 min): P6 self-test 10 / 10; 599 articles, all
+merged once, 0 errors; 408 pronoun replacements. P7 keep rule (`textcheck/abstracts.py p7`): 1,857 sentences kept (35 focal
+through a replacement only), the other P2 sentences were ± 1 context. Text features (`textcheck/abstract_similarity.py
+text`, 16 s; R/m1_textcheck/abstracts/textsim/): TF-IDF (stop words out, sublinear tf, df ≥ 2 and ≤ 50 %) per reading
+and variant — whole abstracts 1,916 articles, 9,427 terms; focal text 599 articles, 2,612 terms; masked (focal-term
+matches blanked) 9,374 / 2,563 terms. 8-word overlap with the article's own G3 units (the model's input sentences): 298 of
+25,502 whole-abstract sentences (1.2 %), 249 of 1,857 focal sentences (13 %); without them 41 of the 599 focal texts are
+empty. Analysis code (`run`): per approach × hold-out group, J* at each band K's r*, co-membership Σ_k p_ik p_jk averaged
+over the group's 5 seeds, covered articles (≥ 0.5); level Spearman(T, C_K); increment = partial Spearman(T, C_Kl | C_Ks,
+size); reverse; chance reference = a second estimate of the smaller K from a seed split (replicate: seeds 4–5 given 1–3)
+against the finer K from the same split (excess = split increment − replicate); coverage of each reading per community.
+Test, approach 1, group 1, K 4 vs 5 only (one group, no SE — not a result): runs in 13 s; all 1,916 / 599 articles
+covered; excess −0.007 (whole, plain) / −0.010 (focal, plain). Full run (≈ 800 fits, ≈ 2–3 CPU-h, ≈ 20 min with 10
+workers) awaits the owner's permission.
