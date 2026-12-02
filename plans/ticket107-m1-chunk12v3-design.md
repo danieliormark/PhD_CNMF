@@ -3020,3 +3020,22 @@ own stage `stage2_K4`, 500 fits) and the K protocol re-run over all K. K₁, K�
 veto"): the decided mono-domain rule (2026-11-07) acts as a veto on candidate K like the ghost and alignment vetoes (a fit
 fails with ≥ 1 mono-domain community; counting rule at fraction 0.2), from stage 2 on, decided before the K-4 results.
 Closes the open item of RL-300. RL-460.]*
+
+*[2026-12-02, **text check for the K choice — abstract-similarity check DECIDED; reader-based checks dropped** (owner's
+critique of intruder, pair-judgement and coherence-rating designs; owner: "text similarity of abstracts is actually an
+interesting and cheap approach … for a rough check it could work"; "I agree with i; no exclusion"). Question: does
+co-membership at the finer K explain the text similarity of article pairs beyond co-membership at the smaller K (chance
+reference, SE over hold-out groups, covered articles only). Text (i): the model's own rule applied to abstracts — P2
+windows ± 1 sentence for pronoun resolution (P6 v2 coreference), then only sentences holding a focal term directly or by
+replacement (P7 v2 / D14); no exclusion of sentences sharing 8-word phrases with the body (sensitivity reading without
+them). Variant with focal terms masked. Scope: only the Psychology-trial articles that entered the model. Rough lexical
+version first; graphbrain version later if informative. RL-461.]*
+
+*[2026-12-02, **abstract-similarity check — coverage handling DECIDED: option (c); Key Points included** (owner: "I approve
+option c, include Key Points"). Look-ups (RL-462): abstracts are outside the model's input for 1,916 of the 2,136 model
+articles (content starts at the Introduction heading); the other 220 cannot enter. Text (i) exists for 599 articles (28 %
+of 2,136). Both readings are main and read together: text (i) on its 599 articles and whole abstracts on the 1,916; a split
+counts as visible in the text where both readings agree, or where text (i) covers the communities of that split;
+where text (i) does not, whole abstracts are the only text evidence, with the caveat that discipline and writing style can
+drive their similarity. Coverage of each reading is reported per community at each K. The abstract block includes Key
+Points / Significance statements (authors' own summary, outside the model's input). RL-463.]*

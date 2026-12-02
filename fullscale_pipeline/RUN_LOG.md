@@ -5938,3 +5938,12 @@ text; rough sentence split): 599 of the 1,916 abstracts (31 %; 28 % of all 2,136
 per abstract 0: 1,317, 1: 229, 2: 108, 3: 67, 4: 67, ≥ 5: 128; median 10 sentences per abstract, median 2 focal among
 those with any. Coreference cannot add articles (a replacement needs a focal antecedent inside the abstract), only
 sentences within the 599.
+
+### RL-463 — 2026-12-02 — Abstract-similarity check: coverage handling DECIDED (option c); Key Points included
+Owner: "I approve option c, include Key Points". Given RL-462 (text (i) — focal sentences of abstracts after the model's own
+rule — exists for 599 of the 2,136 model articles, 28 %; whole abstracts for 1,916, 90 %), both readings are main and read
+together: a split counts as visible in the text where both agree, or where text (i) covers the split's communities; where it
+does not, whole abstracts are the only text evidence (discipline / style caveat stated). Coverage of each reading reported
+per community at each K. The abstract block (divider → Introduction heading) keeps Key Points / Significance statements.
+Design doc entries added for RL-461 (missing there) and RL-463. K-4 chain: fits 25642946 and post-processing 25642947
+finished (500 / 500; `m1_fits/stage2_K4/_aggregate*.json`, 11 cells); analysis 25642948 running since 02:10.
