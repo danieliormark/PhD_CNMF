@@ -6024,3 +6024,37 @@ the owner's.
 focal 0.0728 vs 0.0653 (+11 %). Reverse (K 6 beyond K 9): whole 0.0412 vs increment 0.0436; focal 0.1006 vs 0.0768.
 Smaller than K 9 over K 4 (whole +9.7, 5.3 SE; focal +17.7, 8.0 SE). Focal text covers K 9's communities (0.11 per fit
 under half the overall share).
+
+### RL-468 — 2026-12-02 — Readings (a)–(e) at the candidate K (owner: "run a, b, c, d and e"); saved fits only
+Cells: J* at each K's r* (B1); approach 1 K 4, 5, 6; approach 2 K 4, 5, 6, 9 (K 5 = bridge to the earlier inspection);
+10 groups × 5 seeds. Code: `fit/stage2_readings.py` (new: (b) reproducibility within groups across seeds and across groups
+(seed 1 vs seed 1 of the other 9 groups), chance by shuffled articles; (c) people vs idea coherence per fit, d1_extra /
+swap_link_measure readings), `--sets` in `fit/stage2_inspection.py`, `--set stage2` in `fit/membership_readings.py`
+(label A_s2), `--stage2` in `fit/sufficient_members.py`. Outputs `fit/results/stage2/{inspection_K4/, stage2_readings.json,
+membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, incline, 10 workers).
+* (a) Inspection (group 1, lowest-loss seed). Both approaches, K 4: BERT / transformer applications (0.34–0.36 of article
+  mass), LLM deployment / mental-health applications (0.23–0.26), ChatGPT users' experiences (0.22–0.24), LLM performance
+  vs humans on tests (0.16–0.20); reproducibility 0.75–0.89 (chance 0.29–0.41). K 6: three persist (≥ 73 % of mass from one
+  K-4 community); K 4's "LLM performance" theme divides into fine-tuned LLMs for detection / therapy (0.12–0.15) and LLMs
+  as subjects of cognitive tests (theory of mind, personality, GPT-4 / Claude / Gemini; 0.12–0.13), plus a new mixed
+  community (psycholinguistics, surprisal, word frequency; from 3 K-4 communities; 0.17–0.21, reproducibility 0.64–0.68,
+  chance 0.22–0.26). Approach 2 K 9: the six K-6 themes persist (44–73 % from one); three small new communities — reviews
+  of LLMs in mental health (0.065, 0.52 / 0.15), a mixture of AI-mentality / theory-of-mind / psycholinguistics (0.054,
+  0.47 / 0.14), LLM-generated norms and human ratings (0.040, 0.44 / 0.13).
+* (b) Reproducibility, chance-adjusted (mean − chance) ÷ (1 − chance), mean over communities, groups: within groups
+  approach 1 K 4 0.70, K 5 0.63, K 6 0.61; approach 2 K 4 0.71, K 5 0.64, K 6 0.60, K 9 0.50. Across groups approach 1
+  0.64 / 0.56 / 0.54; approach 2 0.65 / 0.57 / 0.51 / 0.42. Communities within 0.2 of chance across groups: 0 at K 4–5;
+  approach 2 K 6 0.017 ± 0.017 (≈ 0.1 per fit), K 9 0.089 ± 0.022 (≈ 0.8 per fit, 5.5 % of article mass); smallest
+  community across groups approach 2 K 4 0.69, K 6 0.50, K 9 0.33 (chance 0.18).
+* (c) Coherence (co-membership excess of pairs sharing an entity, ÷ all-pairs mean = relative): idea relative excess
+  rises with K (approach 1 0.118 / 0.153 / 0.164; approach 2 0.069 / 0.100 / 0.114 / 0.137) as all-pairs co-membership
+  falls. People ÷ idea (relative): approach 1 author 6.15 ± 0.08 / 5.98 ± 0.10 / 6.75 ± 0.08; approach 2 co-author tie
+  21.4 ± 0.5 / 19.1 ± 0.3 / 21.8 ± 0.3 / 25.1 ± 0.6, organisation 3.46 / 3.04 / 3.42 / 3.84, journal 3.41 / 2.62 / 2.42 /
+  2.31. Reading: K 5 is the least people-led; K 9 separates co-author ties most relative to ideas (+17 % over K 4 / K 6).
+* (d) Membership readings: R1 chance-adjusted agreement falls with K in every facet (approach 2 child 0.77 / 0.67 / 0.62 /
+  0.53, article 0.68 / 0.60 / 0.54 / 0.46; approach 1 child 0.77 / 0.66 / 0.64); entities within the chance range small
+  and flat (R1 1–6 %, R2 0.4–4 %); placed share 0.59–0.99 by facet, rising slightly with K.
+* (e) Sufficient members: no community without members (failure check passes everywhere). "Relatively small" (k 2.5,
+  q 0.3): 0 at K 4–5; approach 1 K 6 0.133 of communities (semantic, diffuse 0.067); approach 2 K 6 0.067 (child), K 9
+  0.256 (social 0.144, child 0.111; social diffuse 0.067). Member mass: smallest relative social member mass approach 2
+  K 9 0.34 (0.056 of communities below 0.5); elsewhere ≥ 0.5.

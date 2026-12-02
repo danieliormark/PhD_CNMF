@@ -43,7 +43,7 @@ def _cos_best(Pa, Pb):
 
 
 def cell(a, K, r, rep_prev):
-    dirs = [os.path.join(S.ROOT, "stage2"), os.path.join(S.ROOT, "stage1")]
+    dirs = [os.path.join(S.ROOT, "stage2"), os.path.join(S.ROOT, "stage1"), os.path.join(S.ROOT, "stage2_K4")]
     fits = [load_fit(d) for d in S._matching_dirs(dirs, a, K, "J2", r)]
     fits = [f for f in fits if f["job"]["group"] == GROUP and f["result"]["converged"]]
     fits.sort(key=_final_loss); shown = fits[0]
@@ -123,7 +123,13 @@ def to_md(a, cells, meta):
 
 def main():
     out_dir = sys.argv[1]; os.makedirs(out_dir, exist_ok=True)
-    rep = json.load(open("fit/results/stage2/stage2_analysis.json"))
+    # RL-468 (owner 2026-12-02): --sets "1:4,6 2:4,6,9" and the K-4 report (K 4 at its r*); default as RL-457
+    global SETS
+    rep_path = "fit/results/stage2/stage2_analysis.json"
+    if "--sets" in sys.argv:
+        SETS = {int(x.split(":")[0]): tuple(int(k) for k in x.split(":")[1].split(",")) for x in sys.argv[sys.argv.index("--sets") + 1].split()}
+        rep_path = "fit/results/stage2/stage2_analysis_K4.json"
+    rep = json.load(open(rep_path))
     meta = X._metadata(); allc = {}
     for a, Ks in SETS.items():
         curve = rep[f"approach_{a}"]["K_curve"]; prev = None; cells = []

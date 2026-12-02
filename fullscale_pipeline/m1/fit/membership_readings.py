@@ -185,6 +185,13 @@ def task(args):
 
 def tasks_for(only=None, which="candidates"):
     out = []
+    if which == "stage2":          # RL-468 (owner 2026-12-02): stage-2 candidates, J* at r*; label "A_s2" (own file names)
+        from .stage2_readings import stage2_cells
+        out = [("A_s2", a, K, r, g, ds) for a, K, r, g, ds in stage2_cells()]
+        if only:
+            s_, a_, K_, r_, g_ = only.split(":")
+            out = [t for t in out if (t[1], t[2], t[3], t[4]) == (int(a_), int(K_), float(r_), int(g_))]
+        return out
     for study, st in STAGES.items():
         if which == "r_sweep":
             if study != "A":
@@ -234,7 +241,7 @@ def summarise(res):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=1); ap.add_argument("--only")
-    ap.add_argument("--set", default="candidates", choices=("candidates", "r_sweep"))
+    ap.add_argument("--set", default="candidates", choices=("candidates", "r_sweep", "stage2"))
     a = ap.parse_args()
     ts = tasks_for(a.only, getattr(a, "set"))
     print(len(ts), "tasks", flush=True)

@@ -150,9 +150,14 @@ def member_mass(rows):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--stage2", action="store_true", help="stage-2 candidates (RL-468): J* at r*, fit.stage2_readings cells")
     a = ap.parse_args()
     dirs = []
-    for study, st in STAGES.items():
+    if a.stage2:
+        from .stage2_readings import stage2_cells
+        from .aggregate import load_fit as _lf
+        dirs = [d for *_, ds in stage2_cells() for d in ds if _lf(d)["result"]["converged"]]
+    for study, st in (() if a.stage2 else STAGES.items()):
         ch = json.load(open(CHOICE.format(study)))
         want = {(int(x.split("_")[1]), c["K"], float(c["r"])) for x in ("approach_1", "approach_2") for c in ch[x]["chosen"]}
         for f in latest_fits([load_fit(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, st, "*", "measures.json"))]):

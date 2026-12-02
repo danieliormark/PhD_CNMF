@@ -1,0 +1,9 @@
+350 fits
+A_approach_1_K4_r0.3 {'semantic': 0.0, 'social': 0.0, 'child': 0.0, 'article': 0.0, 'any_required': 0.0} thr {'semantic': 22867.9, 'social': 1863.3, 'child': 14225.5, 'article': 420.4}
+A_approach_1_K5_r0.3 {'semantic': 0.0, 'social': 0.0, 'child': 0.0, 'article': 0.0, 'any_required': 0.0} thr {'semantic': 18593.0, 'social': 1198.6, 'child': 10526.9, 'article': 324.4}
+A_approach_1_K6_r0.3 {'semantic': 0.067, 'social': 0.0, 'child': 0.083, 'article': 0.033, 'any_required': 0.133} thr {'semantic': 15836.6, 'social': 1445.9, 'child': 9276.8, 'article': 290.4}
+A_approach_2_K4_r0.3 {'semantic': 0.0, 'social': 0.0, 'child': 0.0, 'article': 0.0, 'any_required': 0.0} thr {'semantic': 23203.1, 'social': 576.0, 'child': 13001.9, 'article': 275.4}
+A_approach_2_K5_r0.3 {'semantic': 0.0, 'social': 0.0, 'child': 0.0, 'article': 0.0, 'any_required': 0.0} thr {'semantic': 17812.4, 'social': 428.4, 'child': 10190.4, 'article': 246.3}
+A_approach_2_K6_r0.3 {'semantic': 0.0, 'social': 0.0, 'child': 0.067, 'article': 0.0, 'any_required': 0.067} thr {'semantic': 14905.8, 'social': 328.3, 'child': 8432.4, 'article': 198.4}
+A_approach_2_K9_r0.6 {'semantic': 0.0, 'social': 0.144, 'child': 0.111, 'article': 0.0, 'any_required': 0.256} thr {'semantic': 9462.3, 'social': 199.9, 'child': 5197.6, 'article': 55.8}
+done
