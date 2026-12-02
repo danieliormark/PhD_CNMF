@@ -5947,3 +5947,29 @@ does not, whole abstracts are the only text evidence (discipline / style caveat 
 per community at each K. The abstract block (divider → Introduction heading) keeps Key Points / Significance statements.
 Design doc entries added for RL-461 (missing there) and RL-463. K-4 chain: fits 25642946 and post-processing 25642947
 finished (500 / 500; `m1_fits/stage2_K4/_aggregate*.json`, 11 cells); analysis 25642948 running since 02:10.
+
+### RL-464 — 2026-12-02 — K 4 analysed (job 25642948): K 4 is in the band in both approaches, the smallest K there
+`fit/results/stage2/stage2_analysis_K4.{json,log}`; J* = binary journals, reading B1 (every K at its own r*), 50 fits per
+K (10 hold-out groups × 5 seeds), existence ± SE over hold-out groups.
+* Rule C at K 4: r* = 0.3 in both approaches (inside the r grid, no edge flag); basis check measured / interpolated 0.988
+  (approach 1), 0.998 (approach 2). Existence at K 4 by r (approach 1 / 2): r 0 0.0916 / 0.0933, r 0.3 0.0962 / 0.0976,
+  r 0.45 0.0954 / 0.0967, r 0.6 0.0941 / 0.0955, r 1.0 0.0874 / 0.0903.
+* Band (best K 6 in both): approach 1 best 0.0981 ± 0.0022, cutoff 0.0959, band [4, 5, 6, 7, 8, 13]; approach 2 best
+  0.0994 ± 0.0022, cutoff 0.0972, band [4, 5, …, 13]. K 4 clears the cutoff by 0.0003 / 0.0004 (0.14 / 0.18 SE); it lies
+  0.0019 / 0.0018 below the best (0.86 / 0.82 SE) and 0.0015 / 0.0017 below K 5. K 3 (0.0922 / 0.0938) stays outside,
+  so the band does not reach K 3 and the edge rule (add K 2) does not apply. B2 gives the same bands.
+* Vetoes: no K in either band fails gate, ghost, alignment, convergence or mono-domain. Mono-domain (first use, RL-460):
+  0 of 50 fits at every K from 3 to 13 in both approaches; K 20 approach 2 1 of 50; K 32 fails in both (approach 1 9 of
+  50 fits, 0.18 mono-domain communities per fit; approach 2 14 of 50, 0.30) — outside the band anyway. The rule's
+  exception (low domain's relations all at chance) is not evaluated in the per-fit flags; it would only matter at K 32.
+* Track A / Track B at r* (raw, both fall with K partly by construction; gate only): K 4 0.651 / 0.752 (approach 1),
+  0.687 / 0.803 (approach 2); K 6 0.557 / 0.655 and 0.556 / 0.671.
+* Idea coherence (excess over the size-matched expectation, mean ± SE over 50 fits), approach 1: K 4 0.0313 ± 0.0003, K 5
+  0.0327 ± 0.0003, K 6 0.0284 ± 0.0002, K 7 0.0267, K 8 0.0272, K 13 0.0193; approach 2: K 4 0.0190 ± 0.0005, K 5
+  0.0219 ± 0.0002, K 6 0.0201, K 7 0.0185, … K 13 0.0113. Journal-shaped communities: 0 per fit at K 4–8 (both).
+* Under the owner's parsimony rule (smallest K not worse) K 4 is now the smallest K in the band. Not decided: the
+  abstract-similarity check (RL-461/463) is to inform the choice within the band first. K₁, K₂ not recorded.
+Abstract check, build step run (`textcheck/abstracts.py build`, 7 min): 1,916 abstracts written, 192 boilerplate
+sections dropped (Supplementary Information, trial / systematic-review registration, IRRID, graphical-abstract
+captions); P2 (v3.1 matcher, anchoring from content regions + abstract) 599 ok, 1,317 no focal sentence — 1,014 blocks,
+3,395 sentences. P6 run script `textcheck/run_abstract_coref.sh` written, not run (owner's permission needed).
