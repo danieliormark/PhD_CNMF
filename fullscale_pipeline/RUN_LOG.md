@@ -5911,3 +5911,30 @@ evaluate. Picked up by the queued analysis job 25642948. Test: toy cells (veto r
 saved fits, J* binary journals at r*, 50 fits each: approach 1 K 5 / 6 / 13 / 20 and approach 2 K 5 / 13 → 0 fits with a
 mono-domain community, no K fails. Reader check on the child×child ties-only arm (cc_test, first 200 fits): K 5 0 of 43
 fits, K 13 25 of 40 fits with ≥ 1 mono-domain community (matches RL-388's 0.6–0.7 per fit).
+
+### RL-461 — 2026-12-02 — Text check for the K choice: abstract-similarity check DECIDED; reader-based checks dropped
+Owner's critique of the reader designs (intruder tests assume prototype core items and short word sets carry little of
+LLM perceptions; entities whose community lies outside the subsample confound misattribution; pair judgements impose a
+topic dimension and titles may not mention the LLM; coherence ratings / labels unsuited to heterogeneous communities) →
+reader-based checks not used for the K choice. Decided: abstract-similarity check — does co-membership at the finer K
+explain the text similarity of article pairs beyond co-membership at the smaller K (chance reference, SE over hold-out
+groups, covered articles). Text (owner: "I agree with i; no exclusion"): (i) the model's own rule applied to abstracts —
+P2 windows ± 1 for pronoun resolution (P6 v2: spaCy en_coreference_web_trf + LingMess agreement), then only sentences
+holding a focal term, directly or by replacement (P7 v2 / D14); no exclusion of sentences sharing 8-word phrases with
+the body (overlap share reported; sensitivity reading without them). Variant with focal terms masked; whole abstracts
+beside it; share of articles without an abstract focal sentence per community. Scope (owner): only the Psychology-trial
+articles that entered the model. Rough lexical version first; graphbrain version later if informative. OpenAlex key given
+in the dialogue: environment variable only, never written to files or git.
+
+### RL-462 — 2026-12-02 — Abstract-similarity check: look-ups (no fits)
+Scope: the 2,136 articles of the Psychology-trial build (`psych_trial_v3` index). Raw full text for all of them: 1,431 in
+`LCS/pure_text_corpus/`, 705 in `LCS/pure_text_corpus_gap/` (October gap fetch). No API needed. Content regions
+(`PP/content_regions_v2.csv` + `gap_stage/.../content_regions_v2.csv`): 1,916 (90 %) start at the Introduction heading —
+the block between the `=====` divider and that heading is the abstract (with Key Points / Significance where the journal
+has them), outside the model's input; 100–500 words in 1,868, < 100 in 23, > 500 in 25. 220 (10 %) start at the divider
+(no Introduction heading): the abstract opens the content region, so it is part of the model's input and its end cannot
+be delimited → these cannot enter the check. Focal terms (pipeline matcher `focal_terms_v3_1`, anchoring from the whole
+text; rough sentence split): 599 of the 1,916 abstracts (31 %; 28 % of all 2,136 model articles) hold ≥ 1 focal sentence;
+per abstract 0: 1,317, 1: 229, 2: 108, 3: 67, 4: 67, ≥ 5: 128; median 10 sentences per abstract, median 2 focal among
+those with any. Coreference cannot add articles (a replacement needs a focal antecedent inside the abstract), only
+sentences within the 599.
