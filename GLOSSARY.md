@@ -580,6 +580,29 @@ articles): low for mixed ones would mean the mixtures are noise; high means they
 {a3, a4}, {a5, a6} — main origins 1, 0.5, 1; nesting (2/6)·1 + (2/6)·0.5 + (2/6)·1 = 0.83; one mixed community holding
 1/3 of the mass.
 
+### E9. How do modularity, the planted-partition model and our coherence excess relate?
+
+*Written 2026-12-03 (owner: "Please elaborate more details on point 3 It is another model's objective. Also please
+elaborate on your claim about the coherence reading and excess"; concepts only, no results; sources: Newman 2016, Phys.
+Rev. E 94, 052315; Fortunato & Barthélemy 2007; Good, de Montjoye & Clauset 2010).*
+**Modularity as a likelihood.** Generalised modularity Q(γ) = (1/2m) Σ_ij [A_ij − γ k_i k_j / 2m] δ(g_i, g_j). Newman (2016):
+maximising Q(γ) over hard partitions g is the same as maximum likelihood of the degree-corrected **planted-partition**
+model — Poisson ties with mean k_i k_j / 2m × ω_in inside a group and × ω_out between groups, the same ω_in and ω_out for
+every group — with γ = (ω_in − ω_out) ÷ (ln ω_in − ln ω_out). Q therefore scores a partition by how well that model fits.
+**Our model in the same terms.** KL loss = Poisson likelihood with mean x̂_ij = Σ_kl U_ik Z_kl U'_jl: soft memberships,
+a full K × K core per relation (each community its own within strength, any pair of communities its own between
+strength), several relations and facet types sharing memberships. The planted-partition model is a special case (hard
+U, Z = ω_out everywhere plus ω_in − ω_out on the diagonal, one network type). Scoring our fits with Q judges them by the
+special case.
+**Coherence excess as fuzzy modularity.** For a set S of linked article pairs (sharing a child hyperedge, an author, a
+co-author tie …) and co-membership C_ij = Σ_k p_ik p_jk, excess = mean of C over S − mean of C over all pairs. With A the
+0/1 matrix of S (the article projection of the relation), 2m = Σ_ij A_ij and n articles,
+(1/2m) Σ_ij [A_ij − 2m / n²] C_ij = mean_S C − (1/n²) Σ_ij C_ij — fuzzy modularity with a **uniform (Erdős–Rényi) null**
+instead of the degree-based one; equal to the excess up to the self-pairs (i = j), which the excess leaves out. The
+degree-based null replaces the all-pairs mean by the degree-weighted mean Σ_ij (k_i k_j / 4m²) C_ij. Relative excess
+divides by the all-pairs mean (not part of Q). Differences from a relation's own fuzzy modularity: projection onto
+articles (one facet's memberships, unweighted links), no degree correction.
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community
