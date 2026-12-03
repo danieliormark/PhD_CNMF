@@ -1,0 +1,240 @@
+My initial assessment is that the argument makes a strong case against using raw in-sample fuzzy modularity as the primary selector of \(K\). It is less convincing if interpreted as saying fuzzy modularity is therefore redundant or useless for your project. In fact, the table suggests you already use several measures that are mathematically related to modularity, but they answer different questions and use different null models.
+
+I would separate three claims throughout the review: whether modularity is a theoretically appropriate objective for your model, whether its observed values can reliably distinguish \(K=4,5,6\), and whether the diagnostics you already have make an additional modularity calculation redundant. Those are related, but they are not the same argument.
+1. The argument that modularity is another model's objective
+Substantially correct
+This is probably the strongest theoretical argument, but the wording needs one important correction.
+
+Newman's 2016 result is more specific than the statement that modularity is equivalent to a planted-partition likelihood. He establishes an exact equivalence between maximising generalised modularity and maximum-likelihood inference under a degree-corrected planted-partition model. In that model, the expected tie intensity is proportional to the product of the endpoint degrees, multiplied by one common within-group parameter or one common between-group parameter. The within- and between-group parameters are shared across all communities. 
+APS Journals+1
+
+
+That is a restrictive structure compared with your model. According to the glossary, your reconstruction for relation \(r=(f,g)\) is
+\[
+\widehat X^{(f,g)}
+=
+\widetilde U^{(f)}
+\widetilde Z^{(f,g)}
+\widetilde U^{(g)\top},
+\]
+
+where the relation-specific core is a full \(K\times K\) non-negative matrix. Thus, every community pair can have its own connection strength, and each relation has its own core. 
+GitHub
+
+
+For comparison, the planted-partition restriction can be expressed as
+\[
+Z_{kl} =
+\begin{cases}
+\omega_{\mathrm{in}}, & k=l,\\
+\omega_{\mathrm{out}}, & k\ne l.
+\end{cases}
+\]
+
+Your model does not impose that restriction. It can represent, for example, a strong connection between community 1 on one facet and community 3 on another, while the connection between communities 1 and 1 is weak. A modularity objective based on within-community concentration does not represent that full pattern.
+
+There are two qualifications, however.
+
+First, the equivalence applies to hard partitions, not automatically to your fuzzy memberships. Newman's result uses \(\delta(g_i,g_j)\), which is 1 when two nodes share a hard group and 0 otherwise. If you replace this with
+\[
+C_{ij}=\sum_k p_{ik}p_{jk},
+\]
+
+you obtain a soft or fuzzy extension of modularity. It can be interpreted as the expected hard co-membership indicator if each entity independently draws a community from its membership distribution. But it is not thereby the same maximum-likelihood objective as Newman's hard planted-partition model. The fellow LLM should distinguish the original equivalence from the fuzzy extension.
+
+Second, the mismatch does not make modularity meaningless. A diagnostic can measure a particular structural property without being the objective used to fit the model. For instance, you could legitimately ask whether the article memberships inferred by your NMTF concentrate within article pairs sharing authors more than expected under a degree-based null. That is a meaningful descriptive question, even if it is not a suitable criterion for choosing \(K\).
+
+I would therefore retain the argument but change its conclusion:
+Modularity evaluates a restricted form of assortative community structure. Our NMTF allows soft memberships, relation-specific full core matrices, and between-community connections with independently varying strengths. Modularity therefore does not evaluate the full structure represented by our model. It can still serve as a supplementary diagnostic of assortative concentration, but its maximisation is not a principled substitute for selecting the complexity of our NMTF.
+
+There is an additional modelling nuance in the glossary: the KL objective corresponds to a Poisson negative log-likelihood, up to terms independent of the reconstruction, when the matrix entries are counts and the reconstructed values are Poisson means. For arbitrary weighted or fractional ties, that likelihood interpretation needs more care. The structural comparison with the planted-partition model remains useful, but I would avoid presenting it as an exact probabilistic equivalence for every possible weighting scheme.
+2. High modularity from noise and seed instability
+Correct concern; empirical argument needs strengthening
+The cited result by Guimerà, Sales-Pardo and Amaral is relevant. They show that random graphs and scale-free networks can exhibit modular structure in terms of modularity because of fluctuations, and argue that this must be considered when assessing statistical significance. 
+APS Journals+1
+
+
+This supports the claim that a high in-sample modularity score is not, by itself, evidence that the network contains meaningful communities. It does not, by itself, establish that modularity necessarily increases with \(K\), or that its values will be uninformative for distinguishing your particular \(K=4,5,6\) solutions.
+
+The second part of the argument—the seed results—is more interesting, but I think the fellow LLM makes a logical leap.
+
+You report that the largest-membership community differs between matched seeds for 24% of articles at \(K=4\), 31–36% at \(K=5–6\), and 45% at approach 2, \(K=9\). This is evidence that hard article assignments are not perfectly reproducible, and that the instability appears to increase with \(K\).
+
+However, fuzzy modularity uses the full membership distributions, not necessarily the largest-membership assignments. Consider two articles with memberships:
+- Seed A: \((0.51, 0.49, 0, 0)\)
+- Seed B: \((0.49, 0.51, 0, 0)\)
+Their largest-membership labels change, but their membership distributions are nearly identical. The co-membership structure can therefore be very similar despite a change in the hard label.
+
+Conversely, two seeds can assign the same largest-membership label to an article while producing substantially different soft memberships.
+
+So the reported 24–45% figures do not directly establish that fuzzy modularity is scoring seed-specific placement. They establish instability in one particular reading of the memberships. To make the stronger argument, I would want to see the seed-to-seed variability of the actual fuzzy modularity values, alongside the variability of the soft co-membership matrices \(C\).
+
+There is also a useful distinction between two sources of variation:
+1. Membership instability: the inferred \(p_i\) distributions differ across seeds.
+2. Modularity instability: the resulting modularity scores differ across seeds.
+The first can be high while the second is low, because modularity aggregates over many pairs. And the second can be high even if most entities have similar memberships, if the differences concern structurally important pairs.
+
+I would revise the argument to say:
+Seed instability makes an in-sample membership-based score potentially sensitive to arbitrary optimisation outcomes. Our observed hard-assignment instability raises this concern, particularly at larger \(K\), but does not by itself quantify the instability of fuzzy modularity. That would require comparing the fuzzy modularity values and their seed distributions directly.
+
+This is a more defensible claim.
+3. Resolution limit and degeneracy
+Relevant limitations, but the conclusion is overstated
+Both phenomena are real, but the fellow LLM draws too direct a connection between them and a flat modularity-versus-\(K\) curve.
+
+Resolution limit. Fortunato and Barthélemy show that modularity optimisation can fail to identify small communities because the scale at which communities are resolved depends on the size and structure of the whole network. In particular, sufficiently small modules may be merged even when they are internally well connected. This is a genuine concern for modularity as a community-detection criterion. 
+PubMed
+
+
+But the resolution limit does not mean that modularity necessarily discriminates poorly between \(K=4,5,6\). It means that the communities found by modularity can be biased by the network's global scale. Whether that bias makes your particular \(K\)-curve flat is an empirical question.
+
+Degeneracy. Good, de Montjoye and Clauset show that modularity can have exponentially many high-scoring solutions, often with substantially different community compositions. They also demonstrate that the maximum modularity depends on network size and the number of modules. 
+PubMed
+
+
+This is relevant to your seed-instability concern: different partitions can achieve very similar modularity values. But degeneracy is not identical to poor discrimination between different values of \(K\). It is primarily a problem of non-uniqueness among high-scoring partitions. It can make the score difficult to interpret, but does not logically entail a flat curve across candidate \(K\).
+
+I would also distinguish between two possible comparisons:
+- Optimised modularity: for each \(K\), find the best modularity achievable by a partition with that number of groups.
+- Fuzzy modularity of your fitted NMTF: calculate the modularity-like score from the memberships inferred by your model.
+The classical results concern modularity optimisation. They are relevant warnings for the first comparison, but they do not automatically establish the behaviour of the second. Your NMTF is not optimising modularity, and its memberships are not generated by a modularity maximisation algorithm.
+
+The appropriate conclusion is therefore that resolution limits and degeneracy make modularity a problematic primary criterion, not that they prove it cannot distinguish your three candidate values.
+4. The descriptive-versus-inferential argument
+Strong and well matched to your question
+Peixoto's distinction is particularly relevant. Descriptive methods identify structures according to a chosen structural criterion; inferential methods fit a generative model and attempt to distinguish systematic structure from statistical fluctuations. His critique of modularity is that it is often used as though it were an inferential test of community structure, despite not providing statistically consistent evidence against its own null model. 
+arXiv+1
+
+
+This is a good reason not to select \(K\) by maximising an in-sample modularity-like statistic. Your question is not merely which partition looks most assortative under a particular null model. It is which model complexity provides a sufficiently good account of the observed relational data without fitting noise.
+
+One qualification: I would not describe your entire current selection procedure as fully inferential merely because it uses held-out prediction. Predictive evaluation is a form of out-of-sample assessment, but it does not automatically establish that a model is the correct generative explanation. That distinction is precisely why the Vallès-Català paper is relevant.
+5. Held-out tie prediction as the alternative
+Appropriate primary criterion, with caveats
+The two cited papers are relevant, but they support slightly different claims.
+
+Kawamoto and Kabashima (2017) explicitly propose estimating the number of clusters using cross-validated edge-prediction error. This is a direct precedent for using held-out network ties to select \(K\). 
+Nature+1
+
+
+Ghasemian, Hosseinmardi and Clauset (2020) examine overfitting and underfitting across community-detection algorithms, using link-prediction and link-description tasks among their diagnostics. They show that methods can differ considerably in their tendencies to overfit or underfit, and that no single method performs best on every network. 
+PubMed+1
+
+
+These references support the general rationale for out-of-sample evaluation. They do not establish that your particular existence metric is automatically a good selector.
+
+Your existence criterion, as described in the table, is average precision for ranking hidden ties above hidden empty cells, within classes defined by visible tie counts, compared with a degree-only prediction. This is a useful design because it asks whether the model contributes predictive information beyond a degree-based baseline.
+
+There are nevertheless three issues to keep in mind.
+
+First, average precision is a ranking measure, not a calibrated likelihood. A model can improve its ranking of hidden ties without producing well-calibrated predicted tie values. This is not necessarily a problem if the target is discrimination between existing and absent ties, but it should be clear that you are selecting \(K\) for predictive ranking performance, not necessarily for the best probabilistic reconstruction.
+
+Second, the degree-class comparison is important. It reduces the risk that the model receives credit merely for identifying high-degree entities. But it does not guarantee that all degree-related structure has been controlled. The construction of the classes, the number of positives and negatives within each class, and the aggregation of AP across classes all matter.
+
+Third, held-out prediction can itself favour unnecessary complexity. This is not just a theoretical possibility. Vallès-Català et al. show that predictive performance and model plausibility often agree, but can disagree; in some cases, improved prediction can accompany overfitting. They also discuss the benefits of averaging predictions across models rather than relying exclusively on one best-fitting model. 
+PureHost+1
+
+
+The fellow LLM handles this caveat correctly. The paper is a particularly good reason to retain independent checks of reproducibility and substantive plausibility rather than treating the best predictive score as an automatic verdict.
+
+One further point: the article's result concerns comparisons between generative models and their predictive performance. It is not a direct validation of your exact AP-based criterion or your particular collective NMTF. It supports the general warning, not every detail of the implementation.
+6. The comparison table: where I agree and where I would revise it
+This is where the glossary adds important detail. I checked E9, particularly its distinction between uniform-null and degree-corrected coherence excess. The table is broadly useful, but I would change two classifications and clarify one.
+Existing reading	Assessment of the classification	Important qualification
+Existence	Correctly classified as not fuzzy modularity	It evaluates predictive ranking, including ties reconstructed through off-diagonal core cells.
+Degree-corrected coherence excess	Very close to fuzzy modularity; the word "exactly" needs qualification	It is a degree-null fuzzy modularity variant on an article projection, with self-pairs excluded and the null renormalised over distinct pairs.
+Tie alignment	Related to fuzzy bipartite modularity, but "is" is too strong	It uses a permutation-based null and a normalised excess, rather than necessarily the conventional bipartite modularity formula.
+Closure check	Correctly classified as a hard-partition analogue	It is a descriptive boundary-crossing check, not a model-selection criterion.
+Within share / presence	Correctly classified as not modularity	These describe the model's reconstructed tie attribution, not the concentration of observed ties within communities.
+
+6.1 Degree-corrected coherence excess
+The glossary defines co-membership as
+\[
+C_{ij}=\sum_k p_{ik}p_{jk},
+\]
+
+and the degree-corrected excess as
+\[
+E_{\mathrm{DC}}
+=
+\frac{\sum_{(i,j)\in S} C_{ij}}{|S|}
+-
+\frac{\sum_{i\ne j}k_i k_j C_{ij}}
+{\sum_{i\ne j}k_i k_j}.
+\]
+
+This is indeed a fuzzy modularity-type statistic: it compares the co-membership of linked article pairs with their expected co-membership under a degree-based null. 
+GitHub
+
+
+The qualification concerns the exact null-model formula. Conventional degree-corrected modularity uses the configuration-model expectation \(k_i k_j/(2m)\), with the usual normalisation over the full ordered-pair sum. Your glossary's degree null explicitly excludes self-pairs and renormalises over \(i\ne j\). Therefore, it is better described as a loop-excluded, degree-corrected fuzzy modularity variant rather than exactly the conventional modularity formula.
+
+This is not a substantive criticism of your measure. Excluding self-pairs is quite reasonable when the scientific question concerns distinct article pairs. It is simply a matter of being mathematically precise about the equivalence.
+
+The glossary also correctly distinguishes this from the uniform-null coherence excess. The latter compares linked-pair mean co-membership with the all-pairs mean, whereas the degree-corrected version compares it with a degree-weighted baseline. The two answer different questions.
+6.2 Tie alignment
+I would soften the table's claim that tie alignment "is" weighted fuzzy bipartite modularity.
+
+As described, tie alignment computes the tie-weighted average co-membership across the child × article relation, then compares it with a permutation-based expectation. It is a sensible measure of whether observed child–article ties connect entities with aligned memberships.
+
+But its normalisation,
+\[
+\frac{\text{observed}-\text{shuffled}}
+{1-\text{shuffled}},
+\]
+
+makes it a permutation-adjusted effect-size measure. That is not automatically identical to a conventional bipartite modularity statistic, even if the underlying observed-minus-expected component has a modularity-like interpretation.
+
+There is also a technical consideration from glossary E2: community numbering is free across facets, so the child and article memberships must be aligned before comparing matching community indices. The glossary documents this as a separate post-fit alignment procedure. 
+GitHub
+
+
+I would label tie alignment:
+A permutation-adjusted fuzzy bipartite assortativity/coherence measure, closely related to fuzzy bipartite modularity.
+
+That avoids claiming an exact equivalence that depends on the precise permutation null and normalisation.
+6.3 The broader implication of the table
+The most interesting observation is that you already have two readings of the observed data that are close relatives of fuzzy modularity:
+- Degree-corrected coherence excess measures whether linked article pairs have greater co-membership than expected under a degree-based null.
+- Tie alignment measures whether observed bipartite ties connect entities with more similar memberships than expected under a permutation null.
+These are not redundant with one another. They use different relations, different null models, and different units of analysis. But they already cover much of the descriptive question that fuzzy modularity would be intended to address.
+
+Consequently, adding another fuzzy modularity statistic may offer little additional information unless it tests a clearly specified structural property that these measures do not cover.
+
+7. What I would change in the overall reasoning
+I would retain the four arguments, but I would reorganise them into a hierarchy of claims.
+Argument	Keep?	Recommended formulation
+Modularity represents a restricted planted-partition structure	Yes	It does not evaluate the full flexibility of the NMTF's soft memberships and full relation-specific cores.
+High modularity can arise from random fluctuations	Yes	High in-sample modularity is not evidence of statistically meaningful structure without an appropriate null assessment.
+Seed instability makes modularity unreliable	Qualify	Hard-assignment instability raises concern, but does not directly establish instability of fuzzy modularity.
+Resolution limit and degeneracy impair discrimination	Qualify	They are known limitations, but do not prove that the \(K\)-curve will be flat in this application.
+Descriptive versus inferential distinction	Yes	In-sample modularity is not a suitable primary inferential criterion for selecting NMTF complexity.
+Held-out tie prediction	Yes	It is a suitable primary criterion, but should be combined with model stability and substantive checks.
+
+I would also add one argument that is currently implicit: the NMTF's relation-specific cores make assortativity an incomplete definition of a good community structure. A community pair can have a strong and meaningful connection even when the two communities have different numbers. In your model, off-diagonal core cells are not necessarily errors or evidence of poor communities. A criterion that rewards within-community concentration can therefore penalise structures that your model explicitly permits.
+
+This is, in my view, a more direct argument than relying heavily on modularity's resolution limit.
+8. Implications for choosing between \(K=4,5,6\)
+Given that your current results are similar, I would not introduce fuzzy modularity as another primary \(K\)-selection criterion.
+
+Instead, I would use the following decision logic:
+1. Predictive performance: identify whether one \(K\) has a reproducible advantage in held-out existence performance over the degree-only baseline. If differences are within the relevant uncertainty range, treat the candidates as predictively indistinguishable.
+2. Reproducibility: examine whether the communities recur across seeds and hold-out folds. Use the soft memberships and matched communities, not only changes in the largest-membership labels.
+3. Nesting and rearrangement: use the E8 analysis to establish whether moving from \(K=4\) to \(K=5\) or \(K=6\) produces meaningful subdivisions or merely rearranges the article memberships. The glossary already defines a replicate-based nesting yardstick and a chance-adjusted comparison for this purpose. 
+   GitHub
+4. Substantive interpretation: examine whether the additional communities have meaningful presence in the social and semantic domains, rather than being weak or detached communities.
+5. Descriptive coherence: retain degree-corrected coherence excess and tie alignment as supplementary readings. They can tell you whether the inferred communities exhibit particular assortative patterns, but should not decide \(K\) on their own.
+One caution about the last point: a higher \(K\) may produce more differentiated memberships and change co-membership scores even when the underlying article groupings are not more reproducible. Coherence excess should therefore be interpreted alongside the seed and nesting analyses, not in isolation.
+
+My provisional recommendation: if \(K=4,5,6\) are genuinely indistinguishable on held-out prediction and pass the same stability and substantive checks, prefer the smaller \(K\), unless the additional communities at \(K=5\) or \(K=6\) provide a reproducible and substantively meaningful distinction. That is a parsimonious decision rule, not evidence that the underlying phenomenon necessarily has exactly four communities.
+
+The E8 nesting analysis is particularly useful here: it can distinguish a genuine refinement from a rearrangement. If \(K=6\) mostly rearranges the \(K=4\) structure, with no reproducible new subdivisions, there is little reason to prefer it merely because it has more communities.
+
+Final verdict
+The fellow LLM's central recommendation is sound: do not use fuzzy modularity as the primary criterion for selecting \(K\) in this collective NMTF. Its strongest justification is the mismatch between the assortative structure assessed by modularity and the much more flexible cross-community structure permitted by your full-core NMTF. The descriptive-versus-inferential distinction reinforces that conclusion.
+
+I would make three corrections before using the reasoning in a methods document:
+1. Do not imply that Newman's likelihood equivalence applies directly to fuzzy modularity. It applies to the hard planted-partition formulation.
+2. Do not use hard-assignment seed instability as direct evidence that fuzzy modularity itself is unstable. The soft co-membership scores need to be examined.
+3. Call degree-corrected coherence excess and tie alignment modularity-related measures, with their respective null-model qualifications, rather than claiming both are exactly standard fuzzy modularity.
+The table's most useful conclusion is actually that you already have descriptive diagnostics for assortative concentration. Adding a further modularity statistic would probably be redundant unless it answers a distinct question. The decision between \(K=4,5,6\) should rest primarily on predictive performance, reproducibility, nesting, and substantive interpretation—not on which candidate produces the largest in-sample modularity.
