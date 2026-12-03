@@ -6111,3 +6111,19 @@ stage-2 cells): approach 1 author×affiliation AP 0.0034 vs 0.0016 (+109 %) at K
 article×affiliation 0.0129 vs 0.0104 (+24 %) at K 4, 0.0144 (+38 %) at K 6; semantic for comparison child×article +24 to
 +26 %, parent×child +38 to +48 %. Absolute AP is low because affiliation ties are rare among the cells (chance AP 0.0013 /
 0.0059). Corrected in the next message to the owner (which also wrongly said the correction was already recorded).
+
+### RL-473 — 2026-12-03 — Does approach 2's people grouping cost idea representation? Paired approach differences (reading only)
+Owner's question. From saved results (stage2_readings, stage2_k_readings, abstract_similarity), approach 2 − approach 1
+paired by hold-out group (shared hidden cells), mean ± SE over 10 groups, K 4 / 5 / 6:
+* idea coherence (relative co-membership excess of article pairs sharing ≥ 1 child hyperedge): −0.049 ± 0.002 (−41 %),
+  −0.053 (−34 %), −0.050 (−30 %); absolute −39 % / −33 % / −29 %.
+* semantic held-out existence gain (child×article, parent×child; over the degree-only reference): −0.0013 ± 0.0004 (−4 %),
+  −0.0012 ± 0.0007 (−4 %), −0.0018 ± 0.0009 (−6 %); value gain −2 % / −1 % / −4 % (−0.0039 ± 0.0008 at K 6).
+* abstract agreement level (Spearman of text similarity with co-membership): whole plain +0.0094 ± 0.0013 (+10 %), +0.0081
+  (+10 %), +0.0072 (+9 %); focal plain +6 % / +4 % / +11 %; masked variants +8 to +18 %.
+Reading: approach 2 groups articles that share hyperedges markedly less, predicts hidden semantic ties slightly less
+(within D1-M1's δ = 10 %), and its groupings agree more with abstract text similarity — which may itself carry shared
+authorship (co-authors' abstracts resemble each other); not separated here.
+Also: "two K-5 fits disagree on 29–32 % of communities" (RL-469 replicate mixed share) reformulated for the owner — mean
+share, over all ordered seed pairs and groups, of one fit's communities with < 60 % of their article mass in any single
+community of the other fit (≈ 1.5 of 5 per fit pair; K 4: 0.05–0.09, ≈ 0.2–0.35 of 4).
