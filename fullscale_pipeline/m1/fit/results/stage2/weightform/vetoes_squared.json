@@ -1,0 +1,8967 @@
+{
+ "cells_run": {
+  "1": [
+   4,
+   5,
+   6
+  ],
+  "2": [
+   4,
+   5,
+   6,
+   9
+  ]
+ },
+ "per_group": [
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7851471820796728,
+    "B_mean": 0.8415221920429341,
+    "A_adjusted": 0.6497459111162286,
+    "B_adjusted": 0.7533444841742688,
+    "per_facet_B": {
+     "article": 0.8627700469067255,
+     "author": 0.749901553436602,
+     "child": 0.9288857303375206,
+     "journal": 0.9025698930114174,
+     "organisation": 0.7237812568147455,
+     "parent": 0.8812246717505923
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5488576542290756,
+     "shuffled_mean": 0.2523442561327966,
+     "shuffled_95": 0.2541346875348816,
+     "adjusted": 0.3965908113841027,
+     "seed_sd": 0.0029990739858738588
+    },
+    {
+     "observed": 0.5406001651689543,
+     "shuffled_mean": 0.2511036318304042,
+     "shuffled_95": 0.2527022381826008,
+     "adjusted": 0.3865642105410643,
+     "seed_sd": 0.0029990739858738588
+    },
+    {
+     "observed": 0.545210553721746,
+     "shuffled_mean": 0.25106249637894684,
+     "shuffled_95": 0.252841331208014,
+     "adjusted": 0.3927538091237476,
+     "seed_sd": 0.0029990739858738588
+    },
+    {
+     "observed": 0.5462727619884806,
+     "shuffled_mean": 0.25156472650711237,
+     "shuffled_95": 0.25325644014267545,
+     "adjusted": 0.3937655611900671,
+     "seed_sd": 0.0029990739858738588
+    },
+    {
+     "observed": 0.5446281241261804,
+     "shuffled_mean": 0.2509551936077974,
+     "shuffled_95": 0.25264679540958385,
+     "adjusted": 0.3920632357533694,
+     "seed_sd": 0.0029990739858738588
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7854685092661989,
+     "B_mean": 0.8415221920429341,
+     "A_adjusted": 0.6502369205049796,
+     "B_adjusted": 0.7533444841742688,
+     "per_facet_B": {
+      "article": 0.8627700469067255,
+      "author": 0.749901553436602,
+      "child": 0.9288857303375206,
+      "journal": 0.9025698930114174,
+      "organisation": 0.7237812568147455,
+      "parent": 0.8812246717505923
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7937086244672804,
+    "B_mean": 0.8454122774244999,
+    "A_adjusted": 0.6640128168197181,
+    "B_adjusted": 0.7605680184997746,
+    "per_facet_B": {
+     "article": 0.8674380358376531,
+     "author": 0.7514676616281799,
+     "child": 0.9353092179258129,
+     "journal": 0.9091991337306519,
+     "organisation": 0.7201782997600674,
+     "parent": 0.8888813156646338
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5521459907960214,
+     "shuffled_mean": 0.25287773500666366,
+     "shuffled_95": 0.2542286154740405,
+     "adjusted": 0.4005612867018854,
+     "seed_sd": 0.0028298640527157784
+    },
+    {
+     "observed": 0.5448338917885119,
+     "shuffled_mean": 0.25187413731314634,
+     "shuffled_95": 0.2537781712861368,
+     "adjusted": 0.39159153437526734,
+     "seed_sd": 0.0028298640527157784
+    },
+    {
+     "observed": 0.5500129268673483,
+     "shuffled_mean": 0.2519577724668216,
+     "shuffled_95": 0.253973497983258,
+     "adjusted": 0.39844696386115025,
+     "seed_sd": 0.0028298640527157784
+    },
+    {
+     "observed": 0.5506553502786813,
+     "shuffled_mean": 0.2519145371807748,
+     "shuffled_95": 0.25364845306192096,
+     "adjusted": 0.39934048707760705,
+     "seed_sd": 0.0028298640527157784
+    },
+    {
+     "observed": 0.5508662187170273,
+     "shuffled_mean": 0.25123942321369613,
+     "shuffled_95": 0.2528989283205003,
+     "adjusted": 0.40016369022703585,
+     "seed_sd": 0.0028298640527157784
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7941247720835409,
+     "B_mean": 0.8454122774244999,
+     "A_adjusted": 0.6647094303406748,
+     "B_adjusted": 0.7605680184997746,
+     "per_facet_B": {
+      "article": 0.8674380358376531,
+      "author": 0.7514676616281799,
+      "child": 0.9353092179258129,
+      "journal": 0.9091991337306519,
+      "organisation": 0.7201782997600674,
+      "parent": 0.8888813156646338
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7976745628219691,
+    "B_mean": 0.8511416725430756,
+    "A_adjusted": 0.6701595498666688,
+    "B_adjusted": 0.768541368299266,
+    "per_facet_B": {
+     "article": 0.8701371395726121,
+     "author": 0.7666323027391738,
+     "child": 0.9352772453296353,
+     "journal": 0.9120745030283866,
+     "organisation": 0.7376047489009238,
+     "parent": 0.8851240956877218
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5504968990761088,
+     "shuffled_mean": 0.25288483684384755,
+     "shuffled_95": 0.2548552824148886,
+     "adjusted": 0.39834830948285566,
+     "seed_sd": 0.001360771861057479
+    },
+    {
+     "observed": 0.5513024241131488,
+     "shuffled_mean": 0.2522449002344651,
+     "shuffled_95": 0.25435623900162924,
+     "adjusted": 0.3999404671027396,
+     "seed_sd": 0.001360771861057479
+    },
+    {
+     "observed": 0.5499228874520453,
+     "shuffled_mean": 0.25182403259823793,
+     "shuffled_95": 0.2540043702422478,
+     "adjusted": 0.3984341489730472,
+     "seed_sd": 0.001360771861057479
+    },
+    {
+     "observed": 0.5499317545730408,
+     "shuffled_mean": 0.2527226396083557,
+     "shuffled_95": 0.2549888680069781,
+     "adjusted": 0.3977226271232401,
+     "seed_sd": 0.001360771861057479
+    },
+    {
+     "observed": 0.5476438163636683,
+     "shuffled_mean": 0.2518828057113885,
+     "shuffled_95": 0.2542172635571948,
+     "adjusted": 0.39534047995450833,
+     "seed_sd": 0.001360771861057479
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7979522997737312,
+     "B_mean": 0.8511416725430756,
+     "A_adjusted": 0.6706287690365301,
+     "B_adjusted": 0.768541368299266,
+     "per_facet_B": {
+      "article": 0.8701371395726121,
+      "author": 0.7666323027391738,
+      "child": 0.9352772453296353,
+      "journal": 0.9120745030283866,
+      "organisation": 0.7376047489009238,
+      "parent": 0.8851240956877218
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7834908461681762,
+    "B_mean": 0.8412732063640231,
+    "A_adjusted": 0.6467304718627298,
+    "B_adjusted": 0.7530969012480447,
+    "per_facet_B": {
+     "article": 0.8561732232523953,
+     "author": 0.7558952773340323,
+     "child": 0.9261874587887722,
+     "journal": 0.9003810929630932,
+     "organisation": 0.7349734944282353,
+     "parent": 0.874028691417611
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5455162342304946,
+     "shuffled_mean": 0.25089111940479747,
+     "shuffled_95": 0.252535204998749,
+     "adjusted": 0.3933007903892468,
+     "seed_sd": 0.0038783796941672635
+    },
+    {
+     "observed": 0.5503803543600015,
+     "shuffled_mean": 0.2521913607327092,
+     "shuffled_95": 0.25384107278910817,
+     "adjusted": 0.39875039945976076,
+     "seed_sd": 0.0038783796941672635
+    },
+    {
+     "observed": 0.5454562543528872,
+     "shuffled_mean": 0.2519501151196119,
+     "shuffled_95": 0.25363323114716546,
+     "adjusted": 0.39236171967355693,
+     "seed_sd": 0.0038783796941672635
+    },
+    {
+     "observed": 0.5413456851890882,
+     "shuffled_mean": 0.2524560013817458,
+     "shuffled_95": 0.25413293694700584,
+     "adjusted": 0.38645174644077207,
+     "seed_sd": 0.0038783796941672635
+    },
+    {
+     "observed": 0.5407742577952087,
+     "shuffled_mean": 0.25199546149607666,
+     "shuffled_95": 0.2536049265079785,
+     "adjusted": 0.386065567030804,
+     "seed_sd": 0.0038783796941672635
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7837183162771729,
+     "B_mean": 0.8412732063640231,
+     "A_adjusted": 0.6470875871635157,
+     "B_adjusted": 0.7530969012480447,
+     "per_facet_B": {
+      "article": 0.8561732232523953,
+      "author": 0.7558952773340323,
+      "child": 0.9261874587887722,
+      "journal": 0.9003810929630932,
+      "organisation": 0.7349734944282353,
+      "parent": 0.874028691417611
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.772251837307536,
+    "B_mean": 0.8306547806322438,
+    "A_adjusted": 0.6283588172472201,
+    "B_adjusted": 0.7364876433408913,
+    "per_facet_B": {
+     "article": 0.8502779735562148,
+     "author": 0.7354243664520789,
+     "child": 0.9258430284979055,
+     "journal": 0.8910436802140241,
+     "organisation": 0.7099603414594675,
+     "parent": 0.8713792936137732
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.544867515422294,
+     "shuffled_mean": 0.252174509514328,
+     "shuffled_95": 0.2537341315972989,
+     "adjusted": 0.3913921224026179,
+     "seed_sd": 0.0013142025246032304
+    },
+    {
+     "observed": 0.5440268116632522,
+     "shuffled_mean": 0.2515501793217027,
+     "shuffled_95": 0.2532849741119274,
+     "adjusted": 0.3907765414072607,
+     "seed_sd": 0.0013142025246032304
+    },
+    {
+     "observed": 0.542540141191548,
+     "shuffled_mean": 0.251686388875116,
+     "shuffled_95": 0.25354105316538617,
+     "adjusted": 0.38867895490931037,
+     "seed_sd": 0.0013142025246032304
+    },
+    {
+     "observed": 0.5461163615125839,
+     "shuffled_mean": 0.252476175838981,
+     "shuffled_95": 0.2543109932323187,
+     "adjusted": 0.3928171600459277,
+     "seed_sd": 0.0013142025246032304
+    },
+    {
+     "observed": 0.5439600602562871,
+     "shuffled_mean": 0.2511564708259057,
+     "shuffled_95": 0.25286386650981774,
+     "adjusted": 0.3910077045779068,
+     "seed_sd": 0.0013142025246032304
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.77253058561088,
+     "B_mean": 0.8306547806322438,
+     "A_adjusted": 0.6287801850734608,
+     "B_adjusted": 0.7364876433408913,
+     "per_facet_B": {
+      "article": 0.8502779735562148,
+      "author": 0.7354243664520789,
+      "child": 0.9258430284979055,
+      "journal": 0.8910436802140241,
+      "organisation": 0.7099603414594675,
+      "parent": 0.8713792936137732
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7750291277924835,
+    "B_mean": 0.8313675241351433,
+    "A_adjusted": 0.633262487678613,
+    "B_adjusted": 0.7375235950818751,
+    "per_facet_B": {
+     "article": 0.8529434892257284,
+     "author": 0.7309548445825146,
+     "child": 0.9270027181217776,
+     "journal": 0.9005391408985904,
+     "organisation": 0.700710802257868,
+     "parent": 0.8760541497243816
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.543844357291994,
+     "shuffled_mean": 0.25124388046619844,
+     "shuffled_95": 0.2528652145771815,
+     "adjusted": 0.3907820840355569,
+     "seed_sd": 0.003190854850267429
+    },
+    {
+     "observed": 0.5462032102247918,
+     "shuffled_mean": 0.2505826803724871,
+     "shuffled_95": 0.2523058822200469,
+     "adjusted": 0.39446717084045857,
+     "seed_sd": 0.003190854850267429
+    },
+    {
+     "observed": 0.5504492621995548,
+     "shuffled_mean": 0.25124570710757516,
+     "shuffled_95": 0.25258273441583645,
+     "adjusted": 0.3996017891746056,
+     "seed_sd": 0.003190854850267429
+    },
+    {
+     "observed": 0.5449678454500204,
+     "shuffled_mean": 0.2509658040995431,
+     "shuffled_95": 0.25266100094908334,
+     "adjusted": 0.39250816979996567,
+     "seed_sd": 0.003190854850267429
+    },
+    {
+     "observed": 0.5507980377571297,
+     "shuffled_mean": 0.2516911841266423,
+     "shuffled_95": 0.2533848114609648,
+     "adjusted": 0.39971045013200485,
+     "seed_sd": 0.003190854850267429
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7753507044267886,
+     "B_mean": 0.8313675241351433,
+     "A_adjusted": 0.6338128366594273,
+     "B_adjusted": 0.7375235950818751,
+     "per_facet_B": {
+      "article": 0.8529434892257284,
+      "author": 0.7309548445825146,
+      "child": 0.9270027181217776,
+      "journal": 0.9005391408985904,
+      "organisation": 0.700710802257868,
+      "parent": 0.8760541497243816
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7910670366207214,
+    "B_mean": 0.843934130945,
+    "A_adjusted": 0.6604511064439,
+    "B_adjusted": 0.7563852534514075,
+    "per_facet_B": {
+     "article": 0.8619238043044917,
+     "author": 0.7559327246416456,
+     "child": 0.9295889432276703,
+     "journal": 0.9070135218355244,
+     "organisation": 0.7301983775448422,
+     "parent": 0.8789474141158269
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5443779271655442,
+     "shuffled_mean": 0.2514215590356588,
+     "shuffled_95": 0.25310962495857003,
+     "adjusted": 0.39135026083905144,
+     "seed_sd": 0.0025999849166482717
+    },
+    {
+     "observed": 0.5499956309841775,
+     "shuffled_mean": 0.2508916320035252,
+     "shuffled_95": 0.2526701774773864,
+     "adjusted": 0.3992800130915903,
+     "seed_sd": 0.0025999849166482717
+    },
+    {
+     "observed": 0.543267726884851,
+     "shuffled_mean": 0.2517797711172142,
+     "shuffled_95": 0.2535990559286315,
+     "adjusted": 0.3895750803247804,
+     "seed_sd": 0.0025999849166482717
+    },
+    {
+     "observed": 0.5447151944391155,
+     "shuffled_mean": 0.2513346530895904,
+     "shuffled_95": 0.2530365396059368,
+     "adjusted": 0.39187140497452866,
+     "seed_sd": 0.0025999849166482717
+    },
+    {
+     "observed": 0.5456477207456781,
+     "shuffled_mean": 0.25167199902900633,
+     "shuffled_95": 0.2532130382020051,
+     "adjusted": 0.39284340734974954,
+     "seed_sd": 0.0025999849166482717
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.79121593855907,
+     "B_mean": 0.843934130945,
+     "A_adjusted": 0.6607470019440992,
+     "B_adjusted": 0.7563852534514075,
+     "per_facet_B": {
+      "article": 0.8619238043044917,
+      "author": 0.7559327246416456,
+      "child": 0.9295889432276703,
+      "journal": 0.9070135218355244,
+      "organisation": 0.7301983775448422,
+      "parent": 0.8789474141158269
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7900872539568271,
+    "B_mean": 0.844304977406324,
+    "A_adjusted": 0.6575720246321557,
+    "B_adjusted": 0.756752968629567,
+    "per_facet_B": {
+     "article": 0.8589312494206565,
+     "author": 0.7615408709420486,
+     "child": 0.9287041417710089,
+     "journal": 0.9013808593822314,
+     "organisation": 0.7387057561920863,
+     "parent": 0.8765669867299124
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5463992842419723,
+     "shuffled_mean": 0.25099242608069705,
+     "shuffled_95": 0.2527240837475274,
+     "adjusted": 0.39439769162214366,
+     "seed_sd": 0.003696621832914305
+    },
+    {
+     "observed": 0.54129930054969,
+     "shuffled_mean": 0.2519711550124141,
+     "shuffled_95": 0.25345864237999244,
+     "adjusted": 0.3867874179933229,
+     "seed_sd": 0.003696621832914305
+    },
+    {
+     "observed": 0.544471210347379,
+     "shuffled_mean": 0.2519429663003282,
+     "shuffled_95": 0.25365326449072306,
+     "adjusted": 0.3910507232320128,
+     "seed_sd": 0.003696621832914305
+    },
+    {
+     "observed": 0.5474055031633114,
+     "shuffled_mean": 0.2508901120986262,
+     "shuffled_95": 0.2524444150833188,
+     "adjusted": 0.3958236246158371,
+     "seed_sd": 0.003696621832914305
+    },
+    {
+     "observed": 0.5384725797577458,
+     "shuffled_mean": 0.2514079062026054,
+     "shuffled_95": 0.25290148463398177,
+     "adjusted": 0.3834727563030261,
+     "seed_sd": 0.003696621832914305
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7905074636754904,
+     "B_mean": 0.844304977406324,
+     "A_adjusted": 0.6582579392626846,
+     "B_adjusted": 0.756752968629567,
+     "per_facet_B": {
+      "article": 0.8589312494206565,
+      "author": 0.7615408709420486,
+      "child": 0.9287041417710089,
+      "journal": 0.9013808593822314,
+      "organisation": 0.7387057561920863,
+      "parent": 0.8765669867299124
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.776926917750193,
+    "B_mean": 0.829345892563145,
+    "A_adjusted": 0.6359063974410472,
+    "B_adjusted": 0.7336251721346349,
+    "per_facet_B": {
+     "article": 0.8424407588411398,
+     "author": 0.7439578880263775,
+     "child": 0.9178090982997789,
+     "journal": 0.8961772303878247,
+     "organisation": 0.7148010946273236,
+     "parent": 0.8608892851964249
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5520297545620992,
+     "shuffled_mean": 0.2531849758116297,
+     "shuffled_95": 0.2551647419064967,
+     "adjusted": 0.40015903412662396,
+     "seed_sd": 0.005273692332108145
+    },
+    {
+     "observed": 0.5445843966400702,
+     "shuffled_mean": 0.2510502315127711,
+     "shuffled_95": 0.2532293161756681,
+     "adjusted": 0.39192770660734166,
+     "seed_sd": 0.005273692332108145
+    },
+    {
+     "observed": 0.5373276239798802,
+     "shuffled_mean": 0.2515177845375327,
+     "shuffled_95": 0.25369566779747865,
+     "adjusted": 0.3818525457759249,
+     "seed_sd": 0.005273692332108145
+    },
+    {
+     "observed": 0.5463019674987717,
+     "shuffled_mean": 0.25211973519715186,
+     "shuffled_95": 0.2539823312763209,
+     "adjusted": 0.39335472019598006,
+     "seed_sd": 0.005273692332108145
+    },
+    {
+     "observed": 0.54388220363935,
+     "shuffled_mean": 0.25091123183876807,
+     "shuffled_95": 0.25320857733155777,
+     "adjusted": 0.3911031432492706,
+     "seed_sd": 0.005273692332108145
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7773651227408332,
+     "B_mean": 0.829345892563145,
+     "A_adjusted": 0.6367306718961794,
+     "B_adjusted": 0.7336251721346349,
+     "per_facet_B": {
+      "article": 0.8424407588411398,
+      "author": 0.7439578880263775,
+      "child": 0.9178090982997789,
+      "journal": 0.8961772303878247,
+      "organisation": 0.7148010946273236,
+      "parent": 0.8608892851964249
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 4,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7940127186334557,
+    "B_mean": 0.846116246626593,
+    "A_adjusted": 0.6631045096562355,
+    "B_adjusted": 0.7597799731403787,
+    "per_facet_B": {
+     "article": 0.8607183495080137,
+     "author": 0.761785961858483,
+     "child": 0.9300926879824427,
+     "journal": 0.9085537063621901,
+     "organisation": 0.7359140971299465,
+     "parent": 0.8796326769184818
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5500804829918926,
+     "shuffled_mean": 0.2523290021575224,
+     "shuffled_95": 0.2543588894526346,
+     "adjusted": 0.39823863931271775,
+     "seed_sd": 0.00253638167750138
+    },
+    {
+     "observed": 0.5500854986215016,
+     "shuffled_mean": 0.25130545323770587,
+     "shuffled_95": 0.25336833738776,
+     "adjusted": 0.3990680133518543,
+     "seed_sd": 0.00253638167750138
+    },
+    {
+     "observed": 0.5456191195832992,
+     "shuffled_mean": 0.25407064533819823,
+     "shuffled_95": 0.25578796244155233,
+     "adjusted": 0.3908526624177254,
+     "seed_sd": 0.00253638167750138
+    },
+    {
+     "observed": 0.5445430182411378,
+     "shuffled_mean": 0.25110437395255814,
+     "shuffled_95": 0.25293185796304496,
+     "adjusted": 0.391828492626275,
+     "seed_sd": 0.00253638167750138
+    },
+    {
+     "observed": 0.5471717010434093,
+     "shuffled_mean": 0.2518762957312729,
+     "shuffled_95": 0.253894132561561,
+     "adjusted": 0.3947146756976248,
+     "seed_sd": 0.00253638167750138
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7944028477955384,
+     "B_mean": 0.846116246626593,
+     "A_adjusted": 0.6637595863181254,
+     "B_adjusted": 0.7597799731403787,
+     "per_facet_B": {
+      "article": 0.8607183495080137,
+      "author": 0.761785961858483,
+      "child": 0.9300926879824427,
+      "journal": 0.9085537063621901,
+      "organisation": 0.7359140971299465,
+      "parent": 0.8796326769184818
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7298814327411154,
+    "B_mean": 0.7840474662076652,
+    "A_adjusted": 0.5858789785890766,
+    "B_adjusted": 0.6883787992364665,
+    "per_facet_B": {
+     "article": 0.772273975441274,
+     "author": 0.7102739709010765,
+     "child": 0.8816495714699009,
+     "journal": 0.8741143957378666,
+     "organisation": 0.6934917543971515,
+     "parent": 0.7724811292987213
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5133858225026808,
+     "shuffled_mean": 0.20685787247718457,
+     "shuffled_95": 0.20843631898313972,
+     "adjusted": 0.3864729149904835,
+     "seed_sd": 0.004116434602441637
+    },
+    {
+     "observed": 0.5040422259840434,
+     "shuffled_mean": 0.20291702804332845,
+     "shuffled_95": 0.20422999377711845,
+     "adjusted": 0.37778400559921094,
+     "seed_sd": 0.004116434602441637
+    },
+    {
+     "observed": 0.5123240463521455,
+     "shuffled_mean": 0.20303745162184886,
+     "shuffled_95": 0.20426009078189333,
+     "adjusted": 0.38808171771648053,
+     "seed_sd": 0.004116434602441637
+    },
+    {
+     "observed": 0.5123966850755362,
+     "shuffled_mean": 0.20401077324012487,
+     "shuffled_95": 0.20539079794406287,
+     "adjusted": 0.3874247307224443,
+     "seed_sd": 0.004116434602441637
+    },
+    {
+     "observed": 0.5068578110149182,
+     "shuffled_mean": 0.20760373850067956,
+     "shuffled_95": 0.20885643360902137,
+     "adjusted": 0.37765709791210983,
+     "seed_sd": 0.004116434602441637
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7305904946382986,
+     "B_mean": 0.7840474662076652,
+     "A_adjusted": 0.5868522139600856,
+     "B_adjusted": 0.6883787992364665,
+     "per_facet_B": {
+      "article": 0.772273975441274,
+      "author": 0.7102739709010765,
+      "child": 0.8816495714699009,
+      "journal": 0.8741143957378666,
+      "organisation": 0.6934917543971515,
+      "parent": 0.7724811292987213
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7304401369421732,
+    "B_mean": 0.7851331245773766,
+    "A_adjusted": 0.5882458414309505,
+    "B_adjusted": 0.691729677102217,
+    "per_facet_B": {
+     "article": 0.7820958106521244,
+     "author": 0.7027915193798047,
+     "child": 0.8751688194997354,
+     "journal": 0.8779399039874669,
+     "organisation": 0.6789212964786119,
+     "parent": 0.793881397466517
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5095104101117133,
+     "shuffled_mean": 0.2047206431050509,
+     "shuffled_95": 0.20639183624189555,
+     "adjusted": 0.38324868408086066,
+     "seed_sd": 0.002540307408225289
+    },
+    {
+     "observed": 0.5129963796592667,
+     "shuffled_mean": 0.20051251791084101,
+     "shuffled_95": 0.20204554822412865,
+     "adjusted": 0.39085522756637414,
+     "seed_sd": 0.002540307408225289
+    },
+    {
+     "observed": 0.5097515571106636,
+     "shuffled_mean": 0.20534892934503987,
+     "shuffled_95": 0.20701639111787534,
+     "adjusted": 0.3830645159953433,
+     "seed_sd": 0.002540307408225289
+    },
+    {
+     "observed": 0.5142560625559408,
+     "shuffled_mean": 0.20080250879461178,
+     "shuffled_95": 0.20229839998706453,
+     "adjusted": 0.3922103825533326,
+     "seed_sd": 0.002540307408225289
+    },
+    {
+     "observed": 0.5082692408458909,
+     "shuffled_mean": 0.202553266254477,
+     "shuffled_95": 0.20418847205511223,
+     "adjusted": 0.38336852062268567,
+     "seed_sd": 0.002540307408225289
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7311732920451454,
+     "B_mean": 0.7851331245773766,
+     "A_adjusted": 0.5893924786113729,
+     "B_adjusted": 0.691729677102217,
+     "per_facet_B": {
+      "article": 0.7820958106521244,
+      "author": 0.7027915193798047,
+      "child": 0.8751688194997354,
+      "journal": 0.8779399039874669,
+      "organisation": 0.6789212964786119,
+      "parent": 0.793881397466517
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7348227905657634,
+    "B_mean": 0.7926574667162148,
+    "A_adjusted": 0.5950733559321233,
+    "B_adjusted": 0.7020809908462514,
+    "per_facet_B": {
+     "article": 0.799924218850465,
+     "author": 0.7024190272416705,
+     "child": 0.8857320872356496,
+     "journal": 0.8812794836653373,
+     "organisation": 0.6706056069284382,
+     "parent": 0.8159843763757284
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5141389016782275,
+     "shuffled_mean": 0.20048713223483386,
+     "shuffled_95": 0.20233790348434305,
+     "adjusted": 0.39230359146079413,
+     "seed_sd": 0.0017601507101288954
+    },
+    {
+     "observed": 0.5120964493432947,
+     "shuffled_mean": 0.20285266014627776,
+     "shuffled_95": 0.2044678742812902,
+     "adjusted": 0.387938055784974,
+     "seed_sd": 0.0017601507101288954
+    },
+    {
+     "observed": 0.5160473329268317,
+     "shuffled_mean": 0.20219861434506828,
+     "shuffled_95": 0.2040520078817368,
+     "adjusted": 0.39339204496883456,
+     "seed_sd": 0.0017601507101288954
+    },
+    {
+     "observed": 0.5157543786706767,
+     "shuffled_mean": 0.20231699276104478,
+     "shuffled_95": 0.20421386530000882,
+     "adjusted": 0.39293476614794953,
+     "seed_sd": 0.0017601507101288954
+    },
+    {
+     "observed": 0.5162832839416066,
+     "shuffled_mean": 0.20065469016879958,
+     "shuffled_95": 0.20299146808366,
+     "adjusted": 0.3948588799995074,
+     "seed_sd": 0.0017601507101288954
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7354195339374492,
+     "B_mean": 0.7926574667162148,
+     "A_adjusted": 0.5960318110051049,
+     "B_adjusted": 0.7020809908462514,
+     "per_facet_B": {
+      "article": 0.799924218850465,
+      "author": 0.7024190272416705,
+      "child": 0.8857320872356496,
+      "journal": 0.8812794836653373,
+      "organisation": 0.6706056069284382,
+      "parent": 0.8159843763757284
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7375807018086615,
+    "B_mean": 0.7983169169398004,
+    "A_adjusted": 0.5995493713823692,
+    "B_adjusted": 0.7108806692182972,
+    "per_facet_B": {
+     "article": 0.7927804598571659,
+     "author": 0.7254292117463749,
+     "child": 0.8818655960054335,
+     "journal": 0.8749210917918454,
+     "organisation": 0.7158442613160165,
+     "parent": 0.7990608809219668
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.508954314624823,
+     "shuffled_mean": 0.20696041001370236,
+     "shuffled_95": 0.2085031433582679,
+     "adjusted": 0.3808055845185971,
+     "seed_sd": 0.002651171452186724
+    },
+    {
+     "observed": 0.514897721996226,
+     "shuffled_mean": 0.2037638648121274,
+     "shuffled_95": 0.20541629786396076,
+     "adjusted": 0.3907557613052644,
+     "seed_sd": 0.002651171452186724
+    },
+    {
+     "observed": 0.508371123679853,
+     "shuffled_mean": 0.20235738638876374,
+     "shuffled_95": 0.20390214187851838,
+     "adjusted": 0.3836476788842147,
+     "seed_sd": 0.002651171452186724
+    },
+    {
+     "observed": 0.5117240051858738,
+     "shuffled_mean": 0.2002219455134059,
+     "shuffled_95": 0.20191903844025375,
+     "adjusted": 0.3894856303258185,
+     "seed_sd": 0.002651171452186724
+    },
+    {
+     "observed": 0.5097104202867778,
+     "shuffled_mean": 0.2048728812768947,
+     "shuffled_95": 0.206505848653548,
+     "adjusted": 0.3833821433476219,
+     "seed_sd": 0.002651171452186724
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7382946706629826,
+     "B_mean": 0.7983169169398004,
+     "A_adjusted": 0.6006508231816833,
+     "B_adjusted": 0.7108806692182972,
+     "per_facet_B": {
+      "article": 0.7927804598571659,
+      "author": 0.7254292117463749,
+      "child": 0.8818655960054335,
+      "journal": 0.8749210917918454,
+      "organisation": 0.7158442613160165,
+      "parent": 0.7990608809219668
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7330423730771864,
+    "B_mean": 0.7869448725895783,
+    "A_adjusted": 0.5927362831923053,
+    "B_adjusted": 0.6943219235194433,
+    "per_facet_B": {
+     "article": 0.785420758161694,
+     "author": 0.7017001434001529,
+     "child": 0.8809937234059959,
+     "journal": 0.8735305325592027,
+     "organisation": 0.6813412146340388,
+     "parent": 0.7986828633763864
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5137866960333218,
+     "shuffled_mean": 0.2014244875148594,
+     "shuffled_95": 0.2028237937268618,
+     "adjusted": 0.3911492446674223,
+     "seed_sd": 0.0025151013035508655
+    },
+    {
+     "observed": 0.5077811948858705,
+     "shuffled_mean": 0.2021489994441547,
+     "shuffled_95": 0.20356982307954682,
+     "adjusted": 0.383069263845992,
+     "seed_sd": 0.0025151013035508655
+    },
+    {
+     "observed": 0.5121540610202763,
+     "shuffled_mean": 0.20138872988572748,
+     "shuffled_95": 0.20292554217270414,
+     "adjusted": 0.389132163248938,
+     "seed_sd": 0.0025151013035508655
+    },
+    {
+     "observed": 0.5137567266711884,
+     "shuffled_mean": 0.2081241430348813,
+     "shuffled_95": 0.2098062921476367,
+     "adjusted": 0.38596022463375834,
+     "seed_sd": 0.0025151013035508655
+    },
+    {
+     "observed": 0.5131298579146478,
+     "shuffled_mean": 0.20209951890278555,
+     "shuffled_95": 0.20375307976733362,
+     "adjusted": 0.38981094306918584,
+     "seed_sd": 0.0025151013035508655
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7338656154718505,
+     "B_mean": 0.7869448725895783,
+     "A_adjusted": 0.5940214417636213,
+     "B_adjusted": 0.6943219235194433,
+     "per_facet_B": {
+      "article": 0.785420758161694,
+      "author": 0.7017001434001529,
+      "child": 0.8809937234059959,
+      "journal": 0.8735305325592027,
+      "organisation": 0.6813412146340388,
+      "parent": 0.7986828633763864
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7503775244961547,
+    "B_mean": 0.8070165110565071,
+    "A_adjusted": 0.6181745242375893,
+    "B_adjusted": 0.7213310544009891,
+    "per_facet_B": {
+     "article": 0.8044049261631964,
+     "author": 0.7320086148665964,
+     "child": 0.8956340766011796,
+     "journal": 0.8850191201258657,
+     "organisation": 0.7121792090403994,
+     "parent": 0.8128531195418051
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5080325686196203,
+     "shuffled_mean": 0.20509635085102063,
+     "shuffled_95": 0.20653843580647777,
+     "adjusted": 0.3810980338219883,
+     "seed_sd": 0.0033266218358755633
+    },
+    {
+     "observed": 0.5110189529243099,
+     "shuffled_mean": 0.20396189115404967,
+     "shuffled_95": 0.20522522081344366,
+     "adjusted": 0.385731610532332,
+     "seed_sd": 0.0033266218358755633
+    },
+    {
+     "observed": 0.5121000688604858,
+     "shuffled_mean": 0.20193821202208945,
+     "shuffled_95": 0.20325054127885475,
+     "adjusted": 0.38864391393086123,
+     "seed_sd": 0.0033266218358755633
+    },
+    {
+     "observed": 0.5113857657351011,
+     "shuffled_mean": 0.20137122900685706,
+     "shuffled_95": 0.20274858782492183,
+     "adjusted": 0.3881835315583763,
+     "seed_sd": 0.0033266218358755633
+    },
+    {
+     "observed": 0.504054492132162,
+     "shuffled_mean": 0.20414097856363095,
+     "shuffled_95": 0.20557744699506508,
+     "adjusted": 0.37684251292049964,
+     "seed_sd": 0.0033266218358755633
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7509365212131709,
+     "B_mean": 0.8070165110565071,
+     "A_adjusted": 0.6189868217080745,
+     "B_adjusted": 0.7213310544009891,
+     "per_facet_B": {
+      "article": 0.8044049261631964,
+      "author": 0.7320086148665964,
+      "child": 0.8956340766011796,
+      "journal": 0.8850191201258657,
+      "organisation": 0.7121792090403994,
+      "parent": 0.8128531195418051
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7185653221905832,
+    "B_mean": 0.769571483701502,
+    "A_adjusted": 0.569181292166405,
+    "B_adjusted": 0.6697651914093053,
+    "per_facet_B": {
+     "article": 0.7499563458068516,
+     "author": 0.7003137373945689,
+     "child": 0.8624129918205069,
+     "journal": 0.8666350166729376,
+     "organisation": 0.6828460298858078,
+     "parent": 0.755264780628339
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5061509929434433,
+     "shuffled_mean": 0.20689397973633744,
+     "shuffled_95": 0.20853745924537778,
+     "adjusted": 0.3773228364949493,
+     "seed_sd": 0.0020790341982626324
+    },
+    {
+     "observed": 0.5097229730856373,
+     "shuffled_mean": 0.20248752132767087,
+     "shuffled_95": 0.20424317421853327,
+     "adjusted": 0.38524218739428534,
+     "seed_sd": 0.0020790341982626324
+    },
+    {
+     "observed": 0.5104841973612585,
+     "shuffled_mean": 0.20244646154983034,
+     "shuffled_95": 0.20407246479553232,
+     "adjusted": 0.3862282855769363,
+     "seed_sd": 0.0020790341982626324
+    },
+    {
+     "observed": 0.5086981620088403,
+     "shuffled_mean": 0.20082756962346407,
+     "shuffled_95": 0.20246162340352883,
+     "adjusted": 0.385236753275286,
+     "seed_sd": 0.0020790341982626324
+    },
+    {
+     "observed": 0.5116317206134796,
+     "shuffled_mean": 0.2037755222034978,
+     "shuffled_95": 0.20522381751659813,
+     "adjusted": 0.3866449814026732,
+     "seed_sd": 0.0020790341982626324
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7190558136941475,
+     "B_mean": 0.769571483701502,
+     "A_adjusted": 0.5699526310666592,
+     "B_adjusted": 0.6697651914093053,
+     "per_facet_B": {
+      "article": 0.7499563458068516,
+      "author": 0.7003137373945689,
+      "child": 0.8624129918205069,
+      "journal": 0.8666350166729376,
+      "organisation": 0.6828460298858078,
+      "parent": 0.755264780628339
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6798767378623607,
+    "B_mean": 0.739799263900708,
+    "A_adjusted": 0.510223205102749,
+    "B_adjusted": 0.624543144158414,
+    "per_facet_B": {
+     "article": 0.7374419716090295,
+     "author": 0.639187028005396,
+     "child": 0.838759252472,
+     "journal": 0.8463790571154208,
+     "organisation": 0.6172605580952546,
+     "parent": 0.7597677161071479
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.506571792060649,
+     "shuffled_mean": 0.20135535583758024,
+     "shuffled_95": 0.20305051993182457,
+     "adjusted": 0.38216801233690745,
+     "seed_sd": 0.002808911926460059
+    },
+    {
+     "observed": 0.508526239942208,
+     "shuffled_mean": 0.20160069090068827,
+     "shuffled_95": 0.20310111240198322,
+     "adjusted": 0.3844261205433254,
+     "seed_sd": 0.002808911926460059
+    },
+    {
+     "observed": 0.5071740848253742,
+     "shuffled_mean": 0.2010351541693856,
+     "shuffled_95": 0.2026914496989202,
+     "adjusted": 0.3831694626535445,
+     "seed_sd": 0.002808911926460059
+    },
+    {
+     "observed": 0.5071291050799086,
+     "shuffled_mean": 0.20885511841401214,
+     "shuffled_95": 0.21023743696997332,
+     "adjusted": 0.3770156309018321,
+     "seed_sd": 0.002808911926460059
+    },
+    {
+     "observed": 0.5134218638131216,
+     "shuffled_mean": 0.20097404396178953,
+     "shuffled_95": 0.2027888547812884,
+     "adjusted": 0.39103588248939236,
+     "seed_sd": 0.002808911926460059
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.680490321549927,
+     "B_mean": 0.739799263900708,
+     "A_adjusted": 0.5111350021479801,
+     "B_adjusted": 0.624543144158414,
+     "per_facet_B": {
+      "article": 0.7374419716090295,
+      "author": 0.639187028005396,
+      "child": 0.838759252472,
+      "journal": 0.8463790571154208,
+      "organisation": 0.6172605580952546,
+      "parent": 0.7597677161071479
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6753835897405331,
+    "B_mean": 0.7211131349509502,
+    "A_adjusted": 0.5034471207415636,
+    "B_adjusted": 0.6009404825933335,
+    "per_facet_B": {
+     "article": 0.7061507075204203,
+     "author": 0.6310301622897769,
+     "child": 0.840882275491418,
+     "journal": 0.8384945971013403,
+     "organisation": 0.6099747671936281,
+     "parent": 0.7001463001091177
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5146868660042446,
+     "shuffled_mean": 0.20353499754930474,
+     "shuffled_95": 0.20519075155704958,
+     "adjusted": 0.3906660901578053,
+     "seed_sd": 0.0024615725082954946
+    },
+    {
+     "observed": 0.5097117621148833,
+     "shuffled_mean": 0.20406199996238894,
+     "shuffled_95": 0.2056520926800779,
+     "adjusted": 0.38401202372301774,
+     "seed_sd": 0.0024615725082954946
+    },
+    {
+     "observed": 0.5156211019116552,
+     "shuffled_mean": 0.20065221641857048,
+     "shuffled_95": 0.20243092249161707,
+     "adjusted": 0.39403234982636176,
+     "seed_sd": 0.0024615725082954946
+    },
+    {
+     "observed": 0.5153482010953823,
+     "shuffled_mean": 0.20631461824548944,
+     "shuffled_95": 0.20802071624739327,
+     "adjusted": 0.38936534545558493,
+     "seed_sd": 0.0024615725082954946
+    },
+    {
+     "observed": 0.5127068352410189,
+     "shuffled_mean": 0.20214841787156873,
+     "shuffled_95": 0.20378152135905314,
+     "adjusted": 0.389243343406016,
+     "seed_sd": 0.0024615725082954946
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6754954145677619,
+     "B_mean": 0.7211131349509502,
+     "A_adjusted": 0.5035734326477848,
+     "B_adjusted": 0.6009404825933335,
+     "per_facet_B": {
+      "article": 0.7061507075204203,
+      "author": 0.6310301622897769,
+      "child": 0.840882275491418,
+      "journal": 0.8384945971013403,
+      "organisation": 0.6099747671936281,
+      "parent": 0.7001463001091177
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 5,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7104504320527113,
+    "B_mean": 0.7656214572393563,
+    "A_adjusted": 0.5573237454713336,
+    "B_adjusted": 0.6628715578699336,
+    "per_facet_B": {
+     "article": 0.7641006836091042,
+     "author": 0.6828564493471143,
+     "child": 0.8566182758069999,
+     "journal": 0.8588843614344187,
+     "organisation": 0.6582496612707657,
+     "parent": 0.773019311967734
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5112558938930205,
+     "shuffled_mean": 0.2061047327241556,
+     "shuffled_95": 0.20753590970013133,
+     "adjusted": 0.3843720623451431,
+     "seed_sd": 0.0026634639568838213
+    },
+    {
+     "observed": 0.5120583003710328,
+     "shuffled_mean": 0.20009726899326596,
+     "shuffled_95": 0.20157888316220762,
+     "adjusted": 0.3899987076992998,
+     "seed_sd": 0.0026634639568838213
+    },
+    {
+     "observed": 0.5126689118286175,
+     "shuffled_mean": 0.20047881141465107,
+     "shuffled_95": 0.20190253607673347,
+     "adjusted": 0.3904713281787405,
+     "seed_sd": 0.0026634639568838213
+    },
+    {
+     "observed": 0.507611712781322,
+     "shuffled_mean": 0.20203874333018745,
+     "shuffled_95": 0.20373503832645126,
+     "adjusted": 0.3829421126614638,
+     "seed_sd": 0.0026634639568838213
+    },
+    {
+     "observed": 0.5068728561112283,
+     "shuffled_mean": 0.20380592599787872,
+     "shuffled_95": 0.20552902150125085,
+     "adjusted": 0.38064454384841623,
+     "seed_sd": 0.0026634639568838213
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.71111083923189,
+     "B_mean": 0.7656214572393563,
+     "A_adjusted": 0.5583635599261361,
+     "B_adjusted": 0.6628715578699336,
+     "per_facet_B": {
+      "article": 0.7641006836091042,
+      "author": 0.6828564493471143,
+      "child": 0.8566182758069999,
+      "journal": 0.8588843614344187,
+      "organisation": 0.6582496612707657,
+      "parent": 0.773019311967734
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7188906525166161,
+    "B_mean": 0.7665896841433764,
+    "A_adjusted": 0.5882710002553656,
+    "B_adjusted": 0.6825899762429571,
+    "per_facet_B": {
+     "article": 0.7390289238409248,
+     "author": 0.6913462954840945,
+     "child": 0.8805730869011453,
+     "journal": 0.8661893441307089,
+     "organisation": 0.6682368771105514,
+     "parent": 0.754163577392833
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.49905198005481644,
+     "shuffled_mean": 0.17175170035796267,
+     "shuffled_95": 0.17317677778473317,
+     "adjusted": 0.395171689260709,
+     "seed_sd": 0.0021578254279683374
+    },
+    {
+     "observed": 0.49726796641842674,
+     "shuffled_mean": 0.1718010569475296,
+     "shuffled_95": 0.17301761814061675,
+     "adjusted": 0.39298155618423347,
+     "seed_sd": 0.0021578254279683374
+    },
+    {
+     "observed": 0.49625564979684317,
+     "shuffled_mean": 0.17151804108141508,
+     "shuffled_95": 0.17276029454584596,
+     "adjusted": 0.3919670250144097,
+     "seed_sd": 0.0021578254279683374
+    },
+    {
+     "observed": 0.4932919446349379,
+     "shuffled_mean": 0.17284925384515293,
+     "shuffled_95": 0.17414185276448568,
+     "adjusted": 0.38740543036371317,
+     "seed_sd": 0.0021578254279683374
+    },
+    {
+     "observed": 0.4952546931023495,
+     "shuffled_mean": 0.17363510080863412,
+     "shuffled_95": 0.17481063753269724,
+     "adjusted": 0.38919803177559237,
+     "seed_sd": 0.0021578254279683374
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7199720451942009,
+     "B_mean": 0.7665896841433764,
+     "A_adjusted": 0.5898729032805365,
+     "B_adjusted": 0.6825899762429571,
+     "per_facet_B": {
+      "article": 0.7390289238409248,
+      "author": 0.6913462954840945,
+      "child": 0.8805730869011453,
+      "journal": 0.8661893441307089,
+      "organisation": 0.6682368771105514,
+      "parent": 0.754163577392833
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7204618207813935,
+    "B_mean": 0.7674078239879056,
+    "A_adjusted": 0.5897800586405622,
+    "B_adjusted": 0.6817944719458322,
+    "per_facet_B": {
+     "article": 0.7272783446731333,
+     "author": 0.7034038508058863,
+     "child": 0.8785069886895697,
+     "journal": 0.8693829802267189,
+     "organisation": 0.688349776241503,
+     "parent": 0.7375250032906238
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4950050654114346,
+     "shuffled_mean": 0.17280088378130096,
+     "shuffled_95": 0.17429878294275253,
+     "adjusted": 0.3895122411433376,
+     "seed_sd": 0.003160363337002608
+    },
+    {
+     "observed": 0.4945115852929003,
+     "shuffled_mean": 0.17271192356683485,
+     "shuffled_95": 0.1742127855812322,
+     "adjusted": 0.38898138495298734,
+     "seed_sd": 0.003160363337002608
+    },
+    {
+     "observed": 0.49514727504614897,
+     "shuffled_mean": 0.1729418297521391,
+     "shuffled_95": 0.174210700374251,
+     "adjusted": 0.38958014911750183,
+     "seed_sd": 0.003160363337002608
+    },
+    {
+     "observed": 0.48841275243624477,
+     "shuffled_mean": 0.17354299117537259,
+     "shuffled_95": 0.17482817157827957,
+     "adjusted": 0.3809874656501182,
+     "seed_sd": 0.003160363337002608
+    },
+    {
+     "observed": 0.4964868136635185,
+     "shuffled_mean": 0.17432874715057414,
+     "shuffled_95": 0.1756618223391797,
+     "adjusted": 0.39017716240109296,
+     "seed_sd": 0.003160363337002608
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7213314846714577,
+     "B_mean": 0.7674078239879056,
+     "A_adjusted": 0.5910424851296947,
+     "B_adjusted": 0.6817944719458322,
+     "per_facet_B": {
+      "article": 0.7272783446731333,
+      "author": 0.7034038508058863,
+      "child": 0.8785069886895697,
+      "journal": 0.8693829802267189,
+      "organisation": 0.688349776241503,
+      "parent": 0.7375250032906238
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7141492320262445,
+    "B_mean": 0.764008565889531,
+    "A_adjusted": 0.5809221870976474,
+    "B_adjusted": 0.6800638338840036,
+    "per_facet_B": {
+     "article": 0.7370378796762449,
+     "author": 0.6985464638637653,
+     "child": 0.8702488256424588,
+     "journal": 0.8707395001644024,
+     "organisation": 0.6741203295282385,
+     "parent": 0.7333583964620755
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.49976130400251734,
+     "shuffled_mean": 0.1708917828523478,
+     "shuffled_95": 0.17245247709686887,
+     "adjusted": 0.3966545190947041,
+     "seed_sd": 0.002145236572256744
+    },
+    {
+     "observed": 0.49643920925247403,
+     "shuffled_mean": 0.17173127159282295,
+     "shuffled_95": 0.17322836758745128,
+     "adjusted": 0.39203211050124864,
+     "seed_sd": 0.002145236572256744
+    },
+    {
+     "observed": 0.49871749317844394,
+     "shuffled_mean": 0.17116036697829287,
+     "shuffled_95": 0.17260787764607974,
+     "adjusted": 0.39519964194517765,
+     "seed_sd": 0.002145236572256744
+    },
+    {
+     "observed": 0.5008003255886537,
+     "shuffled_mean": 0.17348225024076586,
+     "shuffled_95": 0.17525638907929403,
+     "adjusted": 0.39602062441276803,
+     "seed_sd": 0.002145236572256744
+    },
+    {
+     "observed": 0.5020858819952383,
+     "shuffled_mean": 0.1691730598906812,
+     "shuffled_95": 0.17074225279328048,
+     "adjusted": 0.4007005623346217,
+     "seed_sd": 0.002145236572256744
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7150917364847243,
+     "B_mean": 0.764008565889531,
+     "A_adjusted": 0.5823012203971679,
+     "B_adjusted": 0.6800638338840036,
+     "per_facet_B": {
+      "article": 0.7370378796762449,
+      "author": 0.6985464638637653,
+      "child": 0.8702488256424588,
+      "journal": 0.8707395001644024,
+      "organisation": 0.6741203295282385,
+      "parent": 0.7333583964620755
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7037203854305056,
+    "B_mean": 0.754057920488108,
+    "A_adjusted": 0.5654808646561985,
+    "B_adjusted": 0.6678587597023569,
+    "per_facet_B": {
+     "article": 0.7218693813285488,
+     "author": 0.6854141516292835,
+     "child": 0.8726764406631023,
+     "journal": 0.8560723518618634,
+     "organisation": 0.6631811868818362,
+     "parent": 0.7251340105640138
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4974701737067189,
+     "shuffled_mean": 0.17231975020225185,
+     "shuffled_95": 0.17366908424063976,
+     "adjusted": 0.3928454540070526,
+     "seed_sd": 0.0023738684914746274
+    },
+    {
+     "observed": 0.4918274182577851,
+     "shuffled_mean": 0.17412278344494042,
+     "shuffled_95": 0.17545783332006593,
+     "adjusted": 0.384687491608099,
+     "seed_sd": 0.0023738684914746274
+    },
+    {
+     "observed": 0.49411143648748146,
+     "shuffled_mean": 0.1728490909488715,
+     "shuffled_95": 0.1743430383713009,
+     "adjusted": 0.3883962914423296,
+     "seed_sd": 0.0023738684914746274
+    },
+    {
+     "observed": 0.4922404212707425,
+     "shuffled_mean": 0.17057567427089124,
+     "shuffled_95": 0.17178100137272176,
+     "adjusted": 0.387816871318659,
+     "seed_sd": 0.0023738684914746274
+    },
+    {
+     "observed": 0.49574981156497167,
+     "shuffled_mean": 0.17296210743259785,
+     "shuffled_95": 0.1745323148836466,
+     "adjusted": 0.3902937302308276,
+     "seed_sd": 0.0023738684914746274
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7045749308196847,
+     "B_mean": 0.754057920488108,
+     "A_adjusted": 0.5667571474277484,
+     "B_adjusted": 0.6678587597023569,
+     "per_facet_B": {
+      "article": 0.7218693813285488,
+      "author": 0.6854141516292835,
+      "child": 0.8726764406631023,
+      "journal": 0.8560723518618634,
+      "organisation": 0.6631811868818362,
+      "parent": 0.7251340105640138
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6959426900659402,
+    "B_mean": 0.7426875563055967,
+    "A_adjusted": 0.5537961435426909,
+    "B_adjusted": 0.6512507196642505,
+    "per_facet_B": {
+     "article": 0.6979667148235758,
+     "author": 0.6799989574309617,
+     "child": 0.8590488015462748,
+     "journal": 0.8553031584378272,
+     "organisation": 0.6616436560752573,
+     "parent": 0.702164049519683
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.49275493678446386,
+     "shuffled_mean": 0.1732917011806282,
+     "shuffled_95": 0.17483558384212633,
+     "adjusted": 0.386428001339848,
+     "seed_sd": 0.002670291337364907
+    },
+    {
+     "observed": 0.4921368332581316,
+     "shuffled_mean": 0.17239359099594323,
+     "shuffled_95": 0.17403324427358496,
+     "adjusted": 0.38634698666358575,
+     "seed_sd": 0.002670291337364907
+    },
+    {
+     "observed": 0.489059225148467,
+     "shuffled_mean": 0.1723751285430614,
+     "shuffled_95": 0.17390892254161047,
+     "adjusted": 0.3826420731507496,
+     "seed_sd": 0.002670291337364907
+    },
+    {
+     "observed": 0.49656736525849876,
+     "shuffled_mean": 0.17167482651387025,
+     "shuffled_95": 0.1733447955793032,
+     "adjusted": 0.39222825666069033,
+     "seed_sd": 0.002670291337364907
+    },
+    {
+     "observed": 0.4925193453671362,
+     "shuffled_mean": 0.1709170319262111,
+     "shuffled_95": 0.1724980377068514,
+     "adjusted": 0.38790124248735297,
+     "seed_sd": 0.002670291337364907
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6966705346763489,
+     "B_mean": 0.7426875563055967,
+     "A_adjusted": 0.5548464777492123,
+     "B_adjusted": 0.6512507196642505,
+     "per_facet_B": {
+      "article": 0.6979667148235758,
+      "author": 0.6799989574309617,
+      "child": 0.8590488015462748,
+      "journal": 0.8553031584378272,
+      "organisation": 0.6616436560752573,
+      "parent": 0.702164049519683
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7050257710254016,
+    "B_mean": 0.7548820302048999,
+    "A_adjusted": 0.5674243855863854,
+    "B_adjusted": 0.668442404288353,
+    "per_facet_B": {
+     "article": 0.7184508993908179,
+     "author": 0.6866781659366252,
+     "child": 0.8680348090242763,
+     "journal": 0.8509876705917769,
+     "organisation": 0.6695811081916153,
+     "parent": 0.7355595280942878
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4954370154369034,
+     "shuffled_mean": 0.17348591567075705,
+     "shuffled_95": 0.17496723430156405,
+     "adjusted": 0.38952887297428884,
+     "seed_sd": 0.0008497196178876746
+    },
+    {
+     "observed": 0.4958046297555529,
+     "shuffled_mean": 0.17191444807158301,
+     "shuffled_95": 0.1731567304828666,
+     "adjusted": 0.39113130392108114,
+     "seed_sd": 0.0008497196178876746
+    },
+    {
+     "observed": 0.4956527481391688,
+     "shuffled_mean": 0.1738295555108295,
+     "shuffled_95": 0.17529143180287846,
+     "adjusted": 0.3895360754853992,
+     "seed_sd": 0.0008497196178876746
+    },
+    {
+     "observed": 0.4964195792892538,
+     "shuffled_mean": 0.17344081041875453,
+     "shuffled_95": 0.1748291820071027,
+     "adjusted": 0.39075092617883544,
+     "seed_sd": 0.0008497196178876746
+    },
+    {
+     "observed": 0.4941131213581314,
+     "shuffled_mean": 0.17163864461079564,
+     "shuffled_95": 0.17314916602530156,
+     "adjusted": 0.3892920337837604,
+     "seed_sd": 0.0008497196178876746
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7058143998332008,
+     "B_mean": 0.7548820302048999,
+     "A_adjusted": 0.568584048881182,
+     "B_adjusted": 0.668442404288353,
+     "per_facet_B": {
+      "article": 0.7184508993908179,
+      "author": 0.6866781659366252,
+      "child": 0.8680348090242763,
+      "journal": 0.8509876705917769,
+      "organisation": 0.6695811081916153,
+      "parent": 0.7355595280942878
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6357289894904913,
+    "B_mean": 0.6756996174359864,
+    "A_adjusted": 0.46446300753899283,
+    "B_adjusted": 0.556008878838946,
+    "per_facet_B": {
+     "article": 0.621713688784905,
+     "author": 0.6018675863401528,
+     "child": 0.8116651056478755,
+     "journal": 0.8076683875304387,
+     "organisation": 0.5868862639177488,
+     "parent": 0.6243966723947981
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4926811304465278,
+     "shuffled_mean": 0.17304533278462234,
+     "shuffled_95": 0.17449483132121477,
+     "adjusted": 0.3865215474727556,
+     "seed_sd": 0.002444340964303086
+    },
+    {
+     "observed": 0.49280557016341436,
+     "shuffled_mean": 0.17075261644664463,
+     "shuffled_95": 0.17227498612806078,
+     "adjusted": 0.3883677658852067,
+     "seed_sd": 0.002444340964303086
+    },
+    {
+     "observed": 0.48683889201189584,
+     "shuffled_mean": 0.17226766734034954,
+     "shuffled_95": 0.17386248622137004,
+     "adjusted": 0.38003979337230104,
+     "seed_sd": 0.002444340964303086
+    },
+    {
+     "observed": 0.4916647831271961,
+     "shuffled_mean": 0.17008667165459126,
+     "shuffled_95": 0.1717810375975022,
+     "adjusted": 0.38748397030052817,
+     "seed_sd": 0.002444340964303086
+    },
+    {
+     "observed": 0.4907325593463357,
+     "shuffled_mean": 0.1725459079145554,
+     "shuffled_95": 0.17395340825984618,
+     "adjusted": 0.3845369241329749,
+     "seed_sd": 0.002444340964303086
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6362648572277416,
+     "B_mean": 0.6756996174359864,
+     "A_adjusted": 0.465255827325863,
+     "B_adjusted": 0.556008878838946,
+     "per_facet_B": {
+      "article": 0.621713688784905,
+      "author": 0.6018675863401528,
+      "child": 0.8116651056478755,
+      "journal": 0.8076683875304387,
+      "organisation": 0.5868862639177488,
+      "parent": 0.6243966723947981
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6907490236380638,
+    "B_mean": 0.737876720653348,
+    "A_adjusted": 0.5472866256342876,
+    "B_adjusted": 0.6456769132355912,
+    "per_facet_B": {
+     "article": 0.7020806237044867,
+     "author": 0.6718153323405448,
+     "child": 0.8536789204315495,
+     "journal": 0.8475680758427812,
+     "organisation": 0.6491092453301126,
+     "parent": 0.7030081262706128
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.494105588957206,
+     "shuffled_mean": 0.16970191231312937,
+     "shuffled_95": 0.17124204777576307,
+     "adjusted": 0.39070748379998516,
+     "seed_sd": 0.0029365187042668167
+    },
+    {
+     "observed": 0.4937367572277856,
+     "shuffled_mean": 0.1706354125615809,
+     "shuffled_95": 0.1720925463892169,
+     "adjusted": 0.3895769720095448,
+     "seed_sd": 0.0029365187042668167
+    },
+    {
+     "observed": 0.49275363815028883,
+     "shuffled_mean": 0.17291353699548834,
+     "shuffled_95": 0.17458850480248106,
+     "adjusted": 0.3867069713521062,
+     "seed_sd": 0.0029365187042668167
+    },
+    {
+     "observed": 0.4879438345450849,
+     "shuffled_mean": 0.16920375728473158,
+     "shuffled_95": 0.17061180129956396,
+     "adjusted": 0.38365613717585423,
+     "seed_sd": 0.0029365187042668167
+    },
+    {
+     "observed": 0.4956872674040594,
+     "shuffled_mean": 0.17286942273388067,
+     "shuffled_95": 0.1742570632806846,
+     "adjusted": 0.3902864354708966,
+     "seed_sd": 0.0029365187042668167
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6914504689645151,
+     "B_mean": 0.737876720653348,
+     "A_adjusted": 0.5483824349755719,
+     "B_adjusted": 0.6456769132355912,
+     "per_facet_B": {
+      "article": 0.7020806237044867,
+      "author": 0.6718153323405448,
+      "child": 0.8536789204315495,
+      "journal": 0.8475680758427812,
+      "organisation": 0.6491092453301126,
+      "parent": 0.7030081262706128
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6919877718466998,
+    "B_mean": 0.7459737793737357,
+    "A_adjusted": 0.5473949128457676,
+    "B_adjusted": 0.6540945150869535,
+    "per_facet_B": {
+     "article": 0.724309861922304,
+     "author": 0.6733694559016371,
+     "child": 0.8455761231958652,
+     "journal": 0.8521681474319749,
+     "organisation": 0.6566848141837393,
+     "parent": 0.7237342736068936
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4981705643975616,
+     "shuffled_mean": 0.16866449830935792,
+     "shuffled_95": 0.17033284678044394,
+     "adjusted": 0.3963575059865782,
+     "seed_sd": 0.003066991639096413
+    },
+    {
+     "observed": 0.49575270823621603,
+     "shuffled_mean": 0.16850515516010248,
+     "shuffled_95": 0.17012042507053085,
+     "adjusted": 0.3935653421148081,
+     "seed_sd": 0.003066991639096413
+    },
+    {
+     "observed": 0.49265006986438814,
+     "shuffled_mean": 0.17314654039502525,
+     "shuffled_95": 0.17476468027237974,
+     "adjusted": 0.38640889235923875,
+     "seed_sd": 0.003066991639096413
+    },
+    {
+     "observed": 0.4925422481947914,
+     "shuffled_mean": 0.17220094421411222,
+     "shuffled_95": 0.1735693595802606,
+     "adjusted": 0.3869795474416876,
+     "seed_sd": 0.003066991639096413
+    },
+    {
+     "observed": 0.49920036970562426,
+     "shuffled_mean": 0.16747139505783024,
+     "shuffled_95": 0.16913582998012514,
+     "adjusted": 0.39845955163406915,
+     "seed_sd": 0.003066991639096413
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6928054189610836,
+     "B_mean": 0.7459737793737357,
+     "A_adjusted": 0.5485613772309427,
+     "B_adjusted": 0.6540945150869535,
+     "per_facet_B": {
+      "article": 0.724309861922304,
+      "author": 0.6733694559016371,
+      "child": 0.8455761231958652,
+      "journal": 0.8521681474319749,
+      "organisation": 0.6566848141837393,
+      "parent": 0.7237342736068936
+     }
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "K": 6,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7042709326693298,
+    "B_mean": 0.7548659451284968,
+    "A_adjusted": 0.5661450338390984,
+    "B_adjusted": 0.6669894205137389,
+    "per_facet_B": {
+     "article": 0.721453677020743,
+     "author": 0.6897770028648037,
+     "child": 0.8554215271580794,
+     "journal": 0.8638634673832193,
+     "organisation": 0.6772034612145303,
+     "parent": 0.7214765351296049
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.49429454610726353,
+     "shuffled_mean": 0.172183570419213,
+     "shuffled_95": 0.17381140117837857,
+     "adjusted": 0.3891091843286683,
+     "seed_sd": 0.0017804275512968495
+    },
+    {
+     "observed": 0.4952341713834788,
+     "shuffled_mean": 0.17005015548586483,
+     "shuffled_95": 0.1718428020110583,
+     "adjusted": 0.3918116474712776,
+     "seed_sd": 0.0017804275512968495
+    },
+    {
+     "observed": 0.4954674294985467,
+     "shuffled_mean": 0.1700598476559047,
+     "shuffled_95": 0.17178071706564663,
+     "adjusted": 0.3920855990923635,
+     "seed_sd": 0.0017804275512968495
+    },
+    {
+     "observed": 0.4910834760777526,
+     "shuffled_mean": 0.17254591815438466,
+     "shuffled_95": 0.17413462882262157,
+     "adjusted": 0.38496100860712174,
+     "seed_sd": 0.0017804275512968495
+    },
+    {
+     "observed": 0.4933023783417442,
+     "shuffled_mean": 0.1697882695492581,
+     "shuffled_95": 0.1712401204575617,
+     "adjusted": 0.38967662937843883,
+     "seed_sd": 0.0017804275512968495
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7051627671796923,
+     "B_mean": 0.7548659451284968,
+     "A_adjusted": 0.5674544144124637,
+     "B_adjusted": 0.6669894205137389,
+     "per_facet_B": {
+      "article": 0.721453677020743,
+      "author": 0.6897770028648037,
+      "child": 0.8554215271580794,
+      "journal": 0.8638634673832193,
+      "organisation": 0.6772034612145303,
+      "parent": 0.7214765351296049
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.8036917105172454,
+    "B_mean": 0.8754244806521762,
+    "A_adjusted": 0.6784390539420022,
+    "B_adjusted": 0.8010646671823505,
+    "per_facet_B": {
+     "article": 0.8633682642577458,
+     "child": 0.9285763129283374,
+     "journal": 0.9005216498742776,
+     "organisation": 0.807153056992443,
+     "parent": 0.8775031192080757
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5384935298886607,
+     "shuffled_mean": 0.250300532951682,
+     "shuffled_95": 0.251895390074105,
+     "adjusted": 0.3844113669596683,
+     "seed_sd": 0.0038830868553777634
+    },
+    {
+     "observed": 0.5429802500686054,
+     "shuffled_mean": 0.2507822986980419,
+     "shuffled_95": 0.2523049836421885,
+     "adjusted": 0.3900040680603175,
+     "seed_sd": 0.0038830868553777634
+    },
+    {
+     "observed": 0.5328992782675889,
+     "shuffled_mean": 0.24987893027787453,
+     "shuffled_95": 0.2513425585271985,
+     "adjusted": 0.3772995579161058,
+     "seed_sd": 0.0038830868553777634
+    },
+    {
+     "observed": 0.5415566926307331,
+     "shuffled_mean": 0.2507258439639468,
+     "shuffled_95": 0.2522567339769952,
+     "adjusted": 0.38815011344498085,
+     "seed_sd": 0.0038830868553777634
+    },
+    {
+     "observed": 0.5382239009691286,
+     "shuffled_mean": 0.2510141384294854,
+     "shuffled_95": 0.2525297539857158,
+     "adjusted": 0.3834648653279063,
+     "seed_sd": 0.0038830868553777634
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8037973915241446,
+     "B_mean": 0.8754244806521762,
+     "A_adjusted": 0.6785703598874924,
+     "B_adjusted": 0.8010646671823505,
+     "per_facet_B": {
+      "article": 0.8633682642577458,
+      "child": 0.9285763129283374,
+      "journal": 0.9005216498742776,
+      "organisation": 0.807153056992443,
+      "parent": 0.8775031192080757
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.812011296000519,
+    "B_mean": 0.8814464414637466,
+    "A_adjusted": 0.6929475407825956,
+    "B_adjusted": 0.810322736321802,
+    "per_facet_B": {
+     "article": 0.8705301355621154,
+     "child": 0.9297671246518748,
+     "journal": 0.9079563758709852,
+     "organisation": 0.8171335935131185,
+     "parent": 0.8818449777206394
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5369550884338375,
+     "shuffled_mean": 0.25045239845456374,
+     "shuffled_95": 0.2521604215091038,
+     "adjusted": 0.38223414949037965,
+     "seed_sd": 0.001296743729207464
+    },
+    {
+     "observed": 0.5364691216363802,
+     "shuffled_mean": 0.2502836739493374,
+     "shuffled_95": 0.25205764966037725,
+     "adjusted": 0.3817249774919582,
+     "seed_sd": 0.001296743729207464
+    },
+    {
+     "observed": 0.5379151004930289,
+     "shuffled_mean": 0.24998627292658296,
+     "shuffled_95": 0.25168873703148414,
+     "adjusted": 0.38389807702581064,
+     "seed_sd": 0.001296743729207464
+    },
+    {
+     "observed": 0.5388637032527047,
+     "shuffled_mean": 0.2496413599579467,
+     "shuffled_95": 0.25135614449344956,
+     "adjusted": 0.38544547615064284,
+     "seed_sd": 0.001296743729207464
+    },
+    {
+     "observed": 0.5395955172096131,
+     "shuffled_mean": 0.25109147012386246,
+     "shuffled_95": 0.2529234367430904,
+     "adjusted": 0.3852326894093014,
+     "seed_sd": 0.001296743729207464
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8123301880858765,
+     "B_mean": 0.8814464414637466,
+     "A_adjusted": 0.6934206181682832,
+     "B_adjusted": 0.810322736321802,
+     "per_facet_B": {
+      "article": 0.8705301355621154,
+      "child": 0.9297671246518748,
+      "journal": 0.9079563758709852,
+      "organisation": 0.8171335935131185,
+      "parent": 0.8818449777206394
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.817809832452667,
+    "B_mean": 0.8827720509259214,
+    "A_adjusted": 0.7032731102070587,
+    "B_adjusted": 0.8122561563279949,
+    "per_facet_B": {
+     "article": 0.8683299210634704,
+     "child": 0.9324342681153409,
+     "journal": 0.9054037979195927,
+     "organisation": 0.830222020906227,
+     "parent": 0.8774702466249764
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5416139160933255,
+     "shuffled_mean": 0.25078655321631405,
+     "shuffled_95": 0.25264926453098174,
+     "adjusted": 0.38817691290180434,
+     "seed_sd": 0.0031389290421260717
+    },
+    {
+     "observed": 0.5465141266991113,
+     "shuffled_mean": 0.25222716210411916,
+     "shuffled_95": 0.2542608382739875,
+     "adjusted": 0.39355128948394397,
+     "seed_sd": 0.0031389290421260717
+    },
+    {
+     "observed": 0.5408799961232161,
+     "shuffled_mean": 0.25182032440987656,
+     "shuffled_95": 0.2538130755856674,
+     "adjusted": 0.3863506068717317,
+     "seed_sd": 0.0031389290421260717
+    },
+    {
+     "observed": 0.5417622128735545,
+     "shuffled_mean": 0.25227180339330557,
+     "shuffled_95": 0.2544579149067974,
+     "adjusted": 0.3871599476841999,
+     "seed_sd": 0.0031389290421260717
+    },
+    {
+     "observed": 0.5476287461678904,
+     "shuffled_mean": 0.25323520092968793,
+     "shuffled_95": 0.25523703652886964,
+     "adjusted": 0.3942252575438865,
+     "seed_sd": 0.0031389290421260717
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8182251346077065,
+     "B_mean": 0.8827720509259214,
+     "A_adjusted": 0.7039075031193467,
+     "B_adjusted": 0.8122561563279949,
+     "per_facet_B": {
+      "article": 0.8683299210634704,
+      "child": 0.9324342681153409,
+      "journal": 0.9054037979195927,
+      "organisation": 0.830222020906227,
+      "parent": 0.8774702466249764
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.8040234604576202,
+    "B_mean": 0.8736319005261451,
+    "A_adjusted": 0.6793075300804959,
+    "B_adjusted": 0.7969070794162078,
+    "per_facet_B": {
+     "article": 0.8599828656453464,
+     "child": 0.9277409346248795,
+     "journal": 0.8956710516276487,
+     "organisation": 0.8079488503326754,
+     "parent": 0.8768158004001755
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5325897392631253,
+     "shuffled_mean": 0.2499824666488742,
+     "shuffled_95": 0.25171070392403044,
+     "adjusted": 0.3768008880426353,
+     "seed_sd": 0.004732243718772718
+    },
+    {
+     "observed": 0.5359822398655381,
+     "shuffled_mean": 0.24930401284194648,
+     "shuffled_95": 0.2509188288117222,
+     "adjusted": 0.38188325490973163,
+     "seed_sd": 0.004732243718772718
+    },
+    {
+     "observed": 0.5423096104424879,
+     "shuffled_mean": 0.2501729420652283,
+     "shuffled_95": 0.2518400999656379,
+     "adjusted": 0.3896053967189231,
+     "seed_sd": 0.004732243718772718
+    },
+    {
+     "observed": 0.5396999454482758,
+     "shuffled_mean": 0.2497890537229194,
+     "shuffled_95": 0.2514828617347628,
+     "adjusted": 0.386439165096215,
+     "seed_sd": 0.004732243718772718
+    },
+    {
+     "observed": 0.5310050995660563,
+     "shuffled_mean": 0.25083303390656264,
+     "shuffled_95": 0.25252908194386275,
+     "adjusted": 0.37397813616964815,
+     "seed_sd": 0.004732243718772718
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8040350007074425,
+     "B_mean": 0.8736319005261451,
+     "A_adjusted": 0.6792659684689523,
+     "B_adjusted": 0.7969070794162078,
+     "per_facet_B": {
+      "article": 0.8599828656453464,
+      "child": 0.9277409346248795,
+      "journal": 0.8956710516276487,
+      "organisation": 0.8079488503326754,
+      "parent": 0.8768158004001755
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.8002406641843415,
+    "B_mean": 0.8696589892335084,
+    "A_adjusted": 0.6748277847421434,
+    "B_adjusted": 0.791530733619713,
+    "per_facet_B": {
+     "article": 0.8548255933014296,
+     "child": 0.9276929845033809,
+     "journal": 0.8947645783343694,
+     "organisation": 0.7960241125725609,
+     "parent": 0.874987677455801
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5389023609368276,
+     "shuffled_mean": 0.24990955466273948,
+     "shuffled_95": 0.2512887520573458,
+     "adjusted": 0.3852772796541214,
+     "seed_sd": 0.002748656731881793
+    },
+    {
+     "observed": 0.5346756966569155,
+     "shuffled_mean": 0.2503414023441917,
+     "shuffled_95": 0.2518137668475098,
+     "adjusted": 0.37928504415455333,
+     "seed_sd": 0.002748656731881793
+    },
+    {
+     "observed": 0.5403100730806473,
+     "shuffled_mean": 0.2516289861269998,
+     "shuffled_95": 0.25309370947624854,
+     "adjusted": 0.38574594900416215,
+     "seed_sd": 0.002748656731881793
+    },
+    {
+     "observed": 0.5363261883695535,
+     "shuffled_mean": 0.25020303601501354,
+     "shuffled_95": 0.251828852605374,
+     "adjusted": 0.38160084142494494,
+     "seed_sd": 0.002748656731881793
+    },
+    {
+     "observed": 0.5412640865405205,
+     "shuffled_mean": 0.2490451542120163,
+     "shuffled_95": 0.25078692606049124,
+     "adjusted": 0.38912983113102656,
+     "seed_sd": 0.002748656731881793
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8004930490425544,
+     "B_mean": 0.8696589892335084,
+     "A_adjusted": 0.6752171060877812,
+     "B_adjusted": 0.791530733619713,
+     "per_facet_B": {
+      "article": 0.8548255933014296,
+      "child": 0.9276929845033809,
+      "journal": 0.8947645783343694,
+      "organisation": 0.7960241125725609,
+      "parent": 0.874987677455801
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.8255679328393672,
+    "B_mean": 0.8896789784791309,
+    "A_adjusted": 0.7158371378441684,
+    "B_adjusted": 0.8251250376647912,
+    "per_facet_B": {
+     "article": 0.8772354207334374,
+     "child": 0.9359158451185724,
+     "journal": 0.9138933792574451,
+     "organisation": 0.832082846735306,
+     "parent": 0.8892674005508937
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5516202250400095,
+     "shuffled_mean": 0.25057673017839827,
+     "shuffled_95": 0.25232672353017094,
+     "adjusted": 0.40170022333743904,
+     "seed_sd": 0.0041679307035892435
+    },
+    {
+     "observed": 0.5406988446038623,
+     "shuffled_mean": 0.2503872260018597,
+     "shuffled_95": 0.2521884906650618,
+     "adjusted": 0.38728211240797616,
+     "seed_sd": 0.0041679307035892435
+    },
+    {
+     "observed": 0.544364975886116,
+     "shuffled_mean": 0.24997896169338174,
+     "shuffled_95": 0.2517789342453716,
+     "adjusted": 0.3925036754400821,
+     "seed_sd": 0.0041679307035892435
+    },
+    {
+     "observed": 0.5432542728399069,
+     "shuffled_mean": 0.2503650523216066,
+     "shuffled_95": 0.2517367394001224,
+     "adjusted": 0.39070913305919525,
+     "seed_sd": 0.0041679307035892435
+    },
+    {
+     "observed": 0.5428312681046814,
+     "shuffled_mean": 0.25077539381503,
+     "shuffled_95": 0.25261213182346187,
+     "adjusted": 0.3898108416070202,
+     "seed_sd": 0.0041679307035892435
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8257574323386727,
+     "B_mean": 0.8896789784791309,
+     "A_adjusted": 0.7161238729032906,
+     "B_adjusted": 0.8251250376647912,
+     "per_facet_B": {
+      "article": 0.8772354207334374,
+      "child": 0.9359158451185724,
+      "journal": 0.9138933792574451,
+      "organisation": 0.832082846735306,
+      "parent": 0.8892674005508937
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.8054905053532379,
+    "B_mean": 0.8724065777524761,
+    "A_adjusted": 0.6808509875306951,
+    "B_adjusted": 0.7943056585046722,
+    "per_facet_B": {
+     "article": 0.856609935650909,
+     "child": 0.9279845747981957,
+     "journal": 0.8962738453085117,
+     "organisation": 0.8091196932381453,
+     "parent": 0.8720448397666185
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5388115302184239,
+     "shuffled_mean": 0.25047044754115527,
+     "shuffled_95": 0.2520299474068776,
+     "adjusted": 0.38469608267127114,
+     "seed_sd": 0.006078970923447203
+    },
+    {
+     "observed": 0.5421025064057179,
+     "shuffled_mean": 0.24962333666335293,
+     "shuffled_95": 0.25118577580807017,
+     "adjusted": 0.38977647364700607,
+     "seed_sd": 0.006078970923447203
+    },
+    {
+     "observed": 0.54310580530452,
+     "shuffled_mean": 0.24945390450237565,
+     "shuffled_95": 0.25115630852265636,
+     "adjusted": 0.39125098719945817,
+     "seed_sd": 0.006078970923447203
+    },
+    {
+     "observed": 0.542512145315575,
+     "shuffled_mean": 0.25028300819425775,
+     "shuffled_95": 0.25208156774392576,
+     "adjusted": 0.3897859329791423,
+     "seed_sd": 0.006078970923447203
+    },
+    {
+     "observed": 0.5285614451621429,
+     "shuffled_mean": 0.2503953458919426,
+     "shuffled_95": 0.25196200107224453,
+     "adjusted": 0.37108374093699514,
+     "seed_sd": 0.006078970923447203
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8056997376762661,
+     "B_mean": 0.8724065777524761,
+     "A_adjusted": 0.6811568361688491,
+     "B_adjusted": 0.7943056585046722,
+     "per_facet_B": {
+      "article": 0.856609935650909,
+      "child": 0.9279845747981957,
+      "journal": 0.8962738453085117,
+      "organisation": 0.8091196932381453,
+      "parent": 0.8720448397666185
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.810328747126448,
+    "B_mean": 0.8758790782352393,
+    "A_adjusted": 0.6893120379694465,
+    "B_adjusted": 0.8000634699669751,
+    "per_facet_B": {
+     "article": 0.8614234100361676,
+     "child": 0.9249889644409259,
+     "journal": 0.9057715641983715,
+     "organisation": 0.8170901111694834,
+     "parent": 0.8701213413312476
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5372581627527305,
+     "shuffled_mean": 0.25169231191987845,
+     "shuffled_95": 0.2533238291286333,
+     "adjusted": 0.3816155511718816,
+     "seed_sd": 0.0018603811010932125
+    },
+    {
+     "observed": 0.5372561923983026,
+     "shuffled_mean": 0.2496138846433992,
+     "shuffled_95": 0.2511091088854753,
+     "adjusted": 0.38332573307037954,
+     "seed_sd": 0.0018603811010932125
+    },
+    {
+     "observed": 0.5358258778644133,
+     "shuffled_mean": 0.24921038283279445,
+     "shuffled_95": 0.25069336251589136,
+     "adjusted": 0.38175207605166944,
+     "seed_sd": 0.0018603811010932125
+    },
+    {
+     "observed": 0.5347339871159743,
+     "shuffled_mean": 0.24951298442989514,
+     "shuffled_95": 0.25111643953512947,
+     "adjusted": 0.38004788459852573,
+     "seed_sd": 0.0018603811010932125
+    },
+    {
+     "observed": 0.5328519670796893,
+     "shuffled_mean": 0.25070647761148934,
+     "shuffled_95": 0.2522477413674891,
+     "adjusted": 0.3765486835770439,
+     "seed_sd": 0.0018603811010932125
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8105682405147437,
+     "B_mean": 0.8758790782352393,
+     "A_adjusted": 0.6896833071766879,
+     "B_adjusted": 0.8000634699669751,
+     "per_facet_B": {
+      "article": 0.8614234100361676,
+      "child": 0.9249889644409259,
+      "journal": 0.9057715641983715,
+      "organisation": 0.8170901111694834,
+      "parent": 0.8701213413312476
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7987833824505516,
+    "B_mean": 0.8694489522607768,
+    "A_adjusted": 0.6700365348297573,
+    "B_adjusted": 0.7921433784930401,
+    "per_facet_B": {
+     "article": 0.8532801682574851,
+     "child": 0.9219403410486671,
+     "journal": 0.8959275787821029,
+     "organisation": 0.8081228334719718,
+     "parent": 0.8679738397436566
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5455295413382935,
+     "shuffled_mean": 0.2509401331923327,
+     "shuffled_95": 0.25283528050573834,
+     "adjusted": 0.39327885687086356,
+     "seed_sd": 0.0045445919186423486
+    },
+    {
+     "observed": 0.5392084747944723,
+     "shuffled_mean": 0.25157456766289654,
+     "shuffled_95": 0.25415784950426146,
+     "adjusted": 0.3843187239554155,
+     "seed_sd": 0.0045445919186423486
+    },
+    {
+     "observed": 0.534287058570348,
+     "shuffled_mean": 0.2515479953155471,
+     "shuffled_95": 0.2535213386229804,
+     "adjusted": 0.37776512252646516,
+     "seed_sd": 0.0045445919186423486
+    },
+    {
+     "observed": 0.5372232339844668,
+     "shuffled_mean": 0.2505944240647977,
+     "shuffled_95": 0.2523795739208343,
+     "adjusted": 0.3824748829256811,
+     "seed_sd": 0.0045445919186423486
+    },
+    {
+     "observed": 0.5433313849183778,
+     "shuffled_mean": 0.25120766429551145,
+     "shuffled_95": 0.2533086481958608,
+     "adjusted": 0.39012648326324917,
+     "seed_sd": 0.0045445919186423486
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7989561090348203,
+     "B_mean": 0.8694489522607768,
+     "A_adjusted": 0.6702874672352961,
+     "B_adjusted": 0.7921433784930401,
+     "per_facet_B": {
+      "article": 0.8532801682574851,
+      "child": 0.9219403410486671,
+      "journal": 0.8959275787821029,
+      "organisation": 0.8081228334719718,
+      "parent": 0.8679738397436566
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 4,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.8098239045236468,
+    "B_mean": 0.8763849085444619,
+    "A_adjusted": 0.6890192510060066,
+    "B_adjusted": 0.8023234772799135,
+    "per_facet_B": {
+     "article": 0.8608088112172739,
+     "child": 0.9307499947541779,
+     "journal": 0.9012516268550715,
+     "organisation": 0.8076965467777024,
+     "parent": 0.8814175631180842
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5392735539740291,
+     "shuffled_mean": 0.24971463744924166,
+     "shuffled_95": 0.2516754110094024,
+     "adjusted": 0.38593171475499516,
+     "seed_sd": 0.005144744954989734
+    },
+    {
+     "observed": 0.5396324406596839,
+     "shuffled_mean": 0.2521621634934221,
+     "shuffled_95": 0.2538626009545003,
+     "adjusted": 0.3844018891971819,
+     "seed_sd": 0.005144744954989734
+    },
+    {
+     "observed": 0.534787451921523,
+     "shuffled_mean": 0.2499583629676199,
+     "shuffled_95": 0.2520293711208582,
+     "adjusted": 0.37975103633027607,
+     "seed_sd": 0.005144744954989734
+    },
+    {
+     "observed": 0.5354918166871414,
+     "shuffled_mean": 0.25018874631114507,
+     "shuffled_95": 0.25222762997465736,
+     "adjusted": 0.38049985109237505,
+     "seed_sd": 0.005144744954989734
+    },
+    {
+     "observed": 0.5477220074807945,
+     "shuffled_mean": 0.2503926320911655,
+     "shuffled_95": 0.25233579508950293,
+     "adjusted": 0.3966468155443604,
+     "seed_sd": 0.005144744954989734
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.8099073813514488,
+     "B_mean": 0.8763849085444619,
+     "A_adjusted": 0.6891456797449134,
+     "B_adjusted": 0.8023234772799135,
+     "per_facet_B": {
+      "article": 0.8608088112172739,
+      "child": 0.9307499947541779,
+      "journal": 0.9012516268550715,
+      "organisation": 0.8076965467777024,
+      "parent": 0.8814175631180842
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7515606013919054,
+    "B_mean": 0.8217298196288736,
+    "A_adjusted": 0.6193334655354983,
+    "B_adjusted": 0.7391799127136462,
+    "per_facet_B": {
+     "article": 0.7890429627640625,
+     "child": 0.8922228235147378,
+     "journal": 0.8697071667779748,
+     "organisation": 0.762668874119333,
+     "parent": 0.7950072709682598
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5039177973714509,
+     "shuffled_mean": 0.20176654278342077,
+     "shuffled_95": 0.20330370943846807,
+     "adjusted": 0.37852491881463385,
+     "seed_sd": 0.002495491316622552
+    },
+    {
+     "observed": 0.5053292964450392,
+     "shuffled_mean": 0.2032545429677371,
+     "shuffled_95": 0.20470896037506417,
+     "adjusted": 0.37913583417529306,
+     "seed_sd": 0.002495491316622552
+    },
+    {
+     "observed": 0.5082570841663615,
+     "shuffled_mean": 0.20238925554320863,
+     "shuffled_95": 0.2038496236350842,
+     "adjusted": 0.38348007564951064,
+     "seed_sd": 0.002495491316622552
+    },
+    {
+     "observed": 0.5030498153880285,
+     "shuffled_mean": 0.2032900672529069,
+     "shuffled_95": 0.2047889254264789,
+     "adjusted": 0.37624703272059884,
+     "seed_sd": 0.002495491316622552
+    },
+    {
+     "observed": 0.5017298294596346,
+     "shuffled_mean": 0.20283470741441467,
+     "shuffled_95": 0.20402475348427543,
+     "adjusted": 0.37494748557825597,
+     "seed_sd": 0.002495491316622552
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7519497511136362,
+     "B_mean": 0.8217298196288736,
+     "A_adjusted": 0.6198589304477583,
+     "B_adjusted": 0.7391799127136462,
+     "per_facet_B": {
+      "article": 0.7890429627640625,
+      "child": 0.8922228235147378,
+      "journal": 0.8697071667779748,
+      "organisation": 0.762668874119333,
+      "parent": 0.7950072709682598
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7505844850235013,
+    "B_mean": 0.8184363164086614,
+    "A_adjusted": 0.6166567074481748,
+    "B_adjusted": 0.7304275554940695,
+    "per_facet_B": {
+     "article": 0.7867484489388408,
+     "child": 0.8785157277265105,
+     "journal": 0.8705596742473963,
+     "organisation": 0.7662539466206612,
+     "parent": 0.7901037845098982
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5107324645781247,
+     "shuffled_mean": 0.2024965953159387,
+     "shuffled_95": 0.2040638340710504,
+     "adjusted": 0.38650100733337517,
+     "seed_sd": 0.004347430032334114
+    },
+    {
+     "observed": 0.5100038811516091,
+     "shuffled_mean": 0.20066008887854697,
+     "shuffled_95": 0.20216492370770492,
+     "adjusted": 0.386999057558706,
+     "seed_sd": 0.004347430032334114
+    },
+    {
+     "observed": 0.5134974094156939,
+     "shuffled_mean": 0.20085947381356792,
+     "shuffled_95": 0.2023850941636032,
+     "adjusted": 0.39121772123616516,
+     "seed_sd": 0.004347430032334114
+    },
+    {
+     "observed": 0.502567637736096,
+     "shuffled_mean": 0.20526233511318567,
+     "shuffled_95": 0.20666892394318584,
+     "adjusted": 0.37409237759638864,
+     "seed_sd": 0.004347430032334114
+    },
+    {
+     "observed": 0.5056384030786218,
+     "shuffled_mean": 0.20024135215507907,
+     "shuffled_95": 0.20182066176527738,
+     "adjusted": 0.3818615175296754,
+     "seed_sd": 0.004347430032334114
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7505118677977809,
+     "B_mean": 0.8184363164086614,
+     "A_adjusted": 0.6165125277542539,
+     "B_adjusted": 0.7304275554940695,
+     "per_facet_B": {
+      "article": 0.7867484489388408,
+      "child": 0.8785157277265105,
+      "journal": 0.8705596742473963,
+      "organisation": 0.7662539466206612,
+      "parent": 0.7901037845098982
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7541858878981508,
+    "B_mean": 0.8267989352362701,
+    "A_adjusted": 0.6233486115274097,
+    "B_adjusted": 0.7471904873278794,
+    "per_facet_B": {
+     "article": 0.8005630000535173,
+     "child": 0.883262621900904,
+     "journal": 0.8763490366987554,
+     "organisation": 0.7667240929368384,
+     "parent": 0.8070959245913354
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5115561342030444,
+     "shuffled_mean": 0.2001716582207972,
+     "shuffled_95": 0.2018183758554029,
+     "adjusted": 0.3893141311916734,
+     "seed_sd": 0.0033430700880167823
+    },
+    {
+     "observed": 0.506877778893024,
+     "shuffled_mean": 0.20058402740410006,
+     "shuffled_95": 0.20232925138183155,
+     "adjusted": 0.38314689972269744,
+     "seed_sd": 0.0033430700880167823
+    },
+    {
+     "observed": 0.5141925357352983,
+     "shuffled_mean": 0.2036990545585216,
+     "shuffled_95": 0.20549605940891158,
+     "adjusted": 0.38991976959745483,
+     "seed_sd": 0.0033430700880167823
+    },
+    {
+     "observed": 0.5067381221982726,
+     "shuffled_mean": 0.20238686523371086,
+     "shuffled_95": 0.20381337018946413,
+     "adjusted": 0.38157753890768187,
+     "seed_sd": 0.0033430700880167823
+    },
+    {
+     "observed": 0.5121912470007832,
+     "shuffled_mean": 0.2008208903656873,
+     "shuffled_95": 0.2024850140229242,
+     "adjusted": 0.3896127324669089,
+     "seed_sd": 0.0033430700880167823
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7543470990163351,
+     "B_mean": 0.8267989352362701,
+     "A_adjusted": 0.6235618537658095,
+     "B_adjusted": 0.7471904873278794,
+     "per_facet_B": {
+      "article": 0.8005630000535173,
+      "child": 0.883262621900904,
+      "journal": 0.8763490366987554,
+      "organisation": 0.7667240929368384,
+      "parent": 0.8070959245913354
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7467201722158339,
+    "B_mean": 0.8153019804611894,
+    "A_adjusted": 0.6110866181997533,
+    "B_adjusted": 0.7281024536304763,
+    "per_facet_B": {
+     "article": 0.7838120965539623,
+     "child": 0.8848882272587055,
+     "journal": 0.8640645772987741,
+     "organisation": 0.7505829793758789,
+     "parent": 0.7931620218186262
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.505071437414233,
+     "shuffled_mean": 0.2010160767079914,
+     "shuffled_95": 0.2026285035139375,
+     "adjusted": 0.380552539096731,
+     "seed_sd": 0.004683992267630494
+    },
+    {
+     "observed": 0.5113301049277227,
+     "shuffled_mean": 0.20036814003288267,
+     "shuffled_95": 0.20198510729607336,
+     "adjusted": 0.3888814096372142,
+     "seed_sd": 0.004683992267630494
+    },
+    {
+     "observed": 0.5000582479606556,
+     "shuffled_mean": 0.20381200997887924,
+     "shuffled_95": 0.2052771934659334,
+     "adjusted": 0.37208076697303316,
+     "seed_sd": 0.004683992267630494
+    },
+    {
+     "observed": 0.5009786564738817,
+     "shuffled_mean": 0.2013670848047268,
+     "shuffled_95": 0.20271819874668418,
+     "adjusted": 0.3751555514036097,
+     "seed_sd": 0.004683992267630494
+    },
+    {
+     "observed": 0.5010558119293534,
+     "shuffled_mean": 0.20283912268179033,
+     "shuffled_95": 0.2043634408637474,
+     "adjusted": 0.374098500983662,
+     "seed_sd": 0.004683992267630494
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.746708445374758,
+     "B_mean": 0.8153019804611894,
+     "A_adjusted": 0.6110059631335656,
+     "B_adjusted": 0.7281024536304763,
+     "per_facet_B": {
+      "article": 0.7838120965539623,
+      "child": 0.8848882272587055,
+      "journal": 0.8640645772987741,
+      "organisation": 0.7505829793758789,
+      "parent": 0.7931620218186262
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7334119375402917,
+    "B_mean": 0.7998177546770087,
+    "A_adjusted": 0.5929097197366726,
+    "B_adjusted": 0.7069601481856651,
+    "per_facet_B": {
+     "article": 0.7580204771322363,
+     "child": 0.8682075685025994,
+     "journal": 0.8656647122439978,
+     "organisation": 0.7447780251025131,
+     "parent": 0.7624179904036967
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5044307102150838,
+     "shuffled_mean": 0.20035732158212657,
+     "shuffled_95": 0.20192354729105919,
+     "adjusted": 0.3802615803780998,
+     "seed_sd": 0.0032183840327724305
+    },
+    {
+     "observed": 0.5046100860455761,
+     "shuffled_mean": 0.20215274654357598,
+     "shuffled_95": 0.20391156539490873,
+     "adjusted": 0.37909178503992863,
+     "seed_sd": 0.0032183840327724305
+    },
+    {
+     "observed": 0.5068577018680044,
+     "shuffled_mean": 0.20034015132351848,
+     "shuffled_95": 0.20201120564459438,
+     "adjusted": 0.3833099174002592,
+     "seed_sd": 0.0032183840327724305
+    },
+    {
+     "observed": 0.49947217668797383,
+     "shuffled_mean": 0.20196887476506328,
+     "shuffled_95": 0.20346668558701664,
+     "adjusted": 0.37279661471264913,
+     "seed_sd": 0.0032183840327724305
+    },
+    {
+     "observed": 0.49992067375698757,
+     "shuffled_mean": 0.20595032685324824,
+     "shuffled_95": 0.20755416063984644,
+     "adjusted": 0.3702165706318595,
+     "seed_sd": 0.0032183840327724305
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7336594162492329,
+     "B_mean": 0.7998177546770087,
+     "A_adjusted": 0.5932554597270752,
+     "B_adjusted": 0.7069601481856651,
+     "per_facet_B": {
+      "article": 0.7580204771322363,
+      "child": 0.8682075685025994,
+      "journal": 0.8656647122439978,
+      "organisation": 0.7447780251025131,
+      "parent": 0.7624179904036967
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7564954896375757,
+    "B_mean": 0.8210299961746681,
+    "A_adjusted": 0.6275314746228146,
+    "B_adjusted": 0.7369656047468546,
+    "per_facet_B": {
+     "article": 0.7804569204917873,
+     "child": 0.8899955159946602,
+     "journal": 0.8801697890036693,
+     "organisation": 0.7615838207967067,
+     "parent": 0.7929439345865166
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5069773666879085,
+     "shuffled_mean": 0.20432659563533878,
+     "shuffled_95": 0.2056158984225747,
+     "adjusted": 0.38037060104357007,
+     "seed_sd": 0.0030118450253372037
+    },
+    {
+     "observed": 0.5085848619648695,
+     "shuffled_mean": 0.20261001113393354,
+     "shuffled_95": 0.2041049114776787,
+     "adjusted": 0.38372045686960465,
+     "seed_sd": 0.0030118450253372037
+    },
+    {
+     "observed": 0.5055546600001061,
+     "shuffled_mean": 0.20454719043946334,
+     "shuffled_95": 0.20582635797941956,
+     "adjusted": 0.37841021609684194,
+     "seed_sd": 0.0030118450253372037
+    },
+    {
+     "observed": 0.5052805373438478,
+     "shuffled_mean": 0.20191127237513223,
+     "shuffled_95": 0.20337601818682888,
+     "adjusted": 0.38011972161485125,
+     "seed_sd": 0.0030118450253372037
+    },
+    {
+     "observed": 0.5126583419165074,
+     "shuffled_mean": 0.2015036706440677,
+     "shuffled_95": 0.20287746559843492,
+     "adjusted": 0.38967576910894164,
+     "seed_sd": 0.0030118450253372037
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7566747561304314,
+     "B_mean": 0.8210299961746681,
+     "A_adjusted": 0.6277929289094903,
+     "B_adjusted": 0.7369656047468546,
+     "per_facet_B": {
+      "article": 0.7804569204917873,
+      "child": 0.8899955159946602,
+      "journal": 0.8801697890036693,
+      "organisation": 0.7615838207967067,
+      "parent": 0.7929439345865166
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.755827620801363,
+    "B_mean": 0.8216671791483263,
+    "A_adjusted": 0.6268286826638028,
+    "B_adjusted": 0.7389868371782646,
+    "per_facet_B": {
+     "article": 0.7861250343390106,
+     "child": 0.8871577319055358,
+     "journal": 0.8688437950863317,
+     "organisation": 0.7699014968837279,
+     "parent": 0.7963078375270258
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5020135028393413,
+     "shuffled_mean": 0.20466086986463627,
+     "shuffled_95": 0.2061195207768657,
+     "adjusted": 0.37386898457277806,
+     "seed_sd": 0.0025207965356009742
+    },
+    {
+     "observed": 0.5077285313146899,
+     "shuffled_mean": 0.20061833274704305,
+     "shuffled_95": 0.20199839182137302,
+     "adjusted": 0.3841846906785074,
+     "seed_sd": 0.0025207965356009742
+    },
+    {
+     "observed": 0.5057168698290483,
+     "shuffled_mean": 0.20048597367975735,
+     "shuffled_95": 0.2021528750022474,
+     "adjusted": 0.3817705332251816,
+     "seed_sd": 0.0025207965356009742
+    },
+    {
+     "observed": 0.5018635199448096,
+     "shuffled_mean": 0.20309420909350304,
+     "shuffled_95": 0.20454277400624943,
+     "adjusted": 0.37491170758271214,
+     "seed_sd": 0.0025207965356009742
+    },
+    {
+     "observed": 0.5051168599062902,
+     "shuffled_mean": 0.2004662479490885,
+     "shuffled_95": 0.20233971458546526,
+     "adjusted": 0.38103533612650115,
+     "seed_sd": 0.0025207965356009742
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7561221651607504,
+     "B_mean": 0.8216671791483263,
+     "A_adjusted": 0.6272519467274377,
+     "B_adjusted": 0.7389868371782646,
+     "per_facet_B": {
+      "article": 0.7861250343390106,
+      "child": 0.8871577319055358,
+      "journal": 0.8688437950863317,
+      "organisation": 0.7699014968837279,
+      "parent": 0.7963078375270258
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.731614573547579,
+    "B_mean": 0.8006266984171738,
+    "A_adjusted": 0.5898722425555316,
+    "B_adjusted": 0.7084495716743706,
+    "per_facet_B": {
+     "article": 0.7642143589461784,
+     "child": 0.8654573811620496,
+     "journal": 0.8591371709305872,
+     "organisation": 0.7470378449841037,
+     "parent": 0.7672867360629497
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5025634974916214,
+     "shuffled_mean": 0.20369724232673575,
+     "shuffled_95": 0.20520004035737893,
+     "adjusted": 0.3753173680299062,
+     "seed_sd": 0.0032992209142217346
+    },
+    {
+     "observed": 0.5047607040278033,
+     "shuffled_mean": 0.20165122319329093,
+     "shuffled_95": 0.2031729483871104,
+     "adjusted": 0.37967050196645974,
+     "seed_sd": 0.0032992209142217346
+    },
+    {
+     "observed": 0.49644226095400384,
+     "shuffled_mean": 0.20416084192536166,
+     "shuffled_95": 0.20558918280767707,
+     "adjusted": 0.3672619222906224,
+     "seed_sd": 0.0032992209142217346
+    },
+    {
+     "observed": 0.4983603442736615,
+     "shuffled_mean": 0.2016340732098096,
+     "shuffled_95": 0.2033277243203068,
+     "adjusted": 0.3716670026949073,
+     "seed_sd": 0.0032992209142217346
+    },
+    {
+     "observed": 0.5008642318508317,
+     "shuffled_mean": 0.20117751009099688,
+     "shuffled_95": 0.20275397855154084,
+     "adjusted": 0.37516059643485167,
+     "seed_sd": 0.0032992209142217346
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7318123679008435,
+     "B_mean": 0.8006266984171738,
+     "A_adjusted": 0.5901632607018762,
+     "B_adjusted": 0.7084495716743706,
+     "per_facet_B": {
+      "article": 0.7642143589461784,
+      "child": 0.8654573811620496,
+      "journal": 0.8591371709305872,
+      "organisation": 0.7470378449841037,
+      "parent": 0.7672867360629497
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7566120171013255,
+    "B_mean": 0.8295738711983554,
+    "A_adjusted": 0.6264024511422639,
+    "B_adjusted": 0.7505042047869204,
+    "per_facet_B": {
+     "article": 0.8007238401849994,
+     "child": 0.8821632043065957,
+     "journal": 0.8814818997046018,
+     "organisation": 0.7679684330662706,
+     "parent": 0.8155319787293092
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5065500764216391,
+     "shuffled_mean": 0.19966000358599495,
+     "shuffled_95": 0.20138622832560743,
+     "adjusted": 0.3834496266720301,
+     "seed_sd": 0.0032270771196834707
+    },
+    {
+     "observed": 0.5040158458248258,
+     "shuffled_mean": 0.20004091156357626,
+     "shuffled_95": 0.20176917868833352,
+     "adjusted": 0.37998810021071194,
+     "seed_sd": 0.0032270771196834707
+    },
+    {
+     "observed": 0.5088314967713796,
+     "shuffled_mean": 0.20013928288211788,
+     "shuffled_95": 0.20221627677370316,
+     "adjusted": 0.38593245959317085,
+     "seed_sd": 0.0032270771196834707
+    },
+    {
+     "observed": 0.5111618974127107,
+     "shuffled_mean": 0.20013122127992589,
+     "shuffled_95": 0.2019988983164336,
+     "adjusted": 0.3888521272582819,
+     "seed_sd": 0.0032270771196834707
+    },
+    {
+     "observed": 0.5117493081239481,
+     "shuffled_mean": 0.19959235863083763,
+     "shuffled_95": 0.20152171121990747,
+     "adjusted": 0.38999746299165844,
+     "seed_sd": 0.0032270771196834707
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7566871675533704,
+     "B_mean": 0.8295738711983554,
+     "A_adjusted": 0.6265277357284502,
+     "B_adjusted": 0.7505042047869204,
+     "per_facet_B": {
+      "article": 0.8007238401849994,
+      "child": 0.8821632043065957,
+      "journal": 0.8814818997046018,
+      "organisation": 0.7679684330662706,
+      "parent": 0.8155319787293092
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 5,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6961337824984992,
+    "B_mean": 0.7622759482062696,
+    "A_adjusted": 0.5350400103702547,
+    "B_adjusted": 0.6514604465390411,
+    "per_facet_B": {
+     "article": 0.7158787858516641,
+     "child": 0.8294189314249033,
+     "journal": 0.8409399056439504,
+     "organisation": 0.7055630158779416,
+     "parent": 0.7195791022328888
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.5095978333557412,
+     "shuffled_mean": 0.20070157723076923,
+     "shuffled_95": 0.20240429330349233,
+     "adjusted": 0.3864592339051254,
+     "seed_sd": 0.0021862140032214354
+    },
+    {
+     "observed": 0.5050799041461087,
+     "shuffled_mean": 0.19988338050785373,
+     "shuffled_95": 0.20142928637156451,
+     "adjusted": 0.3814400503666212,
+     "seed_sd": 0.0021862140032214354
+    },
+    {
+     "observed": 0.505374869222285,
+     "shuffled_mean": 0.205299225360297,
+     "shuffled_95": 0.20687079716824724,
+     "adjusted": 0.3775957611190635,
+     "seed_sd": 0.0021862140032214354
+    },
+    {
+     "observed": 0.5038015381447647,
+     "shuffled_mean": 0.20097178333087237,
+     "shuffled_95": 0.20245528482185418,
+     "adjusted": 0.3789975729221239,
+     "seed_sd": 0.0021862140032214354
+    },
+    {
+     "observed": 0.5055953636232893,
+     "shuffled_mean": 0.20052717655358818,
+     "shuffled_95": 0.2023286313831434,
+     "adjusted": 0.38158668828115533,
+     "seed_sd": 0.0021862140032214354
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6962878668348502,
+     "B_mean": 0.7622759482062696,
+     "A_adjusted": 0.5352834868539744,
+     "B_adjusted": 0.6514604465390411,
+     "per_facet_B": {
+      "article": 0.7158787858516641,
+      "child": 0.8294189314249033,
+      "journal": 0.8409399056439504,
+      "organisation": 0.7055630158779416,
+      "parent": 0.7195791022328888
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7267608239036621,
+    "B_mean": 0.7939193973170987,
+    "A_adjusted": 0.5984480117414412,
+    "B_adjusted": 0.7119939843460148,
+    "per_facet_B": {
+     "article": 0.7406893738595044,
+     "child": 0.8761304343448287,
+     "journal": 0.8559455699554791,
+     "organisation": 0.7379048301496438,
+     "parent": 0.7589267782760372
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4888026925840662,
+     "shuffled_mean": 0.1703799978135931,
+     "shuffled_95": 0.17184301799412768,
+     "adjusted": 0.383817523602724,
+     "seed_sd": 0.002832262161405093
+    },
+    {
+     "observed": 0.4844741572388407,
+     "shuffled_mean": 0.17092296790847558,
+     "shuffled_95": 0.172236004195152,
+     "adjusted": 0.3781930715646109,
+     "seed_sd": 0.002832262161405093
+    },
+    {
+     "observed": 0.49054946406975936,
+     "shuffled_mean": 0.17149121082145183,
+     "shuffled_95": 0.17270870658788923,
+     "adjusted": 0.38509941887840216,
+     "seed_sd": 0.002832262161405093
+    },
+    {
+     "observed": 0.4866424857581124,
+     "shuffled_mean": 0.1713302601711498,
+     "shuffled_95": 0.17250271021340685,
+     "adjusted": 0.38050409038959937,
+     "seed_sd": 0.002832262161405093
+    },
+    {
+     "observed": 0.48386645250214166,
+     "shuffled_mean": 0.17030824347979456,
+     "shuffled_95": 0.17154954338172881,
+     "adjusted": 0.3779213262735497,
+     "seed_sd": 0.002832262161405093
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7271119370369427,
+     "B_mean": 0.7939193973170987,
+     "A_adjusted": 0.5989641407823202,
+     "B_adjusted": 0.7119939843460148,
+     "per_facet_B": {
+      "article": 0.7406893738595044,
+      "child": 0.8761304343448287,
+      "journal": 0.8559455699554791,
+      "organisation": 0.7379048301496438,
+      "parent": 0.7589267782760372
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6637260471121597,
+    "B_mean": 0.7266544340656302,
+    "A_adjusted": 0.5045798343582059,
+    "B_adjusted": 0.6186634216629046,
+    "per_facet_B": {
+     "article": 0.6628376657550828,
+     "child": 0.8138112765276183,
+     "journal": 0.8171845641445487,
+     "organisation": 0.6820351070712063,
+     "parent": 0.657403556829695
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.489790997283056,
+     "shuffled_mean": 0.17075358791666817,
+     "shuffled_95": 0.17179973063865028,
+     "adjusted": 0.38473173319479786,
+     "seed_sd": 0.0044145790229607506
+    },
+    {
+     "observed": 0.4905865191780554,
+     "shuffled_mean": 0.17091418778727901,
+     "shuffled_95": 0.17229205018004268,
+     "adjusted": 0.3855720682731417,
+     "seed_sd": 0.0044145790229607506
+    },
+    {
+     "observed": 0.48341179641036297,
+     "shuffled_mean": 0.17090169816327733,
+     "shuffled_95": 0.1721908285598902,
+     "adjusted": 0.3769276786055092,
+     "seed_sd": 0.0044145790229607506
+    },
+    {
+     "observed": 0.48223718903565704,
+     "shuffled_mean": 0.17184147888682622,
+     "shuffled_95": 0.17329448017376553,
+     "adjusted": 0.3748022899427645,
+     "seed_sd": 0.0044145790229607506
+    },
+    {
+     "observed": 0.49183524473381895,
+     "shuffled_mean": 0.1720272699478446,
+     "shuffled_95": 0.17357055675574154,
+     "adjusted": 0.38625423661698266,
+     "seed_sd": 0.0044145790229607506
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.663855253792968,
+     "B_mean": 0.7266544340656302,
+     "A_adjusted": 0.5047438770916947,
+     "B_adjusted": 0.6186634216629046,
+     "per_facet_B": {
+      "article": 0.6628376657550828,
+      "child": 0.8138112765276183,
+      "journal": 0.8171845641445487,
+      "organisation": 0.6820351070712063,
+      "parent": 0.657403556829695
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7208911018726711,
+    "B_mean": 0.7906402251374922,
+    "A_adjusted": 0.589217189266942,
+    "B_adjusted": 0.7086461615165736,
+    "per_facet_B": {
+     "article": 0.7446622754280823,
+     "child": 0.8565423475558056,
+     "journal": 0.8617714514935624,
+     "organisation": 0.7409102735704999,
+     "parent": 0.749314777639511
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4859250201309458,
+     "shuffled_mean": 0.1694854049139233,
+     "shuffled_95": 0.17081247949159295,
+     "adjusted": 0.3810163205912424,
+     "seed_sd": 0.0029821019876164283
+    },
+    {
+     "observed": 0.49364867396470397,
+     "shuffled_mean": 0.16908155593703303,
+     "shuffled_95": 0.17067055727046268,
+     "adjusted": 0.39061248471104487,
+     "seed_sd": 0.0029821019876164283
+    },
+    {
+     "observed": 0.4916549368593863,
+     "shuffled_mean": 0.1703997186755138,
+     "shuffled_95": 0.17197158466303902,
+     "adjusted": 0.38724097064067675,
+     "seed_sd": 0.0029821019876164283
+    },
+    {
+     "observed": 0.49241390454638645,
+     "shuffled_mean": 0.16913723716678622,
+     "shuffled_95": 0.17061409325381535,
+     "adjusted": 0.38908551669500485,
+     "seed_sd": 0.0029821019876164283
+    },
+    {
+     "observed": 0.4901993748890872,
+     "shuffled_mean": 0.17012844949909647,
+     "shuffled_95": 0.17155908335395773,
+     "adjusted": 0.3856873093152772,
+     "seed_sd": 0.0029821019876164283
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7208588343192741,
+     "B_mean": 0.7906402251374922,
+     "A_adjusted": 0.5891246098191015,
+     "B_adjusted": 0.7086461615165736,
+     "per_facet_B": {
+      "article": 0.7446622754280823,
+      "child": 0.8565423475558056,
+      "journal": 0.8617714514935624,
+      "organisation": 0.7409102735704999,
+      "parent": 0.749314777639511
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7177042535916861,
+    "B_mean": 0.7818262061756623,
+    "A_adjusted": 0.584823461854653,
+    "B_adjusted": 0.6962332972374934,
+    "per_facet_B": {
+     "article": 0.7261225910244293,
+     "child": 0.8682450293524262,
+     "journal": 0.852847939056075,
+     "organisation": 0.7362079994626342,
+     "parent": 0.7257074719827477
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.48784432926767723,
+     "shuffled_mean": 0.17022319525591692,
+     "shuffled_95": 0.17146260255295467,
+     "adjusted": 0.38277899815447347,
+     "seed_sd": 0.0019645227099010223
+    },
+    {
+     "observed": 0.48799199534635157,
+     "shuffled_mean": 0.17091239626137122,
+     "shuffled_95": 0.17224733437294076,
+     "adjusted": 0.3824440235931211,
+     "seed_sd": 0.0019645227099010223
+    },
+    {
+     "observed": 0.48401546428000153,
+     "shuffled_mean": 0.1717192697484698,
+     "shuffled_95": 0.1729570666979358,
+     "adjusted": 0.3770414825860966,
+     "seed_sd": 0.0019645227099010223
+    },
+    {
+     "observed": 0.48729968199763063,
+     "shuffled_mean": 0.17200849730677228,
+     "shuffled_95": 0.17321075298677188,
+     "adjusted": 0.3807903627818682,
+     "seed_sd": 0.0019645227099010223
+    },
+    {
+     "observed": 0.48430714482431747,
+     "shuffled_mean": 0.16913750286525525,
+     "shuffled_95": 0.170453006792867,
+     "adjusted": 0.3793282800053373,
+     "seed_sd": 0.0019645227099010223
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7176288952910675,
+     "B_mean": 0.7818262061756623,
+     "A_adjusted": 0.5846716051493978,
+     "B_adjusted": 0.6962332972374934,
+     "per_facet_B": {
+      "article": 0.7261225910244293,
+      "child": 0.8682450293524262,
+      "journal": 0.852847939056075,
+      "organisation": 0.7362079994626342,
+      "parent": 0.7257074719827477
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7019116682093685,
+    "B_mean": 0.7632446183835476,
+    "A_adjusted": 0.5618979906369979,
+    "B_adjusted": 0.672238247279006,
+    "per_facet_B": {
+     "article": 0.7030170590757865,
+     "child": 0.856142831956871,
+     "journal": 0.8423161207161785,
+     "organisation": 0.723236136109769,
+     "parent": 0.6915109440591335
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.48354296322644774,
+     "shuffled_mean": 0.1704931516958384,
+     "shuffled_95": 0.17168224197306528,
+     "adjusted": 0.3773926787592005,
+     "seed_sd": 0.0049840548281810245
+    },
+    {
+     "observed": 0.49082155521265813,
+     "shuffled_mean": 0.17138732071268395,
+     "shuffled_95": 0.1729274689706287,
+     "adjusted": 0.3855048836263492,
+     "seed_sd": 0.0049840548281810245
+    },
+    {
+     "observed": 0.4870272397007261,
+     "shuffled_mean": 0.16865472051833746,
+     "shuffled_95": 0.16992130834505048,
+     "adjusted": 0.38296063866615265,
+     "seed_sd": 0.0049840548281810245
+    },
+    {
+     "observed": 0.4861060233652206,
+     "shuffled_mean": 0.17187591969159036,
+     "shuffled_95": 0.17322825617821244,
+     "adjusted": 0.37944809376465033,
+     "seed_sd": 0.0049840548281810245
+    },
+    {
+     "observed": 0.4963659509373893,
+     "shuffled_mean": 0.1686580902845019,
+     "shuffled_95": 0.16987719083688785,
+     "adjusted": 0.3941914353446172,
+     "seed_sd": 0.0049840548281810245
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7018559812537828,
+     "B_mean": 0.7632446183835476,
+     "A_adjusted": 0.5618092089272068,
+     "B_adjusted": 0.672238247279006,
+     "per_facet_B": {
+      "article": 0.7030170590757865,
+      "child": 0.856142831956871,
+      "journal": 0.8423161207161785,
+      "organisation": 0.723236136109769,
+      "parent": 0.6915109440591335
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7182006189107122,
+    "B_mean": 0.7799426433861395,
+    "A_adjusted": 0.5855023167073357,
+    "B_adjusted": 0.6930990897866813,
+    "per_facet_B": {
+     "article": 0.7246053419931832,
+     "child": 0.8687814437174914,
+     "journal": 0.8585548748083299,
+     "organisation": 0.7307568106828993,
+     "parent": 0.7170147457287939
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4852296474563389,
+     "shuffled_mean": 0.17033918983337096,
+     "shuffled_95": 0.17184435654366276,
+     "adjusted": 0.3795411977573406,
+     "seed_sd": 0.0033641172664422023
+    },
+    {
+     "observed": 0.491561557672772,
+     "shuffled_mean": 0.17079145776634017,
+     "shuffled_95": 0.17218478312237662,
+     "adjusted": 0.3868388753477688,
+     "seed_sd": 0.0033641172664422023
+    },
+    {
+     "observed": 0.4848823579319697,
+     "shuffled_mean": 0.17157214877769805,
+     "shuffled_95": 0.17299907309082183,
+     "adjusted": 0.3781985464298416,
+     "seed_sd": 0.0033641172664422023
+    },
+    {
+     "observed": 0.4853625570376973,
+     "shuffled_mean": 0.17072798754117846,
+     "shuffled_95": 0.1721407182556085,
+     "adjusted": 0.3794105730924356,
+     "seed_sd": 0.0033641172664422023
+    },
+    {
+     "observed": 0.48251729952118316,
+     "shuffled_mean": 0.17123883541343907,
+     "shuffled_95": 0.17248562913479432,
+     "adjusted": 0.3755948968277606,
+     "seed_sd": 0.0033641172664422023
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.718438758560925,
+     "B_mean": 0.7799426433861395,
+     "A_adjusted": 0.5858390136180311,
+     "B_adjusted": 0.6930990897866813,
+     "per_facet_B": {
+      "article": 0.7246053419931832,
+      "child": 0.8687814437174914,
+      "journal": 0.8585548748083299,
+      "organisation": 0.7307568106828993,
+      "parent": 0.7170147457287939
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6620671318785532,
+    "B_mean": 0.7302810592633027,
+    "A_adjusted": 0.5028594689745897,
+    "B_adjusted": 0.6248730398822471,
+    "per_facet_B": {
+     "article": 0.6692290984973477,
+     "child": 0.8142681638689199,
+     "journal": 0.8106672527607397,
+     "organisation": 0.6831252322152017,
+     "parent": 0.674115548974304
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4783774333798469,
+     "shuffled_mean": 0.17376105193447444,
+     "shuffled_95": 0.17524236405058385,
+     "adjusted": 0.3686783129245737,
+     "seed_sd": 0.003939372621241617
+    },
+    {
+     "observed": 0.4887132896018367,
+     "shuffled_mean": 0.17068258183876894,
+     "shuffled_95": 0.1720134140729001,
+     "adjusted": 0.38348490071293556,
+     "seed_sd": 0.003939372621241617
+    },
+    {
+     "observed": 0.4865423069275706,
+     "shuffled_mean": 0.17093668105537,
+     "shuffled_95": 0.17227868570285196,
+     "adjusted": 0.3806773483525433,
+     "seed_sd": 0.003939372621241617
+    },
+    {
+     "observed": 0.4826584250517532,
+     "shuffled_mean": 0.16922643938364704,
+     "shuffled_95": 0.17047690491221554,
+     "adjusted": 0.3772772756941978,
+     "seed_sd": 0.003939372621241617
+    },
+    {
+     "observed": 0.48414669606673855,
+     "shuffled_mean": 0.17029549796494234,
+     "shuffled_95": 0.17184615203479886,
+     "adjusted": 0.37826864544183825,
+     "seed_sd": 0.003939372621241617
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6624254996020786,
+     "B_mean": 0.7302810592633027,
+     "A_adjusted": 0.5033871164735729,
+     "B_adjusted": 0.6248730398822471,
+     "per_facet_B": {
+      "article": 0.6692290984973477,
+      "child": 0.8142681638689199,
+      "journal": 0.8106672527607397,
+      "organisation": 0.6831252322152017,
+      "parent": 0.674115548974304
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6565586716713046,
+    "B_mean": 0.7190012269448868,
+    "A_adjusted": 0.4951879415595659,
+    "B_adjusted": 0.6088883397167202,
+    "per_facet_B": {
+     "article": 0.6609561423133633,
+     "child": 0.8019705493109741,
+     "journal": 0.8000248745774063,
+     "organisation": 0.6760301763994961,
+     "parent": 0.6560243921231945
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.48120028298276807,
+     "shuffled_mean": 0.17046214392230571,
+     "shuffled_95": 0.17178452407029945,
+     "adjusted": 0.37459187279255246,
+     "seed_sd": 0.0018260848896473948
+    },
+    {
+     "observed": 0.4816373497705894,
+     "shuffled_mean": 0.17287389646186105,
+     "shuffled_95": 0.17434192366260148,
+     "adjusted": 0.373296710124312,
+     "seed_sd": 0.0018260848896473948
+    },
+    {
+     "observed": 0.4858189292761335,
+     "shuffled_mean": 0.17043730522226244,
+     "shuffled_95": 0.1720095323571366,
+     "adjusted": 0.3801781662064377,
+     "seed_sd": 0.0018260848896473948
+    },
+    {
+     "observed": 0.48353105671844554,
+     "shuffled_mean": 0.16974831564075837,
+     "shuffled_95": 0.17110768612547636,
+     "adjusted": 0.37793689189544183,
+     "seed_sd": 0.0018260848896473948
+    },
+    {
+     "observed": 0.4828774799117785,
+     "shuffled_mean": 0.1706884920062722,
+     "shuffled_95": 0.17205437553860886,
+     "adjusted": 0.37644357385170574,
+     "seed_sd": 0.0018260848896473948
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6567338942713995,
+     "B_mean": 0.7190012269448868,
+     "A_adjusted": 0.495357049032202,
+     "B_adjusted": 0.6088883397167202,
+     "per_facet_B": {
+      "article": 0.6609561423133633,
+      "child": 0.8019705493109741,
+      "journal": 0.8000248745774063,
+      "organisation": 0.6760301763994961,
+      "parent": 0.6560243921231945
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7051282967360419,
+    "B_mean": 0.7763474830871301,
+    "A_adjusted": 0.566648165938543,
+    "B_adjusted": 0.6906194601333684,
+    "per_facet_B": {
+     "article": 0.730241083063399,
+     "child": 0.8484950096984939,
+     "journal": 0.8453889197775943,
+     "organisation": 0.730645463169191,
+     "parent": 0.7269669397269731
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.49308786815131567,
+     "shuffled_mean": 0.17027855093015143,
+     "shuffled_95": 0.17181887027918757,
+     "adjusted": 0.38905745727442215,
+     "seed_sd": 0.0028676762561378366
+    },
+    {
+     "observed": 0.4858502597911394,
+     "shuffled_mean": 0.16799330918802236,
+     "shuffled_95": 0.16951174761085155,
+     "adjusted": 0.38203653181311786,
+     "seed_sd": 0.0028676762561378366
+    },
+    {
+     "observed": 0.4896897967546734,
+     "shuffled_mean": 0.17007898435509816,
+     "shuffled_95": 0.17185840726059037,
+     "adjusted": 0.3851099157324232,
+     "seed_sd": 0.0028676762561378366
+    },
+    {
+     "observed": 0.49244833558144746,
+     "shuffled_mean": 0.1697550105084829,
+     "shuffled_95": 0.17137289677392215,
+     "adjusted": 0.38867241495862304,
+     "seed_sd": 0.0028676762561378366
+    },
+    {
+     "observed": 0.49091907063994694,
+     "shuffled_mean": 0.16793519686427366,
+     "shuffled_95": 0.16944384438382107,
+     "adjusted": 0.3881715373111248,
+     "seed_sd": 0.0028676762561378366
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.7051569592264432,
+     "B_mean": 0.7763474830871301,
+     "A_adjusted": 0.5666625552464248,
+     "B_adjusted": 0.6906194601333684,
+     "per_facet_B": {
+      "article": 0.730241083063399,
+      "child": 0.8484950096984939,
+      "journal": 0.8453889197775943,
+      "organisation": 0.730645463169191,
+      "parent": 0.7269669397269731
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 6,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.7088170172177433,
+    "B_mean": 0.7715192327191761,
+    "A_adjusted": 0.570735224589337,
+    "B_adjusted": 0.6804733126713199,
+    "per_facet_B": {
+     "article": 0.7109094193567238,
+     "child": 0.8657338914565915,
+     "journal": 0.845942648242979,
+     "organisation": 0.7214755231511449,
+     "parent": 0.7135346813884411
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4867809488978912,
+     "shuffled_mean": 0.17023567052295982,
+     "shuffled_95": 0.1716180046435015,
+     "adjusted": 0.38148817336415797,
+     "seed_sd": 0.0015303665531868468
+    },
+    {
+     "observed": 0.4835505890522415,
+     "shuffled_mean": 0.1693460384825935,
+     "shuffled_95": 0.1708672193794824,
+     "adjusted": 0.3782616650568563,
+     "seed_sd": 0.0015303665531868468
+    },
+    {
+     "observed": 0.4871746538901477,
+     "shuffled_mean": 0.1714498922123008,
+     "shuffled_95": 0.17299518123191956,
+     "adjusted": 0.38105693151239756,
+     "seed_sd": 0.0015303665531868468
+    },
+    {
+     "observed": 0.48694802075125926,
+     "shuffled_mean": 0.17221175642430503,
+     "shuffled_95": 0.17350009988908494,
+     "adjusted": 0.38021349876561034,
+     "seed_sd": 0.0015303665531868468
+    },
+    {
+     "observed": 0.48692873268290804,
+     "shuffled_mean": 0.1717607816918808,
+     "shuffled_95": 0.17306990330437586,
+     "adjusted": 0.3805276833362645,
+     "seed_sd": 0.0015303665531868468
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.708817477123876,
+     "B_mean": 0.7715192327191761,
+     "A_adjusted": 0.5707325191775797,
+     "B_adjusted": 0.6804733126713199,
+     "per_facet_B": {
+      "article": 0.7109094193567238,
+      "child": 0.8657338914565915,
+      "journal": 0.845942648242979,
+      "organisation": 0.7214755231511449,
+      "parent": 0.7135346813884411
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 0,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6494023658098096,
+    "B_mean": 0.7263282382936995,
+    "A_adjusted": 0.5119422423350926,
+    "B_adjusted": 0.6479822935063446,
+    "per_facet_B": {
+     "article": 0.6777673341895395,
+     "child": 0.8161166981555592,
+     "journal": 0.787134758252638,
+     "organisation": 0.6483495956050902,
+     "parent": 0.7022728052656706
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.40280590132355565,
+     "shuffled_mean": 0.11467827746329864,
+     "shuffled_95": 0.11581664182451375,
+     "adjusted": 0.32544962641907005,
+     "seed_sd": 0.002807018689887278
+    },
+    {
+     "observed": 0.396115970317599,
+     "shuffled_mean": 0.11207427374989838,
+     "shuffled_95": 0.11300465029380617,
+     "adjusted": 0.31989353182418634,
+     "seed_sd": 0.002807018689887278
+    },
+    {
+     "observed": 0.4019250761493392,
+     "shuffled_mean": 0.11321109311854591,
+     "shuffled_95": 0.11445705971474138,
+     "adjusted": 0.3255723890887469,
+     "seed_sd": 0.002807018689887278
+    },
+    {
+     "observed": 0.40280109728119295,
+     "shuffled_mean": 0.11501065669429854,
+     "shuffled_95": 0.1160973739752809,
+     "adjusted": 0.325190854289737,
+     "seed_sd": 0.002807018689887278
+    },
+    {
+     "observed": 0.40155780626442394,
+     "shuffled_mean": 0.1132038070173095,
+     "shuffled_95": 0.1140276200763504,
+     "adjusted": 0.325163776670321,
+     "seed_sd": 0.002807018689887278
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.650343424457587,
+     "B_mean": 0.7263282382936995,
+     "A_adjusted": 0.5132225019415587,
+     "B_adjusted": 0.6479822935063446,
+     "per_facet_B": {
+      "article": 0.6777673341895395,
+      "child": 0.8161166981555592,
+      "journal": 0.787134758252638,
+      "organisation": 0.6483495956050902,
+      "parent": 0.7022728052656706
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 1,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6203198141611453,
+    "B_mean": 0.6935771215394865,
+    "A_adjusted": 0.47213674877530887,
+    "B_adjusted": 0.6049970270328743,
+    "per_facet_B": {
+     "article": 0.646480555414915,
+     "child": 0.7605706385703691,
+     "journal": 0.7647658259844529,
+     "organisation": 0.6217017008058556,
+     "parent": 0.6743668869218395
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.3881309848772256,
+     "shuffled_mean": 0.11244123532445355,
+     "shuffled_95": 0.11367542910857767,
+     "adjusted": 0.31061577049892847,
+     "seed_sd": 0.005515637302371182
+    },
+    {
+     "observed": 0.3956031675748203,
+     "shuffled_mean": 0.11333285373185716,
+     "shuffled_95": 0.11433443339634922,
+     "adjusted": 0.31834980582172145,
+     "seed_sd": 0.005515637302371182
+    },
+    {
+     "observed": 0.40030490434290006,
+     "shuffled_mean": 0.11232998745414607,
+     "shuffled_95": 0.11338636356728468,
+     "adjusted": 0.3244166332293198,
+     "seed_sd": 0.005515637302371182
+    },
+    {
+     "observed": 0.4018132239118518,
+     "shuffled_mean": 0.11338354439778597,
+     "shuffled_95": 0.11437139973458067,
+     "adjusted": 0.32531505330358046,
+     "seed_sd": 0.005515637302371182
+    },
+    {
+     "observed": 0.39327282983848516,
+     "shuffled_mean": 0.11152039899754974,
+     "shuffled_95": 0.11241857050901291,
+     "adjusted": 0.31711750109179876,
+     "seed_sd": 0.005515637302371182
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6214478693864768,
+     "B_mean": 0.6935771215394865,
+     "A_adjusted": 0.47364202008790884,
+     "B_adjusted": 0.6049970270328743,
+     "per_facet_B": {
+      "article": 0.646480555414915,
+      "child": 0.7605706385703691,
+      "journal": 0.7647658259844529,
+      "organisation": 0.6217017008058556,
+      "parent": 0.6743668869218395
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 2,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6199463436126712,
+    "B_mean": 0.6871198295221277,
+    "A_adjusted": 0.4698697686636387,
+    "B_adjusted": 0.5971553134825577,
+    "per_facet_B": {
+     "article": 0.6394560649201592,
+     "child": 0.7738496153011643,
+     "journal": 0.7425401174267221,
+     "organisation": 0.6161317109138118,
+     "parent": 0.663621639048781
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4064146034507912,
+     "shuffled_mean": 0.1146166080548951,
+     "shuffled_95": 0.11567844736477119,
+     "adjusted": 0.3295724745354022,
+     "seed_sd": 0.0037528824044251365
+    },
+    {
+     "observed": 0.4067945425421339,
+     "shuffled_mean": 0.113612581265023,
+     "shuffled_95": 0.11475950098891062,
+     "adjusted": 0.3307605174445397,
+     "seed_sd": 0.0037528824044251365
+    },
+    {
+     "observed": 0.3991422566908424,
+     "shuffled_mean": 0.11298941775900233,
+     "shuffled_95": 0.11420075654707043,
+     "adjusted": 0.32260363592155356,
+     "seed_sd": 0.0037528824044251365
+    },
+    {
+     "observed": 0.4011421516383849,
+     "shuffled_mean": 0.11442848307738471,
+     "shuffled_95": 0.11567988816399816,
+     "adjusted": 0.3237611678809837,
+     "seed_sd": 0.0037528824044251365
+    },
+    {
+     "observed": 0.4073266036786821,
+     "shuffled_mean": 0.11442090553981729,
+     "shuffled_95": 0.11557160594309039,
+     "adjusted": 0.33075046596194735,
+     "seed_sd": 0.0037528824044251365
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6206520871928951,
+     "B_mean": 0.6871198295221277,
+     "A_adjusted": 0.4708208698647514,
+     "B_adjusted": 0.5971553134825577,
+     "per_facet_B": {
+      "article": 0.6394560649201592,
+      "child": 0.7738496153011643,
+      "journal": 0.7425401174267221,
+      "organisation": 0.6161317109138118,
+      "parent": 0.663621639048781
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 3,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6077070617072913,
+    "B_mean": 0.6839830453270597,
+    "A_adjusted": 0.4532938865288981,
+    "B_adjusted": 0.591557678215878,
+    "per_facet_B": {
+     "article": 0.6237475208524927,
+     "child": 0.7561112597666788,
+     "journal": 0.7491225599962188,
+     "organisation": 0.6043001576218922,
+     "parent": 0.6866337283980158
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.3964547682391536,
+     "shuffled_mean": 0.11370818648621976,
+     "shuffled_95": 0.11465516181677399,
+     "adjusted": 0.3190219941578391,
+     "seed_sd": 0.00228917618986515
+    },
+    {
+     "observed": 0.3937354086816023,
+     "shuffled_mean": 0.11258323226333398,
+     "shuffled_95": 0.11350649202638202,
+     "adjusted": 0.3168208970575796,
+     "seed_sd": 0.00228917618986515
+    },
+    {
+     "observed": 0.39143821222349107,
+     "shuffled_mean": 0.11224701802340137,
+     "shuffled_95": 0.11297373281253544,
+     "adjusted": 0.3144919812924371,
+     "seed_sd": 0.00228917618986515
+    },
+    {
+     "observed": 0.3912790906196051,
+     "shuffled_mean": 0.11373698992782849,
+     "shuffled_95": 0.11460875743528222,
+     "adjusted": 0.3131599734363001,
+     "seed_sd": 0.00228917618986515
+    },
+    {
+     "observed": 0.3952548710269489,
+     "shuffled_mean": 0.11340116907255336,
+     "shuffled_95": 0.11457958729802739,
+     "adjusted": 0.31790443673330376,
+     "seed_sd": 0.00228917618986515
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6086588209180686,
+     "B_mean": 0.6839830453270597,
+     "A_adjusted": 0.45466049706672385,
+     "B_adjusted": 0.591557678215878,
+     "per_facet_B": {
+      "article": 0.6237475208524927,
+      "child": 0.7561112597666788,
+      "journal": 0.7491225599962188,
+      "organisation": 0.6043001576218922,
+      "parent": 0.6866337283980158
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 4,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6186614603410672,
+    "B_mean": 0.6960556553897626,
+    "A_adjusted": 0.4704599786927005,
+    "B_adjusted": 0.6097870985594255,
+    "per_facet_B": {
+     "article": 0.6456642821083136,
+     "child": 0.7750529852643075,
+     "journal": 0.7582341945357081,
+     "organisation": 0.6202108210411512,
+     "parent": 0.6811159939993325
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.4040663020698192,
+     "shuffled_mean": 0.11308338601221551,
+     "shuffled_95": 0.11425898219054062,
+     "adjusted": 0.32808373579707395,
+     "seed_sd": 0.004692281039529832
+    },
+    {
+     "observed": 0.40204672499207234,
+     "shuffled_mean": 0.11250039958007635,
+     "shuffled_95": 0.11347955688199686,
+     "adjusted": 0.32624952763358556,
+     "seed_sd": 0.004692281039529832
+    },
+    {
+     "observed": 0.4096337406978471,
+     "shuffled_mean": 0.11245421363757029,
+     "shuffled_95": 0.11350185758352703,
+     "adjusted": 0.33483289721677906,
+     "seed_sd": 0.004692281039529832
+    },
+    {
+     "observed": 0.39673420426447636,
+     "shuffled_mean": 0.1141653792357773,
+     "shuffled_95": 0.11502243486019188,
+     "adjusted": 0.318985980458658,
+     "seed_sd": 0.004692281039529832
+    },
+    {
+     "observed": 0.40124427867159634,
+     "shuffled_mean": 0.11207287538547642,
+     "shuffled_95": 0.11309585118068095,
+     "adjusted": 0.3256701989047334,
+     "seed_sd": 0.004692281039529832
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6193419736037844,
+     "B_mean": 0.6960556553897626,
+     "A_adjusted": 0.47137959152563375,
+     "B_adjusted": 0.6097870985594255,
+     "per_facet_B": {
+      "article": 0.6456642821083136,
+      "child": 0.7750529852643075,
+      "journal": 0.7582341945357081,
+      "organisation": 0.6202108210411512,
+      "parent": 0.6811159939993325
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 5,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6617840948286469,
+    "B_mean": 0.7283590244645058,
+    "A_adjusted": 0.5292889825173933,
+    "B_adjusted": 0.6502948604229348,
+    "per_facet_B": {
+     "article": 0.6769337399715345,
+     "child": 0.8241537152050527,
+     "journal": 0.7828096762303474,
+     "organisation": 0.6548067929538772,
+     "parent": 0.7030911979617176
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.40036975748052633,
+     "shuffled_mean": 0.11231041275102756,
+     "shuffled_95": 0.11328534665710838,
+     "adjusted": 0.3245045890672435,
+     "seed_sd": 0.0026698560213158245
+    },
+    {
+     "observed": 0.4021448987676858,
+     "shuffled_mean": 0.11376565897753314,
+     "shuffled_95": 0.11471532369466406,
+     "adjusted": 0.3253984036067069,
+     "seed_sd": 0.0026698560213158245
+    },
+    {
+     "observed": 0.4047572648222767,
+     "shuffled_mean": 0.11261947375301493,
+     "shuffled_95": 0.11381773104207706,
+     "adjusted": 0.32921366023751447,
+     "seed_sd": 0.0026698560213158245
+    },
+    {
+     "observed": 0.40640302164130604,
+     "shuffled_mean": 0.11332851034959772,
+     "shuffled_95": 0.11427738946324756,
+     "adjusted": 0.3305333651894706,
+     "seed_sd": 0.0026698560213158245
+    },
+    {
+     "observed": 0.40048275773299297,
+     "shuffled_mean": 0.11266347356800797,
+     "shuffled_95": 0.11355668419149738,
+     "adjusted": 0.3243631650353844,
+     "seed_sd": 0.0026698560213158245
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6625243809485852,
+     "B_mean": 0.7283590244645058,
+     "A_adjusted": 0.5302687630561167,
+     "B_adjusted": 0.6502948604229348,
+     "per_facet_B": {
+      "article": 0.6769337399715345,
+      "child": 0.8241537152050527,
+      "journal": 0.7828096762303474,
+      "organisation": 0.6548067929538772,
+      "parent": 0.7030911979617176
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 6,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6222674989978738,
+    "B_mean": 0.6955612980866247,
+    "A_adjusted": 0.4733225369954245,
+    "B_adjusted": 0.6078428309071271,
+    "per_facet_B": {
+     "article": 0.6278556351914162,
+     "child": 0.7906428728823629,
+     "journal": 0.7655839205727037,
+     "organisation": 0.6260483199663509,
+     "parent": 0.66767574182029
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.40234195129411193,
+     "shuffled_mean": 0.1131997735417948,
+     "shuffled_95": 0.1144989536153545,
+     "adjusted": 0.32605108695914886,
+     "seed_sd": 0.0052505968851867925
+    },
+    {
+     "observed": 0.40152710807699826,
+     "shuffled_mean": 0.11319744075031675,
+     "shuffled_95": 0.11452348440031734,
+     "adjusted": 0.3251340045417043,
+     "seed_sd": 0.0052505968851867925
+    },
+    {
+     "observed": 0.39778056505397247,
+     "shuffled_mean": 0.11219609772175441,
+     "shuffled_95": 0.11328925376842347,
+     "adjusted": 0.3216751656524183,
+     "seed_sd": 0.0052505968851867925
+    },
+    {
+     "observed": 0.3897185866123287,
+     "shuffled_mean": 0.11197197978329843,
+     "shuffled_95": 0.11320703350540974,
+     "adjusted": 0.31276784122335805,
+     "seed_sd": 0.0052505968851867925
+    },
+    {
+     "observed": 0.3942275216511143,
+     "shuffled_mean": 0.11212363862785892,
+     "shuffled_95": 0.11326326663900911,
+     "adjusted": 0.3177287911880959,
+     "seed_sd": 0.0052505968851867925
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6229387371297713,
+     "B_mean": 0.6955612980866247,
+     "A_adjusted": 0.4742111044314143,
+     "B_adjusted": 0.6078428309071271,
+     "per_facet_B": {
+      "article": 0.6278556351914162,
+      "child": 0.7906428728823629,
+      "journal": 0.7655839205727037,
+      "organisation": 0.6260483199663509,
+      "parent": 0.66767574182029
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 7,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6017664945044983,
+    "B_mean": 0.674155020775048,
+    "A_adjusted": 0.4480339894970605,
+    "B_adjusted": 0.5819391161288298,
+    "per_facet_B": {
+     "article": 0.6026103407323088,
+     "child": 0.7813815599616897,
+     "journal": 0.7493207258912852,
+     "organisation": 0.6017581027926003,
+     "parent": 0.6357043744973555
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.393158496345724,
+     "shuffled_mean": 0.11312811609067122,
+     "shuffled_95": 0.11390810391400095,
+     "adjusted": 0.31575065726593976,
+     "seed_sd": 0.002161795432368678
+    },
+    {
+     "observed": 0.3966566035681739,
+     "shuffled_mean": 0.11213986371415903,
+     "shuffled_95": 0.1129087865092433,
+     "adjusted": 0.32045220663270835,
+     "seed_sd": 0.002161795432368678
+    },
+    {
+     "observed": 0.3977093131490624,
+     "shuffled_mean": 0.1128952128529245,
+     "shuffled_95": 0.11394167837548885,
+     "adjusted": 0.3210602675385154,
+     "seed_sd": 0.002161795432368678
+    },
+    {
+     "observed": 0.3980261757249729,
+     "shuffled_mean": 0.11266699137341323,
+     "shuffled_95": 0.11366597451511273,
+     "adjusted": 0.3215919858467097,
+     "seed_sd": 0.002161795432368678
+    },
+    {
+     "observed": 0.3985562033381538,
+     "shuffled_mean": 0.11420694199902483,
+     "shuffled_95": 0.11512216378659612,
+     "adjusted": 0.3210109390344939,
+     "seed_sd": 0.002161795432368678
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.60199393698593,
+     "B_mean": 0.674155020775048,
+     "A_adjusted": 0.4483507991350219,
+     "B_adjusted": 0.5819391161288298,
+     "per_facet_B": {
+      "article": 0.6026103407323088,
+      "child": 0.7813815599616897,
+      "journal": 0.7493207258912852,
+      "organisation": 0.6017581027926003,
+      "parent": 0.6357043744973555
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 8,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.5943128932609538,
+    "B_mean": 0.6544826415944549,
+    "A_adjusted": 0.435218963964983,
+    "B_adjusted": 0.552855735064363,
+    "per_facet_B": {
+     "article": 0.5862622701852358,
+     "child": 0.7693320777610453,
+     "journal": 0.7325777020560845,
+     "organisation": 0.5796641169075948,
+     "parent": 0.6045770410623149
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.392305364006574,
+     "shuffled_mean": 0.11208628325333761,
+     "shuffled_95": 0.1132816128079975,
+     "adjusted": 0.31559269269987855,
+     "seed_sd": 0.005102345413329952
+    },
+    {
+     "observed": 0.3997052843876539,
+     "shuffled_mean": 0.11215786915285533,
+     "shuffled_95": 0.11341436335360731,
+     "adjusted": 0.32387223498892975,
+     "seed_sd": 0.005102345413329952
+    },
+    {
+     "observed": 0.40397484300490155,
+     "shuffled_mean": 0.11267117803613226,
+     "shuffled_95": 0.11381492943649708,
+     "adjusted": 0.3282928016741817,
+     "seed_sd": 0.005102345413329952
+    },
+    {
+     "observed": 0.40043808201736963,
+     "shuffled_mean": 0.1136097809910788,
+     "shuffled_95": 0.11464741305092427,
+     "adjusted": 0.3235914554054934,
+     "seed_sd": 0.005102345413329952
+    },
+    {
+     "observed": 0.40543517535462303,
+     "shuffled_mean": 0.1128524544580588,
+     "shuffled_95": 0.11373313014914042,
+     "adjusted": 0.32980164614876,
+     "seed_sd": 0.005102345413329952
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.594578537850408,
+     "B_mean": 0.6544826415944549,
+     "A_adjusted": 0.4355907980614366,
+     "B_adjusted": 0.552855735064363,
+     "per_facet_B": {
+      "article": 0.5862622701852358,
+      "child": 0.7693320777610453,
+      "journal": 0.7325777020560845,
+      "organisation": 0.5796641169075948,
+      "parent": 0.6045770410623149
+     }
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "K": 9,
+   "group": 9,
+   "form": "squared",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "convergence_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gate_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ghost_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "alignment_fails": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "stability": {
+    "A_mean": 0.6105783130946747,
+    "B_mean": 0.6870224961970403,
+    "A_adjusted": 0.4591917349046259,
+    "B_adjusted": 0.5984447113863988,
+    "per_facet_B": {
+     "article": 0.6293216592792319,
+     "child": 0.7690831638743619,
+     "journal": 0.7659386951057507,
+     "organisation": 0.6079327522281176,
+     "parent": 0.6628362104977394
+    }
+   },
+   "alignment": [
+    {
+     "observed": 0.3993335836376567,
+     "shuffled_mean": 0.11236553453727349,
+     "shuffled_95": 0.11342528915552683,
+     "adjusted": 0.3232952980828498,
+     "seed_sd": 0.004743109789181604
+    },
+    {
+     "observed": 0.3961722525616981,
+     "shuffled_mean": 0.11381433006274204,
+     "shuffled_95": 0.11495622318655464,
+     "adjusted": 0.31862162984304065,
+     "seed_sd": 0.004743109789181604
+    },
+    {
+     "observed": 0.40689509541992874,
+     "shuffled_mean": 0.11252579934256947,
+     "shuffled_95": 0.11365940991489122,
+     "adjusted": 0.3316933561102891,
+     "seed_sd": 0.004743109789181604
+    },
+    {
+     "observed": 0.3967138132482459,
+     "shuffled_mean": 0.11444953386616946,
+     "shuffled_95": 0.11539168767634168,
+     "adjusted": 0.31874443092373544,
+     "seed_sd": 0.004743109789181604
+    },
+    {
+     "observed": 0.39520332344239106,
+     "shuffled_mean": 0.11280583560826268,
+     "shuffled_95": 0.11388876930758957,
+     "adjusted": 0.31830404117653416,
+     "seed_sd": 0.004743109789181604
+    }
+   ],
+   "per_fit_reading": {
+    "gate_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ghost_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "alignment_fails": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stability": {
+     "A_mean": 0.6114041471316785,
+     "B_mean": 0.6870224961970403,
+     "A_adjusted": 0.4603737741208935,
+     "B_adjusted": 0.5984447113863988,
+     "per_facet_B": {
+      "article": 0.6293216592792319,
+      "child": 0.7690831638743619,
+      "journal": 0.7659386951057507,
+      "organisation": 0.6079327522281176,
+      "parent": 0.6628362104977394
+     }
+    }
+   }
+  }
+ ]
+}

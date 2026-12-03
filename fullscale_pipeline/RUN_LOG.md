@@ -6208,3 +6208,40 @@ and 2, K 4, group 0, seed 1). Same cells and pair sets as RL-476 (2.5 min, 10 wo
 Reading: the conclusions of RL-468 / 476 do not depend on the form of the column weight under the degree null; the
 uniform-null people-lean of approach 2 K 9 does (it falls to 1.5 SE with summed size). Memberships at K 4–6 differ by
 about 2–3 % of an article's membership on average.
+
+### RL-478 — 2026-12-03 — Summed-size re-run of the membership-based readings, with a seed-noise yardstick (owner: "yes, re-run them with summed size and the seed-noise yardstick")
+`fit/measures.weighted_memberships` gains a switch (environment `M1_WEIGHT_FORM=summed`; default squared, unchanged;
+summed size without the observed-row mask — differs from RL-477's masked form by ≤ 0.003 in any membership, 0 for
+articles and child hyperedges). New: `fit/stage2_seed_yardstick.py`, `fit/stage2_vetoes_weightform.py`,
+`fit/stage2_weightform_compare.py`; chain `fit/results/stage2/weightform/run_all.sh` (≈ 25 min, 10 workers); tables
+`weightform/compare.log`, `compare.json`. Cells as RL-468 (approach 1 K 4/5/6, approach 2 K 4/5/6/9; 10 groups × 5 seeds).
+Checks: the squared veto re-run reproduces the stored aggregations (stage 1, 2, 2_K4) in all 70 groups (Track A/B
+adjusted to 1e-14, identical fails); the restricted squared abstract runs reproduce RL-466's comparisons exactly.
+* Seed yardstick (squared; summed the same): two seeds of one cell and group, communities matched — mean per-article
+  total variation distance 0.23 / 0.30 / 0.34 (approach 1 K 4 / 5 / 6), 0.22 / 0.30 / 0.35 / 0.44 (approach 2 K 4 / 5 /
+  6 / 9); articles whose largest membership is in a different matched community 24 / 31 / 35 % and 23 / 30 / 36 / 45 %;
+  co-membership correlation over all pairs 0.56 / 0.48 / 0.43 and 0.59 / 0.50 / 0.42 / 0.36. Squared vs summed of one
+  fit (RL-477): 0.023–0.034 (K 9 0.056), 4–6 % (8 %), ≥ 0.987 (0.974) — about one tenth of the seed difference.
+* Vetoes: gate, ghost and tie-alignment fails 0 of 50 fits in every cell under both forms (group-level and per-fit
+  readings). Track A chance-adjusted stability summed − squared +0.000 to +0.004 (levels 0.47–0.69); Track B −0.004 to
+  +0.015; tie alignment (adjusted) +0.005 to +0.014 (levels 0.32–0.39).
+* Reproducibility of communities (article memberships): within-group excess over chance +0.003 to +0.006 (levels
+  0.40–0.48), across groups +0.003 to +0.007; near-chance communities unchanged except approach 2 K 9 within group
+  2.2 % → 1.6 % (−0.007 ± 0.003).
+* Nesting: excess over the replicate changes ≤ 0.004 (signs unchanged); share of mixed finer communities (articles)
+  4 → 5 falls 0.32 → 0.28 (approach 1) and 0.35 → 0.31 (approach 2), ± 0.005–0.006; child mixed share +0.02–0.03 for
+  approach 2 4 → 9 and 6 → 9.
+* Abstract check (split excess over the seed replicate): summed size raises every finer-K comparison by +0.000 to
+  +0.007 (paired SE 0.0004–0.001; about one between-group SE). Approach 1, focal plain 4 → 6 +0.005 ± 0.004 → +0.011 ±
+  0.004 (3.0 SE); whole plain 4 → 5 / 4 → 6 stay ≈ 0. Approach 2: 4 → 9 whole plain +0.010 ± 0.002 → +0.014 ± 0.002, focal
+  +0.018 → +0.025; 4 → 6 focal +0.011 → +0.016 (6.4 SE), whole +0.003 → +0.006 (1.9 SE); 6 → 9 whole +0.007 (2.5 SE) →
+  +0.010 (3.9 SE), focal +0.007 (2.2 SE) → +0.012 (3.3 SE). Levels change ≤ 0.007.
+* Abstract agreement, approach 2 − approach 1: +0.001 to +0.003 larger with summed size; whole abstracts after length
+  and all three links +0.006–0.008; focal text after length K 4 +0.003 ± 0.002 → +0.005 ± 0.002 (2.9 SE), K 5 ≈ 0, K 6
+  +0.004 ± 0.002.
+Reading: the form of the column weight changes no veto, no reproducibility or nesting conclusion and no approach
+comparison. It shifts the abstract check systematically towards finer K (by about one between-group SE): approach 2
+K 6 and K 9 become clearer, and approach 1 K 6 reaches 3 SE in the focal plain reading. Seed-to-seed differences in
+article memberships are about ten times larger than the weight-form difference: 23–45 % of articles change their
+largest community between two seeds of the same cell (new reading; community-level reproducibility stays well above
+chance).

@@ -1,0 +1,172 @@
+
+## Table A. Membership difference: two seeds of one cell vs squared-vs-summed size of one fit
+approach_1_K4 tv_mean: seeds(sq) +0.2303 ± 0.0037, seeds(sum) +0.2353 ± 0.0038, forms +0.0227 ± 0.0004 | main_changed_share: seeds(sq) +0.2383 ± 0.0034, seeds(sum) +0.2487 ± 0.0036, forms +0.0379 ± 0.0012 | comembership_corr: seeds(sq) +0.5586 ± 0.0068, seeds(sum) +0.5415 ± 0.0071, forms +0.9916 ± 0.0003
+approach_1_K5 tv_mean: seeds(sq) +0.3047 ± 0.0097, seeds(sum) +0.3048 ± 0.0098, forms +0.0256 ± 0.0009 | main_changed_share: seeds(sq) +0.3136 ± 0.0094, seeds(sum) +0.3139 ± 0.0098, forms +0.0394 ± 0.0014 | comembership_corr: seeds(sq) +0.4844 ± 0.0100, seeds(sum) +0.4753 ± 0.0098, forms +0.9905 ± 0.0005
+approach_1_K6 tv_mean: seeds(sq) +0.3370 ± 0.0083, seeds(sum) +0.3334 ± 0.0080, forms +0.0317 ± 0.0012 | main_changed_share: seeds(sq) +0.3479 ± 0.0083, seeds(sum) +0.3443 ± 0.0081, forms +0.0468 ± 0.0021 | comembership_corr: seeds(sq) +0.4295 ± 0.0086, seeds(sum) +0.4308 ± 0.0085, forms +0.9866 ± 0.0010
+approach_2_K4 tv_mean: seeds(sq) +0.2179 ± 0.0041, seeds(sum) +0.2219 ± 0.0042, forms +0.0229 ± 0.0005 | main_changed_share: seeds(sq) +0.2251 ± 0.0040, seeds(sum) +0.2328 ± 0.0037, forms +0.0389 ± 0.0011 | comembership_corr: seeds(sq) +0.5933 ± 0.0077, seeds(sum) +0.5805 ± 0.0079, forms +0.9923 ± 0.0003
+approach_2_K5 tv_mean: seeds(sq) +0.2952 ± 0.0074, seeds(sum) +0.2942 ± 0.0075, forms +0.0261 ± 0.0009 | main_changed_share: seeds(sq) +0.3024 ± 0.0074, seeds(sum) +0.3020 ± 0.0072, forms +0.0431 ± 0.0017 | comembership_corr: seeds(sq) +0.4972 ± 0.0086, seeds(sum) +0.4950 ± 0.0084, forms +0.9914 ± 0.0005
+approach_2_K6 tv_mean: seeds(sq) +0.3533 ± 0.0099, seeds(sum) +0.3494 ± 0.0097, forms +0.0341 ± 0.0016 | main_changed_share: seeds(sq) +0.3607 ± 0.0100, seeds(sum) +0.3579 ± 0.0100, forms +0.0558 ± 0.0025 | comembership_corr: seeds(sq) +0.4198 ± 0.0102, seeds(sum) +0.4247 ± 0.0097, forms +0.9872 ± 0.0010
+approach_2_K9 tv_mean: seeds(sq) +0.4407 ± 0.0086, seeds(sum) +0.4421 ± 0.0082, forms +0.0562 ± 0.0013 | main_changed_share: seeds(sq) +0.4532 ± 0.0088, seeds(sum) +0.4574 ± 0.0079, forms +0.0834 ± 0.0024 | comembership_corr: seeds(sq) +0.3601 ± 0.0097, seeds(sum) +0.3574 ± 0.0093, forms +0.9742 ± 0.0011
+
+## Table B. Vetoes (fails over all fits of the cell) and Track A/B chance-adjusted stability
+approach 1 K 4: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.6509 ± 0.0046 → +0.6521 ± 0.0046 (diff +0.0012 ± 0.0002) | Track B adj diff -0.0038 ± 0.0005 | alignment adj +0.3936 ± 0.0009 diff +0.0050 ± 0.0001
+approach 1 K 5: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.5720 ± 0.0120 → +0.5757 ± 0.0119 (diff +0.0037 ± 0.0004) | Track B adj diff +0.0027 ± 0.0019 | alignment adj +0.3863 ± 0.0009 diff +0.0062 ± 0.0002
+approach 1 K 6: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.5571 ± 0.0114 → +0.5597 ± 0.0112 (diff +0.0026 ± 0.0004) | Track B adj diff +0.0147 ± 0.0011 | alignment adj +0.3897 ± 0.0010 diff +0.0052 ± 0.0002
+approach 2 K 4: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.6874 ± 0.0044 → +0.6892 ± 0.0043 (diff +0.0018 ± 0.0003) | Track B adj diff -0.0007 ± 0.0003 | alignment adj +0.3854 ± 0.0011 diff +0.0079 ± 0.0002
+approach 2 K 5: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.6069 ± 0.0091 → +0.6100 ± 0.0091 (diff +0.0031 ± 0.0003) | Track B adj diff +0.0060 ± 0.0015 | alignment adj +0.3807 ± 0.0013 diff +0.0087 ± 0.0003
+approach 2 K 6: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.5560 ± 0.0125 → +0.5569 ± 0.0134 (diff +0.0009 ± 0.0011) | Track B adj diff +0.0141 ± 0.0020 | alignment adj +0.3815 ± 0.0011 diff +0.0078 ± 0.0004
+approach 2 K 9: fails squared {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | summed {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0, 'fits': 50, 'per_fit_reading': {'gate_fails': 0, 'ghost_fails': 0, 'alignment_fails': 0}} | Track A adj +0.4723 ± 0.0090 → +0.4720 ± 0.0093 (diff -0.0002 ± 0.0008) | Track B adj diff +0.0041 ± 0.0028 | alignment adj +0.3228 ± 0.0012 diff +0.0138 ± 0.0004
+validation vs stage-2 aggregation: {'groups_matched': 70, 'max_abs_diff_track_adjusted': 9.547918011776346e-15, 'fails_identical': True}
+
+## Table C. Community reproducibility (article memberships); within group and across groups
+approach_1_K4 within_excess_mean: +0.4702 ± 0.0038 → +0.4737 ± 0.0038 (diff +0.0035 ± 0.0003) | within_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | within_near_chance_mass: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | across_excess_mean: +0.4308 ± 0.0020 → +0.4335 ± 0.0020 (diff +0.0026 ± 0.0002) | across_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000)
+approach_1_K5 within_excess_mean: +0.4563 ± 0.0072 → +0.4600 ± 0.0071 (diff +0.0037 ± 0.0004) | within_near_chance_share: +0.0040 ± 0.0040 → +0.0040 ± 0.0040 (diff +0.0000 ± 0.0000) | within_near_chance_mass: +0.0044 ± 0.0044 → +0.0042 ± 0.0042 (diff -0.0002 ± 0.0002) | across_excess_mean: +0.4074 ± 0.0039 → +0.4111 ± 0.0039 (diff +0.0037 ± 0.0005) | across_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000)
+approach_1_K6 within_excess_mean: +0.4764 ± 0.0074 → +0.4795 ± 0.0072 (diff +0.0031 ± 0.0003) | within_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | within_near_chance_mass: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | across_excess_mean: +0.4215 ± 0.0018 → +0.4251 ± 0.0019 (diff +0.0035 ± 0.0003) | across_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000)
+approach_2_K4 within_excess_mean: +0.4730 ± 0.0049 → +0.4764 ± 0.0047 (diff +0.0034 ± 0.0003) | within_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | within_near_chance_mass: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | across_excess_mean: +0.4314 ± 0.0024 → +0.4344 ± 0.0024 (diff +0.0030 ± 0.0003) | across_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000)
+approach_2_K5 within_excess_mean: +0.4605 ± 0.0064 → +0.4649 ± 0.0062 (diff +0.0045 ± 0.0004) | within_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | within_near_chance_mass: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000) | across_excess_mean: +0.4127 ± 0.0043 → +0.4179 ± 0.0041 (diff +0.0052 ± 0.0004) | across_near_chance_share: +0.0000 ± 0.0000 → +0.0000 ± 0.0000 (diff +0.0000 ± 0.0000)
+approach_2_K6 within_excess_mean: +0.4607 ± 0.0091 → +0.4660 ± 0.0089 (diff +0.0053 ± 0.0005) | within_near_chance_share: +0.0033 ± 0.0033 → +0.0033 ± 0.0033 (diff +0.0000 ± 0.0000) | within_near_chance_mass: +0.0021 ± 0.0021 → +0.0024 ± 0.0024 (diff +0.0004 ± 0.0004) | across_excess_mean: +0.3919 ± 0.0108 → +0.3980 ± 0.0109 (diff +0.0061 ± 0.0005) | across_near_chance_share: +0.0167 ± 0.0167 → +0.0167 ± 0.0167 (diff +0.0000 ± 0.0000)
+approach_2_K9 within_excess_mean: +0.4046 ± 0.0070 → +0.4106 ± 0.0066 (diff +0.0060 ± 0.0006) | within_near_chance_share: +0.0222 ± 0.0074 → +0.0156 ± 0.0074 (diff -0.0067 ± 0.0034) | within_near_chance_mass: +0.0191 ± 0.0056 → +0.0116 ± 0.0058 (diff -0.0075 ± 0.0049) | across_excess_mean: +0.3414 ± 0.0043 → +0.3479 ± 0.0043 (diff +0.0065 ± 0.0005) | across_near_chance_share: +0.0889 ± 0.0222 → +0.0778 ± 0.0237 (diff -0.0111 ± 0.0111)
+
+## Table D. Nesting (split vs rearrangement)
+approach_1_4-5 article_excess_over_replicate: -0.0465 ± 0.0028 → -0.0448 ± 0.0030 (diff +0.0018 ± 0.0007) | article_mixed_share: +0.3232 ± 0.0132 → +0.2848 ± 0.0120 (diff -0.0384 ± 0.0061) | child_excess_over_replicate: -0.0189 ± 0.0015 → -0.0191 ± 0.0015 (diff -0.0002 ± 0.0001) | child_mixed_share: +0.4608 ± 0.0127 → +0.4656 ± 0.0100 (diff +0.0048 ± 0.0040)
+approach_1_4-6 article_excess_over_replicate: -0.0995 ± 0.0036 → -0.0975 ± 0.0038 (diff +0.0020 ± 0.0008) | article_mixed_share: +0.4967 ± 0.0033 → +0.4980 ± 0.0020 (diff +0.0013 ± 0.0013) | child_excess_over_replicate: -0.0460 ± 0.0016 → -0.0469 ± 0.0016 (diff -0.0008 ± 0.0001) | child_mixed_share: +0.5413 ± 0.0177 → +0.5573 ± 0.0193 (diff +0.0160 ± 0.0044)
+approach_1_5-6 article_excess_over_replicate: -0.0449 ± 0.0038 → -0.0442 ± 0.0038 (diff +0.0008 ± 0.0005) | article_mixed_share: +0.4760 ± 0.0098 → +0.4627 ± 0.0116 (diff -0.0133 ± 0.0049) | child_excess_over_replicate: -0.0225 ± 0.0020 → -0.0239 ± 0.0020 (diff -0.0014 ± 0.0002) | child_mixed_share: +0.7053 ± 0.0088 → +0.7073 ± 0.0082 (diff +0.0020 ± 0.0014)
+approach_2_4-5 article_excess_over_replicate: -0.0546 ± 0.0029 → -0.0530 ± 0.0029 (diff +0.0016 ± 0.0005) | article_mixed_share: +0.3488 ± 0.0090 → +0.3080 ± 0.0113 (diff -0.0408 ± 0.0047) | child_excess_over_replicate: -0.0174 ± 0.0010 → -0.0186 ± 0.0009 (diff -0.0012 ± 0.0001) | child_mixed_share: +0.4408 ± 0.0094 → +0.4448 ± 0.0117 (diff +0.0040 ± 0.0055)
+approach_2_4-6 article_excess_over_replicate: -0.1079 ± 0.0033 → -0.1076 ± 0.0034 (diff +0.0004 ± 0.0004) | article_mixed_share: +0.4920 ± 0.0044 → +0.4933 ± 0.0044 (diff +0.0013 ± 0.0013) | child_excess_over_replicate: -0.0460 ± 0.0013 → -0.0489 ± 0.0013 (diff -0.0029 ± 0.0001) | child_mixed_share: +0.5953 ± 0.0118 → +0.5947 ± 0.0126 (diff -0.0007 ± 0.0045)
+approach_2_5-6 article_excess_over_replicate: -0.0524 ± 0.0026 → -0.0528 ± 0.0027 (diff -0.0004 ± 0.0006) | article_mixed_share: +0.4807 ± 0.0077 → +0.4780 ± 0.0065 (diff -0.0027 ± 0.0025) | child_excess_over_replicate: -0.0272 ± 0.0015 → -0.0291 ± 0.0016 (diff -0.0019 ± 0.0002) | child_mixed_share: +0.6953 ± 0.0086 → +0.7007 ± 0.0105 (diff +0.0053 ± 0.0033)
+approach_2_4-9 article_excess_over_replicate: -0.1446 ± 0.0031 → -0.1478 ± 0.0030 (diff -0.0032 ± 0.0004) | article_mixed_share: +0.6489 ± 0.0052 → +0.6502 ± 0.0053 (diff +0.0013 ± 0.0013) | child_excess_over_replicate: -0.0990 ± 0.0013 → -0.0982 ± 0.0013 (diff +0.0007 ± 0.0003) | child_mixed_share: +0.6649 ± 0.0052 → +0.6871 ± 0.0076 (diff +0.0222 ± 0.0045)
+approach_2_6-9 article_excess_over_replicate: -0.0599 ± 0.0056 → -0.0632 ± 0.0055 (diff -0.0033 ± 0.0007) | article_mixed_share: +0.6831 ± 0.0094 → +0.6609 ± 0.0091 (diff -0.0222 ± 0.0044) | child_excess_over_replicate: -0.0673 ± 0.0045 → -0.0635 ± 0.0044 (diff +0.0038 ± 0.0003) | child_mixed_share: +0.8236 ± 0.0097 → +0.8498 ± 0.0104 (diff +0.0262 ± 0.0044)
+
+## Table E. Abstract check: level (Spearman text similarity vs co-membership) and excess of each K comparison
+approach_1|whole|plain|level_K4 +0.0902 ± 0.0008 → +0.0853 ± 0.0008 (diff -0.0049 ± 0.0001)
+approach_1|whole|plain|level_K5 +0.0849 ± 0.0012 → +0.0830 ± 0.0008 (diff -0.0019 ± 0.0006)
+approach_1|whole|plain|level_K6 +0.0800 ± 0.0013 → +0.0796 ± 0.0014 (diff -0.0004 ± 0.0004)
+approach_1|whole|plain|4-5|increment +0.0288 ± 0.0014 → +0.0309 ± 0.0010 (diff +0.0020 ± 0.0007)
+approach_1|whole|plain|4-5|excess -0.0027 ± 0.0032 → -0.0003 ± 0.0026 (diff +0.0024 ± 0.0010)
+approach_1|whole|plain|4-6|increment +0.0353 ± 0.0015 → +0.0378 ± 0.0015 (diff +0.0025 ± 0.0005)
+approach_1|whole|plain|4-6|excess -0.0012 ± 0.0022 → +0.0007 ± 0.0020 (diff +0.0019 ± 0.0009)
+approach_1|whole|plain|5-6|increment +0.0331 ± 0.0016 → +0.0344 ± 0.0014 (diff +0.0014 ± 0.0005)
+approach_1|whole|plain|5-6|excess -0.0023 ± 0.0030 → -0.0020 ± 0.0029 (diff +0.0003 ± 0.0010)
+approach_1|whole|masked|level_K4 +0.0913 ± 0.0008 → +0.0860 ± 0.0008 (diff -0.0053 ± 0.0001)
+approach_1|whole|masked|level_K5 +0.0863 ± 0.0012 → +0.0840 ± 0.0008 (diff -0.0023 ± 0.0006)
+approach_1|whole|masked|level_K6 +0.0829 ± 0.0012 → +0.0824 ± 0.0013 (diff -0.0004 ± 0.0004)
+approach_1|whole|masked|4-5|increment +0.0298 ± 0.0014 → +0.0317 ± 0.0011 (diff +0.0020 ± 0.0007)
+approach_1|whole|masked|4-5|excess -0.0015 ± 0.0032 → +0.0010 ± 0.0026 (diff +0.0025 ± 0.0010)
+approach_1|whole|masked|4-6|increment +0.0382 ± 0.0014 → +0.0410 ± 0.0014 (diff +0.0028 ± 0.0005)
+approach_1|whole|masked|4-6|excess +0.0028 ± 0.0024 → +0.0053 ± 0.0021 (diff +0.0025 ± 0.0008)
+approach_1|whole|masked|5-6|increment +0.0358 ± 0.0016 → +0.0375 ± 0.0013 (diff +0.0017 ± 0.0005)
+approach_1|whole|masked|5-6|excess +0.0008 ± 0.0030 → +0.0017 ± 0.0027 (diff +0.0009 ± 0.0009)
+approach_1|focal|plain|level_K4 +0.1628 ± 0.0016 → +0.1615 ± 0.0017 (diff -0.0013 ± 0.0002)
+approach_1|focal|plain|level_K5 +0.1549 ± 0.0016 → +0.1562 ± 0.0019 (diff +0.0013 ± 0.0004)
+approach_1|focal|plain|level_K6 +0.1297 ± 0.0030 → +0.1325 ± 0.0032 (diff +0.0029 ± 0.0004)
+approach_1|focal|plain|4-5|increment +0.0580 ± 0.0023 → +0.0626 ± 0.0023 (diff +0.0045 ± 0.0004)
+approach_1|focal|plain|4-5|excess +0.0026 ± 0.0045 → +0.0061 ± 0.0043 (diff +0.0034 ± 0.0006)
+approach_1|focal|plain|4-6|increment +0.0623 ± 0.0021 → +0.0702 ± 0.0022 (diff +0.0079 ± 0.0004)
+approach_1|focal|plain|4-6|excess +0.0046 ± 0.0039 → +0.0110 ± 0.0037 (diff +0.0065 ± 0.0009)
+approach_1|focal|plain|5-6|increment +0.0603 ± 0.0022 → +0.0663 ± 0.0024 (diff +0.0060 ± 0.0004)
+approach_1|focal|plain|5-6|excess -0.0073 ± 0.0056 → -0.0031 ± 0.0057 (diff +0.0042 ± 0.0007)
+approach_1|focal|masked|level_K4 +0.1070 ± 0.0012 → +0.1074 ± 0.0012 (diff +0.0004 ± 0.0003)
+approach_1|focal|masked|level_K5 +0.1047 ± 0.0016 → +0.1076 ± 0.0019 (diff +0.0030 ± 0.0005)
+approach_1|focal|masked|level_K6 +0.0862 ± 0.0027 → +0.0903 ± 0.0028 (diff +0.0041 ± 0.0004)
+approach_1|focal|masked|4-5|increment +0.0489 ± 0.0013 → +0.0528 ± 0.0013 (diff +0.0039 ± 0.0004)
+approach_1|focal|masked|4-5|excess +0.0064 ± 0.0027 → +0.0101 ± 0.0024 (diff +0.0037 ± 0.0004)
+approach_1|focal|masked|4-6|increment +0.0542 ± 0.0017 → +0.0610 ± 0.0017 (diff +0.0068 ± 0.0004)
+approach_1|focal|masked|4-6|excess +0.0134 ± 0.0033 → +0.0194 ± 0.0031 (diff +0.0061 ± 0.0006)
+approach_1|focal|masked|5-6|increment +0.0491 ± 0.0014 → +0.0541 ± 0.0015 (diff +0.0051 ± 0.0004)
+approach_1|focal|masked|5-6|excess +0.0021 ± 0.0042 → +0.0054 ± 0.0043 (diff +0.0033 ± 0.0004)
+approach_2|whole|plain|level_K4 +0.0996 ± 0.0008 → +0.0960 ± 0.0007 (diff -0.0036 ± 0.0002)
+approach_2|whole|plain|level_K5 +0.0930 ± 0.0013 → +0.0924 ± 0.0010 (diff -0.0006 ± 0.0006)
+approach_2|whole|plain|level_K6 +0.0872 ± 0.0015 → +0.0879 ± 0.0013 (diff +0.0007 ± 0.0004)
+approach_2|whole|plain|level_K9 +0.0902 ± 0.0014 → +0.0925 ± 0.0015 (diff +0.0024 ± 0.0004)
+approach_2|whole|plain|4-5|increment +0.0305 ± 0.0025 → +0.0328 ± 0.0019 (diff +0.0023 ± 0.0007)
+approach_2|whole|plain|4-5|excess -0.0004 ± 0.0040 → +0.0022 ± 0.0031 (diff +0.0026 ± 0.0012)
+approach_2|whole|plain|4-6|increment +0.0368 ± 0.0021 → +0.0399 ± 0.0018 (diff +0.0031 ± 0.0004)
+approach_2|whole|plain|4-6|excess +0.0030 ± 0.0034 → +0.0055 ± 0.0029 (diff +0.0024 ± 0.0006)
+approach_2|whole|plain|4-9|increment +0.0456 ± 0.0018 → +0.0503 ± 0.0018 (diff +0.0047 ± 0.0004)
+approach_2|whole|plain|4-9|excess +0.0097 ± 0.0018 → +0.0140 ± 0.0017 (diff +0.0043 ± 0.0005)
+approach_2|whole|plain|5-6|increment +0.0346 ± 0.0009 → +0.0366 ± 0.0010 (diff +0.0019 ± 0.0004)
+approach_2|whole|plain|5-6|excess +0.0013 ± 0.0039 → +0.0018 ± 0.0033 (diff +0.0005 ± 0.0009)
+approach_2|whole|plain|6-9|increment +0.0436 ± 0.0017 → +0.0466 ± 0.0016 (diff +0.0030 ± 0.0004)
+approach_2|whole|plain|6-9|excess +0.0070 ± 0.0028 → +0.0098 ± 0.0025 (diff +0.0028 ± 0.0007)
+approach_2|whole|masked|level_K4 +0.1003 ± 0.0008 → +0.0964 ± 0.0007 (diff -0.0040 ± 0.0002)
+approach_2|whole|masked|level_K5 +0.0942 ± 0.0014 → +0.0933 ± 0.0011 (diff -0.0009 ± 0.0005)
+approach_2|whole|masked|level_K6 +0.0893 ± 0.0015 → +0.0899 ± 0.0013 (diff +0.0006 ± 0.0004)
+approach_2|whole|masked|level_K9 +0.0925 ± 0.0014 → +0.0949 ± 0.0015 (diff +0.0024 ± 0.0004)
+approach_2|whole|masked|4-5|increment +0.0315 ± 0.0025 → +0.0337 ± 0.0020 (diff +0.0022 ± 0.0007)
+approach_2|whole|masked|4-5|excess +0.0013 ± 0.0040 → +0.0040 ± 0.0032 (diff +0.0027 ± 0.0011)
+approach_2|whole|masked|4-6|increment +0.0390 ± 0.0021 → +0.0423 ± 0.0018 (diff +0.0033 ± 0.0004)
+approach_2|whole|masked|4-6|excess +0.0065 ± 0.0033 → +0.0093 ± 0.0028 (diff +0.0029 ± 0.0006)
+approach_2|whole|masked|4-9|increment +0.0480 ± 0.0018 → +0.0531 ± 0.0017 (diff +0.0050 ± 0.0004)
+approach_2|whole|masked|4-9|excess +0.0134 ± 0.0017 → +0.0183 ± 0.0016 (diff +0.0049 ± 0.0005)
+approach_2|whole|masked|5-6|increment +0.0365 ± 0.0009 → +0.0386 ± 0.0010 (diff +0.0021 ± 0.0003)
+approach_2|whole|masked|5-6|excess +0.0033 ± 0.0039 → +0.0041 ± 0.0033 (diff +0.0008 ± 0.0009)
+approach_2|whole|masked|6-9|increment +0.0451 ± 0.0017 → +0.0482 ± 0.0016 (diff +0.0031 ± 0.0004)
+approach_2|whole|masked|6-9|excess +0.0075 ± 0.0028 → +0.0106 ± 0.0025 (diff +0.0031 ± 0.0007)
+approach_2|focal|plain|level_K4 +0.1727 ± 0.0012 → +0.1736 ± 0.0013 (diff +0.0008 ± 0.0001)
+approach_2|focal|plain|level_K5 +0.1614 ± 0.0022 → +0.1651 ± 0.0024 (diff +0.0037 ± 0.0005)
+approach_2|focal|plain|level_K6 +0.1438 ± 0.0026 → +0.1485 ± 0.0029 (diff +0.0047 ± 0.0004)
+approach_2|focal|plain|level_K9 +0.1319 ± 0.0012 → +0.1377 ± 0.0011 (diff +0.0058 ± 0.0002)
+approach_2|focal|plain|4-5|increment +0.0533 ± 0.0025 → +0.0588 ± 0.0024 (diff +0.0055 ± 0.0005)
+approach_2|focal|plain|4-5|excess +0.0004 ± 0.0026 → +0.0048 ± 0.0028 (diff +0.0044 ± 0.0007)
+approach_2|focal|plain|4-6|increment +0.0660 ± 0.0013 → +0.0733 ± 0.0014 (diff +0.0073 ± 0.0005)
+approach_2|focal|plain|4-6|excess +0.0108 ± 0.0023 → +0.0160 ± 0.0025 (diff +0.0052 ± 0.0006)
+approach_2|focal|plain|4-9|increment +0.0734 ± 0.0015 → +0.0809 ± 0.0016 (diff +0.0074 ± 0.0004)
+approach_2|focal|plain|4-9|excess +0.0177 ± 0.0022 → +0.0249 ± 0.0023 (diff +0.0072 ± 0.0004)
+approach_2|focal|plain|5-6|increment +0.0660 ± 0.0021 → +0.0707 ± 0.0022 (diff +0.0047 ± 0.0004)
+approach_2|focal|plain|5-6|excess +0.0040 ± 0.0040 → +0.0060 ± 0.0040 (diff +0.0021 ± 0.0006)
+approach_2|focal|plain|6-9|increment +0.0768 ± 0.0016 → +0.0792 ± 0.0017 (diff +0.0024 ± 0.0005)
+approach_2|focal|plain|6-9|excess +0.0074 ± 0.0034 → +0.0115 ± 0.0035 (diff +0.0041 ± 0.0004)
+approach_2|focal|masked|level_K4 +0.1174 ± 0.0011 → +0.1199 ± 0.0012 (diff +0.0025 ± 0.0002)
+approach_2|focal|masked|level_K5 +0.1129 ± 0.0019 → +0.1179 ± 0.0022 (diff +0.0050 ± 0.0005)
+approach_2|focal|masked|level_K6 +0.1014 ± 0.0025 → +0.1070 ± 0.0028 (diff +0.0057 ± 0.0005)
+approach_2|focal|masked|level_K9 +0.0951 ± 0.0013 → +0.1022 ± 0.0013 (diff +0.0072 ± 0.0002)
+approach_2|focal|masked|4-5|increment +0.0459 ± 0.0017 → +0.0504 ± 0.0015 (diff +0.0045 ± 0.0004)
+approach_2|focal|masked|4-5|excess +0.0073 ± 0.0022 → +0.0115 ± 0.0021 (diff +0.0042 ± 0.0005)
+approach_2|focal|masked|4-6|increment +0.0578 ± 0.0017 → +0.0639 ± 0.0018 (diff +0.0061 ± 0.0004)
+approach_2|focal|masked|4-6|excess +0.0188 ± 0.0021 → +0.0234 ± 0.0021 (diff +0.0046 ± 0.0004)
+approach_2|focal|masked|4-9|increment +0.0663 ± 0.0013 → +0.0730 ± 0.0015 (diff +0.0066 ± 0.0004)
+approach_2|focal|masked|4-9|excess +0.0275 ± 0.0018 → +0.0336 ± 0.0018 (diff +0.0060 ± 0.0005)
+approach_2|focal|masked|5-6|increment +0.0542 ± 0.0019 → +0.0582 ± 0.0020 (diff +0.0040 ± 0.0003)
+approach_2|focal|masked|5-6|excess +0.0083 ± 0.0026 → +0.0097 ± 0.0026 (diff +0.0014 ± 0.0005)
+approach_2|focal|masked|6-9|increment +0.0637 ± 0.0015 → +0.0665 ± 0.0017 (diff +0.0028 ± 0.0004)
+approach_2|focal|masked|6-9|excess +0.0107 ± 0.0030 → +0.0137 ± 0.0031 (diff +0.0030 ± 0.0004)
+
+## Table F. Abstract agreement, approach 2 − approach 1 (paired by group)
+whole_plain_K4|all squared +0.0094 ± 0.0013 → summed +0.0107 ± 0.0012
+whole_plain_K4|partial_given_size squared +0.0067 ± 0.0013 → summed +0.0082 ± 0.0012
+whole_plain_K4|partial_given_all_three squared +0.0063 ± 0.0013 → summed +0.0079 ± 0.0012
+whole_plain_K5|all squared +0.0081 ± 0.0015 → summed +0.0094 ± 0.0013
+whole_plain_K5|partial_given_size squared +0.0055 ± 0.0018 → summed +0.0071 ± 0.0016
+whole_plain_K5|partial_given_all_three squared +0.0051 ± 0.0018 → summed +0.0067 ± 0.0016
+whole_plain_K6|all squared +0.0072 ± 0.0022 → summed +0.0083 ± 0.0020
+whole_plain_K6|partial_given_size squared +0.0052 ± 0.0020 → summed +0.0067 ± 0.0018
+whole_plain_K6|partial_given_all_three squared +0.0048 ± 0.0019 → summed +0.0063 ± 0.0018
+whole_masked_K4|all squared +0.0091 ± 0.0013 → summed +0.0104 ± 0.0012
+whole_masked_K4|partial_given_size squared +0.0063 ± 0.0013 → summed +0.0079 ± 0.0012
+whole_masked_K4|partial_given_all_three squared +0.0059 ± 0.0013 → summed +0.0075 ± 0.0012
+whole_masked_K5|all squared +0.0079 ± 0.0014 → summed +0.0093 ± 0.0012
+whole_masked_K5|partial_given_size squared +0.0053 ± 0.0018 → summed +0.0069 ± 0.0016
+whole_masked_K5|partial_given_all_three squared +0.0049 ± 0.0017 → summed +0.0065 ± 0.0015
+whole_masked_K6|all squared +0.0064 ± 0.0021 → summed +0.0075 ± 0.0019
+whole_masked_K6|partial_given_size squared +0.0043 ± 0.0018 → summed +0.0058 ± 0.0017
+whole_masked_K6|partial_given_all_three squared +0.0039 ± 0.0018 → summed +0.0054 ± 0.0016
+focal_plain_K4|all squared +0.0099 ± 0.0016 → summed +0.0120 ± 0.0017
+focal_plain_K4|partial_given_size squared +0.0032 ± 0.0015 → summed +0.0049 ± 0.0017
+focal_plain_K4|partial_given_all_three squared +0.0029 ± 0.0015 → summed +0.0047 ± 0.0017
+focal_plain_K5|all squared +0.0065 ± 0.0025 → summed +0.0089 ± 0.0026
+focal_plain_K5|partial_given_size squared -0.0013 ± 0.0021 → summed +0.0013 ± 0.0021
+focal_plain_K5|partial_given_all_three squared -0.0016 ± 0.0021 → summed +0.0010 ± 0.0021
+focal_plain_K6|all squared +0.0141 ± 0.0023 → summed +0.0159 ± 0.0024
+focal_plain_K6|partial_given_size squared +0.0027 ± 0.0019 → summed +0.0042 ± 0.0021
+focal_plain_K6|partial_given_all_three squared +0.0024 ± 0.0019 → summed +0.0039 ± 0.0021
+focal_masked_K4|all squared +0.0104 ± 0.0012 → summed +0.0125 ± 0.0013
+focal_masked_K4|partial_given_size squared +0.0036 ± 0.0012 → summed +0.0053 ± 0.0013
+focal_masked_K4|partial_given_all_three squared +0.0033 ± 0.0012 → summed +0.0050 ± 0.0013
+focal_masked_K5|all squared +0.0082 ± 0.0022 → summed +0.0102 ± 0.0024
+focal_masked_K5|partial_given_size squared +0.0005 ± 0.0016 → summed +0.0026 ± 0.0016
+focal_masked_K5|partial_given_all_three squared +0.0001 ± 0.0016 → summed +0.0023 ± 0.0015
+focal_masked_K6|all squared +0.0152 ± 0.0021 → summed +0.0167 ± 0.0021
+focal_masked_K6|partial_given_size squared +0.0036 ± 0.0015 → summed +0.0048 ± 0.0015
+focal_masked_K6|partial_given_all_three squared +0.0033 ± 0.0015 → summed +0.0045 ± 0.0015
+
+written fit/results/stage2/weightform/compare.json

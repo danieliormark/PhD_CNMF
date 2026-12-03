@@ -3050,3 +3050,9 @@ recommends not adding it.]*
 check"). Results RL-477: memberships at K 4–6 differ by 2–3 % per article on average (main community changes for 4–6 %);
 the approach and K readings under the degree null are unchanged; the uniform-null people-lean of approach 2 K 9 is not
 robust to the weight form. Main reading (squared size) unchanged; no decision taken.]*
+
+*[2026-12-03, **summed-size re-run of all membership-based readings, with the seed-noise yardstick** (owner: "yes, re-run
+them with summed size and the seed-noise yardstick"). RL-478: no veto, reproducibility, nesting or approach conclusion
+changes; the abstract check shifts towards finer K by about one between-group SE (approach 2 K 6 / 9 clearer; approach 1
+K 6 focal plain 3.0 SE). Seed-to-seed article-membership differences are about ten times the weight-form difference
+(23–45 % of articles change their largest community between seeds). Main reading unchanged; no decision taken.]*

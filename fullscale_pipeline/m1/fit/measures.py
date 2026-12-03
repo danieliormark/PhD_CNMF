@@ -51,12 +51,33 @@ def column_weights(Un, Zs, relations, f):
     return np.where(w < COLUMN_CUTOFF * w.max(), 0.0, w) if w.max() > 0 else w
 
 
+def summed_column_weights(Un, Zs, Z, relations, f):
+    """Summed-size column weight (sensitivity check, owner 2026-12-03, RL-477/478): v_k(f) = Σ_r Σ_l Z̃_r[k,l] b_l, b = the
+    other facet's normalised column sums (all rows: fit.stage2_summed_size uses observed rows; identical for the article
+    and child facets), core cells at the positivity floor read as 0; same cut-off as column_weights. Ũ_f[i,k] v_k is the
+    part of entity i's reconstructed tie weight (relations touching f) passing through community k."""
+    v = np.zeros(Un[f].shape[1])
+    for r, (a, b) in relations.items():
+        z = np.where(Z[r] <= 1e-7, 0.0, Zs[r])
+        if a == f:
+            v += z @ Un[b].sum(0)
+        if b == f:
+            v += z.T @ Un[a].sum(0)
+    return np.where(v < COLUMN_CUTOFF * v.max(), 0.0, v) if v.max() > 0 else v
+
+
 def weighted_memberships(U, Z, relations):
-    """Per facet: P (rows sum to 1; ticket 100 weighted membership), mass (row sum of U_norm × w), weighted columns Y."""
+    """Per facet: P (rows sum to 1; ticket 100 weighted membership), mass (row sum of U_norm × w), weighted columns Y.
+    Column weight by squared size (default) or, with environment M1_WEIGHT_FORM=summed, by summed size (sensitivity
+    check only, RL-478)."""
+    import os
+    form = os.environ.get("M1_WEIGHT_FORM", "squared")
+    if form not in ("squared", "summed"):
+        raise ValueError(f"M1_WEIGHT_FORM={form}")
     Un, Zs = normalised(U, Z, relations)
     out = {}
     for f in Un:
-        w = column_weights(Un, Zs, relations, f)
+        w = column_weights(Un, Zs, relations, f) if form == "squared" else summed_column_weights(Un, Zs, Z, relations, f)
         Y = Un[f] * w
         mass = Y.sum(1)
         P = Y / np.maximum(mass, 1e-300)[:, None]
