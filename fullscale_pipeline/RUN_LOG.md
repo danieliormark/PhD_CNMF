@@ -6184,3 +6184,27 @@ Reading: approach 2's lower idea coherence holds after degree correction, smalle
 30–41 %). The K readings change: approach 1 K 6 is no longer more people-led than K 4 (it is less, like K 5); approach 2
 K 9's extra people-lean halves (+17 % → +9 %, 2.3 SE); "K 5 the least people-led K" holds only in approach 2 — in
 approach 1 K 5 and K 6 are about equal.
+
+### RL-477 — 2026-12-03 — Summed-size sensitivity check of the weighted article memberships (owner: "yes, run the summed-size sensitivity check")
+New `fullscale_pipeline/m1/fit/stage2_summed_size.py`. Main reading (ticket 100): column weight by squared size,
+w_k = sqrt(Σ_r ‖S_{r,k}‖²), S_{r,k} = Ũ_art[:,k] (Z̃_r[k,:] Ũ_gᵀ). Variant: summed size v_k = Σ_r Σ_l Z̃_r[k,l] b_l
+(b_l = column sum of the other facet's normalised factor matrix, observed rows when it is the row facet; article×article
+both sides; floor and 1e-3 cut-off as the main reading); p_ik ∝ Ũ_art[i,k] v_k is exactly the share of article i's
+reconstructed tie weight (summed over the relations involving articles) passing through community k. Check: v_k ×
+Ũ_art[i,k] equals the explicit row / column sums of each community's part of the reconstruction to 7e-13 (approach 1
+and 2, K 4, group 0, seed 1). Same cells and pair sets as RL-476 (2.5 min, 10 workers). Mean ± SE over 10 groups.
+* Membership difference, summed vs squared, K 4 / 5 / 6 (both approaches): mean per-article total variation distance
+  0.023–0.034 (95th percentile 0.15–0.17); main community changes for 3.8–5.6 % of articles; Pearson correlation of
+  co-membership over all pairs 0.987–0.992. Approach 2 K 9: 0.056 (95th pct 0.24), 8.3 %, 0.974. Community weight
+  shares can move more than memberships (approach 2 K 4 group 0 seed 1: squared 0.18 / 0.28 / 0.27 / 0.28, summed
+  0.29 / 0.24 / 0.27 / 0.21) — articles concentrated on one community change little.
+* Approach 2 − approach 1, degree null, squared → summed: idea relative excess K 4 −0.026 → −0.027, K 5 −0.040 → −0.041,
+  K 6 −0.043 → −0.043 (± 0.001); same author / co-author pairs K 4 +0.57 → +0.59, K 5 +0.73 → +0.74, K 6 +0.94 → +0.98.
+* People ÷ idea ratio, K − K 4, degree null, squared → summed: approach 1 author K 5 −1.12 → −1.18, K 6 −0.96 → −0.94
+  (± 0.09–0.13); approach 2 co-author K 5 −2.20 → −2.56 (± 0.40), K 6 −1.11 → −1.36 (± 0.60), K 9 +1.71 ± 0.75 →
+  +2.04 ± 0.77.
+* Uniform null is more sensitive at approach 2 K 6 / K 9: co-author ÷ idea K 9 − K 4 +3.70 ± 0.79 → +1.02 ± 0.67;
+  idea relative excess at K 9 +0.015 ± 0.001 (11 % of 0.137) with summed size.
+Reading: the conclusions of RL-468 / 476 do not depend on the form of the column weight under the degree null; the
+uniform-null people-lean of approach 2 K 9 does (it falls to 1.5 SE with summed size). Memberships at K 4–6 differ by
+about 2–3 % of an article's membership on average.

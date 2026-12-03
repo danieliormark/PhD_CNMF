@@ -3045,3 +3045,8 @@ need to have a degree corrected excess as well"). Definition GLOSSARY E9; result
 coherence holds (28–29 % lower at K 4–6, was 30–41 %); approach 1 K 6 no longer more people-led than K 4; approach 2 K 9's
 extra people-lean halves (+9 %, 2.3 SE). Fuzzy modularity on hidden ties (Q_r) not run: owner undecided, assistant
 recommends not adding it.]*
+
+*[2026-12-03, **summed-size sensitivity check of the column weight** (owner: "yes, run the summed-size sensitivity
+check"). Results RL-477: memberships at K 4–6 differ by 2–3 % per article on average (main community changes for 4–6 %);
+the approach and K readings under the degree null are unchanged; the uniform-null people-lean of approach 2 K 9 is not
+robust to the weight form. Main reading (squared size) unchanged; no decision taken.]*
