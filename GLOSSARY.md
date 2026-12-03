@@ -565,6 +565,11 @@ share of fine communities and the share of mass in them.
 group). Soft memberships and seed-to-seed noise keep even two estimates of the same partition below 1; a pure split
 should nest about as cleanly as this. Excess = nesting − replicate. Caveat: the finer fits are themselves noisier, so a
 pure split measured on them can fall somewhat below the replicate; the yardstick is approximate, not exact.
+**Noise-matched yardstick (merged finer fit).** Map fine fit a onto (1) a K_s fit c and (2) another fine fit b whose
+communities are merged into c's (each of b's communities given wholesale to its main parent in c), so both targets have
+K_s communities. A consistent finer cut shows as better nesting into merged b than into c; equal nesting means the drop
+against K_s is the finer K's own seed noise. Compare chance-adjusted values: merging makes target sizes more unequal,
+which raises chance.
 **Chance.** Nesting with the fine fit's article rows shuffled (memberships kept, articles' identities broken); roughly
 the share of the largest coarse community. Chance-adjusted nesting = (nesting − chance) ÷ (1 − chance).
 **Across hold-out groups.** Mixed and single-parent communities of one fit per group (seed 1) compared on how well each

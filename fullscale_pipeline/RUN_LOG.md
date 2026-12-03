@@ -6081,3 +6081,16 @@ membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, i
 * (iii) Domain presence per community: every community present (≥ 0.5) in both domains at K 4–6 in both approaches; none
   below 0.25. Smallest semantic presence 0.91 (K 4) → 0.79 (K 5) → 0.67–0.69 (K 6); smallest social approach 1 0.84 /
   0.83 / 0.80, approach 2 0.65 / 0.64 / 0.71; approach 2 K 9 smallest social 0.42, 0.13 of communities below 0.5 social.
+
+### RL-470 — 2026-12-03 — Reading (i) corrected by a noise-matched check: the "rearrangement" is mostly the finer K's own seed noise
+While writing the explanation of (i) (owner: "Please elaborate more on point i. A propper expl;anation is needed"): the
+replicate yardstick of RL-469 measures K 4's seed noise only, while finer fits are noisier themselves (approach 2: two
+K-6 fits nest 0.60 into each other). Check (`fit/stage2_merged_check.py` → `fit/results/stage2/stage2_merged_check.{json,log}`,
+3 s): a finer fit a mapped onto a K-4 fit c and onto another finer fit b merged into c's communities (same number of
+targets), chance-adjusted per target (merging makes target sizes more unequal: chance 0.41–0.50 vs 0.35–0.37). Merged
+minus K 4, chance-adjusted, mean ± SE over groups: approach 1 K 5 +0.000 ± 0.010, K 6 +0.037 ± 0.008; approach 2 K 5
+−0.011 ± 0.007, K 6 +0.003 ± 0.010. Raw (unadjusted) differences were +0.028 to +0.080. **Correction of RL-469's reading
+and of the message to the owner of 2026-12-03 ("rearrangement is real and consistent"):** for K 5 (both approaches) and
+approach 2 K 6, a finer fit agrees with another finer fit's cut no better than with K 4, so their lower nesting into
+K 4 is mostly their own seed-to-seed variability, not a consistent alternative cut; approach 1 K 6 has a modest
+systematic part (4.6 SE). RL-469's measured numbers stand. GLOSSARY E8 extended (noise-matched yardstick).
