@@ -1,0 +1,2694 @@
+{
+ "summary": {
+  "whole_plain_K4|all": {
+   "approach_1": 0.09021020998301152,
+   "approach_2": 0.09961848133427911,
+   "diff": 0.009408271351267596,
+   "se": 0.0013265201294686017
+  },
+  "whole_plain_K4|without_coauthor": {
+   "approach_1": 0.08990997381404105,
+   "approach_2": 0.09906520162716428,
+   "diff": 0.009155227813123253,
+   "se": 0.0013286023736740363
+  },
+  "whole_plain_K4|coauthored_only": {
+   "approach_1": 0.2951507885511184,
+   "approach_2": 0.3185102004339713,
+   "diff": 0.0233594118828529,
+   "se": 0.00915741348099073
+  },
+  "whole_plain_K4|partial_given_size": {
+   "approach_1": 0.09131929800675362,
+   "approach_2": 0.09800067764725108,
+   "diff": 0.00668137964049746,
+   "se": 0.0013257511654655846
+  },
+  "whole_plain_K4|partial_given_coauthor": {
+   "approach_1": 0.09107019070522748,
+   "approach_2": 0.09746115702556217,
+   "diff": 0.006390966320334703,
+   "se": 0.0013270605511259373
+  },
+  "whole_plain_K4|pairs": {
+   "pairs": 1834570.0,
+   "coauthored_pairs": 848.0
+  },
+  "whole_plain_K5|all": {
+   "approach_1": 0.08494541341167797,
+   "approach_2": 0.09302182977597592,
+   "diff": 0.008076416364297982,
+   "se": 0.0014768433167079737
+  },
+  "whole_plain_K5|without_coauthor": {
+   "approach_1": 0.08462148843423642,
+   "approach_2": 0.09242234175643897,
+   "diff": 0.007800853322202546,
+   "se": 0.0014747251357089444
+  },
+  "whole_plain_K5|coauthored_only": {
+   "approach_1": 0.27851068787364636,
+   "approach_2": 0.31451632466038926,
+   "diff": 0.03600563678674293,
+   "se": 0.006488328878935625
+  },
+  "whole_plain_K5|partial_given_size": {
+   "approach_1": 0.08630897429943901,
+   "approach_2": 0.09182424926517638,
+   "diff": 0.005515274965737374,
+   "se": 0.001825672224912494
+  },
+  "whole_plain_K5|partial_given_coauthor": {
+   "approach_1": 0.08602595243609293,
+   "approach_2": 0.09123186821069619,
+   "diff": 0.005205915774603273,
+   "se": 0.0018240254181134455
+  },
+  "whole_plain_K5|pairs": {
+   "pairs": 1834570.0,
+   "coauthored_pairs": 848.0
+  },
+  "whole_plain_K6|all": {
+   "approach_1": 0.08000367126385063,
+   "approach_2": 0.08724208021521336,
+   "diff": 0.007238408951362718,
+   "se": 0.0022176322322679425
+  },
+  "whole_plain_K6|without_coauthor": {
+   "approach_1": 0.07966114287268074,
+   "approach_2": 0.0865937025467518,
+   "diff": 0.006932559674071076,
+   "se": 0.0022189831548303477
+  },
+  "whole_plain_K6|coauthored_only": {
+   "approach_1": 0.30994109388488555,
+   "approach_2": 0.3231955813681622,
+   "diff": 0.013254487483276577,
+   "se": 0.007001132400525031
+  },
+  "whole_plain_K6|partial_given_size": {
+   "approach_1": 0.08204231795543801,
+   "approach_2": 0.08723147473346426,
+   "diff": 0.005189156778026255,
+   "se": 0.001957144196627
+  },
+  "whole_plain_K6|partial_given_coauthor": {
+   "approach_1": 0.08174496162920625,
+   "approach_2": 0.08658611787917163,
+   "diff": 0.004841156249965385,
+   "se": 0.001959042147517829
+  },
+  "whole_plain_K6|pairs": {
+   "pairs": 1834570.0,
+   "coauthored_pairs": 848.0
+  },
+  "whole_masked_K4|all": {
+   "approach_1": 0.09127715725680048,
+   "approach_2": 0.10034186360817765,
+   "diff": 0.009064706351377167,
+   "se": 0.0012702123752081048
+  },
+  "whole_masked_K4|without_coauthor": {
+   "approach_1": 0.09098315437492395,
+   "approach_2": 0.0997929321698266,
+   "diff": 0.008809777794902662,
+   "se": 0.0012721418911359023
+  },
+  "whole_masked_K4|coauthored_only": {
+   "approach_1": 0.28267369779255513,
+   "approach_2": 0.3194956203323331,
+   "diff": 0.036821922539777965,
+   "se": 0.008889227287539816
+  },
+  "whole_masked_K4|partial_given_size": {
+   "approach_1": 0.09248231968610307,
+   "approach_2": 0.09878412479826922,
+   "diff": 0.006301805112166148,
+   "se": 0.0012603730291730283
+  },
+  "whole_masked_K4|partial_given_coauthor": {
+   "approach_1": 0.09223560600425161,
+   "approach_2": 0.09824973407352125,
+   "diff": 0.006014128069269646,
+   "se": 0.001261443864122614
+  },
+  "whole_masked_K4|pairs": {
+   "pairs": 1834570.0,
+   "coauthored_pairs": 848.0
+  },
+  "whole_masked_K5|all": {
+   "approach_1": 0.08630024151690839,
+   "approach_2": 0.09419612052806592,
+   "diff": 0.007895879011157517,
+   "se": 0.0014005155572689412
+  },
+  "whole_masked_K5|without_coauthor": {
+   "approach_1": 0.08598196338735778,
+   "approach_2": 0.09360203255070927,
+   "diff": 0.0076200691633514835,
+   "se": 0.0013983358028267347
+  },
+  "whole_masked_K5|coauthored_only": {
+   "approach_1": 0.26848272041334503,
+   "approach_2": 0.3181144612403891,
+   "diff": 0.0496317408270441,
+   "se": 0.006262622949794302
+  },
+  "whole_masked_K5|partial_given_size": {
+   "approach_1": 0.08777397914199973,
+   "approach_2": 0.09308160734655332,
+   "diff": 0.005307628204553587,
+   "se": 0.0017768957747445505
+  },
+  "whole_masked_K5|partial_given_coauthor": {
+   "approach_1": 0.08749380285445979,
+   "approach_2": 0.09249521040874806,
+   "diff": 0.0050014075542882674,
+   "se": 0.0017752727605950592
+  },
+  "whole_masked_K5|pairs": {
+   "pairs": 1834570.0,
+   "coauthored_pairs": 848.0
+  },
+  "whole_masked_K6|all": {
+   "approach_1": 0.08286226658417595,
+   "approach_2": 0.08928716087878527,
+   "diff": 0.006424894294609326,
+   "se": 0.002085435892624267
+  },
+  "whole_masked_K6|without_coauthor": {
+   "approach_1": 0.08252724593835173,
+   "approach_2": 0.08864617439394828,
+   "diff": 0.006118928455596575,
+   "se": 0.0020868821262086954
+  },
+  "whole_masked_K6|coauthored_only": {
+   "approach_1": 0.2974033228292868,
+   "approach_2": 0.3289108732970288,
+   "diff": 0.03150755046774194,
+   "se": 0.006970253162437712
+  },
+  "whole_masked_K6|partial_given_size": {
+   "approach_1": 0.08508800323061189,
+   "approach_2": 0.08940976155301492,
+   "diff": 0.0043217583224030385,
+   "se": 0.001816558338019723
+  },
+  "whole_masked_K6|partial_given_coauthor": {
+   "approach_1": 0.08479424801569983,
+   "approach_2": 0.08877162404133589,
+   "diff": 0.003977376025636021,
+   "se": 0.0018185570493221331
+  },
+  "whole_masked_K6|pairs": {
+   "pairs": 1834570.0,
+   "coauthored_pairs": 848.0
+  },
+  "focal_plain_K4|all": {
+   "approach_1": 0.16279768011271814,
+   "approach_2": 0.17274658992883057,
+   "diff": 0.009948909816112447,
+   "se": 0.0016012780889192503
+  },
+  "focal_plain_K4|without_coauthor": {
+   "approach_1": 0.16249224647333055,
+   "approach_2": 0.1721891516804435,
+   "diff": 0.009696905207112952,
+   "se": 0.0016047327329894727
+  },
+  "focal_plain_K4|coauthored_only": {
+   "approach_1": 0.2545205840346996,
+   "approach_2": 0.18515879063298524,
+   "diff": -0.06936179340171443,
+   "se": 0.0155563397794082
+  },
+  "focal_plain_K4|partial_given_size": {
+   "approach_1": 0.21843424560284808,
+   "approach_2": 0.22163580168213254,
+   "diff": 0.003201556079284454,
+   "se": 0.0015154969337703868
+  },
+  "focal_plain_K4|partial_given_coauthor": {
+   "approach_1": 0.21822001450210987,
+   "approach_2": 0.22119225305976378,
+   "diff": 0.0029722385576538947,
+   "se": 0.001514516401570575
+  },
+  "focal_plain_K4|pairs": {
+   "pairs": 179101.0,
+   "coauthored_pairs": 175.0
+  },
+  "focal_plain_K5|all": {
+   "approach_1": 0.1548720340377258,
+   "approach_2": 0.16137661085121655,
+   "diff": 0.0065045768134907615,
+   "se": 0.002536202282650617
+  },
+  "focal_plain_K5|without_coauthor": {
+   "approach_1": 0.15453896193076871,
+   "approach_2": 0.160756866249306,
+   "diff": 0.006217904318537262,
+   "se": 0.002534111455393256
+  },
+  "focal_plain_K5|coauthored_only": {
+   "approach_1": 0.2627601374285818,
+   "approach_2": 0.1715820663879825,
+   "diff": -0.09117807104059932,
+   "se": 0.01886597804658387
+  },
+  "focal_plain_K5|partial_given_size": {
+   "approach_1": 0.21064979950127388,
+   "approach_2": 0.2093814933356207,
+   "diff": -0.0012683061656532213,
+   "se": 0.0021259391333791435
+  },
+  "focal_plain_K5|partial_given_coauthor": {
+   "approach_1": 0.21042207415838324,
+   "approach_2": 0.20890337994620153,
+   "diff": -0.0015186942121816955,
+   "se": 0.002125339013829984
+  },
+  "focal_plain_K5|pairs": {
+   "pairs": 179101.0,
+   "coauthored_pairs": 175.0
+  },
+  "focal_plain_K6|all": {
+   "approach_1": 0.12968800161678146,
+   "approach_2": 0.14378569889192166,
+   "diff": 0.01409769727514017,
+   "se": 0.0023171180788565116
+  },
+  "focal_plain_K6|without_coauthor": {
+   "approach_1": 0.12928097242880804,
+   "approach_2": 0.1430832638455825,
+   "diff": 0.01380229141677446,
+   "se": 0.0023286799358687616
+  },
+  "focal_plain_K6|coauthored_only": {
+   "approach_1": 0.2710414242810047,
+   "approach_2": 0.09992504495324421,
+   "diff": -0.1711163793277605,
+   "se": 0.01569637928245632
+  },
+  "focal_plain_K6|partial_given_size": {
+   "approach_1": 0.19296651357504185,
+   "approach_2": 0.19565530436369247,
+   "diff": 0.0026887907886506217,
+   "se": 0.0018753474328745932
+  },
+  "focal_plain_K6|partial_given_coauthor": {
+   "approach_1": 0.19270305485115766,
+   "approach_2": 0.1951223809326919,
+   "diff": 0.0024193260815342484,
+   "se": 0.001877388750911801
+  },
+  "focal_plain_K6|pairs": {
+   "pairs": 179101.0,
+   "coauthored_pairs": 175.0
+  },
+  "focal_masked_K4|all": {
+   "approach_1": 0.1070151174737893,
+   "approach_2": 0.11741716926200911,
+   "diff": 0.010402051788219827,
+   "se": 0.0012168924085259603
+  },
+  "focal_masked_K4|without_coauthor": {
+   "approach_1": 0.10667960694512846,
+   "approach_2": 0.11679915573332371,
+   "diff": 0.010119548788195251,
+   "se": 0.0012096240951756424
+  },
+  "focal_masked_K4|coauthored_only": {
+   "approach_1": 0.19822220950476685,
+   "approach_2": 0.12649856667879095,
+   "diff": -0.07172364282597592,
+   "se": 0.017947411819582416
+  },
+  "focal_masked_K4|partial_given_size": {
+   "approach_1": 0.15902869749663442,
+   "approach_2": 0.16260831462260414,
+   "diff": 0.0035796171259697336,
+   "se": 0.0012094960914704321
+  },
+  "focal_masked_K4|partial_given_coauthor": {
+   "approach_1": 0.15879149264173303,
+   "approach_2": 0.1621123504662707,
+   "diff": 0.003320857824537704,
+   "se": 0.0012046242350035193
+  },
+  "focal_masked_K4|pairs": {
+   "pairs": 179101.0,
+   "coauthored_pairs": 175.0
+  },
+  "focal_masked_K5|all": {
+   "approach_1": 0.10467458050948397,
+   "approach_2": 0.11290109042855015,
+   "diff": 0.00822650991906618,
+   "se": 0.0022186512766712444
+  },
+  "focal_masked_K5|without_coauthor": {
+   "approach_1": 0.10431933938791249,
+   "approach_2": 0.11222927948403565,
+   "diff": 0.007909940096123174,
+   "se": 0.0022158721976239418
+  },
+  "focal_masked_K5|coauthored_only": {
+   "approach_1": 0.214586118028596,
+   "approach_2": 0.10815263826099153,
+   "diff": -0.10643347976760446,
+   "se": 0.019127800553408045
+  },
+  "focal_masked_K5|partial_given_size": {
+   "approach_1": 0.15741219193485828,
+   "approach_2": 0.15787877811007978,
+   "diff": 0.00046658617522147005,
+   "se": 0.0016098489606277224
+  },
+  "focal_masked_K5|partial_given_coauthor": {
+   "approach_1": 0.157162383972795,
+   "approach_2": 0.1573485074439112,
+   "diff": 0.00018612347111617855,
+   "se": 0.0016090392058478967
+  },
+  "focal_masked_K5|pairs": {
+   "pairs": 179101.0,
+   "coauthored_pairs": 175.0
+  },
+  "focal_masked_K6|all": {
+   "approach_1": 0.08620255051546759,
+   "approach_2": 0.10135776313591567,
+   "diff": 0.015155212620448073,
+   "se": 0.0021390482263092146
+  },
+  "focal_masked_K6|without_coauthor": {
+   "approach_1": 0.0857771468171571,
+   "approach_2": 0.10060444437148294,
+   "diff": 0.014827297554325856,
+   "se": 0.0021507457572691336
+  },
+  "focal_masked_K6|coauthored_only": {
+   "approach_1": 0.21333494269539255,
+   "approach_2": 0.03800818584928871,
+   "diff": -0.17532675684610383,
+   "se": 0.013588151683901487
+  },
+  "focal_masked_K6|partial_given_size": {
+   "approach_1": 0.14725666552587535,
+   "approach_2": 0.15089164378215308,
+   "diff": 0.0036349782562777183,
+   "se": 0.0014775373909469726
+  },
+  "focal_masked_K6|partial_given_coauthor": {
+   "approach_1": 0.14697087490572297,
+   "approach_2": 0.1503042666501682,
+   "diff": 0.003333391744445216,
+   "se": 0.001480000228615996
+  },
+  "focal_masked_K6|pairs": {
+   "pairs": 179101.0,
+   "coauthored_pairs": 175.0
+  }
+ },
+ "per_group": [
+  {
+   "approach": 1,
+   "group": 0,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.08833502867985513,
+     "without_coauthor": 0.08803528818708874,
+     "coauthored_only": 0.3145010235400778,
+     "partial_given_coauthor": 0.0899879630982117,
+     "partial_given_size": 0.09022439198575813,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.0783535876150617,
+     "without_coauthor": 0.07803530307390175,
+     "coauthored_only": 0.30394113507225634,
+     "partial_given_coauthor": 0.07968133987956477,
+     "partial_given_size": 0.07994226624369484,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.07442272552821394,
+     "without_coauthor": 0.07407023671159406,
+     "coauthored_only": 0.34762255214948146,
+     "partial_given_coauthor": 0.07609459953330107,
+     "partial_given_size": 0.0763746487780453,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.08925446916470532,
+     "without_coauthor": 0.0889607063258889,
+     "coauthored_only": 0.3005302350395944,
+     "partial_given_coauthor": 0.09100433694242428,
+     "partial_given_size": 0.09123854522212038,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.07934422847637945,
+     "without_coauthor": 0.07903044446593038,
+     "coauthored_only": 0.2913031570977426,
+     "partial_given_coauthor": 0.08076627231490757,
+     "partial_given_size": 0.0810247027221398,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.07737794452034265,
+     "without_coauthor": 0.07703145004547826,
+     "coauthored_only": 0.33842208521176753,
+     "partial_given_coauthor": 0.07924215489315381,
+     "partial_given_size": 0.07951874467715388,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.1608494887357956,
+     "without_coauthor": 0.16052874155663419,
+     "coauthored_only": 0.2660025579090772,
+     "partial_given_coauthor": 0.2205222826272961,
+     "partial_given_size": 0.22074011812504415,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15461692214912995,
+     "without_coauthor": 0.1542546943581497,
+     "coauthored_only": 0.321270221929257,
+     "partial_given_coauthor": 0.20993281513565146,
+     "partial_given_size": 0.2101388880326134,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.11793814294619322,
+     "without_coauthor": 0.11754975278128553,
+     "coauthored_only": 0.26093844952593553,
+     "partial_given_coauthor": 0.1866085407250221,
+     "partial_given_size": 0.18685589600903205,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.10594581294323435,
+     "without_coauthor": 0.10560573627442683,
+     "coauthored_only": 0.1974246385884673,
+     "partial_given_coauthor": 0.16216057577761428,
+     "partial_given_size": 0.16240131697635818,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10370167150098722,
+     "without_coauthor": 0.10331623537144066,
+     "coauthored_only": 0.27123027850778064,
+     "partial_given_coauthor": 0.15587184349023106,
+     "partial_given_size": 0.1560984618277315,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.07473647552616255,
+     "without_coauthor": 0.07430921556402599,
+     "coauthored_only": 0.21772338007795,
+     "partial_given_coauthor": 0.14127470320069846,
+     "partial_given_size": 0.1415427788520092,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 1,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.0921303605172541,
+     "without_coauthor": 0.09184065493991528,
+     "coauthored_only": 0.28887726034822325,
+     "partial_given_coauthor": 0.09415251948197925,
+     "partial_given_size": 0.09438677577014622,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08595163822098695,
+     "without_coauthor": 0.08561068525501984,
+     "coauthored_only": 0.2602418006005956,
+     "partial_given_coauthor": 0.08665920300355223,
+     "partial_given_size": 0.08696149111975021,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.07675499034929423,
+     "without_coauthor": 0.07641041338734221,
+     "coauthored_only": 0.270112228517673,
+     "partial_given_coauthor": 0.07805343683910901,
+     "partial_given_size": 0.0783681836118348,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09351892107696747,
+     "without_coauthor": 0.09323602406544537,
+     "coauthored_only": 0.27486915131443956,
+     "partial_given_coauthor": 0.0956655318088427,
+     "partial_given_size": 0.09589741852859247,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.08731764261990159,
+     "without_coauthor": 0.08698136000556471,
+     "coauthored_only": 0.24953085631384195,
+     "partial_given_coauthor": 0.08813639329480642,
+     "partial_given_size": 0.08843564460299373,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.07949105341941999,
+     "without_coauthor": 0.07915308590036702,
+     "coauthored_only": 0.2584118263432685,
+     "partial_given_coauthor": 0.08096953368639949,
+     "partial_given_size": 0.08128053954503783,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16305344581118694,
+     "without_coauthor": 0.16263881310057604,
+     "coauthored_only": 0.28649121794481414,
+     "partial_given_coauthor": 0.22306515836489152,
+     "partial_given_size": 0.22333551479850056,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15432504522599738,
+     "without_coauthor": 0.15390150788813048,
+     "coauthored_only": 0.27139761710591553,
+     "partial_given_coauthor": 0.21098695438245813,
+     "partial_given_size": 0.21126338354113394,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.13095561823138605,
+     "without_coauthor": 0.13047635948966527,
+     "coauthored_only": 0.28984896636987906,
+     "partial_given_coauthor": 0.19657891326847993,
+     "partial_given_size": 0.19688625009292451,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.10614672643433402,
+     "without_coauthor": 0.10567607075916811,
+     "coauthored_only": 0.23584508996773057,
+     "partial_given_coauthor": 0.1624913332335783,
+     "partial_given_size": 0.16279034418728158,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10576161696425074,
+     "without_coauthor": 0.10530609034758066,
+     "coauthored_only": 0.23515311294739183,
+     "partial_given_coauthor": 0.15956549433586284,
+     "partial_given_size": 0.15986758665823017,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.08610263329296351,
+     "without_coauthor": 0.08557157898211892,
+     "coauthored_only": 0.2375548124108403,
+     "partial_given_coauthor": 0.14939115651895601,
+     "partial_given_size": 0.14972510558512211,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 2,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09179232716593953,
+     "without_coauthor": 0.09150017474571506,
+     "coauthored_only": 0.2699519755779829,
+     "partial_given_coauthor": 0.09292818070678033,
+     "partial_given_size": 0.09317899462336512,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08868478618276994,
+     "without_coauthor": 0.08835436865594526,
+     "coauthored_only": 0.24812354158608027,
+     "partial_given_coauthor": 0.09127007989002146,
+     "partial_given_size": 0.09156688306597352,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.07632763732344795,
+     "without_coauthor": 0.07598955646250048,
+     "coauthored_only": 0.27542016560560345,
+     "partial_given_coauthor": 0.08178832819985794,
+     "partial_given_size": 0.08208674631224822,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09295764778454313,
+     "without_coauthor": 0.09267198563143154,
+     "coauthored_only": 0.2569786113461199,
+     "partial_given_coauthor": 0.09419974467056176,
+     "partial_given_size": 0.09444811331016051,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09114191112343517,
+     "without_coauthor": 0.0908173005525433,
+     "coauthored_only": 0.24295972563764837,
+     "partial_given_coauthor": 0.09390859638781514,
+     "partial_given_size": 0.09420197224007552,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.07978559758684163,
+     "without_coauthor": 0.07945415248188731,
+     "coauthored_only": 0.26610959849104354,
+     "partial_given_coauthor": 0.0854962228898426,
+     "partial_given_size": 0.08579077279021005,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16718456340037957,
+     "without_coauthor": 0.16690476236851104,
+     "coauthored_only": 0.22993004108330456,
+     "partial_given_coauthor": 0.22116005706532751,
+     "partial_given_size": 0.22135533156291387,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.14916522707076987,
+     "without_coauthor": 0.14888152659293846,
+     "coauthored_only": 0.16641440966550455,
+     "partial_given_coauthor": 0.2096517954514364,
+     "partial_given_size": 0.20990121192359545,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.13102273167137996,
+     "without_coauthor": 0.13065150260782007,
+     "coauthored_only": 0.23754976286848364,
+     "partial_given_coauthor": 0.19813733707029846,
+     "partial_given_size": 0.19839520416202927,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.10886317139231987,
+     "without_coauthor": 0.10855168508282308,
+     "coauthored_only": 0.16284600767926666,
+     "partial_given_coauthor": 0.15890063884765887,
+     "partial_given_size": 0.15911809234677152,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.09786067560477313,
+     "without_coauthor": 0.09756278960137507,
+     "coauthored_only": 0.1088403465919191,
+     "partial_given_coauthor": 0.1552542023807069,
+     "partial_given_size": 0.15552782675281515,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.08613551996998257,
+     "without_coauthor": 0.08572292381581671,
+     "coauthored_only": 0.17711241702715982,
+     "partial_given_coauthor": 0.1509487610858667,
+     "partial_given_size": 0.15122895032038694,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 3,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09167035743936894,
+     "without_coauthor": 0.09136747195522588,
+     "coauthored_only": 0.28063311393687096,
+     "partial_given_coauthor": 0.09192609120389199,
+     "partial_given_size": 0.09218108836728296,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08779161882031136,
+     "without_coauthor": 0.08747356078529282,
+     "coauthored_only": 0.2668487635440949,
+     "partial_given_coauthor": 0.0888852725049697,
+     "partial_given_size": 0.0891575683754768,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08337136511152582,
+     "without_coauthor": 0.08302987140337473,
+     "coauthored_only": 0.3273880971888763,
+     "partial_given_coauthor": 0.08452018247891385,
+     "partial_given_size": 0.08481794205761219,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09237232640848629,
+     "without_coauthor": 0.09207467756028516,
+     "coauthored_only": 0.26831148082769896,
+     "partial_given_coauthor": 0.0927042093389896,
+     "partial_given_size": 0.09295689966139367,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.08862616793650371,
+     "without_coauthor": 0.0883138804690098,
+     "coauthored_only": 0.25603385953990954,
+     "partial_given_coauthor": 0.08980833051499663,
+     "partial_given_size": 0.09007809677406227,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08613359446944456,
+     "without_coauthor": 0.0858000301172374,
+     "coauthored_only": 0.310466275328555,
+     "partial_given_coauthor": 0.08746472202553665,
+     "partial_given_size": 0.08775891865510636,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16634457268446864,
+     "without_coauthor": 0.16599433645749792,
+     "coauthored_only": 0.27901958262542476,
+     "partial_given_coauthor": 0.22013873529104994,
+     "partial_given_size": 0.22036678594096556,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.16108237289284366,
+     "without_coauthor": 0.16070026439198515,
+     "coauthored_only": 0.3007434184099076,
+     "partial_given_coauthor": 0.2136833400733646,
+     "partial_given_size": 0.21391364466575402,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.12807558030050525,
+     "without_coauthor": 0.1276532245067029,
+     "coauthored_only": 0.29155196072646056,
+     "partial_given_coauthor": 0.19114885020058456,
+     "partial_given_size": 0.19141759839179956,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11145126370613746,
+     "without_coauthor": 0.11108199136454065,
+     "coauthored_only": 0.21901522029449152,
+     "partial_given_coauthor": 0.16167412052084038,
+     "partial_given_size": 0.16192598514334708,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.11129098069223112,
+     "without_coauthor": 0.1108953613832798,
+     "coauthored_only": 0.24312432875311232,
+     "partial_given_coauthor": 0.16082848912916461,
+     "partial_given_size": 0.16108094358592545,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.08603614166370066,
+     "without_coauthor": 0.08562818368243473,
+     "coauthored_only": 0.21062162890492792,
+     "partial_given_coauthor": 0.1470231394650291,
+     "partial_given_size": 0.14731392558891493,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 4,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.094189098930409,
+     "without_coauthor": 0.09390121299121819,
+     "coauthored_only": 0.27399593445393594,
+     "partial_given_coauthor": 0.09381943637114028,
+     "partial_given_size": 0.09406565640849857,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08669164283191388,
+     "without_coauthor": 0.08634600693105207,
+     "coauthored_only": 0.29420998267315734,
+     "partial_given_coauthor": 0.08596923011907613,
+     "partial_given_size": 0.0862647715095065,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.07809441369317513,
+     "without_coauthor": 0.07774027903269631,
+     "coauthored_only": 0.2755962795226854,
+     "partial_given_coauthor": 0.0801017405244348,
+     "partial_given_size": 0.08042081032756594,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09539570533872546,
+     "without_coauthor": 0.09511184583739363,
+     "coauthored_only": 0.26612910002283874,
+     "partial_given_coauthor": 0.0951225370184804,
+     "partial_given_size": 0.09536634623309025,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.08785158924594673,
+     "without_coauthor": 0.08751202427011966,
+     "coauthored_only": 0.284423957319376,
+     "partial_given_coauthor": 0.08721842843649709,
+     "partial_given_size": 0.08751108725629653,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08087563761414719,
+     "without_coauthor": 0.08052668104643855,
+     "coauthored_only": 0.26707908634716965,
+     "partial_given_coauthor": 0.08307174214324944,
+     "partial_given_size": 0.08338700444376032,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.15476947633700547,
+     "without_coauthor": 0.15449756138627177,
+     "coauthored_only": 0.23967233554480266,
+     "partial_given_coauthor": 0.21105405135724256,
+     "partial_given_size": 0.21125259495595472,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15940842926894513,
+     "without_coauthor": 0.15908517963170055,
+     "coauthored_only": 0.27868638807739793,
+     "partial_given_coauthor": 0.21378135153871441,
+     "partial_given_size": 0.21399940598533135,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.12166407597150611,
+     "without_coauthor": 0.12127116834653542,
+     "coauthored_only": 0.2670963783950238,
+     "partial_given_coauthor": 0.1865053955906598,
+     "partial_given_size": 0.18672748483606985,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.10472330816011972,
+     "without_coauthor": 0.1044357638575617,
+     "coauthored_only": 0.20292450789297795,
+     "partial_given_coauthor": 0.1579829560531193,
+     "partial_given_size": 0.15820120946001556,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10785467897717647,
+     "without_coauthor": 0.10750474654481881,
+     "coauthored_only": 0.23497787201366968,
+     "partial_given_coauthor": 0.15900841447709282,
+     "partial_given_size": 0.15924821197747124,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.08147699082296654,
+     "without_coauthor": 0.08106415494523833,
+     "coauthored_only": 0.23790080092100968,
+     "partial_given_coauthor": 0.14445871481381625,
+     "partial_given_size": 0.1446987185041629,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 5,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.08780295832162015,
+     "without_coauthor": 0.08749148921114779,
+     "coauthored_only": 0.30653203360066233,
+     "partial_given_coauthor": 0.08895644206796577,
+     "partial_given_size": 0.08921795908211928,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.07980910602187928,
+     "without_coauthor": 0.07948516280298912,
+     "coauthored_only": 0.3175467542898945,
+     "partial_given_coauthor": 0.08212307843182899,
+     "partial_given_size": 0.08239468502707188,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08286252056828718,
+     "without_coauthor": 0.08252771039797577,
+     "coauthored_only": 0.3381323744385356,
+     "partial_given_coauthor": 0.08374413055269216,
+     "partial_given_size": 0.08402873566116616,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.0889352527241907,
+     "without_coauthor": 0.08863071809551172,
+     "coauthored_only": 0.2918010069997467,
+     "partial_given_coauthor": 0.0901921639302135,
+     "partial_given_size": 0.09045113890038574,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.0810707821149439,
+     "without_coauthor": 0.08075393376955456,
+     "coauthored_only": 0.30217401147994016,
+     "partial_given_coauthor": 0.08350136228247393,
+     "partial_given_size": 0.0837702654856561,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08523888387243761,
+     "without_coauthor": 0.0849138219357039,
+     "coauthored_only": 0.3142846398324987,
+     "partial_given_coauthor": 0.08628119519361745,
+     "partial_given_size": 0.08656253219929352,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16877907731480557,
+     "without_coauthor": 0.1684979208780206,
+     "coauthored_only": 0.22349725475877322,
+     "partial_given_coauthor": 0.22540269580070146,
+     "partial_given_size": 0.22562438777666163,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15962625962569224,
+     "without_coauthor": 0.15929782914510904,
+     "coauthored_only": 0.26763263089992895,
+     "partial_given_coauthor": 0.2155013770411212,
+     "partial_given_size": 0.2157450162275798,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.13587954082824003,
+     "without_coauthor": 0.13551763892583993,
+     "coauthored_only": 0.2690428179264263,
+     "partial_given_coauthor": 0.20247091226644715,
+     "partial_given_size": 0.20273173237731076,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11028323245780966,
+     "without_coauthor": 0.10998277639417821,
+     "coauthored_only": 0.15794600157095876,
+     "partial_given_coauthor": 0.16301691979816588,
+     "partial_given_size": 0.16326316301234123,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10811247510277108,
+     "without_coauthor": 0.10777635165745367,
+     "coauthored_only": 0.20166412117736096,
+     "partial_given_coauthor": 0.16080908766522975,
+     "partial_given_size": 0.16107662849979906,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.09055555541979869,
+     "without_coauthor": 0.09017920079175004,
+     "coauthored_only": 0.18281898076631714,
+     "partial_given_coauthor": 0.1548057495404832,
+     "partial_given_size": 0.1550893693500264,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 6,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.08654647045201878,
+     "without_coauthor": 0.0862307271817704,
+     "coauthored_only": 0.29652077555367856,
+     "partial_given_coauthor": 0.08810242953354339,
+     "partial_given_size": 0.08836563599566279,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08579188001314667,
+     "without_coauthor": 0.08546743805113095,
+     "coauthored_only": 0.2682125124203111,
+     "partial_given_coauthor": 0.08645735485030889,
+     "partial_given_size": 0.08675204413610926,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08659869797952188,
+     "without_coauthor": 0.08625218308493786,
+     "coauthored_only": 0.324663344605608,
+     "partial_given_coauthor": 0.08662096633357652,
+     "partial_given_size": 0.08692284413101646,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.08780845790749302,
+     "without_coauthor": 0.0874983297283474,
+     "coauthored_only": 0.28588775292238705,
+     "partial_given_coauthor": 0.08947712652311014,
+     "partial_given_size": 0.08973772192759344,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.0872888011675893,
+     "without_coauthor": 0.0869696293515326,
+     "coauthored_only": 0.2609127059292638,
+     "partial_given_coauthor": 0.08807133420830145,
+     "partial_given_size": 0.08836300911436927,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08882865315905393,
+     "without_coauthor": 0.08848883444335724,
+     "coauthored_only": 0.3204773699487635,
+     "partial_given_coauthor": 0.0889990416203337,
+     "partial_given_size": 0.08929753509920213,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16557321069297334,
+     "without_coauthor": 0.1652670362191208,
+     "coauthored_only": 0.2715535566418607,
+     "partial_given_coauthor": 0.2162660024137318,
+     "partial_given_size": 0.2164776881117139,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15538040550070467,
+     "without_coauthor": 0.1551132491182991,
+     "coauthored_only": 0.20322174948440028,
+     "partial_given_coauthor": 0.2101447050655915,
+     "partial_given_size": 0.2103482818999533,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.15161930569943027,
+     "without_coauthor": 0.15120215770339213,
+     "coauthored_only": 0.22504543144657463,
+     "partial_given_coauthor": 0.2011692055593518,
+     "partial_given_size": 0.20145323866974943,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11302122164094573,
+     "without_coauthor": 0.11265690080372959,
+     "coauthored_only": 0.2303924009146067,
+     "partial_given_coauthor": 0.160319279716877,
+     "partial_given_size": 0.16055258031514852,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10817402758309758,
+     "without_coauthor": 0.10787225226615384,
+     "coauthored_only": 0.15453779007792662,
+     "partial_given_coauthor": 0.16019156702379855,
+     "partial_given_size": 0.16041431960999714,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.10623329256331093,
+     "without_coauthor": 0.10577164503132368,
+     "coauthored_only": 0.19787172763732255,
+     "partial_given_coauthor": 0.15307984116357584,
+     "partial_given_size": 0.1533888013790625,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 7,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09043697054528159,
+     "without_coauthor": 0.09013906814204137,
+     "coauthored_only": 0.2752943109146489,
+     "partial_given_coauthor": 0.08954487377600762,
+     "partial_given_size": 0.08980020944646404,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08982382332111309,
+     "without_coauthor": 0.08950232727731464,
+     "coauthored_only": 0.2821905694271768,
+     "partial_given_coauthor": 0.09038071949371035,
+     "partial_given_size": 0.0906637049481647,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.0759967543726843,
+     "without_coauthor": 0.07563923157482196,
+     "coauthored_only": 0.3234144107077944,
+     "partial_given_coauthor": 0.07838023383523252,
+     "partial_given_size": 0.07868479216487512,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09179640487249871,
+     "without_coauthor": 0.09150578954533911,
+     "coauthored_only": 0.26339270647869545,
+     "partial_given_coauthor": 0.09100265707006314,
+     "partial_given_size": 0.09125543017053127,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09103151844231273,
+     "without_coauthor": 0.09071537953794592,
+     "coauthored_only": 0.27597107641474483,
+     "partial_given_coauthor": 0.09169170871452126,
+     "partial_given_size": 0.09197191705244415,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.07935559128811538,
+     "without_coauthor": 0.07900986235779034,
+     "coauthored_only": 0.3061253051940518,
+     "partial_given_coauthor": 0.08195823261132758,
+     "partial_given_size": 0.0822589019777442,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.15548103166373964,
+     "without_coauthor": 0.15520617481174823,
+     "coauthored_only": 0.22271419147755198,
+     "partial_given_coauthor": 0.20934547728186015,
+     "partial_given_size": 0.20955270216737124,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.1576024411695144,
+     "without_coauthor": 0.15727039206869606,
+     "coauthored_only": 0.2616407383712715,
+     "partial_given_coauthor": 0.20776202441630084,
+     "partial_given_size": 0.20797977715390112,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.12574076994731334,
+     "without_coauthor": 0.12523875016099584,
+     "coauthored_only": 0.3115862645603428,
+     "partial_given_coauthor": 0.18794979814063906,
+     "partial_given_size": 0.18824922816554823,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.1012920125404366,
+     "without_coauthor": 0.10100115326128163,
+     "coauthored_only": 0.15688781593271345,
+     "partial_given_coauthor": 0.15161806106364883,
+     "partial_given_size": 0.15184697860805535,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10789433915210452,
+     "without_coauthor": 0.10755306511469184,
+     "coauthored_only": 0.22796823466478355,
+     "partial_given_coauthor": 0.1549224076966436,
+     "partial_given_size": 0.15516121954934955,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.0864893578236897,
+     "without_coauthor": 0.0860044091083696,
+     "coauthored_only": 0.23318052910369885,
+     "partial_given_coauthor": 0.14689379992416873,
+     "partial_given_size": 0.14721658190917544,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 8,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.08835515493358617,
+     "without_coauthor": 0.08805241444894349,
+     "coauthored_only": 0.312160220745757,
+     "partial_given_coauthor": 0.08969178105998238,
+     "partial_given_size": 0.08993536945587444,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08212979747327849,
+     "without_coauthor": 0.08181692611248449,
+     "coauthored_only": 0.2834813007393579,
+     "partial_given_coauthor": 0.08277488320542112,
+     "partial_given_size": 0.08305167186245334,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08130741365758568,
+     "without_coauthor": 0.08098643180788083,
+     "coauthored_only": 0.3056029069907931,
+     "partial_given_coauthor": 0.08262496746428716,
+     "partial_given_size": 0.08289896157813093,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.0886865993037786,
+     "without_coauthor": 0.08838956438863486,
+     "coauthored_only": 0.29989126961336915,
+     "partial_given_coauthor": 0.09008880491742964,
+     "partial_given_size": 0.09033032713217962,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.0833291387975402,
+     "without_coauthor": 0.08302225034134533,
+     "coauthored_only": 0.27209881211707054,
+     "partial_given_coauthor": 0.08407476881322948,
+     "partial_given_size": 0.08434883395116939,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08509858634978315,
+     "without_coauthor": 0.0847837011060599,
+     "coauthored_only": 0.3002880303439991,
+     "partial_given_coauthor": 0.08664907024083682,
+     "partial_given_size": 0.08691934930822322,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.1675572355960966,
+     "without_coauthor": 0.16734120090895543,
+     "coauthored_only": 0.2341706989672823,
+     "partial_given_coauthor": 0.22157912055692108,
+     "partial_given_size": 0.22175992548012133,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15321966696487316,
+     "without_coauthor": 0.152965661736065,
+     "coauthored_only": 0.22515425256158675,
+     "partial_given_coauthor": 0.21101579781755012,
+     "partial_given_size": 0.21122908392304224,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.12075727806118655,
+     "without_coauthor": 0.12044147944359586,
+     "coauthored_only": 0.2786605851326012,
+     "partial_given_coauthor": 0.18532806439181168,
+     "partial_given_size": 0.1855349518116174,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.10594503134919696,
+     "without_coauthor": 0.10568420774728314,
+     "coauthored_only": 0.1879975750256705,
+     "partial_given_coauthor": 0.15567084000624123,
+     "partial_given_size": 0.1558736735078929,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10076060340634714,
+     "without_coauthor": 0.10047317554180912,
+     "coauthored_only": 0.18755497933409018,
+     "partial_given_coauthor": 0.15529307556160055,
+     "partial_given_size": 0.15552796960654836,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.07749117678417862,
+     "without_coauthor": 0.07717564708103676,
+     "coauthored_only": 0.2244139890603163,
+     "partial_given_coauthor": 0.13984330297747508,
+     "partial_given_size": 0.14006808464488807,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 1,
+   "group": 9,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09084337284478192,
+     "without_coauthor": 0.09054123633734426,
+     "coauthored_only": 0.33304123683934667,
+     "partial_given_coauthor": 0.09159218975277211,
+     "partial_given_size": 0.0918368989323647,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08442625361631814,
+     "without_coauthor": 0.08412310539723335,
+     "coauthored_only": 0.2603105183835388,
+     "partial_given_coauthor": 0.08605836298247557,
+     "partial_given_size": 0.08633465670618908,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08430019405477039,
+     "without_coauthor": 0.08396551486368314,
+     "coauthored_only": 0.31145857912180513,
+     "partial_given_coauthor": 0.0855210305306574,
+     "partial_given_size": 0.08581951493188499,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.0920457879866161,
+     "without_coauthor": 0.09175190257096173,
+     "coauthored_only": 0.3189456633606615,
+     "partial_given_coauthor": 0.09289894782240089,
+     "partial_given_size": 0.09314125577498335,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.08600063524453118,
+     "without_coauthor": 0.08570343111003156,
+     "coauthored_only": 0.2494190422839124,
+     "partial_given_coauthor": 0.08776083357704892,
+     "partial_given_size": 0.08803426222079062,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08643712356217338,
+     "without_coauthor": 0.08611083994919719,
+     "coauthored_only": 0.2923690112517506,
+     "partial_given_coauthor": 0.08781056485270095,
+     "partial_given_size": 0.0881057336103873,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.15838469889072984,
+     "without_coauthor": 0.15804591704596932,
+     "coauthored_only": 0.292154403394105,
+     "partial_given_coauthor": 0.21366656426207659,
+     "partial_given_size": 0.21387740710923397,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.14429357050878727,
+     "without_coauthor": 0.1439193143766137,
+     "coauthored_only": 0.33143994778064806,
+     "partial_given_coauthor": 0.2017605806616434,
+     "partial_given_size": 0.20197930165983446,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.1332269725106738,
+     "without_coauthor": 0.13280769032224746,
+     "coauthored_only": 0.2790936258583196,
+     "partial_given_coauthor": 0.19113353129828223,
+     "partial_given_size": 0.19141355123433756,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.10247939411335863,
+     "without_coauthor": 0.10211978390629162,
+     "coauthored_only": 0.23094283718078523,
+     "partial_given_coauthor": 0.15408020139958614,
+     "partial_given_size": 0.15431363140913232,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.09533473611110074,
+     "without_coauthor": 0.09493332605052138,
+     "coauthored_only": 0.280810116217925,
+     "partial_given_coauthor": 0.14987925796761953,
+     "partial_given_size": 0.1501187512807153,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.0867683612879222,
+     "without_coauthor": 0.08634450916945627,
+     "coauthored_only": 0.21415116104438306,
+     "partial_given_coauthor": 0.1419895803671604,
+     "partial_given_size": 0.14229433912500522,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 0,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09993974687761928,
+     "without_coauthor": 0.09939163442576428,
+     "coauthored_only": 0.33137255772097807,
+     "partial_given_coauthor": 0.09721494309549807,
+     "partial_given_size": 0.09774826884826283,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.08678214693912083,
+     "without_coauthor": 0.08618123843076389,
+     "coauthored_only": 0.3295833764995588,
+     "partial_given_coauthor": 0.08441545101257586,
+     "partial_given_size": 0.0849996890288299,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08105965057246474,
+     "without_coauthor": 0.08040267810638313,
+     "coauthored_only": 0.3202936453341626,
+     "partial_given_coauthor": 0.08101290821203118,
+     "partial_given_size": 0.08166113186492935,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.10076424689074616,
+     "without_coauthor": 0.10022048013664446,
+     "coauthored_only": 0.33289305657164375,
+     "partial_given_coauthor": 0.09810488597109993,
+     "partial_given_size": 0.09863308714351625,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.08744836206492541,
+     "without_coauthor": 0.08685187699949287,
+     "coauthored_only": 0.3371879983682368,
+     "partial_given_coauthor": 0.08513816171061496,
+     "partial_given_size": 0.08571686156913388,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08269369435802132,
+     "without_coauthor": 0.08204382643210155,
+     "coauthored_only": 0.3249195866837573,
+     "partial_given_coauthor": 0.08276976839045845,
+     "partial_given_size": 0.0834110601054549,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16662355472615217,
+     "without_coauthor": 0.16605916609769633,
+     "coauthored_only": 0.19217360164275665,
+     "partial_given_coauthor": 0.2179818554089173,
+     "partial_given_size": 0.21842422416989807,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.16315690983536257,
+     "without_coauthor": 0.16259253563589662,
+     "coauthored_only": 0.16618891436532476,
+     "partial_given_coauthor": 0.20744356505154177,
+     "partial_given_size": 0.20789122438038374,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.14101601738277356,
+     "without_coauthor": 0.14030258467390488,
+     "coauthored_only": 0.15962711331680998,
+     "partial_given_coauthor": 0.19239937386331546,
+     "partial_given_size": 0.19292029374301023,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11324153496038766,
+     "without_coauthor": 0.11262426967519383,
+     "coauthored_only": 0.1316868216562854,
+     "partial_given_coauthor": 0.16111332468586917,
+     "partial_given_size": 0.16160591170440483,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.1139943633294078,
+     "without_coauthor": 0.11338313310799446,
+     "coauthored_only": 0.11315172289721155,
+     "partial_given_coauthor": 0.1550531257960285,
+     "partial_given_size": 0.15554794751734582,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.09787816239061661,
+     "without_coauthor": 0.09712024983726844,
+     "coauthored_only": 0.09161506147848648,
+     "partial_given_coauthor": 0.14678782298818283,
+     "partial_given_size": 0.14736140198755168,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 1,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09757262719671907,
+     "without_coauthor": 0.09701195072887328,
+     "coauthored_only": 0.3320308276400024,
+     "partial_given_coauthor": 0.09658657984486581,
+     "partial_given_size": 0.0971267260445074,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09270095984734657,
+     "without_coauthor": 0.09208238560478897,
+     "coauthored_only": 0.32370831107671105,
+     "partial_given_coauthor": 0.09088581730259397,
+     "partial_given_size": 0.09149098600435811,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.09254748397688556,
+     "without_coauthor": 0.09189773624971938,
+     "coauthored_only": 0.30424034867181293,
+     "partial_given_coauthor": 0.08985380690271863,
+     "partial_given_size": 0.0905160779259215,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09884545419654561,
+     "without_coauthor": 0.09828977152433642,
+     "coauthored_only": 0.3283847983223164,
+     "partial_given_coauthor": 0.09796081040454466,
+     "partial_given_size": 0.09849547383037768,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09381045338139994,
+     "without_coauthor": 0.09319732311784286,
+     "coauthored_only": 0.3165887133443432,
+     "partial_given_coauthor": 0.09208106561374163,
+     "partial_given_size": 0.09268015393579061,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.0945255622795518,
+     "without_coauthor": 0.09388325409107263,
+     "coauthored_only": 0.30998375508676124,
+     "partial_given_coauthor": 0.09195443716320806,
+     "partial_given_size": 0.09260932408711135,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.1708060143438575,
+     "without_coauthor": 0.17011833965536305,
+     "coauthored_only": 0.2955873169192299,
+     "partial_given_coauthor": 0.22146019206415204,
+     "partial_given_size": 0.22194874316636612,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.1626927543624922,
+     "without_coauthor": 0.1619581508790151,
+     "coauthored_only": 0.2849486505928381,
+     "partial_given_coauthor": 0.2180479995619644,
+     "partial_given_size": 0.21857091825351216,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.15236982237346244,
+     "without_coauthor": 0.15162396610522597,
+     "coauthored_only": 0.13642016914010002,
+     "partial_given_coauthor": 0.20161989257163423,
+     "partial_given_size": 0.202176320597979,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11594530595200928,
+     "without_coauthor": 0.11518170274177797,
+     "coauthored_only": 0.25384098585381315,
+     "partial_given_coauthor": 0.16294239445111544,
+     "partial_given_size": 0.16349175511721944,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.11050852359964397,
+     "without_coauthor": 0.10969408848599585,
+     "coauthored_only": 0.23674600810135343,
+     "partial_given_coauthor": 0.16257764160364233,
+     "partial_given_size": 0.16316587004092972,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.11293855771882227,
+     "without_coauthor": 0.11213780875720752,
+     "coauthored_only": 0.07383035338432543,
+     "partial_given_coauthor": 0.16010538151590703,
+     "partial_given_size": 0.16071843395498972,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 2,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09916698441106736,
+     "without_coauthor": 0.09861229409781008,
+     "coauthored_only": 0.29879350012059613,
+     "partial_given_coauthor": 0.09780913404606495,
+     "partial_given_size": 0.098353774140234,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09877616521028729,
+     "without_coauthor": 0.09818234066080928,
+     "coauthored_only": 0.2776025554123261,
+     "partial_given_coauthor": 0.09806995588124319,
+     "partial_given_size": 0.09866498712950054,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.09264498505659079,
+     "without_coauthor": 0.09199952189667591,
+     "coauthored_only": 0.30411296888687844,
+     "partial_given_coauthor": 0.09301644197785928,
+     "partial_given_size": 0.09365806730796562,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09988301990367991,
+     "without_coauthor": 0.09933304175067365,
+     "coauthored_only": 0.30252446837170627,
+     "partial_given_coauthor": 0.09859665023007357,
+     "partial_given_size": 0.09913610707210546,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.10019891934656798,
+     "without_coauthor": 0.09961162837129833,
+     "coauthored_only": 0.2804600299186725,
+     "partial_given_coauthor": 0.09960541402904818,
+     "partial_given_size": 0.10019423805619025,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.0941059968436632,
+     "without_coauthor": 0.09346802325284535,
+     "coauthored_only": 0.3071335796487333,
+     "partial_given_coauthor": 0.09459961618758288,
+     "partial_given_size": 0.09523447184508184,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.17684513999721704,
+     "without_coauthor": 0.1763334091528205,
+     "coauthored_only": 0.09955897969728074,
+     "partial_given_coauthor": 0.22192507083451,
+     "partial_given_size": 0.22236578181213912,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.16111467976469285,
+     "without_coauthor": 0.1605135172109878,
+     "coauthored_only": 0.09165205991784287,
+     "partial_given_coauthor": 0.20876483069975324,
+     "partial_given_size": 0.2092529881132871,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.1430008235733948,
+     "without_coauthor": 0.142318068680267,
+     "coauthored_only": 0.03963107947338569,
+     "partial_given_coauthor": 0.1969021812406215,
+     "partial_given_size": 0.19743758741301026,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11776613647137937,
+     "without_coauthor": 0.11719298080412441,
+     "coauthored_only": 0.04152536125623781,
+     "partial_given_coauthor": 0.15861748285770344,
+     "partial_given_size": 0.15911274382917195,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.11236978277779171,
+     "without_coauthor": 0.11171868433504016,
+     "coauthored_only": 0.020242574523546105,
+     "partial_given_coauthor": 0.1569156248375431,
+     "partial_given_size": 0.15745762198695437,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.09774202342559807,
+     "without_coauthor": 0.09700312396593476,
+     "coauthored_only": -0.033196923547160626,
+     "partial_given_coauthor": 0.1490061076805298,
+     "partial_given_size": 0.14959925780714026,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 3,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09823370440170102,
+     "without_coauthor": 0.09769226694035966,
+     "coauthored_only": 0.3178557678481869,
+     "partial_given_coauthor": 0.0944891405876625,
+     "partial_given_size": 0.09501682873044821,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.0863811970584238,
+     "without_coauthor": 0.08580290528478454,
+     "coauthored_only": 0.33392470902297644,
+     "partial_given_coauthor": 0.08421860177237338,
+     "partial_given_size": 0.08478466256618573,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08321299613593466,
+     "without_coauthor": 0.08256185467276934,
+     "coauthored_only": 0.34176945791926144,
+     "partial_given_coauthor": 0.08151235204218239,
+     "partial_given_size": 0.08216100909240952,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09873348846486861,
+     "without_coauthor": 0.09819558263447466,
+     "coauthored_only": 0.3201426362899988,
+     "partial_given_coauthor": 0.09502894307238158,
+     "partial_given_size": 0.09555177075883704,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.08808843637732534,
+     "without_coauthor": 0.08751531605537329,
+     "coauthored_only": 0.33996853110089337,
+     "partial_given_coauthor": 0.08603502957814466,
+     "partial_given_size": 0.0865950691948206,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08571973716872433,
+     "without_coauthor": 0.08507618313237751,
+     "coauthored_only": 0.34360299871823174,
+     "partial_given_coauthor": 0.08417213478443843,
+     "partial_given_size": 0.08481321145582259,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.1747340058329113,
+     "without_coauthor": 0.17421054121648033,
+     "coauthored_only": 0.19052782251159386,
+     "partial_given_coauthor": 0.21957573473920125,
+     "partial_given_size": 0.21999665662890053,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.1498483620136781,
+     "without_coauthor": 0.14926291293290933,
+     "coauthored_only": 0.18041531188562154,
+     "partial_given_coauthor": 0.20003493809070635,
+     "partial_given_size": 0.20048384183223306,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.13436223575274697,
+     "without_coauthor": 0.13357381551517641,
+     "coauthored_only": 0.19189874418731365,
+     "partial_given_coauthor": 0.19053230552264427,
+     "partial_given_size": 0.19108953511346577,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.12085537522027634,
+     "without_coauthor": 0.12028082290160708,
+     "coauthored_only": 0.1282471566623288,
+     "partial_given_coauthor": 0.16202172095516512,
+     "partial_given_size": 0.16248978368064293,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10457973336257403,
+     "without_coauthor": 0.1039602899688416,
+     "coauthored_only": 0.11230697172952528,
+     "partial_given_coauthor": 0.1520710153489747,
+     "partial_given_size": 0.1525637698957292,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.095931395615552,
+     "without_coauthor": 0.09509792289013405,
+     "coauthored_only": 0.11372013259248982,
+     "partial_given_coauthor": 0.15024559615232208,
+     "partial_given_size": 0.15085677352851723,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 4,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09792914302136939,
+     "without_coauthor": 0.09738603117788612,
+     "coauthored_only": 0.30470958565184747,
+     "partial_given_coauthor": 0.09519183097983158,
+     "partial_given_size": 0.09572275993613291,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09539414410051958,
+     "without_coauthor": 0.09480255943754562,
+     "coauthored_only": 0.30089059289691583,
+     "partial_given_coauthor": 0.092469380602442,
+     "partial_given_size": 0.09305775670139972,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08888457233662597,
+     "without_coauthor": 0.08823453829947246,
+     "coauthored_only": 0.31245618737103364,
+     "partial_given_coauthor": 0.08867394197968148,
+     "partial_given_size": 0.089315905267464,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09901677121829298,
+     "without_coauthor": 0.0984767468712383,
+     "coauthored_only": 0.3077598720310876,
+     "partial_given_coauthor": 0.09635699831346468,
+     "partial_given_size": 0.09688266971853109,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09647301210505832,
+     "without_coauthor": 0.09588650888781869,
+     "coauthored_only": 0.30465239838092856,
+     "partial_given_coauthor": 0.09362390772430325,
+     "partial_given_size": 0.0942064119940534,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.09169704502872966,
+     "without_coauthor": 0.09105385461763821,
+     "coauthored_only": 0.32375929473854337,
+     "partial_given_coauthor": 0.09166906306898764,
+     "partial_given_size": 0.09230326612397512,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.171633914162024,
+     "without_coauthor": 0.17109252114961945,
+     "coauthored_only": 0.18754253398533335,
+     "partial_given_coauthor": 0.22121602716348415,
+     "partial_given_size": 0.2216519801900482,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.1688723355705211,
+     "without_coauthor": 0.1682834915050534,
+     "coauthored_only": 0.163200260237569,
+     "partial_given_coauthor": 0.21379915858554938,
+     "partial_given_size": 0.214270658760844,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.13707393839325377,
+     "without_coauthor": 0.13639812309899182,
+     "coauthored_only": 0.11235836218360405,
+     "partial_given_coauthor": 0.1967919999890993,
+     "partial_given_size": 0.1973031894058922,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11800460909199317,
+     "without_coauthor": 0.11739743303663064,
+     "coauthored_only": 0.15177212867520906,
+     "partial_given_coauthor": 0.1640495609057812,
+     "partial_given_size": 0.16453513007116788,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.119004682462931,
+     "without_coauthor": 0.11836012751294102,
+     "coauthored_only": 0.1027900410212299,
+     "partial_given_coauthor": 0.16066389768761613,
+     "partial_given_size": 0.16118777974439538,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.0949480133597532,
+     "without_coauthor": 0.09422221160591165,
+     "coauthored_only": 0.07398762088894788,
+     "partial_given_coauthor": 0.1525043000045236,
+     "partial_given_size": 0.15306601037975961,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 5,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.10631582163638358,
+     "without_coauthor": 0.10576168636830954,
+     "coauthored_only": 0.310179487720452,
+     "partial_given_coauthor": 0.10486383655509675,
+     "partial_given_size": 0.10540354967013374,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09107576071219206,
+     "without_coauthor": 0.09047956321832847,
+     "coauthored_only": 0.3375066824947868,
+     "partial_given_coauthor": 0.09198864228189528,
+     "partial_given_size": 0.09257592265587275,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08282171050115761,
+     "without_coauthor": 0.08216938967458857,
+     "coauthored_only": 0.3347312771127511,
+     "partial_given_coauthor": 0.08359374212081602,
+     "partial_given_size": 0.084244666300731,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.10668281483594655,
+     "without_coauthor": 0.10613310974483753,
+     "coauthored_only": 0.3107006676042485,
+     "partial_given_coauthor": 0.10528692785634468,
+     "partial_given_size": 0.10582171925792129,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.092196119041941,
+     "without_coauthor": 0.09160546803065261,
+     "coauthored_only": 0.33846825130015445,
+     "partial_given_coauthor": 0.09321719127564104,
+     "partial_given_size": 0.09379856515268567,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08491321160498749,
+     "without_coauthor": 0.08426962303712154,
+     "coauthored_only": 0.3361952503601613,
+     "partial_given_coauthor": 0.0858382642507301,
+     "partial_given_size": 0.08648186696615878,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.1779416764327859,
+     "without_coauthor": 0.17739663956915944,
+     "coauthored_only": 0.151352221107228,
+     "partial_given_coauthor": 0.2284841182312664,
+     "partial_given_size": 0.2289318394929324,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.17407993311556688,
+     "without_coauthor": 0.17344199041223077,
+     "coauthored_only": 0.22470326196122722,
+     "partial_given_coauthor": 0.2207228980410787,
+     "partial_given_size": 0.22119903914890243,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.1481645112073093,
+     "without_coauthor": 0.14746041989816785,
+     "coauthored_only": 0.05506909353196182,
+     "partial_given_coauthor": 0.19925972169294084,
+     "partial_given_size": 0.19980119181968636,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.12100401674946576,
+     "without_coauthor": 0.12039637999580717,
+     "coauthored_only": 0.076072538664514,
+     "partial_given_coauthor": 0.16769584365806947,
+     "partial_given_size": 0.1681985832812126,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.12447792940845337,
+     "without_coauthor": 0.12378448378335326,
+     "coauthored_only": 0.15426144860551863,
+     "partial_given_coauthor": 0.16794932751084646,
+     "partial_given_size": 0.16847929316869342,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.10493649045205833,
+     "without_coauthor": 0.1041795559676953,
+     "coauthored_only": -0.022931848852589913,
+     "partial_given_coauthor": 0.1535659516533954,
+     "partial_given_size": 0.1541647270787624,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 6,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09911129126209543,
+     "without_coauthor": 0.09856579723865336,
+     "coauthored_only": 0.3305350253037518,
+     "partial_given_coauthor": 0.09722581253002946,
+     "partial_given_size": 0.09775484855542811,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09203325452761658,
+     "without_coauthor": 0.09142715486346994,
+     "coauthored_only": 0.30665486762160493,
+     "partial_given_coauthor": 0.08971768696443866,
+     "partial_given_size": 0.09032038650988196,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.08580689849926917,
+     "without_coauthor": 0.08515314030706596,
+     "coauthored_only": 0.3283925929593047,
+     "partial_given_coauthor": 0.08597581440620085,
+     "partial_given_size": 0.08662844539337713,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09975886216977199,
+     "without_coauthor": 0.09921866598291293,
+     "coauthored_only": 0.3330677832122183,
+     "partial_given_coauthor": 0.09793672868682611,
+     "partial_given_size": 0.0984607892444433,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09322959504443265,
+     "without_coauthor": 0.09262847800854361,
+     "coauthored_only": 0.3163061871163076,
+     "partial_given_coauthor": 0.09099958168508897,
+     "partial_given_size": 0.09159617352615584,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08723771984347242,
+     "without_coauthor": 0.08659052386700766,
+     "coauthored_only": 0.33753359463603383,
+     "partial_given_coauthor": 0.0875231575620609,
+     "partial_given_size": 0.08816893841996046,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.17448791385785745,
+     "without_coauthor": 0.17404235605103252,
+     "coauthored_only": 0.10917225943479537,
+     "partial_given_coauthor": 0.22011148553465473,
+     "partial_given_size": 0.2205095215109722,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.16090507718845187,
+     "without_coauthor": 0.16031361106318665,
+     "coauthored_only": 0.1177287403028108,
+     "partial_given_coauthor": 0.20536537235686908,
+     "partial_given_size": 0.20584253099878871,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.15883699584061073,
+     "without_coauthor": 0.15817463063298393,
+     "coauthored_only": 0.02579396985936941,
+     "partial_given_coauthor": 0.20122145671891487,
+     "partial_given_size": 0.20175586060342995,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.1193804230612631,
+     "without_coauthor": 0.11888957356601036,
+     "coauthored_only": 0.037106144376347114,
+     "partial_given_coauthor": 0.1612183024602022,
+     "partial_given_size": 0.1616606102779443,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.11148863740268689,
+     "without_coauthor": 0.11084211787489827,
+     "coauthored_only": 0.05503239322466835,
+     "partial_given_coauthor": 0.15268516446058425,
+     "partial_given_size": 0.15321440580756493,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.1135438616114742,
+     "without_coauthor": 0.11280697146850585,
+     "coauthored_only": -0.008863147224793495,
+     "partial_given_coauthor": 0.15303810741213716,
+     "partial_given_size": 0.15363097084740363,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 7,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.10045004684917849,
+     "without_coauthor": 0.09989497719323064,
+     "coauthored_only": 0.3220030493814548,
+     "partial_given_coauthor": 0.09731928736581912,
+     "partial_given_size": 0.0978611833646209,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09450428467137517,
+     "without_coauthor": 0.09390118231429975,
+     "coauthored_only": 0.30490479768128526,
+     "partial_given_coauthor": 0.09024732053808554,
+     "partial_given_size": 0.09084567864902082,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.086265426427653,
+     "without_coauthor": 0.08561509604168345,
+     "coauthored_only": 0.3197535357609809,
+     "partial_given_coauthor": 0.08525988404845906,
+     "partial_given_size": 0.08590554010315934,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.10085278569183632,
+     "without_coauthor": 0.10030225938973104,
+     "coauthored_only": 0.3235694155455145,
+     "partial_given_coauthor": 0.09776352277695742,
+     "partial_given_size": 0.0983004690325088,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09590529927860215,
+     "without_coauthor": 0.09530823281754029,
+     "coauthored_only": 0.3097106942843497,
+     "partial_given_coauthor": 0.09172868528826746,
+     "partial_given_size": 0.09232085223342223,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08824329474556729,
+     "without_coauthor": 0.08760074647638967,
+     "coauthored_only": 0.32601981942106123,
+     "partial_given_coauthor": 0.08737154461945311,
+     "partial_given_size": 0.08801003323692569,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.17607691512824214,
+     "without_coauthor": 0.17553790830196686,
+     "coauthored_only": 0.18269382409788576,
+     "partial_given_coauthor": 0.22083303799559872,
+     "partial_given_size": 0.22127763328095806,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.158929821359206,
+     "without_coauthor": 0.1583330579867785,
+     "coauthored_only": 0.13757905792162092,
+     "partial_given_coauthor": 0.19904005958553442,
+     "partial_given_size": 0.19951384533889774,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.14991013313074805,
+     "without_coauthor": 0.14926474752820512,
+     "coauthored_only": 0.0656023043448367,
+     "partial_given_coauthor": 0.19666743866701758,
+     "partial_given_size": 0.19718592580251387,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.12128621847393888,
+     "without_coauthor": 0.1206966008170597,
+     "coauthored_only": 0.1091054546711398,
+     "partial_given_coauthor": 0.16226743962042003,
+     "partial_given_size": 0.16276407146139626,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.11668028563906849,
+     "without_coauthor": 0.11605501553056781,
+     "coauthored_only": 0.06290924852761537,
+     "partial_given_coauthor": 0.1541732253035799,
+     "partial_given_size": 0.15469236815358903,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.10884272503877832,
+     "without_coauthor": 0.10816291840699963,
+     "coauthored_only": -0.007148931424408847,
+     "partial_given_coauthor": 0.15326325663615564,
+     "partial_given_size": 0.15383273602787084,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 8,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.09728462382035603,
+     "without_coauthor": 0.09670630677130426,
+     "coauthored_only": 0.3548226782580339,
+     "partial_given_coauthor": 0.09582026905591391,
+     "partial_given_size": 0.09637667095913997,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09876025748913751,
+     "without_coauthor": 0.09814817551181576,
+     "coauthored_only": 0.34279507870114145,
+     "partial_given_coauthor": 0.0998906269710217,
+     "partial_given_size": 0.10049059718897912,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.09488392383159996,
+     "without_coauthor": 0.09425938804527359,
+     "coauthored_only": 0.34780219838100734,
+     "partial_given_coauthor": 0.09481461169305241,
+     "partial_given_size": 0.09542875377004933,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.09785749463879202,
+     "without_coauthor": 0.09728237761050566,
+     "coauthored_only": 0.3526715455398597,
+     "partial_given_coauthor": 0.09645614305799147,
+     "partial_given_size": 0.09700733350638725,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.10003839439241952,
+     "without_coauthor": 0.09943203264164636,
+     "coauthored_only": 0.344649469412282,
+     "partial_given_coauthor": 0.10128980723179323,
+     "partial_given_size": 0.10188359896940892,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.09717841007310009,
+     "without_coauthor": 0.09655970531208896,
+     "coauthored_only": 0.3595357698735278,
+     "partial_given_coauthor": 0.09726908161931024,
+     "partial_given_size": 0.09787617992177808,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.1710214385368906,
+     "without_coauthor": 0.17040854417583062,
+     "coauthored_only": 0.20157260475174224,
+     "partial_given_coauthor": 0.22163528946731798,
+     "partial_given_size": 0.22209882417077165,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.15377949003613425,
+     "without_coauthor": 0.1531015733920774,
+     "coauthored_only": 0.1974587178574178,
+     "partial_given_coauthor": 0.20725854002576483,
+     "partial_given_size": 0.20775616703489683,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.1369873676473407,
+     "without_coauthor": 0.1363522129019344,
+     "coauthored_only": 0.06975545658993873,
+     "partial_given_coauthor": 0.19284038384922705,
+     "partial_given_size": 0.193333016351905,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.11522710012076191,
+     "without_coauthor": 0.11453664558436033,
+     "coauthored_only": 0.1604285814653559,
+     "partial_given_coauthor": 0.16208578799862736,
+     "partial_given_size": 0.1626057517045546,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.10522749389266349,
+     "without_coauthor": 0.1044895764626532,
+     "coauthored_only": 0.13452662345403926,
+     "partial_given_coauthor": 0.155743945785636,
+     "partial_given_size": 0.1562967017839323,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.09226728173296729,
+     "without_coauthor": 0.09158352397036652,
+     "coauthored_only": 0.0413231601788661,
+     "partial_given_coauthor": 0.14557380907183384,
+     "partial_given_size": 0.14611580441857663,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  },
+  {
+   "approach": 2,
+   "group": 9,
+   "levels": {
+    "whole_plain_K4": {
+     "all": 0.1001808238663016,
+     "without_coauthor": 0.09962907132945174,
+     "coauthored_only": 0.28279952469440983,
+     "partial_given_coauthor": 0.0980907361948397,
+     "partial_given_size": 0.09864216622360278,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K5": {
+     "all": 0.09381012720373993,
+     "without_coauthor": 0.09321591223778353,
+     "coauthored_only": 0.28759227519658614,
+     "partial_given_coauthor": 0.09041519878029237,
+     "partial_given_size": 0.0910118262177352,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_plain_K6": {
+     "all": 0.0842931548139522,
+     "without_coauthor": 0.0836436821738863,
+     "coauthored_only": 0.3184036012844286,
+     "partial_given_coauthor": 0.08214767540871497,
+     "partial_given_size": 0.08279515030863582,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K4": {
+     "all": 0.10102369807129631,
+     "without_coauthor": 0.10047728605291141,
+     "coauthored_only": 0.2832419598347372,
+     "partial_given_coauthor": 0.09900573036552843,
+     "partial_given_size": 0.099551828418064,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K5": {
+     "all": 0.09457261424798681,
+     "without_coauthor": 0.09398346057688375,
+     "coauthored_only": 0.29315233917772304,
+     "partial_given_coauthor": 0.09123325995083718,
+     "partial_given_size": 0.09182414883387183,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "whole_masked_K6": {
+     "all": 0.08655693684203512,
+     "without_coauthor": 0.08591600372083977,
+     "coauthored_only": 0.3204250838034762,
+     "partial_given_coauthor": 0.0845491727671289,
+     "partial_given_size": 0.0851892633678804,
+     "pairs": 1834570,
+     "coauthored_pairs": 848
+    },
+    "focal_plain_K4": {
+     "all": 0.16729532627036756,
+     "without_coauthor": 0.16669209143446576,
+     "coauthored_only": 0.24140674218200622,
+     "partial_given_coauthor": 0.2186997191585351,
+     "partial_given_size": 0.21915281239833914,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K5": {
+     "all": 0.16038674526605956,
+     "without_coauthor": 0.1597678214749243,
+     "coauthored_only": 0.15194568883755188,
+     "partial_given_coauthor": 0.20855643746325292,
+     "partial_given_size": 0.20903371949446112,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_plain_K6": {
+     "all": 0.13613514361757592,
+     "without_coauthor": 0.13536406942096763,
+     "coauthored_only": 0.14309415690512212,
+     "partial_given_coauthor": 0.1829890552115041,
+     "partial_given_size": 0.1835501227860322,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K4": {
+     "all": 0.1114609725186158,
+     "without_coauthor": 0.11079514821066559,
+     "coauthored_only": 0.1752004935066784,
+     "partial_given_coauthor": 0.15911164706975384,
+     "partial_given_size": 0.1596188050983268,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K5": {
+     "all": 0.1106794724102808,
+     "without_coauthor": 0.11000527777807098,
+     "coauthored_only": 0.08955935052520737,
+     "partial_given_coauthor": 0.15565210610466063,
+     "partial_given_size": 0.15618202300166345,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    },
+    "focal_masked_K6": {
+     "all": 0.09454912001353642,
+     "without_coauthor": 0.09373015684480585,
+     "coauthored_only": 0.05774638101872426,
+     "partial_given_coauthor": 0.13895233338669452,
+     "partial_given_size": 0.1395703217909589,
+     "pairs": 179101,
+     "coauthored_pairs": 175
+    }
+   }
+  }
+ ]
+}

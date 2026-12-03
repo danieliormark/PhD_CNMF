@@ -6127,3 +6127,22 @@ authorship (co-authors' abstracts resemble each other); not separated here.
 Also: "two K-5 fits disagree on 29–32 % of communities" (RL-469 replicate mixed share) reformulated for the owner — mean
 share, over all ordered seed pairs and groups, of one fit's communities with < 60 % of their article mass in any single
 community of the other fit (≈ 1.5 of 5 per fit pair; K 4: 0.05–0.09, ≈ 0.2–0.35 of 4).
+
+### RL-474 — 2026-12-03 — Abstract agreement without co-authored pairs (owner: "yes, run the comparison without co-author ties")
+`textcheck/abstract_agreement_coauthor.py` → `fit/results/stage2/abstract_agreement_coauthor.{json,log}` (34 s, rerun once to
+add the length-only partial). Co-authored pair = shares ≥ 1 person (author×article, or a co-author tie; all ties incl.
+hidden): 848 of 1,834,570 whole-abstract pairs (0.05 %), 175 of 179,101 focal pairs. Approach 2 − approach 1, paired by
+group, K 4 / 5 / 6, plain variant:
+* all pairs (reproduces RL-473): whole +0.0094 / +0.0081 / +0.0072; focal +0.0099 / +0.0065 / +0.0141.
+* without co-authored pairs: whole +0.0092 / +0.0078 / +0.0069; focal +0.0097 / +0.0062 / +0.0138 — unchanged.
+* partial given text length (rank of log words_i + log words_j): whole +0.0067 ± 0.0013 / +0.0055 ± 0.0018 / +0.0052 ±
+  0.0020; focal +0.0032 ± 0.0015 / −0.0013 ± 0.0021 / +0.0027 ± 0.0019. Adding the co-author indicator changes these by
+  ≤ 0.0005. Masked variants the same pattern (focal +0.0036 / +0.0005 / +0.0036).
+* co-authored pairs only (few pairs; descriptive): whole approach 2 slightly higher (0.32 vs 0.30 at K 4); focal approach 2
+  lower (0.19 vs 0.25 at K 4, 0.10 vs 0.27 at K 6) — among co-authored articles approach 2's co-membership follows the
+  focal text less.
+Reading: approach 2's higher abstract agreement is not a co-authorship effect (too few co-authored pairs; the indicator
+adds nothing). In the focal text it is mostly a text-length effect — after length control the approaches differ by ≤ 2 SE;
+in whole abstracts about a third goes with length and +0.005–0.007 (3–5 SE, ≈ 6 % of the level) remains for approach 2.
+The K-choice readings of RL-466 / 467 already control length, so they are unaffected. Shared journals or organisations
+(other routes for a people / venue effect) not tested.

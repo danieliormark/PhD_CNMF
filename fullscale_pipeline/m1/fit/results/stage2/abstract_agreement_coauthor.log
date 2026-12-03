@@ -1,0 +1,93 @@
+  approach 1 group 4 (1/20)
+  approach 1 group 6 (2/20)
+  approach 1 group 0 (3/20)
+  approach 1 group 9 (4/20)
+  approach 1 group 7 (5/20)
+  approach 1 group 8 (6/20)
+  approach 1 group 3 (7/20)
+  approach 1 group 5 (8/20)
+  approach 1 group 1 (9/20)
+  approach 1 group 2 (10/20)
+  approach 2 group 0 (11/20)
+  approach 2 group 2 (12/20)
+  approach 2 group 1 (13/20)
+  approach 2 group 3 (14/20)
+  approach 2 group 4 (15/20)
+  approach 2 group 5 (16/20)
+  approach 2 group 6 (17/20)
+  approach 2 group 9 (18/20)
+  approach 2 group 7 (19/20)
+  approach 2 group 8 (20/20)
+whole_plain_K4|all {'approach_1': 0.0902, 'approach_2': 0.0996, 'diff': 0.0094, 'se': 0.0013}
+whole_plain_K4|without_coauthor {'approach_1': 0.0899, 'approach_2': 0.0991, 'diff': 0.0092, 'se': 0.0013}
+whole_plain_K4|coauthored_only {'approach_1': 0.2952, 'approach_2': 0.3185, 'diff': 0.0234, 'se': 0.0092}
+whole_plain_K4|partial_given_size {'approach_1': 0.0913, 'approach_2': 0.098, 'diff': 0.0067, 'se': 0.0013}
+whole_plain_K4|partial_given_coauthor {'approach_1': 0.0911, 'approach_2': 0.0975, 'diff': 0.0064, 'se': 0.0013}
+whole_plain_K4|pairs {'pairs': 1834570.0, 'coauthored_pairs': 848.0}
+whole_plain_K5|all {'approach_1': 0.0849, 'approach_2': 0.093, 'diff': 0.0081, 'se': 0.0015}
+whole_plain_K5|without_coauthor {'approach_1': 0.0846, 'approach_2': 0.0924, 'diff': 0.0078, 'se': 0.0015}
+whole_plain_K5|coauthored_only {'approach_1': 0.2785, 'approach_2': 0.3145, 'diff': 0.036, 'se': 0.0065}
+whole_plain_K5|partial_given_size {'approach_1': 0.0863, 'approach_2': 0.0918, 'diff': 0.0055, 'se': 0.0018}
+whole_plain_K5|partial_given_coauthor {'approach_1': 0.086, 'approach_2': 0.0912, 'diff': 0.0052, 'se': 0.0018}
+whole_plain_K5|pairs {'pairs': 1834570.0, 'coauthored_pairs': 848.0}
+whole_plain_K6|all {'approach_1': 0.08, 'approach_2': 0.0872, 'diff': 0.0072, 'se': 0.0022}
+whole_plain_K6|without_coauthor {'approach_1': 0.0797, 'approach_2': 0.0866, 'diff': 0.0069, 'se': 0.0022}
+whole_plain_K6|coauthored_only {'approach_1': 0.3099, 'approach_2': 0.3232, 'diff': 0.0133, 'se': 0.007}
+whole_plain_K6|partial_given_size {'approach_1': 0.082, 'approach_2': 0.0872, 'diff': 0.0052, 'se': 0.002}
+whole_plain_K6|partial_given_coauthor {'approach_1': 0.0817, 'approach_2': 0.0866, 'diff': 0.0048, 'se': 0.002}
+whole_plain_K6|pairs {'pairs': 1834570.0, 'coauthored_pairs': 848.0}
+whole_masked_K4|all {'approach_1': 0.0913, 'approach_2': 0.1003, 'diff': 0.0091, 'se': 0.0013}
+whole_masked_K4|without_coauthor {'approach_1': 0.091, 'approach_2': 0.0998, 'diff': 0.0088, 'se': 0.0013}
+whole_masked_K4|coauthored_only {'approach_1': 0.2827, 'approach_2': 0.3195, 'diff': 0.0368, 'se': 0.0089}
+whole_masked_K4|partial_given_size {'approach_1': 0.0925, 'approach_2': 0.0988, 'diff': 0.0063, 'se': 0.0013}
+whole_masked_K4|partial_given_coauthor {'approach_1': 0.0922, 'approach_2': 0.0982, 'diff': 0.006, 'se': 0.0013}
+whole_masked_K4|pairs {'pairs': 1834570.0, 'coauthored_pairs': 848.0}
+whole_masked_K5|all {'approach_1': 0.0863, 'approach_2': 0.0942, 'diff': 0.0079, 'se': 0.0014}
+whole_masked_K5|without_coauthor {'approach_1': 0.086, 'approach_2': 0.0936, 'diff': 0.0076, 'se': 0.0014}
+whole_masked_K5|coauthored_only {'approach_1': 0.2685, 'approach_2': 0.3181, 'diff': 0.0496, 'se': 0.0063}
+whole_masked_K5|partial_given_size {'approach_1': 0.0878, 'approach_2': 0.0931, 'diff': 0.0053, 'se': 0.0018}
+whole_masked_K5|partial_given_coauthor {'approach_1': 0.0875, 'approach_2': 0.0925, 'diff': 0.005, 'se': 0.0018}
+whole_masked_K5|pairs {'pairs': 1834570.0, 'coauthored_pairs': 848.0}
+whole_masked_K6|all {'approach_1': 0.0829, 'approach_2': 0.0893, 'diff': 0.0064, 'se': 0.0021}
+whole_masked_K6|without_coauthor {'approach_1': 0.0825, 'approach_2': 0.0886, 'diff': 0.0061, 'se': 0.0021}
+whole_masked_K6|coauthored_only {'approach_1': 0.2974, 'approach_2': 0.3289, 'diff': 0.0315, 'se': 0.007}
+whole_masked_K6|partial_given_size {'approach_1': 0.0851, 'approach_2': 0.0894, 'diff': 0.0043, 'se': 0.0018}
+whole_masked_K6|partial_given_coauthor {'approach_1': 0.0848, 'approach_2': 0.0888, 'diff': 0.004, 'se': 0.0018}
+whole_masked_K6|pairs {'pairs': 1834570.0, 'coauthored_pairs': 848.0}
+focal_plain_K4|all {'approach_1': 0.1628, 'approach_2': 0.1727, 'diff': 0.0099, 'se': 0.0016}
+focal_plain_K4|without_coauthor {'approach_1': 0.1625, 'approach_2': 0.1722, 'diff': 0.0097, 'se': 0.0016}
+focal_plain_K4|coauthored_only {'approach_1': 0.2545, 'approach_2': 0.1852, 'diff': -0.0694, 'se': 0.0156}
+focal_plain_K4|partial_given_size {'approach_1': 0.2184, 'approach_2': 0.2216, 'diff': 0.0032, 'se': 0.0015}
+focal_plain_K4|partial_given_coauthor {'approach_1': 0.2182, 'approach_2': 0.2212, 'diff': 0.003, 'se': 0.0015}
+focal_plain_K4|pairs {'pairs': 179101.0, 'coauthored_pairs': 175.0}
+focal_plain_K5|all {'approach_1': 0.1549, 'approach_2': 0.1614, 'diff': 0.0065, 'se': 0.0025}
+focal_plain_K5|without_coauthor {'approach_1': 0.1545, 'approach_2': 0.1608, 'diff': 0.0062, 'se': 0.0025}
+focal_plain_K5|coauthored_only {'approach_1': 0.2628, 'approach_2': 0.1716, 'diff': -0.0912, 'se': 0.0189}
+focal_plain_K5|partial_given_size {'approach_1': 0.2106, 'approach_2': 0.2094, 'diff': -0.0013, 'se': 0.0021}
+focal_plain_K5|partial_given_coauthor {'approach_1': 0.2104, 'approach_2': 0.2089, 'diff': -0.0015, 'se': 0.0021}
+focal_plain_K5|pairs {'pairs': 179101.0, 'coauthored_pairs': 175.0}
+focal_plain_K6|all {'approach_1': 0.1297, 'approach_2': 0.1438, 'diff': 0.0141, 'se': 0.0023}
+focal_plain_K6|without_coauthor {'approach_1': 0.1293, 'approach_2': 0.1431, 'diff': 0.0138, 'se': 0.0023}
+focal_plain_K6|coauthored_only {'approach_1': 0.271, 'approach_2': 0.0999, 'diff': -0.1711, 'se': 0.0157}
+focal_plain_K6|partial_given_size {'approach_1': 0.193, 'approach_2': 0.1957, 'diff': 0.0027, 'se': 0.0019}
+focal_plain_K6|partial_given_coauthor {'approach_1': 0.1927, 'approach_2': 0.1951, 'diff': 0.0024, 'se': 0.0019}
+focal_plain_K6|pairs {'pairs': 179101.0, 'coauthored_pairs': 175.0}
+focal_masked_K4|all {'approach_1': 0.107, 'approach_2': 0.1174, 'diff': 0.0104, 'se': 0.0012}
+focal_masked_K4|without_coauthor {'approach_1': 0.1067, 'approach_2': 0.1168, 'diff': 0.0101, 'se': 0.0012}
+focal_masked_K4|coauthored_only {'approach_1': 0.1982, 'approach_2': 0.1265, 'diff': -0.0717, 'se': 0.0179}
+focal_masked_K4|partial_given_size {'approach_1': 0.159, 'approach_2': 0.1626, 'diff': 0.0036, 'se': 0.0012}
+focal_masked_K4|partial_given_coauthor {'approach_1': 0.1588, 'approach_2': 0.1621, 'diff': 0.0033, 'se': 0.0012}
+focal_masked_K4|pairs {'pairs': 179101.0, 'coauthored_pairs': 175.0}
+focal_masked_K5|all {'approach_1': 0.1047, 'approach_2': 0.1129, 'diff': 0.0082, 'se': 0.0022}
+focal_masked_K5|without_coauthor {'approach_1': 0.1043, 'approach_2': 0.1122, 'diff': 0.0079, 'se': 0.0022}
+focal_masked_K5|coauthored_only {'approach_1': 0.2146, 'approach_2': 0.1082, 'diff': -0.1064, 'se': 0.0191}
+focal_masked_K5|partial_given_size {'approach_1': 0.1574, 'approach_2': 0.1579, 'diff': 0.0005, 'se': 0.0016}
+focal_masked_K5|partial_given_coauthor {'approach_1': 0.1572, 'approach_2': 0.1573, 'diff': 0.0002, 'se': 0.0016}
+focal_masked_K5|pairs {'pairs': 179101.0, 'coauthored_pairs': 175.0}
+focal_masked_K6|all {'approach_1': 0.0862, 'approach_2': 0.1014, 'diff': 0.0152, 'se': 0.0021}
+focal_masked_K6|without_coauthor {'approach_1': 0.0858, 'approach_2': 0.1006, 'diff': 0.0148, 'se': 0.0022}
+focal_masked_K6|coauthored_only {'approach_1': 0.2133, 'approach_2': 0.038, 'diff': -0.1753, 'se': 0.0136}
+focal_masked_K6|partial_given_size {'approach_1': 0.1473, 'approach_2': 0.1509, 'diff': 0.0036, 'se': 0.0015}
+focal_masked_K6|partial_given_coauthor {'approach_1': 0.147, 'approach_2': 0.1503, 'diff': 0.0033, 'se': 0.0015}
+focal_masked_K6|pairs {'pairs': 179101.0, 'coauthored_pairs': 175.0}
+written /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/results/stage2/abstract_agreement_coauthor.json
