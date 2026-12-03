@@ -6245,3 +6245,8 @@ K 6 and K 9 become clearer, and approach 1 K 6 reaches 3 SE in the focal plain r
 article memberships are about ten times larger than the weight-form difference: 23–45 % of articles change their
 largest community between two seeds of the same cell (new reading; community-level reproducibility stays well above
 chance).
+*Addendum RL-478 (2026-12-03): the K protocol reads its vetoes under the aligned numbering (`_aggregate_aligned.json`);
+the veto re-run above used the fitted numbering. Re-run with M1_ALIGNED=1, both forms (`weightform/vetoes_aligned_*.json`,
+`compare_vetoes_aligned.json`): reproduces the stored aligned aggregations in all 70 groups (to 3e-15, identical fails)
+and gives the same results — every one of the 350 fits has identity alignment permutations (share of reconstructed tie
+weight on matching numbers ≥ 0.999 in every relation, median ≥ 0.99998), so the two numberings coincide here.*

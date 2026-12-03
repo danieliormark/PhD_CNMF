@@ -9,9 +9,10 @@ import numpy as np
 
 R = "fit/results/stage2/"
 W = R + "weightform/"
-AGG = {"stage1": "/mnt/hum01-rds/Basov/p91688di/m1_fits/stage1/_aggregate.json",
-       "stage2": "/mnt/hum01-rds/Basov/p91688di/m1_fits/stage2/_aggregate.json",
-       "stage2_K4": "/mnt/hum01-rds/Basov/p91688di/m1_fits/stage2_K4/_aggregate.json"}
+import os, sys
+ALIGNED = "--aligned" in sys.argv      # vetoes under the aligned numbering (the K protocol's reading, stage2_analysis)
+SUF = "_aligned" if ALIGNED else ""
+AGG = {st: f"/mnt/hum01-rds/Basov/p91688di/m1_fits/{st}/_aggregate{SUF}.json" for st in ("stage1", "stage2", "stage2_K4")}
 
 
 def ms(x):
@@ -39,7 +40,8 @@ def yardstick(out):
 
 
 def vetoes(out):
-    sq = json.load(open(W + "vetoes_squared.json"))["per_group"]; su = json.load(open(W + "vetoes_summed.json"))["per_group"]
+    pre = "vetoes_aligned_" if ALIGNED else "vetoes_"
+    sq = json.load(open(W + pre + "squared.json"))["per_group"]; su = json.load(open(W + pre + "summed.json"))["per_group"]
     key = lambda u: (u["approach"], u["K"], u["group"])
     SQ, SU = {key(u): u for u in sq}, {key(u): u for u in su}
     res = {}
@@ -150,6 +152,9 @@ def abstracts(out):
 
 def main():
     out = {}
+    if ALIGNED:                                   # vetoes only (the other readings do not depend on the numbering)
+        vetoes(out); json.dump(out, open(W + "compare_vetoes_aligned.json", "w"), indent=1)
+        print("\nwritten", W + "compare_vetoes_aligned.json"); return
     for f in (yardstick, vetoes, readings, nesting, abstracts):
         f(out)
     json.dump(out, open(W + "compare.json", "w"), indent=1)
