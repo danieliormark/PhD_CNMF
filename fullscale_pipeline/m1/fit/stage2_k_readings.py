@@ -16,7 +16,7 @@
 #     and parent×child (D1-M1 "semantic-equal"); social = the approach's affiliation relation (approach 1 author×affiliation,
 #     approach 2 article×affiliation). The hidden cells of a group are the same at every K (drawn once per group), so K
 #     differences are paired by group: K − K 4, mean ± SE over the 10 groups (group means over seeds).
-# (iii) Domain presence per community (measures.json domain_presence: relative presence = K × the community's share of the
+# (iii) Domain presence per community, aligned numbering (aligned.json; fitted numbering beside it — RL-471) (domain_presence: relative presence = K × the community's share of the
 #     reconstructed tie weight of the domain's relations, mean over relations; 1 = fair share). Per fit: smallest semantic
 #     and social presence over communities, share of communities below 0.5 in a domain (the mono-domain rule's "present"
 #     level), share present (≥ 0.5) in both, the same with 0.25; mean over seeds, then mean ± SE over groups. No balance
@@ -56,7 +56,9 @@ def load_group(dirs):
             continue
         U, Z = load_UZ(d)
         wm = M.weighted_memberships(U, Z, {r: tuple(v) for r, v in f["result"]["relations"].items()})
-        out.append({"seed": f["job"]["seed"], "P": {fa: wm[fa]["P"] for fa in FACETS}, "meas": f["measures"]})
+        al = json.load(open(os.path.join(d, "aligned.json")))
+        out.append({"seed": f["job"]["seed"], "P": {fa: wm[fa]["P"] for fa in FACETS}, "meas": f["measures"],
+                    "dp_aligned": al["domain_presence"]})
     return sorted(out, key=lambda x: x["seed"])
 
 
@@ -64,7 +66,7 @@ def unit(task):
     a, g, cells = task                                  # cells: {K: dirs}
     F = {K: load_group(ds) for K, ds in cells.items()}
     rng = np.random.default_rng([a, g, 469])
-    res = {"approach": a, "group": g, "nest": {}, "heldout": {}, "presence": {}}
+    res = {"approach": a, "group": g, "nest": {}, "heldout": {}, "presence": {}, "presence_fitted_numbering": {}}
     # (i)
     for Ks, Kl in PAIRS[a]:
         if Ks not in F or Kl not in F:
@@ -100,15 +102,17 @@ def unit(task):
                          **{f"existence_{rr}": v for rr, v in ex.items()}})
         res["heldout"][K] = {q: float(np.mean([rw[q] for rw in rows])) for q in rows[0]}
     # (iii)
-    for K, fs in F.items():
+    for numbering, K, fs in [(n, K, fs) for n in ("aligned", "fitted") for K, fs in F.items()]:
         rows = []
         for x in fs:
-            dp = x["meas"]["domain_presence"]; s = np.array(dp["semantic"]["mean"]); o = np.array(dp["social"]["mean"])
+            # aligned numbering = main (E2: presence by domain needs one number = one group in every facet; RL-471)
+            dp = x["dp_aligned"] if numbering == "aligned" else x["meas"]["domain_presence"]
+            s = np.array(dp["semantic"]["mean"]); o = np.array(dp["social"]["mean"])
             rows.append({"min_semantic": float(s.min()), "min_social": float(o.min()),
                          "below_0.5_semantic": float((s < 0.5).mean()), "below_0.5_social": float((o < 0.5).mean()),
                          "both_ge_0.5": float(((s >= 0.5) & (o >= 0.5)).mean()), "below_0.25_any": float(((s < 0.25) | (o < 0.25)).mean()),
                          "max_social": float(o.max()), "max_semantic": float(s.max())})
-        res["presence"][K] = {q: float(np.mean([rw[q] for rw in rows])) for q in rows[0]}
+        res["presence" if numbering == "aligned" else "presence_fitted_numbering"][K] = {q: float(np.mean([rw[q] for rw in rows])) for q in rows[0]}
     # seed-1 memberships for the across-group consistency of mixed communities
     res["_seed1"] = {K: fs[0]["P"]["article"] for K, fs in F.items() if fs and fs[0]["seed"] == 1}
     return res
@@ -154,6 +158,8 @@ def summarise(units):
             if K != 4:
                 s["heldout_minus_K4"][K] = {q: _ms([u["heldout"][K][q] - u["heldout"][4][q] for u in us]) for q in us[0]["heldout"][K]}
             s["presence"][K] = {q: _ms([u["presence"][K][q] for u in us]) for q in us[0]["presence"][K]}
+            s.setdefault("presence_fitted_numbering", {})[K] = {q: _ms([u["presence_fitted_numbering"][K][q] for u in us])
+                                                                for q in us[0]["presence_fitted_numbering"][K]}
         S[f"approach_{a}"] = s
     return S
 

@@ -387,6 +387,110 @@
    "presence": {
     "4": {
      "min_semantic": {
+      "mean": 0.9071780474521205,
+      "se": 0.002418307098823603
+     },
+     "min_social": {
+      "mean": 0.8440045842008053,
+      "se": 0.003555691061059254
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "both_ge_0.5": {
+      "mean": 1.0,
+      "se": 0.0
+     },
+     "below_0.25_any": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "max_social": {
+      "mean": 1.2878106519563153,
+      "se": 0.005533719114291399
+     },
+     "max_semantic": {
+      "mean": 1.1919427714118482,
+      "se": 0.00379954752842134
+     }
+    },
+    "5": {
+     "min_semantic": {
+      "mean": 0.7926815687133814,
+      "se": 0.010101197867973626
+     },
+     "min_social": {
+      "mean": 0.8285138685375879,
+      "se": 0.006700342135531943
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "both_ge_0.5": {
+      "mean": 1.0,
+      "se": 0.0
+     },
+     "below_0.25_any": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "max_social": {
+      "mean": 1.332176292058966,
+      "se": 0.006218194998793506
+     },
+     "max_semantic": {
+      "mean": 1.1892698478243262,
+      "se": 0.006037189585076076
+     }
+    },
+    "6": {
+     "min_semantic": {
+      "mean": 0.6739722563991023,
+      "se": 0.011332478594815114
+     },
+     "min_social": {
+      "mean": 0.8043881749899617,
+      "se": 0.008843541659352224
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "both_ge_0.5": {
+      "mean": 1.0,
+      "se": 0.0
+     },
+     "below_0.25_any": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "max_social": {
+      "mean": 1.2357994594258606,
+      "se": 0.009195828279624129
+     },
+     "max_semantic": {
+      "mean": 1.2009893932347633,
+      "se": 0.004347079713236277
+     }
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
+     "min_semantic": {
       "mean": 0.9071780474524113,
       "se": 0.0024183070988315777
      },
@@ -1071,6 +1175,144 @@
    "presence": {
     "4": {
      "min_semantic": {
+      "mean": 0.9152297880159781,
+      "se": 0.0010280482473579804
+     },
+     "min_social": {
+      "mean": 0.6456632390307743,
+      "se": 0.007259810473201062
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "both_ge_0.5": {
+      "mean": 1.0,
+      "se": 0.0
+     },
+     "below_0.25_any": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "max_social": {
+      "mean": 1.5068958455857495,
+      "se": 0.009952924891753482
+     },
+     "max_semantic": {
+      "mean": 1.1882621473454464,
+      "se": 0.0031601306459408817
+     }
+    },
+    "5": {
+     "min_semantic": {
+      "mean": 0.7954089818495038,
+      "se": 0.01678865410938079
+     },
+     "min_social": {
+      "mean": 0.635581368582318,
+      "se": 0.011196790353847042
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "both_ge_0.5": {
+      "mean": 1.0,
+      "se": 0.0
+     },
+     "below_0.25_any": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "max_social": {
+      "mean": 1.5304113033710354,
+      "se": 0.00959381930800952
+     },
+     "max_semantic": {
+      "mean": 1.1775182172111922,
+      "se": 0.00701078161461989
+     }
+    },
+    "6": {
+     "min_semantic": {
+      "mean": 0.6905032460782662,
+      "se": 0.009866610188123926
+     },
+     "min_social": {
+      "mean": 0.7062928953336628,
+      "se": 0.012127147678640312
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "both_ge_0.5": {
+      "mean": 1.0,
+      "se": 0.0
+     },
+     "below_0.25_any": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "max_social": {
+      "mean": 1.447996876039135,
+      "se": 0.013671799027123059
+     },
+     "max_semantic": {
+      "mean": 1.2017286364497966,
+      "se": 0.00364729918584262
+     }
+    },
+    "9": {
+     "min_semantic": {
+      "mean": 0.6926298070743064,
+      "se": 0.007383120571192733
+     },
+     "min_social": {
+      "mean": 0.41871530453593503,
+      "se": 0.013783495585739302
+     },
+     "below_0.5_semantic": {
+      "mean": 0.0,
+      "se": 0.0
+     },
+     "below_0.5_social": {
+      "mean": 0.1311111111111111,
+      "se": 0.014609691054308165
+     },
+     "both_ge_0.5": {
+      "mean": 0.868888888888889,
+      "se": 0.014609691054308163
+     },
+     "below_0.25_any": {
+      "mean": 0.002222222222222222,
+      "se": 0.002222222222222222
+     },
+     "max_social": {
+      "mean": 1.706236742179899,
+      "se": 0.03161269941322706
+     },
+     "max_semantic": {
+      "mean": 1.3250397662857651,
+      "se": 0.008033391483743196
+     }
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
+     "min_semantic": {
       "mean": 0.9152297880162724,
       "se": 0.0010280482473688417
      },
@@ -1211,51 +1453,51 @@
  "mixed_vs_single_across_groups": {
   "approach_1_4-5": {
    "mixed_n": 13,
-   "mixed_repro_adj": 0.4329194633888045,
+   "mixed_repro_adj": 0.43376437537810575,
    "single_n": 37,
-   "single_repro_adj": 0.6072670030702894
+   "single_repro_adj": 0.6073885720357538
   },
   "approach_1_4-6": {
    "mixed_n": 30,
-   "mixed_repro_adj": 0.47694875778809426,
+   "mixed_repro_adj": 0.477464738555434,
    "single_n": 30,
-   "single_repro_adj": 0.6132486704409325
+   "single_repro_adj": 0.6125787627083178
   },
   "approach_1_5-6": {
    "mixed_n": 26,
-   "mixed_repro_adj": 0.48468382374745117,
+   "mixed_repro_adj": 0.48442378614547343,
    "single_n": 34,
-   "single_repro_adj": 0.5912893699714378
+   "single_repro_adj": 0.5918807586361718
   },
   "approach_2_4-5": {
    "mixed_n": 19,
-   "mixed_repro_adj": 0.4633687893714591,
+   "mixed_repro_adj": 0.465706401970144,
    "single_n": 31,
-   "single_repro_adj": 0.6458970541688462
+   "single_repro_adj": 0.6455045174891864
   },
   "approach_2_4-6": {
    "mixed_n": 30,
-   "mixed_repro_adj": 0.4398776792535715,
+   "mixed_repro_adj": 0.4398804910427951,
    "single_n": 30,
-   "single_repro_adj": 0.5879881996288463
+   "single_repro_adj": 0.5884799551939748
   },
   "approach_2_5-6": {
    "mixed_n": 27,
-   "mixed_repro_adj": 0.44628953225483126,
+   "mixed_repro_adj": 0.4462434055735502,
    "single_n": 33,
-   "single_repro_adj": 0.5693174880498098
+   "single_repro_adj": 0.5688299718300402
   },
   "approach_2_4-9": {
    "mixed_n": 59,
-   "mixed_repro_adj": 0.3420989114301194,
+   "mixed_repro_adj": 0.3421551667249877,
    "single_n": 31,
-   "single_repro_adj": 0.5758757215337471
+   "single_repro_adj": 0.5752371863252213
   },
   "approach_2_6-9": {
    "mixed_n": 63,
-   "mixed_repro_adj": 0.35447012956412494,
+   "mixed_repro_adj": 0.3551013095049757,
    "single_n": 27,
-   "single_repro_adj": 0.5801847575124263
+   "single_repro_adj": 0.5803986585975158
   }
  },
  "per_group": [
@@ -1363,6 +1605,38 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9028453811217421,
+     "min_social": 0.8473709060638022,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.271906556570007,
+     "max_semantic": 1.187480460713228
+    },
+    "5": {
+     "min_semantic": 0.7472984782585327,
+     "min_social": 0.8486482405891842,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.331136639520963,
+     "max_semantic": 1.215164484693517
+    },
+    "6": {
+     "min_semantic": 0.6562553735691685,
+     "min_social": 0.844712255445439,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.235430553177839,
+     "max_semantic": 1.2112029303607972
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9028453811220378,
      "min_social": 0.8473709060638022,
@@ -1500,6 +1774,38 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9030152406913181,
+     "min_social": 0.8333007506880442,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2962933305509134,
+     "max_semantic": 1.2043280215544239
+    },
+    "5": {
+     "min_semantic": 0.8120117728065619,
+     "min_social": 0.794521877201215,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.3560666647436572,
+     "max_semantic": 1.2028796378196518
+    },
+    "6": {
+     "min_semantic": 0.6295742655251193,
+     "min_social": 0.7952005191225954,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2306085471859243,
+     "max_semantic": 1.2211152490421695
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9030152406915439,
      "min_social": 0.8333007506880442,
      "below_0.5_semantic": 0.0,
@@ -1635,6 +1941,38 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.8960609116075451,
+     "min_social": 0.8495525251243728,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2897507958724514,
+     "max_semantic": 1.203696661639686
+    },
+    "5": {
+     "min_semantic": 0.8562469988071066,
+     "min_social": 0.8159823356654687,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.3417202110034263,
+     "max_semantic": 1.1551852409686056
+    },
+    "6": {
+     "min_semantic": 0.7087220327867435,
+     "min_social": 0.8123499912285386,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.1643969706055235,
+     "max_semantic": 1.2017281941216091
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.8960609116077564,
      "min_social": 0.8495525251243728,
@@ -1772,6 +2110,38 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9003052507359623,
+     "min_social": 0.8585219060547116,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.259320225057317,
+     "max_semantic": 1.2070024308099392
+    },
+    "5": {
+     "min_semantic": 0.7716147088915231,
+     "min_social": 0.8479758565800501,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.32633016153768,
+     "max_semantic": 1.2095640187190342
+    },
+    "6": {
+     "min_semantic": 0.6452021054285108,
+     "min_social": 0.799964769468185,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2658494079585676,
+     "max_semantic": 1.210876546023793
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9003052507362488,
      "min_social": 0.8585219060547116,
      "below_0.5_semantic": 0.0,
@@ -1907,6 +2277,38 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9001846047244862,
+     "min_social": 0.8487403504615015,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2726967349700227,
+     "max_semantic": 1.1920409577111304
+    },
+    "5": {
+     "min_semantic": 0.7790824676126656,
+     "min_social": 0.8361481885437885,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.333287186992806,
+     "max_semantic": 1.1924777059883647
+    },
+    "6": {
+     "min_semantic": 0.6535713275022077,
+     "min_social": 0.7914889203944602,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.227492643003241,
+     "max_semantic": 1.2128369324502148
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9001846047248154,
      "min_social": 0.8487403504615015,
@@ -2044,6 +2446,38 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9133725797294924,
+     "min_social": 0.8590304610767726,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2792251602170865,
+     "max_semantic": 1.1744307899422566
+    },
+    "5": {
+     "min_semantic": 0.762782468678765,
+     "min_social": 0.8509684035871411,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.3505451438794422,
+     "max_semantic": 1.1896254067336947
+    },
+    "6": {
+     "min_semantic": 0.6336064569205085,
+     "min_social": 0.7910108783484253,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2518828576300445,
+     "max_semantic": 1.1985073028533362
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9133725797297695,
      "min_social": 0.8590304610767726,
      "below_0.5_semantic": 0.0,
@@ -2179,6 +2613,38 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9191028064179638,
+     "min_social": 0.8373213906192284,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2936751589842959,
+     "max_semantic": 1.1916969636947505
+    },
+    "5": {
+     "min_semantic": 0.7808894219959631,
+     "min_social": 0.8429238104058199,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.3382085032169662,
+     "max_semantic": 1.194708395836086
+    },
+    "6": {
+     "min_semantic": 0.6726550637033574,
+     "min_social": 0.8320154578156881,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2443817860530522,
+     "max_semantic": 1.187515691900907
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9191028064182898,
      "min_social": 0.8373213906192284,
@@ -2316,6 +2782,38 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.914713720917417,
+     "min_social": 0.8360815143049833,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.289387789542374,
+     "max_semantic": 1.1731281968833251
+    },
+    "5": {
+     "min_semantic": 0.8132967273523366,
+     "min_social": 0.8038321152355243,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2897471760627348,
+     "max_semantic": 1.1911036662713888
+    },
+    "6": {
+     "min_semantic": 0.6970891071856278,
+     "min_social": 0.786090569949347,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.223179667827822,
+     "max_semantic": 1.1951446368334961
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9147137209177387,
      "min_social": 0.8360815143049833,
      "below_0.5_semantic": 0.0,
@@ -2452,6 +2950,38 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9122166055255855,
+     "min_social": 0.8237740797177799,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.310177739465421,
+     "max_semantic": 1.1857831356187492
+    },
+    "5": {
+     "min_semantic": 0.7866911728638236,
+     "min_social": 0.83758435762992,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.310609597712013,
+     "max_semantic": 1.1793500893389708
+    },
+    "6": {
+     "min_semantic": 0.72970795505269,
+     "min_social": 0.7528346939417867,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2640845108597158,
+     "max_semantic": 1.1743037376940992
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9122166055259289,
      "min_social": 0.8237740797177799,
      "below_0.5_semantic": 0.0,
@@ -2587,6 +3117,38 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9099633730496919,
+     "min_social": 0.8463519578968549,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.3156730283332618,
+     "max_semantic": 1.199840095550994
+    },
+    "5": {
+     "min_semantic": 0.8169014698665356,
+     "min_social": 0.8065534999377675,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.34411163591997,
+     "max_semantic": 1.1626398318739475
+    },
+    "6": {
+     "min_semantic": 0.7133388763170904,
+     "min_social": 0.8382136941851517,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.2506876499568778,
+     "max_semantic": 1.1966627110672117
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9099633730499856,
      "min_social": 0.8463519578968549,
@@ -2779,6 +3341,48 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9164103355691797,
+     "min_social": 0.6499756146094579,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5224357772654966,
+     "max_semantic": 1.1904868449166643
+    },
+    "5": {
+     "min_semantic": 0.7503748431352064,
+     "min_social": 0.598742229924221,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.505290381793113,
+     "max_semantic": 1.187734808438233
+    },
+    "6": {
+     "min_semantic": 0.6636161122144335,
+     "min_social": 0.6699132230335899,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4371351855895287,
+     "max_semantic": 1.217574548110544
+    },
+    "9": {
+     "min_semantic": 0.6714008310399389,
+     "min_social": 0.40787021222520004,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.17777777777777776,
+     "both_ge_0.5": 0.8222222222222222,
+     "below_0.25_any": 0.0,
+     "max_social": 1.589331794195681,
+     "max_semantic": 1.3530332490950407
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9164103355695794,
      "min_social": 0.6499756146094579,
@@ -2982,6 +3586,48 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.914428483106757,
+     "min_social": 0.6298878432384858,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5253925247050382,
+     "max_semantic": 1.1923960350846716
+    },
+    "5": {
+     "min_semantic": 0.7921628744865903,
+     "min_social": 0.6407044057246893,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5299819124613738,
+     "max_semantic": 1.1779133427631279
+    },
+    "6": {
+     "min_semantic": 0.6735852035298249,
+     "min_social": 0.7282015181937415,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.429270204827898,
+     "max_semantic": 1.2140181394945286
+    },
+    "9": {
+     "min_semantic": 0.667596814700819,
+     "min_social": 0.3474114377069462,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.2,
+     "both_ge_0.5": 0.8,
+     "below_0.25_any": 0.0,
+     "max_social": 1.7407602792130425,
+     "max_semantic": 1.3108887589072282
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9144284831069218,
      "min_social": 0.6298878432384858,
      "below_0.5_semantic": 0.0,
@@ -3183,6 +3829,48 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9129266653061985,
+     "min_social": 0.6966164631684236,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4420811476549487,
+     "max_semantic": 1.2087079595793035
+    },
+    "5": {
+     "min_semantic": 0.8391139490053808,
+     "min_social": 0.6851825139610602,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4939268354244615,
+     "max_semantic": 1.1724696187365249
+    },
+    "6": {
+     "min_semantic": 0.7556789088323107,
+     "min_social": 0.683543031685359,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4339434232849197,
+     "max_semantic": 1.205842290161296
+    },
+    "9": {
+     "min_semantic": 0.6807789026631733,
+     "min_social": 0.37103704973498286,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.15555555555555559,
+     "both_ge_0.5": 0.8444444444444443,
+     "below_0.25_any": 0.0,
+     "max_social": 1.6083284764880923,
+     "max_semantic": 1.362684273413303
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9129266653064262,
      "min_social": 0.6966164631684236,
@@ -3386,6 +4074,48 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9123150620018906,
+     "min_social": 0.6384811184272976,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5377133512158427,
+     "max_semantic": 1.1912211713840286
+    },
+    "5": {
+     "min_semantic": 0.763157647056639,
+     "min_social": 0.6054642801749976,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.559592156492768,
+     "max_semantic": 1.1642882549323683
+    },
+    "6": {
+     "min_semantic": 0.6796957414680682,
+     "min_social": 0.6794395190004316,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5092260081905464,
+     "max_semantic": 1.2130953202726462
+    },
+    "9": {
+     "min_semantic": 0.6723533480445472,
+     "min_social": 0.46839129047960004,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.08888888888888888,
+     "both_ge_0.5": 0.9111111111111111,
+     "below_0.25_any": 0.0,
+     "max_social": 1.83836734526388,
+     "max_semantic": 1.289826432122155
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9123150620021659,
      "min_social": 0.6384811184272976,
      "below_0.5_semantic": 0.0,
@@ -3587,6 +4317,48 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9160639093849394,
+     "min_social": 0.6399110835258959,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5308334517418711,
+     "max_semantic": 1.180498005200945
+    },
+    "5": {
+     "min_semantic": 0.7682971155293663,
+     "min_social": 0.6342552628811282,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4935215659027805,
+     "max_semantic": 1.1761791995696456
+    },
+    "6": {
+     "min_semantic": 0.6837881206045496,
+     "min_social": 0.7545650428827572,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.3753779811297506,
+     "max_semantic": 1.1936943187577072
+    },
+    "9": {
+     "min_semantic": 0.7332635760596224,
+     "min_social": 0.4902829796447718,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.08888888888888888,
+     "both_ge_0.5": 0.9111111111111111,
+     "below_0.25_any": 0.0,
+     "max_social": 1.6832296767003636,
+     "max_semantic": 1.3276100161166386
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9160639093853238,
      "min_social": 0.6399110835258959,
@@ -3790,6 +4562,48 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9152980826525614,
+     "min_social": 0.6511712343678902,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4707973749459442,
+     "max_semantic": 1.1886566605027382
+    },
+    "5": {
+     "min_semantic": 0.7371672590645991,
+     "min_social": 0.6366831526493911,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5558468283200184,
+     "max_semantic": 1.2058756781337436
+    },
+    "6": {
+     "min_semantic": 0.6653932006795347,
+     "min_social": 0.7210373585223541,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4207178121573516,
+     "max_semantic": 1.192677424813676
+    },
+    "9": {
+     "min_semantic": 0.6874811061078214,
+     "min_social": 0.3828078858148861,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.15555555555555559,
+     "both_ge_0.5": 0.8444444444444443,
+     "below_0.25_any": 0.0,
+     "max_social": 1.6146588831352713,
+     "max_semantic": 1.3315325818845243
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9152980826525553,
      "min_social": 0.6511712343678902,
      "below_0.5_semantic": 0.0,
@@ -3991,6 +4805,48 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9207299429103589,
+     "min_social": 0.6285824292187062,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5087655231720158,
+     "max_semantic": 1.1708100810252915
+    },
+    "5": {
+     "min_semantic": 0.7716776321534397,
+     "min_social": 0.5909799136795153,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.519781323377309,
+     "max_semantic": 1.1805491697760222
+    },
+    "6": {
+     "min_semantic": 0.679233672460213,
+     "min_social": 0.7063331405649506,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4220083926568259,
+     "max_semantic": 1.1913137157119902
+    },
+    "9": {
+     "min_semantic": 0.6778143325165192,
+     "min_social": 0.42651991649846577,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.17777777777777776,
+     "both_ge_0.5": 0.8222222222222222,
+     "below_0.25_any": 0.0,
+     "max_social": 1.7298407805607348,
+     "max_semantic": 1.331641575617745
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9207299429107565,
      "min_social": 0.6285824292187062,
@@ -4194,6 +5050,48 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9185362331224199,
+     "min_social": 0.6102081212114978,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4823996493353224,
+     "max_semantic": 1.190851633067798
+    },
+    "5": {
+     "min_semantic": 0.7900511610087251,
+     "min_social": 0.637223956850732,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5296842318900943,
+     "max_semantic": 1.20691226409013
+    },
+    "6": {
+     "min_semantic": 0.6833750502862085,
+     "min_social": 0.6581347824651718,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.47208590729328,
+     "max_semantic": 1.2019893466128218
+    },
+    "9": {
+     "min_semantic": 0.7252474212743334,
+     "min_social": 0.4427202677818389,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.08888888888888888,
+     "both_ge_0.5": 0.9111111111111111,
+     "below_0.25_any": 0.0,
+     "max_social": 1.7030892683059087,
+     "max_semantic": 1.3446323276291345
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9185362331228305,
      "min_social": 0.6102081212114978,
      "below_0.5_semantic": 0.0,
@@ -4396,6 +5294,48 @@
    },
    "presence": {
     "4": {
+     "min_semantic": 0.9092211706976778,
+     "min_social": 0.6541150754975972,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5312628778612916,
+     "max_semantic": 1.1894903259114153
+    },
+    "5": {
+     "min_semantic": 0.9169684525280506,
+     "min_social": 0.7020321496948596,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5882371399752429,
+     "max_semantic": 1.1281885348277156
+    },
+    "6": {
+     "min_semantic": 0.7398951474919977,
+     "min_social": 0.7762571133114872,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.4619198940603508,
+     "max_semantic": 1.1821410108686605
+    },
+    "9": {
+     "min_semantic": 0.7058757508011315,
+     "min_social": 0.42873136414044266,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.08888888888888888,
+     "both_ge_0.5": 0.9111111111111111,
+     "below_0.25_any": 0.02222222222222222,
+     "max_social": 1.6581459440050423,
+     "max_semantic": 1.2857970459840273
+    }
+   },
+   "presence_fitted_numbering": {
+    "4": {
      "min_semantic": 0.9092211706980494,
      "min_social": 0.6541150754975972,
      "below_0.5_semantic": 0.0,
@@ -4597,6 +5537,48 @@
     }
    },
    "presence": {
+    "4": {
+     "min_semantic": 0.9163679954077981,
+     "min_social": 0.6576834070424895,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.517276777959723,
+     "max_semantic": 1.17950275678161
+    },
+    "5": {
+     "min_semantic": 0.8251188845270413,
+     "min_social": 0.6245458202825851,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5282506580731903,
+     "max_semantic": 1.1750713008444105
+    },
+    "6": {
+     "min_semantic": 0.6807713032155209,
+     "min_social": 0.6855042236767843,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.0,
+     "both_ge_0.5": 1.0,
+     "below_0.25_any": 0.0,
+     "max_social": 1.5182839512009,
+     "max_semantic": 1.2049402496940949
+    },
+    "9": {
+     "min_semantic": 0.7044859875351595,
+     "min_social": 0.42138064133221614,
+     "below_0.5_semantic": 0.0,
+     "below_0.5_social": 0.08888888888888888,
+     "both_ge_0.5": 0.9111111111111111,
+     "below_0.25_any": 0.0,
+     "max_social": 1.8966149739309717,
+     "max_semantic": 1.3127514020878526
+    }
+   },
+   "presence_fitted_numbering": {
     "4": {
      "min_semantic": 0.9163679954081149,
      "min_social": 0.6576834070424895,

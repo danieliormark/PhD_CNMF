@@ -6094,3 +6094,12 @@ and of the message to the owner of 2026-12-03 ("rearrangement is real and consis
 approach 2 K 6, a finer fit agrees with another finer fit's cut no better than with K 4, so their lower nesting into
 K 4 is mostly their own seed-to-seed variability, not a consistent alternative cut; approach 1 K 6 has a modest
 systematic part (4.6 SE). RL-469's measured numbers stand. GLOSSARY E8 extended (noise-matched yardstick).
+
+### RL-471 — 2026-12-03 — Reading (iii) re-read with the aligned numbering: identical
+While writing the explanation of (iii) (owner: "Could you please also elaborate on iii?"): presence by domain pairs
+community k across facets, so it needs the aligned numbering (GLOSSARY E2); RL-469 read the fitted numbering
+(measures.json). `fit/stage2_k_readings.py` now reads aligned.json's domain_presence as the main reading, fitted beside it;
+rerun (16 s): every value identical to RL-469 — these fits start the social core diagonal (social_link_start
+"diagonal"), alignment moved no community (moved share 0 in every facet; match strength aligned ≈ 1.00). Domains:
+semantic = child×article, parent×child (child×child excluded, RL-377); social = approach 1 author×article,
+author×affiliation, article×journal; approach 2 article×affiliation, article×article (co-author ties), article×journal.
