@@ -6159,3 +6159,28 @@ Approach 2 − approach 1, plain, K 4 / 5 / 6, paired by group:
 Reading: direct shared people, journals or organisations do not explain approach 2's whole-abstract advantage; after
 length and all three links it is +0.005–0.006 (≈ 6–7 % of the level; 2.5–4.8 SE). Indirect social proximity (e.g.
 co-authors of co-authors, institutional networks) not tested.
+
+### RL-476 — 2026-12-03 — Degree-corrected coherence excess (owner: "I think we need to have a degree corrected excess as well")
+New `fullscale_pipeline/m1/fit/stage2_dc_coherence.py` (definition GLOSSARY E9, last paragraph); people pair sets factored
+out of `fit/swap_link_measure.py` into `people_entities()` (no change in output). Same cells, fits and visible-tie pair
+sets as RL-468 (c): approach 1 K 4/5/6, approach 2 K 4/5/6/9, 10 groups × 5 seeds (78 s, 10 workers). Check: the
+uniform-null excess reproduces RL-468 exactly (all 5 seeds of approach 2 K 4 group 0, every pair set). Mean ± SE over
+groups; differences paired by group. Author pairs (approach 1) and co-author-tie pairs (approach 2) are the same 1,107
+pairs (34.6 % of articles have one); journal pairs identical; organisation pairs differ (approach 1 via authors).
+* Idea relative excess, approach 1 vs approach 2 (uniform → degree): K 4 0.118 vs 0.069 (−41 %) → 0.094 vs 0.068
+  (−28 %; −0.026 ± 0.001); K 5 −35 % → −29 % (−0.040 ± 0.001); K 6 −30 % → −28 % (−0.043 ± 0.001). The correction lowers
+  approach 1's idea excess (K 4 −21 %: articles with many shared hyperedges sit together anyway) and barely approach 2's
+  (−2 %).
+* Same 1,107 author / co-author pairs, relative excess approach 2 − approach 1: K 4 +0.74 → +0.57 ± 0.03; K 6 +1.37 →
+  +0.94 ± 0.03. Approach 2's co-author degree null lies above its uniform null (K 4 0.292 vs 0.274; K 9 0.156 vs 0.131):
+  articles that have co-author ties share communities with each other more than average articles; approach 1's does not
+  (0.262 vs 0.265).
+* People ÷ idea relative ratio, K − K 4 (uniform → degree): approach 1 author K 5 −0.17 ± 0.11 → −1.12 ± 0.09 (−14 % of
+  7.96), K 6 +0.60 ± 0.11 → −0.96 ± 0.13 (−12 %); approach 2 co-author K 5 −2.32 ± 0.39 → −2.20 ± 0.41 (−11 % of 19.5),
+  K 6 +0.41 ± 0.67 → −1.11 ± 0.60 (1.8 SE), K 9 +3.70 ± 0.79 → +1.71 ± 0.75 (+9 %, 2.3 SE). Journal ÷ idea falls with K
+  in both approaches under both nulls; organisation ÷ idea (degree) falls slightly in approach 1 (−0.19 / −0.20), within
+  2 SE of 0 in approach 2 except K 5 (−0.15 ± 0.07).
+Reading: approach 2's lower idea coherence holds after degree correction, smaller (28–29 % at every K, 26–36 SE; was
+30–41 %). The K readings change: approach 1 K 6 is no longer more people-led than K 4 (it is less, like K 5); approach 2
+K 9's extra people-lean halves (+17 % → +9 %, 2.3 SE); "K 5 the least people-led K" holds only in approach 2 — in
+approach 1 K 5 and K 6 are about equal.

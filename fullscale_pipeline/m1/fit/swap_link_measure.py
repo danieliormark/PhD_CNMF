@@ -41,6 +41,22 @@ def pair_mask(E):
     return S.row[m], S.col[m]
 
 
+def people_entities(approach, rds, n):
+    """Binary article × entity matrices of the people readings (visible ties); used by one() and fit/stage2_dc_coherence."""
+    ent = {}
+    if approach == 1:
+        Ea = incidence(rds["author_article"], n); ent["author"] = Ea
+        A2 = rds["author_affiliation"]
+        Eo = (Ea @ sp.csr_matrix((np.ones(len(A2.tie_row)), (A2.tie_row, A2.tie_col)), shape=A2.shape)) > 0
+        ent["organisation (via authors)"] = sp.csr_matrix(Eo, dtype=float)
+    else:
+        ent["co-author tie"] = incidence(rds["article_article"], n)
+        ent["organisation"] = incidence(rds["article_affiliation"], n)
+    if "article_journal" in rds:
+        ent["journal"] = incidence(rds["article_journal"], n)
+    return ent
+
+
 def one(f, cache, rds=None):
     # rds: the fit's relation data, if the caller already has them (d1_analysis, 2026-11-26); J1 has no article×journal
     j = f["job"]; rds = {rd.name: rd for rd in (rds if rds is not None else fit_rds(j, cache))}
@@ -56,17 +72,7 @@ def one(f, cache, rds=None):
     U, Z = load_UZ(f["dir"]); P = M.weighted_memberships(U, Z, {k: tuple(v) for k, v in f["result"]["relations"].items()})["article"]["P"]
     C = P @ P.T
     iu = np.triu_indices(n, 1); Jall, Call, Jwall = J[iu].mean(), C[iu].mean(), Jw[iu].mean()
-    ent = {}
-    if j["approach"] == 1:
-        Ea = incidence(rds["author_article"], n); ent["author"] = Ea
-        A2 = rds["author_affiliation"]
-        Eo = (Ea @ sp.csr_matrix((np.ones(len(A2.tie_row)), (A2.tie_row, A2.tie_col)), shape=A2.shape)) > 0
-        ent["organisation (via authors)"] = sp.csr_matrix(Eo, dtype=float)
-    else:
-        ent["co-author tie"] = incidence(rds["article_article"], n)
-        ent["organisation"] = incidence(rds["article_affiliation"], n)
-    if "article_journal" in rds:
-        ent["journal"] = incidence(rds["article_journal"], n)
+    ent = people_entities(j["approach"], rds, n)
     out = {}
     for name, E in ent.items():
         r, c = pair_mask(E)

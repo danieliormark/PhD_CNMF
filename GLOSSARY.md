@@ -602,6 +602,11 @@ instead of the degree-based one; equal to the excess up to the self-pairs (i = j
 degree-based null replaces the all-pairs mean by the degree-weighted mean Σ_ij (k_i k_j / 4m²) C_ij. Relative excess
 divides by the all-pairs mean (not part of Q). Differences from a relation's own fuzzy modularity: projection onto
 articles (one facet's memberships, unweighted links), no degree correction.
+**Degree-corrected excess (as computed; added 2026-12-03, owner: "I think we need to have a degree corrected excess as
+well").** Same linked pairs S and the same co-membership C_ij over pairs i ≠ j; k_i = the number of articles linked to
+article i in S. Degree null = Σ_{i≠j} k_i k_j C_ij ÷ Σ_{i≠j} k_i k_j (pairs weighted by how many links their two articles
+have; articles with no link in S get weight 0). Degree-corrected excess = mean of C over S − degree null; relative =
+÷ degree null. Reported beside the uniform-null excess (`fit/stage2_dc_coherence.py`).
 
 ## Measures on membership distributions — preferred uses
 

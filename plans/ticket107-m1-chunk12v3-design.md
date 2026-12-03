@@ -3039,3 +3039,9 @@ counts as visible in the text where both readings agree, or where text (i) cover
 where text (i) does not, whole abstracts are the only text evidence, with the caveat that discipline and writing style can
 drive their similarity. Coverage of each reading is reported per community at each K. The abstract block includes Key
 Points / Significance statements (authors' own summary, outside the model's input). RL-463.]*
+
+*[2026-12-03, **degree-corrected coherence excess — added as a reading beside the uniform-null excess** (owner: "I think we
+need to have a degree corrected excess as well"). Definition GLOSSARY E9; results RL-476: approach 2's lower idea
+coherence holds (28–29 % lower at K 4–6, was 30–41 %); approach 1 K 6 no longer more people-led than K 4; approach 2 K 9's
+extra people-lean halves (+9 %, 2.3 SE). Fuzzy modularity on hidden ties (Q_r) not run: owner undecided, assistant
+recommends not adding it.]*
