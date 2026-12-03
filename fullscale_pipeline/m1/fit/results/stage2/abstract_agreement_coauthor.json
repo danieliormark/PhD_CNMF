@@ -30,9 +30,48 @@
    "diff": 0.006390966320334703,
    "se": 0.0013270605511259373
   },
+  "whole_plain_K4|without_journal": {
+   "approach_1": 0.0874890804653086,
+   "approach_2": 0.09679411679913105,
+   "diff": 0.009305036333822438,
+   "se": 0.001291498591916548
+  },
+  "whole_plain_K4|without_organisation": {
+   "approach_1": 0.08981980868218978,
+   "approach_2": 0.09894380528706971,
+   "diff": 0.00912399660487991,
+   "se": 0.001327802332839537
+  },
+  "whole_plain_K4|without_any": {
+   "approach_1": 0.08717063760132425,
+   "approach_2": 0.0961865780088974,
+   "diff": 0.009015940407573156,
+   "se": 0.0012930593437609139
+  },
+  "whole_plain_K4|partial_given_journal": {
+   "approach_1": 0.08947711483725831,
+   "approach_2": 0.09613285792054951,
+   "diff": 0.006655743083291204,
+   "se": 0.0013246312260423777
+  },
+  "whole_plain_K4|partial_given_organisation": {
+   "approach_1": 0.09126605310436121,
+   "approach_2": 0.09780517632665542,
+   "diff": 0.006539123222294198,
+   "se": 0.0013271867999405515
+  },
+  "whole_plain_K4|partial_given_all_three": {
+   "approach_1": 0.0892364106790059,
+   "approach_2": 0.09555329781498637,
+   "diff": 0.006316887135980465,
+   "se": 0.001326589059899765
+  },
   "whole_plain_K4|pairs": {
    "pairs": 1834570.0,
-   "coauthored_pairs": 848.0
+   "coauthored_pairs": 848.0,
+   "journal_pairs": 49089.0,
+   "organisation_pairs": 12417.0,
+   "any_pairs": 61081.0
   },
   "whole_plain_K5|all": {
    "approach_1": 0.08494541341167797,
@@ -64,9 +103,48 @@
    "diff": 0.005205915774603273,
    "se": 0.0018240254181134455
   },
+  "whole_plain_K5|without_journal": {
+   "approach_1": 0.08224808343963436,
+   "approach_2": 0.08997560080887411,
+   "diff": 0.0077275173692397505,
+   "se": 0.0014753409667801261
+  },
+  "whole_plain_K5|without_organisation": {
+   "approach_1": 0.08454008427953372,
+   "approach_2": 0.09229965179228722,
+   "diff": 0.00775956751275349,
+   "se": 0.001473129391234394
+  },
+  "whole_plain_K5|without_any": {
+   "approach_1": 0.08192273706212523,
+   "approach_2": 0.0893367368111724,
+   "diff": 0.0074139997490471595,
+   "se": 0.0014711459035445982
+  },
+  "whole_plain_K5|partial_given_journal": {
+   "approach_1": 0.08437510343743378,
+   "approach_2": 0.0898170993860637,
+   "diff": 0.0054419959486299435,
+   "se": 0.0017743250798667187
+  },
+  "whole_plain_K5|partial_given_organisation": {
+   "approach_1": 0.08625601262856324,
+   "approach_2": 0.09159526995040652,
+   "diff": 0.00533925732184327,
+   "se": 0.0018269313025244041
+  },
+  "whole_plain_K5|partial_given_all_three": {
+   "approach_1": 0.08410492838226502,
+   "approach_2": 0.08917246573420483,
+   "diff": 0.005067537351939796,
+   "se": 0.0017738444207529343
+  },
   "whole_plain_K5|pairs": {
    "pairs": 1834570.0,
-   "coauthored_pairs": 848.0
+   "coauthored_pairs": 848.0,
+   "journal_pairs": 49089.0,
+   "organisation_pairs": 12417.0,
+   "any_pairs": 61081.0
   },
   "whole_plain_K6|all": {
    "approach_1": 0.08000367126385063,
@@ -98,9 +176,48 @@
    "diff": 0.004841156249965385,
    "se": 0.001959042147517829
   },
+  "whole_plain_K6|without_journal": {
+   "approach_1": 0.07710826122926766,
+   "approach_2": 0.08415885829410469,
+   "diff": 0.007050597064837023,
+   "se": 0.0021827697473540252
+  },
+  "whole_plain_K6|without_organisation": {
+   "approach_1": 0.07963901129618371,
+   "approach_2": 0.08651895579866486,
+   "diff": 0.006879944502481142,
+   "se": 0.0022107422453966487
+  },
+  "whole_plain_K6|without_any": {
+   "approach_1": 0.07682402091626325,
+   "approach_2": 0.08352081937249181,
+   "diff": 0.006696798456228573,
+   "se": 0.00217648104797157
+  },
+  "whole_plain_K6|partial_given_journal": {
+   "approach_1": 0.08019445160133269,
+   "approach_2": 0.08541496270700663,
+   "diff": 0.005220511105673941,
+   "se": 0.0019238865812301529
+  },
+  "whole_plain_K6|partial_given_organisation": {
+   "approach_1": 0.08198176864008273,
+   "approach_2": 0.08696841756157861,
+   "diff": 0.004986648921495857,
+   "se": 0.001955717732853036
+  },
+  "whole_plain_K6|partial_given_all_three": {
+   "approach_1": 0.07990668427715701,
+   "approach_2": 0.08470333722195258,
+   "diff": 0.0047966529447955875,
+   "se": 0.0019249342671062203
+  },
   "whole_plain_K6|pairs": {
    "pairs": 1834570.0,
-   "coauthored_pairs": 848.0
+   "coauthored_pairs": 848.0,
+   "journal_pairs": 49089.0,
+   "organisation_pairs": 12417.0,
+   "any_pairs": 61081.0
   },
   "whole_masked_K4|all": {
    "approach_1": 0.09127715725680048,
@@ -132,9 +249,48 @@
    "diff": 0.006014128069269646,
    "se": 0.001261443864122614
   },
+  "whole_masked_K4|without_journal": {
+   "approach_1": 0.08855308950323845,
+   "approach_2": 0.09751869452925213,
+   "diff": 0.008965605026013677,
+   "se": 0.0012360283542267537
+  },
+  "whole_masked_K4|without_organisation": {
+   "approach_1": 0.09089448323494903,
+   "approach_2": 0.09966431462877325,
+   "diff": 0.008769831393824208,
+   "se": 0.0012728866754439132
+  },
+  "whole_masked_K4|without_any": {
+   "approach_1": 0.0882437450425818,
+   "approach_2": 0.09690920876038085,
+   "diff": 0.008665463717799037,
+   "se": 0.0012388699160546383
+  },
+  "whole_masked_K4|partial_given_journal": {
+   "approach_1": 0.09062405808685478,
+   "approach_2": 0.09689909174590264,
+   "diff": 0.006275033659047841,
+   "se": 0.001261219900091038
+  },
+  "whole_masked_K4|partial_given_organisation": {
+   "approach_1": 0.09243115205864738,
+   "approach_2": 0.09859726419186475,
+   "diff": 0.006166112133217362,
+   "se": 0.001261872303277437
+  },
+  "whole_masked_K4|partial_given_all_three": {
+   "approach_1": 0.09038643993753724,
+   "approach_2": 0.09633019126526579,
+   "diff": 0.0059437513277285445,
+   "se": 0.0012629658939586424
+  },
   "whole_masked_K4|pairs": {
    "pairs": 1834570.0,
-   "coauthored_pairs": 848.0
+   "coauthored_pairs": 848.0,
+   "journal_pairs": 49089.0,
+   "organisation_pairs": 12417.0,
+   "any_pairs": 61081.0
   },
   "whole_masked_K5|all": {
    "approach_1": 0.08630024151690839,
@@ -166,9 +322,48 @@
    "diff": 0.0050014075542882674,
    "se": 0.0017752727605950592
   },
+  "whole_masked_K5|without_journal": {
+   "approach_1": 0.08360585497772345,
+   "approach_2": 0.09116146024414014,
+   "diff": 0.007555605266416672,
+   "se": 0.0013970580859049785
+  },
+  "whole_masked_K5|without_organisation": {
+   "approach_1": 0.0858966296428056,
+   "approach_2": 0.09347548047476749,
+   "diff": 0.007578850831961889,
+   "se": 0.0013981153457232806
+  },
+  "whole_masked_K5|without_any": {
+   "approach_1": 0.08328391566865348,
+   "approach_2": 0.09052518481694963,
+   "diff": 0.007241269148296141,
+   "se": 0.0013942489526887617
+  },
+  "whole_masked_K5|partial_given_journal": {
+   "approach_1": 0.08582372133377238,
+   "approach_2": 0.09105682908425673,
+   "diff": 0.005233107750484363,
+   "se": 0.0017248676086380579
+  },
+  "whole_masked_K5|partial_given_organisation": {
+   "approach_1": 0.08772312518764877,
+   "approach_2": 0.09286303192582433,
+   "diff": 0.0051399067381755715,
+   "se": 0.0017779280968998785
+  },
+  "whole_masked_K5|partial_given_all_three": {
+   "approach_1": 0.08555690176903011,
+   "approach_2": 0.09042502023794331,
+   "diff": 0.00486811846891321,
+   "se": 0.0017242522124923177
+  },
   "whole_masked_K5|pairs": {
    "pairs": 1834570.0,
-   "coauthored_pairs": 848.0
+   "coauthored_pairs": 848.0,
+   "journal_pairs": 49089.0,
+   "organisation_pairs": 12417.0,
+   "any_pairs": 61081.0
   },
   "whole_masked_K6|all": {
    "approach_1": 0.08286226658417595,
@@ -200,9 +395,48 @@
    "diff": 0.003977376025636021,
    "se": 0.0018185570493221331
   },
+  "whole_masked_K6|without_journal": {
+   "approach_1": 0.08000261363821766,
+   "approach_2": 0.08623363423329455,
+   "diff": 0.006231020595076908,
+   "se": 0.002049619697905396
+  },
+  "whole_masked_K6|without_organisation": {
+   "approach_1": 0.08250594422983594,
+   "approach_2": 0.08856668087393849,
+   "diff": 0.006060736644102556,
+   "se": 0.0020795812332960466
+  },
+  "whole_masked_K6|without_any": {
+   "approach_1": 0.07972715844777352,
+   "approach_2": 0.0855981628121515,
+   "diff": 0.005871004364377988,
+   "se": 0.0020444017619276104
+  },
+  "whole_masked_K6|partial_given_journal": {
+   "approach_1": 0.0832285895496809,
+   "approach_2": 0.08757995244539937,
+   "diff": 0.00435136289571849,
+   "se": 0.0017799467707319688
+  },
+  "whole_masked_K6|partial_given_organisation": {
+   "approach_1": 0.08503005102180744,
+   "approach_2": 0.08915912980677912,
+   "diff": 0.004129078784971661,
+   "se": 0.0018153040520015981
+  },
+  "whole_masked_K6|partial_given_all_three": {
+   "approach_1": 0.08294518841012874,
+   "approach_2": 0.08688386045556921,
+   "diff": 0.003938672045440498,
+   "se": 0.0017812322744859648
+  },
   "whole_masked_K6|pairs": {
    "pairs": 1834570.0,
-   "coauthored_pairs": 848.0
+   "coauthored_pairs": 848.0,
+   "journal_pairs": 49089.0,
+   "organisation_pairs": 12417.0,
+   "any_pairs": 61081.0
   },
   "focal_plain_K4|all": {
    "approach_1": 0.16279768011271814,
@@ -234,9 +468,48 @@
    "diff": 0.0029722385576538947,
    "se": 0.001514516401570575
   },
+  "focal_plain_K4|without_journal": {
+   "approach_1": 0.16057998605556884,
+   "approach_2": 0.17071603758067738,
+   "diff": 0.010136051525108557,
+   "se": 0.0016063850755548361
+  },
+  "focal_plain_K4|without_organisation": {
+   "approach_1": 0.16254294506230807,
+   "approach_2": 0.17239507429453518,
+   "diff": 0.009852129232227128,
+   "se": 0.001594541170369207
+  },
+  "focal_plain_K4|without_any": {
+   "approach_1": 0.1604586843959392,
+   "approach_2": 0.1704264398815652,
+   "diff": 0.009967755485626038,
+   "se": 0.0015965444454225939
+  },
+  "focal_plain_K4|partial_given_journal": {
+   "approach_1": 0.21745762883735323,
+   "approach_2": 0.22062968657712098,
+   "diff": 0.003172057739767797,
+   "se": 0.0015163689771158038
+  },
+  "focal_plain_K4|partial_given_organisation": {
+   "approach_1": 0.21840005104908733,
+   "approach_2": 0.22154039983147275,
+   "diff": 0.003140348782385441,
+   "se": 0.0015146031310244341
+  },
+  "focal_plain_K4|partial_given_all_three": {
+   "approach_1": 0.21725621772720888,
+   "approach_2": 0.22019457310011176,
+   "diff": 0.002938355372902851,
+   "se": 0.0015152366040768915
+  },
   "focal_plain_K4|pairs": {
    "pairs": 179101.0,
-   "coauthored_pairs": 175.0
+   "coauthored_pairs": 175.0,
+   "journal_pairs": 5115.0,
+   "organisation_pairs": 1538.0,
+   "any_pairs": 6602.0
   },
   "focal_plain_K5|all": {
    "approach_1": 0.1548720340377258,
@@ -268,9 +541,48 @@
    "diff": -0.0015186942121816955,
    "se": 0.002125339013829984
   },
+  "focal_plain_K5|without_journal": {
+   "approach_1": 0.15237182377088326,
+   "approach_2": 0.1593139122318383,
+   "diff": 0.006942088460955026,
+   "se": 0.0025073826598897325
+  },
+  "focal_plain_K5|without_organisation": {
+   "approach_1": 0.15459236367602588,
+   "approach_2": 0.16096587906623466,
+   "diff": 0.006373515390208723,
+   "se": 0.0025625550513250074
+  },
+  "focal_plain_K5|without_any": {
+   "approach_1": 0.15220921889605635,
+   "approach_2": 0.1589767883227316,
+   "diff": 0.006767569426675243,
+   "se": 0.0025309399811093178
+  },
+  "focal_plain_K5|partial_given_journal": {
+   "approach_1": 0.20968684942505336,
+   "approach_2": 0.20837493076089691,
+   "diff": -0.0013119186641564694,
+   "se": 0.002128747027055498
+  },
+  "focal_plain_K5|partial_given_organisation": {
+   "approach_1": 0.21062493419312878,
+   "approach_2": 0.20927000705595514,
+   "diff": -0.0013549271371736504,
+   "se": 0.002127965488915974
+  },
+  "focal_plain_K5|partial_given_all_three": {
+   "approach_1": 0.20947655807529317,
+   "approach_2": 0.20790288909565993,
+   "diff": -0.0015736689796332331,
+   "se": 0.002128843447166026
+  },
   "focal_plain_K5|pairs": {
    "pairs": 179101.0,
-   "coauthored_pairs": 175.0
+   "coauthored_pairs": 175.0,
+   "journal_pairs": 5115.0,
+   "organisation_pairs": 1538.0,
+   "any_pairs": 6602.0
   },
   "focal_plain_K6|all": {
    "approach_1": 0.12968800161678146,
@@ -302,9 +614,48 @@
    "diff": 0.0024193260815342484,
    "se": 0.001877388750911801
   },
+  "focal_plain_K6|without_journal": {
+   "approach_1": 0.1271336195067168,
+   "approach_2": 0.14149645434773195,
+   "diff": 0.014362834841015127,
+   "se": 0.0022505405023518807
+  },
+  "focal_plain_K6|without_organisation": {
+   "approach_1": 0.12949238506941643,
+   "approach_2": 0.14329561002221233,
+   "diff": 0.013803224952795881,
+   "se": 0.002313455281984574
+  },
+  "focal_plain_K6|without_any": {
+   "approach_1": 0.12705937959851443,
+   "approach_2": 0.14108483767603203,
+   "diff": 0.014025458077517644,
+   "se": 0.002251627851991939
+  },
+  "focal_plain_K6|partial_given_journal": {
+   "approach_1": 0.1920964478794092,
+   "approach_2": 0.19478161458324025,
+   "diff": 0.002685166703831074,
+   "se": 0.001868421050744801
+  },
+  "focal_plain_K6|partial_given_organisation": {
+   "approach_1": 0.19293146148888468,
+   "approach_2": 0.19554160680385835,
+   "diff": 0.0026101453149736968,
+   "se": 0.0018725222223419913
+  },
+  "focal_plain_K6|partial_given_all_three": {
+   "approach_1": 0.1918483485555761,
+   "approach_2": 0.19425706128677445,
+   "diff": 0.002408712731198351,
+   "se": 0.0018695045215615534
+  },
   "focal_plain_K6|pairs": {
    "pairs": 179101.0,
-   "coauthored_pairs": 175.0
+   "coauthored_pairs": 175.0,
+   "journal_pairs": 5115.0,
+   "organisation_pairs": 1538.0,
+   "any_pairs": 6602.0
   },
   "focal_masked_K4|all": {
    "approach_1": 0.1070151174737893,
@@ -336,9 +687,48 @@
    "diff": 0.003320857824537704,
    "se": 0.0012046242350035193
   },
+  "focal_masked_K4|without_journal": {
+   "approach_1": 0.10490461431955278,
+   "approach_2": 0.11555219116505375,
+   "diff": 0.010647576845500955,
+   "se": 0.001241111040740959
+  },
+  "focal_masked_K4|without_organisation": {
+   "approach_1": 0.10659730068930853,
+   "approach_2": 0.1168376459112618,
+   "diff": 0.01024034522195327,
+   "se": 0.0012102302054517622
+  },
+  "focal_masked_K4|without_any": {
+   "approach_1": 0.10465164555833939,
+   "approach_2": 0.11504705873830826,
+   "diff": 0.01039541317996887,
+   "se": 0.0012284088677055334
+  },
+  "focal_masked_K4|partial_given_journal": {
+   "approach_1": 0.15804053074967078,
+   "approach_2": 0.16159067748146536,
+   "diff": 0.003550146731794565,
+   "se": 0.0012065397942009155
+  },
+  "focal_masked_K4|partial_given_organisation": {
+   "approach_1": 0.15899081128474418,
+   "approach_2": 0.16250166228577353,
+   "diff": 0.003510851001029386,
+   "se": 0.0012089267048060255
+  },
+  "focal_masked_K4|partial_given_all_three": {
+   "approach_1": 0.15781682150113113,
+   "approach_2": 0.1611024775924847,
+   "diff": 0.0032856560913536057,
+   "se": 0.0012018304507062667
+  },
   "focal_masked_K4|pairs": {
    "pairs": 179101.0,
-   "coauthored_pairs": 175.0
+   "coauthored_pairs": 175.0,
+   "journal_pairs": 5115.0,
+   "organisation_pairs": 1538.0,
+   "any_pairs": 6602.0
   },
   "focal_masked_K5|all": {
    "approach_1": 0.10467458050948397,
@@ -370,9 +760,48 @@
    "diff": 0.00018612347111617855,
    "se": 0.0016090392058478967
   },
+  "focal_masked_K5|without_journal": {
+   "approach_1": 0.10230063999062773,
+   "approach_2": 0.11096988529378873,
+   "diff": 0.008669245303160999,
+   "se": 0.0022021437091764165
+  },
+  "focal_masked_K5|without_organisation": {
+   "approach_1": 0.10423188584495813,
+   "approach_2": 0.11229859900878222,
+   "diff": 0.008066713163824107,
+   "se": 0.002231286169258368
+  },
+  "focal_masked_K5|without_any": {
+   "approach_1": 0.10200511684549655,
+   "approach_2": 0.11045087325150009,
+   "diff": 0.008445756406003525,
+   "se": 0.0022125225971506004
+  },
+  "focal_masked_K5|partial_given_journal": {
+   "approach_1": 0.1564454390050091,
+   "approach_2": 0.15687076290597965,
+   "diff": 0.00042532390097054786,
+   "se": 0.0016056534452779999
+  },
+  "focal_masked_K5|partial_given_organisation": {
+   "approach_1": 0.15738445265890277,
+   "approach_2": 0.1577543871252656,
+   "diff": 0.0003699344663628118,
+   "se": 0.001610649871759339
+  },
+  "focal_masked_K5|partial_given_all_three": {
+   "approach_1": 0.1562136793092863,
+   "approach_2": 0.15634494330052695,
+   "diff": 0.00013126399124067378,
+   "se": 0.0016051657752588874
+  },
   "focal_masked_K5|pairs": {
    "pairs": 179101.0,
-   "coauthored_pairs": 175.0
+   "coauthored_pairs": 175.0,
+   "journal_pairs": 5115.0,
+   "organisation_pairs": 1538.0,
+   "any_pairs": 6602.0
   },
   "focal_masked_K6|all": {
    "approach_1": 0.08620255051546759,
@@ -404,9 +833,48 @@
    "diff": 0.003333391744445216,
    "se": 0.001480000228615996
   },
+  "focal_masked_K6|without_journal": {
+   "approach_1": 0.0840100558958422,
+   "approach_2": 0.09930801893017696,
+   "diff": 0.01529796303433476,
+   "se": 0.002086385156463939
+  },
+  "focal_masked_K6|without_organisation": {
+   "approach_1": 0.08590716321398753,
+   "approach_2": 0.10070299237058936,
+   "diff": 0.014795829156601843,
+   "se": 0.002142871955277916
+  },
+  "focal_masked_K6|without_any": {
+   "approach_1": 0.08385668766333322,
+   "approach_2": 0.0987370902157992,
+   "diff": 0.014880402552465977,
+   "se": 0.002093975809333046
+  },
+  "focal_masked_K6|partial_given_journal": {
+   "approach_1": 0.14639069018958215,
+   "approach_2": 0.1500228898943347,
+   "diff": 0.003632199704752606,
+   "se": 0.0014744940672881347
+  },
+  "focal_masked_K6|partial_given_organisation": {
+   "approach_1": 0.14721851434087058,
+   "approach_2": 0.15076617147961263,
+   "diff": 0.0035476571387420856,
+   "se": 0.0014761043293771642
+  },
+  "focal_masked_K6|partial_given_all_three": {
+   "approach_1": 0.14612062440167656,
+   "approach_2": 0.1494423945455843,
+   "diff": 0.0033217701439077598,
+   "se": 0.0014764075428763282
+  },
   "focal_masked_K6|pairs": {
    "pairs": 179101.0,
-   "coauthored_pairs": 175.0
+   "coauthored_pairs": 175.0,
+   "journal_pairs": 5115.0,
+   "organisation_pairs": 1538.0,
+   "any_pairs": 6602.0
   }
  },
  "per_group": [
@@ -421,7 +889,16 @@
      "partial_given_coauthor": 0.0899879630982117,
      "partial_given_size": 0.09022439198575813,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08567716352930922,
+     "without_organisation": 0.08788908751150683,
+     "without_any": 0.08530508925592489,
+     "partial_given_journal": 0.08817595336656035,
+     "partial_given_organisation": 0.0901698244041127,
+     "partial_given_all_three": 0.08794699776912178,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.0783535876150617,
@@ -430,7 +907,16 @@
      "partial_given_coauthor": 0.07968133987956477,
      "partial_given_size": 0.07994226624369484,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07586239946130179,
+     "without_organisation": 0.07787589474748413,
+     "without_any": 0.07546038343733137,
+     "partial_given_journal": 0.07784928786331086,
+     "partial_given_organisation": 0.07991352245186387,
+     "partial_given_all_three": 0.07761360478435596,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.07442272552821394,
@@ -439,7 +925,16 @@
      "partial_given_coauthor": 0.07609459953330107,
      "partial_given_size": 0.0763746487780453,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07160590983059129,
+     "without_organisation": 0.0739630457893499,
+     "without_any": 0.07121860239723893,
+     "partial_given_journal": 0.07433085097719316,
+     "partial_given_organisation": 0.07632714543553527,
+     "partial_given_all_three": 0.07406707691691813,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.08925446916470532,
@@ -448,7 +943,16 @@
      "partial_given_coauthor": 0.09100433694242428,
      "partial_given_size": 0.09123854522212038,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08659169720864655,
+     "without_organisation": 0.08880851844399643,
+     "without_any": 0.08622168215588831,
+     "partial_given_journal": 0.08917136118258946,
+     "partial_given_organisation": 0.09118610224364196,
+     "partial_given_all_three": 0.08894542392776732,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.07934422847637945,
@@ -457,7 +961,16 @@
      "partial_given_coauthor": 0.08076627231490757,
      "partial_given_size": 0.0810247027221398,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0768521321543726,
+     "without_organisation": 0.07886358333712683,
+     "without_any": 0.07644909075432445,
+     "partial_given_journal": 0.0789125258530034,
+     "partial_given_organisation": 0.08099699711596889,
+     "partial_given_all_three": 0.07867894744477354,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.07737794452034265,
@@ -466,7 +979,16 @@
      "partial_given_coauthor": 0.07924215489315381,
      "partial_given_size": 0.07951874467715388,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07460502983978713,
+     "without_organisation": 0.07691749623661927,
+     "without_any": 0.07421820209969948,
+     "partial_given_journal": 0.07746161970025178,
+     "partial_given_organisation": 0.07947327997114853,
+     "partial_given_all_three": 0.07720159670005652,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.1608494887357956,
@@ -475,7 +997,16 @@
      "partial_given_coauthor": 0.2205222826272961,
      "partial_given_size": 0.22074011812504415,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15833725746546926,
+     "without_organisation": 0.16055925420705222,
+     "without_any": 0.15818722705909893,
+     "partial_given_journal": 0.21975289647347915,
+     "partial_given_organisation": 0.22071903858294004,
+     "partial_given_all_three": 0.21955336158144836,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15461692214912995,
@@ -484,7 +1015,16 @@
      "partial_given_coauthor": 0.20993281513565146,
      "partial_given_size": 0.2101388880326134,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15220413194558396,
+     "without_organisation": 0.15407665096897447,
+     "without_any": 0.15181390257303218,
+     "partial_given_journal": 0.20912539608272646,
+     "partial_given_organisation": 0.2101251863459836,
+     "partial_given_all_three": 0.20893992492181673,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.11793814294619322,
@@ -493,7 +1033,16 @@
      "partial_given_coauthor": 0.1866085407250221,
      "partial_given_size": 0.18685589600903205,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11506059061269219,
+     "without_organisation": 0.11771459485747063,
+     "without_any": 0.11496388148371382,
+     "partial_given_journal": 0.18599904901996236,
+     "partial_given_organisation": 0.1868407938324692,
+     "partial_given_all_three": 0.18577356583420399,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.10594581294323435,
@@ -502,7 +1051,16 @@
      "partial_given_coauthor": 0.16216057577761428,
      "partial_given_size": 0.16240131697635818,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10357557268682298,
+     "without_organisation": 0.10548081863809285,
+     "without_any": 0.10329655691188998,
+     "partial_given_journal": 0.16140373223888022,
+     "partial_given_organisation": 0.16237736461765656,
+     "partial_given_all_three": 0.16118205996513607,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10370167150098722,
@@ -511,7 +1069,16 @@
      "partial_given_coauthor": 0.15587184349023106,
      "partial_given_size": 0.1560984618277315,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10140128864613861,
+     "without_organisation": 0.10302985135678079,
+     "without_any": 0.10091711286701627,
+     "partial_given_journal": 0.15508050053882297,
+     "partial_given_organisation": 0.1560823947408923,
+     "partial_given_all_three": 0.1548751720231607,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.07473647552616255,
@@ -520,7 +1087,16 @@
      "partial_given_coauthor": 0.14127470320069846,
      "partial_given_size": 0.1415427788520092,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.07229329092051823,
+     "without_organisation": 0.07434237540481098,
+     "without_any": 0.07206596586235293,
+     "partial_given_journal": 0.14069052310135352,
+     "partial_given_organisation": 0.14152562167886384,
+     "partial_given_all_three": 0.14044472346275577,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -535,7 +1111,16 @@
      "partial_given_coauthor": 0.09415251948197925,
      "partial_given_size": 0.09438677577014622,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0891770390417713,
+     "without_organisation": 0.09181757420520903,
+     "without_any": 0.08893209214182238,
+     "partial_given_journal": 0.09257217575677865,
+     "partial_given_organisation": 0.09434322637296697,
+     "partial_given_all_three": 0.09235005873108958,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08595163822098695,
@@ -544,7 +1129,16 @@
      "partial_given_coauthor": 0.08665920300355223,
      "partial_given_size": 0.08696149111975021,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08311573214384818,
+     "without_organisation": 0.08551595380235867,
+     "without_any": 0.0827499800029472,
+     "partial_given_journal": 0.08505072509147503,
+     "partial_given_organisation": 0.08691086060084746,
+     "partial_given_all_three": 0.08476461799794685,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.07675499034929423,
@@ -553,7 +1147,16 @@
      "partial_given_coauthor": 0.07805343683910901,
      "partial_given_size": 0.0783681836118348,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0738410651159354,
+     "without_organisation": 0.07643211544085952,
+     "without_any": 0.0735905788180231,
+     "partial_given_journal": 0.07672281967254488,
+     "partial_given_organisation": 0.07831369424290067,
+     "partial_given_all_three": 0.0764218726683094,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09351892107696747,
@@ -562,7 +1165,16 @@
      "partial_given_coauthor": 0.0956655318088427,
      "partial_given_size": 0.09589741852859247,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09054367836403232,
+     "without_organisation": 0.09321776967505674,
+     "without_any": 0.09031069520575284,
+     "partial_given_journal": 0.09406796518672862,
+     "partial_given_organisation": 0.09585554180882448,
+     "partial_given_all_three": 0.0938485708621238,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.08731764261990159,
@@ -571,7 +1183,16 @@
      "partial_given_coauthor": 0.08813639329480642,
      "partial_given_size": 0.08843564460299373,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08448246204465797,
+     "without_organisation": 0.08688860257821825,
+     "without_any": 0.08412463432857695,
+     "partial_given_journal": 0.08650877883506568,
+     "partial_given_organisation": 0.08838701543560065,
+     "partial_given_all_three": 0.08622602097465572,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.07949105341941999,
@@ -580,7 +1201,16 @@
      "partial_given_coauthor": 0.08096953368639949,
      "partial_given_size": 0.08128053954503783,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0766154551900374,
+     "without_organisation": 0.07916760064130232,
+     "without_any": 0.07636491402254603,
+     "partial_given_journal": 0.07962523348914244,
+     "partial_given_organisation": 0.0812283725287653,
+     "partial_given_all_three": 0.07932846782199941,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16305344581118694,
@@ -589,7 +1219,16 @@
      "partial_given_coauthor": 0.22306515836489152,
      "partial_given_size": 0.22333551479850056,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16101029532502148,
+     "without_organisation": 0.16261788684498227,
+     "without_any": 0.16069633701603264,
+     "partial_given_journal": 0.22249796027187435,
+     "partial_given_organisation": 0.22329809005729592,
+     "partial_given_all_three": 0.22224217733836754,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15432504522599738,
@@ -598,7 +1237,16 @@
      "partial_given_coauthor": 0.21098695438245813,
      "partial_given_size": 0.21126338354113394,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15234346706774238,
+     "without_organisation": 0.15392864262034717,
+     "without_any": 0.15206207848001638,
+     "partial_given_journal": 0.2103310186576459,
+     "partial_given_organisation": 0.21122080129193083,
+     "partial_given_all_three": 0.21006843821282953,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.13095561823138605,
@@ -607,7 +1255,16 @@
      "partial_given_coauthor": 0.19657891326847993,
      "partial_given_size": 0.19688625009292451,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1282211024608019,
+     "without_organisation": 0.1307205406116828,
+     "without_any": 0.1281134532264674,
+     "partial_given_journal": 0.19608413557906093,
+     "partial_given_organisation": 0.1968494843197477,
+     "partial_given_all_three": 0.19579436808273978,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.10614672643433402,
@@ -616,7 +1273,16 @@
      "partial_given_coauthor": 0.1624913332335783,
      "partial_given_size": 0.16279034418728158,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10423242089132632,
+     "without_organisation": 0.10558592793003743,
+     "without_any": 0.10380188259218709,
+     "partial_given_journal": 0.1619398829798352,
+     "partial_given_organisation": 0.16274896345251716,
+     "partial_given_all_three": 0.16165609640975928,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10576161696425074,
@@ -625,7 +1291,16 @@
      "partial_given_coauthor": 0.15956549433586284,
      "partial_given_size": 0.15986758665823017,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10390998073724347,
+     "without_organisation": 0.10518678643076135,
+     "without_any": 0.10348065736733904,
+     "partial_given_journal": 0.1589333969295329,
+     "partial_given_organisation": 0.15982123219927455,
+     "partial_given_all_three": 0.1586456948575848,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.08610263329296351,
@@ -634,7 +1309,16 @@
      "partial_given_coauthor": 0.14939115651895601,
      "partial_given_size": 0.14972510558512211,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.08375939489862091,
+     "without_organisation": 0.08574014220698475,
+     "without_any": 0.08355242717011503,
+     "partial_given_journal": 0.14892413025474993,
+     "partial_given_organisation": 0.1496851971792735,
+     "partial_given_all_three": 0.14860815756649853,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -649,7 +1333,16 @@
      "partial_given_coauthor": 0.09292818070678033,
      "partial_given_size": 0.09317899462336512,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08923313694815346,
+     "without_organisation": 0.0914472885861636,
+     "without_any": 0.08895593776137306,
+     "partial_given_journal": 0.09132123775439155,
+     "partial_given_organisation": 0.09313106035492694,
+     "partial_given_all_three": 0.09108213665272052,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08868478618276994,
@@ -658,7 +1351,16 @@
      "partial_given_coauthor": 0.09127007989002146,
      "partial_given_size": 0.09156688306597352,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08590000986933599,
+     "without_organisation": 0.08834504994438018,
+     "without_any": 0.0856463945303437,
+     "partial_given_journal": 0.08958276965211935,
+     "partial_given_organisation": 0.09150668846124743,
+     "partial_given_all_three": 0.08929647663090176,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.07632763732344795,
@@ -667,7 +1369,16 @@
      "partial_given_coauthor": 0.08178832819985794,
      "partial_given_size": 0.08208674631224822,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07319989773744805,
+     "without_organisation": 0.07602186065943094,
+     "without_any": 0.0729643652568649,
+     "partial_given_journal": 0.08026997323037316,
+     "partial_given_organisation": 0.08203933106519805,
+     "partial_given_all_three": 0.0799886003610576,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09295764778454313,
@@ -676,7 +1387,16 @@
      "partial_given_coauthor": 0.09419974467056176,
      "partial_given_size": 0.09444811331016051,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0903999310971003,
+     "without_organisation": 0.09262402693354486,
+     "without_any": 0.09013532759300069,
+     "partial_given_journal": 0.09257440783601698,
+     "partial_given_organisation": 0.0944020266299327,
+     "partial_given_all_three": 0.09233820608023975,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09114191112343517,
@@ -685,7 +1405,16 @@
      "partial_given_coauthor": 0.09390859638781514,
      "partial_given_size": 0.09420197224007552,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08838773086034618,
+     "without_organisation": 0.09079513498560136,
+     "without_any": 0.08812865064491625,
+     "partial_given_journal": 0.09220405676659583,
+     "partial_given_organisation": 0.09414429505374965,
+     "partial_given_all_three": 0.09192191658226376,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.07978559758684163,
@@ -694,7 +1423,16 @@
      "partial_given_coauthor": 0.0854962228898426,
      "partial_given_size": 0.08579077279021005,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07669975606071655,
+     "without_organisation": 0.07947799111515588,
+     "without_any": 0.07646234725510957,
+     "partial_given_journal": 0.08396438154378716,
+     "partial_given_organisation": 0.08574542454448504,
+     "partial_given_all_three": 0.08368707644604653,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16718456340037957,
@@ -703,7 +1441,16 @@
      "partial_given_coauthor": 0.22116005706532751,
      "partial_given_size": 0.22135533156291387,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16534908441920804,
+     "without_organisation": 0.16701077028549627,
+     "without_any": 0.16531257872962446,
+     "partial_given_journal": 0.2203656583130162,
+     "partial_given_organisation": 0.22131400034452714,
+     "partial_given_all_three": 0.22017930136298502,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.14916522707076987,
@@ -712,7 +1459,16 @@
      "partial_given_coauthor": 0.2096517954514364,
      "partial_given_size": 0.20990121192359545,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14669581547850216,
+     "without_organisation": 0.1490329168268614,
+     "without_any": 0.14668547882436023,
+     "partial_given_journal": 0.20894035396476923,
+     "partial_given_organisation": 0.20988509804830754,
+     "partial_given_all_three": 0.20871373745938812,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.13102273167137996,
@@ -721,7 +1477,16 @@
      "partial_given_coauthor": 0.19813733707029846,
      "partial_given_size": 0.19839520416202927,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.12835457203811595,
+     "without_organisation": 0.13089467158544818,
+     "without_any": 0.12836780232643122,
+     "partial_given_journal": 0.1975586187185741,
+     "partial_given_organisation": 0.1983787583971889,
+     "partial_given_all_three": 0.19732290219406515,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.10886317139231987,
@@ -730,7 +1495,16 @@
      "partial_given_coauthor": 0.15890063884765887,
      "partial_given_size": 0.15911809234677152,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10707166673888958,
+     "without_organisation": 0.10855266511827406,
+     "without_any": 0.10693634422567337,
+     "partial_given_journal": 0.15811328439767944,
+     "partial_given_organisation": 0.15907242344246686,
+     "partial_given_all_three": 0.15790531557526644,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.09786067560477313,
@@ -739,7 +1513,16 @@
      "partial_given_coauthor": 0.1552542023807069,
      "partial_given_size": 0.15552782675281515,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.0956274138082638,
+     "without_organisation": 0.09754653153314978,
+     "without_any": 0.09546545626563314,
+     "partial_given_journal": 0.15456203410670127,
+     "partial_given_organisation": 0.15550923781760922,
+     "partial_given_all_three": 0.154311821858051,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.08613551996998257,
@@ -748,7 +1531,16 @@
      "partial_given_coauthor": 0.1509487610858667,
      "partial_given_size": 0.15122895032038694,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.08387770899666223,
+     "without_organisation": 0.08591332134842634,
+     "without_any": 0.08380713934624681,
+     "partial_given_journal": 0.15039417469647778,
+     "partial_given_organisation": 0.1512103220758392,
+     "partial_given_all_three": 0.15013654815945598,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -763,7 +1555,16 @@
      "partial_given_coauthor": 0.09192609120389199,
      "partial_given_size": 0.09218108836728296,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08917483330276693,
+     "without_organisation": 0.0912870889410242,
+     "without_any": 0.08886974292652847,
+     "partial_given_journal": 0.09040344565660233,
+     "partial_given_organisation": 0.09212977166656847,
+     "partial_given_all_three": 0.09015821352098882,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08779161882031136,
@@ -772,7 +1573,16 @@
      "partial_given_coauthor": 0.0888852725049697,
      "partial_given_size": 0.0891575683754768,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08497005610325199,
+     "without_organisation": 0.08737863137673296,
+     "without_any": 0.08463229418133787,
+     "partial_given_journal": 0.08713157018688386,
+     "partial_given_organisation": 0.08910089989095349,
+     "partial_given_all_three": 0.08686934694581565,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08337136511152582,
@@ -781,7 +1591,16 @@
      "partial_given_coauthor": 0.08452018247891385,
      "partial_given_size": 0.08481794205761219,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08074086622493044,
+     "without_organisation": 0.08304847414777214,
+     "without_any": 0.08047374664747345,
+     "partial_given_journal": 0.08290341674409574,
+     "partial_given_organisation": 0.08476030216806404,
+     "partial_given_all_three": 0.08261732926534292,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09237232640848629,
@@ -790,7 +1609,16 @@
      "partial_given_coauthor": 0.0927042093389896,
      "partial_given_size": 0.09295689966139367,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08987284141870962,
+     "without_organisation": 0.09199686586839279,
+     "without_any": 0.08957717971379968,
+     "partial_given_journal": 0.09116294474370117,
+     "partial_given_organisation": 0.09290753842752325,
+     "partial_given_all_three": 0.09092060521972375,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.08862616793650371,
@@ -799,7 +1627,16 @@
      "partial_given_coauthor": 0.08980833051499663,
      "partial_given_size": 0.09007809677406227,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08581182729955245,
+     "without_organisation": 0.08821177636734165,
+     "without_any": 0.08547341228418667,
+     "partial_given_journal": 0.08803334082667864,
+     "partial_given_organisation": 0.09002363970576047,
+     "partial_given_all_three": 0.0877743568285565,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08613359446944456,
@@ -808,7 +1645,16 @@
      "partial_given_coauthor": 0.08746472202553665,
      "partial_given_size": 0.08775891865510636,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08356597660427317,
+     "without_organisation": 0.08581219593699686,
+     "without_any": 0.08330131503550925,
+     "partial_given_journal": 0.08583195617015564,
+     "partial_given_organisation": 0.08770372697015542,
+     "partial_given_all_three": 0.0855500585965424,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16634457268446864,
@@ -817,7 +1663,16 @@
      "partial_given_coauthor": 0.22013873529104994,
      "partial_given_size": 0.22036678594096556,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16407855928369627,
+     "without_organisation": 0.16598134163611572,
+     "without_any": 0.163869837351628,
+     "partial_given_journal": 0.21945854914832744,
+     "partial_given_organisation": 0.2203341287331277,
+     "partial_given_all_three": 0.21924420160337496,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.16108237289284366,
@@ -826,7 +1681,16 @@
      "partial_given_coauthor": 0.2136833400733646,
      "partial_given_size": 0.21391364466575402,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.158199041638893,
+     "without_organisation": 0.16091320782236992,
+     "without_any": 0.1581509625480774,
+     "partial_given_journal": 0.21292286731451124,
+     "partial_given_organisation": 0.2138928030367282,
+     "partial_given_all_three": 0.2127119980678452,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.12807558030050525,
@@ -835,7 +1699,16 @@
      "partial_given_coauthor": 0.19114885020058456,
      "partial_given_size": 0.19141759839179956,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.12555908406087363,
+     "without_organisation": 0.12790524818461307,
+     "without_any": 0.12549531803480338,
+     "partial_given_journal": 0.19054824295834077,
+     "partial_given_organisation": 0.19138907361894386,
+     "partial_given_all_three": 0.19029772708350876,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11145126370613746,
@@ -844,7 +1717,16 @@
      "partial_given_coauthor": 0.16167412052084038,
      "partial_given_size": 0.16192598514334708,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1093477880969486,
+     "without_organisation": 0.11093694132755295,
+     "without_any": 0.10901838961628832,
+     "partial_given_journal": 0.16100744707411005,
+     "partial_given_organisation": 0.16188980798866465,
+     "partial_given_all_three": 0.16076996192816562,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.11129098069223112,
@@ -853,7 +1735,16 @@
      "partial_given_coauthor": 0.16082848912916461,
      "partial_given_size": 0.16108094358592545,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10851609673763332,
+     "without_organisation": 0.1109209385655494,
+     "without_any": 0.10827918926444247,
+     "partial_given_journal": 0.1600868792842713,
+     "partial_given_organisation": 0.1610574880342789,
+     "partial_given_all_three": 0.15985454055942674,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.08603614166370066,
@@ -862,7 +1753,16 @@
      "partial_given_coauthor": 0.1470231394650291,
      "partial_given_size": 0.14731392558891493,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.08405894318921489,
+     "without_organisation": 0.08578986689394237,
+     "without_any": 0.0839391074721778,
+     "partial_given_journal": 0.14645045465310577,
+     "partial_given_organisation": 0.14728284482193033,
+     "partial_given_all_three": 0.14617833781611536,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -877,7 +1777,16 @@
      "partial_given_coauthor": 0.09381943637114028,
      "partial_given_size": 0.09406565640849857,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0913924677084004,
+     "without_organisation": 0.09380449626069398,
+     "without_any": 0.09105854477369744,
+     "partial_given_journal": 0.0922910429136128,
+     "partial_given_organisation": 0.09401902830458055,
+     "partial_given_all_three": 0.09205628445326403,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08669164283191388,
@@ -886,7 +1795,16 @@
      "partial_given_coauthor": 0.08596923011907613,
      "partial_given_size": 0.0862647715095065,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08380119165070744,
+     "without_organisation": 0.08631926051169105,
+     "without_any": 0.08350410685390175,
+     "partial_given_journal": 0.0842505720863887,
+     "partial_given_organisation": 0.08619480993719075,
+     "partial_given_all_three": 0.08395999502710635,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.07809441369317513,
@@ -895,7 +1813,16 @@
      "partial_given_coauthor": 0.0801017405244348,
      "partial_given_size": 0.08042081032756594,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07504257388859165,
+     "without_organisation": 0.07774542147301823,
+     "without_any": 0.07477221375612056,
+     "partial_given_journal": 0.07839954484691515,
+     "partial_given_organisation": 0.08036548390278575,
+     "partial_given_all_three": 0.07809645360503939,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09539570533872546,
@@ -904,7 +1831,16 @@
      "partial_given_coauthor": 0.0951225370184804,
      "partial_given_size": 0.09536634623309025,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09260865632050519,
+     "without_organisation": 0.0950230904494107,
+     "without_any": 0.09228801520843295,
+     "partial_given_journal": 0.0935767853778331,
+     "partial_given_organisation": 0.09532150864012785,
+     "partial_given_all_three": 0.09334486484240165,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.08785158924594673,
@@ -913,7 +1849,16 @@
      "partial_given_coauthor": 0.08721842843649709,
      "partial_given_size": 0.08751108725629653,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08497367590165979,
+     "without_organisation": 0.0874866934465358,
+     "without_any": 0.08468651695245413,
+     "partial_given_journal": 0.08547907049705106,
+     "partial_given_organisation": 0.08744396219247874,
+     "partial_given_all_three": 0.08519253679521854,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08087563761414719,
@@ -922,7 +1867,16 @@
      "partial_given_coauthor": 0.08307174214324944,
      "partial_given_size": 0.08338700444376032,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.077828428082205,
+     "without_organisation": 0.08052989170468629,
+     "without_any": 0.07756072085550747,
+     "partial_given_journal": 0.08135223821634417,
+     "partial_given_organisation": 0.08333403688066382,
+     "partial_given_all_three": 0.08105337234773106,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.15476947633700547,
@@ -931,7 +1885,16 @@
      "partial_given_coauthor": 0.21105405135724256,
      "partial_given_size": 0.21125259495595472,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15233463816760592,
+     "without_organisation": 0.154592183777096,
+     "without_any": 0.15224805695093088,
+     "partial_given_journal": 0.21018081550126655,
+     "partial_given_organisation": 0.21121173523291675,
+     "partial_given_all_three": 0.20999238247415009,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15940842926894513,
@@ -940,7 +1903,16 @@
      "partial_given_coauthor": 0.21378135153871441,
      "partial_given_size": 0.21399940598533135,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15702609915014928,
+     "without_organisation": 0.1592724480655644,
+     "without_any": 0.15697706540088102,
+     "partial_given_journal": 0.2130096074200653,
+     "partial_given_organisation": 0.21396459222092087,
+     "partial_given_all_three": 0.21280443984488037,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.12166407597150611,
@@ -949,7 +1921,16 @@
      "partial_given_coauthor": 0.1865053955906598,
      "partial_given_size": 0.18672748483606985,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11960822014540222,
+     "without_organisation": 0.12155532207736193,
+     "without_any": 0.11959244594581236,
+     "partial_given_journal": 0.1858984724866572,
+     "partial_given_organisation": 0.1866988335621992,
+     "partial_given_all_three": 0.18569038280983985,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.10472330816011972,
@@ -958,7 +1939,16 @@
      "partial_given_coauthor": 0.1579829560531193,
      "partial_given_size": 0.15820120946001556,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10243058999271962,
+     "without_organisation": 0.10445302512207429,
+     "without_any": 0.10228073795096798,
+     "partial_given_journal": 0.15712603154338467,
+     "partial_given_organisation": 0.158156600213622,
+     "partial_given_all_three": 0.1569184319547584,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10785467897717647,
@@ -967,7 +1957,16 @@
      "partial_given_coauthor": 0.15900841447709282,
      "partial_given_size": 0.15924821197747124,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10553564335433759,
+     "without_organisation": 0.1075662652479742,
+     "without_any": 0.10535079183691905,
+     "partial_given_journal": 0.15825282374666405,
+     "partial_given_organisation": 0.1592099447395054,
+     "partial_given_all_three": 0.15802656146593275,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.08147699082296654,
@@ -976,7 +1975,16 @@
      "partial_given_coauthor": 0.14445871481381625,
      "partial_given_size": 0.1446987185041629,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.07970299846785778,
+     "without_organisation": 0.08126838816349112,
+     "without_any": 0.0795981694387427,
+     "partial_given_journal": 0.14387684063619266,
+     "partial_given_organisation": 0.14466760720011404,
+     "partial_given_all_three": 0.1436512343318627,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -991,7 +1999,16 @@
      "partial_given_coauthor": 0.08895644206796577,
      "partial_given_size": 0.08921795908211928,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08491410342340526,
+     "without_organisation": 0.08736209242766564,
+     "without_any": 0.08454369597131747,
+     "partial_given_journal": 0.08746278337567594,
+     "partial_given_organisation": 0.08914448930596928,
+     "partial_given_all_three": 0.08719900382832392,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.07980910602187928,
@@ -1000,7 +2017,16 @@
      "partial_given_coauthor": 0.08212307843182899,
      "partial_given_size": 0.08239468502707188,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07700680038398805,
+     "without_organisation": 0.07941684489064671,
+     "without_any": 0.07669639555154108,
+     "partial_given_journal": 0.0807172336387056,
+     "partial_given_organisation": 0.08235396470943893,
+     "partial_given_all_three": 0.08046271731143871,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08286252056828718,
@@ -1009,7 +2035,16 @@
      "partial_given_coauthor": 0.08374413055269216,
      "partial_given_size": 0.08402873566116616,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07993053051137951,
+     "without_organisation": 0.08249089833543183,
+     "without_any": 0.0796628221668253,
+     "partial_given_journal": 0.08238781222357687,
+     "partial_given_organisation": 0.08395290992122872,
+     "partial_given_all_three": 0.08210146644374006,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.0889352527241907,
@@ -1018,7 +2053,16 @@
      "partial_given_coauthor": 0.0901921639302135,
      "partial_given_size": 0.09045113890038574,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08605045528313611,
+     "without_organisation": 0.08849979062666676,
+     "without_any": 0.08568655978232105,
+     "partial_given_journal": 0.08868098369915432,
+     "partial_given_organisation": 0.0903806537314604,
+     "partial_given_all_three": 0.08842124655134682,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.0810707821149439,
@@ -1027,7 +2071,16 @@
      "partial_given_coauthor": 0.08350136228247393,
      "partial_given_size": 0.0837702654856561,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07826862694449617,
+     "without_organisation": 0.08067661112550045,
+     "without_any": 0.07795868899980317,
+     "partial_given_journal": 0.0820789149732252,
+     "partial_given_organisation": 0.08373111814400891,
+     "partial_given_all_three": 0.08182718126092493,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08523888387243761,
@@ -1036,7 +2089,16 @@
      "partial_given_coauthor": 0.08628119519361745,
      "partial_given_size": 0.08656253219929352,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08233593440260281,
+     "without_organisation": 0.08488816452079757,
+     "without_any": 0.08209076623861734,
+     "partial_given_journal": 0.08491091045351545,
+     "partial_given_organisation": 0.08648993626282402,
+     "partial_given_all_three": 0.08462933224806156,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16877907731480557,
@@ -1045,7 +2107,16 @@
      "partial_given_coauthor": 0.22540269580070146,
      "partial_given_size": 0.22562438777666163,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1665600701646127,
+     "without_organisation": 0.1684791928960747,
+     "without_any": 0.1663847466000911,
+     "partial_given_journal": 0.2247074264242628,
+     "partial_given_organisation": 0.22558438143104728,
+     "partial_given_all_three": 0.22449627132478384,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15962625962569224,
@@ -1054,7 +2125,16 @@
      "partial_given_coauthor": 0.2155013770411212,
      "partial_given_size": 0.2157450162275798,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15702997249704626,
+     "without_organisation": 0.15945240325612836,
+     "without_any": 0.1569226365883975,
+     "partial_given_journal": 0.2149129239316276,
+     "partial_given_organisation": 0.21573431283706798,
+     "partial_given_all_three": 0.21469281831704606,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.13587954082824003,
@@ -1063,7 +2143,16 @@
      "partial_given_coauthor": 0.20247091226644715,
      "partial_given_size": 0.20273173237731076,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.13337760226947293,
+     "without_organisation": 0.1357309126980895,
+     "without_any": 0.133343336107863,
+     "partial_given_journal": 0.20190982604961688,
+     "partial_given_organisation": 0.20268751972158444,
+     "partial_given_all_three": 0.2016600428002031,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11028323245780966,
@@ -1072,7 +2161,16 @@
      "partial_given_coauthor": 0.16301691979816588,
      "partial_given_size": 0.16326316301234123,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10821701550603535,
+     "without_organisation": 0.10981052602188744,
+     "without_any": 0.10790872894473574,
+     "partial_given_journal": 0.16233117818210566,
+     "partial_given_organisation": 0.16321890236605033,
+     "partial_given_all_three": 0.16209609669854988,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10811247510277108,
@@ -1081,7 +2179,16 @@
      "partial_given_coauthor": 0.16080908766522975,
      "partial_given_size": 0.16107662849979906,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10562809386776269,
+     "without_organisation": 0.10780116442599363,
+     "without_any": 0.10541712258187792,
+     "partial_given_journal": 0.16023795649266792,
+     "partial_given_organisation": 0.16106364565511683,
+     "partial_given_all_three": 0.15999441279949442,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.09055555541979869,
@@ -1090,7 +2197,16 @@
      "partial_given_coauthor": 0.1548057495404832,
      "partial_given_size": 0.1550893693500264,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.08844005683954043,
+     "without_organisation": 0.09028736929713925,
+     "without_any": 0.08830695244341408,
+     "partial_given_journal": 0.1542683050745093,
+     "partial_given_organisation": 0.15504151604295047,
+     "partial_given_all_three": 0.15399607206925317,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1105,7 +2221,16 @@
      "partial_given_coauthor": 0.08810242953354339,
      "partial_given_size": 0.08836563599566279,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08377837891517248,
+     "without_organisation": 0.0861321196953987,
+     "without_any": 0.08344254483977076,
+     "partial_given_journal": 0.08664473191293942,
+     "partial_given_organisation": 0.08831498358301312,
+     "partial_given_all_three": 0.08639224331195514,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08579188001314667,
@@ -1114,7 +2239,16 @@
      "partial_given_coauthor": 0.08645735485030889,
      "partial_given_size": 0.08675204413610926,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08316354314361152,
+     "without_organisation": 0.08538109436334469,
+     "without_any": 0.08282818226649391,
+     "partial_given_journal": 0.08500809277605156,
+     "partial_given_organisation": 0.08668973135881032,
+     "partial_given_all_three": 0.08472106868749252,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08659869797952188,
@@ -1123,7 +2257,16 @@
      "partial_given_coauthor": 0.08662096633357652,
      "partial_given_size": 0.08692284413101646,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08354948815778676,
+     "without_organisation": 0.08627282272380535,
+     "without_any": 0.08330314614128338,
+     "partial_given_journal": 0.08524179273912103,
+     "partial_given_organisation": 0.08684397049531654,
+     "partial_given_all_three": 0.0849385688077049,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.08780845790749302,
@@ -1132,7 +2275,16 @@
      "partial_given_coauthor": 0.08947712652311014,
      "partial_given_size": 0.08973772192759344,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08504117085231484,
+     "without_organisation": 0.08740767963057466,
+     "without_any": 0.08472029175648742,
+     "partial_given_journal": 0.0880025387122779,
+     "partial_given_organisation": 0.0896890589485443,
+     "partial_given_all_three": 0.08775318563676665,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.0872888011675893,
@@ -1141,7 +2293,16 @@
      "partial_given_coauthor": 0.08807133420830145,
      "partial_given_size": 0.08836300911436927,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0846576553738599,
+     "without_organisation": 0.08688449043385488,
+     "without_any": 0.08433013759034597,
+     "partial_given_journal": 0.08660508837375391,
+     "partial_given_organisation": 0.0883032262500899,
+     "partial_given_all_three": 0.08632193716965876,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08882865315905393,
@@ -1150,7 +2311,16 @@
      "partial_given_coauthor": 0.0889990416203337,
      "partial_given_size": 0.08929753509920213,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08578900499267951,
+     "without_organisation": 0.08851920615328267,
+     "without_any": 0.08556071327090618,
+     "partial_given_journal": 0.08760504134010501,
+     "partial_given_organisation": 0.0892220073906516,
+     "partial_given_all_three": 0.08730673741868818,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16557321069297334,
@@ -1159,7 +2329,16 @@
      "partial_given_coauthor": 0.2162660024137318,
      "partial_given_size": 0.2164776881117139,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1633357333271144,
+     "without_organisation": 0.16531638900428122,
+     "without_any": 0.16318843219353368,
+     "partial_given_journal": 0.21551182188986973,
+     "partial_given_organisation": 0.21644891812890538,
+     "partial_given_all_three": 0.21531462777034785,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15538040550070467,
@@ -1168,7 +2347,16 @@
      "partial_given_coauthor": 0.2101447050655915,
      "partial_given_size": 0.2103482818999533,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1528917734791759,
+     "without_organisation": 0.15489324964678539,
+     "without_any": 0.15252716334728023,
+     "partial_given_journal": 0.2094418284808638,
+     "partial_given_organisation": 0.21031606755442506,
+     "partial_given_all_three": 0.2092502271935522,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.15161930569943027,
@@ -1177,7 +2365,16 @@
      "partial_given_coauthor": 0.2011692055593518,
      "partial_given_size": 0.20145323866974943,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14910615300324506,
+     "without_organisation": 0.15112250900716495,
+     "without_any": 0.14873518770831087,
+     "partial_given_journal": 0.20062828614258726,
+     "partial_given_organisation": 0.20139574291021184,
+     "partial_given_all_three": 0.20035226279536278,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11302122164094573,
@@ -1186,7 +2383,16 @@
      "partial_given_coauthor": 0.160319279716877,
      "partial_given_size": 0.16055258031514852,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11082927581560548,
+     "without_organisation": 0.11259961733056605,
+     "without_any": 0.11054620580082894,
+     "partial_given_journal": 0.15957956413644014,
+     "partial_given_organisation": 0.16052065126409362,
+     "partial_given_all_three": 0.1593614523097387,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10817402758309758,
@@ -1195,7 +2401,16 @@
      "partial_given_coauthor": 0.16019156702379855,
      "partial_given_size": 0.16041431960999714,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10578384438028222,
+     "without_organisation": 0.10751839816700465,
+     "without_any": 0.10529544856565644,
+     "partial_given_journal": 0.15950741085981315,
+     "partial_given_organisation": 0.16037905736437313,
+     "partial_given_all_three": 0.15929716565582422,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.10623329256331093,
@@ -1204,7 +2419,16 @@
      "partial_given_coauthor": 0.15307984116357584,
      "partial_given_size": 0.1533888013790625,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10396178227058256,
+     "without_organisation": 0.10555138723636236,
+     "without_any": 0.10344532215621902,
+     "partial_given_journal": 0.15256440024030768,
+     "partial_given_organisation": 0.15332664785513023,
+     "partial_given_all_three": 0.152263575450563,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1219,7 +2443,16 @@
      "partial_given_coauthor": 0.08954487377600762,
      "partial_given_size": 0.08980020944646404,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08760647777378115,
+     "without_organisation": 0.08997351300498622,
+     "without_any": 0.08721945401519236,
+     "partial_given_journal": 0.08794549143463747,
+     "partial_given_organisation": 0.08974601415781668,
+     "partial_given_all_three": 0.08769876650673294,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08982382332111309,
@@ -1228,7 +2461,16 @@
      "partial_given_coauthor": 0.09038071949371035,
      "partial_given_size": 0.0906637049481647,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08726515650221484,
+     "without_organisation": 0.0892658931523575,
+     "without_any": 0.08677235578209372,
+     "partial_given_journal": 0.08862648146750352,
+     "partial_given_organisation": 0.0906150646534791,
+     "partial_given_all_three": 0.08835942060657541,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.0759967543726843,
@@ -1237,7 +2479,16 @@
      "partial_given_coauthor": 0.07838023383523252,
      "partial_given_size": 0.07868479216487512,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07310922763666135,
+     "without_organisation": 0.07554053687467877,
+     "without_any": 0.07274542418204444,
+     "partial_given_journal": 0.07664756066194792,
+     "partial_given_organisation": 0.0786233187905676,
+     "partial_given_all_three": 0.07635394131516433,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09179640487249871,
@@ -1246,7 +2497,16 @@
      "partial_given_coauthor": 0.09100265707006314,
      "partial_given_size": 0.09125543017053127,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08896290185806645,
+     "without_organisation": 0.09133262962929668,
+     "without_any": 0.0885768497752781,
+     "partial_given_journal": 0.08938521339494061,
+     "partial_given_organisation": 0.0912033836048451,
+     "partial_given_all_three": 0.08914175178935296,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09103151844231273,
@@ -1255,7 +2515,16 @@
      "partial_given_coauthor": 0.09169170871452126,
      "partial_given_size": 0.09197191705244415,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08846970200643343,
+     "without_organisation": 0.09047553011766378,
+     "without_any": 0.08798168098648836,
+     "partial_given_journal": 0.08991685182618261,
+     "partial_given_organisation": 0.09192516583870013,
+     "partial_given_all_three": 0.08965287900534244,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.07935559128811538,
@@ -1264,7 +2533,16 @@
      "partial_given_coauthor": 0.08195823261132758,
      "partial_given_size": 0.0822589019777442,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07651434351879012,
+     "without_organisation": 0.07891980135217437,
+     "without_any": 0.07617022213088498,
+     "partial_given_journal": 0.08020957070667259,
+     "partial_given_organisation": 0.08220012203742721,
+     "partial_given_all_three": 0.07992059182406396,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.15548103166373964,
@@ -1273,7 +2551,16 @@
      "partial_given_coauthor": 0.20934547728186015,
      "partial_given_size": 0.20955270216737124,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15329824038247153,
+     "without_organisation": 0.15539341411109098,
+     "without_any": 0.15338771936768913,
+     "partial_given_journal": 0.2085327446824797,
+     "partial_given_organisation": 0.20952167379501752,
+     "partial_given_all_three": 0.20833931987082818,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.1576024411695144,
@@ -1282,7 +2569,16 @@
      "partial_given_coauthor": 0.20776202441630084,
      "partial_given_size": 0.20797977715390112,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15545641073729333,
+     "without_organisation": 0.15727689277943213,
+     "without_any": 0.15526787783655194,
+     "partial_given_journal": 0.20694961100738218,
+     "partial_given_organisation": 0.20795547289787564,
+     "partial_given_all_three": 0.20674920086294712,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.12574076994731334,
@@ -1291,7 +2587,16 @@
      "partial_given_coauthor": 0.18794979814063906,
      "partial_given_size": 0.18824922816554823,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.12348502709695593,
+     "without_organisation": 0.12557593550964496,
+     "without_any": 0.12341662487315859,
+     "partial_given_journal": 0.18721329211022608,
+     "partial_given_organisation": 0.18819090826652857,
+     "partial_given_all_three": 0.1869245290909284,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.1012920125404366,
@@ -1300,7 +2605,16 @@
      "partial_given_coauthor": 0.15161806106364883,
      "partial_given_size": 0.15184697860805535,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09924614466300576,
+     "without_organisation": 0.10096652079374042,
+     "without_any": 0.0991359390351346,
+     "partial_given_journal": 0.1508180792056649,
+     "partial_given_organisation": 0.1518125829015465,
+     "partial_given_all_three": 0.15060369228301326,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10789433915210452,
@@ -1309,7 +2623,16 @@
      "partial_given_coauthor": 0.1549224076966436,
      "partial_given_size": 0.15516121954934955,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1059131616147714,
+     "without_organisation": 0.10740971001067993,
+     "without_any": 0.10558946831504609,
+     "partial_given_journal": 0.1541282373495282,
+     "partial_given_organisation": 0.15513414294366645,
+     "partial_given_all_three": 0.15390747899117846,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.0864893578236897,
@@ -1318,7 +2641,16 @@
      "partial_given_coauthor": 0.14689379992416873,
      "partial_given_size": 0.14721658190917544,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.08457344069668365,
+     "without_organisation": 0.0863659420998422,
+     "without_any": 0.08454138646801314,
+     "partial_given_journal": 0.14619344437605852,
+     "partial_given_organisation": 0.14715411096302902,
+     "partial_given_all_three": 0.14588155652155388,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1333,7 +2665,16 @@
      "partial_given_coauthor": 0.08969178105998238,
      "partial_given_size": 0.08993536945587444,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08550231509270266,
+     "without_organisation": 0.08791094777336754,
+     "without_any": 0.0851426088008954,
+     "partial_given_journal": 0.08803926949616345,
+     "partial_given_organisation": 0.08987668157142274,
+     "partial_given_all_three": 0.0878006853362672,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08212979747327849,
@@ -1342,7 +2683,16 @@
      "partial_given_coauthor": 0.08277488320542112,
      "partial_given_size": 0.08305167186245334,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07931524121118788,
+     "without_organisation": 0.08175886309810913,
+     "without_any": 0.07903734810082594,
+     "partial_given_journal": 0.08107641162070899,
+     "partial_given_organisation": 0.0829933033836177,
+     "partial_given_all_three": 0.08080891872780535,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08130741365758568,
@@ -1351,7 +2701,16 @@
      "partial_given_coauthor": 0.08262496746428716,
      "partial_given_size": 0.08289896157813093,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07878018024321946,
+     "without_organisation": 0.08097504956935336,
+     "without_any": 0.0785375432794173,
+     "partial_given_journal": 0.08114308174526863,
+     "partial_given_organisation": 0.08282938068699622,
+     "partial_given_all_three": 0.08087040157834274,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.0886865993037786,
@@ -1360,7 +2719,16 @@
      "partial_given_coauthor": 0.09008880491742964,
      "partial_given_size": 0.09033032713217962,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08582057347872062,
+     "without_organisation": 0.08825455261876947,
+     "without_any": 0.08547503690831673,
+     "partial_given_journal": 0.08841558629331876,
+     "partial_given_organisation": 0.09027388962071597,
+     "partial_given_all_three": 0.08818001855578463,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.0833291387975402,
@@ -1369,7 +2737,16 @@
      "partial_given_coauthor": 0.08407476881322948,
      "partial_given_size": 0.08434883395116939,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08049679822490236,
+     "without_organisation": 0.08295851785914746,
+     "without_any": 0.0802213185590774,
+     "partial_given_journal": 0.08235626354732048,
+     "partial_given_organisation": 0.08429280201240236,
+     "partial_given_all_three": 0.08209226490278967,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08509858634978315,
@@ -1378,7 +2755,16 @@
      "partial_given_coauthor": 0.08664907024083682,
      "partial_given_size": 0.08691934930822322,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08261911072449103,
+     "without_organisation": 0.08476777079359829,
+     "without_any": 0.08237780362984086,
+     "partial_given_journal": 0.0851552255763699,
+     "partial_given_organisation": 0.08685286103109796,
+     "partial_given_all_three": 0.08488753530761727,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.1675572355960966,
@@ -1387,7 +2773,16 @@
      "partial_given_coauthor": 0.22157912055692108,
      "partial_given_size": 0.22175992548012133,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1650273471334943,
+     "without_organisation": 0.1673575024820124,
+     "without_any": 0.16498176700066253,
+     "partial_given_journal": 0.22071256777718948,
+     "partial_given_organisation": 0.22172562982514032,
+     "partial_given_all_three": 0.22054274482372319,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15321966696487316,
@@ -1396,7 +2791,16 @@
      "partial_given_coauthor": 0.21101579781755012,
      "partial_given_size": 0.21122908392304224,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15003972382188366,
+     "without_organisation": 0.15314902323390142,
+     "without_any": 0.1500739853411619,
+     "partial_given_journal": 0.21022535479666113,
+     "partial_given_organisation": 0.2112128267031464,
+     "partial_given_all_three": 0.21003211049861353,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.12075727806118655,
@@ -1405,7 +2809,16 @@
      "partial_given_coauthor": 0.18532806439181168,
      "partial_given_size": 0.1855349518116174,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11839481746651379,
+     "without_organisation": 0.12083984908480976,
+     "without_any": 0.11861718525438164,
+     "partial_given_journal": 0.18471835389993962,
+     "partial_given_organisation": 0.18551947958562975,
+     "partial_given_all_three": 0.1845293540716411,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.10594503134919696,
@@ -1414,7 +2827,16 @@
      "partial_given_coauthor": 0.15567084000624123,
      "partial_given_size": 0.1558736735078929,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10341961500103172,
+     "without_organisation": 0.1055182840863275,
+     "without_any": 0.10317932556670537,
+     "partial_given_journal": 0.15480561838160908,
+     "partial_given_organisation": 0.15583536191624178,
+     "partial_given_all_three": 0.1546145356459891,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10076060340634714,
@@ -1423,7 +2845,16 @@
      "partial_given_coauthor": 0.15529307556160055,
      "partial_given_size": 0.15552796960654836,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09772174694291486,
+     "without_organisation": 0.10048655175208208,
+     "without_any": 0.09759414195367998,
+     "partial_given_journal": 0.1545176861862044,
+     "partial_given_organisation": 0.1555091750293165,
+     "partial_given_all_three": 0.1543035473083311,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.07749117678417862,
@@ -1432,7 +2863,16 @@
      "partial_given_coauthor": 0.13984330297747508,
      "partial_given_size": 0.14006808464488807,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.07559996815617599,
+     "without_organisation": 0.07746809205532308,
+     "without_any": 0.07572745798507093,
+     "partial_given_journal": 0.13925506510999525,
+     "partial_given_organisation": 0.14005053771563794,
+     "partial_given_all_three": 0.13904861502606222,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1447,7 +2887,16 @@
      "partial_given_coauthor": 0.09159218975277211,
      "partial_given_size": 0.0918368989323647,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08843488891762306,
+     "without_organisation": 0.0905738784158822,
+     "without_any": 0.08823666552672026,
+     "partial_given_journal": 0.08991501670522112,
+     "partial_given_organisation": 0.09178545132223483,
+     "partial_given_all_three": 0.08967971667959507,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08442625361631814,
@@ -1456,7 +2905,16 @@
      "partial_given_coauthor": 0.08605836298247557,
      "partial_given_size": 0.08633465670618908,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08208070392689588,
+     "without_organisation": 0.0841433569082323,
+     "without_any": 0.08189992991443577,
+     "partial_given_journal": 0.08445788999119028,
+     "partial_given_organisation": 0.08628128083818344,
+     "partial_given_all_three": 0.08419311710321169,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08430019405477039,
@@ -1465,7 +2923,16 @@
      "partial_given_coauthor": 0.0855210305306574,
      "partial_given_size": 0.08581951493188499,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08128287294613268,
+     "without_organisation": 0.08389988794813721,
+     "without_any": 0.08097176651734109,
+     "partial_given_journal": 0.0838976631722904,
+     "partial_given_organisation": 0.08576214969223454,
+     "partial_given_all_three": 0.0836111318099506,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.0920457879866161,
@@ -1474,7 +2941,16 @@
      "partial_given_coauthor": 0.09289894782240089,
      "partial_given_size": 0.09314125577498335,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08963898915115255,
+     "without_organisation": 0.09177990847378124,
+     "without_any": 0.0894458123265403,
+     "partial_given_journal": 0.09120279444198695,
+     "partial_given_organisation": 0.09309181693085783,
+     "partial_given_all_three": 0.09097052590986507,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.08600063524453118,
@@ -1483,7 +2959,16 @@
      "partial_given_coauthor": 0.08776083357704892,
      "partial_given_size": 0.08803426222079062,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08365793896695373,
+     "without_organisation": 0.0857253561770655,
+     "without_any": 0.0834850255863614,
+     "partial_given_journal": 0.08614232183884693,
+     "partial_given_organisation": 0.08798303012772804,
+     "partial_given_all_three": 0.08588097672611711,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08643712356217338,
@@ -1492,7 +2977,16 @@
      "partial_given_coauthor": 0.08781056485270095,
      "partial_given_size": 0.0881057336103873,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0834530969665937,
+     "without_organisation": 0.08605932384374584,
+     "without_any": 0.08316457993911407,
+     "partial_given_journal": 0.08616971830046471,
+     "partial_given_organisation": 0.0880507426008555,
+     "partial_given_all_three": 0.08588711539048043,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.15838469889072984,
@@ -1501,7 +2995,16 @@
      "partial_given_coauthor": 0.21366656426207659,
      "partial_given_size": 0.21387740710923397,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15646863488699453,
+     "without_organisation": 0.15812151537887875,
+     "without_any": 0.15633014169010045,
+     "partial_given_journal": 0.2128558478917667,
+     "partial_given_organisation": 0.21384291435995548,
+     "partial_given_all_three": 0.21265778912207994,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.14429357050878727,
@@ -1510,7 +3013,16 @@
      "partial_given_coauthor": 0.2017605806616434,
      "partial_given_size": 0.20197930165983446,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14183180189256292,
+     "without_organisation": 0.1439282015398945,
+     "without_any": 0.1416110380208047,
+     "partial_given_journal": 0.20100953259428098,
+     "partial_given_organisation": 0.2019421809949017,
+     "partial_given_all_three": 0.20080268537401277,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.1332269725106738,
@@ -1519,7 +3031,16 @@
      "partial_given_coauthor": 0.19113353129828223,
      "partial_given_size": 0.19141355123433756,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1301690259130945,
+     "without_organisation": 0.13286426707787863,
+     "without_any": 0.12994856102420185,
+     "partial_given_journal": 0.19040620182912682,
+     "partial_given_organisation": 0.1913640206743431,
+     "partial_given_all_three": 0.19013835079326796,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.10247939411335863,
@@ -1528,7 +3049,16 @@
      "partial_given_coauthor": 0.15408020139958614,
      "partial_given_size": 0.15431363140913232,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10067605380314242,
+     "without_organisation": 0.10206868052453222,
+     "without_any": 0.10041234493898246,
+     "partial_given_journal": 0.1532804893569986,
+     "partial_given_organisation": 0.15427545468458229,
+     "partial_given_all_three": 0.1530605722409344,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.09533473611110074,
@@ -1537,7 +3067,16 @@
      "partial_given_coauthor": 0.14987925796761953,
      "partial_given_size": 0.1501187512807153,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09296912981692926,
+     "without_organisation": 0.09485266095960546,
+     "without_any": 0.09266177943735521,
+     "partial_given_journal": 0.14914746455588485,
+     "partial_given_organisation": 0.15007820806499447,
+     "partial_given_all_three": 0.14892039757387865,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.0867683612879222,
@@ -1546,7 +3085,16 @@
      "partial_given_coauthor": 0.1419895803671604,
      "partial_given_size": 0.14229433912500522,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.08383297452256533,
+     "without_organisation": 0.08634474743355265,
+     "without_any": 0.08358294829097963,
+     "partial_given_journal": 0.1412895637530709,
+     "partial_given_organisation": 0.14224073787593686,
+     "partial_given_all_three": 0.14099742361264492,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1561,7 +3109,16 @@
      "partial_given_coauthor": 0.09721494309549807,
      "partial_given_size": 0.09774826884826283,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09712869859713352,
+     "without_organisation": 0.09921875776262808,
+     "without_any": 0.09647446501440163,
+     "partial_given_journal": 0.09586157203047069,
+     "partial_given_organisation": 0.09755711557360502,
+     "partial_given_all_three": 0.09529000866900528,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.08678214693912083,
@@ -1570,7 +3127,16 @@
      "partial_given_coauthor": 0.08441545101257586,
      "partial_given_size": 0.0849996890288299,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08366663679195664,
+     "without_organisation": 0.08602769008535213,
+     "without_any": 0.08299534135514519,
+     "partial_given_journal": 0.08290262160849396,
+     "partial_given_organisation": 0.08476046655737382,
+     "partial_given_all_three": 0.08226004942655799,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08105965057246474,
@@ -1579,7 +3145,16 @@
      "partial_given_coauthor": 0.08101290821203118,
      "partial_given_size": 0.08166113186492935,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07792436843844962,
+     "without_organisation": 0.08030264173474018,
+     "without_any": 0.07725876277514757,
+     "partial_given_journal": 0.0798729042913158,
+     "partial_given_organisation": 0.08138258292008994,
+     "partial_given_all_three": 0.07915004822338015,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.10076424689074616,
@@ -1588,7 +3163,16 @@
      "partial_given_coauthor": 0.09810488597109993,
      "partial_given_size": 0.09863308714351625,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09795887683168242,
+     "without_organisation": 0.10004239273262162,
+     "without_any": 0.09730461463549317,
+     "partial_given_journal": 0.09672921485358014,
+     "partial_given_organisation": 0.09845038096851896,
+     "partial_given_all_three": 0.09616813485098659,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.08744836206492541,
@@ -1597,7 +3181,16 @@
      "partial_given_coauthor": 0.08513816171061496,
      "partial_given_size": 0.08571686156913388,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08432813941533517,
+     "without_organisation": 0.0866955979709872,
+     "without_any": 0.08365962437718895,
+     "partial_given_journal": 0.08359965014053544,
+     "partial_given_organisation": 0.08548835669141884,
+     "partial_given_all_three": 0.08296989754275194,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08269369435802132,
@@ -1606,7 +3199,16 @@
      "partial_given_coauthor": 0.08276976839045845,
      "partial_given_size": 0.0834110601054549,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0795765302107274,
+     "without_organisation": 0.0819456445071011,
+     "without_any": 0.07891944326998085,
+     "partial_given_journal": 0.08160864809727723,
+     "partial_given_organisation": 0.08314555016537274,
+     "partial_given_all_three": 0.08090169977046537,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16662355472615217,
@@ -1615,7 +3217,16 @@
      "partial_given_coauthor": 0.2179818554089173,
      "partial_given_size": 0.21842422416989807,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16421722977098566,
+     "without_organisation": 0.16622270744901438,
+     "without_any": 0.16389527467000367,
+     "partial_given_journal": 0.21746899892944474,
+     "partial_given_organisation": 0.21832814111583446,
+     "partial_given_all_three": 0.2170340628204334,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.16315690983536257,
@@ -1624,7 +3235,16 @@
      "partial_given_coauthor": 0.20744356505154177,
      "partial_given_size": 0.20789122438038374,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16092507047835214,
+     "without_organisation": 0.16263576912679317,
+     "without_any": 0.16048604194331295,
+     "partial_given_journal": 0.20684507179280057,
+     "partial_given_organisation": 0.2077738438799723,
+     "partial_given_all_three": 0.20640064793384108,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.14101601738277356,
@@ -1633,7 +3253,16 @@
      "partial_given_coauthor": 0.19239937386331546,
      "partial_given_size": 0.19292029374301023,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.13833364279582638,
+     "without_organisation": 0.14031905691663213,
+     "without_any": 0.1377602411081619,
+     "partial_given_journal": 0.19195258860562928,
+     "partial_given_organisation": 0.192789361970797,
+     "partial_given_all_three": 0.1914350766440342,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11324153496038766,
@@ -1642,7 +3271,16 @@
      "partial_given_coauthor": 0.16111332468586917,
      "partial_given_size": 0.16160591170440483,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11106777964240022,
+     "without_organisation": 0.11263519751764821,
+     "without_any": 0.11055447275499197,
+     "partial_given_journal": 0.1606423674507841,
+     "partial_given_organisation": 0.1614989974695235,
+     "partial_given_all_three": 0.16015654271772964,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.1139943633294078,
@@ -1651,7 +3289,16 @@
      "partial_given_coauthor": 0.1550531257960285,
      "partial_given_size": 0.15554794751734582,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11187419258079077,
+     "without_organisation": 0.11331786163308356,
+     "without_any": 0.11129614865113752,
+     "partial_given_journal": 0.15449958497970134,
+     "partial_given_organisation": 0.1554162298314535,
+     "partial_given_all_three": 0.15400544744304845,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.09787816239061661,
@@ -1660,7 +3307,16 @@
      "partial_given_coauthor": 0.14678782298818283,
      "partial_given_size": 0.14736140198755168,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09539599667417159,
+     "without_organisation": 0.09704924518465592,
+     "without_any": 0.09469911596539927,
+     "partial_given_journal": 0.14639982985102726,
+     "partial_given_organisation": 0.1472152052430364,
+     "partial_given_all_three": 0.14582673110266237,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1675,7 +3331,16 @@
      "partial_given_coauthor": 0.09658657984486581,
      "partial_given_size": 0.0971267260445074,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09476960813682427,
+     "without_organisation": 0.09694250194499318,
+     "without_any": 0.09419194709006151,
+     "partial_given_journal": 0.09513765513310418,
+     "partial_given_organisation": 0.09696690681673881,
+     "partial_given_all_three": 0.09457802015858924,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09270095984734657,
@@ -1684,7 +3349,16 @@
      "partial_given_coauthor": 0.09088581730259397,
      "partial_given_size": 0.09149098600435811,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08981377029504045,
+     "without_organisation": 0.09198440167992879,
+     "without_any": 0.0891820107263345,
+     "partial_given_journal": 0.08967333279906457,
+     "partial_given_organisation": 0.09127477977478278,
+     "partial_given_all_three": 0.08902330251410712,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.09254748397688556,
@@ -1693,7 +3367,16 @@
      "partial_given_coauthor": 0.08985380690271863,
      "partial_given_size": 0.0905160779259215,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08905453437516042,
+     "without_organisation": 0.091859760187254,
+     "without_any": 0.08844455232648647,
+     "partial_given_journal": 0.08865409718327394,
+     "partial_given_organisation": 0.0902567158917741,
+     "partial_given_all_three": 0.08792953222841364,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09884545419654561,
@@ -1702,7 +3385,16 @@
      "partial_given_coauthor": 0.09796081040454466,
      "partial_given_size": 0.09849547383037768,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09603493754569867,
+     "without_organisation": 0.09820817320597702,
+     "without_any": 0.09545096076010506,
+     "partial_given_journal": 0.09648933747063589,
+     "partial_given_organisation": 0.09834266109002918,
+     "partial_given_all_three": 0.0959390465719977,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09381045338139994,
@@ -1711,7 +3403,16 @@
      "partial_given_coauthor": 0.09208106561374163,
      "partial_given_size": 0.09268015393579061,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09091752551679227,
+     "without_organisation": 0.09309323757749707,
+     "without_any": 0.0902856642119259,
+     "partial_given_journal": 0.09084676396243656,
+     "partial_given_organisation": 0.0924736813098032,
+     "partial_given_all_three": 0.09020897156008964,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.0945255622795518,
@@ -1720,7 +3421,16 @@
      "partial_given_coauthor": 0.09195443716320806,
      "partial_given_size": 0.09260932408711135,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0910407211337595,
+     "without_organisation": 0.09383901996370442,
+     "without_any": 0.09043205754150514,
+     "partial_given_journal": 0.09073338851659345,
+     "partial_given_organisation": 0.09236219353811083,
+     "partial_given_all_three": 0.09002424770867923,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.1708060143438575,
@@ -1729,7 +3439,16 @@
      "partial_given_coauthor": 0.22146019206415204,
      "partial_given_size": 0.22194874316636612,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16895943636878993,
+     "without_organisation": 0.1703156602885513,
+     "without_any": 0.16850633121024686,
+     "partial_given_journal": 0.22098842257153944,
+     "partial_given_organisation": 0.22186019466051024,
+     "partial_given_all_three": 0.2205134161407277,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.1626927543624922,
@@ -1738,7 +3457,16 @@
      "partial_given_coauthor": 0.2180479995619644,
      "partial_given_size": 0.21857091825351216,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16086291387481222,
+     "without_organisation": 0.16219425712018554,
+     "without_any": 0.16043447846052197,
+     "partial_given_journal": 0.21778415802174886,
+     "partial_given_organisation": 0.21846445412405285,
+     "partial_given_all_three": 0.21727018398725664,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.15236982237346244,
@@ -1747,7 +3475,16 @@
      "partial_given_coauthor": 0.20161989257163423,
      "partial_given_size": 0.202176320597979,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15013837653622558,
+     "without_organisation": 0.15200554177563708,
+     "without_any": 0.1498561171460071,
+     "partial_given_journal": 0.20134979493340932,
+     "partial_given_organisation": 0.20207892680962514,
+     "partial_given_all_three": 0.20080848265816356,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11594530595200928,
@@ -1756,7 +3493,16 @@
      "partial_given_coauthor": 0.16294239445111544,
      "partial_given_size": 0.16349175511721944,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11424586488842478,
+     "without_organisation": 0.11522662668964168,
+     "without_any": 0.11356775419040863,
+     "partial_given_journal": 0.16252095738996547,
+     "partial_given_organisation": 0.16339345477746195,
+     "partial_given_all_three": 0.1619853353670451,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.11050852359964397,
@@ -1765,7 +3511,16 @@
      "partial_given_coauthor": 0.16257764160364233,
      "partial_given_size": 0.16316587004092972,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10865211848194287,
+     "without_organisation": 0.1098330985888309,
+     "without_any": 0.10805839802823448,
+     "partial_given_journal": 0.16237107470288403,
+     "partial_given_organisation": 0.16304659832491186,
+     "partial_given_all_three": 0.1617908040760485,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.11293855771882227,
@@ -1774,7 +3529,16 @@
      "partial_given_coauthor": 0.16010538151590703,
      "partial_given_size": 0.16071843395498972,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11090426998113616,
+     "without_organisation": 0.11240967757516204,
+     "without_any": 0.11045954570152275,
+     "partial_given_journal": 0.1598989242982295,
+     "partial_given_organisation": 0.16061267329622433,
+     "partial_given_all_three": 0.1593006894792196,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1789,7 +3553,16 @@
      "partial_given_coauthor": 0.09780913404606495,
      "partial_given_size": 0.098353774140234,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09648330230180578,
+     "without_organisation": 0.09848662128535791,
+     "without_any": 0.09586966370935422,
+     "partial_given_journal": 0.09647357071171403,
+     "partial_given_organisation": 0.09815412811027063,
+     "partial_given_all_three": 0.09588717332907087,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09877616521028729,
@@ -1798,7 +3571,16 @@
      "partial_given_coauthor": 0.09806995588124319,
      "partial_given_size": 0.09866498712950054,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0959142746420231,
+     "without_organisation": 0.09812937212490357,
+     "without_any": 0.09535301795105412,
+     "partial_given_journal": 0.0964431754663768,
+     "partial_given_organisation": 0.09845202321784252,
+     "partial_given_all_three": 0.09580603740019401,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.09264498505659079,
@@ -1807,7 +3589,16 @@
      "partial_given_coauthor": 0.09301644197785928,
      "partial_given_size": 0.09365806730796562,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08982435758196924,
+     "without_organisation": 0.09198118930930749,
+     "without_any": 0.08924471177317778,
+     "partial_given_journal": 0.09180915836899287,
+     "partial_given_organisation": 0.09341685243532684,
+     "partial_given_all_three": 0.09111295088925982,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09988301990367991,
@@ -1816,7 +3607,16 @@
      "partial_given_coauthor": 0.09859665023007357,
      "partial_given_size": 0.09913610707210546,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09720162733153496,
+     "without_organisation": 0.09920069325581464,
+     "without_any": 0.09658708906245095,
+     "partial_given_journal": 0.09723854854974363,
+     "partial_given_organisation": 0.09894530775684907,
+     "partial_given_all_three": 0.09666303221169462,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.10019891934656798,
@@ -1825,7 +3625,16 @@
      "partial_given_coauthor": 0.09960541402904818,
      "partial_given_size": 0.10019423805619025,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09735152010857899,
+     "without_organisation": 0.09955607886948671,
+     "without_any": 0.09679524167671547,
+     "partial_given_journal": 0.09795329484722619,
+     "partial_given_organisation": 0.09999096904816873,
+     "partial_given_all_three": 0.0973284415166067,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.0941059968436632,
@@ -1834,7 +3643,16 @@
      "partial_given_coauthor": 0.09459961618758288,
      "partial_given_size": 0.09523447184508184,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09132585164090257,
+     "without_organisation": 0.09343968466053418,
+     "without_any": 0.09074326810253865,
+     "partial_given_journal": 0.09337049341029437,
+     "partial_given_organisation": 0.09500439401406688,
+     "partial_given_all_three": 0.09268827295938636,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.17684513999721704,
@@ -1843,7 +3661,16 @@
      "partial_given_coauthor": 0.22192507083451,
      "partial_given_size": 0.22236578181213912,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.17501500466850867,
+     "without_organisation": 0.17642967140725255,
+     "without_any": 0.1746537574425967,
+     "partial_given_journal": 0.22142802811271012,
+     "partial_given_organisation": 0.22226794706417877,
+     "partial_given_all_three": 0.22099404038977993,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.16111467976469285,
@@ -1852,7 +3679,16 @@
      "partial_given_coauthor": 0.20876483069975324,
      "partial_given_size": 0.2092529881132871,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15920942447964345,
+     "without_organisation": 0.16087897768245346,
+     "without_any": 0.15903011057686794,
+     "partial_given_journal": 0.20825844184798029,
+     "partial_given_organisation": 0.20915854523469818,
+     "partial_given_all_three": 0.20778177525796476,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.1430008235733948,
@@ -1861,7 +3697,16 @@
      "partial_given_coauthor": 0.1969021812406215,
      "partial_given_size": 0.19743758741301026,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14082039388731774,
+     "without_organisation": 0.14273640355261633,
+     "without_any": 0.1406165849073283,
+     "partial_given_journal": 0.19656094727220805,
+     "partial_given_organisation": 0.19733648177386812,
+     "partial_given_all_three": 0.19603762205556774,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11776613647137937,
@@ -1870,7 +3715,16 @@
      "partial_given_coauthor": 0.15861748285770344,
      "partial_given_size": 0.15911274382917195,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11608745816749196,
+     "without_organisation": 0.1170936704270001,
+     "without_any": 0.11549004732680553,
+     "partial_given_journal": 0.15815907189048473,
+     "partial_given_organisation": 0.15900259236852252,
+     "partial_given_all_three": 0.1576696527003863,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.11236978277779171,
@@ -1879,7 +3733,16 @@
      "partial_given_coauthor": 0.1569156248375431,
      "partial_given_size": 0.15745762198695437,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11069619656648025,
+     "without_organisation": 0.11204458402098379,
+     "without_any": 0.11044043192502825,
+     "partial_given_journal": 0.15646133466002865,
+     "partial_given_organisation": 0.15735361188009628,
+     "partial_given_all_three": 0.1559306658730277,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.09774202342559807,
@@ -1888,7 +3751,16 @@
      "partial_given_coauthor": 0.1490061076805298,
      "partial_given_size": 0.14959925780714026,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09585491947028872,
+     "without_organisation": 0.09731234074455344,
+     "without_any": 0.09548613804979729,
+     "partial_given_journal": 0.14872456318453126,
+     "partial_given_organisation": 0.14948834776198303,
+     "partial_given_all_three": 0.14814309140496382,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -1903,7 +3775,16 @@
      "partial_given_coauthor": 0.0944891405876625,
      "partial_given_size": 0.09501682873044821,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09558134785100601,
+     "without_organisation": 0.09756185747302817,
+     "without_any": 0.09498082634797013,
+     "partial_given_journal": 0.09328275726078483,
+     "partial_given_organisation": 0.09481888530809393,
+     "partial_given_all_three": 0.09271169889930721,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.0863811970584238,
@@ -1912,7 +3793,16 @@
      "partial_given_coauthor": 0.08421860177237338,
      "partial_given_size": 0.08478466256618573,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0832839930130868,
+     "without_organisation": 0.08572213488782995,
+     "without_any": 0.08269693041899329,
+     "partial_given_journal": 0.08290521859281205,
+     "partial_given_organisation": 0.08454515534152125,
+     "partial_given_all_three": 0.08227771143240321,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08321299613593466,
@@ -1921,7 +3811,16 @@
      "partial_given_coauthor": 0.08151235204218239,
      "partial_given_size": 0.08216100909240952,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.080458814868754,
+     "without_organisation": 0.08261820980624593,
+     "without_any": 0.07993412643447781,
+     "partial_given_journal": 0.08055870966776663,
+     "partial_given_organisation": 0.08190921862270543,
+     "partial_given_all_three": 0.07984908194056174,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09873348846486861,
@@ -1930,7 +3829,16 @@
      "partial_given_coauthor": 0.09502894307238158,
      "partial_given_size": 0.09555177075883704,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09609288994279772,
+     "without_organisation": 0.09806225487552624,
+     "without_any": 0.09549356784305989,
+     "partial_given_journal": 0.09380132636145791,
+     "partial_given_organisation": 0.09536252107166054,
+     "partial_given_all_three": 0.09324082219170637,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.08808843637732534,
@@ -1939,7 +3847,16 @@
      "partial_given_coauthor": 0.08603502957814466,
      "partial_given_size": 0.0865950691948206,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0850350322139646,
+     "without_organisation": 0.08742131361796365,
+     "without_any": 0.0844404699928994,
+     "partial_given_journal": 0.08470067805860802,
+     "partial_given_organisation": 0.08636660279034834,
+     "partial_given_all_three": 0.08408670404498189,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08571973716872433,
@@ -1948,7 +3865,16 @@
      "partial_given_coauthor": 0.08417213478443843,
      "partial_given_size": 0.08481321145582259,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08300581136516966,
+     "without_organisation": 0.08512448273559299,
+     "without_any": 0.08248033879179639,
+     "partial_given_journal": 0.08320085716177561,
+     "partial_given_organisation": 0.08457333395993226,
+     "partial_given_all_three": 0.08250655329337861,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.1747340058329113,
@@ -1957,7 +3883,16 @@
      "partial_given_coauthor": 0.21957573473920125,
      "partial_given_size": 0.21999665662890053,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.17254131026897418,
+     "without_organisation": 0.17442677604127474,
+     "without_any": 0.17233179117666472,
+     "partial_given_journal": 0.21899812117304832,
+     "partial_given_organisation": 0.21990336217713938,
+     "partial_given_all_three": 0.21858436172529228,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.1498483620136781,
@@ -1966,7 +3901,16 @@
      "partial_given_coauthor": 0.20003493809070635,
      "partial_given_size": 0.20048384183223306,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14768040149300962,
+     "without_organisation": 0.14938767917343995,
+     "without_any": 0.1473105166436314,
+     "partial_given_journal": 0.19952302196541027,
+     "partial_given_organisation": 0.20037701863943624,
+     "partial_given_all_three": 0.19907891080359214,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.13436223575274697,
@@ -1975,7 +3919,16 @@
      "partial_given_coauthor": 0.19053230552264427,
      "partial_given_size": 0.19108953511346577,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.13199517070423974,
+     "without_organisation": 0.1337833078993437,
+     "without_any": 0.13147508664776844,
+     "partial_given_journal": 0.19035273117753077,
+     "partial_given_organisation": 0.19098489649785846,
+     "partial_given_all_three": 0.1898072449821555,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.12085537522027634,
@@ -1984,7 +3937,16 @@
      "partial_given_coauthor": 0.16202172095516512,
      "partial_given_size": 0.16248978368064293,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11887419327812455,
+     "without_organisation": 0.12037589570035875,
+     "without_any": 0.11849935408994149,
+     "partial_given_journal": 0.16148189029923776,
+     "partial_given_organisation": 0.16238604844212198,
+     "partial_given_all_three": 0.16102039142789182,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10457973336257403,
@@ -1993,7 +3955,16 @@
      "partial_given_coauthor": 0.1520710153489747,
      "partial_given_size": 0.1525637698957292,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10261716716745117,
+     "without_organisation": 0.10391724044785622,
+     "without_any": 0.10204912426616802,
+     "partial_given_journal": 0.15160592887474802,
+     "partial_given_organisation": 0.15244605282110715,
+     "partial_given_all_three": 0.15111662221230693,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.095931395615552,
@@ -2002,7 +3973,16 @@
      "partial_given_coauthor": 0.15024559615232208,
      "partial_given_size": 0.15085677352851723,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09384434369127193,
+     "without_organisation": 0.0952055917952339,
+     "without_any": 0.09316919815943064,
+     "partial_given_journal": 0.15012586277137213,
+     "partial_given_organisation": 0.1507431476763495,
+     "partial_given_all_three": 0.14952573703841607,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -2017,7 +3997,16 @@
      "partial_given_coauthor": 0.09519183097983158,
      "partial_given_size": 0.09572275993613291,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09538453758433421,
+     "without_organisation": 0.09728064654800342,
+     "without_any": 0.09479314376828009,
+     "partial_given_journal": 0.09383108927405935,
+     "partial_given_organisation": 0.09553074650442141,
+     "partial_given_all_three": 0.0932612106247084,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09539414410051958,
@@ -2026,7 +4015,16 @@
      "partial_given_coauthor": 0.092469380602442,
      "partial_given_size": 0.09305775670139972,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09234843546588212,
+     "without_organisation": 0.09472909811038736,
+     "without_any": 0.09176305353417505,
+     "partial_given_journal": 0.09106022676337981,
+     "partial_given_organisation": 0.09282932976630781,
+     "partial_given_all_three": 0.09041943110353798,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08888457233662597,
@@ -2035,7 +4033,16 @@
      "partial_given_coauthor": 0.08867394197968148,
      "partial_given_size": 0.089315905267464,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08587666069001813,
+     "without_organisation": 0.08807576961000406,
+     "without_any": 0.08514776792603201,
+     "partial_given_journal": 0.08724024369708135,
+     "partial_given_organisation": 0.08905034502005744,
+     "partial_given_all_three": 0.08653154766777564,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09901677121829298,
@@ -2044,7 +4051,16 @@
      "partial_given_coauthor": 0.09635699831346468,
      "partial_given_size": 0.09688266971853109,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09648352978347856,
+     "without_organisation": 0.09836050795506364,
+     "without_any": 0.09588512745947812,
+     "partial_given_journal": 0.09497444001066427,
+     "partial_given_organisation": 0.09669919627297487,
+     "partial_given_all_three": 0.09441523706587662,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09647301210505832,
@@ -2053,7 +4069,16 @@
      "partial_given_coauthor": 0.09362390772430325,
      "partial_given_size": 0.0942064119940534,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09341237178309851,
+     "without_organisation": 0.09581002878475003,
+     "without_any": 0.09282993253168043,
+     "partial_given_journal": 0.0921910906348419,
+     "partial_given_organisation": 0.09398833679990089,
+     "partial_given_all_three": 0.09156299952521034,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.09169704502872966,
@@ -2062,7 +4087,16 @@
      "partial_given_coauthor": 0.09166906306898764,
      "partial_given_size": 0.09230326612397512,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08873570711893845,
+     "without_organisation": 0.09088906303441381,
+     "without_any": 0.08800759022719486,
+     "partial_given_journal": 0.09021378016205059,
+     "partial_given_organisation": 0.09205056113022836,
+     "partial_given_all_three": 0.08952139483030003,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.171633914162024,
@@ -2071,7 +4105,16 @@
      "partial_given_coauthor": 0.22121602716348415,
      "partial_given_size": 0.2216519801900482,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1697126008862106,
+     "without_organisation": 0.17123519320190433,
+     "without_any": 0.16935397060508348,
+     "partial_given_journal": 0.2206528736349115,
+     "partial_given_organisation": 0.22156056706081786,
+     "partial_given_all_three": 0.22022566124641432,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.1688723355705211,
@@ -2080,7 +4123,16 @@
      "partial_given_coauthor": 0.21379915858554938,
      "partial_given_size": 0.214270658760844,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16684905117415416,
+     "without_organisation": 0.16851037149366518,
+     "without_any": 0.166569360795775,
+     "partial_given_journal": 0.21331971358807264,
+     "partial_given_organisation": 0.2141595140355047,
+     "partial_given_all_three": 0.21285340357612592,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.13707393839325377,
@@ -2089,7 +4141,16 @@
      "partial_given_coauthor": 0.1967919999890993,
      "partial_given_size": 0.1973031894058922,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.13446977050233852,
+     "without_organisation": 0.13655669447281574,
+     "without_any": 0.13403762207074532,
+     "partial_given_journal": 0.19642467333498764,
+     "partial_given_organisation": 0.19718602598481008,
+     "partial_given_all_three": 0.19591883670956253,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11800460909199317,
@@ -2098,7 +4159,16 @@
      "partial_given_coauthor": 0.1640495609057812,
      "partial_given_size": 0.16453513007116788,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11623410642363155,
+     "without_organisation": 0.11740460339953034,
+     "without_any": 0.11568601933208575,
+     "partial_given_journal": 0.16352701753866627,
+     "partial_given_organisation": 0.16443363973205058,
+     "partial_given_all_three": 0.16304985694409801,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.119004682462931,
@@ -2107,7 +4177,16 @@
      "partial_given_coauthor": 0.16066389768761613,
      "partial_given_size": 0.16118777974439538,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11695345019631787,
+     "without_organisation": 0.11839635975360875,
+     "without_any": 0.1164319269912578,
+     "partial_given_journal": 0.16023306549486524,
+     "partial_given_organisation": 0.1610633580785766,
+     "partial_given_all_three": 0.15971264509983257,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.0949480133597532,
@@ -2116,7 +4195,16 @@
      "partial_given_coauthor": 0.1525043000045236,
      "partial_given_size": 0.15306601037975961,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09274010195979202,
+     "without_organisation": 0.09426782477748125,
+     "without_any": 0.09215759676135872,
+     "partial_given_journal": 0.15219319078719173,
+     "partial_given_organisation": 0.15293678170571656,
+     "partial_given_all_three": 0.1516351444191566,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -2131,7 +4219,16 @@
      "partial_given_coauthor": 0.10486383655509675,
      "partial_given_size": 0.10540354967013374,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.10309966011910461,
+     "without_organisation": 0.10559481849537226,
+     "without_any": 0.10244396876801339,
+     "partial_given_journal": 0.10348863263071785,
+     "partial_given_organisation": 0.10521839500640286,
+     "partial_given_all_three": 0.10291484924310274,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09107576071219206,
@@ -2140,7 +4237,16 @@
      "partial_given_coauthor": 0.09198864228189528,
      "partial_given_size": 0.09257592265587275,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08804173032029003,
+     "without_organisation": 0.09040010583433195,
+     "without_any": 0.08744483087111894,
+     "partial_given_journal": 0.09072763840643037,
+     "partial_given_organisation": 0.09237033641846382,
+     "partial_given_all_three": 0.0900996288911462,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08282171050115761,
@@ -2149,7 +4255,16 @@
      "partial_given_coauthor": 0.08359374212081602,
      "partial_given_size": 0.084244666300731,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.07967247806873844,
+     "without_organisation": 0.08206193887371431,
+     "without_any": 0.07900648827341203,
+     "partial_given_journal": 0.08205496317094935,
+     "partial_given_organisation": 0.08397417922524328,
+     "partial_given_all_three": 0.08133599465090259,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.10668281483594655,
@@ -2158,7 +4273,16 @@
      "partial_given_coauthor": 0.10528692785634468,
      "partial_given_size": 0.10582171925792129,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.1034602834123714,
+     "without_organisation": 0.10595575248802556,
+     "without_any": 0.10280039662065703,
+     "partial_given_journal": 0.10388821674524554,
+     "partial_given_organisation": 0.10564464771158089,
+     "partial_given_all_three": 0.10332439782593311,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.092196119041941,
@@ -2167,7 +4291,16 @@
      "partial_given_coauthor": 0.09321719127564104,
      "partial_given_size": 0.09379856515268567,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08917604654328659,
+     "without_organisation": 0.09152327309838017,
+     "without_any": 0.08858375448370144,
+     "partial_given_journal": 0.09193430934554837,
+     "partial_given_organisation": 0.09360219404019218,
+     "partial_given_all_three": 0.09131795739286956,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08491321160498749,
@@ -2176,7 +4309,16 @@
      "partial_given_coauthor": 0.0858382642507301,
      "partial_given_size": 0.08648186696615878,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08178888310909585,
+     "without_organisation": 0.08415965577120843,
+     "without_any": 0.08112993398224733,
+     "partial_given_journal": 0.08427510389105956,
+     "partial_given_organisation": 0.0862241891675614,
+     "partial_given_all_three": 0.08357206024585107,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.1779416764327859,
@@ -2185,7 +4327,16 @@
      "partial_given_coauthor": 0.2284841182312664,
      "partial_given_size": 0.2289318394929324,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.17593467627442644,
+     "without_organisation": 0.17768892335156236,
+     "without_any": 0.17572549702758886,
+     "partial_given_journal": 0.22797246511887295,
+     "partial_given_organisation": 0.22884061435114486,
+     "partial_given_all_three": 0.22753412131311104,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.17407993311556688,
@@ -2194,7 +4345,16 @@
      "partial_given_coauthor": 0.2207228980410787,
      "partial_given_size": 0.22119903914890243,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.17233107356856334,
+     "without_organisation": 0.17368027503264633,
+     "without_any": 0.1719845875010806,
+     "partial_given_journal": 0.22022375402601072,
+     "partial_given_organisation": 0.2210911474246507,
+     "partial_given_all_three": 0.21975409556713388,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.1481645112073093,
@@ -2203,7 +4363,16 @@
      "partial_given_coauthor": 0.19925972169294084,
      "partial_given_size": 0.19980119181968636,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14585394990230202,
+     "without_organisation": 0.14755798815433732,
+     "without_any": 0.14531915221407923,
+     "partial_given_journal": 0.19883011186279612,
+     "partial_given_organisation": 0.19968763399247774,
+     "partial_given_all_three": 0.19829755670467142,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.12100401674946576,
@@ -2212,7 +4381,16 @@
      "partial_given_coauthor": 0.16769584365806947,
      "partial_given_size": 0.1681985832812126,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11917619912923302,
+     "without_organisation": 0.12050673903569327,
+     "without_any": 0.11873164718798425,
+     "partial_given_journal": 0.16722554941918724,
+     "partial_given_organisation": 0.1680966235858074,
+     "partial_given_all_three": 0.16673192857535937,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.12447792940845337,
@@ -2221,7 +4399,16 @@
      "partial_given_coauthor": 0.16794932751084646,
      "partial_given_size": 0.16847929316869342,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.12300426649541231,
+     "without_organisation": 0.12387653707840265,
+     "without_any": 0.12247289379573276,
+     "partial_given_journal": 0.1675003454604341,
+     "partial_given_organisation": 0.1683586560210847,
+     "partial_given_all_three": 0.1669755019023046,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.10493649045205833,
@@ -2230,7 +4417,16 @@
      "partial_given_coauthor": 0.1535659516533954,
      "partial_given_size": 0.1541647270787624,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10291409272187384,
+     "without_organisation": 0.10421772166281441,
+     "without_any": 0.10227636836379446,
+     "partial_given_journal": 0.15319940650680064,
+     "partial_given_organisation": 0.15403944097800384,
+     "partial_given_all_three": 0.15260851106837423,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -2245,7 +4441,16 @@
      "partial_given_coauthor": 0.09722581253002946,
      "partial_given_size": 0.09775484855542811,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09647909067412344,
+     "without_organisation": 0.09840453403998467,
+     "without_any": 0.09584474151895137,
+     "partial_given_journal": 0.09614074125450234,
+     "partial_given_organisation": 0.0975465052998077,
+     "partial_given_all_three": 0.09556219516012476,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09203325452761658,
@@ -2254,7 +4459,16 @@
      "partial_given_coauthor": 0.08971768696443866,
      "partial_given_size": 0.09032038650988196,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08919956900492781,
+     "without_organisation": 0.0912725777272581,
+     "without_any": 0.0885192279117322,
+     "partial_given_journal": 0.08868859236559819,
+     "partial_given_organisation": 0.0900823050264729,
+     "partial_given_all_three": 0.08802786876979182,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.08580689849926917,
@@ -2263,7 +4477,16 @@
      "partial_given_coauthor": 0.08597581440620085,
      "partial_given_size": 0.08662844539337713,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08296008159216234,
+     "without_organisation": 0.08507928160947718,
+     "without_any": 0.08231716915742043,
+     "partial_given_journal": 0.08518413983872682,
+     "partial_given_organisation": 0.0863501295295872,
+     "partial_given_all_three": 0.08445595988605768,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09975886216977199,
@@ -2272,7 +4495,16 @@
      "partial_given_coauthor": 0.09793672868682611,
      "partial_given_size": 0.0984607892444433,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09712045089599883,
+     "without_organisation": 0.0990581844269355,
+     "without_any": 0.09649297467586877,
+     "partial_given_journal": 0.09683212264532924,
+     "partial_given_organisation": 0.09826170382217043,
+     "partial_given_all_three": 0.09626476282271708,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09322959504443265,
@@ -2281,7 +4513,16 @@
      "partial_given_coauthor": 0.09099958168508897,
      "partial_given_size": 0.09159617352615584,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09042872379462144,
+     "without_organisation": 0.09247382723184247,
+     "without_any": 0.08975461832294625,
+     "partial_given_journal": 0.08995087003524779,
+     "partial_given_organisation": 0.09136895198127858,
+     "partial_given_all_three": 0.08930350297103758,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08723771984347242,
@@ -2290,7 +4531,16 @@
      "partial_given_coauthor": 0.0875231575620609,
      "partial_given_size": 0.08816893841996046,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0844220551331237,
+     "without_organisation": 0.08651443766096668,
+     "without_any": 0.08378333605461698,
+     "partial_given_journal": 0.08671371867997259,
+     "partial_given_organisation": 0.08790363641390221,
+     "partial_given_all_three": 0.08600138275771216,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.17448791385785745,
@@ -2299,7 +4549,16 @@
      "partial_given_coauthor": 0.22011148553465473,
      "partial_given_size": 0.2205095215109722,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.17249393171975655,
+     "without_organisation": 0.1743252263434033,
+     "without_any": 0.17239728966922482,
+     "partial_given_journal": 0.2195167640046478,
+     "partial_given_organisation": 0.22040614732704528,
+     "partial_given_all_three": 0.21912208531066601,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.16090507718845187,
@@ -2308,7 +4567,16 @@
      "partial_given_coauthor": 0.20536537235686908,
      "partial_given_size": 0.20584253099878871,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15889348477901796,
+     "without_organisation": 0.16053689294149046,
+     "without_any": 0.15856445299446817,
+     "partial_given_journal": 0.20483794165451424,
+     "partial_given_organisation": 0.20572346744835554,
+     "partial_given_all_three": 0.2043647943354939,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.15883699584061073,
@@ -2317,7 +4585,16 @@
      "partial_given_coauthor": 0.20122145671891487,
      "partial_given_size": 0.20175586060342995,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15705699125140138,
+     "without_organisation": 0.15820647614108863,
+     "without_any": 0.15651116196597775,
+     "partial_given_journal": 0.20093322787375476,
+     "partial_given_organisation": 0.2016228944315569,
+     "partial_given_all_three": 0.20040221060234595,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.1193804230612631,
@@ -2326,7 +4603,16 @@
      "partial_given_coauthor": 0.1612183024602022,
      "partial_given_size": 0.1616606102779443,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11742896378315644,
+     "without_organisation": 0.11895655577871708,
+     "without_any": 0.11708870799021305,
+     "partial_given_journal": 0.16065685837831475,
+     "partial_given_organisation": 0.16154445059847733,
+     "partial_given_all_three": 0.16021605068337627,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.11148863740268689,
@@ -2335,7 +4621,16 @@
      "partial_given_coauthor": 0.15268516446058425,
      "partial_given_size": 0.15321440580756493,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10949335146557253,
+     "without_organisation": 0.11084428697678907,
+     "without_any": 0.10889679870053415,
+     "partial_given_journal": 0.15220732808272833,
+     "partial_given_organisation": 0.15308062454025806,
+     "partial_given_all_three": 0.1516796941933604,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.1135438616114742,
@@ -2344,7 +4639,16 @@
      "partial_given_coauthor": 0.15303810741213716,
      "partial_given_size": 0.15363097084740363,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11190378308838791,
+     "without_organisation": 0.11266692276399964,
+     "without_any": 0.11113286564553349,
+     "partial_given_journal": 0.15280876971151788,
+     "partial_given_organisation": 0.15348081513373438,
+     "partial_given_all_three": 0.1522157308873283,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -2359,7 +4663,16 @@
      "partial_given_coauthor": 0.09731928736581912,
      "partial_given_size": 0.0978611833646209,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09725926475652215,
+     "without_organisation": 0.09974433573837758,
+     "without_any": 0.09662930669273966,
+     "partial_given_journal": 0.09585391915923903,
+     "partial_given_organisation": 0.09764354464909865,
+     "partial_given_all_three": 0.09526078156298343,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09450428467137517,
@@ -2368,7 +4681,16 @@
      "partial_given_coauthor": 0.09024732053808554,
      "partial_given_size": 0.09084567864902082,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09130727922514942,
+     "without_organisation": 0.09356915508542504,
+     "without_any": 0.09046696309273944,
+     "partial_given_journal": 0.0887217298814085,
+     "partial_given_organisation": 0.09060192858833346,
+     "partial_given_all_three": 0.08806424093404686,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.086265426427653,
@@ -2377,7 +4699,16 @@
      "partial_given_coauthor": 0.08525988404845906,
      "partial_given_size": 0.08590554010315934,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08271999257507522,
+     "without_organisation": 0.08539559204638306,
+     "without_any": 0.08194428997750838,
+     "partial_given_journal": 0.08412585487899936,
+     "partial_given_organisation": 0.08561222620946506,
+     "partial_given_all_three": 0.08339751847158382,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.10085278569183632,
@@ -2386,7 +4717,16 @@
      "partial_given_coauthor": 0.09776352277695742,
      "partial_given_size": 0.0983004690325088,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09766970339971878,
+     "without_organisation": 0.1001483690296331,
+     "without_any": 0.09704263060282932,
+     "partial_given_journal": 0.09627351359577026,
+     "partial_given_organisation": 0.09809248569883126,
+     "partial_given_all_three": 0.09569186353885861,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09590529927860215,
@@ -2395,7 +4735,16 @@
      "partial_given_coauthor": 0.09172868528826746,
      "partial_given_size": 0.09232085223342223,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09272993578850765,
+     "without_organisation": 0.09497605429977186,
+     "without_any": 0.09189625340074666,
+     "partial_given_journal": 0.09017857017520303,
+     "partial_given_organisation": 0.09208831728482979,
+     "partial_given_all_three": 0.08953480639222881,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08824329474556729,
@@ -2404,7 +4753,16 @@
      "partial_given_coauthor": 0.08737154461945311,
      "partial_given_size": 0.08801003323692569,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08472385784830479,
+     "without_organisation": 0.08737823891479195,
+     "without_any": 0.0839526607429029,
+     "partial_given_journal": 0.08621720219671863,
+     "partial_given_organisation": 0.08773075265742426,
+     "partial_given_all_three": 0.08550589014428177,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.17607691512824214,
@@ -2413,7 +4771,16 @@
      "partial_given_coauthor": 0.22083303799559872,
      "partial_given_size": 0.22127763328095806,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1740722273664395,
+     "without_organisation": 0.17581844758701917,
+     "without_any": 0.17387625351839323,
+     "partial_given_journal": 0.2201607399582259,
+     "partial_given_organisation": 0.22116273330510583,
+     "partial_given_all_three": 0.21972056823901503,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.158929821359206,
@@ -2422,7 +4789,16 @@
      "partial_given_coauthor": 0.19904005958553442,
      "partial_given_size": 0.19951384533889774,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.156898481506483,
+     "without_organisation": 0.15839869608573875,
+     "without_any": 0.15643585356302614,
+     "partial_given_journal": 0.19836750001735776,
+     "partial_given_organisation": 0.19938751574583705,
+     "partial_given_all_three": 0.19789709468078162,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.14991013313074805,
@@ -2431,7 +4807,16 @@
      "partial_given_coauthor": 0.19666743866701758,
      "partial_given_size": 0.19718592580251387,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.14760469336359416,
+     "without_organisation": 0.1495692732320614,
+     "without_any": 0.14730319793281868,
+     "partial_given_journal": 0.1962434186435516,
+     "partial_given_organisation": 0.1970560734832606,
+     "partial_given_all_three": 0.1957284333713136,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.12128621847393888,
@@ -2440,7 +4825,16 @@
      "partial_given_coauthor": 0.16226743962042003,
      "partial_given_size": 0.16276407146139626,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11957780254038741,
+     "without_organisation": 0.12080530561936344,
+     "without_any": 0.11917569030414826,
+     "partial_given_journal": 0.16163507477699599,
+     "partial_given_organisation": 0.1626333803169604,
+     "partial_given_all_three": 0.16114027525788463,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.11668028563906849,
@@ -2449,7 +4843,16 @@
      "partial_given_coauthor": 0.1541732253035799,
      "partial_given_size": 0.15469236815358903,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11493807036903826,
+     "without_organisation": 0.11601163449237169,
+     "without_any": 0.11434808217355054,
+     "partial_given_journal": 0.15355462165592335,
+     "partial_given_organisation": 0.1545517010036238,
+     "partial_given_all_three": 0.15303604108214272,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.10884272503877832,
@@ -2458,7 +4861,16 @@
      "partial_given_coauthor": 0.15326325663615564,
      "partial_given_size": 0.15383273602787084,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10671502623001058,
+     "without_organisation": 0.10836076683346942,
+     "without_any": 0.10626661011002218,
+     "partial_given_journal": 0.15289819177104755,
+     "partial_given_organisation": 0.15368819574501055,
+     "partial_given_all_three": 0.15232935964441757,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -2473,7 +4885,16 @@
      "partial_given_coauthor": 0.09582026905591391,
      "partial_given_size": 0.09637667095913997,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09456525509484992,
+     "without_organisation": 0.09668117573651361,
+     "without_any": 0.0940290555903011,
+     "partial_given_journal": 0.09468330043295722,
+     "partial_given_organisation": 0.09616871836222676,
+     "partial_given_all_three": 0.0940808572317507,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09876025748913751,
@@ -2482,7 +4903,16 @@
      "partial_given_coauthor": 0.0998906269710217,
      "partial_given_size": 0.10049059718897912,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0955423904388337,
+     "without_organisation": 0.09806545784580911,
+     "without_any": 0.0949379277772124,
+     "partial_given_journal": 0.09800186646966429,
+     "partial_given_organisation": 0.10024979731666818,
+     "partial_given_all_three": 0.09734642813799095,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.09488392383159996,
@@ -2491,7 +4921,16 @@
      "partial_given_coauthor": 0.09481461169305241,
      "partial_given_size": 0.09542875377004933,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0917387289559822,
+     "without_organisation": 0.09418835212867442,
+     "without_any": 0.0911324102794076,
+     "partial_given_journal": 0.09348327400191164,
+     "partial_given_organisation": 0.09517268175932027,
+     "partial_given_all_three": 0.09280418050501248,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.09785749463879202,
@@ -2500,7 +4939,16 @@
      "partial_given_coauthor": 0.09645614305799147,
      "partial_given_size": 0.09700733350638725,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09513774269051238,
+     "without_organisation": 0.09724219530156031,
+     "without_any": 0.09458936819114785,
+     "partial_given_journal": 0.09529830609383802,
+     "partial_given_organisation": 0.09680859449249045,
+     "partial_given_all_three": 0.09470710137070637,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.10003839439241952,
@@ -2509,7 +4957,16 @@
      "partial_given_coauthor": 0.10128980723179323,
      "partial_given_size": 0.10188359896940892,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09682090926543604,
+     "without_organisation": 0.09934374254834762,
+     "without_any": 0.0962179464517215,
+     "partial_given_journal": 0.09937248585432083,
+     "partial_given_organisation": 0.10165392101841879,
+     "partial_given_all_three": 0.0987306386302127,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.09717841007310009,
@@ -2518,7 +4975,16 @@
      "partial_given_coauthor": 0.09726908161931024,
      "partial_given_size": 0.09787617992177808,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09405252491917608,
+     "without_organisation": 0.09647998500004895,
+     "without_any": 0.09344364018676239,
+     "partial_given_journal": 0.0959168685491565,
+     "partial_given_organisation": 0.09763232901746607,
+     "partial_given_all_three": 0.09525304476982456,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.1710214385368906,
@@ -2527,7 +4993,16 @@
      "partial_given_coauthor": 0.22163528946731798,
      "partial_given_size": 0.22209882417077165,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16907923042413908,
+     "without_organisation": 0.17054745308926644,
+     "without_any": 0.16868877920702738,
+     "partial_given_journal": 0.22105497261810883,
+     "partial_given_organisation": 0.2220118754126224,
+     "partial_given_all_three": 0.22060406257780668,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.15377949003613425,
@@ -2536,7 +5011,16 @@
      "partial_given_coauthor": 0.20725854002576483,
      "partial_given_size": 0.20775616703489683,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.15150080645743264,
+     "without_organisation": 0.15333492149295355,
+     "without_any": 0.1511734340077602,
+     "partial_given_journal": 0.20663469227111517,
+     "partial_given_organisation": 0.2076427627915257,
+     "partial_given_all_three": 0.20614418835347573,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.1369873676473407,
@@ -2545,7 +5029,16 @@
      "partial_given_coauthor": 0.19284038384922705,
      "partial_given_size": 0.193333016351905,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.13461785127168252,
+     "without_organisation": 0.13665430458589709,
+     "without_any": 0.1343953820588669,
+     "partial_given_journal": 0.1924916241465751,
+     "partial_given_organisation": 0.1932271585693941,
+     "partial_given_all_three": 0.19200600949803873,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.11522710012076191,
@@ -2554,7 +5047,16 @@
      "partial_given_coauthor": 0.16208578799862736,
      "partial_given_size": 0.1626057517045546,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.11343843619026475,
+     "without_organisation": 0.11445112396126558,
+     "without_any": 0.11276056356348306,
+     "partial_given_journal": 0.16154949769000174,
+     "partial_given_organisation": 0.16250919345687795,
+     "partial_given_all_three": 0.1610424025148945,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.10522749389266349,
@@ -2563,7 +5065,16 @@
      "partial_given_coauthor": 0.155743945785636,
      "partial_given_size": 0.1562967017839323,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10308249257047786,
+     "without_organisation": 0.1045732795265805,
+     "without_any": 0.10254919968873662,
+     "partial_given_journal": 0.1551740293033085,
+     "partial_given_organisation": 0.15617011208113338,
+     "partial_given_all_three": 0.1546270556316177,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.09226728173296729,
@@ -2572,7 +5083,16 @@
      "partial_given_coauthor": 0.14557380907183384,
      "partial_given_size": 0.14611580441857663,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.09014061593170888,
+     "without_organisation": 0.09175961367281188,
+     "without_any": 0.08975389784125028,
+     "partial_given_journal": 0.14527650147965182,
+     "partial_given_organisation": 0.14599955055524347,
+     "partial_given_all_three": 0.14474051765232565,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   },
@@ -2587,7 +5107,16 @@
      "partial_given_coauthor": 0.0980907361948397,
      "partial_given_size": 0.09864216622360278,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09719040287560639,
+     "without_organisation": 0.09952280384643818,
+     "without_any": 0.09660866158890097,
+     "partial_given_journal": 0.09657534131794558,
+     "partial_given_organisation": 0.09844681763588847,
+     "partial_given_all_three": 0.09598618327122102,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K5": {
      "all": 0.09381012720373993,
@@ -2596,7 +5125,16 @@
      "partial_given_coauthor": 0.09041519878029237,
      "partial_given_size": 0.0910118262177352,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.090637928891551,
+     "without_organisation": 0.09309652454164623,
+     "without_any": 0.09000806447321878,
+     "partial_given_journal": 0.08904659150740862,
+     "partial_given_organisation": 0.09078657749629865,
+     "partial_given_all_three": 0.08839995873227208,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_plain_K6": {
      "all": 0.0842931548139522,
@@ -2605,7 +5143,16 @@
      "partial_given_coauthor": 0.08214767540871497,
      "partial_given_size": 0.08279515030863582,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.0813585657947372,
+     "without_organisation": 0.08362682268084803,
+     "without_any": 0.08077791480184807,
+     "partial_given_journal": 0.0811662819710486,
+     "partial_given_organisation": 0.08255924400221641,
+     "partial_given_all_three": 0.08046655775657838,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K4": {
      "all": 0.10102369807129631,
@@ -2614,7 +5161,16 @@
      "partial_given_coauthor": 0.09900573036552843,
      "partial_given_size": 0.099551828418064,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09802690345872761,
+     "without_organisation": 0.10036462301657477,
+     "without_any": 0.09744535775271829,
+     "partial_given_journal": 0.09746589113276137,
+     "partial_given_organisation": 0.09936514303354183,
+     "partial_given_all_three": 0.09688751420218077,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K5": {
      "all": 0.09457261424798681,
@@ -2623,7 +5179,16 @@
      "partial_given_coauthor": 0.09123325995083718,
      "partial_given_size": 0.09182414883387183,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.09141439801178002,
+     "without_organisation": 0.09386165074864805,
+     "without_any": 0.09078834271997015,
+     "partial_given_journal": 0.08984057778859923,
+     "partial_given_organisation": 0.09160898829388411,
+     "partial_given_all_three": 0.0892062828034439,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "whole_masked_K6": {
      "all": 0.08655693684203512,
@@ -2632,7 +5197,16 @@
      "partial_given_coauthor": 0.0845491727671289,
      "partial_given_size": 0.0851892633678804,
      "pairs": 1834570,
-     "coauthored_pairs": 848
+     "coauthored_pairs": 848,
+     "without_journal": 0.08366439985374752,
+     "without_organisation": 0.08589659649102242,
+     "without_any": 0.08308935922196962,
+     "partial_given_journal": 0.08354946378909522,
+     "partial_given_organisation": 0.08496435800372601,
+     "partial_given_all_three": 0.08286405807581315,
+     "journal_pairs": 49089,
+     "organisation_pairs": 12417,
+     "any_pairs": 61081
     },
     "focal_plain_K4": {
      "all": 0.16729532627036756,
@@ -2641,7 +5215,16 @@
      "partial_given_coauthor": 0.2186997191585351,
      "partial_given_size": 0.21915281239833914,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.16513472805854337,
+     "without_organisation": 0.1669406841861032,
+     "without_any": 0.16483545428882246,
+     "partial_given_journal": 0.21805547964970043,
+     "partial_given_organisation": 0.21906241584032884,
+     "partial_given_all_three": 0.2176133512378711,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K5": {
      "all": 0.16038674526605956,
@@ -2650,7 +5233,16 @@
      "partial_given_coauthor": 0.20855643746325292,
      "partial_given_size": 0.20903371949446112,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.1579884145069146,
+     "without_organisation": 0.16010095051297998,
+     "without_any": 0.15777904674087154,
+     "partial_given_journal": 0.20795501242395859,
+     "partial_given_organisation": 0.20892180123551804,
+     "partial_given_all_three": 0.20748379646093365,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_plain_K6": {
      "all": 0.13613514361757592,
@@ -2659,7 +5251,16 @@
      "partial_given_coauthor": 0.1829890552115041,
      "partial_given_size": 0.1835501227860322,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.13407370326239132,
+     "without_organisation": 0.13556705349169385,
+     "without_any": 0.13357383070856693,
+     "partial_given_journal": 0.18267702798196014,
+     "partial_given_organisation": 0.18344661452493544,
+     "partial_given_all_three": 0.18212913964189115,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K4": {
      "all": 0.1114609725186158,
@@ -2668,7 +5269,16 @@
      "partial_given_coauthor": 0.15911164706975384,
      "partial_given_size": 0.1596188050983268,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10939110760742268,
+     "without_organisation": 0.11092074098339946,
+     "without_any": 0.10891633064302057,
+     "partial_given_journal": 0.15850848998101552,
+     "partial_given_organisation": 0.15951824210993198,
+     "partial_given_all_three": 0.15801233973618156,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K5": {
      "all": 0.1106794724102808,
@@ -2677,7 +5287,16 @@
      "partial_given_coauthor": 0.15565210610466063,
      "partial_given_size": 0.15618202300166345,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.10838754704440333,
+     "without_organisation": 0.11017110756931521,
+     "without_any": 0.10796572829462071,
+     "partial_given_journal": 0.15510031584517492,
+     "partial_given_organisation": 0.15605692667041052,
+     "partial_given_all_three": 0.15457495549158004,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     },
     "focal_masked_K6": {
      "all": 0.09454912001353642,
@@ -2686,7 +5305,16 @@
      "partial_given_coauthor": 0.13895233338669452,
      "partial_given_size": 0.1395703217909589,
      "pairs": 179101,
-     "coauthored_pairs": 175
+     "coauthored_pairs": 175,
+     "without_journal": 0.092667039553128,
+     "without_organisation": 0.09378021869571165,
+     "without_any": 0.09196956555988273,
+     "partial_given_journal": 0.1387036585819776,
+     "partial_given_organisation": 0.13945755670082421,
+     "partial_given_all_three": 0.13809843275897893,
+     "journal_pairs": 5115,
+     "organisation_pairs": 1538,
+     "any_pairs": 6602
     }
    }
   }

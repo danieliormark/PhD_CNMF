@@ -1,4 +1,7 @@
-"""Abstract agreement without co-authored pairs (owner 2026-12-03: "yes, run the comparison without co-author ties";
+"""[Extended 2026-12-03, owner: "yes, run the journal and organisation check" (RL-475): the same readings for pairs in the
+same journal (article × journal) and pairs sharing an organisation (article × affiliation), each alone and all three
+together ("any"); without those pairs, and partial given length + the indicator(s).]
+Abstract agreement without co-authored pairs (owner 2026-12-03: "yes, run the comparison without co-author ties";
 RL-474). Question: is approach 2's higher agreement between abstract similarity and co-membership (RL-473: +9–10 %) a
 people effect — co-authors' abstracts resemble each other and approach 2 keeps co-authors together — or better idea
 grouping?
@@ -36,10 +39,20 @@ def coauthored():
     return M
 
 
+def shared(fname):
+    """Article pairs sharing ≥ 1 column entity of an article × entity build matrix (journal, organisation); indices only."""
+    A = sp.load_npz(BUILD + fname).tocsr()
+    A.data[:] = 1
+    M = ((A @ A.T) > 0).toarray()
+    np.fill_diagonal(M, False)
+    return M
+
+
 def unit(task):
     a, g, J, rmap = task
     from fit.measures import covered_entities
     CO = coauthored()
+    JO, OR = shared("P4_article_journal.npz"), shared("P3_article_affiliation.npz")   # RL-475: same journal, shared organisation
     out = {"approach": a, "group": g, "levels": {}}
     F = {K: fit_memberships(a, g, K, J, rmap[K]) for K in KS}
     cov = {K: covered_entities([{"article": c} for _, _, c in F[K]], 0.5)["article"] for K in KS}
@@ -59,6 +72,13 @@ def unit(task):
                                                "partial_given_coauthor": partial(tr, cr, [co.astype(float), size]),
                                                "partial_given_size": partial(tr, cr, [size]),
                                                "pairs": int(len(t)), "coauthored_pairs": int(co.sum())}
+            jo, orr = JO[np.ix_(ii, ii)][iu], OR[np.ix_(ii, ii)][iu]; anyl = co | jo | orr
+            out["levels"][f"{rd}_{v}_K{K}"].update(
+                without_journal=rho(~jo), without_organisation=rho(~orr), without_any=rho(~anyl),
+                partial_given_journal=partial(tr, cr, [jo.astype(float), size]),
+                partial_given_organisation=partial(tr, cr, [orr.astype(float), size]),
+                partial_given_all_three=partial(tr, cr, [co.astype(float), jo.astype(float), orr.astype(float), size]),
+                journal_pairs=int(jo.sum()), organisation_pairs=int(orr.sum()), any_pairs=int(anyl.sum()))
     return out
 
 
@@ -75,7 +95,9 @@ def main():
     units.sort(key=lambda u: (u["approach"], u["group"]))
     summ = {}
     for key in units[0]["levels"]:
-        for q in ("all", "without_coauthor", "coauthored_only", "partial_given_size", "partial_given_coauthor"):
+        for q in ("all", "without_coauthor", "coauthored_only", "partial_given_size", "partial_given_coauthor",
+                  "without_journal", "without_organisation", "without_any", "partial_given_journal",
+                  "partial_given_organisation", "partial_given_all_three"):
             g1 = {u["group"]: u["levels"][key][q] for u in units if u["approach"] == 1}
             g2 = {u["group"]: u["levels"][key][q] for u in units if u["approach"] == 2}
             if any(v is None for v in list(g1.values()) + list(g2.values())):
@@ -83,8 +105,8 @@ def main():
             d = np.array([g2[g] - g1[g] for g in g1])
             summ[f"{key}|{q}"] = {"approach_1": float(np.mean(list(g1.values()))), "approach_2": float(np.mean(list(g2.values()))),
                                   "diff": float(d.mean()), "se": float(d.std(ddof=1) / math.sqrt(len(d)))}
-        summ[f"{key}|pairs"] = {"pairs": float(np.mean([u["levels"][key]["pairs"] for u in units])),
-                                "coauthored_pairs": float(np.mean([u["levels"][key]["coauthored_pairs"] for u in units]))}
+        summ[f"{key}|pairs"] = {q: float(np.mean([u["levels"][key][q] for u in units]))
+                                for q in ("pairs", "coauthored_pairs", "journal_pairs", "organisation_pairs", "any_pairs")}
     json.dump({"summary": summ, "per_group": units}, open(a.out, "w"), indent=1)
     for k, v in summ.items():
         print(k, {q: round(x, 4) for q, x in v.items()})

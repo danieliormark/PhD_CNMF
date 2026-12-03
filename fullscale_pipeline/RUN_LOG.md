@@ -6146,3 +6146,16 @@ adds nothing). In the focal text it is mostly a text-length effect — after len
 in whole abstracts about a third goes with length and +0.005–0.007 (3–5 SE, ≈ 6 % of the level) remains for approach 2.
 The K-choice readings of RL-466 / 467 already control length, so they are unaffected. Shared journals or organisations
 (other routes for a people / venue effect) not tested.
+
+### RL-475 — 2026-12-03 — Abstract agreement: shared journal and shared organisation (owner: "yes, run the journal and organisation check")
+`textcheck/abstract_agreement_coauthor.py` extended (same journal from article×journal, shared organisation from
+article×affiliation; build matrices, indices only) → same outputs (34 s). Pairs (whole abstracts): same journal 49,089
+(2.7 %), shared organisation 12,417 (0.7 %), any of the three links 61,081 (3.3 %); focal 5,115 / 1,538 / 6,602 of 179,101.
+Approach 2 − approach 1, plain, K 4 / 5 / 6, paired by group:
+* whole, length-controlled +0.0067 / +0.0055 / +0.0052; + journal indicator +0.0067 / +0.0054 / +0.0052; + organisation
+  +0.0065 / +0.0053 / +0.0050; + all three links +0.0063 ± 0.0013 / +0.0051 ± 0.0018 / +0.0048 ± 0.0019 (4.8 / 2.8 /
+  2.5 SE). Without the linked pairs (no length control): +0.0090 / +0.0074 / +0.0067. Masked the same.
+* focal, length + all three: +0.0029 ± 0.0015 / −0.0016 ± 0.0021 / +0.0024 ± 0.0019 (≤ 1.9 SE).
+Reading: direct shared people, journals or organisations do not explain approach 2's whole-abstract advantage; after
+length and all three links it is +0.005–0.006 (≈ 6–7 % of the level; 2.5–4.8 SE). Indirect social proximity (e.g.
+co-authors of co-authors, institutional networks) not tested.
