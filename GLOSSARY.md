@@ -546,6 +546,35 @@ content-independent addition is 0.12 − 0.09 = 0.03.
 **Limits.** People reach ideas only through articles; the swapped world is artificial; counterfactuals are descriptive;
 a rank correlation describes how consistently similarity follows overlap, not by how much.
 
+### E8. Is a finer K a split of a coarser K, or a rearrangement? (nesting, main origin, mixed communities)
+
+*Written 2026-12-03 (owner: "Please elaborate more on point i. A propper expl;anation is needed"; concepts only — results:
+RUN_LOG RL-469; code `fit/stage2_k_readings.py`).*
+**Question.** When K grows (K_s → K_l), does each new community lie inside one old community (a **split**: the finer
+partition refines the coarser one), or do some new communities draw on several old ones (a **rearrangement**: the
+finer partition cuts the corpus partly along another line)?
+**Shared mass (origin matrix).** With weighted article memberships p_ik (each article's row sums to 1 over the
+communities of one fit), O[k, l] = Σ_i p_ik(K_s fit) · p_il(K_l fit): the article membership mass that coarse community k
+and fine community l share. Column l of O sums to fine community l's total mass Σ_i p_il.
+**Main origin** of fine community l = max_k O[k, l] ÷ Σ_k O[k, l]: the share of its mass that comes from its single
+largest coarse community (its main parent). 1 = all from one parent.
+**Nesting** of a fit pair = Σ_l size_l × main origin_l, size_l = l's share of all article membership mass
+(mass-weighted mean of main origins). **Mixed community** = main origin < 0.6 (no parent holds 60 %); reported as the
+share of fine communities and the share of mass in them.
+**Replicate (yardstick).** The same nesting computed between two fits of K_s itself (different seeds, same hold-out
+group). Soft memberships and seed-to-seed noise keep even two estimates of the same partition below 1; a pure split
+should nest about as cleanly as this. Excess = nesting − replicate. Caveat: the finer fits are themselves noisier, so a
+pure split measured on them can fall somewhat below the replicate; the yardstick is approximate, not exact.
+**Chance.** Nesting with the fine fit's article rows shuffled (memberships kept, articles' identities broken); roughly
+the share of the largest coarse community. Chance-adjusted nesting = (nesting − chance) ÷ (1 − chance).
+**Across hold-out groups.** Mixed and single-parent communities of one fit per group (seed 1) compared on how well each
+is found again in the other groups' fits (best cosine of article-membership columns, chance-adjusted with shuffled
+articles): low for mixed ones would mean the mixtures are noise; high means they recur.
+**Toy example.** Six articles, hard memberships. Coarse fit: X = {a1, a2, a3}, Y = {a4, a5, a6}. Fine fit A (split):
+{a1, a2}, {a3}, {a4, a5, a6} — main origins 1, 1, 1; nesting 1; no mixed community. Fine fit B (rearrangement): {a1, a2},
+{a3, a4}, {a5, a6} — main origins 1, 0.5, 1; nesting (2/6)·1 + (2/6)·0.5 + (2/6)·1 = 0.83; one mixed community holding
+1/3 of the mass.
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community
