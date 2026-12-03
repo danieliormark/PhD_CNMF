@@ -6103,3 +6103,11 @@ rerun (16 s): every value identical to RL-469 — these fits start the social co
 "diagonal"), alignment moved no community (moved share 0 in every facet; match strength aligned ≈ 1.00). Domains:
 semantic = child×article, parent×child (child×child excluded, RL-377); social = approach 1 author×article,
 author×affiliation, article×journal; approach 2 article×affiliation, article×article (co-author ties), article×journal.
+
+### RL-472 — 2026-12-03 — Correction: affiliation held-out gain is not small relative to its reference
+Message to the owner of 2026-12-03 on reading (ii) said affiliation ties are "barely predictable beyond degree at any
+K"; that read absolute AP only. Against the degree-only reference (within-class AP, tie weights; all fits of J* at r*,
+stage-2 cells): approach 1 author×affiliation AP 0.0034 vs 0.0016 (+109 %) at K 4, 0.0038 (+136 %) at K 6; approach 2
+article×affiliation 0.0129 vs 0.0104 (+24 %) at K 4, 0.0144 (+38 %) at K 6; semantic for comparison child×article +24 to
++26 %, parent×child +38 to +48 %. Absolute AP is low because affiliation ties are rare among the cells (chance AP 0.0013 /
+0.0059). Corrected in the next message to the owner (which also wrongly said the correction was already recorded).
