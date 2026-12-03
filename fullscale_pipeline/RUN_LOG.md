@@ -6058,3 +6058,26 @@ membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, i
   q 0.3): 0 at K 4–5; approach 1 K 6 0.133 of communities (semantic, diffuse 0.067); approach 2 K 6 0.067 (child), K 9
   0.256 (social 0.144, child 0.111; social diffuse 0.067). Member mass: smallest relative social member mass approach 2
   K 9 0.34 (0.056 of communities below 0.5); elsewhere ≥ 0.5.
+
+### RL-469 — 2026-12-03 — Readings (i)–(iii) at the candidate K (owner: "Please run i ii and iii"); saved fits only
+`fit/stage2_k_readings.py` → `fit/results/stage2/stage2_k_readings.{json,log}` (16 s, 10 workers). Cells as RL-468.
+* (i) Split vs rearrangement (articles; mean ± SE over groups, all 25 seed pairs per group). Nesting = mass-weighted share
+  of a finer community's article membership in its largest coarser community; replicate = another seed of the coarser K
+  in place of the finer fit; mixed = main origin < 0.6. Approach 1: 4→5 0.679 vs replicate 0.725 (−0.047 ± 0.003), mixed
+  0.32 of communities / 0.26 of mass (replicate 0.05); 4→6 0.626 (−0.100 ± 0.004), mixed 0.50 / 0.44; 5→6 −0.045, mixed
+  0.48 (replicate 5→5 0.29). Approach 2: 4→5 −0.055, mixed 0.35 / 0.28 (replicate 0.09); 4→6 −0.108, mixed 0.49 / 0.42;
+  4→9 −0.145, mixed 0.65 / 0.53; 6→9 −0.060, mixed 0.68 (replicate 6→6 0.46). Chance (shuffled articles) 0.24–0.37.
+  Across groups (seed 1 per group, chance-adjusted cross-group reproducibility): mixed communities 0.43–0.48 at K 5 / 6,
+  0.34–0.35 at K 9; single-parent 0.57–0.65. Child hyperedges: same direction, smaller excess (−0.02 to −0.10), high
+  replicate mixed shares (0.28–0.80; diffuse child memberships). Reading: K 5 and K 6 partly rearrange K 4 (about a third
+  of K-5 and half of K-6 communities draw on several K-4 communities), consistently across groups (mixed communities
+  reproduce well above chance, below single-parent ones); K 5's own seeds disagree more than K 4's (replicate mixed 0.29–
+  0.32 vs 0.05–0.09).
+* (ii) Held-out gain over the degree-only reference, K − K 4 paired by group (×10⁻³): semantic existence approach 1 K 5
+  +2.0 ± 1.5, K 6 +2.4 ± 1.2 (K 4 0.029); approach 2 K 5 +2.0 ± 1.1, K 6 +1.9 ± 1.3, K 9 +1.0 ± 1.6 (K 4 0.027). Social
+  (affiliation) existence approach 1 +0.2 / +0.4 (≤ 1.6 SE; K 4 0.002); approach 2 K 5 +0.5 ± 0.5, K 6 +1.4 ± 0.4, K 9
+  +2.4 ± 0.5 (K 4 0.003). Semantic value approach 1 −10.7 ± 1.0 / −12.9 ± 1.5 (K 4 0.115); approach 2 −9.8 / −14.6 /
+  −20.8 (K 4 0.113). The affiliation relation is binary (no value score).
+* (iii) Domain presence per community: every community present (≥ 0.5) in both domains at K 4–6 in both approaches; none
+  below 0.25. Smallest semantic presence 0.91 (K 4) → 0.79 (K 5) → 0.67–0.69 (K 6); smallest social approach 1 0.84 /
+  0.83 / 0.80, approach 2 0.65 / 0.64 / 0.71; approach 2 K 9 smallest social 0.42, 0.13 of communities below 0.5 social.
