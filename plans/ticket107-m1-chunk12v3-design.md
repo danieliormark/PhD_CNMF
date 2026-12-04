@@ -3275,3 +3275,16 @@ counts identical in both approaches for every facet; 207 co-author groups over 7
 journals"): communities are matched without the journal facet (C6, RL-410 (b)) in 3a as in every comparison, so 3a and
 D-d at J1_s065 (no journal facet) use the same matching; Track A with journals in the matching reported beside. Code
 already does this. RL-496.]*
+
+*[2026-12-04, **stage 4 — multi-seed design DECIDED; number of seeds to be justified** (owner: "I approve having the
+multi-seeds design for stage 4. However, I think that we should be able to justify the n of seeds we use."): the stage-4
+final refit on all data (C4, 2026-11-09) is fitted with many seeds per approach instead of 5, so that modes among the
+seeds and per-entity readings across seeds can be estimated; the reported model stays as decided in C4 unless decided
+otherwise. Owner's view on the readings: "I agree that measuring and comparing membership distribution is better than
+measuring and comparing ranks". **Open:** the number of seeds S and its justification (proposal to the owner: a mode
+of frequency f seen at least twice with probability 0.95 — f 0.10 → S 46, f 0.05 → S 93 — plus the precision of
+per-entity shares, plus a check after fitting: the share of held-out seeds that fall into modes already found,
+Calatayud et al. 2019, PRE 100:052308; or stabilisation of the consensus, Brunet et al. 2004, PNAS); which readings —
+the two-way reading per entity (within-fit mixedness + seed disagreement, Lin 1991 decomposition) and its order are NOT
+yet official (owner: "on making the reading above official once we are sure we are on the same page"); the 20-seed
+planted add-on (discussion later). Matching consistency and modes on the saved stage-2 fits: RL-497.]*

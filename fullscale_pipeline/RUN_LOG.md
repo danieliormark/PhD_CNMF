@@ -6517,3 +6517,31 @@ matching, as C6; with-journal Track A reported). Status at 22:31 (read from RDS;
 node): planted off-diagonal test 400 of 720 fits finished (320 fitted truth, 80 synthetic truth; bridge arm not yet),
 no error files, 52 of 90 array tasks started; readings not yet written. stage2_recheck, stage3, stage3_K6: no fit folder
 yet (not started).
+
+### RL-497 — 2026-12-04 — Stage 4 multi-seed design approved (owner); matching consistency and modes among the stage-2 fits (saved fits only)
+Owner: "I approve having the multi-seeds design for stage 4. However, I think that we should be able to justify the n
+of seeds we use." Number of seeds open (proposal to the owner). Owner also: "I agree that measuring and comparing
+membership distribution is better than measuring and comparing ranks"; the two-way reading and the 20-seed planted
+add-on to be discussed later. **Cheap reading** for the owner's questions on matching and modes (saved fits only):
+`fit/seed_modes_check.py` → `fit/results/stage2/seed_modes_check.{json,log}` (≈ 12 s per cell, 10 workers). Stage-2
+cells, 50 fits each (10 hold-out groups × 5 seeds pooled); matching as C6 (Hungarian, cosine of weighted-membership
+columns stacked over all facets, fitted numbering); articles with ≥ 1 visible tie in both fits. Purity of a matched
+pair = min(share of community k's article membership mass landing in its partner, share of the partner's mass coming
+from k); "forced" = purity < 0.5; cycle consistency = share of communities whose match i→j→l equals the direct i→l.
+Approach 1 K 4 / 5 / 6; approach 2 K 4 / 5 / 6 / 9:
+* agreement (chance-adjusted Track A), same hold-out group: 0.671 / 0.593 / 0.573; 0.681 / 0.599 / 0.546 / 0.460;
+  different group: 0.611 / 0.533 / 0.502; 0.618 / 0.530 / 0.475 / 0.392;
+* purity median 0.67 / 0.59 / 0.55; 0.66 / 0.58 / 0.53 / 0.39 (chance 1/K); forced share, same group 0.000 / 0.110 /
+  0.090; 0.000 / 0.086 / 0.163 / 0.617; different group 0.001 / 0.249 / 0.271; 0.006 / 0.291 / 0.388 / 0.744;
+* cycle consistency 1.000 / 0.967 / 0.983; 1.000 / 0.984 / 0.968 / 0.925 (triples fully consistent: K 4 all; K 9 0.77).
+**Modes (descriptive):** K 4 none — the top split of average-linkage clustering separates whole hold-out groups
+(approach 1: groups 7, 8 and 2 fits of group 5; approach 2: group 8 and 1 fit), agreement within / between the two
+clusters 0.62 / 0.60; K 5 / 6: 1–3 outlier fits per cell (mean agreement with the others 0.30–0.38), forming two small
+modes (approach 1 K 5: 2 fits from groups 7 and 8, mutual agreement 0.53; approach 2 K 6: 3 fits, 0.44–0.53); K 9: 3
+low fits that do not agree with each other (0.29–0.39), not a mode. Training loss of the outlier fits within 0.0–0.44 %
+of their group's best; 3 of the 10 are their group's lowest-loss seed (approach 2 K 6 group 1; K 9 groups 6 and 8).
+Number of seeds, numbers given to the owner: a mode of frequency f is seen at least twice with probability 0.95 at S =
+22 / 46 / 93 for f = 0.20 / 0.10 / 0.05 (at least once: 14 / 29 / 59); SE of a per-entity share at 0.5: 0.158 / 0.071 /
+0.050 at S = 10 / 50 / 100; 0 modes among 50 fits → frequency below 6 % (95 % upper bound, rule of three, Hanley &
+Lippman-Hand 1983). Provisional plots (agreement matrices; pairwise-agreement distributions) in the scratchpad, not
+committed.
