@@ -6487,3 +6487,7 @@ group: shared hidden cells); gain 0.0286 (SE 0.0016) / 0.0273 (0.0017); seed SD 
 bounds −0.0020 / −0.0006 within ±δ). Spec revision 2: O4, O8, O9 revised (design doc). References checked for the
 elaboration: Gelman & Stern 2006 (Am. Stat. 60:328–331), Schumi & Wittes 2011 (Trials 12:106), Berger 1982
 (Technometrics 24:295–300).
+
+### RL-493 — 2026-12-04 — Stage-3 analysis: O1, O3, O4, O6–O9 decided (owner); O2 open
+Owner's words and the decisions: design doc 2026-12-04 and `plans/ticket107_layer2/stage3_analysis_spec.md` §8
+(revision 3). O2 awaits the owner (proposal: non-inferiority for B2 and B4, equivalence reported beside).

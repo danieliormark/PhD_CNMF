@@ -3238,3 +3238,15 @@ by the banding of the per-entity comparison; one-sided bounds written as Δ̄ �
 semantic gains at K 4 for O1 (approach 1 0.0286, approach 2 0.0273; δ options 0.00279 / 0.00286 / 0.00273), the 3a M1
 difference was also computed before δ was fixed: approach 2 − approach 1 −0.0013 ± 0.0004 (SE over 10 groups); the class
 is "equivalent" under each of the three δ options, so O1 cannot change the K-4 class. RL-492.]*
+
+*[2026-12-04, **stage-3 analysis — O1, O3, O4, O6–O9 DECIDED** (owner: "O1. I approve the proposal"; "O3. Isn't it more
+simple to have 2 arms one for a and one for b unless one option is evidently more justified?"; "O4 I approve your revised
+proposal, though I think that failures of individual criteria should also be flagged"; "O7 I approve your
+reccomendation"; "O6 I approve, if you envision no better alternatives"; "O8 a great revised proposal! I approve it"; "O9
+I approve the corrected proposal"). O1: δ of 3a = 10 % of the mean of both approaches' semantic gains. O3: B1 read both
+ways ((a) with the 10 % minimum, (b) interval above 0 only), disagreement flagged. O4: B3 = count of communities present
+≥ 0.5 in both domains, "fewer than A0" by the C7 rule; every A1 criterion's failure flagged. O6: 0.2 per fit (the
+noise-derived alternative is a detection limit, reported beside). O7: no correction across comparisons. O8: tie-weighted
+derived author membership, unweighted reported. O9: bands by the relations both approaches share. Open: O2 (current
+proposal: non-inferiority decides B2 and B4, equivalence verdict reported beside). `stage3_analysis_spec.md` revision 3.
+RL-493.]*

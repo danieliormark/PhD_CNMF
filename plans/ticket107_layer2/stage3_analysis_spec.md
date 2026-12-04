@@ -1,6 +1,6 @@
 # Stage 3 — analysis specification (PROPOSAL, 2026-12-04; ticket 107)
 
-**Revision 2026-12-04 (2):** text check deferred (owner); O4, O8, O9 revised; one-sided bounds stated as $\bar\Delta - 1.833\,\mathrm{SE}$; M3 on the coverage rule; M2 article set per comparison (RL-410).
+**Revision 2026-12-04 (3): owner decisions on O1–O9 recorded in §8.** **Revision 2026-12-04 (2):** text check deferred (owner); O4, O8, O9 revised; one-sided bounds stated as $\bar\Delta - 1.833\,\mathrm{SE}$; M3 on the coverage rule; M2 article set per comparison (RL-410).
 
 **Status.** A proposal for the owner (owner 2026-12-04: "please prepare the analysis specification"). Nothing here is
 decided unless it is marked DECIDED with its source. It restates the stage-3 pre-registrations in the measures decided
@@ -234,13 +234,13 @@ $$c_r = 1 - \frac{L_r(\mathrm{fit})}{L_r(\mathrm{ref})}$$
 - "fit" is the fitted model; "ref" is the degree-only reference (tie weights).
 - $c_r$ is computed in-sample on the training cells.
 
-**Table 3 — A1 criteria.** All criteria must hold (B5 deferred: until a text check exists, the result is "B1–B4 met, text check pending") for "A1 meets the criteria" (C9). *Reading*: the quantity compared.
+**Table 3 — A1 criteria.** Every criterion's own verdict is reported, and each failing criterion is flagged (owner 2026-12-04). All criteria must hold (B5 deferred: until a text check exists, the result is "B1–B4 met, text check pending") for "A1 meets the criteria" (C9). *Reading*: the quantity compared.
 *Condition*: the condition on A1 − A0, read paired by group (C3). The margin is 10 % of A0's value of the same
 reading (O2, O3).
 
 | # | Pre-registered wording | Reading | Condition |
 |---|---|---|---|
-| B1 | A1 raises child×parent's captured share beyond seed variation | $c_{\mathrm{cp}}$ | 95 % interval > 0 and mean difference ≥ 10 % of A0's $c_{\mathrm{cp}}$ (O3) |
+| B1 | A1 raises child×parent's captured share beyond seed variation | $c_{\mathrm{cp}}$ | read both ways (O3, DECIDED): (a) 95 % interval > 0 and mean difference ≥ 10 % of A0's $c_{\mathrm{cp}}$; (b) 95 % interval > 0. If they disagree (a reliable rise below 10 %), B1 is flagged to the owner |
 | B2 | child×article's captured share stays within seed variation | $c_{\mathrm{ca}}$ | one-sided test at 5 %: $\bar\Delta - 1.833\,\mathrm{SE} > -$10 % of A0's $c_{\mathrm{ca}}$ (non-inferiority, O2) |
 | B3 | share of communities drawing on both domains stays within seed variation | number of communities per fit with presence ≥ 0.5 in both domains (GLOSSARY "presence") | not "fewer than A0" under C7: fewer means permutation p < 0.05 **and** $\bar\Delta \le -0.2$ per fit (O4, revised 2026-12-04) |
 | B4 | held-out prediction stays within seed variation | $S$ (C2) | one-sided test at 5 %: $\bar\Delta - 1.833\,\mathrm{SE} > -\delta$, δ = 10 % of A0's gain (O2) |
@@ -360,3 +360,19 @@ decision). *Why*: the reason.
 | O7 | multiplicity across 3a–3d | (a) none (each comparison is its own decision); (b) Holm across the M1 comparisons | (a) | different questions with separate actions; within a comparison, criteria are combined as all-must-hold |
 | O8 | derived author membership (3a M4) | (a) mean weighted by the person's author×article tie values, unweighted mean reported; (b) the reverse | (a) (revised 2026-12-04) | approach 1 fits a person's membership to the same tie values (they fall with team size, P1), so the weighted mean isolates the representation difference from a weighting difference |
 | O9 | (revised 2026-12-04) bands for the per-entity comparison in 3a M3 | (a) visible ties in the relations both approaches share; (b) all of the entity's visible ties | (a) | an article's tie count differs between approaches (author ties vs co-authorship ties), so (b) would put the same article in different bands. The first version of O9 used the placed rule, replaced by the coverage rule (RL-345); the M2 article set is decided per comparison (RL-410) |
+
+**Decisions 2026-12-04 (owner).**
+- O1 DECIDED: (a), 10 % of the mean of both approaches' gains ("I approve the proposal").
+- O2: proposal as revised — non-inferiority decides B2 and B4 (one-sided test at 5 %, margin 10 % of A0's value); the
+  equivalence verdict is reported beside each (B3 now follows O4). Awaiting the owner.
+- O3 DECIDED: both readings of B1 reported (owner: "Isn't it more simple to have 2 arms one for a and one for b unless one
+  option is evidently more justified?"; neither is: (a) follows the convention of every other class, (b) the literal
+  "beyond seed variation"). Disagreement (a reliable rise below 10 %) is flagged to the owner.
+- O4 DECIDED: the revised proposal (count of two-domain communities, C7 rule) ("I approve your revised proposal"), and
+  failures of individual criteria are flagged ("failures of individual criteria should also be flagged").
+- O5 DECIDED: text check deferred.
+- O6 DECIDED: 0.2 ("I approve, if you envision no better alternatives"). The alternative considered (a minimum derived
+  from the K-4 counts' own noise) is a detection limit, not a size judgement; it is reported beside the verdict, as in D1.
+- O7 DECIDED: no correction across comparisons ("I approve your reccomendation").
+- O8 DECIDED: tie-weighted derived author membership ("a great revised proposal! I approve it").
+- O9 DECIDED: bands by the relations both approaches share ("I approve the corrected proposal").
