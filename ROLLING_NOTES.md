@@ -7,6 +7,27 @@
 > CORPUS_STATISTICS.
 
 
+## State (2026-12-04, ticket 107 M1 — stage 2 closed: K₁ = K₂ = 4, K 6 reserve; building the planted off-diagonal test)
+
+* **Decided (owner):** K₁ = K₂ = 4 for both approaches, K 6 reserve (RL-482); stage 3 also fits K 6 only if it runs in
+  parallel without extra wall time (check when the stage-3 jobs are built, report before submission).
+* **Readings done today:** membership margins (RL-480); closure soft main / hard beside (RL-481); crossing ties (a)
+  held-out by tie class and (b) residual weight per community pair (RL-483); (a) re-run with the decided AP within
+  tie-count classes and the degree-only reference (tie weights) (RL-484) — crossing ties between sharply placed entities
+  scored below the reference, within-community ties far above; no community pair loses links except author×article /
+  article×article. Owner's penalty idea (up-weight under-rebuilt crossing ties): raised, not decided; owner agreed the
+  readings were the better route. GLOSSARY E11 (degree-only rule / reference, AP within tie-count classes) added.
+* **In progress — planted off-diagonal test at K 4 (owner: "please start building the planted off-diagonal test at K4"):**
+  `fit/planted_offdiag.py` (worlds at the trial's full size, approach 2; truth "fitted" = real stage-2 K-4 fit, or
+  "synthetic" = code-check memberships; exact sparse Poisson sampler; links rho·sqrt(block_kk·block_ll) on pairs (0,1),
+  (2,3)); `run_fit` takes `job["world"]`; `fit/planted_offdiag_analysis.py` (readings); job list
+  `fit/slurm/jobs_planted_offdiag.jsonl` (280 = 140 per truth source); `fit/slurm/planted_offdiag.sh` (NOT submitted).
+  Two test fits (stage `planted_offdiag_test`, rho 0.3 child×article, production vs truth start) running on incline
+  for the cost measurement. Open for the owner: truth source(s), arms, article×journal density arm (one journal per
+  article, so density cannot change), λ_child for synthetic (0).
+* **Style rules re-stated by the owner today:** display maths as top-level blocks (no \qquad / \mid in lists); define
+  every symbol of every equation; use the decided measures; no elliptic "the rule"; numbered tables with captions.
+
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 
 Owner: "Each of these points may require large cognitive efforts from you. Therefore, you can register them to rolling

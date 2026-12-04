@@ -6382,3 +6382,24 @@ Reading: unchanged in direction from RL-483 — hidden ties between sharply plac
 lower scores from the model than from the degree-only reference, ties within communities much higher, overall above the
 reference; among crossing cells the model still separates tied from empty ones in child×article. AUC and AP disagree on
 the K 6 vs K 4 direction of the crossing deficit (AUC larger at K 6, AP smaller); no K trend is read from this.
+
+### RL-485 — 2026-12-04 — Planted off-diagonal test at K 4: built, two test fits (owner: "please start building the planted off-diagonal test at K4"); not submitted
+Code: `fit/planted_offdiag.py` (worlds, job list), `fit/run_fit.py` (job key `world`: a planted world replaces the data;
+`world.start == "truth"` starts from the planted values), `fit/planted_offdiag_analysis.py` (readings), `fit/slurm/
+planted_offdiag.sh` + `planted_offdiag_analysis.sh`, job list `fit/slurm/jobs_planted_offdiag.jsonl` (280).
+Changes from the design-doc proposal (2026-12-04), for the owner's decision: (1) worlds at the trial's full size (real
+K-4 fits take 7–10 min), so ties per entity, density, missing rows and hold-out draws are the trial's; (2) a second truth
+source "fitted" (memberships and diagonal cores of a real stage-2 approach-2 K-4 fit at r*, group = world seed − 1,
+lowest seed; real children, so λ_child at r* = 0.3 acts as in production) beside "synthetic" (code-check memberships,
+λ_child = 0); (3) link strength defined scale-free: expected block weight (k, l) = ρ × √(block (k, k) × block (l, l)),
+pairs (0, 1) and (2, 3), both directions; (4) article×journal sampled as one journal per observed article (binary, as
+J2), so its density arm cannot change it. Checks: exact sparse Poisson sampler (counts drawn per community block, rows and
+columns from the factor columns) reproduces the expected counts within Monte Carlo noise (max deviation 1.7 % of the
+largest cell over 4,000 draws; symmetric version 1.2 %); world tie counts match the trial's (child×article 175,580 vs
+175,086; article×article 2,162 vs 2,214); world build 9–31 s.
+Test fits (stage `planted_offdiag_test`, fitted truth, world seed 1, ρ 0.3 on child×article — planted share 0.230 of its
+expected tie weight — density × 1; incline, one thread): production start converged in 1,620 epochs, 392 s; truth start
+1,240 epochs, 306 s (≈ 30 CPU-hours for 280 fits). Plumbing reading only (one world, not evidence): child×article
+off-diagonal share of rebuilt weight 0.086 (production start; 0.046 on the planted pairs, 0.040 elsewhere) and 0.082
+(truth start, all on the planted pairs); off-diagonal share 0.000 in the four relations without a link; matched cosines
+to the planted communities 0.13–0.77 (production) and 0.75–0.82 (truth start).

@@ -85,12 +85,19 @@ def run_one(job, out_root):
     t0 = time.time()
     build = D.Build(job.get("build", D.BUILD))
     arm = job.get("arm") or {}
-    rds = D.fit_data(build, job["approach"], group=job["group"], journal_multiplier=arm.get("journal_multiplier", 1.0),
-                     semantic_split=arm.get("semantic_split"), drop=tuple(arm.get("drop", ())), use_journal=arm.get("use_journal", True),
-                     binary=bool(arm.get("binary", False)), log_damping=arm.get("log_damping"),
-                     mass_weights=bool(arm.get("mass_weights", False)), semantic_pull=arm.get("semantic_pull"),
-                     child_child=arm.get("child_child"),
-                     journal_form=arm.get("journal_form"), journal_mass=arm.get("journal_mass", "restore"))
+    world = None
+    if job.get("world"):             # planted off-diagonal test (2026-12-04, RL-485): a planted world replaces the data
+        from .planted_offdiag import make_world
+        rds, Ut_w, Zt_w, world = make_world(job["world"], build)
+        json.dump(world, open(os.path.join(d, "world.json"), "w"), indent=1)
+        np.savez_compressed(os.path.join(d, "truth_Z.npz"), **{r: z for r, z in Zt_w.items()})
+    else:
+      rds = D.fit_data(build, job["approach"], group=job["group"], journal_multiplier=arm.get("journal_multiplier", 1.0),
+                       semantic_split=arm.get("semantic_split"), drop=tuple(arm.get("drop", ())), use_journal=arm.get("use_journal", True),
+                       binary=bool(arm.get("binary", False)), log_damping=arm.get("log_damping"),
+                       mass_weights=bool(arm.get("mass_weights", False)), semantic_pull=arm.get("semantic_pull"),
+                       child_child=arm.get("child_child"),
+                       journal_form=arm.get("journal_form"), journal_mass=arm.get("journal_mass", "restore"))
     swap = None
     if arm.get("swap_p"):            # bare graded cross-domain swap (owner 2026-11-16); swap seed = fit seed, so p values nest
         from .worlds import graded_swap
@@ -117,6 +124,8 @@ def run_one(job, out_root):
             from .init import offdiagonal_start
             init_Z = offdiagonal_start(rds, init_U, init_Z, float(job["offdiag_level"]), semantic=bool(job.get("offdiag_semantic")),
                                        skip=tuple(job.get("random_links", ())))
+    if world is not None and job["world"].get("start") == "truth":   # truth-started arm: the planted values as the start
+        init_U, init_Z = Ut_w, Zt_w
     if arm.get("damping_start") == "matched":        # equivalence test (2026-11-18): start of the "weight" arm × q on damped cores
         assert arm.get("log_damping") == "data" and init_Z is not None, "matched start: data arm with an explicit start"
         init_Z = {r: (z * next(rd for rd in rds if rd.name == r).damping["q"]

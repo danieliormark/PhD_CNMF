@@ -3163,3 +3163,11 @@ average percision"; "'degree only' is used frequently enough to earn a place in 
 the degree-only rule (tie counts) instead of the decided AP within tie-count classes and the degree-only reference (tie
 weights); re-run RL-484, same direction of result (crossing-tie deficit −0.015 to −0.030 AP in the semantic relations,
 within-community surplus +0.09 to +0.13). E11 defines both degree-only quantities and the held-out AP.]*
+
+*[2026-12-04, **planted off-diagonal test at K 4 — built, not submitted** (owner: "please start building the planted
+off-diagonal test at K4"). RL-485. Implemented as proposed with four changes put to the owner: full trial-size worlds
+instead of small ones; truth source "fitted" (a real K-4 fit; production λ_child) beside "synthetic" (code-check
+memberships; λ_child 0); scale-free link strength (block weight ρ × geometric mean of the two within-community blocks);
+article×journal as one journal per article (its density arm is void — alternative: article×affiliation as the social
+link relation). Test fits: 5–6.5 min each. Open for the owner: truth source(s), social link relation, arms; then
+submission by the owner.]*
