@@ -6324,3 +6324,36 @@ Owner: "you can record selecting K=4 as the main value to proceed and 6 as the r
 while K 6 does in both approaches). Stage 3 comparisons and the planted off-diagonal test (K_true) at K 4. Owner's question
 on a penalty for under-rebuilt crossing ties between sharply placed entities recorded as raised, not decided, with the
 assistant's assessment and proposed cheap readings (held-out existence by tie class; residual between-community weight).
+
+### RL-483 — 2026-12-04 — Crossing ties between sharply placed entities: (a) held-out existence by tie class, (b) residual weight per community pair (owner: "Please run a and b"); saved fits only
+`fit/stage2_crossing_ties.py` → `fit/results/stage2/crossing_ties.{json,log}` (4 min, 10 workers); approach 1 / 2 × K 4 / 6,
+10 groups × 5 seeds, aligned numbering, weighted memberships (squared size). Validation: overall held-out AUC (model and
+degree-only rule) identical to `measures.heldout_two_part`; between-community shares (soft and hard) identical to
+`stage2_closure` (6 digits, one fit, all relations). Provisional figure (not committed):
+`fit/results/stage0/provisional_plots/stage2_crossing_ties_heldout.png`.
+* (a) Hidden cells classed by their ends' memberships (fitted on visible ties): both sharp (margin ≥ 0.2) and crossing /
+  both sharp and within / an end near a tie. AUC of the class's hidden ties against all hidden empty cells, model minus
+  degree-only rule (visible tie counts), mean ± SE over groups (seed SD): sharp crossing (20 % of hidden ties in the
+  semantic relations, 24–40 % in the affiliation relations) child×article −0.054 ± 0.001 (K 4) / −0.065 (K 6) approach 1,
+  −0.052 / −0.064 approach 2 (model 0.88–0.90 vs rule 0.95; seed SD 0.003–0.004); parent×child −0.043 / −0.027;
+  author×affiliation −0.207 / −0.158; article×affiliation −0.209 / −0.183. Sharp within: child×article +0.040 to +0.050,
+  parent×child +0.076 to +0.094, affiliation +0.12 to +0.18. An end near a tie: −0.002 to +0.009 (semantic), +0.01 to
+  +0.02 (author×affiliation), −0.05 to −0.06 (article×affiliation). Within the class (crossing ties vs crossing empty
+  cells): child×article −0.004 to −0.012, parent×child +0.019 to +0.025, affiliation −0.02 to −0.08. Overall AUC model /
+  rule: child×article 0.964 / 0.966 (K 4), 0.958 (K 6); parent×child 0.949–0.952 / 0.935; author×affiliation 0.84–0.85 /
+  0.82; article×affiliation 0.74 / 0.80. Soft classes (co-membership < 0.2 / 0.2–0.5 / ≥ 0.5) give the same pattern.
+* (b) K × K data and reconstruction shares of tie weight per community pair (soft main, hard beside); per fit, label-free:
+  soft pair rebuild ratios (reconstruction share ÷ data share) off the diagonal 0.92–1.04 (child×article K 4; 0.87–1.10 at
+  K 6), 0.95–1.15 parent×child, 0.89–1.11 article×journal, 0.81–1.56 affiliation relations; share of the data's
+  between-community weight in pairs rebuilt below 0.8: 0.00 in every semantic relation and article×journal, ≤ 0.014
+  affiliation, author×article 0.40 (K 4) / 0.24 (K 6), article×article 0.14 / 0.30. Hard: below-0.8 share ≤ 0.07 except
+  author×article 0.33–0.52, article×article 0.33–0.55. Matched across fits (Hungarian on article membership columns) the
+  mean pair matrices agree (matched cosine 0.76 at K 4, 0.66 at K 6 — the averaged matrices are blurred by imperfect matching;
+  the label-free readings do not depend on it).
+Reading: the model ranks hidden crossing ties between sharply placed entities lower than the degree-only rule does
+(a real, class-specific cost: AUC −0.03 to −0.07 semantic, −0.16 to −0.21 affiliation) and within-community ties higher by
+more; net held-out ranking is unchanged (semantic) or mixed (affiliation). Across community pairs nothing is lost in the
+semantic relations, article×journal and the affiliation relations (every pair rebuilt within about ±10–15 %): the deficit
+is a relocation of crossing weight from sharply placed pairs to entities with mixed membership within the same community
+pairs, not missing links between communities. Exceptions: author×article and article×article, where some community pairs
+are under-rebuilt (< 0.8) and others over-rebuilt (up to 1.4–2.7).

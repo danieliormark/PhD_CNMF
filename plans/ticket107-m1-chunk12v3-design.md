@@ -3144,3 +3144,16 @@ communities (data minus reconstruction) — which community pairs are linked mor
 planted off-diagonal test (above). A term only if (a) shows a cost and the planted test shows hidden links; then as a test
 arm (frozen weights, judged by held-out existence over all ties and stability, closure ratio reported, not targeted).
 RL-482.]*
+
+*[2026-12-04, **readings (a) and (b) on crossing ties run** (owner: "I agree that my proposal could have been
+ill-contemplated and an alternative test is a better option. Please run a and b"). RL-483: hidden crossing ties between
+sharply placed entities are ranked below the degree-only rule (AUC −0.03 to −0.07 semantic, −0.16 to −0.21 affiliation),
+within-community ties above it by more; per community pair, no pair loses tie weight in the semantic relations,
+article×journal or the affiliation relations (soft pair rebuild ratios about 0.8–1.15 or above, none below 0.8 beyond 1.4 %
+of between weight); author×article and article×article redistribute weight across pairs. The penalty question stays
+raised, not decided; the planted off-diagonal test remains the next evidence.]*
+
+*[2026-12-04, **stage 3 also fits K 6 — owner's condition** (owner: "if extra fits can be run in parralel and are not
+expected to take extra time, its fine to run K6 as well"). K 6 is added to stage 3 if, when the stage-3 jobs are built,
+the K-6 fits run in the same submission without lengthening its expected wall time (to be checked against the cluster
+limits and K-6 fit times and reported to the owner before submission); otherwise K 6 stays the reserve only.]*
