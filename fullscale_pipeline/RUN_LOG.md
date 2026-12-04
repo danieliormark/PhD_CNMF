@@ -6286,3 +6286,34 @@ Reading: near ties raise an article's chance of changing main community between 
 changes are of articles that are sharp within each seed — the communities' boundaries differ between seeds (consistent
 with RL-470). Within one fit, the within / crossing class of 13–61 % of tie weight (by relation) is decided by an
 argmax on a near tie (margin < 0.2).
+
+### RL-481 — 2026-12-04 — Closure readings at the stage-2 candidate K, soft (main) and hard (beside) — option (b1)
+Owner: "run b1 with the soft version as main and hard beside". `fit/stage2_closure.py` → `fit/results/stage2/
+stage2_closure.{json,log}` (stage-2 cells approach 1 K 4/5/6, approach 2 K 4/5/6/9; 10 groups × 5 seeds, 350 fits; aligned
+numbering; weighted memberships, squared size; 6.5 min, incline, 10 workers). Definitions GLOSSARY E10: soft ratio =
+reconstructed ÷ observed between share with every tie (cell) weighted by 1 − co-membership; hard ratio = the same with
+main communities (= `fit/closure_check.py`), also split by margin band (both ends margin ≥ 0.2 vs an end < 0.2); standing
+readings: off-diagonal share, co-membership on crossing / within ties. Validation: hard ratio identical to
+`closure_check.one` (6 digits, 10 relation-fits); soft reconstructed share identical to a dense brute-force computation
+(8 digits, 4 relation-fits). Mean ± SE over groups; seed SD = mean within-group SD. Provisional figure (not committed):
+`fit/results/stage0/provisional_plots/stage2_closure_ratio.png`.
+* Off-diagonal share of reconstructed tie weight 0.000 in every relation and cell (cores diagonal at stage 2).
+* Soft ratio (K 4 → K 6; SE ≤ 0.008, seed SD ≤ 0.013 except article×article 0.034–0.044): child×article 0.993 → 0.978
+  (approach 1), 0.995 → 0.988 (approach 2); article×journal 0.987 / 0.997–0.999; parent×child 1.053 → 1.038 / 1.049 →
+  1.036; author×article 1.035 → 1.062; author×affiliation 1.074 → 1.094; article×affiliation 1.046 → 1.034; article×article
+  1.060 → 0.992 (K 6 − K 4 −0.068 ± 0.009, ≈ 2 seed SD). K 9: all 0.99–1.03.
+* Hard ratio (K 4 → K 6): child×article 0.956 → 0.922 / 0.960 → 0.936; article×journal 0.94 / 0.96–0.97; parent×child
+  1.14 → 1.10 / 1.12 → 1.08; author×article 1.00 → 1.12; author×affiliation 1.17; article×affiliation 1.06–1.07;
+  article×article 0.976 → 0.864 (seed SD 0.06).
+* Hard, by margin band: ties with both ends sharp (41–87 % of tie weight) — child×article 0.87 → 0.78 (approach 1),
+  0.89 → 0.81 (approach 2); article×journal 0.83–0.91; article×article 0.92 → 0.81; parent×child 1.13–1.27; social
+  affiliation 1.10–1.18. Ties with an end near a tie: 0.95–1.09 (child×article 1.01).
+* Approach 2 − approach 1 (shared relations, soft): ≤ 0.012 in size.
+Reading: under the soft reading the model rebuilds as much tie weight between communities as the data have, within
+±10 % in every relation at every candidate K (largest: author×affiliation +9 %, less closed than the data; known
+single-affiliation effect, RL-322); no relation is over-closed by more than 2.2 %. The hard reading is further from 1 in
+both directions and more variable. The split by margin shows where crossing weight is rebuilt: ties between two sharply
+placed entities in different main communities are under-rebuilt (78–91 % in child×article, article×journal,
+article×article, falling with K), ties at near-tie entities at ≈ 1 — the mixed-membership mechanism of RL-275/277 (the
+margin is the model's own, so this split describes the mechanism, not an independent defect). K 6 vs K 4: changes ≤ 0.03
+in size except article×article (soft −0.07, from slightly less closed than the data to balanced).

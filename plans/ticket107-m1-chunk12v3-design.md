@@ -3104,3 +3104,9 @@ membership 1.0; margin < 0.2 for 6–11 %), child hyperedges and journals less s
 tie weight has an end with margin < 0.2. Most main-community changes between seeds are of articles sharp in each seed.
 Assistant's proposal (not decided): a soft closure ratio (co-membership-weighted, no argmax) as the main form of (b1),
 the argmax form beside it for comparability with earlier stages.]*
+
+*[2026-12-04, **option (b1) run — closure readings at the candidate K, soft form main, hard beside** (owner: "run b1 with
+the soft version as main and hard beside"). RL-481: off-diagonal share 0 everywhere; soft closure ratios 0.98–1.09 in every
+relation and candidate cell (no over-closure beyond 2 %); the hard form departs more (0.86–1.20) and the margin split
+locates the under-rebuilt crossing weight on ties between sharply placed entities (mixed-membership mechanism). K 6 vs
+K 4 changes ≤ 0.03 except article×article (soft −0.07). No decision taken.]*
