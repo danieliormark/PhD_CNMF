@@ -3171,3 +3171,9 @@ memberships; λ_child 0); scale-free link strength (block weight ρ × geometric
 article×journal as one journal per article (its density arm is void — alternative: article×affiliation as the social
 link relation). Test fits: 5–6.5 min each. Open for the owner: truth source(s), social link relation, arms; then
 submission by the owner.]*
+
+*[2026-12-04, **planted off-diagonal test — arms DECIDED, link carriers extended** (owner: "I approve other arms you
+proposed but you can extent them"; "Given the testing is cheap, I'd experimented with different options in terms of
+which relations can carry the link"): ρ 0 / 0.1 / 0.3 / 0.6; the link in one relation at a time, each of the five
+approach-2 relations; density × 1 / × 4 (void for article×journal, one journal per article); production / truth start;
+5 world seeds. Open: truth source (fitted, synthetic or both; explanation given 2026-12-04). RL-486.]*

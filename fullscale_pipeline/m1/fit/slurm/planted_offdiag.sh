@@ -2,13 +2,13 @@
 # Planted off-diagonal test at K 4 (ticket 107; owner 2026-12-04: "please start building the planted off-diagonal test at
 # K4"; design doc 2026-12-04, RL-485). Approach 2, K_true = 4, the trial's sizes, missing rows and hold-out rules; worlds
 # from fit/planted_offdiag.py (planted truth "fitted" = a real stage-2 K-4 fit, "synthetic" = code-check-type memberships);
-# links planted at rho 0 / 0.1 / 0.3 / 0.6 in article×journal or child×article; density × 1 / × 4; production start (S3
+# links planted at rho 0 / 0.1 / 0.3 / 0.6 in one relation at a time (each of the five approach-2 relations, RL-486); density × 1 / × 4; production start (S3
 # at 10 %) vs planted-truth start; 5 world seeds. Fit settings = the approach-2 K-4 stage-2 fits at r* (KL, fraction 0.03,
 # float32, warm-up 300, 8,000-epoch ceiling; lambda_child at r* = 0.3 for "fitted", 0 for "synthetic").
-# 280 fits (140 per truth source); ≈ 10 min each (stage-2 K-4 fits: median 7 min). Chain:
-#   1. fits: 35 array tasks × 8 fits (one thread each);
+# 640 fits (320 per truth source); 5–6.5 min each in the test fits (RL-485), ≈ 65 CPU-hours. Chain:
+#   1. fits: 80 array tasks × 8 fits (one thread each);
 #   2. readings: fit/planted_offdiag_analysis.py -> fit/results/planted_offdiag/readings.json
-# Re-submitting skips finished fits. Only after the owner's decision on the arms. From a CSF3 login node:
+# Re-submitting skips finished fits. Only after the owner's decision on the truth source(s). From a CSF3 login node:
 #   bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh
 set -euo pipefail
 cd /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm

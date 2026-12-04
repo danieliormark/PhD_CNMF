@@ -6403,3 +6403,16 @@ expected tie weight — density × 1; incline, one thread): production start con
 off-diagonal share of rebuilt weight 0.086 (production start; 0.046 on the planted pairs, 0.040 elsewhere) and 0.082
 (truth start, all on the planted pairs); off-diagonal share 0.000 in the four relations without a link; matched cosines
 to the planted communities 0.13–0.77 (production) and 0.75–0.82 (truth start).
+
+### RL-486 — 2026-12-04 — Planted off-diagonal test: arms approved, link carriers extended to all five relations (no fits)
+Owner: "Given the testing is cheap, I'd experimented with different options in terms of which relations can carry the
+link"; "I approve other arms you proposed but you can extent them". Job list regenerated: link in one relation at a
+time — parent×child, child×article, article×affiliation, article×article, article×journal — at ρ 0.1 / 0.3 / 0.6, plus
+ρ = 0; density × 1 / × 4; production / truth start; world seeds 1–5: 320 fits per truth source, 640 for both (≈ 65
+CPU-hours at the test fits' 5–6.5 min). World builds checked for every carrier and both truth sources (world seed 1):
+planted share of the carrier's expected tie weight 0.086–0.091 / 0.220–0.231 / 0.361–0.375 at ρ 0.1 / 0.3 / 0.6; tie
+counts within 0.3 % of the trial's. Truth-source comparison (world seed 1, weighted memberships of the planted truth,
+entities with a visible tie): fitted — share with margin < 0.2: parents 0.06, children 0.24, articles 0.07,
+organisations 0.14, journals 0.27; largest community 0.27–0.38 of a facet's membership mass, smallest 0.15–0.23;
+within-community block shares unequal (article×article 0.13–0.40); synthetic — margin < 0.2: 0.06–0.09 in every facet,
+communities 0.24–0.26, blocks 0.24–0.26. Truth source(s) await the owner.

@@ -241,9 +241,11 @@ LAMBDA_CHILD = {"lambda_child": 646.1258693767483, "w_form": "contrast"}
 
 
 def jobs(stage="planted_offdiag", truths=("fitted", "synthetic"), rhos=(0.0, 0.1, 0.3, 0.6),
-         link_relations=("article_journal", "child_article"), densities=(1.0, 4.0), starts=("production", "truth"),
+         link_relations=("parent_child", "child_article", "article_affiliation", "article_article", "article_journal"),
+         densities=(1.0, 4.0), starts=("production", "truth"),
          world_seeds=(1, 2, 3, 4, 5)):
-    """The proposed arms (design doc 2026-12-04, RL-485); rho = 0 is one world per seed (no link relation)."""
+    """Arms approved by the owner 2026-12-04 (RL-486), every approach-2 relation as link carrier (owner: "experiment with
+    different options in terms of which relations can carry the link"); rho = 0 is one world per seed (no link relation)."""
     out = []
     for tr in truths:
         for ws in world_seeds:
