@@ -12,7 +12,7 @@
 #   (5) final data loss (training), convergence, epochs, seconds;
 #   (6) held-out existence (AP within tie-count classes) of the link relation and its degree-only reference (tie weights),
 #       from measures.json.
-# Summary per cell (truth, link relation, rho, density, start): mean ± SE over world seeds; paired differences against
+# Summary per cell (truth — "fitted_lambda0" for the bridging arm, RL-488 — link relation, rho, density, start): mean ± SE over world seeds; paired differences against
 # rho = 0 of the same world seed, density and start; truth start − production start per world.
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.planted_offdiag_analysis --stage planted_offdiag --out fit/results/planted_offdiag/readings.json --workers 10
 import os
@@ -86,7 +86,8 @@ def _ms(v):
 
 
 def summarise(rows):
-    key = lambda w: (w["truth"], w["link_relation"], w["rho"], w["density"], w["start"])
+    key = lambda w: (w["truth"] + ("_lambda0" if w.get("lambda_child") == 0 else ""),   # bridging arm (RL-488) apart
+                     w["link_relation"], w["rho"], w["density"], w["start"])
     by = {}
     for r in rows:
         by.setdefault(key(r["world"]), {})[r["world"]["world_seed"]] = r

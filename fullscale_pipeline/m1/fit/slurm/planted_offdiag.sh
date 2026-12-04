@@ -5,8 +5,9 @@
 # links planted at rho 0 / 0.1 / 0.3 / 0.6 in one relation at a time (each of the five approach-2 relations, RL-486); density × 1 / × 4; production start (S3
 # at 10 %) vs planted-truth start; 5 world seeds. Fit settings = the approach-2 K-4 stage-2 fits at r* (KL, fraction 0.03,
 # float32, warm-up 300, 8,000-epoch ceiling; lambda_child at r* = 0.3 for "fitted", 0 for "synthetic").
-# 640 fits (320 per truth source); 5–6.5 min each in the test fits (RL-485), ≈ 65 CPU-hours. Chain:
-#   1. fits: 80 array tasks × 8 fits (one thread each);
+# 720 fits (320 per truth source + 80 bridging: fitted truth with lambda_child = 0, production start, density × 1, RL-488);
+# 5–6.5 min each in the test fits (RL-485), ≈ 73 CPU-hours. Chain:
+#   1. fits: 90 array tasks × 8 fits (one thread each);
 #   2. readings: fit/planted_offdiag_analysis.py -> fit/results/planted_offdiag/readings.json
 # Re-submitting skips finished fits. Only after the owner's decision on the truth source(s). From a CSF3 login node:
 #   bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh

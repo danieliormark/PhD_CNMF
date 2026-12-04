@@ -6426,3 +6426,14 @@ the carrier relation's core. Fit cores are full K×K, free above the 1e-7 clamp,
 start: off-diagonal 0.1 × √(d_k d_l) (production) or the planted values (truth start). Comparability caveat: fitted vs
 synthetic differ also in λ_child (646.13 vs 0). Proposed bridging arm (fitted truth, λ_child = 0, production start,
 density × 1, 80 fits) awaits the owner. Ready for submission by the owner: `bash fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh`.
+
+### RL-488 — 2026-12-04 — Planted off-diagonal test: bridging arm added (no fits)
+Owner: "please add the bridging arm as well". `fit/planted_offdiag.py` `jobs(bridge=True)`: 80 jobs, fitted truth with
+λ_child = 0 (terms {}, arm r 0), production start, density × 1, ρ 0 / 0.1 / 0.3 / 0.6 × five carriers, world seeds 1–5;
+world spec carries "lambda_child": 0 (new job IDs; `make_world` ignores the key). Job list regenerated: 720 lines, the
+first 640 byte-identical to the previous list (so job IDs of the other arms are unchanged). Checks: a bridge world
+(parent×child, ρ 0.1, seed 1) has the same tie counts per relation as its fitted-truth counterpart; `build_terms` gives no
+term for the bridge and the λ_child term for the fitted arm. Readings label the arm "fitted_lambda0"
+(`planted_offdiag_analysis.summarise`). Also: readings job now creates its output folder before `tee` (would have failed
+after the fits). Submission (owner): `bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh`,
+720 fits in 90 tasks, ≈ 73 CPU-hours.

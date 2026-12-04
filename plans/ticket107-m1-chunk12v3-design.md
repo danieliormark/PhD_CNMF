@@ -3188,3 +3188,9 @@ off-diagonal cells started at 0.1 × √(d_k d_l) in every relation (production 
 start). Comparability caveat: the two truth sources differ in the truth AND in λ_child (production value vs 0), so a
 difference between them cannot be attributed to the truth alone. Proposed, not decided: a bridging arm, fitted truth
 with λ_child = 0 (production start, density × 1, 5 world seeds × 16 worlds = 80 fits, ≈ 8 CPU-hours). RL-487.]*
+
+*[2026-12-04, **planted off-diagonal test — bridging arm ADDED** (owner: "please add the bridging arm as well"): fitted
+truth fitted with λ_child = 0 (terms {}, r 0, as the synthetic arm), production start, density × 1, ρ 0 / 0.1 / 0.3 / 0.6
+× the five carriers, 5 world seeds: 80 fits; the worlds are identical to the fitted-truth worlds (same seeds; checked).
+Reading: fitted-λ0 vs synthetic = effect of the truth; fitted-λ0 vs fitted = effect of the regulariser. Total 720 fits.
+Summary label "fitted_lambda0". RL-488.]*

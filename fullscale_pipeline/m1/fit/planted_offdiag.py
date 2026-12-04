@@ -243,7 +243,7 @@ LAMBDA_CHILD = {"lambda_child": 646.1258693767483, "w_form": "contrast"}
 def jobs(stage="planted_offdiag", truths=("fitted", "synthetic"), rhos=(0.0, 0.1, 0.3, 0.6),
          link_relations=("parent_child", "child_article", "article_affiliation", "article_article", "article_journal"),
          densities=(1.0, 4.0), starts=("production", "truth"),
-         world_seeds=(1, 2, 3, 4, 5)):
+         world_seeds=(1, 2, 3, 4, 5), bridge=True):
     """Arms approved by the owner 2026-12-04 (RL-486), every approach-2 relation as link carrier (owner: "experiment with
     different options in terms of which relations can carry the link"); rho = 0 is one world per seed (no link relation)."""
     out = []
@@ -260,6 +260,15 @@ def jobs(stage="planted_offdiag", truths=("fitted", "synthetic"), rhos=(0.0, 0.1
                             if tr == "synthetic":
                                 j["arm"] = dict(j["arm"], r=0.0)
                             out.append(j)
+    if bridge:                                     # bridging arm (owner 2026-12-04, RL-488): fitted truth fitted with
+        for ws in world_seeds:                     # lambda_child = 0 (as synthetic), production start, density x 1, so
+            for rho in rhos:                       # fitted vs synthetic can be split into truth and regulariser effects
+                for lr in (link_relations if rho > 0 else ("none",)):
+                    j = dict(BASE_JOB, seed=ws, stage=stage, terms={},
+                             world={"truth": "fitted", "world_seed": ws, "link_relation": lr, "rho": rho,
+                                    "density": 1.0, "K": 4, "start": "production", "lambda_child": 0.0})
+                    j["arm"] = dict(j["arm"], r=0.0)
+                    out.append(j)
     return out
 
 
@@ -267,7 +276,7 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--truths", default="fitted,synthetic")
     a = ap.parse_args()
-    js = jobs(truths=tuple(a.truths.split(",")))
+    js = jobs(truths=tuple(a.truths.split(",")), bridge="fitted" in a.truths)
     with open(a.out, "w") as fh:
         for j in js:
             fh.write(json.dumps(j, sort_keys=True) + "\n")
