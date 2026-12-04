@@ -3177,3 +3177,14 @@ proposed but you can extent them"; "Given the testing is cheap, I'd experimented
 which relations can carry the link"): ρ 0 / 0.1 / 0.3 / 0.6; the link in one relation at a time, each of the five
 approach-2 relations; density × 1 / × 4 (void for article×journal, one journal per article); production / truth start;
 5 world seeds. Open: truth source (fitted, synthetic or both; explanation given 2026-12-04). RL-486.]*
+
+*[2026-12-04, **planted off-diagonal test — truth source DECIDED: both** (owner: "I think we can work with both
+syntetic and fitted ground truth and compare results if they are comparable"): 640 fits (320 per truth source), job list
+unchanged. Correction to the 2026-12-04 explanation: the world's expected cell value is
+E[x_ij] = s_r Σ_k Σ_l U^a_ik Z^r_kl U^b_jl, with the full K×K core; the planted links are the off-diagonal cells
+(0, 1), (1, 0), (2, 3), (3, 2) of the carrier relation; the diagonal-only form shown in that explanation is the ρ = 0
+world. The fit's core matrices are full K×K and free (clamped at 1e-7 only; no off-diagonal penalty in these jobs), with
+off-diagonal cells started at 0.1 × √(d_k d_l) in every relation (production start) or at the planted values (truth
+start). Comparability caveat: the two truth sources differ in the truth AND in λ_child (production value vs 0), so a
+difference between them cannot be attributed to the truth alone. Proposed, not decided: a bridging arm, fitted truth
+with λ_child = 0 (production start, density × 1, 5 world seeds × 16 worlds = 80 fits, ≈ 8 CPU-hours). RL-487.]*

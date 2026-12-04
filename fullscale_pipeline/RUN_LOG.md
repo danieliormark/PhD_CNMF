@@ -6416,3 +6416,13 @@ entities with a visible tie): fitted — share with margin < 0.2: parents 0.06, 
 organisations 0.14, journals 0.27; largest community 0.27–0.38 of a facet's membership mass, smallest 0.15–0.23;
 within-community block shares unequal (article×article 0.13–0.40); synthetic — margin < 0.2: 0.06–0.09 in every facet,
 communities 0.24–0.26, blocks 0.24–0.26. Truth source(s) await the owner.
+
+### RL-487 — 2026-12-04 — Planted off-diagonal test: both truth sources (no fits)
+Owner: "I think we can work with both syntetic and fitted ground truth and compare results if they are comparable".
+Job list `fit/slurm/jobs_planted_offdiag.jsonl` unchanged (640 = 320 fitted + 320 synthetic). Correction to the
+explanation given to the owner: the expected cell value of a world is s_r Σ_k Σ_l U^a_ik Z^r_kl U^b_jl (full core; the
+code — `plant_links`, `sample_counts` — always used the full core); planted links are cells (0,1), (1,0), (2,3), (3,2) of
+the carrier relation's core. Fit cores are full K×K, free above the 1e-7 clamp, no off-diagonal penalty in these jobs;
+start: off-diagonal 0.1 × √(d_k d_l) (production) or the planted values (truth start). Comparability caveat: fitted vs
+synthetic differ also in λ_child (646.13 vs 0). Proposed bridging arm (fitted truth, λ_child = 0, production start,
+density × 1, 80 fits) awaits the owner. Ready for submission by the owner: `bash fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh`.
