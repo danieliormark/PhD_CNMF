@@ -648,6 +648,35 @@ k_i k_j / 2m term; the all-pairs mean). A null distribution gives the *range* of
 structure (scores of randomised networks, refitted). Judging whether a modularity value shows structure needs the second;
 random graphs reach high maximised modularity (Guimerà, Sales-Pardo & Amaral 2004, Phys. Rev. E 70, 025101).
 
+### E10. What does the closure analysis ask, and how do its hard and soft forms differ?
+
+*Written 2026-12-04 (owner: "explain the closure analysis and soft and hard version ideas in the light my little
+knowledge of argmax"); concepts only. The soft form is a proposal (RL-480 entry of the design doc), not decided.*
+**Main community (argmax).** argmax returns the *position* of the largest value, not the value: for memberships
+p_i = (0.2, 0.5, 0.3), max = 0.5 and argmax = community 2. In machine learning a classifier's softmax gives class
+probabilities and argmax turns them into one predicted label; here it turns a soft membership into one label, the entity's
+main community. It discards the rest of the vector: (0.51, 0.49) and (1, 0) both give community 1.
+**Question.** Ties in the data run both inside and between communities. Under diagonal core matrices a tie between
+communities can be rebuilt only through the mixed memberships of its two ends. If the model rebuilds less weight between
+communities than the data have, it presents the communities as more closed (more separated) than the evidence — e.g.
+two groups that do share authors would look as if they did not. The overall loss can be good while this minority of
+ties is systematically under-rebuilt; the closure ratio targets that failure.
+**Hard form.** Every entity gets its main community; a tie is "crossing" if its ends' main communities differ. Data
+between share = observed crossing weight ÷ all observed weight; reconstructed between share = the same over the
+reconstruction (all cells the loss sees); ratio = reconstructed ÷ data (1 = as much boundary-crossing as the data; < 1 =
+over-closure). Weakness: a near tie flips a tie's class between 0 and 1 — a tiny membership change can move the ratio
+a lot.
+**Soft form.** No labels. For a tie (i, j), C_ij = Σ_k p_ik q_jk is the chance that both ends land in the same community
+if each draws one community from its own membership; 1 − C_ij is the tie's crossing amount (between 0 and 1). Data and
+reconstructed between shares weight every tie (cell) by 1 − C_ij; ratio as above. Same C on both sides, so the ratio asks
+whether reconstructed weight sits on the same kinds of pairs as observed weight. Convention to keep in mind: two
+identically spread ends, (0.5, 0.5) and (0.5, 0.5), count as half crossing (C = 0.5).
+**Worked example** (one relation, two communities, four ties of observed weight 1; reconstruction restricted to the
+four tie cells for simplicity: 1.4, 0.4, 0.8, 1.4). Memberships a1 (0.9, 0.1), a2 (1, 0), b1 (0.1, 0.9), m (0.6, 0.4);
+ties a1–a2, a1–b1, m–b1, m–a2. Hard: crossing = a1–b1 and m–b1; data 2/4 = 0.5; reconstruction (0.4 + 0.8)/4 = 0.3;
+ratio 0.60. Soft: C = 0.90, 0.18, 0.42, 0.60; data share 0.475, reconstruction 0.373, ratio 0.79. Move m to (0.45, 0.55)
+(reconstruction held fixed): hard ratio 0.60 → 0.90 (m–b1 becomes within, m–a2 crossing); soft 0.79 → 0.83.
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community
