@@ -6317,3 +6317,10 @@ placed entities in different main communities are under-rebuilt (78–91 % in ch
 article×article, falling with K), ties at near-tie entities at ≈ 1 — the mixed-membership mechanism of RL-275/277 (the
 margin is the model's own, so this split describes the mechanism, not an independent defect). K 6 vs K 4: changes ≤ 0.03
 in size except article×article (soft −0.07, from slightly less closed than the data to balanced).
+
+### RL-482 — 2026-12-04 — K₁ = K₂ = 4 recorded, K 6 reserve (owner decision; no fits)
+Owner: "you can record selecting K=4 as the main value to proceed and 6 as the reserve value" → design doc entry 2026-12-04
+(both approaches; basis RL-464, 466, 469, 470, 478, 481; K 5 not the reserve because it adds nothing detectable beyond K 4,
+while K 6 does in both approaches). Stage 3 comparisons and the planted off-diagonal test (K_true) at K 4. Owner's question
+on a penalty for under-rebuilt crossing ties between sharply placed entities recorded as raised, not decided, with the
+assistant's assessment and proposed cheap readings (held-out existence by tie class; residual between-community weight).

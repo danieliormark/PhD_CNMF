@@ -3110,3 +3110,37 @@ the soft version as main and hard beside"). RL-481: off-diagonal share 0 everywh
 relation and candidate cell (no over-closure beyond 2 %); the hard form departs more (0.86–1.20) and the margin split
 locates the under-rebuilt crossing weight on ties between sharply placed entities (mixed-membership mechanism). K 6 vs
 K 4 changes ≤ 0.03 except article×article (soft −0.07). No decision taken.]*
+
+*[2026-12-04, **K₁ = K₂ = 4 DECIDED; K 6 the reserve value** (owner: "you can record selecting K=4 as the main value to
+proceed and 6 as the reserve value"). The owner's words name no approach; recorded for both approaches (the assistant's
+recommendation was K 4 for both), to be corrected by the owner if meant otherwise. Basis, under the owner's parsimony rule
+(2026-12-01: fewer communities "if it is not worse"): K 4 is in the band in both approaches with no veto failing (RL-464);
+K 5 and K 6 gain no held-out semantic existence beyond noise (+2.0 ± 1.1–1.5 and +1.9–2.4 ± 1.2–1.3 ×10⁻³, RL-469 ii);
+closure readings give no reason to reject K 4 or K 6 (RL-481). Why K 6, not K 5, as the reserve: K 5 adds nothing
+detectable beyond K 4 — no abstract-check excess in any plain reading (|excess| ≤ 0.8 SE, RL-466) and its lower nesting into
+K 4 is its own seed noise (noise-matched check +0.000 ± 0.010 / −0.011 ± 0.007, RL-470); K 6 adds something K 4 lacks —
+approach 1 a consistent alternative cut (+0.037 ± 0.008, 4.6 SE, RL-470), approach 2 a focal-text abstract excess (+10.8
+×10⁻³, 4.8 SE; 6.4 SE under summed size, RL-466/478). Against K 5: approach 1 idea coherence is slightly higher at K 5
+(0.0327 vs 0.0313, RL-468), not supported by the abstract check. "Reserve" read as the value used if K 4 proves unusable in
+a later stage; whether stage 3 also fits and reports K 6 as a second resolution is not decided. Consequences: stage 3
+comparisons at K 4; the planted off-diagonal test's K_true = 4; re-checks "at the final K₁, K₂" (loss verdict item 6, D1
+re-check) at K 4. RL-482.]*
+
+*[2026-12-04, **owner's question raised (not decided): a penalty for under-rebuilt ties between sharply placed entities in
+different communities** (owner: "shall we consider making a special penalty term which scales the penalty for
+underprecicting ties between entities with high scores in different communities? So the higher is the weighted cosine
+dissimilarity between community loadings and tie strength, the higher is the penalty for failing to reconstruct its
+presence (and probably value)"). Prompted by RL-481's margin split. Assistant's assessment (proposal, not decided): not as a
+fitting term now. (1) KL already charges under-prediction of a present tie without bound (x log(x/x̂) − x + x̂ → ∞ as
+x̂ → 0) and in proportion to tie value; (2) the weight depends on the memberships being fitted, so the cheapest response is
+to make the two ends' memberships more alike (lower dissimilarity → lower weight), i.e. to blur exactly the sharply placed
+entities; freezing the weight from a reference fit closes that route only partly; (3) it re-weights the data towards
+crossing ties, a weighting assumption the evidence does not yet support, and moves away from the O1 logic (links allowed,
+not imposed; 2026-11-19); (4) the closure ratio would become a fitting target and stop being an independent check;
+(5) λ, recalibration of r* and refits of the K choice. Proposed first, on saved fits (minutes, no fits): (a) held-out
+existence of hidden ties by class (both ends sharp and crossing / both sharp and within / an end near a tie) against the
+degree-only reference — does the under-rebuilding cost prediction?; (b) residual between-community tie weight per pair of
+communities (data minus reconstruction) — which community pairs are linked more in the data than in the model; plus the
+planted off-diagonal test (above). A term only if (a) shows a cost and the planted test shows hidden links; then as a test
+arm (frozen weights, judged by held-out existence over all ties and stability, closure ratio reported, not targeted).
+RL-482.]*
