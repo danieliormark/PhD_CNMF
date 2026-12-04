@@ -6437,3 +6437,5 @@ term for the bridge and the λ_child term for the fitted arm. Readings label the
 (`planted_offdiag_analysis.summarise`). Also: readings job now creates its output folder before `tee` (would have failed
 after the fits). Submission (owner): `bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh`,
 720 fits in 90 tasks, ≈ 73 CPU-hours.
+
+Bridge-only submission script `fit/slurm/planted_offdiag_bridge.sh [MAIN_ARRAY_JOB_ID]` (array tasks 80–89 = lines 641–720; readings re-run after the bridge and, if given, the main array).
