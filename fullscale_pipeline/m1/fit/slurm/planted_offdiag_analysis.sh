@@ -13,5 +13,6 @@ source /mnt/hum01-home01/p91688di/miniconda3/etc/profile.d/conda.sh
 conda activate tensor_env
 export LD_LIBRARY_PATH=/mnt/hum01-home01/p91688di/miniconda3/envs/tensor_env/lib:${LD_LIBRARY_PATH:-}
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+mkdir -p fit/results/planted_offdiag
 PYTHONPATH=. python -u -m fit.planted_offdiag_analysis --stage planted_offdiag --workers "${SLURM_CPUS_PER_TASK:-10}" \
     --out fit/results/planted_offdiag/readings.json | tee fit/results/planted_offdiag/readings.log
