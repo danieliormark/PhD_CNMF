@@ -6510,3 +6510,10 @@ kept): all paths run (108 s and 20 s on 12 workers); checks: semantic reference 
 difference 0.0), tie-count bands identical in both approaches for every facet, 207 co-author groups / 739 tied articles.
 Implementation choices and the spec inconsistency on journal matching in 3a M2: design doc 2026-12-04 (owner to
 confirm (4)).
+
+### RL-496 — 2026-12-04 — 3a M2 matching without journals decided (owner); job status
+Owner: "I approve your reccomended approach for journals" → spec §2 M2 and §7 updated (journal facet excluded from the
+matching, as C6; with-journal Track A reported). Status at 22:31 (read from RDS; squeue/sacct not available on this
+node): planted off-diagonal test 400 of 720 fits finished (320 fitted truth, 80 synthetic truth; bridge arm not yet),
+no error files, 52 of 90 array tasks started; readings not yet written. stage2_recheck, stage3, stage3_K6: no fit folder
+yet (not started).

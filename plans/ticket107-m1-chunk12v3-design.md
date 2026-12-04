@@ -3270,3 +3270,8 @@ reference (derived memberships shuffled over persons), B3 continuous reading cla
 every relation per comparison. Plumbing stand-in (3 groups; stage-2 J2 fits at other r relabelled as stage-3 arms; numbers
 meaningless, not read): every path runs (108 s + 20 s); hidden reference cells identical in both approaches; band tie
 counts identical in both approaches for every facet; 207 co-author groups over 739 articles. RL-495.]*
+
+*[2026-12-04, **stage-3 analysis — journal matching in 3a M2 DECIDED** (owner: "I approve your reccomended approach for
+journals"): communities are matched without the journal facet (C6, RL-410 (b)) in 3a as in every comparison, so 3a and
+D-d at J1_s065 (no journal facet) use the same matching; Track A with journals in the matching reported beside. Code
+already does this. RL-496.]*
