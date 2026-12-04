@@ -164,8 +164,8 @@ positive value means approach 2 predicts hidden semantic ties better.
 
 **M2 — membership agreement between the approaches.**
 - C6, with "arm" read as approach.
-- Communities are matched over the facets both approaches have: parent and child hyperedges, articles, organisations
-  and journals.
+- Communities are matched over the facets both approaches have except journals (C6): parent and child hyperedges,
+  articles and organisations. The matching with journals is reported beside it (DECIDED, RL-496).
 - Track A on articles decides; the other facets are reported.
 
 **M3 — per-entity fit and coverage** (reported, not classified). For each shared facet:
@@ -347,8 +347,9 @@ It is reported beside K 4 to show whether the K-4 verdicts hold at the reserve r
 - **When:** after the stage-3 post-processing. 3d also needs the D1 re-check fits.
 - **Written 2026-12-04 (RL-495):** `fit/stage3_analysis.py`, tests `fit/tests/test_stage3_analysis.py`, job
   `fit/slurm/stage3_analysis.sh K`. The choices the code makes beyond this text are listed in the design doc
-  (2026-12-04, RL-495). One of them needs the owner: §2 M2 lists journals among the matched facets, but C6 excludes
-  the journal facet. The code decides with C6 and reports the matching with journals beside it.
+  (2026-12-04, RL-495). §2 M2 listed journals among the matched facets, but C6 excludes the journal facet. DECIDED
+  (owner 2026-12-04: "I approve your reccomended approach for journals", RL-496): 3a M2 decides with C6 (journal
+  excluded, as in D-d at J1_s065), and the matching with journals is reported beside it.
 
 ## 8. Open decisions
 
