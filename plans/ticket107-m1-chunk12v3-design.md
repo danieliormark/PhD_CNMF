@@ -3194,3 +3194,14 @@ truth fitted with λ_child = 0 (terms {}, r 0, as the synthetic arm), production
 × the five carriers, 5 world seeds: 80 fits; the worlds are identical to the fitted-truth worlds (same seeds; checked).
 Reading: fitted-λ0 vs synthetic = effect of the truth; fitted-λ0 vs fitted = effect of the regulariser. Total 720 fits.
 Summary label "fitted_lambda0". RL-488.]*
+
+*[2026-12-04, **D1 re-check at K 4 — jobs BUILT, not submitted** (owner: "yes, build the D1 re-check jobs at K 4"; design
+RL-430, arms RL-438, K₁ = K₂ = 4 RL-482). Arms: J1 (no journal matrix), J* = J2 (binary journals; stage 1's choice,
+confirmed from `d1_analysis.json` in both approaches) and second-best J* = J4 (idf-weighted journals; `second_best()` in
+both approaches). λ_child: stage 1's arms shared one absolute λ_child per (approach, K) (J2's at r*, RL-375), so J1 and J4
+use the K-4 J2 fits' λ_child at r*(4) = 0.3 in both approaches (approach 1 702.80, approach 2 646.13). J1 / J4 jobs are
+copies of the stage-2 K-4 J2 jobs at r 0.3 with only the journal arm and the stage (`stage2_recheck`) changed (checked:
+no other key differs); 200 fits; J2 reuses the 100 existing K-4 fits at r 0.3. Reader: stage folders joined by "+"
+(`stage2_K4+stage2_recheck`) and fits filtered to r* (checked: 50 J2 fits per approach, 10 groups). Analysis = the decided
+`fit/d1_extra.py recheck` (D1-M1, M2, M4 and the rule with K 4 as the only candidate K); as fitted (stage 1's D1 analysis
+read fits without alignment). RL-489.]*

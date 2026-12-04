@@ -870,7 +870,9 @@ def robustness_summary(rep, cand, approach):
 def collect(root, stage, label=_arm_of, approaches=None, Ks=None, groups=None):
     import glob
     from .aggregate import load_fit, latest_fits
-    fits = latest_fits([load_fit(os.path.dirname(p)) for p in glob.glob(os.path.join(root, stage, "*", "measures.json"))])
+    # stage may name several folders joined by "+" (D1 re-check at K 4, RL-489: J2 fits in stage2_K4, J1/J4 in stage2_recheck)
+    fits = latest_fits([load_fit(os.path.dirname(p)) for st in stage.split("+")
+                        for p in glob.glob(os.path.join(root, st, "*", "measures.json"))])
     units = defaultdict(lambda: defaultdict(list)); skipped = defaultdict(int)
     for f in fits:
         j = f["job"]; arm = label(f)

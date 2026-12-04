@@ -6439,3 +6439,14 @@ after the fits). Submission (owner): `bash /mnt/hum01-home01/p91688di/PhD_CNMF/f
 720 fits in 90 tasks, ≈ 73 CPU-hours.
 
 Bridge-only submission script `fit/slurm/planted_offdiag_bridge.sh [MAIN_ARRAY_JOB_ID]` (array tasks 80–89 = lines 641–720; readings re-run after the bridge and, if given, the main array).
+
+### RL-489 — 2026-12-04 — D1 re-check at K 4: jobs built (not submitted)
+Owner: "yes, build the D1 re-check jobs at K 4". Stage-2 and K-4 job lists hold only J2 (checked, 2,900 lines), so J1 and
+J4 at K 4 are new. `d1_extra.second_best` on `fit/results/stage1/d1_analysis.json`: J* = J2, second-best J* = J4 in both
+approaches (stage-1 candidate K 5 / 8 / 13). r*(4) = 0.3 in both approaches (`stage2_analysis_K4.json`). New:
+`d1_extra recheck-jobs-from` (copies the J2 jobs at (approach, K, r), replaces the journal arm from `plan.STAGE1_ARMS`,
+stage `stage2_recheck`); `d1_extra recheck --r-star a:K=r` (fits filtered to r*); `d1_analysis.collect` reads stage
+folders joined by "+". Job list `fit/slurm/jobs_d1_recheck_K4.jsonl`: 200 (J1, J4 × 2 approaches × 10 groups × 5 seeds),
+200 distinct job IDs, keys differing from the J2 base jobs: arm and stage only. Reader check: 50 J2 fits per approach at r
+0.3, 10 groups, none skipped. Scripts `fit/slurm/d1_recheck_K4.sh` (25 tasks × 8; analysis chained, afterany) and
+`d1_recheck_K4_analysis.sh` → `fit/results/stage2/d1_recheck_K4.{json,log}`. Test fits (approach 1, group 0, seed 1, scratch): J1 converged in 1,427 epochs, 498 s, without article×journal; J4 converged in 1,389 epochs, 464 s, with it. ≈ 27 CPU-hours.

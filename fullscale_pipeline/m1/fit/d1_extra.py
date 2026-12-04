@@ -46,6 +46,10 @@
 #   python -m fit.d1_extra recheck --d1 fit/results/stage1/d1_analysis.json --final-K 1:13,32 2:13,20 \
 #       --stage-for 13:stage1 20:stage1 32:stage2_recheck --out fit/results/stage2/d1_recheck.json
 #   python -m fit.d1_extra recheck-jobs --approach 1 --K 32 --arms J1,J2,J4 --lambda-child 12.3 --out <jobs.jsonl>
+#   python -m fit.d1_extra recheck-jobs-from --base fit/slurm/jobs_stage2_K4.jsonl --cells 1:4=0.3 2:4=0.3 \
+#       --out fit/slurm/jobs_d1_recheck_K4.jsonl                                   (RL-489: J1, J4 copied from J2 at r*)
+#   python -m fit.d1_extra recheck --d1 fit/results/stage1/d1_analysis.json --final-K 1:4 2:4 \
+#       --stage-for 4:stage2_K4+stage2_recheck --r-star 1:4=0.3 2:4=0.3 --out fit/results/stage2/d1_recheck_K4.json
 #   python -m fit.d1_extra text --d1 fit/results/stage1/d1_analysis.json --out fit/results/stage1/d1_text_check
 import os
 os.environ.setdefault("M1_ALIGNED", "0")
@@ -272,7 +276,7 @@ def second_best(rep_approach):
     return dec["J_star"] if dec["J_star"] != "J1" else None
 
 
-def run_recheck(d1_path, final_K, stage_for, root, workers):
+def run_recheck(d1_path, final_K, stage_for, root, workers, r_star=None):
     d1 = json.load(open(d1_path)); out = {"_source": d1_path, "approaches": {}}
     for a, Ks in final_K.items():
         r1 = d1[f"approach_{a}"]; js = r1["decision"]["J_star"]; sb = second_best(r1)
@@ -280,7 +284,9 @@ def run_recheck(d1_path, final_K, stage_for, root, workers):
         e = {"J_star_stage1": js, "second_best_J_star": sb, "arms": arms, "per_K": {}}
         for K in Ks:
             stage = stage_for.get(K, "stage1")
-            label = lambda f, arms=arms: (A._arm_of(f) if A._arm_of(f) in arms else None)
+            r_K = (r_star or {}).get((a, K))              # stage-2 folders hold several r per K: keep r*(K) only (RL-489)
+            label = lambda f, arms=arms, r_K=r_K: (A._arm_of(f) if A._arm_of(f) in arms and
+                                                   (r_K is None or (f["job"].get("arm") or {}).get("r") == r_K) else None)
             with _compared([x for x in arms if x != "J1"]):
                 rep = A.run(root, stage, workers=workers, label=label, approaches=[a], Ks=[K])
                 ra = rep[f"approach_{a}"]
@@ -290,7 +296,7 @@ def run_recheck(d1_path, final_K, stage_for, root, workers):
             prob = (ra["per_K"].get(str(K)) or {}).get("problem") or {}
             contradiction = (dec["J_star"] != js) or (js != "J1" and ((m1.get(js) or {}).get("class") == "misleads"
                                                                        or bool((prob.get(js) or {}).get("problem"))))
-            e["per_K"][str(K)] = {"stage": stage, "decision_at_K": dec, "arms": arms_K, "M1": m1, "problem": prob,
+            e["per_K"][str(K)] = {"stage": stage, "r_star": r_K, "decision_at_K": dec, "arms": arms_K, "M1": m1, "problem": prob,
                                   "contradiction": bool(contradiction)}
         out["approaches"][str(a)] = e
     return out
@@ -311,6 +317,21 @@ def recheck_jobs(approach, K, arms, lambda_child, study="A", groups=range(10), s
                 if study == "B":
                     j["build"] = PL.BUILD_B
                 out.append(j)
+    return out
+
+
+def recheck_jobs_from(base_jobs, approach, K, r, arms, stage="stage2_recheck"):
+    """Re-check fits copied from the J* fits already run at (approach, K, r) (RL-489, D1 re-check at K 4): every setting
+    of the base job (λ_child, basis, start, groups, seeds, ...) kept, only the journal arm replaced (STAGE1_ARMS) and the
+    stage renamed — so J1 / J4 differ from the J2 fits only in the journal matrix, as the arms of stage 1 did."""
+    from . import plan as PL
+    out = []
+    for j in base_jobs:
+        if j["approach"] != approach or j["K"] != K or (j.get("arm") or {}).get("r") != r or j["arm"].get("j") != "J2":
+            continue
+        keep = {k: v for k, v in j["arm"].items() if k in ("r", "basis", "basis_source")}
+        for name in arms:
+            out.append(dict(j, stage=stage, arm=dict(PL.STAGE1_ARMS[name], j=name, **keep)))
     return out
 
 
@@ -462,11 +483,15 @@ def main():
     p = sub.add_parser("recheck-jobs"); p.add_argument("--approach", type=int, required=True); p.add_argument("--K", type=int, required=True)
     p.add_argument("--arms", required=True); p.add_argument("--lambda-child", type=float, required=True)
     p.add_argument("--study", default="A"); p.add_argument("--out", required=True)
+    p.add_argument("--r-star", nargs="*", default=[], help="approach:K=r, e.g. 1:4=0.3 2:4=0.3 (RL-489)")
+    p = sub.add_parser("recheck-jobs-from"); p.add_argument("--base", required=True); p.add_argument("--cells", nargs="+", required=True,
+                                                                                                  help="approach:K=r")
+    p.add_argument("--arms", default="J1,J4"); p.add_argument("--out", required=True)
     p = sub.add_parser("text"); p.add_argument("--d1", required=True); p.add_argument("--root", default=ROOT)
     p.add_argument("--stage", default="stage1"); p.add_argument("--arms", default=""); p.add_argument("--Ks", default="")
     p.add_argument("--out", required=True)
     a = ap.parse_args()
-    if a.cmd != "recheck-jobs":
+    if a.cmd not in ("recheck-jobs", "recheck-jobs-from"):
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     if a.cmd == "idea":
         rep = run_idea(a.root, a.stage, a.workers); json.dump(rep, open(a.out, "w"), indent=1, default=_json_default); print_idea(rep)
@@ -474,7 +499,10 @@ def main():
         rep = run_entity_totals(a.build); json.dump(rep, open(a.out, "w"), indent=1, default=_json_default); print_entity_totals(rep)
     elif a.cmd == "recheck":
         sf = {int(k): v for k, v in (x.split(":") for x in a.stage_for)}
-        rep = run_recheck(a.d1, _parse_final_K(a.final_K), sf, a.root, a.workers)
+        rs = {}
+        for x in a.r_star:
+            ak, r = x.split("="); ap_, K = ak.split(":"); rs[(int(ap_), int(K))] = float(r)
+        rep = run_recheck(a.d1, _parse_final_K(a.final_K), sf, a.root, a.workers, rs)
         json.dump(rep, open(a.out, "w"), indent=1, default=_json_default)
         for ap_, e in rep["approaches"].items():
             print(f"approach {ap_}: J* {e['J_star_stage1']}, second-best J* {e['second_best_J_star']}")
@@ -485,6 +513,15 @@ def main():
         with open(a.out, "w") as fh:
             for j in jobs:
                 fh.write(json.dumps(j) + "\n")
+        print(f"{len(jobs)} jobs → {a.out} (not submitted)")
+    elif a.cmd == "recheck-jobs-from":
+        base = [json.loads(l) for l in open(a.base)]; jobs = []
+        for x in a.cells:
+            ak, r = x.split("="); ap_, K = ak.split(":")
+            jobs += recheck_jobs_from(base, int(ap_), int(K), float(r), a.arms.split(","))
+        with open(a.out, "w") as fh:
+            for j in jobs:
+                fh.write(json.dumps(j, sort_keys=True) + "\n")
         print(f"{len(jobs)} jobs → {a.out} (not submitted)")
     elif a.cmd == "text":
         rep = run_text(a.d1, a.root, a.stage, [x for x in a.arms.split(",") if x] or None,
