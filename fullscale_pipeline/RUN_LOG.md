@@ -6450,3 +6450,20 @@ folders joined by "+". Job list `fit/slurm/jobs_d1_recheck_K4.jsonl`: 200 (J1, J
 200 distinct job IDs, keys differing from the J2 base jobs: arm and stage only. Reader check: 50 J2 fits per approach at r
 0.3, 10 groups, none skipped. Scripts `fit/slurm/d1_recheck_K4.sh` (25 tasks × 8; analysis chained, afterany) and
 `d1_recheck_K4_analysis.sh` → `fit/results/stage2/d1_recheck_K4.{json,log}`. Test fits (approach 1, group 0, seed 1, scratch): J1 converged in 1,427 epochs, 498 s, without article×journal; J4 converged in 1,389 epochs, 464 s, with it. ≈ 27 CPU-hours.
+
+### RL-490 — 2026-12-04 — Stage 3: fit jobs built at K 4 and K 6 (not submitted)
+Owner: "The re-check is submitted; please start building stage 3". `fit/stage3.py jobs`: each job is a copy of the
+stage-2 J2 job at (approach, K, r*(K) = 0.3) — same λ_child (K 4: 702.80 / 646.13; K 6: 650.36 / 597.83), basis, start,
+hold-out group, seed — with only the arm and stage changed (stage 1's convention: arms share r* per K, RL-375; the 0.65 arm
+keeps W1's λ, RL-403 P6). Arms: J2_A1 (semantic split 0.7 / 0.3; weights checked: child×parent 0.35, child×article 0.15,
+social 1/6 each), J2_N (approach 2 without article×article; weights 1/4 each, checked), J2_s065 and J1_s065 (semantic
+share 0.65, mass weights, at J* and without journals), and at K 6 only J1 (W1 reference without journals; at K 4 the D1
+re-check fits serve). 3a reuses the stage-2 fits. K 4: 350 fits, stage `stage3`; K 6: 450 fits, stage `stage3_K6` (own
+folder so the two post-processing jobs never share one). Scripts `fit/slurm/stage3_K4.sh`, `stage3_K6.sh` (fits →
+alignment + aggregation). Durations of the stage-2 J2 fits at r* 0.3 (median, s): K 4 574 / 462, K 6 898 / 685 (approach
+1 / 2). The comparison analysis is not written: its specification goes to the owner first (the 2026-11-02 pre-registrations
+predate AP within tie-count classes, δ = 10 % of the gain, the membership permutation test and the paired-seed rule).
+Test fits (K 4, group 0, seed 1, scratch; one per new arm): J2_A1 (approach 1) 1,315 epochs, 470 s; J2_N (approach 2)
+1,168 epochs, 356 s; J2_s065 (approach 1) 1,583 epochs, 533 s; J1_s065 (approach 1) 1,616 epochs, 540 s; all converged;
+relation weights as intended. Cost ≈ 47 CPU-hours at K 4 (44 tasks), ≈ 90 at K 6 (57 tasks, fits ≈ 1.5× longer). K 6
+condition (owner: only if it runs in parallel without extra wall time): reported to the owner, not decided.

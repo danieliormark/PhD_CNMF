@@ -3205,3 +3205,12 @@ no other key differs); 200 fits; J2 reuses the 100 existing K-4 fits at r 0.3. R
 (`stage2_K4+stage2_recheck`) and fits filtered to r* (checked: 50 J2 fits per approach, 10 groups). Analysis = the decided
 `fit/d1_extra.py recheck` (D1-M1, M2, M4 and the rule with K 4 as the only candidate K); as fitted (stage 1's D1 analysis
 read fits without alignment). RL-489.]*
+
+*[2026-12-04, **stage 3 — fit jobs BUILT, not submitted** (owner: "The re-check is submitted; please start building stage
+3"). K 4: 350 fits (A1 both approaches, N approach 2, semantic share 0.65 at J* and without journals, both approaches;
+10 groups × 5 seeds); K 6: 450 (the same + the W1 reference without journals). Every job copies the stage-2 J2 job at r*
+= 0.3 (λ_child, basis, start, group, seed), only the arm changed. 3a reuses stage-2 fits; 3d's reference without journals
+at K 4 = the D1 re-check J1 fits. Test fits of every new arm converged (356–540 s). K 6 under the owner's condition:
+reported, not decided. Analysis: the 2026-11-02 pre-registrations (L2.4, L2.5, A1) are to be restated in the measures
+decided since (AP within tie-count classes, δ = 10 % of the reference arm's gain, membership permutation test, paired-seed
+rule) and put to the owner before coding. RL-490.]*
