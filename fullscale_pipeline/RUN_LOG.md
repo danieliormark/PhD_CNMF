@@ -6491,3 +6491,9 @@ elaboration: Gelman & Stern 2006 (Am. Stat. 60:328–331), Schumi & Wittes 2011 
 ### RL-493 — 2026-12-04 — Stage-3 analysis: O1, O3, O4, O6–O9 decided (owner); O2 open
 Owner's words and the decisions: design doc 2026-12-04 and `plans/ticket107_layer2/stage3_analysis_spec.md` §8
 (revision 3). O2 awaits the owner (proposal: non-inferiority for B2 and B4, equivalence reported beside).
+
+### RL-494 — 2026-12-04 — Stage-3 analysis: O2 decided (owner); all open decisions settled
+Owner: "O2 I approve, please write the analysis code". Non-inferiority decides A1 criteria B2 and B4 (one-sided test at
+5 %, margin 10 % of A0's value); the equivalence verdict is reported beside each, with any gain beyond δ shown. Spec
+§2 M4 formula corrected to the decided tie-weighted mean (O8; the formula had still shown the unweighted mean). All of
+O1–O9 decided (O5: text check deferred). `fit/stage3_analysis.py` being written; nothing run.

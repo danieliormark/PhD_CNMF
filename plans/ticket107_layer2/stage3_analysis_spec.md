@@ -181,11 +181,13 @@ positive value means approach 2 predicts hidden semantic ties better.
 **M4 — authors' memberships** (persons in the author facet with 2+ articles). For person $a$, the membership derived
 from approach 2's articles is:
 
-$$\tilde m_a = \frac{1}{|A(a)|}\sum_{i \in A(a)} m_i$$
+$$\tilde m_a = \frac{\sum_{i \in A(a)} x_{ai}\, m_i}{\sum_{i \in A(a)} x_{ai}}$$
 
 - $A(a)$ is person $a$'s set of articles in author×article.
+- $x_{ai}$ is the author×article tie value of person $a$ and article $i$ (it falls with team size, P1).
 - $m_i$ is article $i$'s weighted membership vector in an approach-2 fit, after its communities are matched to the
-  approach-1 fit's (O8: unweighted mean; the mean weighted by the author×article tie values is reported).
+  approach-1 fit's.
+- O8 DECIDED: the tie-weighted mean decides; the unweighted mean ($x_{ai} = 1$) is reported beside it.
 
 Agreement is $1 - \mathrm{JS}$ between $\tilde m_a$ and $a$'s fitted membership in approach 1, averaged over persons and
 over cross-approach pairs with different seeds. Two yardsticks are reported:
@@ -363,8 +365,8 @@ decision). *Why*: the reason.
 
 **Decisions 2026-12-04 (owner).**
 - O1 DECIDED: (a), 10 % of the mean of both approaches' gains ("I approve the proposal").
-- O2: proposal as revised — non-inferiority decides B2 and B4 (one-sided test at 5 %, margin 10 % of A0's value); the
-  equivalence verdict is reported beside each (B3 now follows O4). Awaiting the owner.
+- O2 DECIDED (owner: "O2 I approve"): non-inferiority decides B2 and B4 (one-sided test at 5 %, margin 10 % of A0's
+  value); the equivalence verdict is reported beside each, and a gain beyond δ is shown (B3 follows O4).
 - O3 DECIDED: both readings of B1 reported (owner: "Isn't it more simple to have 2 arms one for a and one for b unless one
   option is evidently more justified?"; neither is: (a) follows the convention of every other class, (b) the literal
   "beyond seed variation"). Disagreement (a reliable rise below 10 %) is flagged to the owner.

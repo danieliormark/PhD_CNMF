@@ -3250,3 +3250,7 @@ noise-derived alternative is a detection limit, reported beside). O7: no correct
 derived author membership, unweighted reported. O9: bands by the relations both approaches share. Open: O2 (current
 proposal: non-inferiority decides B2 and B4, equivalence verdict reported beside). `stage3_analysis_spec.md` revision 3.
 RL-493.]*
+
+*[2026-12-04, **stage-3 analysis — O2 DECIDED** (owner: "O2 I approve, please write the analysis code"): non-inferiority
+decides A1 criteria B2 and B4 (Δ̄ − 1.833 SE > −δ, δ = 10 % of A0's value); equivalence verdict reported beside; a gain
+beyond δ shown. All of O1–O9 now decided (O5 deferred). Analysis code being written. RL-494.]*
