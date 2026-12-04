@@ -1,5 +1,7 @@
 # Stage 3 — analysis specification (PROPOSAL, 2026-12-04; ticket 107)
 
+**Revision 2026-12-04 (2):** text check deferred (owner); O4, O8, O9 revised; one-sided bounds stated as $\bar\Delta - 1.833\,\mathrm{SE}$; M3 on the coverage rule; M2 article set per comparison (RL-410).
+
 **Status.** A proposal for the owner (owner 2026-12-04: "please prepare the analysis specification"). Nothing here is
 decided unless it is marked DECIDED with its source. It restates the stage-3 pre-registrations in the measures decided
 since they were written:
@@ -104,7 +106,10 @@ the results are read (RL-389). Reported beside: the classes at 5 % and 20 %, and
 
 **C6 — Membership change** (D1-M2 as restated, RL-394/395, with the paired-seed rule, RL-440).
 - **Agreement.** Track A (1 − Jensen–Shannon distance, chance-adjusted), computed on the weighted memberships of covered
-  articles after the communities of the two fits are matched by Hungarian assignment over the facets both fits have.
+  articles after the communities of the two fits are matched by Hungarian assignment over the facets both fits have
+  (the journal facet is excluded from the matching, RL-410 (b)).
+- **Article set: per comparison (DECIDED, RL-410 (a)).** The articles covered (coverage ≥ 0.5, RL-345) on average over
+  the 10 fits of the two arms in that group (5 seeds each).
 - **Within- and cross-arm agreement.** For each group, $\bar W_g$ is the mean agreement over pairs of fits of the same
   arm, and $\bar C_g$ over pairs with one fit from each arm. Only pairs with different seeds enter both means.
 - **Drop:**
@@ -164,11 +169,14 @@ positive value means approach 2 predicts hidden semantic ties better.
 - Track A on articles decides; the other facets are reported.
 
 **M3 — per-entity fit and coverage** (reported, not classified). For each shared facet:
-- **Coverage:** the share of placed entities. An entity is placed if its reproduced share minus its degree-only
-  reproduced share exceeds that difference's SD over fits (rule 2026-11-07). The fits are pooled over both approaches
-  within a group, so neither approach defines the set (as S0-M1, 2026-11-13; O9).
-- **Per-entity fit:** the reproduced share minus the degree-only share, by tie-count band (1, 2–3, 4–7, 8+ visible
-  ties), approach 2 − approach 1, mean ± SE over groups.
+- **Coverage** (the entity criterion since RL-345; corrected 2026-12-04, the first version of this spec used the
+  replaced placed rule): an entity's coverage is its reconstructed ÷ observed tie mass over its fitted cells, weighted
+  over its relations. An entity is covered if its coverage averaged over the seeds is ≥ 0.5. Reported: the share of
+  covered entities in each approach's own fits, approach 2 − approach 1, mean ± SE over groups. The placed share
+  (reconstruction beats the degree-only reference) is reported beside it.
+- **Per-entity fit:** the coverage value per entity, by tie-count band, approach 2 − approach 1, mean ± SE over groups.
+  The bands (1, 2–3, 4–7, 8+ visible ties) count only ties in the relations both approaches share (child×article and
+  article×journal for articles), so an entity falls in the same band in both approaches (O9, revised).
 
 **M4 — authors' memberships** (persons in the author facet with 2+ articles). For person $a$, the membership derived
 from approach 2's articles is:
@@ -187,7 +195,8 @@ over cross-approach pairs with different seeds. Two yardsticks are reported:
 
 Only counts and averages leave RDS (author data rule).
 
-**Text check** (reader-based checks dropped, RL-461; O5).
+**Text check — DEFERRED (owner 2026-12-04: "I would so far defer text check because I am not convinced how accurate
+and robust is the abstract-based check").** The proposal kept here for the record (reader-based checks dropped, RL-461):
 - The abstract-similarity level reading: Spearman correlation over article pairs between text similarity and
   co-membership $\sum_k p_{ik}p_{jk}$, per group, approach 2 − approach 1, with SE over groups.
 - Primary: whole abstracts, plain. Reported: the focal-text and masked variants.
@@ -225,17 +234,17 @@ $$c_r = 1 - \frac{L_r(\mathrm{fit})}{L_r(\mathrm{ref})}$$
 - "fit" is the fitted model; "ref" is the degree-only reference (tie weights).
 - $c_r$ is computed in-sample on the training cells.
 
-**Table 3 — A1 criteria.** All five must hold for "A1 meets the criteria" (C9). *Reading*: the quantity compared.
+**Table 3 — A1 criteria.** All criteria must hold (B5 deferred: until a text check exists, the result is "B1–B4 met, text check pending") for "A1 meets the criteria" (C9). *Reading*: the quantity compared.
 *Condition*: the condition on A1 − A0, read paired by group (C3). The margin is 10 % of A0's value of the same
 reading (O2, O3).
 
 | # | Pre-registered wording | Reading | Condition |
 |---|---|---|---|
 | B1 | A1 raises child×parent's captured share beyond seed variation | $c_{\mathrm{cp}}$ | 95 % interval > 0 and mean difference ≥ 10 % of A0's $c_{\mathrm{cp}}$ (O3) |
-| B2 | child×article's captured share stays within seed variation | $c_{\mathrm{ca}}$ | lower 95 % bound > −10 % of A0's $c_{\mathrm{ca}}$ (non-inferiority, O2) |
-| B3 | share of communities drawing on both domains stays within seed variation | share of communities with presence ≥ 0.5 in both domains (GLOSSARY "presence") | lower 95 % bound > −10 % of A0's share (O2, O4) |
-| B4 | held-out prediction stays within seed variation | $S$ (C2) | lower 95 % bound > −δ, δ = 10 % of A0's gain (O2) |
-| B5 | the text check favours A1 | abstract-similarity level reading (as 3a) | 95 % interval of A1 − A0 > 0 (O5) |
+| B2 | child×article's captured share stays within seed variation | $c_{\mathrm{ca}}$ | one-sided test at 5 %: $\bar\Delta - 1.833\,\mathrm{SE} > -$10 % of A0's $c_{\mathrm{ca}}$ (non-inferiority, O2) |
+| B3 | share of communities drawing on both domains stays within seed variation | number of communities per fit with presence ≥ 0.5 in both domains (GLOSSARY "presence") | not "fewer than A0" under C7: fewer means permutation p < 0.05 **and** $\bar\Delta \le -0.2$ per fit (O4, revised 2026-12-04) |
+| B4 | held-out prediction stays within seed variation | $S$ (C2) | one-sided test at 5 %: $\bar\Delta - 1.833\,\mathrm{SE} > -\delta$, δ = 10 % of A0's gain (O2) |
+| B5 | the text check favours A1 | DEFERRED with the text check (owner 2026-12-04) | — |
 
 **Context for B3.** In the 100 stage-2 J2 fits at K 4, all four communities have presence ≥ 0.5 in both domains in
 every fit (share 1.000). So B3 can only register a loss. The continuous reading, the mean over communities of
@@ -345,9 +354,9 @@ decision). *Why*: the reason.
 | O1 | δ for 3a, which has no reference arm | (a) 10 % of the mean of both approaches' semantic gains; (b) 10 % of approach 1's gain (as the stage-2 preview used); (c) 10 % of the smaller gain | (a) | symmetric: neither approach is the reference |
 | O2 | "stays within seed variation" (A1 criteria B2–B4) | (a) non-inferiority: A1 not worse than 10 % of A0; (b) equivalence, two-sided (the literal reading) | (a) | the criteria guard against A1 *costing* something; (b) would also reject an A1 that improves held-out prediction or child×article |
 | O3 | "raises beyond seed variation" (B1) | (a) interval > 0 and ≥ 10 % of A0's $c_{\mathrm{cp}}$; (b) interval > 0 only | (a) | the same minimum-size convention as every other class (C5) |
-| O4 | which reading decides B3 | (a) share of communities with presence ≥ 0.5 in both domains (pre-registered wording), continuous reading beside; (b) mean weaker-domain presence | (a) | follows the wording; at K 4 the share is 1.000 in every A0 fit, so it registers any community that loses a domain; the continuous reading shows smaller shifts |
-| O5 | text check in 3a and B5 | (a) abstract-similarity level reading, whole abstracts, plain; (b) the same with focal text primary | (a) | whole abstracts cover all 1,916 articles with an abstract; the focal text covers 599 |
+| O4 | which reading decides B3, and its minimum | (a) count of communities present (≥ 0.5) in both domains, "fewer than A0" by the C7 count rule (0.2 per fit), continuous reading beside; (b) the same count with 10 % of A0's share (= 0.4 communities per fit at K 4); (c) mean weaker-domain presence | (a) (revised 2026-12-04) | the wording holds; a count of communities is tested like the other counts (C7); (b) would let 4 in 10 fits lose a two-domain community before B3 fails |
+| O5 | text check in 3a and B5 | — | **DEFERRED (owner 2026-12-04)** | owner not convinced of the accuracy and robustness of the abstract-based check |
 | O6 | minimum for "W has more team-shaped communities" (3c) | (a) Δ̄ ≥ 0.2 per fit, as D1-M4; (b) no minimum | (a) | the same detection-based minimum as the journal-shaped test (RL-399) |
 | O7 | multiplicity across 3a–3d | (a) none (each comparison is its own decision); (b) Holm across the M1 comparisons | (a) | different questions with separate actions; within a comparison, criteria are combined as all-must-hold |
-| O8 | derived author membership (3a M4) | (a) unweighted mean of the person's articles, weighted mean reported; (b) the reverse | (a) | every article of a person counts once; the weighted version (1/√ team size) is reported |
-| O9 | placed set for 3a M3 | (a) pooled over both approaches' fits of the group (as S0-M1); (b) each approach its own | (a) | one set for both approaches, as approved for the loss comparison (2026-11-13) |
+| O8 | derived author membership (3a M4) | (a) mean weighted by the person's author×article tie values, unweighted mean reported; (b) the reverse | (a) (revised 2026-12-04) | approach 1 fits a person's membership to the same tie values (they fall with team size, P1), so the weighted mean isolates the representation difference from a weighting difference |
+| O9 | (revised 2026-12-04) bands for the per-entity comparison in 3a M3 | (a) visible ties in the relations both approaches share; (b) all of the entity's visible ties | (a) | an article's tie count differs between approaches (author ties vs co-authorship ties), so (b) would put the same article in different bands. The first version of O9 used the placed rule, replaced by the coverage rule (RL-345); the M2 article set is decided per comparison (RL-410) |

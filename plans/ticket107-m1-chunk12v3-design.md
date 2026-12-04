@@ -3226,3 +3226,15 @@ of K₁ = K₂ and J*₁ = J*₂: no cross-fits. Context measured for A1 criteri
 in both domains in every stage-2 J2 fit at K 4 (mean weaker-domain presence 0.909 / 0.825, approach 1 / 2). Co-author
 groups of the trial build: 207 (739 tied articles, largest 159). Open for the owner: O1–O9 (spec §8, Table 6), each with
 a recommendation. RL-491.]*
+
+*[2026-12-04, **stage-3 text check — DEFERRED** (owner: "I would so far defer text check because I am not convinced how
+accurate and robust is the abstract-based check"). Consequences: 3a's reading "equivalent + memberships changed" is
+informed by M3 only for now; A1 criterion B5 is pending, so A1 can at most be "B1–B4 met, text check pending"; 3c's
+"redundant with team shape → owner decides after the text check" is decided by the owner without it or waits.
+Specification revised (`stage3_analysis_spec.md`, revision 2): O4 proposal → count of two-domain communities tested
+like the other counts (0.2 per fit); O8 proposal → tie-weighted derived author membership; O9 withdrawn as posed (the
+placed rule was replaced by the coverage rule, RL-345; the M2 article set is decided per comparison, RL-410) and replaced
+by the banding of the per-entity comparison; one-sided bounds written as Δ̄ − 1.833 SE. Disclosure: while computing the
+semantic gains at K 4 for O1 (approach 1 0.0286, approach 2 0.0273; δ options 0.00279 / 0.00286 / 0.00273), the 3a M1
+difference was also computed before δ was fixed: approach 2 − approach 1 −0.0013 ± 0.0004 (SE over 10 groups); the class
+is "equivalent" under each of the three δ options, so O1 cannot change the K-4 class. RL-492.]*

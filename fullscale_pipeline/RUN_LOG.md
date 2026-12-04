@@ -6476,3 +6476,14 @@ presence ≥ 0.5 in both domains 1.000 in every fit; mean over communities of mi
 SD 0.010, approach 1) / 0.825 (0.019, approach 2); lowest community per fit 0.805–0.887 / 0.555–0.741. Trial build
 article×article: 1,107 pairs, 739 tied articles, 207 connected co-author groups (largest 159, 143 of size 2, 5 of size
 ≥ 10). Gate and vetoes at K 4 pass in both approaches (stage2_analysis_K4.json: K 4 a candidate, nothing removed).
+
+### RL-492 — 2026-12-04 — Stage-3 specification revised; text check deferred (owner); 3a M1 difference seen before δ fixed
+Owner: "I would so far defer text check because I am not convinced how accurate and robust is the abstract-based check";
+owner asked for elaboration of O1–O9. Read on saved stage-2 K-4 fits (J2, r 0.3, 50 per approach, all converged):
+semantic held-out existence S approach 1 0.1271, approach 2 0.1258; degree-only reference 0.0986 in both (identical per
+group: shared hidden cells); gain 0.0286 (SE 0.0016) / 0.0273 (0.0017); seed SD of S within a group 0.0022 / 0.0027.
+δ under O1 options (mean / approach 1 / smaller gain): 0.00279 / 0.00286 / 0.00273. Disclosure: approach 2 − approach 1
+= −0.0013 ± 0.0004 was computed in the same script before δ is fixed; "equivalent" under all three options (one-sided
+bounds −0.0020 / −0.0006 within ±δ). Spec revision 2: O4, O8, O9 revised (design doc). References checked for the
+elaboration: Gelman & Stern 2006 (Am. Stat. 60:328–331), Schumi & Wittes 2011 (Trials 12:106), Berger 1982
+(Technometrics 24:295–300).
