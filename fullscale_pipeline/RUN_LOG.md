@@ -6250,3 +6250,16 @@ the veto re-run above used the fitted numbering. Re-run with M1_ALIGNED=1, both 
 `compare_vetoes_aligned.json`): reproduces the stored aligned aggregations in all 70 groups (to 3e-15, identical fails)
 and gives the same results — every one of the 350 fits has identity alignment permutations (share of reconstructed tie
 weight on matching numbers ≥ 0.999 in every relation, median ≥ 0.99998), so the two numberings coincide here.*
+
+### RL-479 — 2026-12-04 — Planted off-diagonal test recorded (to run during stage 3); GLOSSARY E9 corrected (no fits)
+Owner: "please make a record to plan and run planted world test for the offdiagonal values while stage 3 will be
+fitting" → design doc entry 2026-12-04 (question, hypothesis, proposed world, arms, readings and reading rule; details not
+decided; nothing built). Basis: `fit/worlds.planted_truth` (code-check world, RL-208–210) extended with planted
+off-diagonal cells ρ·√(Z_kk Z_ll); proposed 160 fits on small worlds (ρ 0 / 0.1 / 0.3 / 0.6 × social or semantic link ×
+trial or 4× density × production or truth start × 5 world seeds), after K₁ / K₂ are chosen.
+Owner: "you can correct glossary e9" → GLOSSARY E9 rewritten: Newman (2016) equivalence for hard partitions only; KL =
+Poisson-like likelihood for weighted ties; uniform-null and degree-corrected excess are self-pair-excluded variants of
+fuzzy modularity on the article projection; tie alignment = observed term of a weighted bipartite fuzzy modularity (Barber
+2007) with a permutation reference, related not identical; diagonal cores in practice leave soft memberships, community-
+specific within strengths and several relations as the differences from the planted-partition model; null model vs null
+distribution (Guimerà, Sales-Pardo & Amaral 2004).

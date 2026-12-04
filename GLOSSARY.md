@@ -580,33 +580,73 @@ articles): low for mixed ones would mean the mixtures are noise; high means they
 {a3, a4}, {a5, a6} — main origins 1, 0.5, 1; nesting (2/6)·1 + (2/6)·0.5 + (2/6)·1 = 0.83; one mixed community holding
 1/3 of the mass.
 
-### E9. How do modularity, the planted-partition model and our coherence excess relate?
+### E9. How do modularity, the planted-partition model and our coherence readings relate?
 
 *Written 2026-12-03 (owner: "Please elaborate more details on point 3 It is another model's objective. Also please
-elaborate on your claim about the coherence reading and excess"; concepts only, no results; sources: Newman 2016, Phys.
-Rev. E 94, 052315; Fortunato & Barthélemy 2007; Good, de Montjoye & Clauset 2010).*
-**Modularity as a likelihood.** Generalised modularity Q(γ) = (1/2m) Σ_ij [A_ij − γ k_i k_j / 2m] δ(g_i, g_j). Newman (2016):
-maximising Q(γ) over hard partitions g is the same as maximum likelihood of the degree-corrected **planted-partition**
-model — Poisson ties with mean k_i k_j / 2m × ω_in inside a group and × ω_out between groups, the same ω_in and ω_out for
-every group — with γ = (ω_in − ω_out) ÷ (ln ω_in − ln ω_out). Q therefore scores a partition by how well that model fits.
-**Our model in the same terms.** KL loss = Poisson likelihood with mean x̂_ij = Σ_kl U_ik Z_kl U'_jl: soft memberships,
-a full K × K core per relation (each community its own within strength, any pair of communities its own between
-strength), several relations and facet types sharing memberships. The planted-partition model is a special case (hard
-U, Z = ω_out everywhere plus ω_in − ω_out on the diagonal, one network type). Scoring our fits with Q judges them by the
-special case.
-**Coherence excess as fuzzy modularity.** For a set S of linked article pairs (sharing a child hyperedge, an author, a
-co-author tie …) and co-membership C_ij = Σ_k p_ik p_jk, excess = mean of C over S − mean of C over all pairs. With A the
-0/1 matrix of S (the article projection of the relation), 2m = Σ_ij A_ij and n articles,
-(1/2m) Σ_ij [A_ij − 2m / n²] C_ij = mean_S C − (1/n²) Σ_ij C_ij — fuzzy modularity with a **uniform (Erdős–Rényi) null**
-instead of the degree-based one; equal to the excess up to the self-pairs (i = j), which the excess leaves out. The
-degree-based null replaces the all-pairs mean by the degree-weighted mean Σ_ij (k_i k_j / 4m²) C_ij. Relative excess
-divides by the all-pairs mean (not part of Q). Differences from a relation's own fuzzy modularity: projection onto
-articles (one facet's memberships, unweighted links), no degree correction.
-**Degree-corrected excess (as computed; added 2026-12-03, owner: "I think we need to have a degree corrected excess as
-well").** Same linked pairs S and the same co-membership C_ij over pairs i ≠ j; k_i = the number of articles linked to
-article i in S. Degree null = Σ_{i≠j} k_i k_j C_ij ÷ Σ_{i≠j} k_i k_j (pairs weighted by how many links their two articles
-have; articles with no link in S get weight 0). Degree-corrected excess = mean of C over S − degree null; relative =
-÷ degree null. Reported beside the uniform-null excess (`fit/stage2_dc_coherence.py`).
+elaborate on your claim about the coherence reading and excess"); **corrected 2026-12-04** (owner: "you can correct
+glossary e9"): the likelihood equivalence holds for hard partitions only; our loss is Poisson-like (weighted ties); the
+coherence readings are self-pair-excluded variants; tie alignment is related to, not identical with, bipartite
+modularity; fitted cores are diagonal in practice, which narrows the model difference. Concepts only, no results.
+Sources (years and claims checked at abstract level; Barber's null form k_i d_j / m from secondary sources): Newman 2016, Phys. Rev. E 94, 052315; Barber 2007, Phys. Rev. E 76,
+066102; Fortunato & Barthélemy 2007, PNAS 104, 36–41; Good, de Montjoye & Clauset 2010, Phys. Rev. E 81, 046106.*
+
+**Modularity.** For a network with adjacency A (A_ij = 1 if i and j are tied), degrees k_i, m ties, a hard partition
+g (g_i = community of i) and a resolution γ:
+
+$$Q(\gamma)=\frac{1}{2m}\sum_{i,j}\left[A_{ij}-\gamma\,\frac{k_ik_j}{2m}\right]\delta(g_i,g_j)$$
+
+The term k_i k_j / 2m is the **degree null**: the expected number of ties between i and j if all ties were rewired at
+random with every entity keeping its degree (configuration model). Q = observed within-community ties minus the number
+expected under that null, as a share of all ties.
+
+**Modularity as a likelihood — hard partitions only.** Newman (2016) showed that maximising Q(γ) over **hard** partitions
+is the same as maximum likelihood of the degree-corrected **planted-partition** model: Poisson ties with mean
+(k_i k_j / 2m)·ω_in inside a community and (k_i k_j / 2m)·ω_out between communities, the same ω_in and ω_out for every
+community, with γ = (ω_in − ω_out) ÷ (ln ω_in − ln ω_out). The equivalence is not shown for soft memberships; for fuzzy
+modularity it is an analogy, not a theorem.
+
+**Our model in the same terms.** The KL loss is the Poisson log-likelihood extended to non-integer (weighted) tie values
+("Poisson-like"), with mean x̂_ij = Σ_kl U_ik Z_kl U'_jl. It differs from the planted-partition model by: soft memberships;
+a K × K core matrix per relation (each community its own within strength, each pair its own between strength); several
+relations and facet types sharing memberships. **In practice the fitted cores are diagonal** (off-diagonal cells at the
+positivity floor, RL-275; accepted 2026-11-19), so the between strengths play almost no role, and the remaining
+differences are the soft memberships, the community-specific within strengths and the several relations.
+
+**Coherence excess (uniform null) as a fuzzy-modularity variant.** For a set S of linked article pairs (sharing a child
+hyperedge, an author, a co-author tie …) and co-membership C_ij = Σ_k p_ik p_jk (p = weighted article memberships):
+
+$$\text{excess}=\overline{C}_S-\overline{C}_{\text{all}},$$
+
+the mean of C over pairs i < j in S minus the mean over all pairs i < j. With A the 0/1 matrix of S (the article
+projection of the relation), 2m = Σ_ij A_ij and n articles,
+
+$$\frac{1}{2m}\sum_{i,j}\left[A_{ij}-\frac{2m}{n^2}\right]C_{ij}=\overline{C}_S-\frac{1}{n^2}\sum_{i,j}C_{ij},$$
+
+i.e. fuzzy modularity with a **uniform (Erdős–Rényi) null** (every pair equally likely to be linked) in place of the
+degree null. The excess is this quantity with the self-pairs (i = j) left out of both means — a self-pair-excluded
+variant, not the same number. Relative excess divides by the all-pairs mean (not part of Q).
+
+**Degree-corrected excess (added 2026-12-03, owner: "I think we need to have a degree corrected excess as well").** Same
+S and C_ij over pairs i ≠ j; k_i = the number of articles linked to i in S. Degree null
+
+$$N_{\text{deg}}=\frac{\sum_{i\ne j}k_ik_jC_{ij}}{\sum_{i\ne j}k_ik_j}$$
+
+(pairs weighted by how many links their two articles have; articles with no link in S get weight 0); degree-corrected
+excess = mean of C over S − N_deg; relative = ÷ N_deg. This is a self-pair-excluded, degree-corrected fuzzy modularity
+of the article projection (`fit/stage2_dc_coherence.py`). Differences from a relation's own fuzzy modularity: projection
+onto articles (one facet's memberships, unweighted links).
+
+**Tie alignment (veto) — related, not identical.** A_r = Σ x_ij Σ_k p_ik q_jk ÷ Σ x over the visible ties of a
+relation (p, q: the two facets' weighted memberships). It is the observed term of a weighted bipartite fuzzy modularity
+(Barber 2007 defines bipartite modularity with null k_i d_j / m). Its reference is not that analytic null but a
+permutation: one side's memberships shuffled within degree bands (× W stratum for child hyperedges), reported as
+(observed − shuffled mean) ÷ (1 − shuffled mean). So it is permutation-adjusted and rescaled — related to bipartite fuzzy
+modularity, not equal to it.
+
+**Not to be confused: null model vs null distribution.** A null model gives the *expected* value inside a score (the
+k_i k_j / 2m term; the all-pairs mean). A null distribution gives the *range* of the whole score on data without the
+structure (scores of randomised networks, refitted). Judging whether a modularity value shows structure needs the second;
+random graphs reach high maximised modularity (Guimerà, Sales-Pardo & Amaral 2004, Phys. Rev. E 70, 025101).
 
 ## Measures on membership distributions — preferred uses
 

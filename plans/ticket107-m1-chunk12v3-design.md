@@ -3056,3 +3056,44 @@ them with summed size and the seed-noise yardstick"). RL-478: no veto, reproduci
 changes; the abstract check shifts towards finer K by about one between-group SE (approach 2 K 6 / 9 clearer; approach 1
 K 6 focal plain 3.0 SE). Seed-to-seed article-membership differences are about ten times the weight-form difference
 (23–45 % of articles change their largest community between seeds). Main reading unchanged; no decision taken.]*
+
+*[2026-12-04, **planted-world test of off-diagonal links — DECIDED to plan and run while stage 3 fits** (owner: "please
+make a record to plan and run planted world test for the offdiagonal values while stage 3 will be fitting"). The design
+below is the assistant's **proposal**; its details are not decided. Nothing is built or run yet.
+**Question.** The fitted core matrices are diagonal (off-diagonal cells at the positivity floor, a genuine constrained
+optimum, RL-275), and ties between communities are rebuilt through mixed memberships (RL-275, RL-277). Is that a property
+of the data (no links between communities strong enough to detect) or of the method on data this sparse (links that exist
+are turned into mixed memberships)? **Hypothesis (assistant's, untested):** under KL an off-diagonal cell Z_r[k,l]
+predicts ties for every member of k with every member of l; in sparse matrices most of that block is empty cells, which KL
+charges in proportion to the predicted weight, whereas a mixed membership adds predicted ties for one entity only — so
+on sparse data the fit prefers mixed memberships.
+**World (proposal).** `fit/worlds.planted_truth` extended: approach 2's facets and relations (approach 1 as a second arm if
+time allows); K_true = K₂ (the K chosen for approach 2); memberships as in the code-check world (60 % pure, 40 % mixed with
+main share 0.55–0.85; degree multipliers resampled from the trial's degrees); no semantic-only or child-only community;
+diagonal core cells as in the code-check world; **planted off-diagonal cells** Z_r[k,l] = ρ·√(Z_r[k,k] Z_r[l,l]) for two
+community pairs in one relation; Poisson counts; the trial's missing-row shares and one hold-out group by the trial's rules.
+**Arms (proposal).** Link strength ρ ∈ {0, 0.1, 0.3, 0.6} (ρ = 0: false-detection control); the relation carrying the link:
+one social (article×journal, where structured starts kept a little off-diagonal weight) and one semantic (child×article);
+density: the trial's ties per entity vs 4 × denser (tests the sparsity part of the hypothesis); start: the production start
+(S3 10 %) vs the planted truth (whether the off-diagonal solution is a local optimum the production start does not reach,
+or one the loss leaves). 5 world seeds per arm, one fit each: 4 × 2 × 2 × 2 × 5 = 160 fits on small worlds. Fit settings
+as stage 3 (KL, W1, no off-diagonal penalty, the stage-3 λ at K_true). Cost measured on one test fit before submission.
+**Readings (proposal).** Per relation, after matching fitted to planted communities (matched cosines): (1) recovered
+off-diagonal share of reconstructed tie weight vs the planted share; (2) the planted cell's recovered value ÷ its planted
+value; (3) membership spread (entropy, largest share) of entities at the ends of planted between-community ties, fitted vs
+planted — the absorption reading; (4) closure ratio and co-membership on crossing ties — whether these standing readings
+flag missed links, which would make them a diagnostic for the real fits; (5) training loss, production start vs truth
+start; (6) held-out AP, production start vs truth start. Noise yardstick: SE over the 5 world seeds; ρ = 0 arm for the
+false-detection rate.
+**Reading rule (proposal).** At the trial's density: if the recovered share reaches at least half of the planted share at
+ρ ≥ 0.3, our diagonal cores are evidence against between-community links of that size, and the smallest recovered ρ is the
+detection limit, reported beside the off-diagonal share; if no ρ is recovered, diagonality says nothing about
+between-community links in our data — the off-diagonal share is reported with that limit, and between-community structure
+is read from mixed memberships and crossing ties only.
+**When.** After K₁ and K₂ are chosen (K_true depends on them), built and tested while stage 3 runs; the owner submits.
+RL-479.]*
+
+*[2026-12-04, **GLOSSARY E9 corrected** (owner: "you can correct glossary e9"): likelihood equivalence for hard partitions
+only; KL as Poisson-like for weighted ties; the coherence readings as self-pair-excluded variants; tie alignment related to,
+not identical with, bipartite modularity (permutation-adjusted); fitted cores diagonal in practice; null model vs null
+distribution. RL-479.]*
