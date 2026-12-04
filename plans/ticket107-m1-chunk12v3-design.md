@@ -3097,3 +3097,10 @@ RL-479.]*
 only; KL as Poisson-like for weighted ties; the coherence readings as self-pair-excluded variants; tie alignment related to,
 not identical with, bipartite modularity (permutation-adjusted); fitted cores diagonal in practice; null model vs null
 distribution. RL-479.]*
+
+*[2026-12-04, **membership margins at the candidate K (cheap reporting, RL-480)**, prompted by the owner's question on the
+validity of the main-community closure ratio (option b1) under a soft partition. Articles are sharp (median largest
+membership 1.0; margin < 0.2 for 6–11 %), child hyperedges and journals less so (21–27 %); 13–61 % of a relation's visible
+tie weight has an end with margin < 0.2. Most main-community changes between seeds are of articles sharp in each seed.
+Assistant's proposal (not decided): a soft closure ratio (co-membership-weighted, no argmax) as the main form of (b1),
+the argmax form beside it for comparability with earlier stages.]*

@@ -6263,3 +6263,26 @@ fuzzy modularity on the article projection; tie alignment = observed term of a w
 2007) with a permutation reference, related not identical; diagonal cores in practice leave soft memberships, community-
 specific within strengths and several relations as the differences from the planted-partition model; null model vs null
 distribution (Guimerà, Sales-Pardo & Amaral 2004).
+
+### RL-480 — 2026-12-04 — Largest / second-largest membership at the stage-2 candidate K; main-community change by margin (saved fits only)
+Owner: "do we know the distribution of the largest and second largest community membership values under k=4,5 and 6?"
+(question on the validity of the main-community closure ratio, option (b1), under a soft partition). Cheap reporting,
+run without a separate approval (standing rule). `fit/stage2_membership_margins.py` → `fit/results/stage2/membership_margins.json`
+(stage-2 cells approach 1 K 4/5/6, approach 2 K 4/5/6/9; 10 groups × 5 seeds; weighted memberships, squared size;
+entities with ≥ 1 visible tie; ≈ 1 min, incline, 10 workers). p1 / p2 = largest / second-largest membership, margin =
+p1 − p2; mean over seeds per group, mean ± SE over groups (SE ≤ 0.012 throughout).
+* Articles: median p1 1.000 (approach 2 K 9: 0.989); 25th percentile 0.93 / 0.90 / 0.90 (approach 1 K 4/5/6), 0.88 /
+  0.85 / 0.83 / 0.75 (approach 2 K 4/5/6/9); margin < 0.2 for 6.4–6.9 % (approach 1), 7.2–8.9 % (approach 2 K 4–6),
+  11.3 % (K 9).
+* Margin < 0.2, K 4 → K 6: child hyperedges 23–26 % (median p1 0.80–0.84); journals 21–27 %; authors 15–18 %;
+  organisations 10–11 % (approach 1), 13–16 % (approach 2); parents 6–8 %.
+* Share of visible tie weight with at least one end of margin < 0.2, K 4 → K 6: article×journal 50 → 59 % / 44 → 61 %;
+  child×article 39 → 42 %; parent×child 39–45 %; author×affiliation 25 → 29 %; article×affiliation 29 → 35 %;
+  author×article 22 → 25 %; article×article 13 → 15 %.
+* Main community changed between two seeds (articles, matched communities): all 24 / 31 / 35 % (approach 1 K 4/5/6),
+  23 / 30 / 36 / 45 % (approach 2 K 4/5/6/9). By the article's margin in the first seed: < 0.1 → 52–66 %; ≥ 0.5 →
+  19–41 %. Articles with margin ≥ 0.5 are 76–85 % of articles and give 68–76 % of all changes.
+Reading: near ties raise an article's chance of changing main community between seeds (about 2.5 × at K 4), but most
+changes are of articles that are sharp within each seed — the communities' boundaries differ between seeds (consistent
+with RL-470). Within one fit, the within / crossing class of 13–61 % of tie weight (by relation) is decided by an
+argmax on a near tie (margin < 0.2).
