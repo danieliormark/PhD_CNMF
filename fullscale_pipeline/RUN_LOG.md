@@ -6467,3 +6467,12 @@ Test fits (K 4, group 0, seed 1, scratch; one per new arm): J2_A1 (approach 1) 1
 1,168 epochs, 356 s; J2_s065 (approach 1) 1,583 epochs, 533 s; J1_s065 (approach 1) 1,616 epochs, 540 s; all converged;
 relation weights as intended. Cost ≈ 47 CPU-hours at K 4 (44 tasks), ≈ 90 at K 6 (57 tasks, fits ≈ 1.5× longer). K 6
 condition (owner: only if it runs in parallel without extra wall time): reported to the owner, not decided.
+
+### RL-491 — 2026-12-04 — Stage-3 analysis specification proposed (no fits); stage-3 fits submitted (owner)
+Owner: "both are submitted; please prepare the analysis specification" (stage3_K4.sh and stage3_K6.sh submitted by the
+owner). Specification: `plans/ticket107_layer2/stage3_analysis_spec.md` (proposal; open decisions O1–O9 with
+recommendations). Read for it, no fits: stage-2 J2 fits at K 4, r 0.3, 50 per approach — share of communities with
+presence ≥ 0.5 in both domains 1.000 in every fit; mean over communities of min(semantic, social presence) 0.909 (seed
+SD 0.010, approach 1) / 0.825 (0.019, approach 2); lowest community per fit 0.805–0.887 / 0.555–0.741. Trial build
+article×article: 1,107 pairs, 739 tied articles, 207 connected co-author groups (largest 159, 143 of size 2, 5 of size
+≥ 10). Gate and vetoes at K 4 pass in both approaches (stage2_analysis_K4.json: K 4 a candidate, nothing removed).

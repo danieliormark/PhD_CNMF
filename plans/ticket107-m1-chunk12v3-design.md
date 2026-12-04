@@ -3214,3 +3214,15 @@ at K 4 = the D1 re-check J1 fits. Test fits of every new arm converged (356–54
 reported, not decided. Analysis: the 2026-11-02 pre-registrations (L2.4, L2.5, A1) are to be restated in the measures
 decided since (AP within tie-count classes, δ = 10 % of the reference arm's gain, membership permutation test, paired-seed
 rule) and put to the owner before coding. RL-490.]*
+
+*[2026-12-04, **stage-3 analysis specification — PROPOSED** (owner: "both are submitted; please prepare the analysis
+specification"): `plans/ticket107_layer2/stage3_analysis_spec.md`. Restates the 2026-11-02 pre-registrations (3a L2.5
+Part 4, 3b A1 criteria, 3c L2.4) and 3d (RL-403/404/436/438) in the measures decided since: semantic-equal held-out
+existence (AP within tie-count classes) and its gain over the degree-only reference; Δ paired by hold-out group, SE over
+10 groups; classes with δ = 10 % of the reference arm's gain; membership change = D1-M2 permutation test (paired seeds,
+9,999 shuffles) and a 5 % minimum, Track A on articles deciding; community-count comparisons as D1-M4 (Δ̄ ≥ 0.2);
+captured share under KL = deviance explained c_r (D1-M3); text check = abstract-similarity level reading. Consequences
+of K₁ = K₂ and J*₁ = J*₂: no cross-fits. Context measured for A1 criterion B3: all four communities have presence ≥ 0.5
+in both domains in every stage-2 J2 fit at K 4 (mean weaker-domain presence 0.909 / 0.825, approach 1 / 2). Co-author
+groups of the trial build: 207 (739 tied articles, largest 159). Open for the owner: O1–O9 (spec §8, Table 6), each with
+a recommendation. RL-491.]*
