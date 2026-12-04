@@ -345,6 +345,10 @@ It is reported beside K 4 to show whether the K-4 verdicts hold at the reserve r
 - **Cost:** no fits. The analysis is about 1–2 CPU-hours per K (D1 analysis about 30 min at 16 workers; abstract
   reading about 20 min).
 - **When:** after the stage-3 post-processing. 3d also needs the D1 re-check fits.
+- **Written 2026-12-04 (RL-495):** `fit/stage3_analysis.py`, tests `fit/tests/test_stage3_analysis.py`, job
+  `fit/slurm/stage3_analysis.sh K`. The choices the code makes beyond this text are listed in the design doc
+  (2026-12-04, RL-495). One of them needs the owner: §2 M2 lists journals among the matched facets, but C6 excludes
+  the journal facet. The code decides with C6 and reports the matching with journals beside it.
 
 ## 8. Open decisions
 

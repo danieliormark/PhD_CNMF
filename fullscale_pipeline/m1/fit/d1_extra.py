@@ -101,6 +101,12 @@ def idea_one(f, rds, c):
     from .aggregate import load_UZ
     U, Z = load_UZ(f["dir"])
     P = M.weighted_memberships(U, Z, {r: tuple(v) for r, v in f["result"]["relations"].items()})["article"]["P"]
+    return idea_from_P(P, c)
+
+
+def idea_from_P(P, c):
+    """The idea readings of one fit from its articles' weighted memberships P (split out of idea_one for stage 3,
+    2026-12-04; same computation)."""
     r, s = c["iu"]
     cm = (P @ P.T)[c["iu"]]
     nP = np.sqrt((P * P).sum(1)); cos = cm / np.maximum(nP[r] * nP[s], 1e-300)

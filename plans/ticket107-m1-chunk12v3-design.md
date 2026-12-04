@@ -3254,3 +3254,19 @@ RL-493.]*
 *[2026-12-04, **stage-3 analysis — O2 DECIDED** (owner: "O2 I approve, please write the analysis code"): non-inferiority
 decides A1 criteria B2 and B4 (Δ̄ − 1.833 SE > −δ, δ = 10 % of A0's value); equivalence verdict reported beside; a gain
 beyond δ shown. All of O1–O9 now decided (O5 deferred). Analysis code being written. RL-494.]*
+
+*[2026-12-04, **stage-3 analysis code written** (owner: "please write the analysis code"): `fit/stage3_analysis.py`,
+tests `fit/tests/test_stage3_analysis.py` (12 known-answer tests pass), job `fit/slurm/stage3_analysis.sh K` (the owner
+submits after the stage-3 post-processing of that K). It implements spec revision 3 with O1–O9 as decided and reuses the
+decided D1 code unchanged (classes, permutation tests, D1-M2 with paired seeds, D1-M4). Choices the spec did not fix,
+made in the code and put to the owner: (1) team-shaped test counts only co-author groups with ≥ 2 covered articles, as
+D1-M4 counts journals; (2) people coherence uses the social entities of the approach's full data for every arm, so N and
+J1 get a reading of whether they group co-authored / same-journal articles without seeing those ties; (3) the stability
+gate is computed in the analysis with aggregate.py's rule, because the D1 re-check fits (stage2_recheck) are not
+aggregated; (4) **spec inconsistency, owner to confirm**: §2 M2 lists journals among the facets matched in 3a, while C6
+(RL-410 (b)) excludes the journal facet from matching in every comparison; the code decides with C6 (journal excluded)
+and reports Track A with journals in the matching beside. Cheap reporting extras added (auto-accepted rule): M4 chance
+reference (derived memberships shuffled over persons), B3 continuous reading classified at 10 % (reported only), c_r of
+every relation per comparison. Plumbing stand-in (3 groups; stage-2 J2 fits at other r relabelled as stage-3 arms; numbers
+meaningless, not read): every path runs (108 s + 20 s); hidden reference cells identical in both approaches; band tie
+counts identical in both approaches for every facet; 207 co-author groups over 739 articles. RL-495.]*

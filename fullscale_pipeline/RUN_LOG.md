@@ -6497,3 +6497,16 @@ Owner: "O2 I approve, please write the analysis code". Non-inferiority decides A
 5 %, margin 10 % of A0's value); the equivalence verdict is reported beside each, with any gain beyond δ shown. Spec
 §2 M4 formula corrected to the decided tie-weighted mean (O8; the formula had still shown the unweighted mean). All of
 O1–O9 decided (O5: text check deferred). `fit/stage3_analysis.py` being written; nothing run.
+
+### RL-495 — 2026-12-04 — Stage-3 analysis code written and tested (no real run)
+Owner: "O2 I approve, please write the analysis code". `fit/stage3_analysis.py` (3a–3d at one K; outputs
+`fit/results/stage3/stage3_analysis_K{K}.{json,md,log}`), `fit/tests/test_stage3_analysis.py` (12 known-answer tests on
+toy inputs, all pass; `fit.tests.test_d1_extra` still passes after `d1_extra.idea_from_P` was split out of `idea_one`,
+same computation), `fit/slurm/stage3_analysis.sh K` (16 cores, ≈ 10 min estimated). Guard: the run stops with the list of
+missing fits unless every arm has 10 groups × 5 seeds (checked at K 4: J2 found, all stage-3 arms and the J1 re-check
+arm missing, as expected). Plumbing stand-in in the scratchpad (3 hold-out groups; stage-2 K-4 J2 fits at r 0.45 / 0.6 /
+0.0 / 1.0 relabelled as A1 / 0.65 / J1_s065 / J1, and r 0.6 as N in a second pass; numbers meaningless, not read, not
+kept): all paths run (108 s and 20 s on 12 workers); checks: semantic reference identical across approaches (max
+difference 0.0), tie-count bands identical in both approaches for every facet, 207 co-author groups / 739 tied articles.
+Implementation choices and the spec inconsistency on journal matching in 3a M2: design doc 2026-12-04 (owner to
+confirm (4)).
