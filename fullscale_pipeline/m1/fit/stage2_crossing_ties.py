@@ -27,8 +27,9 @@ from .stage2_readings import stage2_cells
 from .stage2_closure import recon_kk, onehot, margin, BAND
 
 CELLS = {1: (4, 6), 2: (4, 6)}
+HELDOUT_ONLY = os.environ.get("M1_HELDOUT_ONLY") == "1"   # (a) only (re-run 2026-12-04 with AP, RL-484)
 SOFT_BINS = ((0.0, 0.2), (0.2, 0.5), (0.5, 1.01))
-from .measures import _auc
+from .measures import _auc, within_class_ap
 
 
 def classes(Pa, Pb, r, c):
@@ -40,6 +41,20 @@ def classes(Pa, Pb, r, c):
     return {**hard, **soft}
 
 
+def _ap_block(ht, he, wt, we, dt, de, rd, scale, kt, ke):
+    """AP within tie-count classes (the decided existence measure, measures.within_class_ap) of the hidden ties in kt
+    against the hidden empty cells in ke: model, degree-only reference (tie weights), degree-only rule (tie counts),
+    chance; gains = model minus each."""
+    if kt.sum() == 0 or ke.sum() == 0:
+        return {}
+    am, left, ch = within_class_ap(ht, he, rd, scale, kt, ke)
+    aw = within_class_ap(wt, we, rd, scale, kt, ke)[0]; ac = within_class_ap(dt, de, rd, scale, kt, ke)[0]
+    if am is None:
+        return {}
+    return {"model": am, "ref_weights": aw, "rule_counts": ac, "chance": ch, "left_out": left,
+            "gain_vs_ref_weights": am - aw, "gain_vs_rule_counts": am - ac}
+
+
 def heldout_by_class(U, Z, rd, Pa, Pb):
     if len(rd.hid_tie_row) == 0:
         return None
@@ -49,12 +64,23 @@ def heldout_by_class(U, Z, rd, Pa, Pb):
     nr = np.bincount(rd.tie_row, minlength=rd.shape[0]); nc = np.bincount(rd.tie_col, minlength=rd.shape[1])
     dt = nr[tr].astype(float) * nc[tc]; de = nr[er].astype(float) * nc[ec]
     ct, ce = classes(Pa, Pb, tr, tc), classes(Pa, Pb, er, ec)
+    # degree-only reference (tie weights): summed visible tie values of the row entity x those of the column entity (ranks
+    # cells as x^0 = row total x column total / grand total; the reference of every held-out gain in the project)
+    sr = np.bincount(rd.tie_row, weights=rd.tie_val, minlength=rd.shape[0]); sc = np.bincount(rd.tie_col, weights=rd.tie_val, minlength=rd.shape[1])
+    wt, we = sr[tr] * sc[tc], sr[er] * sc[ec]
+    n_empty_obs = int(rd.obs_row_mask.sum()) * rd.shape[1] - (rd.shape[0] if rd.diag_masked else 0) - len(rd.tie_row) - len(tr)
+    scale = math.floor(0.10 * n_empty_obs) / len(he)          # each sampled empty cell stands for `scale` empty cells
+    allE = np.ones(len(he), bool)
     out = {"all": {"auc_model": _auc(ht, he), "auc_degree": _auc(dt, de)}}
+    for lab, kt, ke in (("all", np.ones(len(ht), bool), allE),):
+        out["all"].update(_ap_block(ht, he, wt, we, dt, de, rd, scale, kt, ke))
     for k in ct:
         m, me = ct[k], ce[k]
         x = {"tie_share": float(m.mean()), "tie_weight_share": float(rd.hid_tie_val[m].sum() / rd.hid_tie_val.sum()),
              "empty_share": float(me.mean())}
         if m.sum() >= 5:
+            x.update({f"ap_vs_all_empty_{k2}": v2 for k2, v2 in _ap_block(ht, he, wt, we, dt, de, rd, scale, m, allE).items()})
+            x.update({f"ap_within_class_{k2}": v2 for k2, v2 in _ap_block(ht, he, wt, we, dt, de, rd, scale, m, me).items()})
             x["vs_all_empty_model"] = _auc(ht[m], he); x["vs_all_empty_degree"] = _auc(dt[m], de)
             x["vs_all_empty_gain"] = x["vs_all_empty_model"] - x["vs_all_empty_degree"]
             if me.sum() >= 20:
@@ -101,7 +127,8 @@ def unit(task):
             h = heldout_by_class(U, Z, rd, Pa, Pb)
             if h is not None:
                 row["heldout"][name] = h
-            row["pairs"][name] = pair_matrices(U, Z, rd, Pa, Pb)
+            if not HELDOUT_ONLY:
+                row["pairs"][name] = pair_matrices(U, Z, rd, Pa, Pb)
         rows.append(row)
     return {"approach": a, "K": K, "group": g, "rows": rows}
 
@@ -140,6 +167,8 @@ def summarise(units):
         keys = sorted(set().union(*gm))
         cell["heldout"] = {k: {**(_ms([g.get(k) for g in gm]) or {}), "seed_sd": float(np.mean([s[k] for s in sd if k in s])) if any(k in s for s in sd) else None}
                            for k in keys}
+        if HELDOUT_ONLY:
+            S[f"approach_{a}_K{K}"] = cell; continue
         # (b) matched pair matrices
         cos_all = []
         per_group = {}
@@ -192,7 +221,7 @@ def main():
     S = summarise(units)
     for u in units:                                      # drop the membership arrays and matrices from the per-group record
         for rw in u["rows"]:
-            rw.pop("P_article"); rw.pop("pairs")
+            rw.pop("P_article"); rw.pop("pairs", None)
     json.dump({"summary": S, "per_group": units}, open(a.out, "w"), indent=1)
     print("written", a.out)
 

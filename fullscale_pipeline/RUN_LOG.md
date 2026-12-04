@@ -6357,3 +6357,28 @@ semantic relations, article×journal and the affiliation relations (every pair r
 is a relocation of crossing weight from sharply placed pairs to entities with mixed membership within the same community
 pairs, not missing links between communities. Exceptions: author×article and article×article, where some community pairs
 are under-rebuilt (< 0.8) and others over-rebuilt (up to 1.4–2.7).
+
+### RL-484 — 2026-12-04 — Reading (a) of RL-483 re-run with the decided existence measure (AP within tie-count classes) and the degree-only reference (tie weights)
+Owner: "why did you use AUC instead of average percision as a measure?" RL-483 (a) used AUC against all hidden empty
+cells and the degree-only rule (tie counts); the decided existence measure is AP within tie-count classes (2026-11-13) and
+every held-out gain in the project is taken over the degree-only reference (tie weights, ranking s_i·s_j). Re-run:
+`M1_HELDOUT_ONLY=1 python -m fit.stage2_crossing_ties` → `fit/results/stage2/crossing_ties_heldout_ap.{json,log}` (6 min).
+Validation: overall AP, reference AP (tie weights and tie counts) and chance identical to `measures.heldout_two_part`
+(6 digits, 6 relation-fits). Per membership class, the class's hidden ties ranked against all hidden empty cells of the
+same tie-count class; AP model / reference (tie weights) / chance, mean over groups (SE over groups; seed SD), K 4,
+approach 1 (approach 2 within 0.004):
+* child×article: sharp crossing (20 % of hidden ties) 0.042 / 0.062 / 0.031, gain −0.021 ± 0.002 (seed SD 0.005); sharp
+  within (18 %) 0.166 / 0.046 / 0.013, +0.120; an end near a tie (62 %) 0.178 / 0.153 / 0.118, +0.025; all 0.184 /
+  0.147 / 0.111, +0.037. K 6: crossing −0.016 (approach 1) / −0.015 (approach 2), within +0.130 / +0.127.
+* parent×child: crossing 0.043 / 0.072 / 0.024, −0.030 ± 0.005; within 0.135 / 0.041 / 0.007, +0.094; near a tie
+  +0.003 ± 0.002; all 0.070 / 0.050 / 0.021. K 6 crossing −0.025 / −0.026.
+* author×affiliation: crossing 0.0005 / 0.0011 / 0.0004; within 0.0036 / 0.0007; all 0.0034 / 0.0016 / 0.0013.
+  article×affiliation (approach 2): crossing 0.0031 / 0.0050 / 0.0023; within 0.0107 / 0.0028; all 0.0129 / 0.0104 /
+  0.0059 (the model is above the reference overall; RL-483's AUC deficit of this relation was a property of AUC).
+* Crossing ties against crossing empty cells only (ranking among cells whose ends the model places sharply in different
+  communities): child×article gain +0.033 ± 0.003 (model 0.132, chance 0.057); parent×child −0.002 ± 0.009; affiliation
+  +0.0015 to +0.0034.
+Reading: unchanged in direction from RL-483 — hidden ties between sharply placed entities in different communities get
+lower scores from the model than from the degree-only reference, ties within communities much higher, overall above the
+reference; among crossing cells the model still separates tied from empty ones in child×article. AUC and AP disagree on
+the K 6 vs K 4 direction of the crossing deficit (AUC larger at K 6, AP smaller); no K trend is read from this.

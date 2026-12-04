@@ -3157,3 +3157,9 @@ raised, not decided; the planted off-diagonal test remains the next evidence.]*
 expected to take extra time, its fine to run K6 as well"). K 6 is added to stage 3 if, when the stage-3 jobs are built,
 the K-6 fits run in the same submission without lengthening its expected wall time (to be checked against the cluster
 limits and K-6 fit times and reported to the owner before submission); otherwise K 6 stays the reserve only.]*
+
+*[2026-12-04, **reading (a) re-run with the decided measures; GLOSSARY E11 added** (owner: "why did you use AUC instead of
+average percision"; "'degree only' is used frequently enough to earn a place in glossary"). RL-483's (a) had used AUC and
+the degree-only rule (tie counts) instead of the decided AP within tie-count classes and the degree-only reference (tie
+weights); re-run RL-484, same direction of result (crossing-tie deficit −0.015 to −0.030 AP in the semantic relations,
+within-community surplus +0.09 to +0.13). E11 defines both degree-only quantities and the held-out AP.]*

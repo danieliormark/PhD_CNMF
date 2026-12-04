@@ -677,6 +677,71 @@ ties a1–a2, a1–b1, m–b1, m–a2. Hard: crossing = a1–b1 and m–b1; data
 ratio 0.60. Soft: C = 0.90, 0.18, 0.42, 0.60; data share 0.475, reconstruction 0.373, ratio 0.79. Move m to (0.45, 0.55)
 (reconstruction held fixed): hard ratio 0.60 → 0.90 (m–b1 becomes within, m–a2 crossing); soft 0.79 → 0.83.
 
+### E11. What are the degree-only rule and the degree-only reference, and how is held-out existence scored against them?
+
+*Written 2026-12-04 (owner: "please remind me what is a degree-only rule in our case. I think 'degree only' is used
+frequently enough to earn a place in glossary"); concepts only. Decided names: design doc 2026-11-13 ("proposal 1");
+existence measure: design doc 2026-11-13 (AP within tie-count classes).*
+
+**Purpose.** A model that predicts hidden ties well may only be exploiting the fact that busy entities (many or strong
+visible ties) get more ties. The degree-only quantities score a cell from the two entities' visible ties alone, with no
+communities; the model's **gain over the degree-only reference** is what its communities add beyond that.
+
+**Two quantities, two names.** For one relation of one fit (visible ties only; one hold-out group's hidden cells are not
+counted):
+
+$$n_i = \text{number of visible ties of row entity } i, \quad n_j = \text{the same for column entity } j$$
+
+$$s_i = \sum_{j'} x_{ij'}, \quad s_j = \sum_{i'} x_{i'j}, \quad S = \sum_{i',j'} x_{i'j'}$$
+
+- $x_{ij}$ — the visible tie value of cell (i, j) (0 for an empty cell), after the relation's weighting and normalisation;
+- $s_i$, $s_j$ — the summed visible tie values of the row and column entity; $S$ — the relation's total visible tie value.
+
+**Degree-only rule (tie counts)** — score of cell (i, j) = $n_i \cdot n_j$. Also defines the tie-count classes below.
+
+**Degree-only reference (tie weights)** — the value a cell would hold if tie weight were spread over cells only in
+proportion to how much each end has, with no communities (the degree null of E9):
+
+$$\hat x^{0}_{ij} = \frac{s_i\, s_j}{S}$$
+
+Used (a) by the placed rule, as an expected cell value; (b) as the held-out reference score in every "gain over the
+degree-only reference" (λ rule C, the weight curve, D1, stage-2 readings). The code ranks cells by $s_i s_j$; dividing
+by $S$ (the same for every cell of the relation) does not change the ranking.
+
+**Worked example.** Article *a* has three visible child ties with values 1, 1, 2 ($n_a = 3$, $s_a = 4$); child hyperedge
+*c* has two, with values 1 and 0.5 ($n_c = 2$, $s_c = 1.5$); the relation's total is $S = 100$. Rule (tie counts):
+3 × 2 = 6. Reference (tie weights): 4 × 1.5 / 100 = 0.06. A pair of entities with more or stronger visible ties gets a
+higher score from both, whatever their communities.
+
+**How held-out existence is scored (AP within tie-count classes).** In each hold-out group some ties are hidden (hidden
+ties) and a sample of empty cells is hidden too (hidden empty cells; each sampled empty cell stands for the group's real
+number of empty cells ÷ the sample size). A scorer (the model's rebuilt value $\hat x_{ij}$, or $s_i s_j$) sorts these
+hidden cells from highest to lowest score. **Average precision (AP)** walks down this list and, at each hidden tie,
+takes the share of ties among the cells scored at or above it; AP is the mean of these shares over the hidden ties:
+
+$$\text{AP} = \frac{1}{|T_h|}\sum_{t \in T_h} \frac{\text{hidden ties with score} \ge \text{score of } t}{\text{hidden cells with score} \ge \text{score of } t}$$
+
+- $T_h$ — the hidden ties; "hidden cells" counts hidden ties plus hidden empty cells (each empty cell with its weight).
+
+AP = 1 when every hidden tie scores above every hidden empty cell; a scorer that orders cells at random has AP equal to
+the share of ties among all hidden cells (the **chance level**). AP looks at the top of the list — whether ties are among
+the highest-scored cells — which is what matters when ties are rare (at stage 2, one hidden tie per about 8 hidden empty
+cells in child×article, 47 in parent×child, 170 in article×affiliation and 770 in author×affiliation, from the chance
+levels 0.11 / 0.021 / 0.0059 / 0.0013). **Within tie-count classes:** hidden cells are grouped by the visible tie counts of their two ends (bands 1, 2–3,
+4–7, 8–15, … for each end); AP is computed inside each class and the classes are averaged, weighted by their numbers of
+hidden ties. A scorer then gains nothing from preferring busy entities over quiet ones, since it competes only with cells
+whose ends are about as busy; classes without a sampled empty cell are left out (share reported).
+
+**Why AP and not AUC.** AUC is the probability that a randomly drawn hidden tie scores above a randomly drawn hidden
+empty cell (0.5 = random). With very few ties among very many empty cells, AUC is dominated by the mass of easily
+rejected empty cells and can look high while the top of the ranking is poor; precision–recall measures are recommended
+for link prediction for this reason (Yang, Lichtenwalter & Chawla 2015, *Knowledge and Information Systems*; on
+imbalanced classification generally, Saito & Rehmsmeier 2015, *PLOS ONE*). AUC is reported beside AP only.
+
+**Limits.** Both degree-only quantities use visible ties only, so they are weaker for entities with few visible ties; the
+tie-count classes control busyness only up to the width of a band (within a band, $s_i s_j$ still varies and can still help
+the reference).
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community
