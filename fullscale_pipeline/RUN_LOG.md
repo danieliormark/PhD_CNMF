@@ -6573,3 +6573,21 @@ facet: 0.036 at 100, 0.042 at 75). `plans/ticket107_layer2/test_architecture.{py
 test 632 of 720 fits finished (one error file holds only a ConstantInputWarning from a Spearman correlation); stage-3
 and D1 re-check fits not started yet. Owner reports the triangulation summary is in `plans/ticket107_layer2/` (no
 reply from the other model saved yet).
+
+### RL-500 — 2026-12-05 — Triangulation of the two-component reading received (owner's file); assessment (no decision)
+Owner added `plans/ticket107_layer2/Triangulation on the two-component model of entropy(instability)` (another model's
+review of `two_component_reading_triangulation.md`; merged from GitHub, commit 22991d1). Its verdict: identity correct;
+retain the reading with revisions. Assessment given to the owner (proposed revisions, NOT decided; the reading itself is
+not yet official): (1) agree — call the terms "within-fit mixedness" and "restart disagreement", never aleatoric /
+epistemic; (2) agree in principle on facet numbering freedom (GLOSSARY E2): for per-entity readings, match each facet on
+its own (needs no cross-facet assumption); for statements linking communities across facets, align within each fit
+first (fit/align.py, RL-260); the joint-vs-own check (RL-498: 100 % at K 4, 95–100 % at K 5–9) is kept as a standing
+check; (3) agree — "contested" is a descriptive label, not evidence of lying between communities; planted world to
+include the reviewer's five entity types; (4) correction to the review: restarts do not share anchor subsets (each seed
+draws its own 80 %, 2026-11-12); the stage-2 groups differ by hidden cells; in stage 4 (one data set) restarts are
+exchangeable; JSD stabilisation curve over growing subsets of the 100 seeds to be reported; (5) agree — examples in
+divergence in bits (sharp switch 0.53 bits, not distance 0.61); (6) agree — unweighted row-normalised memberships
+reported beside the weighted ones; (7) agree — "degree-stratified permutation reference" instead of "chance", strata by
+relation-specific tie counts; (8) agree — mode detection to be pre-specified for stage 4; (9) new reference verified:
+Belford, Mac Namee & Greene (2018), Expert Systems with Applications 91:159–169 (NMF topic-model instability across
+initialisations).
