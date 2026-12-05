@@ -974,6 +974,20 @@ only, m_a 0.167: 0.97). Then β_r{A, B} = 0.96, β_parent×child = 1.79, β_arti
 r and over-rebuilt in the other relation at each end, seesaw score 0.04 toward each. The split follows the cost at each
 end, which depends on how many other relations the end takes part in, their sizes and relation weights.
 
+*Two routes, as a formula.* With diagonal cores, the reconstructed tie weight from an A-child i (row (1 − m_c, m_c)) to a
+B-article j (row (m_a, 1 − m_a)) in r is
+$$\hat x_{ij} = (1-m_c)\,Z^{(r)}_{AA}\,m_a \;+\; m_c\,Z^{(r)}_{BB}\,(1-m_a)$$
+(first term: through community A, the B-article partly in A; second: through community B, the A-child partly in B). The
+side-effects where the data have no ties: parent×child, A-child to B-parent, x̂ = m_c Z^(parent×child)_BB; article×journal,
+B-article to A-journal, x̂ = m_a Z^(article×journal)_AA (likewise A-organisations, A-articles).
+
+*Where a seesaw can show, approach 2 (other relations of each end of the carrier relation; "free" = an end in no other
+relation, so absorption there is exact and leaves no seesaw).* parent×child: parents free; children → child×article.
+child×article: children → parent×child; articles → article×affiliation, article×article, article×journal; no free end.
+article×article: both ends articles → child×article, article×affiliation, article×journal; no free end.
+article×affiliation: organisations free. article×journal: journals free. A free end is not always used alone: in planted
+parent×child worlds children also absorbed part (RL-503, RL-504).
+
 **The no-link yardstick.** How obtained: the planted worlds with ρ = 0 (RL-485–488, RL-503) have no community link in any
 relation (diagonal true cores); their ties are Poisson draws from the true memberships and cores, at the trial's sizes,
 missing rows and hold-out rules, fitted with production settings. In each such fit, β is computed for every relation and
