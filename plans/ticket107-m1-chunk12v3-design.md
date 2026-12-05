@@ -3314,3 +3314,11 @@ is seen at least twice with probability 0.96 (0.89 at 75); SE of the median enti
 facet (approach 1 organisations; 0.042 at 75). The check after fitting (Calatayud et al. 2019 stopping score) is kept.
 Cost ≈ 20–35 CPU-hours for 200 fits. K-6 reserve, if used: 100 per approach. Staged plan updated
 (`plans/ticket107_layer2/test_architecture.{py,txt}`: stage 4 200 fits, K-6 reserve 200 conditional). RL-499.]*
+
+*[2026-12-05, **stage 4 seeds — DECIDED: 100 per approach at K 4** (owner: "I approve 100 seeds"); staged plan
+updated. **Terms for the two-component reading** (owner: "restart disagreement is nice, instead of within-fit mixdness
+I'd use within-fit membership mixdness, so make it more clear"): the two parts are named **within-fit membership
+mixedness** (mean entropy of the entity's memberships within each fit) and **restart disagreement** (generalised
+Jensen–Shannon divergence across restarts, in bits). The reading itself is still a proposal (revisions from the
+triangulation, RL-500, to be folded in before it is made official). Divergence vs distance explained: GLOSSARY E12.
+RL-501.]*

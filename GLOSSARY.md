@@ -742,6 +742,47 @@ imbalanced classification generally, Saito & Rehmsmeier 2015, *PLOS ONE*). AUC i
 tie-count classes control busyness only up to the width of a band (within a band, $s_i s_j$ still varies and can still help
 the reference).
 
+### E12. What is the difference between Jensen–Shannon divergence and Jensen–Shannon distance?
+
+*(Asked 2026-12-05 in the discussion of stability across seeds; RL-501.)* They are not the same quantity in different
+units. The **distance is the square root of the divergence**, and each can be computed in bits (log base 2) or nats
+(natural log).
+
+**Divergence.** For two membership vectors $p$ and $q$ over the same $K$ communities, with $m = \tfrac12(p+q)$ and
+$H(p) = -\sum_k p_k \log p_k$:
+
+$$\mathrm{JSD}(p,q) = H(m) - \tfrac12\big(H(p)+H(q)\big) = \tfrac12\,\mathrm{KL}(p\,\Vert\,m) + \tfrac12\,\mathrm{KL}(q\,\Vert\,m)$$
+
+It is 0 for identical vectors and at most 1 bit (= ln 2 ≈ 0.693 nats) for vectors with no community in common. It extends
+to any number of vectors, $\mathrm{JSD}(p^{(1)},\dots,p^{(S)}) = H(\bar p) - \tfrac1S\sum_s H(p^{(s)})$ (Lin 1991), which is
+why it is the term that adds up exactly in an entropy split such as the two-component reading of stability across seeds.
+
+**Distance.** $d_{\mathrm{JS}}(p,q) = \sqrt{\mathrm{JSD}(p,q)}$. Unlike the divergence, it satisfies the triangle
+inequality, so it is a true metric (Endres & Schindelin 2003, *IEEE Trans. Inf. Theory* 49:1858). Range 0 to 1 when
+computed from bits, 0 to √ln 2 ≈ 0.833 from nats. Track A uses the distance from nats (1 − mean distance; the "≈ 0.17
+floor" between unrelated distributions in the toy convention refers to this scale).
+
+**Changing units** rescales by a constant: divergence in bits = divergence in nats / ln 2; distance from bits = distance
+from nats / √ln 2. **Changing between divergence and distance** is not a rescaling: the square root stretches small
+values much more than large ones.
+
+| Two memberships ($K$ = 4) | Divergence, bits | Distance (from nats) |
+|---|---|---|
+| (.26 .25 .25 .24) vs (.24 .26 .24 .26), near-uniform | 0.0007 | 0.022 |
+| (.6 .4 0 0) vs (.5 .5 0 0) | 0.0073 | 0.071 |
+| (.6 .4 0 0) vs (.4 .6 0 0) | 0.029 | 0.142 |
+| (.9 .1 0 0) vs (.1 .9 0 0), sharp switch | 0.531 | 0.607 |
+| (1 0 0 0) vs (0 1 0 0), no overlap | 1.000 | 0.833 |
+
+Both order pairs the same way (the square root is monotone), but averages differ: a mean of distances is not the square
+root of a mean of divergences, so a facet's mean Track A cannot be converted into a mean divergence. Triangle example
+with two communities: $a = (1,0)$, $b = (0.5,0.5)$, $c = (0,1)$ — divergence: $a$–$c$ = 1.0 bit > $a$–$b$ + $b$–$c$ =
+0.62, so the divergence breaks the triangle inequality; distance: 1.0 ≤ 1.12.
+
+**Which to use.** A distance between two fits (agreement of the same entity, Track A; matching) → distance, because it
+behaves like a length. A split of entropy into parts, or many vectors at once → divergence in bits, because only the
+divergence adds up with the entropies.
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community

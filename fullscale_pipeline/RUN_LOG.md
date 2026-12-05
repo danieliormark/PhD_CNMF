@@ -6591,3 +6591,11 @@ reported beside the weighted ones; (7) agree — "degree-stratified permutation 
 relation-specific tie counts; (8) agree — mode detection to be pre-specified for stage 4; (9) new reference verified:
 Belford, Mac Namee & Greene (2018), Expert Systems with Applications 91:159–169 (NMF topic-model instability across
 initialisations).
+
+### RL-501 — 2026-12-05 — Stage 4: 100 seeds per approach at K 4 decided (owner); terms of the two-component reading; GLOSSARY E12 (no fits)
+Owner: "I approve 100 seeds" → stage 4 = 2 approaches × 100 seeds at K 4 (staged plan `test_architecture.{py,txt}`; K-6
+reserve 200 conditional). Owner on terms: "restart disagreement is nice, instead of within-fit mixdness I'd use within-fit
+membership mixdness" → the two parts are "within-fit membership mixedness" and "restart disagreement" (the reading is
+still a proposal). Owner asked the difference between Jensen–Shannon distance and divergence → GLOSSARY E12
+(distance = square root of divergence; metric (Endres & Schindelin 2003, IEEE Trans. Inf. Theory 49:1858); units bits
+vs nats; worked examples; which to use where).
