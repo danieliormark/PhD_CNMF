@@ -148,11 +148,15 @@ stages.append(("STAGE 3 — pre-registered comparisons at J*, at K₁ and K₂",
                "criteria (A1 never replaces A0 automatically); 3c L2.4 classes × team-shaped communities. (weights shown for J2 binary)"))
 
 # Stage 4 — final models (owner 2026-11-28: "for the clarity this final refit could be refered as stage 4"; RL-438)
-s4 = [("final refit on all data (no hidden cells) at the settings chosen in stages 1–3, S seeds per approach; reported model = "
+s4 = [("final refit on all data (no hidden cells) at the settings chosen in stages 1–3; 75–100 seeds per approach at K 4 (owner "
+       "2026-12-05, RL-499; 100 proposed), so that modes among seeds and per-entity readings across seeds can be estimated; "
+       "check after fitting: share of held-out seeds falling into modes found among the others (Calatayud et al. 2019); reported model = "
        "converged seed with the lowest training loss that passes both vetoes (else flagged, next seed); its Track A/B agreement with "
        "the other seeds and the medoid seed reported (owner 2026-11-09)", None, ["K₁", "K₂"]),
       ("OPTIONAL graded swap at the final settings (confirmation only)", None, ["K₁", "K₂"])]
-count["stage 4"] = 2 * SEEDS
+STAGE4_SEEDS = 100                         # per approach at K 4 (owner 2026-12-05: 75-100; RL-499)
+count["stage 4"] = 2 * STAGE4_SEEDS          # K1 = K2 = 4 (RL-482)
+cond["stage 4: K-6 reserve, if used"] = 2 * STAGE4_SEEDS
 cond["stage 4: optional graded swap"] = 4 * 2 * ONE_GROUP
 stages.append(("STAGE 4 — final models", s4, "Reported models per approach at K₁, K₂; no further decision rule."))
 

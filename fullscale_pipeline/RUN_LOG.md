@@ -6563,3 +6563,13 @@ parent 0.039; 90th percentile 0.45–0.55 everywhere; share of seeds with the sa
 Seeds needed for SE ≤ 0.05 at the median entity: K 4 ≤ 52 (approach 1 organisations), K 6 ≤ 75. Justification of S 50
 per approach at K 4: design doc 2026-12-05. Two-component reading summarised for an independent check:
 `plans/ticket107_layer2/two_component_reading_triangulation.md` (proposal, not adopted).
+
+### RL-499 — 2026-12-05 — Stage 4: 75–100 seeds per approach at K 4 decided (owner); staged plan updated (no fits)
+Owner: "I think for stage 4 we could afford to run 75-100 fits per each of K4 approaches. Its better to have more fits
+than to have underreported modes" (replaces the conditional S = 50 of RL-498). Proposed within the range: 100 per
+approach (5 % mode seen at least twice: 0.963 at 100, 0.894 at 75; median-entity SE of the average membership, largest
+facet: 0.036 at 100, 0.042 at 75). `plans/ticket107_layer2/test_architecture.{py,txt}`: stage 4 = 200 fits
+(STAGE4_SEEDS = 100), K-6 reserve 200 conditional; always-run total 12,077 → 12,257. Status 00:25: planted off-diagonal
+test 632 of 720 fits finished (one error file holds only a ConstantInputWarning from a Spearman correlation); stage-3
+and D1 re-check fits not started yet. Owner reports the triangulation summary is in `plans/ticket107_layer2/` (no
+reply from the other model saved yet).

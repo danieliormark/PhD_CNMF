@@ -3306,3 +3306,11 @@ reported model stays as decided in C4. Owner asked whether choosing the reported
 answer given (choice by training loss = part of fitting; by mode or typicality only if fixed in advance and blind to
 the readings; by the readings = tuning), no decision. Summary of the two-component reading for an independent check by
 another model (owner's request): `plans/ticket107_layer2/two_component_reading_triangulation.md`.]*
+
+*[2026-12-05, **stage 4 seeds — DECIDED: 75–100 seeds per approach at K 4** (owner: "I think for stage 4 we could afford
+to run 75-100 fits per each of K4 approaches. Its better to have more fits than to have underreported modes"); replaces
+the conditional S = 50 of the previous entry. Value proposed within the range: **100** — a mode reached by 5 % of seeds
+is seen at least twice with probability 0.96 (0.89 at 75); SE of the median entity's average membership ≤ 0.036 in every
+facet (approach 1 organisations; 0.042 at 75). The check after fitting (Calatayud et al. 2019 stopping score) is kept.
+Cost ≈ 20–35 CPU-hours for 200 fits. K-6 reserve, if used: 100 per approach. Staged plan updated
+(`plans/ticket107_layer2/test_architecture.{py,txt}`: stage 4 200 fits, K-6 reserve 200 conditional). RL-499.]*
