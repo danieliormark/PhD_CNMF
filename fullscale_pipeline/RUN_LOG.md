@@ -6756,3 +6756,18 @@ article×journal 1.84 (seesaw 0.04 toward each). Consistent with the planted tes
 gives seesaw scores toward parent×child (children's end) and toward article×article and article×affiliation (articles'
 end). GLOSSARY E14 mechanism and worked example corrected. The seesaw reading itself is unchanged (it is computed for every
 relation sharing either end).
+
+### RL-507 — 2026-12-05 — E14 rewritten in precise terms; terminology terms 13–14; how the solver combines relations (no fits)
+Owner: (1) "Lets take child*article relation. Does it mean for example that the values in the artilcle factor matrix
+based on which the solver acts will also be affected by the seesaw by article*journal, article*author or article*article
+relations?" (2) "membership row in a factor matrix is rather an entity than a community attribute … You should establish
+new terminology for entities whcih participate in a relation or use several sentenses. Otherwise yoru explanations are
+misleading and impercise." GLOSSARY terminology terms 13 (loading = cell U^(f)_ik, the solver's variable, no row-sum
+constraint) and 14 (membership shares p_i, sum 1; main community; k-entity of facet f, read from the truth or the fit)
+added; E14 rewritten with k, l, k-children / l-articles, the two-route formula for general K, the solver's update and
+the toy's loadings renamed η_child, η_article (the earlier "m" clashed with the notation table). Code facts checked:
+training loss = Σ_r w_r loss_r + λ_child × child word-similarity term (`fit/loss.py`, `fit/solver.py`); one Adam step per
+epoch on every factor and core matrix with the gradient of the whole loss, then clamping at 1e-7; the gradient with
+respect to the article factor matrix is the w_r-weighted sum over all relations articles take part in; the column
+weights inside the child word-similarity term are computed without gradient (`fit/terms.column_weights`), so that term's
+gradient reaches only the children's factor matrix.
