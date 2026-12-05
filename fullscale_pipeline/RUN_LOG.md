@@ -6744,3 +6744,15 @@ minimum m = 0.168 with β_r 0.93, β_r′ 1.69, seesaw score 0.07, loss 0.65 vs 
 precision (planted no-link worlds, 84 scores per fit, 5 fits per truth): 95th percentile 0.037, bootstrap over worlds
 (2,000 resamples of the 5 worlds) 90 % range 0.035–0.039 (fitted truth); 0.030, 0.025–0.031 (synthetic). Share of
 no-link scores above 0: 0.30 / 0.23 (median −0.019 / −0.023), so a positive score alone is not a signal.
+
+### RL-506 — 2026-12-05 — Correction to the E14 toy: absorption can sit at either end of a relation (no fits)
+Owner: "under the membership scenario of your eplanation the model gives children from community A membership in
+community B. But why doesn;t it also give articles in community B membership in community A?" The RL-505 toy held
+articles pure by hand; in it articles take part only in child×article, so absorbing the community link A → B into
+B-articles' memberships is exact and free (m_a 0.25, summed loss 0, no seesaw). Toy v2 (scratch; articles also in an
+article×journal relation without a community link): the summed-loss minimum splits the absorption, A-children 0.110 in B,
+B-articles 0.085 in A, loss 0.43 (children only 0.65, articles only 0.97); β child×article 0.96, parent×child 1.79,
+article×journal 1.84 (seesaw 0.04 toward each). Consistent with the planted test (RL-504): a child×article community link
+gives seesaw scores toward parent×child (children's end) and toward article×article and article×affiliation (articles'
+end). GLOSSARY E14 mechanism and worked example corrected. The seesaw reading itself is unchanged (it is computed for every
+relation sharing either end).

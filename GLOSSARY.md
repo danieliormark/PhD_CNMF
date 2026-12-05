@@ -912,27 +912,41 @@ are the same fit.
 *(2026-12-05, owner's question after RL-504: "please explain this claim in a bit more details … Also please explain what
 does the yardstick substantively means and how did we get it".)* Terms: terminology section, terms 1–10.
 
-**Mechanism.** A facet f (e.g. children) takes part in two relations r (child×article) and r′ (parent×child), and both
-use the same factor matrix U^(f), so a child's membership row is the same in both. Suppose the data of r have a community
-link A → B (children of A also tie to articles of B) and r′ has none (children tie to parents of their own community).
-The fit can carry r's extra between-community ties in two ways. (a) In the core: Z^(r)_AB > 0, children stay pure; r and
-r′ are both rebuilt exactly. (b) In memberships: children of A get some membership m in B, the cores stay diagonal. In r,
-m lets an A-child's reconstructed tie weight reach B-articles; r alone would want m equal to the share of its ties that
-cross. In r′, the same m makes the reconstruction send tie weight from A-children to B-parents, where the data have no
-ties; r′ alone wants m = 0. The fit minimises the summed loss of both relations, so m settles between the two wishes:
-too small for r (the pair {A, B} gets less reconstructed tie weight than the data put there: β_r{A, B} < 1) and too large
-for r′ (more than the data put there: β_r′{A, B} > 1). One membership, pulled two ways, leaves the pair low on one side
-and high on the other — the seesaw. Option (a) is the better fit; option (b) is where the production fit can end (RL-503:
-weak community links are mostly not kept in the core). If f took part only in r (a single-relation facet), option (b)
-costs nothing and leaves no trace anywhere (E13). A pair that is under-rebuilt in r with r′ unaffected (β_r′ ≈ 1) is a
-community link the fit simply missed, not one absorbed into shared memberships; the seesaw score is the minimum of the two
-deviations so that it is positive only when both are present.
+**Mechanism.** A relation r (child×article) has two ends, children and articles. Each facet's factor matrix is shared by
+all relations the facet takes part in (children: parent×child and child×article; articles in approach 2: child×article,
+article×affiliation, article×article, article×journal), so an entity's membership row is the same in all of them. Suppose
+the data of r have a community link A → B (children of A also tie to articles of B) and the other relations have none.
+The fit can carry r's extra between-community ties in the core (option (a): Z^(r)_AB > 0, all entities stay pure, every
+relation rebuilt exactly) or in memberships with diagonal cores (option (b)), and under (b) at either end or both:
+children of A get some membership m_c in B, and / or articles of B get some membership m_a in A. Either lets the
+reconstruction of r send tie weight from A-children to B-articles. Each also acts in that facet's other relations: m_c
+makes the reconstruction of parent×child send tie weight from A-children to B-parents; m_a makes article×journal (and
+article×affiliation, article×article) send tie weight from B-articles to A-journals (A-organisations, A-articles) —
+cells where the data have no ties. r alone would want enough absorption to rebuild its crossing ties; each other relation
+alone wants none at its end. The fit minimises the summed loss of all relations, so the absorption is split between the
+ends by what it costs in each end's other relations, and at each end it settles between the wishes: too small for r (the
+pair {A, B} gets less reconstructed tie weight than the data put there: β_r{A, B} < 1) and too large for the other
+relations of that end (more than the data put there: β_r′{A, B} > 1). Shared memberships pulled two ways leave the pair low
+on one side and high on the other — the seesaw. Option (a) is the better fit; option (b) is where the production fit can
+end (RL-503: weak community links are mostly not kept in the core). If an end takes part only in r (a single-relation
+facet), absorbing there costs nothing, the fit can put all of it there, and no trace is left anywhere (E13) — the reason
+community links in article×affiliation, article×journal and parent×child leave no seesaw through organisations, journals
+or parents. The seesaw score is computed for every relation r′ that shares either end with r, so it sees absorption at
+both ends. A pair that is under-rebuilt in r with r′ unaffected (β_r′ ≈ 1) is a community link the fit simply missed,
+not one absorbed into shared memberships; the score is the minimum of the two deviations so that it is positive only when
+both are present.
 
-**Worked example (toy; scratch script, not a fit).** Communities A, B; 10 + 10 children, 10 + 10 articles, 2 + 2 parents.
+**Worked example (toy; scratch scripts, not a fit).** Communities A, B; 10 + 10 children, 10 + 10 articles, 2 + 2 parents.
 Expected data, no sampling noise: each A-child has 8 of its 10 ties to A-articles and 2 to B-articles (community link
-A → B in r); B-children tie only to B-articles; every child ties to both parents of its own community (r′). Articles and
-parents pure; A-children's membership (1 − m, m); diagonal cores by least squares given the memberships; squared error,
-equal relation weights; p = membership row.
+A → B in r); B-children tie only to B-articles; every child ties to both parents of its own community (r′). Diagonal cores
+by least squares given the memberships; squared error, equal relation weights; p = membership row (rows sum to 1, the
+core carries the scale). **m_c** = the share of community B in each A-child's membership row, (1 − m_c, m_c); **m_a** = the
+share of community A in each B-article's row, (m_a, 1 − m_a); one value for all A-children / all B-articles (a toy
+simplification: a fit gives every entity its own row). The m values are set by hand; for each setting the best diagonal
+cores and the losses are computed, and the setting with the smallest summed loss is what a fit restricted to diagonal
+cores would choose.
+
+*Step 1 — absorption at the children's end only (articles held pure by hand), m = m_c:*
 
 | m | β_r{A,B} | β_r′{A,B} | Seesaw score | Loss r | Loss r′ | Sum |
 |---|---|---|---|---|---|---|
@@ -949,6 +963,16 @@ each B-article 0.169 (data 0.2). Why r′'s data have a between-community share 
 attributes each tie with the fitted memberships of its ends, so an A-child with membership 0.17 in B tying to an A-parent
 counts 0.17 of that tie toward {A, B}; data and reconstruction are attributed the same way, so β compares where the
 reconstruction puts tie weight with where the data have it.
+
+*Step 2 — absorption allowed at both ends (owner's question, 2026-12-05: why not articles of B with membership in A?).*
+Holding articles pure in step 1 was a hand-made restriction, and a misleading one: in this toy articles take part only in
+r, so they are a single-relation facet, and the best solution puts all absorption into B-articles (m_c = 0, m_a = 0.25)
+with summed loss 0 and no seesaw at all (U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, E13). When articles also take part in a second
+relation (article×journal, each article tied to both journals of its own community, no community link there), the best
+solution splits the absorption: m_c = 0.110, m_a = 0.085, summed loss 0.43 (children only, m_c 0.168: 0.65; articles
+only, m_a 0.167: 0.97). Then β_r{A, B} = 0.96, β_parent×child = 1.79, β_article×journal = 1.84: the pair is under-rebuilt in
+r and over-rebuilt in the other relation at each end, seesaw score 0.04 toward each. The split follows the cost at each
+end, which depends on how many other relations the end takes part in, their sizes and relation weights.
 
 **The no-link yardstick.** How obtained: the planted worlds with ρ = 0 (RL-485–488, RL-503) have no community link in any
 relation (diagonal true cores); their ties are Poisson draws from the true memberships and cores, at the trial's sizes,
