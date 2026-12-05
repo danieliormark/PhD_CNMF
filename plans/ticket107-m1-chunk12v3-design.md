@@ -3343,3 +3343,46 @@ solution with a lost community and a spurious child×article link (loss 1.4–2.
 Explanations entry for the leaf-facet identity; the two-component reading to note that within-fit membership mixedness of
 leaf entities includes any between-community links; the penalty question (2026-12-04) — the test gives no sign of hidden
 links in the non-leaf relations of the real fits.]*
+
+*[2026-12-05, **community links vs mixed memberships — agenda DECIDED** (owner: "I agree with the proposed agenda"), after
+the owner's question whether CNMF can tell a tie between communities from an entity with memberships in both (GLOSSARY
+E13). Agenda: (1) **seesaw reading** on the saved stage-2 fits, per community pair and relation — is a pair rebuilt below
+its data share in one relation and above it in another relation of the same facet (a community link absorbed into mixed
+memberships of a facet that takes part in several relations)? Calibrated on the planted worlds (RL-503 fits). (2) For the
+**single-relation facets** (parents, organisations, journals), where a community link and mixed memberships are the same
+fit: the **admissible-link range** (largest community link compatible with the number of pure, well-observed entities)
+and the **homogeneity reading** (dispersion of entities' cross-community shares), on saved fits, at several minimum tie
+counts. Then proposals 2 (consistency of an entity's memberships across its relations) and 3 (planted bridging entities)
+to be discussed. **Terminology rule (owner):** "if you use word link, the reader should understand which link do you mean
+at that moment: between communities in core tensor Z, between entities, the link in data or the link we reconstruct";
+"better to overexplain than underexplain". Terms fixed in GLOSSARY "Ties, community links and mixed memberships —
+terminology" (12 terms) and E13; "link" alone = community link (off-diagonal core cell). Readings descriptive, no
+decision rule. RL-504.]*
+
+*[2026-12-05, **community links vs mixed memberships — agenda point 1, results** (RL-504; readings only, no fits;
+descriptive, no decision). Terms as GLOSSARY "Ties, community links and mixed memberships": community link = off-diagonal
+cell of a relation's core matrix Z^(r); tie = non-zero data cell; between-community tie weight = the share of a
+relation's tie weight (data: D; reconstruction: R) that falls between different communities, read with the fitted
+memberships of the two ends. (1) **Seesaw reading** (pair rebuild ratio β, seesaw score; GLOSSARY terms 9–10).
+Calibration on 160 planted fits: it detects a child×article community link absorbed into mixed memberships at ρ 0.1–0.3
+(fitted truth: the planted pairs' score above the no-link 95th percentile in 90–100 % of cases toward parent×child, other
+pairs 0–5 %), and an article×article one at ρ 0.1–0.3 (80–100 % toward article×affiliation, but other pairs 15–20 %); it
+cannot see a community link absorbed into a single-relation facet (organisations, journals: 0–20 %). Real stage-2 K-4
+fits: no child×article score above the no-link 95th percentile (approach 2: 0 of 300 (fit, pair) scores; approach 1:
+0 of 300); article×article → article×affiliation (approach 2) is concentrated on community pair {1, 2} (78 % of fits,
+9 of 10 groups above the no-link 95th percentile), but the no-link worlds built from the real fits under-rebuild the same
+pair in 4 of 5 worlds (β 0.79–0.90), the real deficit (0.016 of article×article tie weight) equals the largest no-link
+deficit (0.015) and is half a planted ρ-0.1 community link's (0.027–0.054 per pair), and article×affiliation
+over-rebuilds almost every pair in the real fits (β 1.08–1.15). Reading: no sign of an absorbed community link beyond
+what the model does without one. (2) **Single-relation facets** (GLOSSARY term 12). λ_max (largest admissible
+community link) is an upper bound that holds for planted community links of ρ 0.1–0.3 (excludes the true link in 0–2 of
+20 (fit, community) cases) but fails at ρ 0.6 (fitted truth, n_min 2: 25–30 % for parent×child and article×affiliation,
+5 % for journals; synthetic parent×child, n_min 2–5: 65–75 %; gaps up to 0.17); in no-link worlds it
+admits 69–100 % of the cross-community tie cells as a possible community link, so it rarely excludes anything. The φ
+ratio falls as a planted community link grows, but its level depends on the world (no-link worlds 1.04–2.54 at n_min 2),
+so it does not measure a link share. Real values: approach 2 parents, organisations, journals: 81–100 % of cross-community
+tie cells link-compatible; φ ratio 1.17–1.99. Approach 1 organisations (author×affiliation): λ_max 0.10–0.13 against a
+cross share μ 0.20–0.27, so at least about half of their cross-community tie cells are entity-level (mixed memberships or
+bridging organisations), φ ratio 2.1–3.8 — no approach-1 planted calibration, and the bound's failure at strong links
+leaves this provisional. Open for the owner: whether these readings enter the method note; whether an approach-1 planted
+check is wanted; proposals 2 and 3 of the agenda.]*

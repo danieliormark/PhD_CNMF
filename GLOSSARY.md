@@ -319,6 +319,92 @@ with K; RL-259).
 between arms per seed (same start per seed), mean over seeds, SE = SD ÷ √n; better / worse only beyond 2 SE.
 Explanation E3.
 
+## Ties, community links and mixed memberships — terminology *(2026-12-05, ticket 107, RL-503/RL-504)*
+
+*Owner (2026-12-05): "if you use word link, the reader should understand which link do you mean at that moment: between
+communities in core tensor Z, between entities, the link in data or the link we reconstruct". The terms below are used in
+that sense only; "link" alone always means a community link (term 3).*
+
+1. **Tie (data tie)** — a non-zero cell x_ij of relation r's data matrix X_r (rows = entities of facet a, columns =
+   entities of facet b): an observed connection between entity i and entity j (article i appears in journal j; article i
+   contains child hyperedge j). A **visible tie** is a tie outside the fit's hold-out group. A tie is never called a link.
+2. **Reconstructed tie weight of a cell** — the model's expected value x̂_ij = s_r Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl, defined
+   for every cell the loss sees, tied or empty (U^(a), U^(b): factor matrices of facets a and b, rows = entities, columns =
+   communities; Z^(r): relation r's K × K core matrix; s_r: the relation's scale).
+3. **Community link (core link)** — an off-diagonal cell Z^(r)_kl, k ≠ l, of relation r's core matrix above the
+   positivity floor (1e-7). It states that in relation r the members of community k on facet a's side tie to the members
+   of community l on facet b's side, each in proportion to its memberships — every member, not selected entities. It
+   belongs to one relation; the same pair (k, l) can be linked in one relation and not in another.
+4. **Planted community link** — a community link set in the true core of a planted world (planted off-diagonal test,
+   RL-485–488, RL-503): cells (1, 2), (2, 1), (3, 4), (4, 3) of one relation, strength ρ = expected tie weight of block
+   (k, l) ÷ √(block (k, k) × block (l, l)), with block (k, l) = Z_kl (Σ_i U^(a)_ik)(Σ_j U^(b)_jl). Ties are drawn from the
+   blocks (Poisson): a community pair with probability ∝ its block weight, then the row entity ∝ its cell in column k of
+   U^(a), the column entity ∝ its cell in column l of U^(b). The extra ties between k and l are therefore spread over all
+   members of both communities; no entity is made a bridge.
+5. **Mixed (multi-community) membership** — an entity's weighted membership row p_i (its row of U^(f) times the column
+   weights, normalised to sum 1; "Column weights …" section) with more than one community holding a non-negligible
+   share. A property of one entity; the same row is used in every relation its facet takes part in.
+6. **Between-community tie weight** — the part of a relation's tie weight that falls between different communities,
+   read with the fitted weighted memberships p (row facet) and q (column facet) of the two ends. Per community pair:
+   data D_r[k, l] = Σ over visible ties x_ij p_ik q_jl; reconstruction R_r[k, l] = Σ over the cells the loss sees
+   x̂_ij p_ik q_jl; D̃_r, R̃_r = each divided by its own total (RL-483 (b), `fit/stage2_crossing_ties.pair_matrices`). Under a
+   diagonal core, reconstructed between-community tie weight comes only from mixed memberships of the two ends; with
+   community links it can come from both. Between-community tie weight in the data does not by itself say which.
+7. **Single-relation facet** — a facet that takes part in only one relation of the approach: parents (parent×child),
+   organisations (article×affiliation in approach 2, author×affiliation in approach 1), journals (article×journal). Called
+   "leaf facet" in RL-503. In its relation any core matrix can be moved into this facet's factor matrix without changing
+   a single reconstructed tie weight, U^(a) Z U^(b)ᵀ = U^(a) I (U^(b) Zᵀ)ᵀ, so a community link there and mixed memberships
+   of the facet's entities are the same fit (E13).
+8. **Absorption (of a community link)** — the fit carries between-community tie weight that a community link generated
+   (planted worlds) or could have generated (real data) through mixed memberships instead of an off-diagonal core cell.
+   Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
+   other relations (term 10).
+9. **Pair rebuild ratio β_r{k, l}** — relation r, unordered community pair {k, l}, k ≠ l:
+   β_r{k, l} = (R̃_r[k, l] + R̃_r[l, k]) ÷ (D̃_r[k, l] + D̃_r[l, k]). 1 = the reconstruction puts as large a share of the
+   relation's tie weight on the pair as the data do; < 1 under-rebuilt; > 1 over-rebuilt. Read in the fit's aligned
+   numbering (within-fit alignment, decided 2026-11-17), so that {k, l} names the same communities in every relation of
+   one fit. (β is unrelated to the planted link strength ρ.)
+10. **Seesaw reading** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive reading, not a
+   decision rule. For one fit, one unordered pair {k, l}, a relation r and another relation r′ sharing a facet f with r:
+   seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-rebuilt in r AND over-rebuilt
+   in r′. Reading: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
+   entities; since memberships are shared across relations, r′ then receives reconstructed between-community tie weight on
+   {k, l} that its data do not have. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
+   and above it in r′ (RL-503). Reference: the same reading in planted worlds without a planted community link. Not proof
+   of a community link (other causes of under- and over-rebuilding: relation weighting, sparsity, regularisers); blind to
+   absorption into a single-relation facet (no other relation receives it).
+11. **Bridging entity vs community link** — an interpretive pair. A community link raises the cross-community share of
+   all members of k (diffuse); bridging entities carry cross-community ties concentrated on themselves (entity-level).
+   For single-relation facets the data separate the two only through how cross-community tie cells are spread over the
+   entities (term 12), and only under the assumption that a community link applies to every member.
+12. **Admissible-link range and homogeneity reading (single-relation facets)** — agenda decided 2026-12-05; the assistant's
+   adaptation (no direct source), descriptive. For the entities of a single-relation facet with at least n_min visible
+   tie cells: a tie cell's **partner community** = the main community (largest weighted membership) of the tie's other
+   end; an entity's **main partner community** k_j = the community holding most of its tie cells; its **cross count** x_j =
+   its tie cells whose partner community is not k_j; **pure** = x_j = 0. Tie cells are counted, not weighted by their
+   values. Per k: pooled cross share μ_k = Σ x_j ÷ Σ n_j over the N_k entities with k_j = k (n_j = the entity's tie
+   cells). Main communities are read from the fitted weighted memberships, so the partner communities are the fit's, not
+   the truth's.
+   The **link-only reading** of community k: every member of k sends each of its tie cells to a community other than k
+   with the same probability λ, independently, and the cross-community tie cells go to the other communities l with the
+   members' pooled shares c_l (Σ_l c_l = 1). Under it a member with n_j tie cells is pure with probability
+   $$\pi_j(\lambda) = (1-\lambda)^{n_j} + \sum_{l \ne k} (\lambda c_l)^{n_j}$$
+   (all its tie cells in k, or all in one other community l, which then becomes its main partner community), and the
+   number of pure members follows a Poisson-binomial distribution with probabilities π_j(λ).
+   **Largest admissible community link** λ_max(k): the largest λ for which P(number of pure members ≥ the observed
+   number) ≥ 0.05 (exact for N_k ≤ 60, normal approximation with continuity correction above; bisection). λ_max(k) ≥ μ_k:
+   all of k's cross-community tie cells could come from one community link (the data cannot choose); λ_max(k) < μ_k: at
+   least (μ_k − λ_max(k)) ÷ μ_k of them must be entity-level (mixed memberships or bridging entities). **Link-compatible
+   share** = min(λ_max(k), μ_k) ÷ μ_k. λ_max is an upper bound: it uses only the count of pure members.
+   **Dispersion index** φ_k = Σ_j (x_j − n_j μ_k)² ÷ (n_j μ_k (1 − μ_k)) ÷ (N_k − 1), the variance of the members' cross
+   counts relative to a binomial with the pooled share. Because entities are classified by their own tie cells (k_j is
+   the community holding most of them), x_j is selected small and φ_k falls below 1 even in a homogeneous world, so φ_k is
+   read against a **simulated homogeneous reference**: each selected member's n_j tie cells are redrawn as a multinomial
+   from its k's pooled partner distribution, members are reclassified as in the data, φ is recomputed (100 draws).
+   **φ ratio** = φ_k ÷ the reference mean; **φ p** = share of reference draws with φ ≥ the observed φ_k. φ ratio ≈ 1:
+   members of k differ no more than one community link would make them differ; > 1: members differ more (entity-level
+   heterogeneity). Planted calibration (what λ_max and the φ ratio do in worlds with a known community link): RL-504.
+
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 
 Fuller answers to questions that come up repeatedly. Before explaining one of these again, the assistant points to the
@@ -782,6 +868,45 @@ with two communities: $a = (1,0)$, $b = (0.5,0.5)$, $c = (0,1)$ — divergence: 
 **Which to use.** A distance between two fits (agreement of the same entity, Track A; matching) → distance, because it
 behaves like a length. A split of entropy into parts, or many vectors at once → divergence in bits, because only the
 divergence adds up with the entropies.
+
+### E13. Can a community link be told apart from mixed memberships?
+
+*Asked 2026-12-05 (owner: "if an entity connects two such clusters, how can we know that this is a between-community
+link - and not an entity with high true positive scores in each community?"); concepts only; terms as in "Ties,
+community links and mixed memberships — terminology". Results: RL-503 and later.*
+
+**Within one relation: never.** For any non-negative core Z,
+
+$$U^{(a)}\,Z\,U^{(b)\top} \;=\; \big(U^{(a)}Z\big)\,I\,U^{(b)\top} \;=\; U^{(a)}\,I\,\big(U^{(b)}Z^{\top}\big)^{\top},$$
+
+and U^(a)Z, U^(b)Zᵀ are non-negative factor matrices. Every reconstructed tie weight, the loss and every held-out
+prediction of that relation are unchanged: community links (off-diagonal cells of Z) can always be rewritten as mixed
+memberships of either facet. Worked example, K = 2: articles a1 (pure community 1) and a2 (pure 2), journal J. Reading A:
+J pure in 1, community link Z_12 = 0.5 → reconstructed J–a1 : J–a2 = 1 : 0.5. Reading B: J mixed (2/3, 1/3), Z diagonal →
+the same 1 : 0.5. The data of this relation hold only that ratio.
+
+**Across relations: sometimes.** A facet's factor matrix is shared by all its relations. Moving a community link of
+relation r into facet f's memberships changes f's rows for every relation of f; the other relations' cores would need
+compensating cells that would have to be negative, so the rewrite is no longer free. What can separate the two readings:
+(i) across relations — a community link shows cross-community ties in one relation only, mixed memberships in every
+relation of the entity; (ii) across entities — a community link spreads cross-community ties over all members in
+proportion to their ties, mixed memberships concentrate them on particular entities; (iii) pure entities — if a
+community's purest members carry no cross-community ties, a community-wide link is ruled out (the "pure node" condition
+of mixed-membership blockmodel identifiability: Mao, Sarkar & Chakrabarti 2021, JASA 116:1928; without pure nodes,
+"sufficiently scattered" memberships: Huang & Fu 2019, ICML). Where none holds, only an assumption decides (a preference
+for pure memberships puts between-community structure into the core; a preference for diagonal cores into memberships).
+
+**Model families.** Hard memberships with a full core (stochastic blockmodel; orthogonal NMTF, Ding et al. 2006, KDD) can
+show between-community structure only as community links; soft memberships with a diagonal core (Ball, Karrer & Newman
+2011, PRE 84:036103; BigCLAM, Yang & Leskovec 2013, WSDM) only as mixed memberships; soft memberships with a full core
+(mixed-membership stochastic blockmodel, Airoldi et al. 2008, JMLR 9; this project's CNMF) can show both, and then
+identifiability, not architecture, decides which is reported. Peixoto (2015, PRX 5:011033) compares overlapping and
+non-overlapping block models by description length.
+
+**Readings that use (i)–(iii).** Seesaw reading (terminology term 10): uses (i), for facets in several relations.
+Admissible-link range and homogeneity reading (term 12): use (ii) and (iii), for single-relation facets, where (i) is
+unavailable; they give a range and a parsimony indication, not a verdict, because within one relation the two readings
+are the same fit.
 
 ## Measures on membership distributions — preferred uses
 

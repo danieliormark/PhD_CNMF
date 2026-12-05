@@ -6654,3 +6654,82 @@ the soft closure ratio, which the real fits do not show. child×article — no �
 with it 0.39–0.42; links would distort communities rather than appear as core cells; real closure at the no-link level.
 Leaf relations — the core cannot show a link (identity); the diagonal core says nothing about links there; any link is
 expressed as leaf-entity mixedness.
+
+### RL-504 — 2026-12-05 — Community link vs mixed membership: seesaw reading and single-relation readings (agenda point 1; readings only, no fits)
+Owner: "I agree with the proposed agenda" (design doc 2026-12-05, agenda DECIDED); terminology rule: "if you use word
+link, the reader should understand which link do you mean at that moment: between communities in core tensor Z, between
+entities, the link in data or the link we reconstruct". Terms (GLOSSARY "Ties, community links and mixed memberships",
+terms 1–12): **community link** = an off-diagonal cell Z^(r)_kl (k ≠ l) of relation r's core matrix; **tie** = a non-zero
+cell of a data matrix X_r (never called a link); **reconstructed tie weight** = x̂_ij; **between-community tie weight**
+= the share of a relation's tie weight between different communities, read with the fitted weighted memberships of the
+two ends (data D̃_r[k, l], reconstruction R̃_r[k, l]); **pair rebuild ratio** β_r{k, l} = (R̃[k,l] + R̃[l,k]) ÷ (D̃[k,l] +
+D̃[l,k]); **seesaw score** s = min(1 − β_r, β_r′ − 1) for relations r, r′ sharing a facet (positive = pair under-rebuilt
+in r and over-rebuilt in r′); **single-relation facet** = parents, organisations, journals (one relation each).
+Code `fit/community_link_readings.py` (new). Inputs: 100 saved stage-2 K-4 fits (approach 1 and 2; 10 hold-out groups ×
+5 seeds; aligned numbering) → `fit/results/stage2/community_link_readings.json`; 160 planted fits of RL-503 (fitted and
+synthetic truth; production start; trial density; 5 world seeds; ρ 0, 0.1, 0.3, 0.6; carriers parent×child,
+child×article, article×affiliation, article×article, article×journal; fitted communities matched to planted ones by
+Hungarian matching on the cosine of weighted-membership columns, per facet) → `fit/results/planted_offdiag/
+community_link_readings.json`. Not read: bridging arm, truth start, density × 4. Summaries: group (or world) means; mean
+± SE over 10 groups (5 worlds); seed SD = mean within-group SD over seeds (noise yardstick). Derived rates and per-pair
+tables from scratch scripts (not committed).
+* **Checks.** Closure in the new code = `fit/stage2_closure` soft closure ratio to 1e-15. Single-relation simulation
+  (scratch): homogeneous world φ ratio 1.01, link-compatible share 1.00; entity-level world φ ratio 3.5–5, compatible
+  0.24–0.36. **Correction during the run:** `make_world` clips the truth core Zt at 1e-7 after rescaling to the data's
+  scale; the synthetic parent×child diagonal is 7.4e-7 there, so the clipped zero cells read as a community link of 0.29
+  in the first "true L" readout. The true community-link share now comes from `truth_blocks` (unclipped). Sampled
+  worlds are not affected (they use the unclipped core); RL-503's use of the clipped Zt (truth memberships for matching)
+  moves truth weighted memberships by ≤ 0.002 (mean total variation ≤ 0.0005) — RL-503 stands.
+* **Seesaw, planted calibration.** No-link worlds, all (fit, pair, relation pair) scores pooled: 95th / 99th percentile
+  0.037 / 0.055 (fitted truth, n 420), 0.030 / 0.067 (synthetic). Share of planted-pair scores above the pooled 95th
+  percentile (10 per cell = 5 worlds × 2 planted pairs) vs other-pair scores (20 per cell), ρ 0.1 / 0.3 / 0.6:
+  child×article carrier, fitted truth, toward parent×child 1.00 / 0.90 / 0.20 (other pairs 0.00 / 0.05 / 0.30), toward
+  article×article 0.80 / 0.90 / 0.40 (other 0.15 / 0.10 / 0.35), toward article×affiliation 0.50 / 0.80 / 0.30; mean
+  planted-pair score 0.087 / 0.088 / 0.019 toward parent×child (at ρ 0.6 part of the community link stays in the core,
+  RL-503). Synthetic truth: 0.80 / 0.30 / 0.00 toward parent×child (communities lost at ρ ≥ 0.3, RL-503).
+  article×article carrier, fitted truth, toward article×affiliation 0.80 / 1.00 / 0.00 (other 0.15 / 0.20 / 0.10; mean
+  planted-pair score 0.051 / 0.079 / 0.022; ρ 0.6 recovered in the core); synthetic 0.60 / 0.40 / 0.20 (other 0.35 /
+  0.20 / 0.25). parent×child carrier toward child×article: fitted 0.00 / 0.20 / 0.80, synthetic 0.90 / 0.90 / 0.70 (other
+  ≤ 0.05) — children absorb part of a parent×child community link (RL-503: their largest membership falls by 0.03–0.07).
+  article×affiliation and article×journal carriers: 0.00–0.20 (other 0.00–0.15): absorbed into organisations / journals,
+  which take part in no other relation. No-link fitted worlds, article×article → article×affiliation alone (n 30): 95th
+  percentile 0.051, max 0.074. β in no-link fitted worlds: article×article pairs range 0.84 (mean per-fit minimum; worlds
+  0.79–0.90) to 1.34 (1.13–1.50); other relations within 0.93–1.10.
+* **Seesaw, real fits.** Soft closure ratio (approach 2): parent×child 1.049, child×article 0.995, article×affiliation
+  1.046, article×article 1.060 ± 0.007 (seed SD 0.034), article×journal 0.997. β ranges (mean per-fit min / max):
+  article×article 0.80 ± 0.01 / 1.41 ± 0.02 (seed SD 0.07 / 0.12); the others 0.95–1.15. Pooled 95th percentile of the
+  no-link fitted worlds (0.037) exceeded by: child×article → any relation 0 of 300 (fit, pair) scores in both approaches
+  (largest 0.027 approach 2, 0.035 approach 1; mean at pair {0, 1} 0.019–0.023, seed SD 0.004–0.005). Approach 2
+  article×article → article×affiliation: 18 % of (fit, pair) scores, concentrated on pair {1, 2}: score 0.060 ± 0.007
+  (seed SD 0.038), 78 % of fits and 9 of 10 group means above 0.037; β article×article 0.835, β article×affiliation 1.076;
+  under-rebuilt share of article×article tie weight (1 − β) × data pair share = 0.016. The no-link worlds built from the
+  real fits (same aligned numbering) under-rebuild the same pair {1, 2} in 4 of 5 worlds (β 0.79–0.90; score −0.020 to
+  +0.045; deficit up to 0.015); a planted ρ-0.1 community link leaves a deficit of 0.027–0.054 per planted pair; and real
+  article×affiliation over-rebuilds pairs {0,1}, {0,2}, {0,3}, {1,2} alike (β 1.08–1.15; no-link worlds 1.01–1.07).
+  Approach 1: author×article → author×affiliation 7 % of scores above (pair {0, 2}: 0.015 ± 0.008, seed SD 0.039, 2 of
+  10 groups); other relation pairs ≤ 3 %.
+* **Single-relation facets, planted calibration** (tie-weighted over communities; mean ± SE over 5 worlds; n_min 2 / 10).
+  λ_max upper bound: excludes the true planted community link in 0–2 of 20 (fit, community) cases at ρ 0.1–0.3; at ρ 0.6
+  in 5–6 of 20 at n_min 2 for fitted parent×child and article×affiliation (gap ≤ 0.09), 1 of 20 article×journal,
+  synthetic parent×child 15 / 13 / 5 of 20 at n_min 2 / 5 / 10 (gap ≤ 0.17), synthetic article×affiliation 6 of 20 at
+  n_min 2. No-link worlds (true link 0): link-compatible share 0.69–0.99 fitted, 0.79–1.00 synthetic — the bound rarely
+  rules a community link out. φ ratio, fitted truth, no link → ρ 0.1 / 0.3 / 0.6 at n_min 2: parents 1.05 → 1.03 / 0.98 /
+  0.92; organisations 1.50 → 1.39 / 1.23 / 1.14; journals 2.54 → 2.27 / 1.96 / 1.55 (n_min 10: 4.26 → 3.77 / 2.97 /
+  1.68). Synthetic no link: parents 1.25, organisations 1.04, journals 1.32; with links 0.83–1.18. The φ ratio falls as
+  the community link grows, but its level is set by the world's entity-level heterogeneity, so it does not translate
+  into a link share.
+* **Single-relation facets, real fits** (mean over groups; SE ≤ 0.06 for the φ ratio, seed SD 0.01–0.35; n_min 2 / 5 /
+  10). Approach 2: parents μ 0.35 / 0.38 / 0.42, φ ratio 1.17 / 1.21 / 1.47, link-compatible 0.92 / 0.92 / 0.92;
+  organisations μ 0.38 / 0.46 / 0.50, φ ratio 1.26 / 1.36 / 1.64, compatible 0.88 / 0.99 / 0.98; journals μ 0.48 / 0.51 /
+  0.53, φ ratio 1.77 / 1.88 / 1.99, compatible 0.81 / 1.00 / 0.99. Approach 1: parents as approach 2; journals compatible
+  0.85 / 1.00 / 1.00, φ ratio 1.63–1.77; organisations (author×affiliation) μ 0.20 / 0.22 / 0.27, λ_max 0.10 / 0.11 /
+  0.13, compatible 0.52 / 0.49 / 0.48 (SE ≤ 0.007), φ ratio 2.08 / 2.79 / 3.85 — below every planted world's compatible
+  share (planted worlds are approach 2; no approach-1 calibration). Real vs fitted-truth no-link worlds at n_min 2:
+  journals 1.77 vs 2.54, organisations 1.26 vs 1.50 (lower, in the range of the ρ 0.3–0.6 worlds), parents 1.17 vs 1.05.
+Reading (descriptive; no decision): the seesaw reading finds a planted child×article community link absorbed into
+mixed memberships and, less cleanly, an article×article one; the real fits show no child×article seesaw, and the
+article×article → article×affiliation signal at pair {1, 2} is matched by no-link worlds built from the same fits. For
+single-relation facets the data cannot tell a community link from mixed memberships except through pure entities;
+λ_max is informative only when far below μ (approach-1 organisations: at least about half of their cross-community tie
+cells entity-level, provisional — approach-1 planted check and the bound's failure at strong community links). The φ
+ratio is a relative reading only.
