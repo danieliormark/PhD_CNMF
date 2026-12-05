@@ -6545,3 +6545,21 @@ Number of seeds, numbers given to the owner: a mode of frequency f is seen at le
 0.050 at S = 10 / 50 / 100; 0 modes among 50 fits → frequency below 6 % (95 % upper bound, rule of three, Hanley &
 Lippman-Hand 1983). Provisional plots (agreement matrices; pairwise-agreement distributions) in the scratchpad, not
 committed.
+
+### RL-498 — 2026-12-05 — Matching consistency per facet; justification of 50 stage-4 seeds per approach (saved fits only)
+Owner: "shouldn't it be applied to all entities within communities?" (RL-497 scored articles only, as C6) and "If you
+can provide proper justification for 50 fits per approach for stage 4, then I approve it". `fit/seed_modes_facets.py`
+→ `fit/results/stage2/seed_modes_facets.{json,log}` (≈ 30 s per cell). Per facet, entities with ≥ 1 visible tie in
+both fits; joint matching (C6, all facets stacked) and each facet matched on its own; 100 same-group pairs and 200
+random different-group pairs per cell. **K 4** (approach 1 / approach 2), same hold-out group: agreement article 0.67 /
+0.68, child 0.77 / 0.76, parent 0.76 / 0.76, author 0.55 / —, organisation 0.55 / 0.62, journal 0.60 / 0.60; purity
+median 0.60–0.77; forced share 0 in every facet except journals 0.022 / 0.003; joint matching = own matching for 100 %
+of communities. Different hold-out groups: forced share journals 0.116 / 0.080, author / child / organisation ≈ 0.02,
+article / parent 0–0.006. **K 5–9**, same group: forced share rises, most in child (K 5 0.27–0.30, K 6 0.42–0.43, K 9
+0.90) and journals (K 6 0.45–0.54, K 9 0.85); joint = own matching for 95–100 %. **Spread within a group** (5 seeds, per
+entity the largest SD over communities), median at K 4: approach 1 article 0.155, author 0.291, child 0.051, journal
+0.223, organisation 0.360, parent 0.036; approach 2 article 0.127, child 0.053, journal 0.221, organisation 0.220,
+parent 0.039; 90th percentile 0.45–0.55 everywhere; share of seeds with the same main community as seed 1: 0.74–0.87.
+Seeds needed for SE ≤ 0.05 at the median entity: K 4 ≤ 52 (approach 1 organisations), K 6 ≤ 75. Justification of S 50
+per approach at K 4: design doc 2026-12-05. Two-component reading summarised for an independent check:
+`plans/ticket107_layer2/two_component_reading_triangulation.md` (proposal, not adopted).

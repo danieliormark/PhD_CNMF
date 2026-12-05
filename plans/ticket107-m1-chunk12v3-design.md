@@ -3288,3 +3288,21 @@ Calatayud et al. 2019, PRE 100:052308; or stabilisation of the consensus, Brunet
 the two-way reading per entity (within-fit mixedness + seed disagreement, Lin 1991 decomposition) and its order are NOT
 yet official (owner: "on making the reading above official once we are sure we are on the same page"); the 20-seed
 planted add-on (discussion later). Matching consistency and modes on the saved stage-2 fits: RL-497.]*
+
+*[2026-12-05, **stage 4 — S = 50 seeds per approach at K 4, approved on the owner's condition of a proper
+justification** (owner: "If you can provide proper justification for 50 fits per approach for stage 4, then I approve
+it"); justification given to the owner (RL-498); if the owner does not accept it, this entry is withdrawn.
+(1) **Precision:** SE of an entity's average membership over seeds ≤ 0.05 for the median entity of every facet (a 95 %
+interval of about ± 0.1, the resolution the readings use: leader class "mixed" = top two within 0.1; margin bands 0.1 /
+0.2 of RL-480). Input: stage-2 spread within a hold-out group (same data, 5 seeds; per entity the largest SD over
+communities), medians at K 4 — approach 1: organisations 0.360 → S 52, authors 0.291 → 34, journals 0.223 → 20,
+articles 0.155 → 10, child 0.051, parent 0.036; approach 2: journals 0.221 and organisations 0.220 → 20, others ≤ 7.
+At S 50 the largest SE is 0.051 (approach 1 organisations). (2) **Modes:** a mode reached by 10 % of seeds is seen at
+least twice with probability 0.97 (5 %: 0.72); stage 2 found no mode among 50 K-4 fits per approach (frequency < 6 %,
+95 % bound). (3) **Check after fitting:** Calatayud et al. (2019, PRE 100:052308) stopping score — share of held-out
+seeds that fall into modes found among the others; pre-registered top-up of 50 seeds if below 0.9. (4) **Cost:** 100
+fits ≈ 10–17 CPU-hours. K-6 reserve, if used: S 100 (medians need 31–75 seeds; small modes of 4–6 % in stage 2). The
+reported model stays as decided in C4. Owner asked whether choosing the reported fit by mode is "tuning the seed";
+answer given (choice by training loss = part of fitting; by mode or typicality only if fixed in advance and blind to
+the readings; by the readings = tuning), no decision. Summary of the two-component reading for an independent check by
+another model (owner's request): `plans/ticket107_layer2/two_component_reading_triangulation.md`.]*
