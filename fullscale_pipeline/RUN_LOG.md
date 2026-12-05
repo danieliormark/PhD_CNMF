@@ -6611,3 +6611,46 @@ procedure to be fixed before stage-4 fits are read; Calatayud et al. 2019 stoppi
 reference; estimation targets and stabilisation curve; planted validation with five entity types (to be discussed);
 stage-2 evidence; literature vs adaptation; open items. Revision 1 (`two_component_reading_triangulation.md`) marked
 superseded, kept as reviewed. Status: proposal, not adopted.
+
+### RL-503 — 2026-12-05 — Planted off-diagonal test at K 4: results (720 fits, readings only)
+Owner: "please report on the planted off-diagonal test". Fits: 720 / 720 converged (main arms 640, bridging arm 80;
+job arrays 25875088, 25875637); readings `fit/results/planted_offdiag/readings.json` (jobs 25875089 and 25875638, each
+over all 720 fits; 144 cells). Derived tables computed from the readings (scratch scripts, not committed). Recovery
+ratio = fitted off-diagonal share of the carrier relation's reconstructed tie weight ÷ planted share (planted ≈ 0.09 /
+0.23 / 0.37 at ρ 0.1 / 0.3 / 0.6); mean ± SE over 5 world seeds.
+* **Leaf relations: never recovered.** parent×child, article×affiliation, article×journal: recovery 0.000 at every ρ, truth
+  source, density and start (synthetic truth started at the truth keeps 0.00–0.45 in a way not monotone in ρ, e.g.
+  article×journal 1.25 / 0.54 / 0.14). Each has a facet that occurs in no other approach-2 relation (parents,
+  organisations, journals), so U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ: any non-negative core can be moved into the leaf facet's
+  factor matrix without changing any reconstructed value or the loss. The link reappears as mixed memberships of the leaf
+  entities: mean largest weighted membership of leaf entities at the ends of planted crossing ties, fit − planted, falls
+  vs ρ 0 by 0.10–0.17 (parents, fitted truth), 0.10–0.17 (organisations), 0.08–0.17 (journals; synthetic up to 0.21) at
+  ρ 0.1–0.6; the other side changes by ≤ 0.03. Soft closure ratio moves by −0.003 to −0.044 only (does not flag them).
+* **article×article** (production start, trial density): ρ 0.1 0.00 in all arms; ρ 0.3 fitted 0.15 ± 0.09, bridging
+  (fitted truth, λ_child 0) 0.32 ± 0.16, synthetic 0.84 ± 0.07; ρ 0.6 0.93 ± 0.02 / 0.78 ± 0.09 / 0.93 ± 0.03. Truth start
+  ρ 0.3 fitted 0.55 ± 0.11; density × 4 production: fitted 0.48 ± 0.13 / 0.89 ± 0.06 / 0.95 ± 0.03. Bridging contrasts at ρ
+  0.3: fitted − λ0 −0.17 ± 0.20 (paired; no λ effect shown), λ0 − synthetic −0.52 ± 0.18 (truth structure). When not
+  recovered, the link goes into mixed memberships (pair-end articles' largest membership −0.06 to −0.08 vs ρ 0) and the
+  soft closure ratio falls: fitted 1.048 at ρ 0 → 0.862 ± 0.010 / 0.767 ± 0.033 at ρ 0.1 / 0.3 (0.991 at ρ 0.6, recovered).
+* **child×article** (production, trial density): fitted 0.00 / 0.39 ± 0.02 / 0.42 ± 0.03; bridging and synthetic 0.00 at
+  every ρ, with the planted communities lost (min matched cosine 0.44 / 0.31 bridging, 0.17 / 0.24 synthetic at ρ 0.3 /
+  0.6, vs 0.69 / 0.76 at ρ 0). fitted − λ0 +0.39 ± 0.02 / +0.42 ± 0.03 (paired): the child similarity term is what keeps
+  part of the link in the core. Truth start: fitted 0.05 / 0.41 / 0.79; synthetic 0.04–0.09 with communities kept (min
+  cosine 0.855) and training loss 25–34 lower than the production start (fitted ρ 0.6: 13 lower beyond the ρ-0 offset of
+  2; final loss ≈ 1,600). Density × 4: synthetic production 0.00 / 0.92 ± 0.00 / 0.82 ± 0.11; truth start 0.06 / 0.93 /
+  0.99. Soft closure ratio −0.02 to −0.03 vs ρ 0 when not recovered.
+* **False detection (ρ 0):** off-diagonal share 0.000 in every relation and arm, except (i) synthetic truth start, leaf
+  relations ≤ 0.04 (start residue) and (ii) fitted truth, density × 4, production start, world 1: child×article 0.34 with a
+  planted community lost (matched cosine 0.33, loss +35 above the other worlds' 2,427–2,441). The same worlds (1, 3) end
+  in this solution at ρ 0.1–0.6 (cosine 0.27–0.36, off-diagonal partly outside the planted pairs, 0.06–0.35), giving the
+  dense fitted arm's over-recovery (1.89 ± 0.89 at ρ 0.1); worlds 2, 4, 5 recover 0.43 / 0.93 / 0.98.
+* Held-out AP of the carrier, truth start − production start: |difference| < 0.005 wherever available.
+* **Comparison with the real K-4 fits** (RL-481, approach 2, soft closure ratio, mean ± SE over groups): article×article
+  1.060 ± 0.007 (seed SD 0.034) vs 1.048 in the no-link fitted-truth world and 0.77–0.86 with an unrecovered link;
+  child×article 0.995 ± 0.000 vs 0.986 no-link and 0.952–0.954 with an unrecovered link. Leaf relations: no diagnostic.
+Reading under the proposed rule (design doc 2026-12-04; not decided): article×article — links of planted share ≈ 0.36
+are recovered (≥ half), so the real diagonal core argues against them; smaller links are not recovered but would lower
+the soft closure ratio, which the real fits do not show. child×article — no ρ recovered at half without the child term;
+with it 0.39–0.42; links would distort communities rather than appear as core cells; real closure at the no-link level.
+Leaf relations — the core cannot show a link (identity); the diagonal core says nothing about links there; any link is
+expressed as leaf-entity mixedness.

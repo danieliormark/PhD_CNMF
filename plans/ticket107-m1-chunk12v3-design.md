@@ -3327,3 +3327,19 @@ RL-501.]*
 instability on git?"): method note `plans/ticket107_layer2/two_component_reading.md`, revision 2 — revision 1 (the
 reviewed summary) plus the revisions from the triangulation (RL-500) and the owner's names for the parts (RL-501).
 Status: proposal, not adopted. RL-502.]*
+
+*[2026-12-05, **planted off-diagonal test at K 4 — results** (owner: "please report on the planted off-diagonal test";
+720 fits, all converged; RL-503). (1) In the three relations with a leaf facet (parent×child: parents; article×affiliation:
+organisations; article×journal: journals — facets in no other approach-2 relation) planted links are never kept in the
+core: U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, so any core is equivalent to a diagonal one with the link moved into the leaf
+entities' memberships (observed: their largest membership falls by 0.08–0.21 with ρ). Diagonal cores there say nothing
+about between-community links, and leaf-entity mixedness cannot be told apart from a link. (2) article×article: recovered
+at ρ 0.6 (0.78–0.93 of the planted share), partly at ρ 0.3 (0.15 fitted truth, 0.84 synthetic), not at ρ 0.1; unrecovered
+links lower the soft closure ratio by 0.19–0.28, which the real fits do not show (1.06). (3) child×article: recovered only
+with the child similarity term (0.39–0.42; 0 without it), and links of ρ ≥ 0.3 otherwise distort the communities (matched
+cosine 0.17–0.44); denser data (× 4) or the truth start recover more, so on trial-density data the production start
+misses a lower-loss solution there. (4) False detection: none at ρ 0 except one dense fitted-truth world ending in a
+solution with a lost community and a spurious child×article link (loss 1.4 % higher). Proposals (not decided): an
+Explanations entry for the leaf-facet identity; the two-component reading to note that within-fit membership mixedness of
+leaf entities includes any between-community links; the penalty question (2026-12-04) — the test gives no sign of hidden
+links in the non-leaf relations of the real fits.]*
