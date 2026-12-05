@@ -1,0 +1,400 @@
+My overall assessment: the entropy decomposition is mathematically correct and potentially useful. The distinction between within-fit mixedness and disagreement across restarts is also conceptually valuable. However, I see one important issue concerning community alignment across facets, and several qualifications needed before interpreting the two components as properties of entities rather than properties of the fitted solutions. I would retain the proposal, but not adopt all its current interpretations without revision.
+
+I will distinguish the mathematical identity, the interpretation, the alignment procedure, and the empirical validation. They have different levels of support.
+1. The entropy decomposition is correct
+The proposed identity is:
+\[
+H(\bar p_i)
+=
+\frac{1}{S}\sum_{s=1}^{S}H(p_i^{(s)})
++
+\operatorname{JSD}
+\left(p_i^{(1)},\ldots,p_i^{(S)}\right),
+\]
+
+where
+\[
+\bar p_i=\frac{1}{S}\sum_{s=1}^{S}p_i^{(s)}.
+\]
+
+This is an exact identity for probability distributions, with the generalised Jensen–Shannon divergence defined using equal weights. Equivalently,
+\[
+\operatorname{JSD}(p_i^{(1)},\ldots,p_i^{(S)})
+=
+\frac{1}{S}\sum_s
+D_{\mathrm{KL}}\left(p_i^{(s)}\Vert\bar p_i\right).
+\]
+
+The identity follows directly from the definition of JSD. Lin (1991) is an appropriate foundational reference for the entropy-based divergence framework. 
+Information Theory, IEEE Transactions on+1
+
+
+The numerical examples in the proposal also illustrate the distinction correctly:
+- An entity with approximately uniform memberships in every restart can have high average entropy but very low JSD.
+- An entity that is assigned almost entirely to one community in each restart, but switches between communities, can have low average entropy and high JSD.
+This is exactly the distinction the proposal wants to capture. It is better than comparing only the largest-membership labels because it uses the full distributions.
+
+There is no mathematical problem with using this identity when the distributions come from optimisation restarts rather than posterior samples. The identity does not require Bayesian inference, random sampling from a posterior, or even a probabilistic model. It requires only that the \(p_i^{(s)}\) are valid probability distributions.
+
+Verdict: no correction to the identity is needed.
+2. The interpretation is useful, but the terminology needs care
+The proposed labels are:
+- Mean entropy: within-fit mixedness.
+- JSD: seed disagreement.
+I agree with both as descriptive labels.
+
+I would be more cautious about interpreting them as two types of uncertainty.
+Within-fit mixedness
+This measures how diffuse an entity's membership distribution is within a particular fitted solution, averaged over the restarts.
+
+A high value means the fitted solution represents the entity as sharing membership across several communities. It does not necessarily mean the entity is genuinely intermediate between substantive communities. It could also reflect weak information, an underdetermined membership, or the model's preference for diffuse representations.
+Seed disagreement
+This measures how differently the optimiser places the same entity across the fitted solutions, after community alignment.
+
+A high value means that the membership distribution depends substantially on the initialisation and optimisation path. It does not measure uncertainty about the entity's true membership in the statistical sense.
+
+The distinction is important because the restarts use the same data and settings. The file explicitly states that the 80% anchor-relation subsets affect initialisation, while the fitting procedure uses all the data. These are therefore alternative optimisation outcomes, not independent data samples. 
+GitHub
+
+
+Houlsby et al. (2011) and Depeweg et al. (2018) provide useful analogies for separating expected within-model entropy from disagreement across models. But their interpretations are grounded in Bayesian posterior distributions or related probabilistic constructions. 
+mlg.eng.cam.ac.uk+1
+
+
+In your application, the corresponding interpretation is narrower:
+Component	Defensible interpretation	Interpretation to avoid
+Mean entropy	How diffuse the fitted memberships are, on average	Aleatoric uncertainty
+JSD	Sensitivity of the entity's membership distribution to optimisation restarts	Epistemic uncertainty about its true community
+Sum	Entropy of the average membership across the observed restarts	Total statistical uncertainty
+
+I would keep the two-component framework but consistently use mixedness and restart disagreement, rather than aleatoric and epistemic uncertainty.
+3. A significant issue: alignment across facets
+Needs explicit resolution
+This is the most important point I found when comparing the proposal with the current glossary.
+
+The proposal says that communities are matched across restarts using one Hungarian matching, based on cosine similarity between weighted-membership columns stacked over all facets. It says that this single matching is then used for every facet. 
+GitHub
+
+
+However, the current glossary explicitly establishes that the model permits independent renumbering of the communities of each facet. With full, unconstrained core matrices, permuting the columns of one factor matrix and the corresponding side of every core matrix touching that facet leaves every reconstruction unchanged. The loss therefore does not identify a common community numbering across facets. 
+GitHub
+
+
+This is not a minor technicality. It affects the interpretation of the entire stability measure.
+
+Imagine that, in one restart, article community 1 corresponds to author community 3, while in another restart the same relationship is represented by article community 1 and author community 2. The reconstructed data can be identical. A global matching of stacked membership columns cannot, in general, correct independent permutations of every facet.
+
+The current glossary already describes the appropriate first step: align the facets within each fit through the relation structure, ultimately using articles as the reference. It specifies the chains for semantic and social facets, including children → articles, authors → articles, and organisations → articles or via authors, depending on the model variant. 
+GitHub
+
+
+I would therefore require the following sequence:
+1. Within each fitted solution: align the community numbering of every facet to the article numbering using the relation-based procedure specified in the glossary.
+2. Across fitted solutions: match the resulting article-anchored community numbering across restarts.
+3. Apply the same across-restart permutation to all facets in that fitted solution, since their numbering has already been made comparable through the within-fit alignment.
+This is a defensible way to construct a common cross-facet reading. It does not mean the original NMTF identified a common numbering. It means you impose a consistent post-fit alignment convention for comparing solutions.
+
+The distinction matters particularly because the glossary says that, under generalised KL, the social communities often have strong one-to-one partners, whereas under squared error the partner structure can be much more diffuse. 
+GitHub
+ The reliability of the cross-facet alignment is therefore dependent on the loss and model variant.
+What about the empirical result that joint matching agrees with facet-specific matching?
+The proposal reports that, at \(K=4\), matching all facets jointly produces the same partner as matching each facet separately in 100% of pairs.
+
+That is reassuring. It suggests that, in the tested \(K=4\) fits, the choice of joint versus facet-specific matching does not materially change the result.
+
+But it does not remove the conceptual issue. It is possible for two matching procedures to agree empirically even though one of them relies on an assumption not guaranteed by the model.
+
+I would retain this result as a validation check, but make the within-fit alignment step explicit in the method.
+A second concern: unequal facet sizes in the stacked matching
+Even after the numbering issue is resolved, stacking all facet membership columns has a weighting implication.
+
+If the matching score is cosine similarity calculated after vertically concatenating all entity rows, facets with many entities contribute more to the similarity calculation than facets with few entities. Your article and semantic facets are substantially larger than some social facets, so the resulting global matching may be driven disproportionately by those larger facets.
+
+This is not necessarily wrong: perhaps article and semantic alignment should carry more weight. But it should be deliberate.
+
+I would compare the existing stacked cosine with a matching score that gives each facet an equal contribution, for example:
+\[
+S_{kl}
+=
+\frac{1}{F}
+\sum_{f=1}^{F}
+\operatorname{cosine}
+\left(
+p_{\cdot k}^{(f,s)},
+p_{\cdot l}^{(f,t)}
+\right).
+\]
+
+This would give each facet equal influence rather than each entity equal influence. I would not automatically replace the current method, especially given the reported 100% agreement at \(K=4\), but I would check whether the two approaches diverge at \(K=5\) and above.
+4. The two-by-two interpretation: one cell is particularly problematic
+The proposed interpretation is:
+	Low restart disagreement	High restart disagreement
+Low mixedness	Core member	Contested
+High mixedness	Stable shared entity	Poorly determined
+
+I agree with three of the four descriptions, subject to the qualifications above.
+
+The problematic one is low mixedness + high disagreement = contested.
+
+The pattern means that each restart places the entity relatively firmly in one community, but different restarts select different communities. It does not establish that the entity lies between communities.
+
+There are at least three possible explanations:
+1. Genuine boundary ambiguity: the entity could plausibly belong to either of two communities, and the data do not clearly distinguish the alternatives.
+2. Weak reconstruction: the entity has insufficient relational information to determine its membership reliably.
+3. Competing optimisation solutions: the model has multiple near-equivalent solutions that assign the entity differently, even though the entity itself is not particularly ambiguous in the underlying structure.
+All three can generate low within-fit entropy and high restart disagreement.
+
+This is why I would not use contested as a direct substantive interpretation without additional evidence. It is a useful descriptive label for the observed pattern, but the explanation of that pattern remains open.
+What would distinguish these possibilities?
+The proposed planted-world experiment is a good start. I would make sure it includes at least four types of entities:
+- Entities with known mixed memberships between two communities.
+- Entities with known, unambiguous memberships but weak relational evidence.
+- Entities with known, unambiguous memberships and strong relational evidence.
+- Entities whose assignments are genuinely ambiguous because two alternative solutions fit the data almost equally well.
+Then examine whether the two-component reading distinguishes them.
+
+In addition, I would inspect entity-level reconstruction diagnostics. For example:
+- Number and weight of observed ties across each relation.
+- Contribution to the reconstruction loss.
+- Held-out predictive performance for the entity's ties.
+- Whether the entity's membership changes coincide with changes in the broader community structure.
+The last point is particularly important. An entity may change communities because the community itself has split or merged in another restart. In that situation, the entity-level disagreement is partly a consequence of community-level instability, not necessarily an intrinsic property of the entity.
+
+The proposal correctly recognises this by placing community-level checks before entity-level interpretation. I strongly agree with that ordering.
+5. The finite-restart bias is correct, but its assumptions should be stated
+The proposal says that the JSD estimate is downward biased when the number of restarts is small, because entropy is concave.
+
+This is correct under a particular sampling interpretation.
+
+Suppose the restarts are independent draws from some distribution over possible optimisation outcomes. Let \(P_i\) denote the random membership vector for entity \(i\) under that distribution, and let \(\mu_i=E[P_i]\). The target disagreement is
+\[
+J_i=H(\mu_i)-E[H(P_i)].
+\]
+
+The empirical estimator is
+\[
+\widehat J_i
+=
+H\left(\frac{1}{S}\sum_s p_i^{(s)}\right)
+-
+\frac{1}{S}\sum_s H(p_i^{(s)}).
+\]
+
+The second term is an unbiased estimate of \(E[H(P_i)]\), under independent sampling. The first term is downward biased for \(H(\mu_i)\), because entropy is concave:
+\[
+E[H(\bar P_i)]\leq H(E[\bar P_i]).
+\]
+
+Consequently, the expected empirical JSD is no greater than the population JSD. The proposal's reasoning is therefore mathematically sound under independent sampling of restarts.
+
+However, I would distinguish two targets:
+- Observed-ensemble disagreement: the exact JSD across the finite set of fitted solutions. There is no estimation bias here; the identity is exact.
+- Expected disagreement across possible initialisations: the population quantity estimated by a finite number of restarts. Here, the downward-bias argument applies, subject to the sampling assumptions.
+The distinction matters because your restarts are generated through a structured initialisation procedure. The file describes seed-specific 80% subsets of anchor relations and small random perturbations, with 50 fits organised as 10 splits × 5 restarts. 
+GitHub
+
+
+If the five restarts within each group share an anchor subset, they may not be independent draws from one common distribution over initialisations. If so, the simple independent-sampling interpretation is not quite right.
+
+I would report the disagreement at two levels:
+1. Variation among the five restarts within each anchor subset.
+2. Variation between the ten anchor-subset initialisation regimes.
+This would help distinguish sensitivity to small random perturbations from sensitivity to the particular anchor subset used to construct the initialisation.
+
+I would also examine whether the estimated JSD stabilises as the number of restarts increases. For example, calculate it using progressively larger subsets of the available restarts. This is a practical diagnostic of whether five restarts per group are enough for the intended descriptive use.
+6. The proposed community-level checks are appropriate
+I agree with the decision to examine community-level stability before interpreting entity-level disagreement.
+
+The three checks are sensible:
+- Whether a community has a clear partner in every other restart.
+- Whether pairwise matchings are transitive over triples of restarts.
+- Whether the solutions form distinct modes.
+These address different problems.
+
+Community partner overlap identifies possible splits and merges. I would make the two directional quantities explicit. For a matched pair of communities, one should measure both the proportion of the first community's membership mass represented in the second and the proportion of the second community's mass originating from the first. A high score in one direction but not the other can indicate a split or a merge.
+
+For example, if one community in restart A is divided between two communities in restart B, the best one-to-one Hungarian match may capture only part of its membership mass. The reverse direction may look quite good. Looking at both directions is therefore important.
+
+I would also specify the exact formula for the overlap matrix. One possible construction is
+\[
+O_{kl}^{(s,t)}
+=
+\sum_i p_{ik}^{(s)}p_{il}^{(t)},
+\]
+
+with row- and column-normalised versions used to calculate the two directional coverage measures. This is only a suggested operationalisation; the document does not yet define the exact calculation.
+
+Transitivity is a useful diagnostic because pairwise optimal Hungarian matchings need not be globally consistent. If A matches B, and B matches C, it does not necessarily follow that the best direct matching of A and C agrees with the composition of those two matchings.
+
+Modes are also important. CLUMPP explicitly distinguishes label switching from genuine multimodality across replicate clustering solutions. That is a relevant precedent for your problem. 
+DOI+1
+
+
+Peixoto's work on consensus and dissensus among network partitions is also relevant, although its focus is on populations of alternative partitions, not specifically on deterministic optimisation restarts. 
+APS Journals
+
+
+One qualification: the proposal should define how modes are detected. Saying that no modes appear is not sufficient without a stated distance or similarity measure, clustering procedure, and rule for deciding how many modes are present. I would also distinguish a small group of unusual fits from a genuinely separate mode.
+7. The proposed chance benchmark is useful, but I would not call it a universal chance level
+The proposal suggests shuffling memberships among entities of the same facet and tie-count band.
+
+I think this is a reasonable permutation reference, provided the shuffling is performed independently across restarts while preserving the membership distributions within each facet and tie-count stratum.
+
+It asks a useful question:
+How much entity-specific agreement would we observe if the membership distributions were assigned to different entities within comparable tie-count groups?
+
+That is relevant because an entity's apparent stability may be related to its number of observed ties. A high-degree article and a singleton article should not necessarily be expected to have the same stability.
+
+However, I would call this a degree-stratified permutation benchmark, rather than simply "chance".
+
+It preserves some important characteristics of the data, but it does not preserve the full network structure. Entities within the same degree band may still differ in the number of relations in which they participate, their tie weights, or the structural positions of their tied entities.
+
+For your collective model, I would consider defining tie-count strata using a relation-specific degree profile rather than only one aggregate tie count. For instance, two articles may both have ten ties in total, but one may have nine semantic ties and one social tie, while the other has the reverse. Their information environments are different.
+
+At minimum, I would report the benchmark separately by facet and by relevant relation-specific tie-count bands, as the proposal already intends.
+
+The permutation result should be interpreted as a conditional reference for entity-specific correspondence, not as a formal null distribution for the existence of communities.
+8. The count of distinct main communities is a useful secondary reading
+The proposal suggests counting the number of distinct main communities an entity occupies across restarts, but only for entities classified as contested.
+
+I agree with this as a supplementary descriptive measure. It distinguishes switching between two communities from switching among three or more.
+
+The accompanying shares of restarts behind each main community are important. A count of three could mean:
+- 18, 16, and 16 restarts across three communities, indicating fairly broad disagreement.
+- 46, 3, and 1 restarts, indicating one dominant assignment with a few exceptions.
+Those are substantively different patterns.
+
+I would add one safeguard: retain the margin between the largest and second-largest membership in each restart. This helps establish whether the main-community assignment is genuinely decisive. The proposal's restriction of this count to low-mixedness, high-disagreement entities already reduces the risk of treating diffuse memberships as hard assignment instability, but the margin is still useful.
+
+9. An additional technical inconsistency: JSD divergence versus JSD distance
+Should be corrected before implementation
+I noticed a small but important inconsistency between the examples in §2 and the mathematical decomposition in §3.
+
+The document calls the differences in its examples Jensen–Shannon distances:
+- Approximately uniform memberships: 0.02.
+- Switching from \((0.9,0.1)\) to \((0.1,0.9)\): 0.61.
+Those figures are consistent with the square root of the Jensen–Shannon divergence calculated using natural logarithms.
+
+But the decomposition in §3 uses the JSD divergence itself, not its square root, and specifies entropy in bits.
+
+For the sharp-switch example:
+Quantity	Value
+JSD divergence, natural logarithms	0.368 nats
+JSD distance, natural logarithms	0.607
+JSD divergence, base 2	0.531 bits
+JSD distance, base 2	0.729
+
+For the nearly uniform example, the corresponding natural-log JSD distance is approximately 0.022, which explains the reported 0.02.
+
+This does not invalidate the proposed decomposition, but the notation and examples need to be made consistent.
+
+My recommendation: use JSD divergence in bits throughout the decomposition, since the entropy terms are in bits. If you want to retain the intuitive distance examples, label them explicitly as square-root JSD distances and calculate them separately. Do not substitute JSD distance into the entropy identity.
+
+This is the one definite numerical/terminological correction I would make before anything else.
+10. One further qualification: what exactly are the weighted memberships measuring?
+The proposal uses weighted memberships rather than simply normalising each row of \(U\). I agree with the motivation.
+
+The current glossary explains that the factor-matrix columns are individually normalised and that a column can have substantial loadings without contributing much to the reconstruction. The weighted membership calculation addresses this by multiplying the normalised row by the corresponding community weights before normalising it to sum to one. 
+GitHub
+
+
+However, this introduces a subtlety into the interpretation of stability.
+
+For an entity \(i\),
+\[
+p_{ik}^{(s)}
+=
+\frac{\widetilde U_{ik}^{(s)}w_k^{(s)}}
+{\sum_l\widetilde U_{il}^{(s)}w_l^{(s)}}.
+\]
+
+Consequently, changes in \(p_i\) across restarts can arise from two sources:
+1. Changes in the entity's own normalised factor loadings.
+2. Changes in the relative importance of the communities, represented by their weights \(w_k\).
+For example, an entity's normalised factor row could remain almost unchanged, while a community's overall reconstruction weight increases substantially. Its weighted membership would then change even though its relative factor loadings did not.
+
+This is not necessarily undesirable. The glossary's motivation is precisely to measure how much an entity participates in the reconstructed relations, rather than merely how large its raw factor loadings are. But it means that the proposed reading is measuring the stability of reconstruction-weighted membership shares, not simply the stability of an entity's latent factor loadings.
+
+There is another qualification: the glossary calculates community weights using Euclidean norms of reconstruction slices, aggregated across relations without directly applying the relation loss weights. It explicitly notes that this squared-size construction leans towards squared-error weighting, whereas summed sizes would be closer to the generalised KL interpretation. 
+GitHub
+
+
+I would therefore retain the weighted membership as the main measure, but add a sensitivity comparison using the row-normalised factor memberships without community weights. This would help distinguish instability in the entity's relative factor loadings from instability introduced by changes in community-level reconstruction weights.
+
+The two readings need not agree. Their difference is itself informative.
+11. What does the literature actually establish?
+The proposal is appropriately cautious in distinguishing literature-based results from the analyst's adaptations. I would preserve that distinction.
+Literature	What it supports	What it does not establish for your proposal
+Lin (1991)	Entropy-based JSD and the exact mathematical identity	Interpretation of optimisation restarts
+Houlsby et al. (2011)	Entropy decomposition into expected within-model entropy and disagreement in a Bayesian setting	That optimiser restarts represent posterior uncertainty
+Depeweg et al. (2018)	Aleatoric/epistemic decomposition under a probabilistic model	That the same labels apply to deterministic NMTF restarts
+Peixoto (2021)	Alternative community partitions, consensus, dissensus and solution degeneracy	That restart frequencies are posterior probabilities
+Riolo & Newman (2020)	Stable building blocks underlying different high-scoring community partitions	The specific entropy decomposition for fuzzy NMTF memberships
+Gfeller et al. (2005)	Identifying nodes between clusters through perturbations of edge weights	Identifying boundary entities through changes in optimiser initialisation
+Jakobsson & Rosenberg (2007), CLUMPP	Matching replicate membership solutions and distinguishing label switching from genuine multimodality	The specific stacked-cosine matching method proposed here
+Belford et al. (2017)	Instability of NMF topic models across random initialisations, including document-topic associations	The exact two-component entropy reading
+
+Some of the most useful sources are:
+- Belford, Mac Namee and Greene — Stability of Topic Modeling via Matrix Factorization. This is particularly relevant because it directly studies the instability of NMF topic models across initialisations, including variation in document-topic associations. 
+  Khoury College of Computer Sciences+1
+- Jakobsson and Rosenberg (2007) — CLUMPP. This provides a direct precedent for matching replicate mixed-membership solutions and distinguishing label switching from genuine multimodality. 
+  DOI+1
+- Gfeller, Chappelier and De Los Rios (2005). This is relevant to the interpretation of boundary entities, but their method perturbs edge weights rather than optimisation initialisations. 
+  APS Journals
+- Riolo and Newman (2020). Their notion of stable building blocks is useful when different partitions vary in their overall composition. 
+  DOI
+- Peixoto (2021) — Revealing Consensus and Dissensus between Network Partitions. This is relevant to the distinction between a representative solution and a heterogeneous population of alternative solutions. 
+  APS Journals
+I did not identify a paper that directly applies this exact entropy decomposition to the weighted membership vectors of a collective NMTF across deterministic optimisation restarts. I would present it as a theoretically motivated adaptation, not as an established standard procedure.
+12. How I would revise the empirical validation
+The proposed planted-world experiment is essential. I would expand it slightly to make sure it tests the actual interpretations, rather than merely confirming that the formula behaves as expected.
+Synthetic entity type	Expected mixedness	Expected disagreement	Purpose
+Clearly assigned, well-supported entity	Low	Low	Core-member benchmark
+Genuinely overlapping entity	High	Low	Stable shared-member benchmark
+Clearly assigned but weakly observed entity	Variable, often low	Potentially high	Distinguish weak evidence from genuine overlap
+Entity with two nearly equivalent hard assignments	Low	High	Contested-assignment benchmark
+Entity with a diffuse but poorly identified assignment	High	High	Poorly determined benchmark
+
+I would also vary the number of ties, community sizes, and the degree of separation between communities. The model should be tested with the same kind of relation structure and full core matrices as the actual NMTF, including off-diagonal connections. Otherwise, the experiment might validate the entropy decomposition in a simpler model but not its behaviour in your application.
+
+In addition, I would test whether the proposed alignment procedure recovers the known community correspondence after independent facet permutations. Given the model's numbering freedom, this is particularly important.
+Thresholds
+I would not set universal thresholds for low and high mixedness or disagreement at this stage.
+
+Instead:
+- Report both quantities continuously.
+- Compare them with the degree-stratified permutation reference.
+- Use the planted-world experiments to determine whether the four qualitative cases are actually distinguishable.
+- Report the two-dimensional distribution by facet and tie-count band.
+The four labels can be useful for communicating results, but they should remain descriptive categories until their thresholds have been calibrated.
+
+13. My recommended revisions to the proposal
+I would make the following changes before adopting the reading.
+Priority	Revision	Reason
+Essential	Align facets within each fit before matching fits across restarts	The model allows independent facet renumbering.
+Essential	Correct the JSD divergence/distance and logarithm-base inconsistency	The examples currently use a different quantity from the decomposition.
+Essential	Describe JSD as optimisation-restart disagreement, not statistical uncertainty	Restarts are not posterior samples or data resamples.
+High	Clarify that weighted memberships measure reconstruction-weighted shares	Their variation includes changes in community weights as well as factor loadings.
+High	Define the two directional community-overlap calculations precisely	Necessary for detecting splits and merges.
+High	Separate variation within anchor-subset groups from variation between groups	Helps characterise sensitivity to different initialisation mechanisms.
+High	Validate the four interpretations using a planted world	Stability alone does not distinguish ambiguity from weak reconstruction.
+Medium	Compare global and equal-facet matching	Checks whether large facets dominate the alignment.
+Medium	Retain continuous readings before setting thresholds	Avoids arbitrary classifications.
+
+Final verdict
+Retain the two-component reading, with revisions
+I think this is a worthwhile addition to the project. Its strongest contribution is that it separates two phenomena that are often conflated:
+- An entity can be represented as shared between communities within a fitted solution.
+- An entity can be assigned differently by alternative optimisation runs.
+These are conceptually distinct, and the entropy identity gives you an exact way to quantify both.
+
+The main issue is not the mathematics of the decomposition. It is the interpretation of the distributions being decomposed and the comparability of their community labels.
+
+In particular, the current glossary's treatment of independent facet renumbering needs to be incorporated explicitly into the proposed alignment sequence. Without that, restart disagreement could partly measure arbitrary community numbering rather than genuine variation in the fitted memberships.
+
+I would also avoid calling high disagreement evidence that an entity lies between communities. It is evidence that its reconstruction-weighted membership is sensitive to the optimisation path. Whether this reflects genuine boundary ambiguity, insufficient relational information, or alternative near-equivalent solutions is an empirical question.
+
+My preferred formulation for the methods section would be:
+We decompose the entropy of each entity's mean reconstruction-weighted membership distribution across optimisation restarts into two components: mean within-fit membership entropy and generalised Jensen–Shannon divergence across restarts. The first measures how diffusely an entity participates in communities within individual fitted solutions; the second measures how sensitive that participation is to the optimisation initialisation. Because restarts use the same data and are not posterior samples, the latter is interpreted as optimisation-path disagreement rather than statistical uncertainty. Community alignment is performed before calculating the decomposition, accounting for the model's independent numbering freedom across facets.
+
+That captures the proposal's central idea without claiming more than the method establishes.
