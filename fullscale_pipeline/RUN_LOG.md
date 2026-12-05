@@ -6624,8 +6624,8 @@ ratio = fitted off-diagonal share of the carrier relation's reconstructed tie we
   organisations, journals), so U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ: any non-negative core can be moved into the leaf facet's
   factor matrix without changing any reconstructed value or the loss. The link reappears as mixed memberships of the leaf
   entities: mean largest weighted membership of leaf entities at the ends of planted crossing ties, fit − planted, falls
-  vs ρ 0 by 0.10–0.17 (parents, fitted truth), 0.10–0.17 (organisations), 0.08–0.17 (journals; synthetic up to 0.21) at
-  ρ 0.1–0.6; the other side changes by ≤ 0.03. Soft closure ratio moves by −0.003 to −0.044 only (does not flag them).
+  vs ρ 0 by 0.06–0.10 (parents), 0.10–0.17 (organisations), 0.08–0.17 (journals; synthetic up to 0.21) at ρ 0.1–0.6;
+  the other side changes by ≤ 0.03, except children in parent×child (0.03–0.07). Soft closure ratio moves by −0.003 to −0.044 only (does not flag them).
 * **article×article** (production start, trial density): ρ 0.1 0.00 in all arms; ρ 0.3 fitted 0.15 ± 0.09, bridging
   (fitted truth, λ_child 0) 0.32 ± 0.16, synthetic 0.84 ± 0.07; ρ 0.6 0.93 ± 0.02 / 0.78 ± 0.09 / 0.93 ± 0.03. Truth start
   ρ 0.3 fitted 0.55 ± 0.11; density × 4 production: fitted 0.48 ± 0.13 / 0.89 ± 0.06 / 0.95 ± 0.03. Bridging contrasts at ρ
@@ -6641,7 +6641,7 @@ ratio = fitted off-diagonal share of the carrier relation's reconstructed tie we
   0.99. Soft closure ratio −0.02 to −0.03 vs ρ 0 when not recovered.
 * **False detection (ρ 0):** off-diagonal share 0.000 in every relation and arm, except (i) synthetic truth start, leaf
   relations ≤ 0.04 (start residue) and (ii) fitted truth, density × 4, production start, world 1: child×article 0.34 with a
-  planted community lost (matched cosine 0.33, loss +35 above the other worlds' 2,427–2,441). The same worlds (1, 3) end
+  planted community lost (matched cosine 0.33, loss 2,475, 34–48 (1.4–2.0 %) above the other worlds' 2,427–2,441). The same worlds (1, 3) end
   in this solution at ρ 0.1–0.6 (cosine 0.27–0.36, off-diagonal partly outside the planted pairs, 0.06–0.35), giving the
   dense fitted arm's over-recovery (1.89 ± 0.89 at ρ 0.1); worlds 2, 4, 5 recover 0.43 / 0.93 / 0.98.
 * Held-out AP of the carrier, truth start − production start: |difference| < 0.005 wherever available.
