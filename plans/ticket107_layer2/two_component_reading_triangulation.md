@@ -1,5 +1,8 @@
 # Two-component reading of an entity's stability across restarts — summary for an independent check
 
+> **Superseded (2026-12-05)** by `two_component_reading.md` (revision 2, after the review in this folder). Kept
+> unchanged below as the version that was reviewed.
+
 Status: proposal under discussion, not adopted. Written so that another reviewer (human or language model) can check
 the argument without access to the project. Please check the reasoning, not only the arithmetic.
 

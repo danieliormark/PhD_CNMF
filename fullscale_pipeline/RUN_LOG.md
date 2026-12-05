@@ -6599,3 +6599,15 @@ membership mixdness" → the two parts are "within-fit membership mixedness" and
 still a proposal). Owner asked the difference between Jensen–Shannon distance and divergence → GLOSSARY E12
 (distance = square root of divergence; metric (Endres & Schindelin 2003, IEEE Trans. Inf. Theory 49:1858); units bits
 vs nats; worked examples; which to use where).
+
+### RL-502 — 2026-12-05 — Two-component reading documented (method note, revision 2; no fits)
+Owner: "Could you please document the 2-component reading of the instability on git?" →
+`plans/ticket107_layer2/two_component_reading.md`: decided vs open elements; weighted (and unweighted, sensitivity)
+memberships; per-facet matching for entity readings, within-fit alignment for cross-facet statements, joint-vs-own as a
+standing check; the split H(mean) = within-fit membership mixedness + restart disagreement (divergence in bits); worked
+examples; defensible readings and readings to avoid; descriptive labels with three explanations for "contested";
+per-entity readings; community-level checks first (directional overlap, forced matches, cycle consistency, modes; mode
+procedure to be fixed before stage-4 fits are read; Calatayud et al. 2019 stopping score); degree-stratified permutation
+reference; estimation targets and stabilisation curve; planted validation with five entity types (to be discussed);
+stage-2 evidence; literature vs adaptation; open items. Revision 1 (`two_component_reading_triangulation.md`) marked
+superseded, kept as reviewed. Status: proposal, not adopted.

@@ -3322,3 +3322,8 @@ mixedness** (mean entropy of the entity's memberships within each fit) and **res
 Jensen–Shannon divergence across restarts, in bits). The reading itself is still a proposal (revisions from the
 triangulation, RL-500, to be folded in before it is made official). Divergence vs distance explained: GLOSSARY E12.
 RL-501.]*
+
+*[2026-12-05, **two-component reading documented** (owner: "Could you please document the 2-component reading of the
+instability on git?"): method note `plans/ticket107_layer2/two_component_reading.md`, revision 2 — revision 1 (the
+reviewed summary) plus the revisions from the triangulation (RL-500) and the owner's names for the parts (RL-501).
+Status: proposal, not adopted. RL-502.]*
