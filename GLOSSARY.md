@@ -908,6 +908,65 @@ Admissible-link range and homogeneity reading (term 12): use (ii) and (iii), for
 unavailable; they give a range and a parsimony indication, not a verdict, because within one relation the two readings
 are the same fit.
 
+### E14. Why does a community link absorbed into shared memberships leave a seesaw, and what is the no-link yardstick?
+*(2026-12-05, owner's question after RL-504: "please explain this claim in a bit more details … Also please explain what
+does the yardstick substantively means and how did we get it".)* Terms: terminology section, terms 1–10.
+
+**Mechanism.** A facet f (e.g. children) takes part in two relations r (child×article) and r′ (parent×child), and both
+use the same factor matrix U^(f), so a child's membership row is the same in both. Suppose the data of r have a community
+link A → B (children of A also tie to articles of B) and r′ has none (children tie to parents of their own community).
+The fit can carry r's extra between-community ties in two ways. (a) In the core: Z^(r)_AB > 0, children stay pure; r and
+r′ are both rebuilt exactly. (b) In memberships: children of A get some membership m in B, the cores stay diagonal. In r,
+m lets an A-child's reconstructed tie weight reach B-articles; r alone would want m equal to the share of its ties that
+cross. In r′, the same m makes the reconstruction send tie weight from A-children to B-parents, where the data have no
+ties; r′ alone wants m = 0. The fit minimises the summed loss of both relations, so m settles between the two wishes:
+too small for r (the pair {A, B} gets less reconstructed tie weight than the data put there: β_r{A, B} < 1) and too large
+for r′ (more than the data put there: β_r′{A, B} > 1). One membership, pulled two ways, leaves the pair low on one side
+and high on the other — the seesaw. Option (a) is the better fit; option (b) is where the production fit can end (RL-503:
+weak community links are mostly not kept in the core). If f took part only in r (a single-relation facet), option (b)
+costs nothing and leaves no trace anywhere (E13). A pair that is under-rebuilt in r with r′ unaffected (β_r′ ≈ 1) is a
+community link the fit simply missed, not one absorbed into shared memberships; the seesaw score is the minimum of the two
+deviations so that it is positive only when both are present.
+
+**Worked example (toy; scratch script, not a fit).** Communities A, B; 10 + 10 children, 10 + 10 articles, 2 + 2 parents.
+Expected data, no sampling noise: each A-child has 8 of its 10 ties to A-articles and 2 to B-articles (community link
+A → B in r); B-children tie only to B-articles; every child ties to both parents of its own community (r′). Articles and
+parents pure; A-children's membership (1 − m, m); diagonal cores by least squares given the memberships; squared error,
+equal relation weights; p = membership row.
+
+| m | β_r{A,B} | β_r′{A,B} | Seesaw score | Loss r | Loss r′ | Sum |
+|---|---|---|---|---|---|---|
+| 0 | 0.00 | n/a (no between-community tie weight in r′, data or reconstruction) | n/a | 4.00 | 0.00 | 4.00 |
+| 0.10 | 0.69 | 1.81 | 0.31 | 0.99 | 0.20 | 1.19 |
+| 0.168 (minimum of the sum) | 0.93 | 1.69 | 0.07 | 0.10 | 0.55 | 0.65 |
+| 0.20 (r's own wish) | 1.00 | 1.64 | 0.00 | 0.00 | 0.77 | 0.77 |
+| core link, m = 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+*Table E14.1. β = pair rebuild ratio of {A, B} (reconstructed share ÷ data share of the relation's tie weight on the pair,
+both attributed with the same memberships); seesaw score = min(1 − β_r, β_r′ − 1); losses = summed squared error of the
+relation's cells.* At the joint minimum an A-child's reconstructed tie weight to each B-parent is 0.163 (data 0) and to
+each B-article 0.169 (data 0.2). Why r′'s data have a between-community share at all (0.084 at m = 0.168): the reading
+attributes each tie with the fitted memberships of its ends, so an A-child with membership 0.17 in B tying to an A-parent
+counts 0.17 of that tie toward {A, B}; data and reconstruction are attributed the same way, so β compares where the
+reconstruction puts tie weight with where the data have it.
+
+**The no-link yardstick.** How obtained: the planted worlds with ρ = 0 (RL-485–488, RL-503) have no community link in any
+relation (diagonal true cores); their ties are Poisson draws from the true memberships and cores, at the trial's sizes,
+missing rows and hold-out rules, fitted with production settings. In each such fit, β is computed for every relation and
+community pair and the seesaw score for every ordered pair of relations sharing a facet (14 in approach 2) and every
+community pair (6): 84 scores per fit; 5 fitted-truth worlds → 420 scores; their 95th percentile is the yardstick (values
+in RL-504). What it means: every seesaw score in these worlds is produced by something other than a community link —
+sampling of ties, the hold-out, regularisers, relation weights, an imperfect or local-optimum fit, and re-estimation of the
+truth's own mixed memberships. The yardstick is the size of seesaw the method produces on its own; a real score above it
+is larger than 95 % of those (a 5 % false-alarm level per score). A score s means the pair is rebuilt at most (1 − s) of
+its data share in r and at least (1 + s) in r′. Limits: (1) pooled over relation pairs whose noise differs (article×article
+is noisier), so a relation-pair-specific no-link percentile is the sharper yardstick where enough scores exist; (2) few
+worlds (5 per truth), and scores within one fit share β values, so the percentile is uncertain (bootstrap over worlds:
+RL-505); (3) the worlds are as realistic as the model (Poisson ties from the model's own form), and synthetic
+worlds give a different value; (4) over many real scores about 5 % exceed it by chance, so the count and the consistency
+of a flagged pair across seeds and hold-out groups matter more than any single exceedance; where possible compare with
+no-link worlds built from the same real fits (same communities, same numbering).
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community

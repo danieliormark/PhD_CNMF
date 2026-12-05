@@ -6733,3 +6733,14 @@ single-relation facets the data cannot tell a community link from mixed membersh
 λ_max is informative only when far below μ (approach-1 organisations: at least about half of their cross-community tie
 cells entity-level, provisional — approach-1 planted check and the bound's failure at strong community links). The φ
 ratio is a relative reading only.
+
+### RL-505 — 2026-12-05 — Seesaw mechanism explained (GLOSSARY E14) and precision of the no-link yardstick (no fits)
+Owner: "please explain this claim in a bit more details … Also please explain what does the yardstick substantively
+means and how did we get it". GLOSSARY E14 added: why a community link (off-diagonal core cell) absorbed into the
+memberships of a facet shared by two relations leaves the community pair under-rebuilt in one relation and over-rebuilt in
+the other, with a toy (scratch script; hand-set memberships, least-squares diagonal cores, squared error, equal relation
+weights): community link A → B in r carried by A-children's membership m in B; r alone wants m = 0.20, r′ wants 0; joint
+minimum m = 0.168 with β_r 0.93, β_r′ 1.69, seesaw score 0.07, loss 0.65 vs 0 for the core-link solution. Yardstick
+precision (planted no-link worlds, 84 scores per fit, 5 fits per truth): 95th percentile 0.037, bootstrap over worlds
+(2,000 resamples of the 5 worlds) 90 % range 0.035–0.039 (fitted truth); 0.030, 0.025–0.031 (synthetic). Share of
+no-link scores above 0: 0.30 / 0.23 (median −0.019 / −0.023), so a positive score alone is not a signal.
