@@ -6839,3 +6839,25 @@ the per-entity identity; (c) attribution sensitivity with row-normalised loading
 split by core recovery; (e) off-diagonal core gradients, alignment match strength; (f) revise the brief and GLOSSARY E14.
 With fits (owner's permission): (g) more no-link and planted worlds (pair-specific and family-wise thresholds); (h) refits
 from non-diagonal core starts vs diagonal-constrained cores.
+
+### RL-511 — 2026-12-06 — Review checks approved; CSF fits (g), (h) built and smoke-tested, not submitted
+Owner: "I approve tests a-f as well as g-h. If csf is needed let me know." (a)–(f) run on incline (no fits); (g), (h)
+need CSF. Found while designing (h): the production start already has off-diagonal core cells at 10 % of the diagonal in
+every relation (S3 10 %, `init.offdiagonal_start`), and start test 2 (RL-280, K 13, real data) already showed that 5 /
+10 / 20 % off-diagonal starts return to diagonal cores, while random starts keep some off-diagonal weight at higher
+training loss; the planted test has a truth-start arm (RL-503: e.g. fitted truth, child×article ρ 0.6, recovery 0.79 vs
+0.42 from the production start, training loss 13 lower). What (h) adds: K 4, strong off-diagonal starts, a diagonal-
+constrained comparison. Code: `fit/solver.fit(..., diagonal_cores=None)` — relation names or "all" whose off-diagonal
+core cells are projected to the positivity floor at the start and after every step (default None: no change; a stage-2
+production job rerun for 40 epochs reproduces its saved data-loss history exactly, max |diff| 0.0); `run_fit` passes
+`job["diagonal_cores"]`; `aggregate.START_KEYS` + "diagonal_cores" (cell key only when set). `planted_offdiag.truth_fit_dir`:
+world seed w → hold-out group (w − 1) mod 10, seed rank (w − 1) // 10 (worlds 1–10 unchanged; 50 distinct truths for
+1–50, checked). `fit/absorption_review_jobs.py` → `fit/slurm/jobs_absorption_review.jsonl` (410 jobs, 410 distinct ids,
+none overlapping the 720 existing planted jobs): (g) 285 — fitted-truth no-link worlds 6–50 (45), fitted-truth community
+links in each of the five relations at ρ 0.1 / 0.3 / 0.6, worlds 6–20 (225), synthetic-truth no-link worlds 6–20 (15),
+stage planted_offdiag; (h1) 100 — real data K 4, both approaches, 10 groups, stage-2 production settings copied from each
+fit's spec: random start and 50 % off-diagonal start (two lowest seeds per group, paired with production fits), all cores
+held diagonal (lowest seed), stage core_start_K4; (h2) 25 — planted, fitted truth, all cores held diagonal, no-link and
+child×article / article×article at ρ 0.3 / 0.6, worlds 1–5, stage planted_offdiag_diag. Smoke test: one job per arm plus
+world 50, 40 epochs, scratch output — all ran; diagonal arms end with off-diagonal cells at 1e-7. Submission script
+`fit/slurm/absorption_review.sh` (52 tasks × 8 fits, ≈ 40–60 CPU-hours); owner submits.

@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from .loss import RelationTensors, total_loss
-from .model import Model
+from .model import Model, CLAMP_MIN
 from .init import initialise, random_start
 from . import terms as T
 
@@ -40,9 +40,12 @@ def _snapshot_change(prev, cur):
 
 
 def fit(rds, K, beta, seed, terms=None, max_epochs=MAX_EPOCHS, lr=LR, warmup=WARMUP, dtype=torch.float64,
-        init_U=None, init_Z=None, log_every=LOG_EVERY, tol=TOL, window=WINDOW, start="nndsvd", lr_mode="absolute"):
+        init_U=None, init_Z=None, log_every=LOG_EVERY, tol=TOL, window=WINDOW, start="nndsvd", lr_mode="absolute",
+        diagonal_cores=None):
     """One fit. rds: data.RelationData list; terms: list of (term object, λ) — λ = 0 terms are not built in;
-    init_U/init_Z: start values (default: F3 initialisation from `seed`). Returns a result dict."""
+    init_U/init_Z: start values (default: F3 initialisation from `seed`). Returns a result dict.
+    diagonal_cores: relation names (or "all") whose core matrices are held diagonal — off-diagonal cells projected to
+    the positivity floor at the start and after every step (diagonal-constrained arm, RL-511; None = unconstrained)."""
     set_determinism(seed)
     t0 = time.time()
     rts = [RelationTensors(rd, dtype=dtype) for rd in rds]
@@ -59,6 +62,13 @@ def fit(rds, K, beta, seed, terms=None, max_epochs=MAX_EPOCHS, lr=LR, warmup=WAR
         else:
             init_U, init_Z = random_start(rds, K, seed)
     model = Model(sizes, relations, K, init_U=init_U, init_Z=init_Z, dtype=dtype)
+    diag_rel = (sorted(relations) if diagonal_cores == "all" else sorted(diagonal_cores)) if diagonal_cores else []
+    offmask = ~torch.eye(K, dtype=torch.bool)
+    def project_diagonal():
+        with torch.no_grad():
+            for r in diag_rel:
+                model.Z[r][offmask] = CLAMP_MIN
+    project_diagonal()
     if lr_mode == "absolute":                       # toy: one learning rate for every parameter
         opt = torch.optim.Adam(model.parameters(), lr=lr)
     else:                                           # "relative": each block's rate × the RMS of its starting entries
@@ -97,6 +107,7 @@ def fit(rds, K, beta, seed, terms=None, max_epochs=MAX_EPOCHS, lr=LR, warmup=WAR
                     g["lr"] = lr * max(1e-3 * r0, float(p.pow(2).mean().sqrt()))
         opt.step()
         model.clamp_()
+        project_diagonal()
         hist_total.append(float(total.item())); hist_data.append(float(data.item()))
         if log_every and (epoch % log_every == 0):
             with torch.no_grad():
@@ -127,4 +138,4 @@ def fit(rds, K, beta, seed, terms=None, max_epochs=MAX_EPOCHS, lr=LR, warmup=WAR
             "loss_history": hist_total, "data_loss_history": hist_data, "final_relation_loss": final_parts,
             "logs": logs, "terms": [{"name": t.name, "lambda": lam, "info": getattr(t, "info", None)} for t, lam in active],
             "settings": {"start": start_label, "lr": lr, "lr_mode": lr_mode, "max_epochs": max_epochs, "warmup": warmup, "tol": tol, "window": window,
-                         "dtype": str(dtype)}, "seconds": round(time.time() - t0, 2)}
+                         "dtype": str(dtype), "diagonal_cores": diag_rel or None}, "seconds": round(time.time() - t0, 2)}

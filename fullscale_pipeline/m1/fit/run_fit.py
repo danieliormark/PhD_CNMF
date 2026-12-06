@@ -132,7 +132,8 @@ def run_one(job, out_root):
                       if next(rd for rd in rds if rd.name == r).damping else z) for r, z in init_Z.items()}
     res = fit(rds, job["K"], job["beta"], seed=job["seed"], terms=build_terms(job, rds, build), init_U=init_U, init_Z=init_Z,
               max_epochs=job.get("max_epochs", 5000), lr=job["frac"], lr_mode=job.get("lr_mode", "recompute"),
-              warmup=job.get("warmup", 300), dtype=dtype, start=job.get("start", "nndsvd_sub0.8"), tol=job.get("tol", 1e-4))
+              warmup=job.get("warmup", 300), dtype=dtype, start=job.get("start", "nndsvd_sub0.8"), tol=job.get("tol", 1e-4),
+              diagonal_cores=job.get("diagonal_cores"))
     U = {f: u.astype(np.float64) for f, u in res["U"].items()}; Z = {r: z.astype(np.float64) for r, z in res["Z"].items()}
     np.savez_compressed(os.path.join(d, "UZ.npz"), **{f"U__{f}": u.astype(np.float32) for f, u in U.items()},
                         **{f"Z__{r}": z.astype(np.float32) for r, z in Z.items()})

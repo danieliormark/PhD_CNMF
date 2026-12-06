@@ -39,15 +39,18 @@ TRUTH_STAGE_DIR = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
 
 # --------------------------------------------------------------------------------------------- truth
 def truth_fit_dir(world_seed, K=4):
-    """The stage-2 approach-2 fit at r* (J*) of hold-out group world_seed - 1, lowest seed (the planted truth)."""
+    """The stage-2 approach-2 fit at r* (J*) that is the planted truth of a world seed: hold-out group (world_seed - 1)
+    mod 10, and among that group's fits the seed of rank (world_seed - 1) // 10 (rank 0 = lowest seed). World seeds 1-10
+    are unchanged (lowest seed of group world_seed - 1); 11-50 (more worlds, RL-511) use the groups' other seeds."""
     os.environ.setdefault("M1_ALIGNED", "1")
     from .stage2_readings import stage2_cells
-    g = world_seed - 1
+    g, rank = (world_seed - 1) % 10, (world_seed - 1) // 10
     t = [x for x in stage2_cells({APPROACH: (K,)}) if x[3] == g]
     assert t, f"no stage-2 fits for group {g}"
     dirs = t[0][4]
     seeds = [json.load(open(d + "/spec.json"))["job"]["seed"] for d in dirs]
-    return dirs[int(np.argmin(seeds))]
+    assert rank < len(dirs), f"group {g} has {len(dirs)} fits, rank {rank} asked"
+    return dirs[int(np.argsort(seeds, kind="stable")[rank])]
 
 
 def fitted_truth(world_seed, K=4):
