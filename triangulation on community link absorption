@@ -1,0 +1,272 @@
+Preliminary verdict: the proposed absorption mechanism is plausible, and the toy example illustrates it, but the document currently makes some stronger claims than its derivation supports. In particular, the single-relation algebraic identity does not establish unrestricted absorption in a collective model with shared factors; the claimed direction of the “seesaw” is not a necessary consequence of the KL gradient; and the proposed \(\beta\) is a ratio of normalised shares, not generally a ratio of reconstructed to observed tie weight. These are substantive qualifications, not merely wording issues.## 1. The absorption identity is correct, but its scope is narrower than the text suggests
+
+The identity in §2 is algebraically correct:
+\[
+U^{(a)}ZU^{(b)\top}
+=
+U^{(a)}I\left(U^{(b)}Z^\top\right)^\top.
+\]
+
+Because \(U^{(b)}\) and \(Z\) are non-negative, \(U^{(b)}Z^\top\) is also non-negative. Thus, for one relation considered in isolation, its core can be absorbed into the factor matrix at the other end without changing that relation's reconstruction. The same argument works in the other direction. This is a genuine non-uniqueness of the single-relation factorisation. 
+GitHub+1
+
+
+But the distinction between a single-relation factorisation and a collective factorisation is essential. In this model, a facet's factor matrix is shared across all relations involving that facet. Replacing \(U^{(b)}\) with \(U^{(b)}Z^\top\) therefore changes every other relation involving facet \(b\). Preserving those other reconstructions would require corresponding transformations of their cores; those transformations need not remain non-negative or otherwise feasible.
+
+This gives a useful distinction for the particular model:
+- Single-relation facets (parents, organisations, journals): absorbing a core into that facet is algebraically free with respect to the other relations, because there are no other relations involving that factor matrix.
+- Shared facets (children and articles): absorbing a core into the factor matrix changes other relations and is therefore not generally free.
+- Child × article is particularly interesting because both endpoints are shared facets. Absorption at either endpoint can have consequences elsewhere in the model.
+I would therefore change the claim in §184 from “within one relation it cannot in general” to something like:
+For an isolated relation, a non-negative core can be absorbed exactly into either endpoint's factor matrix. In a collective model, however, the factor matrices are shared across relations. Such a transformation generally changes the reconstructions of the other relations involving the affected facet, unless those relations can also be reparameterised while preserving non-negativity and their fitted values.
+
+That is more precise and makes the collective constraint central to the argument.
+2. The gradient argument is directionally right, but the claimed consequences do not follow necessarily
+The derivative of the generalised KL loss with respect to a loading on the row side of a relation has the form
+\[
+\frac{\partial \mathcal L_r}{\partial U^{(a)}_{ik}}
+=
+w_r\sum_j
+\left(1-\frac{x_{ij}}{\hat x_{ij}}\right)
+\sum_\ell Z^{(r)}_{k\ell}U^{(b)}_{j\ell}.
+\]
+
+So the local intuition in §195 is right: cells where the reconstruction is below the observed value contribute a gradient that tends to increase the relevant loading; cells where the reconstruction is above the observed value contribute in the opposite direction. This is the usual generalised-KL gradient structure. 
+jjburred.com
+
+
+There are, however, three qualifications.
+
+First, the derivative shown is incomplete for children. The regulariser explicitly acts on children's membership shares. The full derivative for a child loading must therefore also include the regularisation term:
+\[
+\frac{\partial\mathcal L}{\partial U^{(\text{child})}_{ik}}
+=
+\sum_{r\ni\text{child}}
+w_r\frac{\partial D_r}{\partial U^{(\text{child})}_{ik}}
++
+\lambda\frac{\partial R}{\partial U^{(\text{child})}_{ik}}.
+\]
+
+The regulariser may reinforce or oppose the direction implied by the relation losses. This matters because the document uses the gradient to explain the balance of absorption.
+
+Second, the balance is across the whole objective, not independently within each relation. At an interior stationary point, the relevant condition is approximately
+\[
+\sum_{r\ni f} w_r\nabla_{U^{(f)}}D_r
++
+\lambda\nabla_{U^{(f)}}R
+=0.
+\]
+
+This does not imply that any particular relation's gradient is zero, nor that a particular relation must be under-reconstructed while another is over-reconstructed. Gradients from different relations can offset one another in many ways. At boundary solutions, the appropriate condition is a constrained/KKT condition rather than simply a zero gradient.
+
+Third, the balance is not determined just by the number, size, or weights of the other relations. Those features affect the gradient, but so do their observed tie patterns, current factor loadings, core values, the other endpoint's memberships, the regulariser, and the optimisation trajectory. The fact that Adam is used also means that the path taken to a solution need not be captured by a simple static “cost of side-effects” account.
+
+Consequently, §196(i) is a plausible interpretation of what can influence the split, but it is not a derived result. §196(ii)—that each loading stops short of what the carrier relation alone would need—is also not guaranteed.
+
+I would present both as hypotheses about the typical fitted outcome, rather than consequences of the stationary-point equations.
+A related correction: the KL marginal-preservation statement
+The caveat in §241 says that generalised KL approximately preserves row and column sums at stationary points. That property is established for ordinary NMF with independently parameterised factors. Ho and Van Dooren, for example, discuss preservation of row and column sums under generalised-KL NMF. 
+sciencedirect.com
+
+
+It does not automatically carry over relation by relation to this collective model. Because a factor matrix is shared, its stationarity condition combines gradients from all relations involving that facet. The residuals for one relation can be offset by residuals in another. The model may therefore satisfy an aggregate gradient condition without preserving the row or column sums of each individual relation.
+
+I would either remove the parenthetical claim from §241 or qualify it explicitly as a property of the isolated-matrix case, not a general property of the present collective model.
+3. The seesaw is plausible, but it is not a necessary consequence of absorption
+The proposed mechanism is:
+1. A cross-community pattern in relation \(r\) is represented through mixed memberships rather than an off-diagonal core cell.
+2. The altered membership creates additional predicted tie weight in other relations involving the affected facet.
+3. The carrier relation is under-rebuilt for that community pair, while at least one other relation is over-rebuilt.
+The first two steps are plausible. The third is not necessary.
+
+Suppose an article acquires more loading on community \(k\) to help reconstruct a child × article tie pattern. That change affects article × journal, article × organisation, and article × article. But the optimiser can respond to those changes by adjusting the relevant cores, the other endpoint's loadings, or other components of the shared factor matrices. These adjustments can offset the predicted side-effects, redistribute them, or even reverse their direction. The fact that a loading enters several relations does not guarantee that the aggregate pair-level reconstruction in any one of those relations will exceed the data.
+
+Likewise, the carrier relation need not be under-rebuilt for the pair. The other terms in its reconstruction can contribute to the same cells, and the fitted memberships used to attribute those cells can themselves change.
+
+This is why I would distinguish two propositions:
+- Structural proposition: moving a relation-specific core pattern into a shared factor matrix changes the parameterisation of the other relations involving that facet. This follows from the model.
+- Empirical proposition: the resulting fitted solution tends to show under-rebuilding in the carrier relation and over-rebuilding in one or more other relations. This is a possible outcome, not a mathematical necessity.
+The toy example in §198–207 demonstrates that the proposed pattern can occur under its chosen assumptions. It does not establish that it must occur, or that it is the typical outcome under the production objective. 
+GitHub
+
+
+I would retain “seesaw” as a descriptive label for the observed pattern, but avoid wording that makes it sound like a necessary signature of absorption.
+4. The definition of \(\beta\) needs a substantive correction
+This is the most important issue with the proposed diagnostic.
+
+The document defines
+\[
+\widetilde D_r[k,l]
+=
+\frac{\sum_{ij}x_{ij}p_{ik}q_{jl}}{\sum_{ij}x_{ij}},
+\qquad
+\widetilde R_r[k,l]
+=
+\frac{\sum_{ij}\hat x_{ij}p_{ik}q_{jl}}{\sum_{ij}\hat x_{ij}},
+\]
+
+and then defines the pair rebuild ratio as
+\[
+\beta_r\{k,l\}
+=
+\frac{\widetilde R_r[k,l]+\widetilde R_r[l,k]}
+{\widetilde D_r[k,l]+\widetilde D_r[l,k]}.
+\]
+
+The problem is that the numerator and denominator are shares of two different totals. Let
+\[
+T_X=\sum_{ij}x_{ij},
+\qquad
+T_{\hat X}=\sum_{ij}\hat x_{ij}.
+\]
+
+Then, writing \(D_{kl}\) and \(R_{kl}\) for the corresponding unnormalised pair-attributed masses,
+\[
+\beta_r\{k,l\}
+=
+\frac{R_{kl}}{D_{kl}}
+\frac{T_X}{T_{\hat X}}.
+\]
+
+Therefore, \(\beta=1\) means that the pair accounts for the same share of the reconstructed and observed total tie weight. It does not necessarily mean that the pair's absolute reconstructed tie weight equals its observed tie weight.
+
+For example, suppose the reconstruction has 20% more total tie weight than the data, but the pair's share of the total is identical. The proposed \(\beta\) is 1, even though the absolute pair-attributed reconstructed mass is also 20% larger.
+
+This makes the current description of \(\beta\) as a “pair rebuild ratio” potentially misleading. The score \(s\) can identify a seesaw in relative composition even when there is no corresponding under- and over-reconstruction in absolute pair mass.
+Suggested correction
+If the intended quantity is genuinely a rebuild ratio, I would define it using unnormalised masses:
+\[
+\beta^{\mathrm{abs}}_r\{k,l\}
+=
+\frac{
+\sum_{ij}\hat x_{ij}
+\left(p_{ik}q_{jl}+p_{il}q_{jk}\right)
+}{
+\sum_{ij}x_{ij}
+\left(p_{ik}q_{jl}+p_{il}q_{jk}\right)
+}.
+\]
+
+This directly compares the reconstructed and observed mass attributed to the unordered pair. It also makes the interpretation of 1 much clearer.
+
+Alternatively, if the intended diagnostic is about relative composition, retain the current formula but call it something like a pair share ratio and avoid interpreting it as absolute under- or over-reconstruction.
+
+In either case, I would explicitly state the observation mask used in both sums. The data and reconstruction should be compared over the same cells that are observed and included in the relevant fit or evaluation. This matters particularly when rows or groups are held out.
+
+Finally, the denominator can be zero or very small for some pairs. Those cases need an explicit rule: report them as undefined or unstable rather than assigning a large or arbitrary score.
+5. The membership-based attribution is a useful descriptive device, but it is not an exact decomposition of the reconstruction
+The use of \(p_{ik}q_{jl}\) to attribute a tie to a community pair is reasonable as a fuzzy allocation rule. But it should not be confused with the actual contribution of a core cell \(Z_{kl}\) to \(\hat x_{ij}\).
+
+The actual reconstruction is
+\[
+\hat x_{ij}
+=
+\sum_{k,l}U^{(a)}_{ik}Z_{kl}U^{(b)}_{jl}.
+\]
+
+The diagnostic instead allocates observed or reconstructed cell weight using products of membership shares. These shares are based on the factor loadings and the global column weights \(v_k\), not on the relation-specific contribution \(U_{ik}Z_{kl}U_{jl}\). Consequently, the diagnostic's pair attribution is not an exact reconstruction-component attribution.
+
+This distinction matters particularly when the cores are diagonal. A cell can receive attribution to the pair \(\{k,l\}\) through \(p_{ik}q_{jl}\), even though the reconstruction itself contains no off-diagonal \(Z_{kl}\) component.
+
+There is a second consequence: the column weights \(v_k\) aggregate information from all relations involving a facet. Thus, the memberships used to evaluate one relation are partly informed by the other relations whose side-effects the seesaw is supposed to detect. This is not necessarily wrong, but it makes the diagnostic endogenous to the collective fit.
+
+I would therefore describe \(\widetilde D\) and \(\widetilde R\) as membership-weighted pair attributions, rather than literal amounts of tie weight flowing through a community link.
+
+A useful sensitivity analysis would compare the results using the current reconstruction-weighted memberships with results using row-normalised \(U\) alone. If the seesaw depends strongly on the particular weighting convention, that is important to report. The project's glossary already treats the weighted memberships as a chosen reconstruction-based readout, rather than an exact KL attribution; I would make that qualification explicit here too.
+6. The diagonal cores need a separate optimisation diagnosis
+The document says that all fitted core matrices are diagonal, with an off-diagonal share of reconstructed tie weight of 0.000. Yet the model is specified with full \(K\times K\) cores. The fact that a full core can represent a cross-community tie pattern does not establish that the optimiser can find that solution from the initialisation and constraints used.
+
+The caveat in §242 correctly identifies this as unresolved. I would give it more prominence, because it affects the interpretation of the entire exercise.
+
+There are several possible explanations:
+- The diagonal initialisation and subsequent optimisation trajectory favour diagonal solutions.
+- Off-diagonal core cells receive gradients that do not favour increasing them at the fitted solution.
+- The shared factor matrices can reproduce much of the same structure through mixed memberships, making the off-diagonal cells unnecessary for the local optimum.
+- The regulariser and relation weights favour one representation over another.
+- There are alternative local minima with similar objective values.
+These explanations are not equivalent. In particular, if the optimiser repeatedly converges to diagonal cores, this does not by itself demonstrate that the data-generating cross-community structure has been absorbed into the memberships.
+
+I would run a targeted optimisation check before drawing a substantive conclusion:
+1. Take a fitted diagonal-core solution and calculate the gradients for its off-diagonal core cells. This shows whether the current solution is locally pushing those cells upwards or downwards.
+2. Refit from multiple initialisations in which off-diagonal core cells are deliberately non-negligible, rather than relying only on the current diagonal initialisation.
+3. Compare the final training and held-out KL losses of the full-core fits with those of a model in which the cores are constrained to be diagonal.
+4. Check whether the off-diagonal solution, if found, is stable across initialisations and data splits.
+This would help distinguish a representational preference of the fitted model from an optimisation-path effect. The general NMF literature makes clear that non-uniqueness and local optimisation are important issues, so the diagonal result should not be treated as self-explanatory. 
+SIAM Publications Library+1
+
+7. The no-link yardstick is a useful first calibration, but it is not yet a reliable 95% threshold
+The idea behind the no-link yardstick is good: simulate data with diagonal true cores, fit the production model, and observe how large the seesaw score can become even when the generating model contains no community links. That is much more informative than choosing a threshold arbitrarily.
+
+I see four limitations.
+
+First, five null worlds are too few to calibrate the tail reliably. Although the document counts 420 scores, those are not 420 independent null simulations. Scores from the same world share the same fitted structure, community pairs, and relation configurations. The effective number of independent generating worlds is still only five. The bootstrap range of 0.035–0.039 should therefore not be read as strong evidence that the 95th percentile is precisely estimated.
+
+Second, pooling all relation pairs assumes a common null distribution. The 14 ordered relation pairs differ in density, size, missingness, relation weights, and facet structure. The document itself reports that different relations behave differently in the planted experiments. A single threshold can be too permissive for some pairs and too conservative for others.
+
+Third, the 95th percentile is a marginal threshold, not a family-wise threshold. If the aim is to inspect many community pairs and relation pairs and flag any unusually large score, a 5% marginal exceedance rate does not imply a 5% chance of at least one false flag.
+
+Fourth, the null is generated from the same model family used for fitting. This is useful for detecting artefacts induced by the fitting procedure under the assumed model. It does not establish calibration under plausible forms of misspecification.
+What I would change
+- Generate substantially more independent null worlds, ideally separately for each data split or relevant data configuration.
+- Preserve the actual observation masks, missing-row structure, and hold-out rules.
+- Estimate relation-pair-specific null distributions where the number of simulations permits it.
+- If the goal is to flag any pair across the full set of comparisons, calculate the maximum seesaw score across the relevant comparisons in each null world and use its distribution to set a family-wise threshold.
+- Bootstrap at the level of independent simulated worlds or data splits, not at the level of individual scores.
+The current threshold is still useful as an exploratory reference, but I would call it an empirical pooled no-link reference threshold, not a well-calibrated 95% significance threshold.
+8. The planted-world results are informative, but the detection rates are very imprecise
+The results in §227–238 support the claim that the proposed pattern can arise in the synthetic settings tested. They also reveal that the diagnostic's sensitivity depends heavily on which relation carries the planted link and which other relation is examined. 
+GitHub
+
+
+However, the rates in Table 2 are based on only five worlds per condition: ten planted-pair scores and twenty other-pair scores. That is too little to treat the reported proportions as stable estimates of sensitivity or specificity. For example, a reported rate of 0.80 corresponds to only eight of ten planted-pair observations.
+
+The non-monotonic results at \(\rho=0.6\) are particularly important. The proposed explanation—that part of the link is recovered in the core rather than absorbed into memberships—is plausible. But it means that the seesaw is not a general detector of community links. It is a diagnostic for a particular consequence of link absorption into memberships. A strong link that is retained in the core may produce little or no seesaw.
+
+I would report two outcomes separately in the planted experiments:
+1. Core recovery: how much of the planted off-diagonal structure is recovered in the fitted core.
+2. Absorption-related seesaw: conditional on the link not being recovered in the core, whether the expected cross-relation imbalance appears.
+This would make the interpretation of the non-monotonic results much clearer.
+9. Community alignment needs to be made explicit
+The document says that communities are aligned across facets within each fit and across fits by Hungarian matching. That is essential, but the exact procedure should be stated here, not left implicit.
+
+With full relation-specific cores, the community labels of different facets are not intrinsically identified as a common set of labels. A permutation of one facet's factor columns can be offset by the corresponding permutation of the relevant core axes without changing the reconstruction. This is precisely why within-fit alignment is required before interpreting a pair \(\{k,l\}\) across different relations.
+
+The current project glossary describes a read-time alignment of facets through relation chains to articles, followed by across-fit matching. I would refer explicitly to that procedure and report the match strength for the fits used in this diagnostic. If the alignment is weak for a facet, a seesaw score involving that facet may be partly an artefact of uncertain community correspondence.
+
+There is a further practical issue: the score is computed for community pairs, and the same fitted community pair appears in multiple relation comparisons. The alignment quality should therefore be treated as part of the diagnostic's reliability, not merely a preprocessing detail.
+10. What the literature supports—and what remains an analyst adaptation
+The document's distinction between literature and adaptation in §5 is broadly appropriate. I would preserve it.
+
+The literature supports the general idea that shared factors couple otherwise separate matrix or tensor decompositions. Singh and Gordon's collective matrix factorisation is an appropriate foundation for the model structure. Work on coupled matrix/tensor factorisation also discusses the advantages and limitations of sharing factors across datasets, including cases where the assumption of fully shared structure fails to capture the data. Acar et al.'s work on data fusion is relevant here, especially its distinction between shared and unshared structure. 
+pmc.ncbi.nlm.nih.gov+2
+
+
+The NMF identifiability literature is also relevant. Gillis's treatment of NMF identifiability and the later work by Gillis and Rajkó on partial identifiability provide a more general basis for discussing non-uniqueness and the conditions under which some factor components can be identified. They do not, however, establish the particular absorption mechanism proposed here. 
+SIAM Publications Library+1
+
+
+I did not find a direct precedent for the specific seesaw score or for using this exact cross-relation under-/over-reconstruction pattern as a diagnostic of absorbed community links. I would continue to present it as an analyst-developed diagnostic, rather than suggesting that it is an established method in collective factorisation.
+11. Direct answers to the seven reviewer questions
+Question	Assessment
+1. Does absorption necessarily produce a seesaw?	No. It can produce one, but the direction and size of the residual effects depend on the joint optimisation, other relations, regularisation, and the fitted memberships.
+2. Is the split determined by the cost of side-effects?	That is one useful intuition, but incomplete. The split also depends on the data, current cores and loadings, other endpoints, regularisation, constraints, and optimisation path.
+3. Is the seesaw score sensible?	Potentially useful as a descriptive diagnostic, but the current \(\beta\) is a ratio of normalised shares, not an absolute rebuild ratio. I would correct that before using the score substantively.
+4. Is the no-link yardstick adequate?	It is a useful preliminary benchmark, but five worlds and one pooled threshold are insufficient for robust calibration across many comparisons.
+5. Does using fitted memberships to attribute both data and reconstruction bias \(\beta\)?	It makes the attribution endogenous to the fit. There is no general reason to expect the resulting bias to be in one direction; it may attenuate or exaggerate a difference depending on how the fitted memberships respond.
+6. Is there relevant literature?	Yes, on NMF non-uniqueness, identifiability, and coupled factorisation. I did not find a direct precedent for this particular seesaw diagnostic.
+7. Is anything wrong?	The single-relation identity is correct, but its collective interpretation needs qualification; the gradient omits the child regulariser; the seesaw is not necessary; and the current \(\beta\) does not measure absolute pair reconstruction.
+
+12. Recommended revisions, in priority order
+I would make the following changes before treating the diagnostic as methodologically established:
+1. Correct the interpretation of the absorption identity. Distinguish isolated-relation absorption from transformations of shared factor matrices in the collective model.
+2. Rewrite the gradient argument. Include the child regulariser and explain that stationarity balances gradients across all relations involving a facet.
+3. Downgrade the seesaw from a necessary consequence to an expected empirical pattern. The toy and planted experiments demonstrate possibility, not necessity.
+4. Correct or rename \(\beta\). If it is intended to measure under- and over-reconstruction, use absolute pair-attributed masses. If it is intended to measure relative composition, rename it accordingly.
+5. Diagnose why the fitted cores are diagonal. Check off-diagonal gradients and use alternative initialisations before attributing the result to absorption.
+6. Strengthen the no-link calibration. More independent worlds, relation-specific checks, and a multiple-comparison-aware threshold are needed.
+7. Specify and report community alignment. Include the actual within-fit procedure and match strengths.
+Suggested revised central interpretation
+I would replace the strongest version of the current argument with something along these lines:
+In a collective factorisation with shared facet-specific factor matrices, a cross-community tie pattern in one relation can sometimes be represented through mixed memberships rather than an off-diagonal core cell. Changes to a shared factor matrix also affect the reconstructions of the other relations involving that facet. These changes can produce cross-relation imbalances in the reconstructed mass attributed to the corresponding community pair. We refer to this pattern as a seesaw. It is not a necessary consequence of absorption: its direction and magnitude depend on the joint optimisation, the other relations, the regulariser, and the membership-based attribution procedure. We therefore use the seesaw as an exploratory diagnostic, calibrated against simulated no-link worlds, rather than as direct evidence that a community link has been absorbed into shared memberships.
+
+Overall assessment: I would retain the project and the diagnostic idea. The underlying intuition—that a relation-specific pattern may be represented through shared memberships, with consequences for other relations—is sound and worth investigating. But I would not yet use the current score as evidence of absorption. The most urgent correction is the distinction between relative pair shares and absolute reconstructed pair mass; the most important conceptual correction is that the seesaw is a possible consequence of joint fitting, not a necessary one
