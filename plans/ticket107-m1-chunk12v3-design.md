@@ -3386,3 +3386,8 @@ cross share μ 0.20–0.27, so at least about half of their cross-community tie 
 bridging organisations), φ ratio 2.1–3.8 — no approach-1 planted calibration, and the bound's failure at strong links
 leaves this provisional. Open for the owner: whether these readings enter the method note; whether an approach-1 planted
 check is wanted; proposals 2 and 3 of the agenda.]*
+
+*[2026-12-06, **triangulation brief for the community-link absorption reading** (owner: "Have we triangulated this
+multirout interpretation? If no, could you please write on git a summary of your idea for triangulation?"): not
+triangulated before; brief written for an independent reviewer, `plans/ticket107_layer2/community_link_absorption_
+triangulation.md` (RL-509). The interpretation stays a proposal until the review is back.]*

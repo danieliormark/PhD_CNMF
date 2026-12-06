@@ -6786,3 +6786,13 @@ general K × K form of x̂_ij with every variable defined, the labels "article r
 in the term), and a paragraph on why many entities of a facet change together in a fit (solver steps all cells; shared
 core cells; shared column factors v_c; the child word-similarity term R ÷ S couples children with a non-zero similarity
 in W).
+
+### RL-509 — 2026-12-06 — Triangulation brief written: absorption of community links at either end, seesaw diagnostic (no fits)
+Owner: "Have we triangulated this multirout interpretation? If no, could you please write on git a summary of your idea
+for triangulation?" Not triangulated before. Brief for an independent reviewer (no project access), same format as
+`two_component_reading_triangulation.md`: `plans/ticket107_layer2/community_link_absorption_triangulation.md` — setting,
+question, interpretation (two ways to rebuild crossing ties with a diagonal core, side-effects in each facet's other
+relations, balance of the gradient, seesaw, free absorption in single-relation facets), toy (RL-505/506), diagnostic
+and yardstick, literature vs adaptation (Singh & Gordon 2008, KDD 650–658, web-checked 2026-12-06; Mao, Sarkar &
+Chakrabarti 2021; Huang & Fu 2019; Airoldi et al. 2008; Ball, Karrer & Newman 2011; Yang & Leskovec 2013), planted and
+real results (RL-504), seven caveats, seven questions for the reviewer. No person, organisation or journal data in it.
