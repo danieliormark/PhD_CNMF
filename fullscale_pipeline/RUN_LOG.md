@@ -6796,3 +6796,46 @@ relations, balance of the gradient, seesaw, free absorption in single-relation f
 and yardstick, literature vs adaptation (Singh & Gordon 2008, KDD 650–658, web-checked 2026-12-06; Mao, Sarkar &
 Chakrabarti 2021; Huang & Fu 2019; Airoldi et al. 2008; Ball, Karrer & Newman 2011; Yang & Leskovec 2013), planted and
 real results (RL-504), seven caveats, seven questions for the reviewer. No person, organisation or journal data in it.
+
+### RL-510 — 2026-12-06 — External review of the absorption / seesaw brief received and assessed; per-relation total check (no fits)
+Owner: "The review is located at triangulation on community link absorption on git. what do you think on it?" Review
+file (owner's commit ebf1dad, repository root): `triangulation on community link absorption`, on the RL-509 brief.
+Review's points: (1) moving a core into a factor matrix is free only for an isolated relation / single-relation facet;
+(2) the stated gradient omits the λ_child term for child loadings; stationarity balances the sum over relations, so the
+split (i) and "each loading stops short" (ii) are hypotheses; KL row/column-sum preservation (caveat 1) holds for
+two-factor NMF, not per relation here; (3) the seesaw is possible, not necessary; (4) β is a ratio of shares,
+β = β_abs × T_X ÷ T_X̂; use pair-attributed absolute amounts, a rule for small denominators, the same cells on both sides;
+(5) membership-weighted attribution is not an exact decomposition and is endogenous; sensitivity with row-normalised U;
+(6) diagonal cores need an optimisation diagnosis (off-diagonal core gradients, non-diagonal starts, diagonal-constrained
+comparison, stability); (7) yardstick: 5 worlds, pooled relation pairs, per-score not family-wise, null from the model's
+own form; (8) planted rates from 10 / 20 scores are imprecise; split core recovery from seesaw; (9) state the alignment
+procedure and match strength; (10) literature: Ho & Van Dooren 2008 (Linear Algebra Appl. 429:1020–1025), Gillis &
+Rajkó 2023 (SIAM J. Matrix Anal. Appl. 44(1):27–52), Acar et al. 2014 (BMC Bioinformatics 15:239) — all three
+web-checked 2026-12-06; no precedent found for the seesaw score.
+Assessment (mine, not a decision): 2, 3, 5, 6, 8, 9, 10 accepted; 1 accepted as rewording (brief §3 already limits free
+absorption to single-relation facets); 7 accepted except that the bootstrap was already over worlds (2,000 resamples of
+the 5 worlds, RL-505) and the no-link worlds already keep the real missing rows and hold-out rules; 4 correct algebra,
+small effect here. Check (scratch `mass_ratio.py`, read-only, saved stage-2 K-4 fits, 50 converged per approach):
+T_X̂ ÷ T_X per relation (total reconstructed tie weight over the loss cells Ω_r ÷ total data tie weight), min / median /
+max — approach 1: article×journal 1.0000 / 1.0026 / 1.0071, author×affiliation 0.9940 / 0.9988 / 1.0035, author×article
+0.9902 / 0.9951 / 1.0010, child×article 0.9961 / 0.9979 / 0.9997, parent×child 0.9992 / 0.9995 / 0.9996; approach 2:
+article×affiliation 0.9989 / 1.0027 / 1.0059, article×article 0.9873 / 0.9940 / 1.0021, article×journal 0.9988 / 1.0035 /
+1.0073, child×article 0.9951 / 0.9962 / 0.9975, parent×child 0.9993 / 0.9995 / 0.9997. Reason: each relation has its own
+core, and the derivative of generalised KL with respect to a common factor c on Z^(r) at c = 1 is Σ_Ω x̂ − Σ_Ω x, zero at
+a stationary point. Switching to β_abs moves β by ≤ 1.3 % (median ≤ 0.6 %), s by ≤ about 0.013 (mostly ≤ 0.006) vs
+yardstick 0.037; readings not rerun, so "no conclusion changes" is expected, not shown. Same cells on both sides already
+(D over visible ties, R over Ω_r = observed rows × all columns minus hidden cells and the article×article diagonal;
+`fit/stage2_closure.recon_kk`); pairs with zero data weight already give no score; no small-denominator rule yet.
+Derived, not yet checked on fits: per entity i of facet f, Σ_{r∋f} w_r (Σ_j x̂ − Σ_j x over i's cells in Ω_r) = 0 at a
+stationary point (rescaling one row; λ_child term drops out because shares are unchanged by rescaling a row) — for
+children (two relations) an entity under-rebuilt in one relation is over-rebuilt in the other by the weight ratio, with or
+without a community link; the seesaw score reads whether that offset concentrates on one community pair beyond no-link
+worlds. Corrects brief caveat 1. Narrow valid form of (ii): with all other parameters fixed each relation's loss is convex
+in one loading, so if the other relations' loss rises at the carrier-only best value, the joint best value is lower.
+Expected for point 6: off-diagonal core cells at the clamp under Adam imply non-negative gradients (local optimum), so
+the gradient check cannot show whether a better full-core solution exists; refits can.
+Proposed (not decided): without fits — (a) β_abs with a minimum-denominator rule, readings and yardstick rerun; (b) check
+the per-entity identity; (c) attribution sensitivity with row-normalised loadings; (d) planted rates with intervals,
+split by core recovery; (e) off-diagonal core gradients, alignment match strength; (f) revise the brief and GLOSSARY E14.
+With fits (owner's permission): (g) more no-link and planted worlds (pair-specific and family-wise thresholds); (h) refits
+from non-diagonal core starts vs diagonal-constrained cores.

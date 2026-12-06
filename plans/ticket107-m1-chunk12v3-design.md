@@ -3391,3 +3391,17 @@ check is wanted; proposals 2 and 3 of the agenda.]*
 multirout interpretation? If no, could you please write on git a summary of your idea for triangulation?"): not
 triangulated before; brief written for an independent reviewer, `plans/ticket107_layer2/community_link_absorption_
 triangulation.md` (RL-509). The interpretation stays a proposal until the review is back.]*
+
+*[2026-12-06, **external review of the absorption / seesaw brief** (owner: "The review is located at triangulation on
+community link absorption on git. what do you think on it?"; RL-510): the reviewer finds the mechanism plausible but
+not derived — the split between the two ends, "each loading stops short" and the seesaw itself are possible outcomes, not
+necessary ones; the stated gradient omits the λ_child term; β compares shares, not absolute amounts; the yardstick
+(5 worlds, pooled, per score) is an exploratory reference, not a calibrated threshold; diagonal cores need an
+optimisation diagnosis. My assessment: accepted except two points already met (bootstrap over worlds; real missing rows
+and hold-out rules kept). β's normalisation is negligible here: per relation, total reconstructed ÷ total data tie
+weight is 0.987–1.007 on the saved K-4 fits, because generalised KL with a per-relation core preserves each relation's
+total at a stationary point. Derived: each entity's relation-weighted residual tie total across its relations is zero
+at a stationary point, so offsets between relations always exist at entity level; the seesaw reads whether they
+concentrate on one community pair beyond no-link worlds. Next steps proposed, not decided: cheap revisions (a)–(f)
+without fits; more worlds and non-diagonal-start refits (g)–(h) need the owner's permission. The interpretation stays a
+proposal.]*
