@@ -6771,3 +6771,18 @@ epoch on every factor and core matrix with the gradient of the whole loss, then 
 respect to the article factor matrix is the w_r-weighted sum over all relations articles take part in; the column
 weights inside the child word-similarity term are computed without gradient (`fit/terms.column_weights`), so that term's
 gradient reaches only the children's factor matrix.
+
+### RL-508 — 2026-12-06 — Membership shares: sum constraint only, no cross-entity term; E14 "routes" renamed (no fits)
+Owner: "If community membership of entity i for a community k rises, what decreases is the sum of the rest …, but not
+necessarily each of them"; "can it happen that the changes also simultaneously happen for other entities from facet f?";
+"what does this component and its individual variables stand for?"; "why child route involves article-related factor
+matrices and core tensor while article route involves child matrices and core tensor?". Owner's correction accepted:
+only the sum of the other K − 1 shares is constrained. Checked numerically (scratch; random K-4 factor and core
+matrices; `fit/terms.weighted_membership`): p_ic = U_ic v_c ÷ Σ_d U_id v_d with v_c = (Σ_{r∋f} ‖U^(g_r) Z^(r)[c,:]ᵀ‖²)^½
+to 1.7e-16; raising one child's loading on one community changed no other child's shares (1.1e-16) and lowered each of
+that child's other shares in the same proportion. GLOSSARY term 14 extended (formula, the two consequences); E14: the
+general K × K form of x̂_ij with every variable defined, the labels "article route" / "child route" replaced by
+"absorption in the article / children's factor matrix" (they name the factor matrix that must change, not the matrices
+in the term), and a paragraph on why many entities of a facet change together in a fit (solver steps all cells; shared
+core cells; shared column factors v_c; the child word-similarity term R ÷ S couples children with a non-zero similarity
+in W).

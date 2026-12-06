@@ -411,8 +411,17 @@ that sense only; "link" alone always means a community link (term 3).*
    rather an entity than a community attribute because entities are in rows while communities are in column".)*
 14. **Membership shares, main community, k-entity** — entity i's membership shares p_i = (p_i1, …, p_iK): its loading row
    with each column divided by the column's Euclidean norm, multiplied by the column weights, rescaled to sum to 1
-   (section "Column weights and reconstructed tie weight"); a reading of the fit, not a solver variable. Because the K
-   shares sum to 1, a rise of one share is a fall of the other K − 1 shares together. **Main community** of entity i = the
+   (section "Column weights and reconstructed tie weight"); a reading of the fit, not a solver variable. Equivalently
+   (column norms cancel; checked numerically 2026-12-06 against `fit/terms.weighted_membership`, difference 1e-16):
+   $$p_{ic} = \frac{U^{(f)}_{ic}\,v_c}{\sum_{d=1}^{K} U^{(f)}_{id}\,v_d}, \qquad v_c = \Big(\sum_{r \ni f} \big\lVert U^{(g_r)} Z^{(r)}[c,:]^{\top} \big\rVert^2\Big)^{1/2}$$
+   (g_r = r's other facet; Z^(r)[c, :] = row c of the core matrix, written with f as its row facet; columns below the
+   cut-off get v_c = 0). The column factor v_c is the same for every entity of facet f and is set by the other facets'
+   factor matrices and the core matrices, not by facet f's own loadings (exception: article×article, where articles are
+   also the other facet). Hence: (1) the K shares sum to 1, so if p_ik rises by δ, the sum of the other K − 1 shares falls
+   by δ — not necessarily each of them (owner's correction, 2026-12-06): if only U^(f)_ik changes, each other share falls
+   in the same proportion; if several loadings of the row or the column factors change at once, some other shares can
+   stay or rise. (2) One entity's loadings do not enter another entity's shares of the same facet; entities' shares change
+   together only through the solver (term 13 and E14). **Main community** of entity i = the
    community with its largest share. A **k-entity of facet f** (k-child, k-article, k-parent, k-journal, …) = an entity
    of facet f whose main community is k; say whether the main community is read from the truth (planted worlds, toys)
    or from the fit. Mixed membership (term 5) = more than one sizeable share.
@@ -932,17 +941,43 @@ communities; K = 4 in the trial.
 X^(child,article). Two communities k ≠ l. Suppose the data of r contain a community link from k to l: k-children have,
 besides their ties to k-articles, some ties to l-articles; no other relation has a community link between k and l.
 
-**Two routes for the reconstruction.** With diagonal cores, the reconstructed tie weight of the cell (k-child i,
-l-article j) of r is
+**Two ways to rebuild the crossing ties.** The reconstructed tie weight of cell (i, j) of r (child i = row, article j =
+column; `fit/loss.cell_values`) is a sum over all K × K community pairs:
 
-$$\hat x_{ij} = \underbrace{U^{(\text{child})}_{ik}\,Z^{(r)}_{kk}\,U^{(\text{article})}_{jk}}_{\text{article route}} \;+\; \underbrace{U^{(\text{child})}_{il}\,Z^{(r)}_{ll}\,U^{(\text{article})}_{jl}}_{\text{child route}} \;+\; \sum_{c \ne k,l} U^{(\text{child})}_{ic}\,Z^{(r)}_{cc}\,U^{(\text{article})}_{jc}$$
+$$\hat x_{ij} = \sum_{c=1}^{K}\sum_{d=1}^{K} U^{(\text{child})}_{ic}\,Z^{(r)}_{cd}\,U^{(\text{article})}_{jd}$$
 
-The article route needs the l-article's loading on k, U^(article)_jk; the child route needs the k-child's loading on l,
-U^(child)_il. If both were at the floor (1e-7), x̂_ij would be near 0 although the data have ties there. Option (a), an
-off-diagonal core cell Z^(r)_kl > 0, rebuilds these ties through U^(child)_ik Z^(r)_kl U^(article)_jl without either
-loading (all entities keep a single sizeable share). In membership shares, the child route raises p_il of k-children and
-the article route raises p_jk of l-articles; each rise is a fall of the other K − 1 shares of that entity together (with
-K = 4: of p_ik and the two remaining shares for a k-child).
+U^(child)_ic = child i's loading on community c; U^(article)_jd = article j's loading on community d; Z^(r)_cd = core cell
+(c, d) of relation r (diagonal cell c = d: how strongly members of c tie to members of c in r; off-diagonal cell c ≠ d:
+a community link from c to d). Each term is the part of x̂_ij that passes through the community pair (c, d); every term
+contains both entities' loadings and one core cell. With a diagonal core only the K terms c = d remain. For a k-child i
+and an l-article j, split them by community:
+
+$$\hat x_{ij} = \underbrace{U^{(\text{child})}_{ik}\,Z^{(r)}_{kk}\,U^{(\text{article})}_{jk}}_{\text{through } k:\ \text{needs the l-article's loading on } k} \;+\; \underbrace{U^{(\text{child})}_{il}\,Z^{(r)}_{ll}\,U^{(\text{article})}_{jl}}_{\text{through } l:\ \text{needs the k-child's loading on } l} \;+\; \sum_{c \ne k,l} U^{(\text{child})}_{ic}\,Z^{(r)}_{cc}\,U^{(\text{article})}_{jc}$$
+
+In the term through k, the k-child's loading on k and Z^(r)_kk are large anyway (its main community, community k's
+within-community ties); the term is sizeable only if the l-article's loading on k, U^(article)_jk, is raised — a change
+in the article factor matrix (**absorption in the article factor matrix**, earlier called "article route"). In the term
+through l, the l-article's loading on l and Z^(r)_ll are large anyway; it is sizeable only if the k-child's loading on l,
+U^(child)_il, is raised — a change in the children's factor matrix (**absorption in the children's factor matrix**, earlier
+"child route"). The labels name the factor matrix that must change, not the matrices that appear in the term. The
+remaining K − 2 terms (K = 4: two) involve both entities' loadings on communities that are main for neither, usually
+small. If U^(article)_jk and U^(child)_il were both at the floor (1e-7), x̂_ij would be near 0 although the data have ties
+there. Option (a), an off-diagonal core cell Z^(r)_kl > 0, rebuilds these ties through the term U^(child)_ik Z^(r)_kl
+U^(article)_jl, which needs neither loading (all entities keep a single sizeable share). In membership shares,
+absorption in the children's factor matrix raises p_il of k-children and absorption in the article factor matrix raises
+p_jk of l-articles; for each such entity the sum of its other K − 1 shares falls by the same amount (term 14).
+
+**Changes across entities of the same facet.** One child's loadings do not enter another child's membership shares
+(term 14), but in a fit many entities change at once: (1) the solver steps every cell of every factor matrix in every
+epoch, and a community link is a pattern of many k-children's ties, so the loadings on l of many k-children (and on k of
+many l-articles) move together; (2) the core cells are shared by all cells of the relation, and every entity's gradient
+depends on them, so a change of Z^(r)_kk or Z^(r)_ll moves the gradient of all children and articles; (3) the column factors
+v_c of term 14 are shared by all entities of a facet, so a change of the cores or of another facet's loadings re-weights
+every entity's shares at once, with its own loadings unchanged; (4) the child word-similarity term (λ_child, contrast
+form R ÷ S: R = W-weighted mean squared difference of the membership shares of children with a non-zero similarity in W,
+S = twice the spread of the shares of all W-tied children; `fit/terms.WordSimilarityContrast`) pulls the shares of
+W-tied children toward each other, so absorption in some k-children's rows is pulled into the rows of children W-tied to
+them. The toy (below) sets one value for all k-children and one for all l-articles, which hides these differences.
 
 **Side-effects in the other relations.** A loading is one cell of a factor matrix and enters every relation of its facet.
 U^(child)_il also enters parent×child: for an l-parent g, x̂_gi contains U^(parent)_gl Z^(parent×child)_ll U^(child)_il,
@@ -970,15 +1005,15 @@ settles where the pushes balance. The child word-similarity term reads children'
 weights computed without gradient, so its gradient reaches only the children's factor matrix. Approach 1: articles take
 part in child×article, author×article, article×journal.
 
-**The split and the seesaw.** At the balance point, (i) the absorption is split between the two routes by what each
+**The split and the seesaw.** At the balance point, (i) the absorption is split between the two factor matrices by what each
 costs in its facet's other relations (how many, their sizes, their weights w_r); (ii) each loading stops short of what r
 alone would need, because there its last increment costs more in the other relations than it saves in r. From (ii): in r
 the community pair {k, l} gets less reconstructed tie weight than the data put there, β_r{k, l} < 1. From the
 side-effects: in each other relation of an absorbing facet the pair gets reconstructed tie weight where the data have
 none, β_r′{k, l} > 1. One seesaw per other relation of each absorbing facet: low in r, high in each of those. The score
-min(1 − β_r, β_r′ − 1) is computed for every relation r′ that shares a facet with r, so it covers both routes. A pair
+min(1 − β_r, β_r′ − 1) is computed for every relation r′ that shares a facet with r, so it covers absorption in either factor matrix. A pair
 under-rebuilt in r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
-**Single-relation facet:** if one facet of r takes part in no other relation, its route has no side-effect, absorbing
+**Single-relation facet:** if one facet of r takes part in no other relation, absorption in its factor matrix has no side-effect, absorbing
 there is exact and free (U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, E13), and the fit can put all of it there, leaving no seesaw. Option
 (a) is the better fit; the absorbing solution is where the production fit can end (RL-503).
 
@@ -995,7 +1030,7 @@ does not show. η_child and η_article are set by hand; for each setting the bes
 least squares (squared error, equal relation weights — not the production loss or weights), and the setting with the
 smallest summed loss is what a fit restricted to diagonal cores would choose.
 
-*Step 1 — child route only (η_article = 0 held by hand):*
+*Step 1 — absorption in the children's factor matrix only (η_article = 0 held by hand):*
 
 | η_child | β_child×article{k,l} | β_parent×child{k,l} | Seesaw score | Loss child×article | Loss parent×child | Sum |
 |---|---|---|---|---|---|---|
@@ -1013,10 +1048,10 @@ share (0.084) because the reading attributes every tie through the membership sh
 with share 0.17 in l tying to a k-parent counts 0.17 of that tie toward {k, l}. Data and reconstruction are attributed
 the same way, so β compares where the reconstruction puts tie weight with where the data have it.
 
-*Step 2 — both routes free.* Holding η_article = 0 in step 1 was a hand-made restriction. (i) Articles only in
+*Step 2 — absorption allowed in both factor matrices.* Holding η_article = 0 in step 1 was a hand-made restriction. (i) Articles only in
 child×article (a single-relation facet in this toy): smallest sum at η_child = 0, η_article = 0.25, loss 0, β = 1, no
-seesaw. (ii) Articles also in article×journal: smallest sum at η_child = 0.110, η_article = 0.085, loss 0.43 (child route
-only, η_child 0.168: 0.65; article route only, η_article 0.167: 0.97); β_child×article 0.96, β_parent×child 1.79,
+seesaw. (ii) Articles also in article×journal: smallest sum at η_child = 0.110, η_article = 0.085, loss 0.43 (children's factor matrix
+only, η_child 0.168: 0.65; article factor matrix only, η_article 0.167: 0.97); β_child×article 0.96, β_parent×child 1.79,
 β_article×journal 1.84; seesaw score 0.04 toward each.
 
 *Where a seesaw can show, approach 2* (other relations of each facet of the relation carrying the community link; "free"
