@@ -34,6 +34,10 @@
 #     L_k = sum_{l != k} B[k,l] / sum_l B[k,l] with B the true block weights (s's side as rows).
 # Summaries: real fits — per approach (K 4, stage-2 cells): mean over seeds per group, mean +- SE over the 10 groups, seed
 # SD; planted — mean +- SE over the 5 world seeds per arm x carrier x rho.
+# RL-512 (review of the absorption brief, RL-510/511): beta is now the ratio of pair-attributed absolute amounts
+# (reconstructed / data tie weight over the loss cells), beta_share the RL-504 ratio of shares kept beside it; pairs
+# with an attributed tie count below MIN_PAIR_TIES get no beta; --shares rownorm attributes with row-normalised loadings
+# instead of membership shares (sensitivity); --stage picks the planted stage directory.
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.community_link_readings --source stage2 --out fit/results/stage2/community_link_readings.json
 #                                PYTHONPATH=. python -m fit.community_link_readings --source planted --out fit/results/planted_offdiag/community_link_readings.json
 import os, sys
@@ -51,20 +55,35 @@ ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
 
 
 # ------------------------------------------------------------------------------------------------ (1) seesaw
+MIN_PAIR_TIES = 25      # RL-511/512 (review point 4): no beta when the pair's attributed tie count is below this
+                        # (relative Poisson error of the denominator > 1/sqrt(25) = 0.2, five times the no-link yardstick)
+
+
 def pair_blocks(U, Z, rd, Pa, Pb, ma=None, mb=None):
-    from .stage2_crossing_ties import pair_matrices
-    m = pair_matrices(U, Z, rd, Pa, Pb)["soft"]
-    D, R = m["D"], m["R"]
+    """beta (primary, RL-512) = pair-attributed reconstructed tie weight / pair-attributed data tie weight, both over the
+    loss cells Omega_r (review point 4: absolute amounts); beta_share = the RL-504 form, a ratio of shares of the two
+    totals (= beta x T_X / T_Xhat). Pairs with attributed tie count < MIN_PAIR_TIES get no beta (NaN)."""
+    from .stage2_closure import recon_kk
+    r, c, v = rd.tie_row, rd.tie_col, rd.tie_val
+    D = (Pa[r] * v[:, None]).T @ Pb[c]                    # data tie weight attributed to (k, l), visible ties
+    C = Pa[r].T @ Pb[c]                                   # attributed tie count (ties unweighted)
+    R = recon_kk(U, Z, rd, Pa, Pb)                        # reconstructed tie weight attributed to (k, l), over Omega_r
+    TX, TR = float(D.sum()), float(R.sum())
     if ma is not None:                                    # fitted column c of a facet -> reference community m[c]
-        D2, R2 = np.zeros_like(D), np.zeros_like(R)
-        D2[np.ix_(ma, mb)] = D; R2[np.ix_(ma, mb)] = R; D, R = D2, R2
-    K = len(D); beta = np.full((K, K), np.nan); dsh = np.zeros((K, K))
+        D2, R2, C2 = np.zeros_like(D), np.zeros_like(R), np.zeros_like(C)
+        D2[np.ix_(ma, mb)] = D; R2[np.ix_(ma, mb)] = R; C2[np.ix_(ma, mb)] = C; D, R, C = D2, R2, C2
+    K = len(D); beta = np.full((K, K), np.nan); beta_sh = np.full((K, K), np.nan); dsh = np.zeros((K, K))
+    npair = np.zeros((K, K))
     for k in range(K):
         for l in range(k + 1, K):
-            d = D[k, l] + D[l, k]; dsh[k, l] = dsh[l, k] = d
-            beta[k, l] = beta[l, k] = (R[k, l] + R[l, k]) / d if d > 0 else np.nan
-    db, rb = 1 - np.trace(D), 1 - np.trace(R)
-    return {"beta": beta.tolist(), "data_pair_share": dsh.tolist(), "closure_soft": float(rb / db) if db > 0 else None}
+            d = D[k, l] + D[l, k]; dsh[k, l] = dsh[l, k] = d / TX; npair[k, l] = npair[l, k] = C[k, l] + C[l, k]
+            if d > 0 and npair[k, l] >= MIN_PAIR_TIES:
+                beta[k, l] = beta[l, k] = (R[k, l] + R[l, k]) / d
+                beta_sh[k, l] = beta_sh[l, k] = ((R[k, l] + R[l, k]) / TR) / (d / TX)
+    db, rb = 1 - np.trace(D) / TX, 1 - np.trace(R) / TR
+    return {"beta": beta.tolist(), "beta_share": beta_sh.tolist(), "data_pair_share": dsh.tolist(),
+            "pair_tie_count": npair.tolist(), "recon_to_data_total": TR / TX,
+            "closure_soft": float(rb / db) if db > 0 else None}
 
 
 def shared_facet_pairs(rds):
@@ -210,10 +229,16 @@ def single_relation_relations(rds):
 
 
 # ------------------------------------------------------------------------------------------------ per fit
+SHARES = os.environ.get("M1_CLR_SHARES", "weighted")   # "weighted" = membership shares p (GLOSSARY term 14); "rownorm" = row-normalised loadings
+                        # U_ic / sum_d U_id (review point 5, sensitivity of the attribution; RL-512)
+
+
 def per_fit(U, Z, rds, rel, maps=None):
     from . import measures as M
     wm = M.weighted_memberships(U, Z, rel)
     P = {f: wm[f]["P"] for f in wm}
+    if SHARES == "rownorm":
+        P = {f: U[f] / np.maximum(U[f].sum(1, keepdims=True), 1e-300) for f in P}
     K = next(iter(P.values())).shape[1]
     out = {"seesaw": {}, "single": {}}
     for rd in rds:
@@ -372,7 +397,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--source", choices=("stage2", "planted"), default="stage2")
     ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--truths", default="fitted,synthetic", help="planted: truth arms (production start, density 1)")
+    ap.add_argument("--shares", choices=("weighted", "rownorm"), default="weighted")
+    ap.add_argument("--stage", default="planted_offdiag", help="planted: stage directory under the fit root")
     a = ap.parse_args()
+    global SHARES
+    SHARES = a.shares
+    os.environ["M1_CLR_SHARES"] = a.shares
     if a.source == "stage2":
         from .stage2_readings import stage2_cells
         tasks = [t for t in stage2_cells() if t[1] == 4]
@@ -383,7 +413,7 @@ def main():
     else:
         want = set(a.truths.split(","))
         dirs = []
-        for d in sorted(glob.glob(f"{ROOT}/planted_offdiag/*")):
+        for d in sorted(glob.glob(f"{ROOT}/{a.stage}/*")):
             if not os.path.exists(d + "/measures.json"):
                 continue
             w = json.load(open(d + "/spec.json"))["job"]["world"]

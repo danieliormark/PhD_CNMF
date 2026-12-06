@@ -1,0 +1,100 @@
+[weighted / beta abs] fitted-truth no-link yardstick q95 0.0362 (boot90 0.0335-0.0384; 5 worlds, 414 scores); family-wise q95 of world max 0.1002; synthetic q95 0.0313
+   real approach_1: fit-max q50/q90/q100 0.037/0.064/0.077; author_article->author_affiliation 27/300 max 0.077 {'0,2': 22, '0,3': 5}; article_journal->author_article 6/300 max 0.055 {'1,3': 1, '0,1': 1, '1,2': 3, '2,3': 1}; author_affiliation->author_article 3/300 max 0.047 {'2,3': 3}
+   real approach_2: fit-max q50/q90/q100 0.078/0.106/0.136; article_article->article_affiliation 56/300 max 0.136 {'0,2': 13, '1,2': 42, '0,1': 1}; article_article->article_journal 8/300 max 0.065 {'0,2': 6, '1,2': 2}; article_affiliation->article_article 3/300 max 0.060 {'2,3': 3}
+[weighted / beta share] fitted-truth no-link yardstick q95 0.0363 (boot90 0.0337-0.0394; 5 worlds, 414 scores); family-wise q95 of world max 0.0963; synthetic q95 0.0303
+   real approach_1: fit-max q50/q90/q100 0.035/0.062/0.076; author_article->author_affiliation 23/300 max 0.076 {'0,2': 19, '0,3': 4}; article_journal->author_article 9/300 max 0.055 {'1,3': 1, '0,1': 2, '1,2': 4, '2,3': 2}; author_affiliation->author_article 7/300 max 0.054 {'2,3': 7}
+   real approach_2: fit-max q50/q90/q100 0.074/0.105/0.131; article_article->article_affiliation 54/300 max 0.131 {'0,2': 13, '1,2': 40, '0,1': 1}; article_affiliation->article_article 5/300 max 0.062 {'2,3': 5}; article_article->article_journal 4/300 max 0.062 {'0,2': 4}
+[weighted] max |s_abs - s_share|: planted 0.0647, real 0.0180; smallest attributed pair tie count planted 9.3, real 29.4; pairs dropped by the minimum rule: planted 29, real 0
+[rownorm / beta abs] fitted-truth no-link yardstick q95 0.0358 (boot90 0.0321-0.0365; 5 worlds, 414 scores); family-wise q95 of world max 0.0916; synthetic q95 0.0322
+   real approach_1: fit-max q50/q90/q100 0.030/0.050/0.072; article_journal->author_article 13/300 max 0.072 {'1,3': 1, '0,1': 4, '1,2': 4, '0,2': 3, '2,3': 1}; author_article->author_affiliation 5/300 max 0.045 {'1,3': 4, '2,3': 1}; author_affiliation->author_article 1/300 max 0.054 {'2,3': 1}
+   real approach_2: fit-max q50/q90/q100 0.060/0.094/0.131; article_article->article_affiliation 51/300 max 0.131 {'0,2': 11, '1,2': 39, '0,1': 1}; article_article->article_journal 7/300 max 0.079 {'0,2': 7}; article_affiliation->article_article 3/300 max 0.051 {'2,3': 3}
+[rownorm / beta share] fitted-truth no-link yardstick q95 0.0365 (boot90 0.0339-0.0365; 5 worlds, 414 scores); family-wise q95 of world max 0.0877; synthetic q95 0.0312
+   real approach_1: fit-max q50/q90/q100 0.029/0.051/0.073; article_journal->author_article 18/300 max 0.073 {'1,3': 2, '0,1': 7, '1,2': 5, '0,2': 3, '2,3': 1}; author_article->author_affiliation 4/300 max 0.042 {'1,3': 4}; author_affiliation->author_article 2/300 max 0.049 {'2,3': 2}
+   real approach_2: fit-max q50/q90/q100 0.059/0.089/0.129; article_article->article_affiliation 49/300 max 0.129 {'0,2': 11, '1,2': 37, '0,1': 1}; article_article->article_journal 6/300 max 0.078 {'0,2': 6}; article_affiliation->article_article 3/300 max 0.060 {'2,3': 3}
+[rownorm] max |s_abs - s_share|: planted 0.0682, real 0.0184; smallest attributed pair tie count planted 14.7, real 39.6; pairs dropped by the minimum rule: planted 21, real 0
+--- planted rates, fitted truth, weighted, beta abs (planted pairs above yardstick, Wilson 95 %, worlds-bootstrap 95 %; by recovery)
+  article_affiliation->article_article|0.1   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_journal|0.1   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->child_article|0.1     0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_article|0.3   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_journal|0.3   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->child_article|0.3     0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_article|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_journal|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->child_article|0.6     0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_article->article_affiliation|0.1   8/10  W[0.49,0.94] B[0.40,1.00]  other 3/19  | rec 0.00 absorbed_communities_kept 8/10
+  article_article->article_journal|0.1       4/10  W[0.17,0.69] B[0.20,0.50]  other 0/19  | rec 0.00 absorbed_communities_kept 4/10
+  article_article->child_article|0.1         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_article->article_affiliation|0.3  10/10  W[0.72,1.00] B[1.00,1.00]  other 4/20  | rec 0.15 absorbed_communities_kept 10/10
+  article_article->article_journal|0.3       5/10  W[0.24,0.76] B[0.50,0.50]  other 0/20  | rec 0.15 absorbed_communities_kept 5/10
+  article_article->child_article|0.3         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.15 absorbed_communities_kept 0/10
+  article_article->article_affiliation|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 3/20  | rec 0.93 kept_in_core 0/10
+  article_article->article_journal|0.6       2/10  W[0.06,0.51] B[0.00,0.40]  other 0/20  | rec 0.93 kept_in_core 2/10
+  article_article->child_article|0.6         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.93 kept_in_core 0/10
+  article_journal->article_affiliation|0.1   1/10  W[0.02,0.40] B[0.00,0.30]  other 1/20  | rec 0.00 absorbed_communities_kept 1/10
+  article_journal->article_article|0.1       3/10  W[0.11,0.60] B[0.10,0.50]  other 0/19  | rec 0.00 absorbed_communities_kept 3/10
+  article_journal->child_article|0.1         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_affiliation|0.3   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_article|0.3       0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->child_article|0.3         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_affiliation|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_article|0.6       0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->child_article|0.6         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  child_article->article_affiliation|0.1     5/10  W[0.24,0.76] B[0.10,0.90]  other 0/20  | rec 0.00 absorbed_communities_kept 5/10
+  child_article->article_article|0.1         8/10  W[0.49,0.94] B[0.60,1.00]  other 3/19  | rec 0.00 absorbed_communities_kept 8/10
+  child_article->article_journal|0.1         5/10  W[0.24,0.76] B[0.50,0.50]  other 0/20  | rec 0.00 absorbed_communities_kept 5/10
+  child_article->parent_child|0.1           10/10  W[0.72,1.00] B[1.00,1.00]  other 0/20  | rec 0.00 absorbed_communities_kept 10/10
+  child_article->article_affiliation|0.3     8/10  W[0.49,0.94] B[0.60,1.00]  other 0/20  | rec 0.39 absorbed_communities_kept 7/8; community_lost 1/2
+  child_article->article_article|0.3         9/10  W[0.60,0.98] B[0.70,1.00]  other 2/19  | rec 0.39 absorbed_communities_kept 8/8; community_lost 1/2
+  child_article->article_journal|0.3         3/10  W[0.11,0.60] B[0.10,0.50]  other 0/20  | rec 0.39 absorbed_communities_kept 3/8; community_lost 0/2
+  child_article->parent_child|0.3            9/10  W[0.60,0.98] B[0.70,1.00]  other 1/20  | rec 0.39 absorbed_communities_kept 8/8; community_lost 1/2
+  child_article->article_affiliation|0.6     3/10  W[0.11,0.60] B[0.10,0.50]  other 4/20  | rec 0.42 absorbed_communities_kept 0/2; community_lost 3/8
+  child_article->article_article|0.6         4/10  W[0.17,0.69] B[0.20,0.50]  other 7/20  | rec 0.42 absorbed_communities_kept 1/2; community_lost 3/8
+  child_article->article_journal|0.6         1/10  W[0.02,0.40] B[0.00,0.30]  other 1/20  | rec 0.42 absorbed_communities_kept 0/2; community_lost 1/8
+  child_article->parent_child|0.6            2/10  W[0.06,0.51] B[0.00,0.40]  other 6/20  | rec 0.42 absorbed_communities_kept 1/2; community_lost 1/8
+  parent_child->child_article|0.1            0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  parent_child->child_article|0.3            2/10  W[0.06,0.51] B[0.00,0.40]  other 0/20  | rec 0.00 absorbed_communities_kept 2/8; community_lost 0/2
+  parent_child->child_article|0.6            8/10  W[0.49,0.94] B[0.40,1.00]  other 0/20  | rec 0.00 absorbed_communities_kept 8/8; community_lost 0/2
+--- planted rates, fitted truth, rownorm, beta abs (planted pairs above yardstick, Wilson 95 %, worlds-bootstrap 95 %; by recovery)
+  article_affiliation->article_article|0.1   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_journal|0.1   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->child_article|0.1     0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_article|0.3   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_journal|0.3   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->child_article|0.3     0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_article|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->article_journal|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_affiliation->child_article|0.6     0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_article->article_affiliation|0.1   7/10  W[0.40,0.89] B[0.40,1.00]  other 3/19  | rec 0.00 absorbed_communities_kept 7/10
+  article_article->article_journal|0.1       4/10  W[0.17,0.69] B[0.20,0.50]  other 0/19  | rec 0.00 absorbed_communities_kept 4/10
+  article_article->child_article|0.1         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_article->article_affiliation|0.3  10/10  W[0.72,1.00] B[1.00,1.00]  other 4/20  | rec 0.15 absorbed_communities_kept 10/10
+  article_article->article_journal|0.3       5/10  W[0.24,0.76] B[0.50,0.50]  other 0/20  | rec 0.15 absorbed_communities_kept 5/10
+  article_article->child_article|0.3         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.15 absorbed_communities_kept 0/10
+  article_article->article_affiliation|0.6   3/10  W[0.11,0.60] B[0.00,0.70]  other 3/20  | rec 0.93 kept_in_core 3/10
+  article_article->article_journal|0.6       2/10  W[0.06,0.51] B[0.00,0.40]  other 0/20  | rec 0.93 kept_in_core 2/10
+  article_article->child_article|0.6         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.93 kept_in_core 0/10
+  article_journal->article_affiliation|0.1   2/10  W[0.06,0.51] B[0.00,0.40]  other 0/20  | rec 0.00 absorbed_communities_kept 2/10
+  article_journal->article_article|0.1       3/10  W[0.11,0.60] B[0.10,0.50]  other 1/19  | rec 0.00 absorbed_communities_kept 3/10
+  article_journal->child_article|0.1         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_affiliation|0.3   1/10  W[0.02,0.40] B[0.00,0.30]  other 1/20  | rec 0.00 absorbed_communities_kept 1/10
+  article_journal->article_article|0.3       0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->child_article|0.3         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_affiliation|0.6   0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->article_article|0.6       0/10  W[0.00,0.28] B[0.00,0.00]  other 0/19  | rec 0.00 absorbed_communities_kept 0/10
+  article_journal->child_article|0.6         0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  child_article->article_affiliation|0.1     5/10  W[0.24,0.76] B[0.10,0.90]  other 0/20  | rec 0.00 absorbed_communities_kept 5/10
+  child_article->article_article|0.1         8/10  W[0.49,0.94] B[0.60,1.00]  other 3/20  | rec 0.00 absorbed_communities_kept 8/10
+  child_article->article_journal|0.1         5/10  W[0.24,0.76] B[0.50,0.50]  other 0/20  | rec 0.00 absorbed_communities_kept 5/10
+  child_article->parent_child|0.1           10/10  W[0.72,1.00] B[1.00,1.00]  other 0/20  | rec 0.00 absorbed_communities_kept 10/10
+  child_article->article_affiliation|0.3     8/10  W[0.49,0.94] B[0.60,1.00]  other 0/20  | rec 0.39 absorbed_communities_kept 7/8; community_lost 1/2
+  child_article->article_article|0.3         9/10  W[0.60,0.98] B[0.70,1.00]  other 2/19  | rec 0.39 absorbed_communities_kept 8/8; community_lost 1/2
+  child_article->article_journal|0.3         3/10  W[0.11,0.60] B[0.10,0.50]  other 0/20  | rec 0.39 absorbed_communities_kept 3/8; community_lost 0/2
+  child_article->parent_child|0.3            9/10  W[0.60,0.98] B[0.70,1.00]  other 1/20  | rec 0.39 absorbed_communities_kept 8/8; community_lost 1/2
+  child_article->article_affiliation|0.6     2/10  W[0.06,0.51] B[0.00,0.40]  other 5/20  | rec 0.42 absorbed_communities_kept 0/2; community_lost 2/8
+  child_article->article_article|0.6         3/10  W[0.11,0.60] B[0.10,0.50]  other 7/20  | rec 0.42 absorbed_communities_kept 1/2; community_lost 2/8
+  child_article->article_journal|0.6         0/10  W[0.00,0.28] B[0.00,0.00]  other 2/20  | rec 0.42 absorbed_communities_kept 0/2; community_lost 0/8
+  child_article->parent_child|0.6            1/10  W[0.02,0.40] B[0.00,0.30]  other 7/20  | rec 0.42 absorbed_communities_kept 0/2; community_lost 1/8
+  parent_child->child_article|0.1            0/10  W[0.00,0.28] B[0.00,0.00]  other 0/20  | rec 0.00 absorbed_communities_kept 0/10
+  parent_child->child_article|0.3            2/10  W[0.06,0.51] B[0.00,0.40]  other 0/20  | rec 0.00 absorbed_communities_kept 2/8; community_lost 0/2
+  parent_child->child_article|0.6            7/10  W[0.40,0.89] B[0.30,1.00]  other 0/20  | rec 0.00 absorbed_communities_kept 7/8; community_lost 0/2

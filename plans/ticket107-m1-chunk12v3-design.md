@@ -3405,3 +3405,14 @@ at a stationary point, so offsets between relations always exist at entity level
 concentrate on one community pair beyond no-link worlds. Next steps proposed, not decided: cheap revisions (a)–(f)
 without fits; more worlds and non-diagonal-start refits (g)–(h) need the owner's permission. The interpretation stays a
 proposal.]*
+
+*[2026-12-06, **review checks (a)–(f) done; (g)–(h) built for CSF** (owner: "I approve tests a-f as well as g-h. If csf
+is needed let me know"; RL-511/512): β now uses absolute pair-attributed amounts (difference from the RL-504 share form
+≤ 0.018 in s on real fits); conclusions unchanged — no child×article seesaw in real fits; article×article →
+article×affiliation pair {1,2} robust to the attribution but matched by no-link worlds; the approach-1
+author×article → author×affiliation signal depends on the attribution (27 vs 5 of 300). Per-entity stationarity identity
+confirmed (weighted residual across relations ≈ 0.1–0.4 % vs 10–60 % per relation). Off-diagonal core gradients positive
+in every real fit (local optima). Correction: the child×article ρ-0.6 drop in planted detection is community loss, not
+core recovery. New uncalibrated reading γ (off-diagonal gradient) lower in real fits than in 5 no-link worlds in four
+relations — weak links or misspecification, open. GLOSSARY E14 and brief version 2 revised. CSF: 410 fits
+(`fit/slurm/absorption_review.sh`) for the owner to submit.]*

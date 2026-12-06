@@ -7,131 +7,110 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-06, ticket 107 M1 — K₁ = K₂ = 4 decided; community link vs mixed membership, agenda point 1)
+## State (2026-12-06, ticket 107 M1 — K₁ = K₂ = 4 decided; review of the absorption reading: checks (a)–(f) done, (g)–(h) on CSF)
 
 * **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501). Agenda
-  (owner: "I agree with the proposed agenda"): (1) seesaw reading on stage-2 fits, (2) admissible-link range and
-  homogeneity for single-relation facets — both DONE (RL-504); then proposals 2 (membership consistency across an
-  entity's relations) and 3 (planted bridging entities), after agreement on point 1.
-* **Explanations given (RL-505–508):** GLOSSARY terms 13–14 (loading, membership shares with v_c, sum-only constraint —
-  owner's correction, k-entity) and E14 (absorption at either end of a relation, side-effects, seesaw, no-link yardstick).
-* **Triangulation:** brief `plans/ticket107_layer2/community_link_absorption_triangulation.md` (RL-509); the owner's
-  external review is in the repository root, `triangulation on community link absorption` (commit ebf1dad). Assessed in
-  RL-510 (latest output below): accepted except bootstrap-over-worlds and masks (already done); β normalisation
-  negligible (per-relation totals 0.987–1.007). **Waiting for the owner:** go-ahead or objection on the no-fit steps
-  (a)–(f); permission for fit steps (g) more worlds, (h) non-diagonal-start refits.
-* **Other open items:** whether the RL-504 readings enter the method note; approach-1 planted check (~80–160 fits, only
-  with permission); penalty question; stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check;
-  mode-detection procedure for stage 4; loss re-check at K 4; 20-seed planted add-on.
+  (owner: "I agree with the proposed agenda"): points (1)–(2) DONE (RL-504); proposals 2 (membership consistency across
+  an entity's relations) and 3 (planted bridging entities) still to discuss.
+* **Triangulation of the absorption / seesaw reading:** brief v1 (RL-509) → owner's external review (repository root,
+  `triangulation on community link absorption`, commit ebf1dad) → assessment RL-510 → owner: "I approve tests a-f as well
+  as g-h. If csf is needed let me know". (a)–(f) DONE (RL-512): β absolute (`fit/community_link_readings.py`), analyses
+  `fit/absorption_review_readings.py` and `fit/absorption_review_checks.py` (results in `fit/results/planted_offdiag/
+  absorption_review_*`), GLOSSARY terms 6/9/10 + E14 revised, brief v2. (g)–(h) BUILT (RL-511): 410 fits,
+  `bash fit/slurm/absorption_review.sh` — **waiting for the owner to submit on CSF**. After the fits: rerun
+  `community_link_readings` (planted, both `--shares`; and `--stage planted_offdiag_diag`), `absorption_review_readings`,
+  `absorption_review_checks`; write an (h) analysis (core_start_K4 vs stage-2 production: off-diagonal share, paired
+  training loss, held-out; diagonal-constrained planted vs production and truth start); update brief v2 numbers; owner
+  decides on a second review round. Open: γ calibration (real minima below no-link worlds in 4 of 5 relations).
+* **Other open items:** whether the RL-504 readings enter the method note; approach-1 planted check (only with
+  permission); penalty question; stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check;
+  mode-detection procedure for stage 4; loss re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs.
 
-## Latest output (2026-12-06, reply to "The review is located at triangulation on community link absorption on git. what do you think on it?")
+## Latest output (2026-12-06, reply to "I approve tests a-f as well as g-h. If csf is needed let me know")
 
-The review is good, and I agree with most of it. It accepts the mechanism as plausible but says three of my claims do not follow from the argument: how the absorption splits between the two factor matrices, that each loading stops short of what the carrier relation needs, and that a seesaw must appear. I accept all three. Our own planted results already point the same way: an article×article community link never left a seesaw toward child×article, and the detection rates fall at ρ 0.6.
+Written for (brief version 2 only): an independent reviewer without access to the project, as for version 1. The rest of this message is for you.
 
-The reviewer calls the normalisation of β the most important problem. The algebra is correct, but I checked the saved fits and it makes almost no difference to ours (details below). Two of the review's recommendations were already in place.
+I finished (a)–(f) on incline without new fits. (g) and (h) are built and need your CSF submission (the command posted above):
 
-| Point | The review's claim | My verdict | What changes |
-|---|---|---|---|
-| 1 Identity | Moving a core into a factor matrix costs nothing only for a relation taken alone. In the collective model it changes the facet's other relations. | Agree. The brief already says this in §3 (free only for single-relation facets), but §2 is worded too generally. | Reword §2. |
-| 2 Gradient | The child gradient leaves out the λ_child term. A stationary point balances the sum over relations, so the split (i) and "stops short" (ii) are not derived. KL preserves row and column sums only in two-factor NMF. | Agree on all three. I can add exact statements (below). | Add the λ_child term. State (i) and (ii) as hypotheses, with the narrow valid form of (ii). Correct caveat 1. |
-| 3 Seesaw | Possible, not necessary. | Agree; our planted results show it. | Keep "seesaw" as a label for an expected pattern. |
-| 4 β | β compares shares of two different totals, not absolute amounts. | The algebra is right; the effect here is small (Table 2). | Switch to the absolute form anyway. Add a rule for very small denominators. |
-| 5 Attribution | Weighting by membership shares is not an exact decomposition, and it depends on the fit. | Agree. | Call it "membership-weighted pair attribution". Test sensitivity with row-normalised loadings. |
-| 6 Diagonal cores | They need a check of the optimisation itself. | Agree. This is the largest open question (caveat 2). | Off-diagonal core gradients (cheap). Refits from non-diagonal starts (need fits). |
-| 7 Yardstick | 5 worlds, relation pairs pooled, a per-score percentile rather than a family-wise one, null worlds generated from the model's own form. | Agree, with two exceptions. The bootstrap was already over worlds (2,000 resamples of the 5 worlds, RL-505). The no-link worlds already keep the real missing rows and hold-out rules. | More worlds (need fits). Pair-specific and family-wise thresholds. |
-| 8 Planted rates | 10 or 20 scores per cell are too few. Separate core recovery from seesaw. | Agree. 8 of 10 has a 95 % Wilson interval of 0.49–0.94. The true interval is wider, because the scores of one world are not independent. | Report intervals. Split the rates by core recovery, using existing outputs. |
-| 9 Alignment | State the procedure and the match strength. | Agree. | Add both. |
-| 10 Literature | Ho & Van Dooren (2008), Gillis & Rajkó (2023), Acar et al. (2014). No precedent for the seesaw score. | Agree. I web-checked all three. | Add them to the brief's literature table. |
+```
+bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/absorption_review.sh
+```
 
-*Table 1. "Point" is the section of the review. "The review's claim" summarises that section. "My verdict" is my assessment after checking the code and the saved fits. "What changes" is what I propose for the brief, GLOSSARY E14 and the readings.*
+| Check | Result | What it changes |
+|---|---|---|
+| (a) β from absolute amounts | s moves by at most 0.018 on real fits. The no-link yardstick is 0.036 (was 0.037). Real-fit results are unchanged: no child×article seesaw (0 of 1,200 scores, largest 0.033); article×article → article×affiliation 56 of 300 scores above, 42 of them on pair {1,2}. | β is now absolute in the code, the glossary and the brief. |
+| (b) Per-entity identity | Summed over its relations, an entity's weighted residual is 0.07–0.4 % of its weighted data total (median). Within any single relation it is 10–60 %. | The derivation holds on the fits. |
+| (c) Attribution by row-normalised loadings | The approach-2 signal holds (51 of 300). The approach-1 author×article → author×affiliation signal falls from 27 to 5 of 300. | The approach-1 signal depends on how ties are attributed. |
+| (d) Planted rates with intervals, split by outcome | When the community link is absorbed and the communities survive, the seesaw shows almost every time (details below). | A correction to the brief's caption (below). |
+| (e) Off-diagonal gradients; alignment | In every real fit, raising any off-diagonal core cell would raise the loss (smallest γ 0.08). Alignment match strength is ≥ 0.99999 everywhere. | The real diagonal solutions are local optima, and alignment is not a source of error. |
+| (f) Revisions | GLOSSARY terms 6, 9, 10 and E14; brief version 2, which lists its changes in §0. | — |
 
-### β is correct in principle but makes almost no difference here
+*Table 1. "Check" is the step you approved. "Result" is the main finding on the saved fits: 100 real stage-2 K-4 fits and 160 planted fits. "What it changes" is the consequence for our records or readings.*
 
-The review is right that β as defined compares shares. Let $T_X$ be a relation's total data tie weight and $T_{\hat X}$ its total reconstructed tie weight over the same cells. Then
+### Three things worth your attention
 
-$$\beta_r\{k,l\}=\beta^{\mathrm{abs}}_r\{k,l\}\times\frac{T_X}{T_{\hat X}}$$
+**1. A correction from (d).** In the brief I wrote that at ρ 0.6 part of the community link stays in the core, so less is absorbed. That holds for article×article (core recovery 0.93), but not for child×article. There the core keeps about 0.4 of the planted share at both ρ 0.3 and ρ 0.6. What changes at ρ 0.6 is that the fit loses a planted community in all five worlds: the smallest matched cosine is 0.18–0.59, against 0.72–0.76 without a community link. The seesaw is then read on pairs that no longer match the planted ones.
 
-where $\beta^{\mathrm{abs}}_r\{k,l\}$ is the pair's reconstructed tie weight divided by its data tie weight, both attributed through the membership shares. Both sums already run over the same cells, the cells the loss sees. Call them $\Omega_r$: the observed rows × all columns, minus the fold's hidden cells and the article×article diagonal. Visible ties are the only non-zero data cells in $\Omega_r$.
+When the community link was absorbed and the communities survived, the seesaw shows almost every time:
+- child×article → parent×child: 18 of 18 scores at ρ 0.1–0.3;
+- child×article → article×article: 16 of 18;
+- article×article → article×affiliation: 18 of 20.
 
-Why is the correction small? Each relation has its own core matrix $Z^{(r)}$. Multiplying $Z^{(r)}$ by a constant $c$ changes only relation $r$. The derivative of its generalised KL loss with respect to $c$, at $c=1$, is $\sum_{\Omega_r}\hat x_{ij}-\sum_{\Omega_r}x_{ij}$. At a stationary point this derivative is zero, so
+The rates are still uncertain. For example, 8 of 10 has a 95 % Wilson interval of 0.49–0.94, which (g) will narrow.
 
-$$\sum_{(i,j)\in\Omega_r}\hat x^{(r)}_{ij}=\sum_{(i,j)\in\Omega_r}x^{(r)}_{ij}$$
+**2. The attribution matters in approach 1 (c).** The approach-2 article×article signal survives both ways of attributing ties to community pairs. The approach-1 author×article → author×affiliation signal does not: 27 of 300 scores with membership shares, 5 of 300 with row-normalised loadings. Approach 1 also has no planted calibration, so I would not read that signal as evidence of anything.
 
-In other words, $T_{\hat X}=T_X$ for every relation. I checked this on the saved stage-2 fits with a read-only script; it took 10 seconds and needed no fits.
+**3. A new reading from (e): the gradient of an off-diagonal core cell.** For relation r and core cell (k, l), let
 
-| Approach | Relation | Min | Median | Max |
-|---|---|---|---|---|
-| 1 | article×journal | 1.0000 | 1.0026 | 1.0071 |
-| 1 | author×affiliation | 0.9940 | 0.9988 | 1.0035 |
-| 1 | author×article | 0.9902 | 0.9951 | 1.0010 |
-| 1 | child×article | 0.9961 | 0.9979 | 0.9997 |
-| 1 | parent×child | 0.9992 | 0.9995 | 0.9996 |
-| 2 | article×affiliation | 0.9989 | 1.0027 | 1.0059 |
-| 2 | article×article | 0.9873 | 0.9940 | 1.0021 |
-| 2 | article×journal | 0.9988 | 1.0035 | 1.0073 |
-| 2 | child×article | 0.9951 | 0.9962 | 0.9975 |
-| 2 | parent×child | 0.9993 | 0.9995 | 0.9997 |
+$$\gamma^{(r)}_{kl}=1-\frac{\sum_{\text{visible }(i,j)}\dfrac{x_{ij}}{\hat x_{ij}}\,a_{ik}\,b_{jl}}{\sum_{(i,j)\in\Omega_r}a_{ik}\,b_{jl}}$$
 
-*Table 2. The ratio $T_{\hat X}\div T_X$, total reconstructed tie weight over the loss cells divided by total data tie weight, per relation. Source: the saved stage-2 K-4 fits, 50 converged fits per approach (10 hold-out groups × 5 seeds). Min, median and max are over those fits. A value of 1 means the reconstruction carries exactly the data's total.*
+Here a and b are the factor matrices of r's row and column facets, $x_{ij}$ is the data and $\hat x_{ij}$ the reconstruction, and $\Omega_r$ is the set of cells the loss sees. The derivative of $w_r\,\mathrm{loss}_r$ with respect to $Z^{(r)}_{kl}$ equals $w_r$ times the denominator times γ. So γ < 0 means that adding the community link k → l would lower the loss.
 
-The ratios lie between 0.987 and 1.007.
+The fraction is the average data-to-reconstruction ratio over the cells that link would feed. Weighting by $a_{ik}b_{jl}$ means a cell counts more the more the link would raise its reconstruction.
 
-- **Effect on β.** Switching to $\beta^{\mathrm{abs}}$ moves β by at most 1.3 % (article×article, approach 2). The median shift is at most 0.6 %.
-- **Effect on the seesaw score s.** s moves by at most about 0.013 and mostly by less than 0.006. The no-link yardstick is 0.037, and it would be recomputed the same way.
-- **Conclusions.** I expect none to change. I have not rerun the readings, so this is not yet shown.
+What it shows:
+- **Real fits:** γ is positive in every off-diagonal cell, so the diagonal solutions are local optima.
+- **Planted worlds:** γ at the planted cells is lower than at the other cells, for example child×article ρ 0.1, median 0.19 vs 0.38. This also holds in relations with a single-relation facet, where the seesaw is blind.
+- **Real fits against no-link worlds:** real fits have lower minimum γ in four of five relations (Table 2).
 
-I would switch to $\beta^{\mathrm{abs}}$ anyway, because it costs nothing and removes the issue. When a pair has no data tie weight at all, the code already gives no score. A rule for very small denominators is still missing.
+| Relation (approach 2) | Real fits: median of each fit's smallest off-diagonal γ | 5 no-link worlds: smallest γ, range |
+|---|---|---|
+| article×affiliation | 0.48 | 0.57–0.61 |
+| article×article | 0.59 | 0.67–0.72 |
+| article×journal | 0.21 | 0.25–0.31 |
+| child×article | 0.16 | 0.20–0.26 |
+| parent×child | 0.455 | 0.43–0.45 |
 
-### What I can add to the review's point 2
+*Table 2. γ as defined above, for each fit the smallest value over the 12 off-diagonal cells of the relation. "Real fits": median over 50 approach-2 stage-2 K-4 fits. "No-link worlds": the 5 fitted-truth planted worlds without any community link, production start. Lower means closer to "the fit would gain from a community link".*
 
-The review says a stationary point balances the gradients summed across relations, not within each relation. The same argument as above gives an exact version. I derived it but have not yet checked it on the fits.
+There are two possible readings. The real data may carry weak community links in these relations. Or real data may simply be lumpier than worlds generated from the model itself, which would lower γ without any community link. I cannot separate the two yet.
 
-Multiply entity i's row of its factor matrix by a constant. The derivative of the loss is then the $w_r$-weighted sum of the entity's residual tie totals in its relations. The λ_child term adds nothing, because rescaling a row leaves the entity's membership shares unchanged. So at a stationary point
+γ is worth calibrating because it is the only reading so far that might work for single-relation facets. I added it to the brief as a question for the reviewer. Calibration needs (g)'s 50 no-link worlds and possibly a null that includes misspecification. I have not built that null; whether to do so is your call.
 
-$$\sum_{r\ni f}w_r\left(\sum_{j}\hat x^{(r)}_{ij}-\sum_{j}x^{(r)}_{ij}\right)=0$$
+### Found while designing (h)
 
-Here f is entity i's facet, $w_r$ is the weight of relation r, and the sums over j run over entity i's cells in $\Omega_r$. Those cells are its row, or its column where f is the column facet; for article×article they are both.
+The production start already sets off-diagonal core cells at 10 % of the diagonal in every relation. Two earlier results already answer part of the reviewer's point 6:
+- **Start test 2 (K 13, real data):** starts at 5, 10 and 20 % all ended diagonal; random starts kept some off-diagonal weight but at a higher training loss.
+- **Planted truth starts:** in child×article at ρ 0.6, starting at the truth kept more of the link in the core at a lower loss, so a better full-core solution exists there.
 
-Children take part in two relations, so for them this has a direct consequence. A child rebuilt below its data total in child×article is rebuilt above its data total in parent×child, by the ratio of the two relation weights. This holds at every stationary point, whether or not there is a community link. So relations always offset each other at the level of entities' tie totals.
+(h) therefore covers what is missing:
+- K 4 refits from random starts and from 50 % off-diagonal starts;
+- fits with every core held diagonal, both real and planted.
 
-An absorbed community link can therefore only show up as that offset concentrating on one community pair more than it does in the no-link worlds. That is what the seesaw score and its yardstick measure, and it states the diagnostic more sharply than the brief does.
+For the second arm I added a `diagonal_cores` option to the solver. It is off by default, and a rerun of a saved production fit reproduces its loss history exactly.
 
-It also corrects caveat 1. Ho & Van Dooren (2008) show that two-factor NMF preserves row and column sums. Our collective model preserves two things instead: each relation's total, and each entity's weighted total across its relations. It does not preserve an entity's row sum within a single relation.
+### Next
 
-The review's objection to claim (ii), "each loading stops short", is also right. Only a narrow version holds. Hold every other parameter fixed. Then x̂ is linear in one loading, and generalised KL is convex in x̂, so each relation's loss is convex in that loading. If the other relations' loss rises with the loading at the value child×article alone would choose, the best value for the whole loss is lower. With all parameters free, nothing guarantees this.
+When the CSF fits finish, I'll rerun the readings on incline (about 10 minutes). That gives:
+- per-relation-pair and family-wise yardsticks;
+- planted rates from 20 worlds per cell;
+- the (h) comparisons.
 
-On point 6: under Adam, an off-diagonal core cell that stays at the clamp value 1e-7 means raising it does not lower the loss at the fitted solution. I therefore expect the gradient check to show non-negative gradients. That would confirm a local optimum. It cannot tell whether a better full-core solution exists; only refits from non-diagonal starts can.
+Then I'll update the brief, and you can decide whether it goes to the reviewer for a second round.
 
-### What the review does not cover
-
-- **Questions 2 and 3.** It answers them only in general terms. It does not say what decides the split between the two ends. Apart from the optimisation checks, it proposes no alternative diagnostic.
-- **Proposal 2 on our agenda.** It does not discuss testing whether an entity's memberships are consistent across its relations.
-- **The closest analogue it cites.** That is Acar et al. (2014): coupled models with only shared factors miss structure that is present in one dataset only, so they add unshared components. A community link present in one relation is that kind of structure, forced into shared factor matrices. The analogy is close but not exact, because our cores already allow structure specific to one relation.
-
-### Status and proposed next steps
-
-The interpretation stays a proposal. The toy and the planted worlds show that the mechanism can occur, not that it must. The real-fit result stands pending the β rerun: no child×article seesaw above the yardstick.
-
-Without fits, taking minutes; I'd do these next unless you object:
-- (a) switch to $\beta^{\mathrm{abs}}$ with a minimum-denominator rule, rerun the readings on the real and planted fits, and recompute the yardstick;
-- (b) check the per-entity identity above on the saved fits;
-- (c) test how sensitive the attribution is when row-normalised loadings replace the membership shares;
-- (d) report the planted rates with intervals, split by whether the community link was kept in the core;
-- (e) compute the off-diagonal core gradients at the fitted solutions, and the alignment match strength;
-- (f) revise the brief and GLOSSARY E14 accordingly.
-
-With fits, needing your permission:
-- (g) more no-link and planted worlds, for pair-specific and family-wise thresholds and tighter rates;
-- (h) refits from non-diagonal core starts, compared with cores constrained to be diagonal.
-
-I recorded all this as RL-510 in the run log, the design doc, M1_PROGRESS and ROLLING_NOTES, then committed and pushed. The check script is `/tmp/claude-766719/-mnt-hum01-home01-p91688di/c37b6c8f-0a98-41fc-8ef0-f898a4724f86/scratchpad/mass_ratio.py`.
-
-Sources:
-- [Ho & Van Dooren 2008, Non-negative matrix factorization with fixed row and column sums (PDF)](https://perso.uclouvain.be/paul.vandooren/publications/HoVB08.pdf)
-- [Gillis & Rajkó 2023, Partial identifiability for nonnegative matrix factorization (arXiv 2206.08022)](https://arxiv.org/abs/2206.08022)
-- [Acar et al. 2014, Structure-revealing data fusion (PMC)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4117975/)
+This is recorded as RL-511 and RL-512 in the run log, the design doc, M1_PROGRESS and ROLLING_NOTES, and is committed and pushed.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

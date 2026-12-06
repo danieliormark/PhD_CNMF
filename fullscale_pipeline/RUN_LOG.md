@@ -6861,3 +6861,54 @@ held diagonal (lowest seed), stage core_start_K4; (h2) 25 — planted, fitted tr
 child×article / article×article at ρ 0.3 / 0.6, worlds 1–5, stage planted_offdiag_diag. Smoke test: one job per arm plus
 world 50, 40 epochs, scratch output — all ran; diagonal arms end with off-diagonal cells at 1e-7. Submission script
 `fit/slurm/absorption_review.sh` (52 tasks × 8 fits, ≈ 40–60 CPU-hours); owner submits.
+
+### RL-512 — 2026-12-06 — Review checks (a)–(f) done on incline (no fits); brief version 2; GLOSSARY E14 revised
+Owner: "I approve tests a-f as well as g-h." Code: `fit/community_link_readings.py` — β = pair-attributed reconstructed ÷
+data tie weight (absolute, over Ω_r; `fit/stage2_closure.recon_kk`), β_share (RL-504 form) kept beside, attributed tie
+count per pair with MIN_PAIR_TIES = 25, `--shares rownorm` (row-normalised loadings), `--stage`; reruns →
+`fit/results/{stage2,planted_offdiag}/community_link_readings{,_rownorm}.json` (160 planted fits = production start,
+density 1, fitted + synthetic). `fit/absorption_review_readings.py` → `fit/results/planted_offdiag/absorption_review_
+readings.{json,log}`. `fit/absorption_review_checks.py` → `…/absorption_review_checks.{json,log}` (100 real + 160 planted
+fits; rebuilt planted worlds reproduce a saved fit's relation losses to 2e-7).
+(a) β_abs: |s_abs − s_share| ≤ 0.018 real, ≤ 0.065 planted (synthetic worlds: T_X̂ ÷ T_X up to 1.058 in article×article;
+fitted-truth worlds 0.995–1.005). Minimum rule dropped 0 real and 29 planted pairs (smallest real attributed count 29.4).
+Fitted-truth no-link reference: pooled q95 0.0362 (bootstrap over worlds 90 % 0.0335–0.0384; 5 worlds, 414 scores;
+share form 0.0363); family-wise q95 of world maxima 0.100 (5 worlds, not usable); synthetic 0.0313; per-relation-pair q95
+from 29–30 scores (e.g. article×article → article×affiliation 0.051, child×article → article×article 0.054). Real fits,
+β_abs, weighted shares: approach 2 child×article → any 0 / 1,200 (largest 0.033); article×article → article×affiliation
+56 / 300 (pair {1,2} 42, {0,2} 13; share form 54); article×article → article×journal 8 / 300; approach 1
+author×article → author×affiliation 27 / 300 (pair {0,2} 22; share form 23), article×journal → author×article 6 / 300.
+(c) Row-normalised loadings: reference 0.0358; approach 2 article×article → article×affiliation 51 / 300 (robust);
+approach 1 author×article → author×affiliation 5 / 300 and article×journal → author×article 13 / 300 (attribution-
+dependent). Planted rates nearly unchanged.
+(d) Planted rates, fitted truth, β_abs, weighted (planted pairs above / 10, Wilson 95 %): child×article → parent×child
+10 (0.72–1.00) / 9 (0.60–0.98) / 2 (0.06–0.51) at ρ 0.1 / 0.3 / 0.6; → article×article 8 / 9 / 4; → article×affiliation
+5 / 8 / 3; → article×journal 5 / 3 / 1; article×article → article×affiliation 8 / 10 / 0; → article×journal 4 / 5 / 2;
+→ child×article 0 / 0 / 0; parent×child → child×article 0 / 2 / 8; leaf carriers 0–3. Split (kept in core = recovery
+≥ 0.5; community lost = min matched cosine < 0.5; else absorbed with communities kept): absorbed-kept child×article →
+parent×child 10/10, 8/8, 1/2; → article×article 8/10, 8/8, 1/2; article×article → article×affiliation 8/10, 10/10, —
+(ρ 0.6 kept in core, 0/10). **Correction of the brief / RL-504 caption:** child×article core recovery is 0.39 at ρ 0.3
+and 0.42 at ρ 0.6; the ρ-0.6 drop comes from planted communities lost (min matched cosine 0.18–0.59 in all 5 worlds;
+8 of 10 planted-pair scores in the lost class), not from the core; the core explanation holds for article×article
+(recovery 0.93).
+(b) Per-entity identity (derived RL-510): |E_i| ÷ S_i median over entities 0.0005–0.0037 on real fits (median over
+fits; children 0.0012–0.0016, approach-2 articles 0.0007, authors 0.0037), while per-relation |residual| ÷ data is
+0.12–0.62 (approach-2 articles: child×article 0.22, article×affiliation 0.57, article×article 0.62, article×journal
+0.56). Single-relation facets (one relation, so E_i is that relation's residual): median 0.0005–0.007, q90 up to
+0.15–0.46 for journals / organisations (low-degree rows slow to converge — not examined). Synthetic planted worlds slower
+(organisations 0.018).
+(e1) Off-diagonal core gradient γ_kl = 1 − H_kl ÷ G_kl (derivative of w_r loss_r = w_r (G − H)): real fits — every
+off-diagonal γ > 0 in every relation and fit (minimum 0.083 child×article approach 2; others 0.13–0.68), diagonal
+|γ| ≤ 0.056, max off-diagonal Z 1e-7: local optima where every community link raises the loss. Planted: γ ≈ 0 at cells
+partly kept in the core (child×article ρ 0.3/0.6, article×article ρ 0.3/0.6); absorbed links: γ at planted cells lower
+than at other off-diagonal cells (child×article ρ 0.1 median 0.19 vs 0.38; article×affiliation ρ 0.3 0.39 vs 0.63;
+article×journal 0.23 vs 0.33; parent×child 0.31 vs 0.46), also in single-relation-facet relations. Real fit-minimum γ
+vs 5 no-link worlds (approach 2): article×affiliation median 0.48 vs 0.57–0.61, article×article 0.59 vs 0.67–0.72,
+article×journal 0.21 vs 0.25–0.31, child×article 0.16 vs 0.20–0.26, parent×child 0.455 vs 0.43–0.45 — lower in four
+relations: weak community links or misspecification (model-generated worlds are less heterogeneous); not separable,
+uncalibrated. (e2) Alignment match strength ≥ 0.99999 in every relation and real fit.
+(f) GLOSSARY terms 6, 9, 10 and E14 revised (λ_child term in the child gradient; the two stationary-point properties;
+(i)/(ii) and the seesaw as possible outcomes with the narrow one-loading form; β absolute; attribution named; yardstick
+as exploratory reference). Brief version 2 `plans/ticket107_layer2/community_link_absorption_triangulation.md`
+(changes listed in its §0; new reviewer questions on the identities, the pair-concentration test, γ and the pending
+design). Already noted while designing (h) (RL-511): production start has 10 % off-diagonal cores; start test 2 (RL-280).

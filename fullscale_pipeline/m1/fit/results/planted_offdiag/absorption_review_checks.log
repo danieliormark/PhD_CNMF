@@ -1,0 +1,81 @@
+(b) real approach 1    article       |E|/S median 0.0003, q90 0.0022 (medians over fits) | per-relation |res|/x median: child_article 0.208, author_article 0.569, article_journal 0.560
+(b) real approach 1    author        |E|/S median 0.0037, q90 0.1045 (medians over fits) | per-relation |res|/x median: author_article 0.154, author_affiliation 0.142
+(b) real approach 1    child         |E|/S median 0.0012, q90 0.0046 (medians over fits) | per-relation |res|/x median: parent_child 0.117, child_article 0.140
+(b) real approach 1    journal       |E|/S median 0.0007, q90 0.1487 (medians over fits) | per-relation |res|/x median: article_journal 0.001
+(b) real approach 1    organisation  |E|/S median 0.0068, q90 0.4596 (medians over fits) | per-relation |res|/x median: author_affiliation 0.007
+(b) real approach 1    parent        |E|/S median 0.0005, q90 0.0024 (medians over fits) | per-relation |res|/x median: parent_child 0.001
+(b) real approach 2    article       |E|/S median 0.0007, q90 0.0044 (medians over fits) | per-relation |res|/x median: child_article 0.217, article_affiliation 0.573, article_article 0.623, article_journal 0.563
+(b) real approach 2    child         |E|/S median 0.0016, q90 0.0068 (medians over fits) | per-relation |res|/x median: parent_child 0.118, child_article 0.140
+(b) real approach 2    journal       |E|/S median 0.0010, q90 0.3108 (medians over fits) | per-relation |res|/x median: article_journal 0.001
+(b) real approach 2    organisation  |E|/S median 0.0043, q90 0.3677 (medians over fits) | per-relation |res|/x median: article_affiliation 0.004
+(b) real approach 2    parent        |E|/S median 0.0006, q90 0.0025 (medians over fits) | per-relation |res|/x median: parent_child 0.001
+(b) planted fitted     article       |E|/S median 0.0003, q90 0.0017 (medians over fits) | per-relation |res|/x median: child_article 0.101, article_affiliation 0.316, article_article 0.387, article_journal 0.529
+(b) planted fitted     child         |E|/S median 0.0021, q90 0.0143 (medians over fits) | per-relation |res|/x median: parent_child 0.294, child_article 0.312
+(b) planted fitted     journal       |E|/S median 0.0005, q90 0.0101 (medians over fits) | per-relation |res|/x median: article_journal 0.001
+(b) planted fitted     organisation  |E|/S median 0.0006, q90 0.0042 (medians over fits) | per-relation |res|/x median: article_affiliation 0.001
+(b) planted fitted     parent        |E|/S median 0.0005, q90 0.0024 (medians over fits) | per-relation |res|/x median: parent_child 0.001
+(b) planted synthetic  article       |E|/S median 0.0075, q90 0.0309 (medians over fits) | per-relation |res|/x median: child_article 0.099, article_affiliation 0.323, article_article 0.389, article_journal 0.447
+(b) planted synthetic  child         |E|/S median 0.0003, q90 0.0017 (medians over fits) | per-relation |res|/x median: parent_child 0.265, child_article 0.295
+(b) planted synthetic  journal       |E|/S median 0.0036, q90 0.0342 (medians over fits) | per-relation |res|/x median: article_journal 0.004
+(b) planted synthetic  organisation  |E|/S median 0.0181, q90 0.0733 (medians over fits) | per-relation |res|/x median: article_affiliation 0.018
+(b) planted synthetic  parent        |E|/S median 0.0002, q90 0.0009 (medians over fits) | per-relation |res|/x median: parent_child 0.000
+(e1) real approach 1    article_journal      diag |gamma| max 0.0298; off-diag gamma min 0.1590 (median of fit minima 0.2056); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 1    author_affiliation   diag |gamma| max 0.0137; off-diag gamma min 0.6804 (median of fit minima 0.7296); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 1    author_article       diag |gamma| max 0.0199; off-diag gamma min 0.5347 (median of fit minima 0.6386); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 1    child_article        diag |gamma| max 0.0153; off-diag gamma min 0.1189 (median of fit minima 0.1812); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 1    parent_child         diag |gamma| max 0.0017; off-diag gamma min 0.4445 (median of fit minima 0.4621); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 2    article_affiliation  diag |gamma| max 0.0396; off-diag gamma min 0.4357 (median of fit minima 0.4802); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 2    article_article      diag |gamma| max 0.0557; off-diag gamma min 0.4634 (median of fit minima 0.5925); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 2    article_journal      diag |gamma| max 0.0414; off-diag gamma min 0.1294 (median of fit minima 0.2136); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 2    child_article        diag |gamma| max 0.0153; off-diag gamma min 0.0827 (median of fit minima 0.1635); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) real approach 2    parent_child         diag |gamma| max 0.0020; off-diag gamma min 0.4463 (median of fit minima 0.4552); fits with a cell < -0.001: 0/50; max off-diag Z 1.00e-07
+(e1) planted fitted     article_affiliation  diag |gamma| max 0.0065; off-diag gamma min 0.2606 (median of fit minima 0.5864); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted fitted     article_article      diag |gamma| max 0.0320; off-diag gamma min -0.0083 (median of fit minima 0.6992); fits with a cell < -0.001: 5/80; max off-diag Z 1.24e-01
+(e1) planted fitted     article_journal      diag |gamma| max 0.0147; off-diag gamma min 0.1161 (median of fit minima 0.2817); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted fitted     child_article        diag |gamma| max 0.0069; off-diag gamma min -0.0233 (median of fit minima 0.2179); fits with a cell < -0.001: 10/80; max off-diag Z 7.36e-02
+(e1) planted fitted     parent_child         diag |gamma| max 0.0045; off-diag gamma min 0.2195 (median of fit minima 0.4330); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted synthetic  article_affiliation  diag |gamma| max 0.0334; off-diag gamma min 0.3341 (median of fit minima 0.7704); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted synthetic  article_article      diag |gamma| max 0.2691; off-diag gamma min -0.0882 (median of fit minima 0.6690); fits with a cell < -0.001: 6/80; max off-diag Z 6.89e-02
+(e1) planted synthetic  article_journal      diag |gamma| max 0.0511; off-diag gamma min 0.0490 (median of fit minima 0.6897); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted synthetic  child_article        diag |gamma| max 0.4331; off-diag gamma min 0.0891 (median of fit minima 0.7450); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted synthetic  parent_child         diag |gamma| max 0.0010; off-diag gamma min 0.3796 (median of fit minima 0.7829); fits with a cell < -0.001: 0/80; max off-diag Z 1.00e-07
+(e1) planted cells ('fitted', 'article_affiliation', 0.1): gamma planted min 0.4463 median 0.5321; other off-diag min 0.5605 median 0.6497
+(e1) planted cells ('fitted', 'article_affiliation', 0.3): gamma planted min 0.2914 median 0.3931; other off-diag min 0.5211 median 0.6320
+(e1) planted cells ('fitted', 'article_affiliation', 0.6): gamma planted min 0.2606 median 0.3340; other off-diag min 0.5377 median 0.6139
+(e1) planted cells ('fitted', 'article_article', 0.1): gamma planted min 0.3023 median 0.4743; other off-diag min 0.6435 median 0.7953
+(e1) planted cells ('fitted', 'article_article', 0.3): gamma planted min -0.0028 median 0.0299; other off-diag min 0.6586 median 0.7600
+(e1) planted cells ('fitted', 'article_article', 0.6): gamma planted min -0.0083 median -0.0005; other off-diag min 0.5125 median 0.6939
+(e1) planted cells ('fitted', 'article_journal', 0.1): gamma planted min 0.1840 median 0.3098; other off-diag min 0.2315 median 0.3613
+(e1) planted cells ('fitted', 'article_journal', 0.3): gamma planted min 0.1279 median 0.2296; other off-diag min 0.2412 median 0.3284
+(e1) planted cells ('fitted', 'article_journal', 0.6): gamma planted min 0.1161 median 0.1604; other off-diag min 0.2258 median 0.3170
+(e1) planted cells ('fitted', 'child_article', 0.1): gamma planted min 0.0145 median 0.1901; other off-diag min 0.1692 median 0.3773
+(e1) planted cells ('fitted', 'child_article', 0.3): gamma planted min -0.0104 median 0.0005; other off-diag min -0.0007 median 0.3231
+(e1) planted cells ('fitted', 'child_article', 0.6): gamma planted min -0.0130 median 0.0001; other off-diag min -0.0003 median 0.2314
+(e1) planted cells ('fitted', 'parent_child', 0.1): gamma planted min 0.3650 median 0.4401; other off-diag min 0.4185 median 0.4897
+(e1) planted cells ('fitted', 'parent_child', 0.3): gamma planted min 0.2701 median 0.3133; other off-diag min 0.3400 median 0.4624
+(e1) planted cells ('fitted', 'parent_child', 0.6): gamma planted min -0.0038 median 0.2434; other off-diag min 0.0000 median 0.4412
+(e1) planted cells ('synthetic', 'article_affiliation', 0.1): gamma planted min 0.6206 median 0.6541; other off-diag min 0.7629 median 0.8159
+(e1) planted cells ('synthetic', 'article_affiliation', 0.3): gamma planted min 0.4296 median 0.5024; other off-diag min 0.7433 median 0.7945
+(e1) planted cells ('synthetic', 'article_affiliation', 0.6): gamma planted min 0.3341 median 0.4209; other off-diag min 0.7229 median 0.7867
+(e1) planted cells ('synthetic', 'article_article', 0.1): gamma planted min 0.1836 median 0.4136; other off-diag min 0.6447 median 0.7636
+(e1) planted cells ('synthetic', 'article_article', 0.3): gamma planted min -0.0882 median 0.0000; other off-diag min 0.5748 median 0.7044
+(e1) planted cells ('synthetic', 'article_article', 0.6): gamma planted min -0.0251 median 0.0004; other off-diag min 0.4601 median 0.6726
+(e1) planted cells ('synthetic', 'article_journal', 0.1): gamma planted min 0.3797 median 0.4659; other off-diag min 0.6143 median 0.7420
+(e1) planted cells ('synthetic', 'article_journal', 0.3): gamma planted min 0.1359 median 0.2475; other off-diag min 0.6088 median 0.6988
+(e1) planted cells ('synthetic', 'article_journal', 0.6): gamma planted min 0.0490 median 0.1801; other off-diag min 0.5911 median 0.6814
+(e1) planted cells ('synthetic', 'child_article', 0.1): gamma planted min 0.1678 median 0.5648; other off-diag min 0.3288 median 0.7435
+(e1) planted cells ('synthetic', 'child_article', 0.3): gamma planted min -0.0010 median 0.4128; other off-diag min 0.0001 median 0.6148
+(e1) planted cells ('synthetic', 'child_article', 0.6): gamma planted min -0.0038 median 0.3150; other off-diag min 0.3588 median 0.6386
+(e1) planted cells ('synthetic', 'parent_child', 0.1): gamma planted min 0.4644 median 0.6344; other off-diag min 0.7453 median 0.7840
+(e1) planted cells ('synthetic', 'parent_child', 0.3): gamma planted min 0.4422 median 0.4750; other off-diag min 0.7110 median 0.7631
+(e1) planted cells ('synthetic', 'parent_child', 0.6): gamma planted min -0.0006 median 0.4122; other off-diag min 0.5962 median 0.7522
+(e2) approach 1 article_journal      match strength min 1.00000 median 1.00000
+(e2) approach 1 author_affiliation   match strength min 1.00000 median 1.00000
+(e2) approach 1 author_article       match strength min 1.00000 median 1.00000
+(e2) approach 1 child_article        match strength min 1.00000 median 1.00000
+(e2) approach 1 parent_child         match strength min 0.99999 median 0.99999
+(e2) approach 2 article_affiliation  match strength min 1.00000 median 1.00000
+(e2) approach 2 article_article      match strength min 1.00000 median 1.00000
+(e2) approach 2 article_journal      match strength min 1.00000 median 1.00000
+(e2) approach 2 child_article        match strength min 1.00000 median 1.00000
+(e2) approach 2 parent_child         match strength min 0.99999 median 0.99999

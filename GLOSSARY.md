@@ -350,6 +350,12 @@ that sense only; "link" alone always means a community link (term 3).*
    x̂_ij p_ik q_jl; D̃_r, R̃_r = each divided by its own total (RL-483 (b), `fit/stage2_crossing_ties.pair_matrices`). Under a
    diagonal core, reconstructed between-community tie weight comes only from mixed memberships of the two ends; with
    community links it can come from both. Between-community tie weight in the data does not by itself say which.
+   *(2026-12-06, external review, RL-510/512:)* this is a **membership-weighted pair attribution**, not an exact
+   decomposition of x̂_ij into core cells: a cell is attributed to (k, l) through p_ik q_jl even when the core has no
+   cell Z_kl, and the shares p, q come from the same fit (they are not independent of what they attribute). Both sums run
+   over the same cells (the loss cells Ω_r: observed rows × all columns, minus hidden cells and the article×article
+   diagonal; visible ties are the only non-zero data cells there). Sensitivity reading: row-normalised loadings
+   U_ic ÷ Σ_d U_id instead of p (RL-512).
 7. **Single-relation facet** — a facet that takes part in only one relation of the approach: parents (parent×child),
    organisations (article×affiliation in approach 2, author×affiliation in approach 1), journals (article×journal). Called
    "leaf facet" in RL-503. In its relation any core matrix can be moved into this facet's factor matrix without changing
@@ -359,9 +365,14 @@ that sense only; "link" alone always means a community link (term 3).*
    (planted worlds) or could have generated (real data) through mixed memberships instead of an off-diagonal core cell.
    Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
    other relations (term 10).
-9. **Pair rebuild ratio β_r{k, l}** — relation r, unordered community pair {k, l}, k ≠ l:
-   β_r{k, l} = (R̃_r[k, l] + R̃_r[l, k]) ÷ (D̃_r[k, l] + D̃_r[l, k]). 1 = the reconstruction puts as large a share of the
-   relation's tie weight on the pair as the data do; < 1 under-rebuilt; > 1 over-rebuilt. Read in the fit's aligned
+9. **Pair rebuild ratio β_r{k, l}** — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
+   (external review point 4, RL-512):* β_r{k, l} = (R_r[k, l] + R_r[l, k]) ÷ (D_r[k, l] + D_r[l, k]), the absolute
+   amounts of term 6. 1 = the reconstruction puts as much tie weight on the pair as the data; < 1 under-rebuilt; > 1
+   over-rebuilt. No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25 (relative Poisson
+   error of the denominator > 0.2). The RL-504 form with the shares D̃, R̃ ("β_share") equals β × T_X ÷ T_X̂ (T = the
+   relation's total data / reconstructed tie weight over Ω_r); at a stationary point of generalised KL with a
+   per-relation core T_X̂ = T_X, measured 0.987–1.007 on the real K-4 fits (RL-510), up to 1.058 in synthetic planted
+   worlds. Read in the fit's aligned
    numbering (within-fit alignment, decided 2026-11-17), so that {k, l} names the same communities in every relation of
    one fit. (β is unrelated to the planted link strength ρ.)
 10. **Seesaw reading** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive reading, not a
@@ -372,7 +383,10 @@ that sense only; "link" alone always means a community link (term 3).*
    {k, l} that its data do not have. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
    and above it in r′ (RL-503). Reference: the same reading in planted worlds without a planted community link. Not proof
    of a community link (other causes of under- and over-rebuilding: relation weighting, sparsity, regularisers); blind to
-   absorption into a single-relation facet (no other relation receives it).
+   absorption into a single-relation facet (no other relation receives it). *(2026-12-06, RL-510–512:)* a possible, not a
+   necessary, consequence of absorption (E14); at a stationary point every entity's relation-weighted residual tie total
+   across its relations is zero, so offsets between relations exist at entity level with or without community links — the
+   seesaw score reads whether they concentrate on one community pair beyond the no-link worlds.
 11. **Bridging entity vs community link** — an interpretive pair. A community link raises the cross-community share of
    all members of k (diffuse); bridging entities carry cross-community ties concentrated on themselves (entity-level).
    For single-relation facets the data separate the two only through how cross-community tie cells are spread over the
@@ -936,6 +950,10 @@ does the yardstick substantively means and how did we get it".)* Terms: terminol
 establish new terminology for entities which participate in a relation"); rewritten accordingly.* Terms: terminology
 section terms 1–14 (loading, membership share, k-entity: terms 13–14); notation: i, j, e, g, h entities; k, l, c
 communities; K = 4 in the trial.
+*Revised 2026-12-06 after the external review (repository-root file "triangulation on community link absorption";
+RL-510–512): the child gradient includes the λ_child term; two exact properties of a stationary point added; the split
+between the two factor matrices, "each loading stops short" and the seesaw are possible outcomes, not consequences; β uses
+absolute amounts (term 9); results of the checks are in RL-512, not here.*
 
 **Setting.** Approach 2. Relation r = child×article: row facet children, column facet articles, data matrix
 X^(child,article). Two communities k ≠ l. Suppose the data of r contain a community link from k to l: k-children have,
@@ -1002,15 +1020,44 @@ For an l-article j and c = k: child×article pushes U^(article)_jk up (ties from
 misses); article×journal, article×affiliation and article×article push it down (reconstructed tie weight on cells with
 k-journals, k-organisations, k-articles where the data have none). The step follows the weighted sum, so the loading
 settles where the pushes balance. The child word-similarity term reads children's membership shares with the column
-weights computed without gradient, so its gradient reaches only the children's factor matrix. Approach 1: articles take
-part in child×article, author×article, article×journal.
+weights computed without gradient, so its gradient reaches only the children's factor matrix — and there it is part of
+the balance: for a child loading the gradient is the w_r-weighted sum over parent×child and child×article **plus**
+λ_child times the gradient of the word-similarity term, which pulls the child's shares toward those of the children it is
+W-tied to and so can favour or oppose a rise of U^(child)_il (it favours it if those children are l-children). Approach 1:
+articles take part in child×article, author×article, article×journal.
 
-**The split and the seesaw.** At the balance point, (i) the absorption is split between the two factor matrices by what each
-costs in its facet's other relations (how many, their sizes, their weights w_r); (ii) each loading stops short of what r
-alone would need, because there its last increment costs more in the other relations than it saves in r. From (ii): in r
-the community pair {k, l} gets less reconstructed tie weight than the data put there, β_r{k, l} < 1. From the
-side-effects: in each other relation of an absorbing facet the pair gets reconstructed tie weight where the data have
-none, β_r′{k, l} > 1. One seesaw per other relation of each absorbing facet: low in r, high in each of those. The score
+**What a stationary point fixes exactly.** Two directions of change leave everything else as it is, so the loss must be
+flat along them at a stationary point (Adam with clamping ends near one; the clamp does not block these directions).
+(1) Multiply relation r's core matrix by a constant c: only relation r changes, and the derivative of its generalised KL
+loss at c = 1 is the reconstructed minus the data tie weight over its loss cells Ω_r, so
+
+$$\sum_{(i,j)\in\Omega_r}\hat x^{(r)}_{ij}=\sum_{(i,j)\in\Omega_r}x^{(r)}_{ij}$$
+
+(each relation's total is rebuilt). (2) Multiply entity i's row of its factor matrix by a constant: the derivative is
+the w_r-weighted sum of the entity's residual tie totals in its relations, and the λ_child term adds nothing because the
+entity's membership shares do not change when its row is rescaled. So, for every entity i of facet f,
+
+$$\sum_{r\ni f}w_r\Big(\sum_{j}\hat x^{(r)}_{ij}-\sum_{j}x^{(r)}_{ij}\Big)=0$$
+
+(sums over i's cells in Ω_r: its row, or its column where f is r's column facet, both for article×article). Generalised
+KL preserves row and column sums within one matrix in two-factor NMF (Ho & Van Dooren 2008); with shared factor
+matrices only these two weaker statements hold. Consequence: for an entity in two relations (children) a deficit in one
+relation is an excess in the other, in the ratio of the relation weights, at every stationary point and with or without
+a community link. Offsets between relations are therefore always present at the level of entities' tie totals; a
+community link absorbed into shared loadings can only show as such offsets concentrating on one community pair.
+
+**The split and the seesaw — what follows and what does not.** What follows from the model: moving a relation-specific
+pattern into a shared factor matrix changes the reconstruction of the facet's other relations. What does not follow (the
+earlier wording claimed it; corrected after the review): (i) that the absorption is split between the two factor matrices
+by what each costs in its facet's other relations — a plausible influence, but the split also depends on those relations'
+data, the cores, the other ends' loadings, the λ_child term and the optimisation path; (ii) that each loading stops short
+of what r alone would need. Only a narrow form of (ii) holds: with every other parameter held fixed, x̂ is linear in one
+loading and generalised KL is convex in x̂, so each relation's loss is convex in that loading, and if the other relations'
+loss rises with it at the value r alone would choose, the best value for the whole loss is lower. With all parameters free
+the cores and other loadings can offset or redistribute the side-effects. So the seesaw — the pair {k, l} under-rebuilt in
+r (β_r{k, l} < 1) and over-rebuilt in another relation of an absorbing facet (β_r′{k, l} > 1) — is a possible outcome, the
+pattern expected when (ii) holds and the side-effects are not offset, not a necessary one. The toy (below) and the planted
+worlds show that it occurs, not that it must (an article×article community link never left one toward child×article). The score
 min(1 − β_r, β_r′ − 1) is computed for every relation r′ that shares a facet with r, so it covers absorption in either factor matrix. A pair
 under-rebuilt in r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
 **Single-relation facet:** if one facet of r takes part in no other relation, absorption in its factor matrix has no side-effect, absorbing
@@ -1040,8 +1087,9 @@ smallest summed loss is what a fit restricted to diagonal cores would choose.
 | 0.20 (child×article's own best) | 1.00 | 1.64 | 0.00 | 0.00 | 0.77 | 0.77 |
 | core cell instead (Z^(r)_kl = 0.2, η = 0) | 1 | 1 | 0 | 0 | 0 | 0 |
 
-*Table E14.1. β = pair rebuild ratio of {k, l} (reconstructed share ÷ data share of the relation's tie weight on the
-pair, both attributed with the same membership shares); seesaw score = min(1 − β_child×article, β_parent×child − 1);
+*Table E14.1. β = pair rebuild ratio of {k, l} in the RL-504 share form (reconstructed share ÷ data share of the relation's
+tie weight on the pair, both attributed with the same membership shares; squared error does not rebuild each relation's
+total, so the toy keeps the share form); seesaw score = min(1 − β_child×article, β_parent×child − 1);
 losses = summed squared error over the relation's cells.* At η_child = 0.168 a k-child's reconstructed tie weight is
 0.163 to each l-parent (data 0) and 0.169 to each l-article (data 0.2). Parent×child's data have a between-community
 share (0.084) because the reading attributes every tie through the membership shares of its two entities: a k-child
@@ -1076,7 +1124,12 @@ worlds (5 per truth), and scores within one fit share β values, so the percenti
 RL-505); (3) the worlds are as realistic as the model (Poisson ties from the model's own form), and synthetic
 worlds give a different value; (4) over many real scores about 5 % exceed it by chance, so the count and the consistency
 of a flagged pair across seeds and hold-out groups matter more than any single exceedance; where possible compare with
-no-link worlds built from the same real fits (same communities, same numbering).
+no-link worlds built from the same real fits (same communities, same numbering). *(2026-12-06, review point 7:)* with 5
+worlds it is an **exploratory pooled no-link reference**, not a calibrated significance threshold; the bootstrap was over
+worlds (whole worlds resampled), which with 5 worlds still understates the uncertainty. Sharper versions need more worlds
+(RL-511 (g): 50 no-link worlds): a per-relation-pair 95th percentile, and a family-wise one — the 95th percentile over
+worlds of each world's largest score, which controls the chance of any false flag among a fit's 84 scores rather than per
+score.
 
 ## Measures on membership distributions — preferred uses
 
