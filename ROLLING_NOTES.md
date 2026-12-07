@@ -7,88 +7,126 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; absorption review (a)–(h) done, RL-513; next steps sorted, RL-514; terminology RL-515)
+## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; absorption review done, RL-513; proposal 3 (planted bridges) BUILT, RL-516, awaiting submission)
 
 * **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); agenda
   points (1)–(2) DONE (RL-504). **Triangulation parsimonious** (owner, 2026-12-07): only short math-claim chains;
-  no reviewer-model subscription (memory `feedback-triangulation-parsimony`).
-* **Absorption review finished** (RL-513): real K-4 cores diagonal in effect, not a start artefact; between-community
-  structure lives in mixed memberships; co-authorship: link ≈ overlap in the data; semantics: no hidden link detected;
-  communities 1 and 2 share more co-authorship than the model generates (weak). Brief v3 written; second round proposed
-  NOT to happen.
-* **Waiting for the owner (RL-514 proposals):** necessary next = proposal 3 (planted bridging entities; I bring a design
-  first, ≈ 100–200 small CSF fits), then proposal 2 (cross-relation support of an entity's mixedness, saved fits);
-  method-note wording (K-4 cores diagonal; read relations between communities through memberships); drop as curiosity:
-  K-6 read, misspecified worlds, separate content reading of 1 and 2, γ calibration vs misspecification, approach-1
-  attribution / planted check unless approach 1 is reported. Order: stage-3 analysis → proposal-3 design → proposal 2.
-* **Terminology (owner, RL-515):** community = latent dimension (GLOSSARY); no K recheck proposed (K-6 start check only if
-  K 6 is used); loss compares fits only for the same problem, else held-out scores.
-* **Other open items:** whether the RL-504 readings enter the method note; penalty question; stage-3 analysis (owner
-  submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss re-check at K 4.
+  no reviewer-model subscription (memory `feedback-triangulation-parsimony`). Community = latent dimension (RL-515).
+* **Proposal 3 (owner: "move towards proposal 3 Please prepare the csf code"):** BUILT and smoke-tested (RL-516), 100 fits,
+  stage `planted_bridges`, `bash fit/slurm/planted_bridges.sh`, owner submits. Arms, shares, fraction, thresholds and the
+  readings plan (R1, R2, R4 necessary; R3 = proposal 2 and R5 conditional) are my proposals, not decided.
+* **Next (mine):** code the readings (`fit/planted_bridges_readings.py`, R1/R2/R4) while the fits run; R2 can already run
+  on the existing planted_offdiag link worlds; then proposal 2 on saved fits if R1–R2 overlap.
+* **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
+  stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
+  re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs.
 
-## Latest output (2026-12-07, reply to "0. overall a great report ... 1. ... dimentions/latent interaction spaces ... 3. do we need to recheck anything for different K ...")
+## Latest output (2026-12-07, reply to "I think now we can move towards proposal 3 Please prepare the csf code")
 
-Thank you.
+Written for: you, to check the design and submit the fits.
 
-### 1. Communities as dimensions
+The proposal-3 fits are built and smoke-tested. Nothing has been submitted. To submit from a CSF3 login node:
 
-I agree. Set language is not what the model computes. At the level of the apparatus, community k is **latent dimension k**, shared by every facet. It is column k of every factor matrix, and row and column k of every core matrix.
+```
+bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_bridges.sh
+```
 
-No entity is inside or outside a dimension. Each entity has a non-negative loading on every dimension. A tie's reconstructed weight is a sum over pairs of dimensions:
+That is 100 fits in 13 array tasks of 8. Each fit takes about 5–10 minutes, so the total is about 10–15 CPU-hours.
 
-$$\hat x_{ij} = s_r \sum_{k}\sum_{l} U^{(a)}_{ik}\, Z^{(r)}_{kl}\, U^{(b)}_{jl}$$
+### What the test asks
 
-Here x̂_ij is the reconstructed weight of the tie between entity i of facet a and entity j of facet b in relation r. U^(a)_ik is entity i's loading on dimension k. Z^(r)_kl is the core cell that sets how strongly dimension k on a's side combines with dimension l on b's side. s_r is the relation's scale. "Latent interaction space" fits this well: each dimension is a channel through which ties are reconstructed.
+Take a fitted entity whose loadings are spread over two latent dimensions. Two causes can produce this:
 
-Worked example: an article whose shares are (0.6, 0.4, 0, 0). The model does not say "community 1 contains 0.6 of this article". It says the article's ties are reconstructed through dimensions 1 and 2, more through dimension 1.
+- **Genuine bridge.** Its ties really are reconstructed through both dimensions.
+- **Absorption.** The entity is nearly single-dimension, but its loadings took up tie weight that a community link (an off-diagonal core cell) would otherwise carry. RL-512/513 showed that this happens, and that for article×article the two are near-equivalent in loss.
 
-The last report's results, restated in this language:
+The test plants genuine bridges in model-generated worlds, where the truth is known. It then asks whether the fit can tell them apart from absorption.
 
-- **Diagonal cores.** At K 4 every core is diagonal in effect. So each tie is reconstructed only through dimensions on which both its ends load. Take a tie between an article that loads mainly on dimension 1 and one that loads mainly on dimension 2. The model rebuilds it only to the extent that one or both of them also load on the other's dimension. That is what "absorption into mixed memberships" means at the apparatus level.
-- **Pair {1, 2}.** Co-authorship ties between articles loading mainly on dimension 1 and articles loading mainly on dimension 2 are more numerous than this reconstruction gives.
-- **Theory kept apart.** Whether a dimension corresponds to an epistemic community is a question for the later theory–maths step.
+### How a bridge is planted
 
-I updated the GLOSSARY entry ("Community (latent dimension) k") and noted that "member", "k-entity" and "mixed membership" are shorthand for loadings and shares. I also saved this as a working rule.
+The worlds are built as in the community-link test: fitted truth, production start, production λ_child, K 4. Before ties are drawn, chosen entities of one facet get their loadings re-split. Entity i's weighted loading on dimension k is
 
-### 3a. Do other K values need a recheck for non-diagonal solutions?
+$$y_{ik} = U_{ik}\,c_k,\qquad c_k = \frac{w_k}{\lVert U_{\cdot k}\rVert},\qquad T_i = \sum_l y_{il}$$
 
-Not for what we report at K 4. Two values of K far apart give the same picture, in both approaches:
+Here U_ik is the raw loading and w_k is dimension k's column weight. It is the same quantity behind the weighted membership shares p_ik = y_ik / T_i. A chosen entity with main dimension a and partner dimension b gets
 
-- **K 4 (this test).**
-  - Starts with community links at 50 % ended diagonal.
-  - Random starts that kept links ended with a training data loss 25–35 higher. The seed-to-seed 95th percentile is about 3.
-  - The same random starts had lower held-out existence scores (by 4–5 seed SDs).
-- **K 13 (start test 2, RL-280).**
-  - Starts with links at 5, 10 and 20 % all ended diagonal, apart from a trace in article×journal at 20 %.
-  - A start with a random article×article core kept a link, but its training loss was higher (+1.2, SE 0.3) and its held-out value score lower (−0.006).
+$$y'_{ia} = (1-m)\,T_i,\qquad y'_{ib} = m\,T_i,\qquad y'_{ik} = 0 \ \text{otherwise.}$$
 
-A recheck becomes necessary only if K 6, the reserve, is ever used. Then a small version of this test at K 6 would do: random starts and 50 % starts, about 40 fits.
+The partner pairs are {0,1} and {2,3}, the same pairs that carry the planted community links. The total weighted loading T_i is unchanged; only its split moves.
 
-One limitation does not go away at any K. No start test can rule out a better non-diagonal solution that none of our starts reaches; the planted child×article worlds show such solutions can exist. More start tests would not remove that limitation. I therefore class further K rechecks as curiosity.
+Worked example: an article with shares (0.95, 0.03, 0.01, 0.01) and m = 0.25 becomes (0.75, 0.25, 0, 0).
 
-### 3b. Can loss compare model options at equal K?
+The test picks 10 % (at least 20) of the **unmixed** entities, meaning those with a main share ≥ 0.9 and at least 2 ties.
 
-Yes, but only when the two fits solve the same problem. That means the same data and hold-out split (hence the same loss cells), the same relation weights and loss form, the same regulariser and weight, and the same K. Then a lower training objective means a better solution of that problem. Differences must be judged against the seed-to-seed spread: a median of about 1 and a 95th percentile of about 3 on a loss of about 1,500. When an option changes the problem, use the held-out scores. These are existence and value, scored by a fixed rule on held-out cells, which is how K and the approaches are compared.
+**Table 1. Planted bridges in world 1.**
+- *Eligible:* unmixed entities with at least 2 ties.
+- *Chosen:* entities given bridge loadings.
+- *Median ties:* median tie count of the chosen entities, over all relations of the facet.
+- *Realised partner share:* share on the partner dimension after planting, as a range over the chosen entities, for m = 0.25 / 0.5.
 
-| Option compared (same K) | Same problem? | Compare by |
-|---|---|---|
-| Starts (production, 50 %, random), seeds | yes | training objective and held-out scores; seeds give the noise yardstick |
-| Diagonal vs full core | yes (the diagonal model is a special case) | training objective, then parsimony; held-out scores |
-| λ_child, relation weights (e.g. D1 journal weighting), damping | no: the objective itself changes | held-out scores |
-| Approach 1 vs 2 | no: different facets and relations | held-out scores on a common rule |
-| Different K | no: training loss always falls as K grows | held-out scores |
-| Different hold-out groups | no: different loss cells | compare only within a group (pairing) |
+| Facet | Eligible | Chosen | Median ties | Realised partner share |
+|---|---|---|---|---|
+| article | 1,581 | 158 | 35 | 0.250 / 0.499–0.501 |
+| child | 44,264 | 4,426 | 2 | 0.250 / 0.500 |
+| organisation | 478 | 48 | 2 | 0.250 / 0.500 |
+| journal | 61 | 20 | 3 | 0.250 / 0.500 |
 
-*Table 1. When training loss can compare two fits. "Same problem" means an identical objective on identical loss cells. "Training objective" is the data loss plus the λ_child term; the data loss alone and the held-out scores show which fit describes the data better.*
+**Table 2. Arms.** *m* is the planted partner share. World seed s takes its truth from stage-2 hold-out group (s − 1) mod 10.
 
-Two cautions follow from the table:
+| Arm | Bridges in | m | Community link | Worlds | Fits |
+|---|---|---|---|---|---|
+| A | article, child, organisation, journal | 0.25, 0.5 | none | 1–10 | 80 |
+| B | article | 0.25, 0.5 | article×article, ρ 0.3, same pairs | 1–10 | 20 |
 
-- **Which loss to compare.** With a regulariser, the full objective says which solution optimises better. The data loss and the held-out scores say which fit describes the data better.
-- **Parsimony.** At equal loss, fewer free parameters favour the simpler model. A diagonal core has K free cells per relation instead of K². At K 4 it also matches the full-core fits on held-out existence (−0.001, within noise), so it is preferred on both counts.
+The earlier planted worlds supply the references, with no new fits:
+- Their no-link worlds 1–10 have the same truths without bridges, so the same entities appear there unmixed.
+- Their link worlds show whether a link makes unmixed entities look mixed.
 
-Recorded as RL-515, pushed.
+### Checks done
+
+- Worlds without bridges are byte-identical to before the change. I hashed three world specs before and after.
+- I ran a smoke test of 3 jobs at 40 epochs (child bridges, journal bridges, arm B):
+  - Every output file was written.
+  - Arm B's truth has an off-diagonal cell only in article×article (0.18 of the largest diagonal cell).
+  - Peak memory was 2.2 GB.
+- The 100 job ids are distinct, and none is shared with an earlier job list.
+- Planted fits now also save the true loadings (`truth_U.npz`), so the unmixed control entities can be read too.
+
+### Readings, to be coded while the fits run
+
+Necessary:
+
+- **R1, sensitivity.** Each bridge's fitted partner share is compared with two references:
+  - the same entity in the no-bridge world of the same seed (effect: median paired difference);
+  - the unchosen unmixed entities of the same world (effect: AUC, the chance that a random bridge has a higher fitted partner share than a random unmixed entity).
+
+  Read by tie-count band. Yardstick: spread over the 10 worlds.
+- **R2, false mixing.** In the existing link worlds, compare unmixed entities' fitted partner share with the no-link world of the same seed. Effect: the median shift, and the share of unmixed entities reaching a fitted partner share of 0.25. Yardstick: spread over the no-link worlds.
+- **R4, both present (arm B).** Two comparisons:
+  - bridge-vs-unmixed AUC with the link present, against arm A;
+  - the link's outcome (kept in core, absorbed, community lost), against ρ 0.3 worlds without bridges.
+
+R1 and R2 together answer the question. For a facet and a level of fitted mixing, they show how often it comes from a bridge and how often from absorption.
+
+Only if R1 and R2 overlap:
+
+- **R3 (proposal 2).** For articles and children: does the mixing show across the entity's relations (bridge), or mainly in one relation (absorption)?
+- **R5.** For organisations and journals: are the articles tied to a mixed entity themselves split over the two dimensions?
+
+### My proposals, for you to confirm or change
+
+1. Partner shares 0.25 and 0.5.
+2. 10 % of eligible entities (at least 20), with main share ≥ 0.9 and at least 2 ties.
+3. Ten worlds per cell.
+4. Arm B at ρ 0.3 only. That is where an article×article link was mostly absorbed (kept share 0.15 ± 0.09, RL-503).
+5. Child bridges fitted with the production λ_child.
+   - The child term pulls together children with similar words. The planted bridges ignore word similarity, so the term works against them.
+   - This matches how real data are fitted. But with a median of 2 ties, expect low detection for children.
+6. The name "planted bridges", to keep it apart from RL-488's "bridging arm" (λ_child = 0).
+
+Recorded as RL-516 (design doc, RUN_LOG, M1_PROGRESS, ROLLING_NOTES) and pushed.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

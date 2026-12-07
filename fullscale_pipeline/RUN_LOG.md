@@ -6995,3 +6995,19 @@ GLOSSARY: "Community" entry rewritten as "Community (latent dimension) k" plus a
 RL-513); small K-6 check only if K 6 is used. Loss compares fits only with an identical objective on identical loss
 cells (starts, seeds, diagonal vs full core); options that change the objective, the facets, K or the hold-out group are
 compared by held-out scores.
+
+### RL-516 — 2026-12-07 — Proposal 3 (planted bridges) built and smoke-tested, not submitted
+Owner: "I think now we can move towards proposal 3 Please prepare the csf code". Built: `fit/planted_offdiag.py`
+(`PARTNER`, `plant_bridges`, spec key `bridges` in `make_world`; worlds without it byte-identical, 3 world hashes
+checked), `fit/run_fit.py` (saves `truth_U.npz` for bridge worlds), `fit/planted_bridges_jobs.py`,
+`fit/slurm/jobs_planted_bridges.jsonl`, `fit/slurm/planted_bridges.sh`. Bridge: chosen entity's weighted loading
+T_i = Σ_k U_ik w_k/‖U_·k‖ re-split (1 − m) on its main dimension, m on its partner ({0,1}, {2,3}), 0 elsewhere; chosen
+10 % (≥ 20) of entities with main share ≥ 0.9 and ≥ 2 ties. World 1: articles 158 / 1,581 eligible (median 35 ties),
+children 4,426 / 44,264 (2), organisations 48 / 478 (2), journals 20 / 61 (3); realised partner share = m ± 0.001.
+Arms (stage `planted_bridges`, fitted truth, production start, density × 1, production λ_child, K 4): A facet × m
+0.25 / 0.5 × worlds 1–10 (80); B article bridges + article×article link ρ 0.3, × m × worlds 1–10 (20). 100 fits,
+13 tasks × 8, ≈ 10–15 CPU-hours. Smoke test (3 jobs, 40 epochs, scratch): all files written; arm-B truth off-diagonal
+only in article×article (0.18 of max diagonal); 2.2 GB peak. Readings plan R1 (sensitivity), R2 (false mixing in link
+worlds), R4 (both present) necessary; R3 (= proposal 2) and R5 (organisations / journals) only if R1–R2 overlap.
+Design doc entry 2026-12-07 (RL-516). Design choices proposed, not decided. Owner submits:
+`bash fit/slurm/planted_bridges.sh`.

@@ -9,6 +9,7 @@
 #                    held-out per relation and combined, training AUC by band (child×article both sides), loading
 #                    distributions, floor diagnostics
 #   entity.npz       per facet: reproduced share, degree-only reproduced share, tie counts (for placed entities)
+#   world.json, truth_Z.npz (planted worlds), truth_U.npz (planted worlds with bridges, RL-516)
 # Usage: python -m fit.run_fit --jobs JOBS.jsonl --out ROOT [--task T --per-task P] [--only i,j,...]
 import argparse, hashlib, json, os, socket, subprocess, sys, time
 import numpy as np
@@ -91,6 +92,8 @@ def run_one(job, out_root):
         rds, Ut_w, Zt_w, world = make_world(job["world"], build)
         json.dump(world, open(os.path.join(d, "world.json"), "w"), indent=1)
         np.savez_compressed(os.path.join(d, "truth_Z.npz"), **{r: z for r, z in Zt_w.items()})
+        if job["world"].get("bridges"):  # planted bridges (RL-516): true loadings, so pure controls can be read too
+            np.savez_compressed(os.path.join(d, "truth_U.npz"), **{f: u for f, u in Ut_w.items()})
     else:
       rds = D.fit_data(build, job["approach"], group=job["group"], journal_multiplier=arm.get("journal_multiplier", 1.0),
                        semantic_split=arm.get("semantic_split"), drop=tuple(arm.get("drop", ())), use_journal=arm.get("use_journal", True),

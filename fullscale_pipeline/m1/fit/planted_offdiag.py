@@ -27,6 +27,9 @@
 #   masks: the trial's missing rows; one hold-out group drawn by the trial's rules (data._draw_tie_groups; empty cells as
 #      data._draw_empty_groups, group 0 only); Frobenius normalisation of visible values; the production relation weights.
 # Truth on the data's normalised scale: Z_true = Z_planted x s / fro (as fit/worlds.code_check_world).
+# Planted mixed entities (proposal 3, RL-516; world spec key "bridges", absent = unchanged worlds): before the links are
+#   planted and the ties drawn, a share of one facet's nearly single-dimension entities get loadings split between their
+#   main dimension and its partner (PARTNER); see plant_bridges. Chosen entities are listed in world.json ("bridges").
 import json, math, os
 import numpy as np
 
@@ -82,6 +85,41 @@ def synthetic_truth(world_seed, rds, K=4):
         U[f] = M * theta[:, None]
     Z = {rd.name: np.eye(K) for rd in rds}
     return U, Z
+
+
+PARTNER = {0: 1, 1: 0, 2: 3, 3: 2}                      # planted dimension pairs (PAIRS): a bridge's second dimension
+
+
+def plant_bridges(U, Z, relations, facet, share, fraction, min_main, min_degree, min_count, degree, rng):
+    """Planted mixed entities ("bridges", proposal 3; RL-516). Among the facet's entities whose truth share on their
+    largest dimension is >= min_main and whose trial tie count (all relations, visible + hidden) is >= min_degree, a
+    random `fraction` (at least min_count, at most all) is chosen; each chosen entity's loadings are rewritten so that its
+    membership share (weighted loadings, GLOSSARY "Column weights", computed on the truth) is 1 - share on its main
+    dimension k and `share` on the partner dimension PARTNER[k], and 0 elsewhere, with its weighted row total unchanged.
+    Returns (U with the facet replaced, info: entities, main, partner, shares on main / partner after the change)."""
+    from . import measures as M
+    Un, Zs = M.normalised(U, Z, relations)
+    w = M.column_weights(Un, Zs, relations, facet)
+    c = w / np.maximum(np.linalg.norm(U[facet], axis=0), 1e-300)   # weighted row y = U * c, share p = y / sum(y)
+    y = U[facet] * c[None, :]
+    P = y / np.maximum(y.sum(1, keepdims=True), 1e-300)
+    elig = np.nonzero((P.max(1) >= min_main) & (degree >= min_degree))[0]
+    n = min(len(elig), max(int(min_count), int(round(fraction * len(elig)))))
+    pick = np.sort(rng.choice(elig, n, replace=False))
+    main = P[pick].argmax(1); partner = np.array([PARTNER[int(k)] for k in main], dtype=np.int64)
+    T = y[pick].sum(1)
+    ynew = np.zeros((n, U[facet].shape[1]))
+    ynew[np.arange(n), main] = (1 - share) * T; ynew[np.arange(n), partner] = share * T
+    Uf = U[facet].copy(); Uf[pick] = ynew / c[None, :]
+    U = dict(U); U[facet] = Uf
+    Un2, Zs2 = M.normalised(U, Z, relations)                 # shares after the change (column norms / weights move a little)
+    w2 = M.column_weights(Un2, Zs2, relations, facet)
+    y2 = Un2[facet] * w2[None, :]; P2 = y2 / np.maximum(y2.sum(1, keepdims=True), 1e-300)
+    info = {"facet": facet, "share": share, "fraction": fraction, "min_main": min_main, "min_degree": min_degree,
+            "eligible": int(len(elig)), "entities": pick.tolist(), "main": main.tolist(), "partner": partner.tolist(),
+            "share_main_after": P2[pick, main].tolist(), "share_partner_after": P2[pick, partner].tolist(),
+            "degree": degree[pick].tolist()}
+    return U, info
 
 
 def plant_links(U, Z, rel, rho, row_f, col_f, pairs=PAIRS):
@@ -195,6 +233,18 @@ def make_world(spec, build=None):
         U, Z = synthetic_truth(ws, trial, K); src = None
     rng = np.random.default_rng(20_000 + ws)
     rds, Zt, info = [], {}, {"truth_source": src, "relations": {}}
+    if spec.get("bridges"):                              # planted mixed entities (proposal 3, RL-516); absent: unchanged
+        bs = spec["bridges"]
+        rel = {td.name: (td.row_facet, td.col_facet) for td in trial}
+        f = bs["facet"]; deg = 0
+        for td in trial:
+            for fac, idx, n in ((td.row_facet, np.concatenate([td.tie_row, td.hid_tie_row]), td.shape[0]),
+                                (td.col_facet, np.concatenate([td.tie_col, td.hid_tie_col]), td.shape[1])):
+                if fac == f:
+                    deg = deg + np.bincount(idx, minlength=n)
+        U, info["bridges"] = plant_bridges(U, Z, rel, f, float(bs["share"]), float(bs.get("fraction", 0.1)),
+                                           float(bs.get("min_main", 0.9)), int(bs.get("min_degree", 2)),
+                                           int(bs.get("min_count", 20)), deg, np.random.default_rng(30_000 + ws))
     for td in trial:
         name, a, b = td.name, td.row_facet, td.col_facet
         z = Z[name].copy(); planted = 0.0

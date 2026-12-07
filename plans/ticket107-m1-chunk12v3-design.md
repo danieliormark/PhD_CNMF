@@ -3475,3 +3475,36 @@ random-start links come with higher training loss and lower held-out scores); a 
 K 6 is used; unreachable better solutions cannot be excluded by start tests at any K. Training loss compares fits only
 for the same problem (same loss cells, relation weights, loss form, regulariser, K), judged against the seed spread;
 otherwise held-out scores; at equal loss the diagonal core (K vs K² cells) is preferred.]*
+
+*[2026-12-07, **proposal 3 built: planted mixed entities ("planted bridges")** (owner: "I think now we can move towards
+proposal 3 Please prepare the csf code"; RL-516). **Question:** an entity whose loadings are spread over two latent
+dimensions — is it a genuine bridge, or a nearly single-dimension entity that took up tie weight a community link
+(off-diagonal core cell) would otherwise carry (RL-512/513: near-equivalent in loss for article×article)?
+**Worlds** (`fit/planted_offdiag.make_world`, new spec key `bridges`; absent = worlds unchanged, three world hashes
+identical before / after): as the planted community-link worlds (fitted truth, production start, density × 1,
+production λ_child, K 4), plus, before ties are drawn, split loadings for chosen entities of one facet. With column
+weights w_k (`measures.column_weights`) and weighted loadings
+$$y_{ik} = U_{ik}\,c_k,\qquad c_k = w_k / \lVert U_{\cdot k}\rVert,\qquad T_i = \textstyle\sum_l y_{il},$$
+a chosen entity with main dimension a and partner b (pairs {0,1}, {2,3}, as the planted links) gets
+$$y'_{ia} = (1-m)\,T_i,\qquad y'_{ib} = m\,T_i,\qquad y'_{ik} = 0\ \text{otherwise}$$
+(total weighted loading unchanged; realised partner share m ± 0.001 after column weights are recomputed). Chosen: 10 %
+(at least 20) of the entities with main share ≥ 0.9 and ≥ 2 ties (all relations, training + held out). World 1:
+articles 158 of 1,581 eligible (median 35 ties), children 4,426 of 44,264 (median 2), organisations 48 of 478 (2),
+journals 20 of 61 (3). **Arms** (stage `planted_bridges`, 100 fits): A — bridges alone, facet article / child /
+organisation / journal × m 0.25 / 0.5 × worlds 1–10 (80); B — article bridges × m 0.25 / 0.5 plus an article×article
+link at ρ 0.3 on the same pairs (where such a link was mostly absorbed: kept share 0.15 ± 0.09, RL-503), worlds 1–10
+(20). References without new fits: stage `planted_offdiag` no-link worlds 1–10 (same truths, same entities pure) and
+link worlds per carrier. Child bridges ignore word similarity, so λ_child works against them (production setting).
+**Readings plan** (proposed, to be coded while the fits run; dimensions matched by `worlds.matched_cosines`):
+necessary — R1 sensitivity: bridges' fitted partner share vs the same entities in the no-bridge world (paired median
+difference) and vs the pure entities not chosen (AUC), by tie-count band, yardstick = spread over the 10 worlds;
+R2 false mixing: pure entities' fitted partner share in the link worlds vs the no-link world of the same seed (median
+shift; share ≥ 0.25), yardstick = no-link world spread; R4 arm B: bridge-vs-pure AUC with the link present vs arm A, and
+the link's outcome class vs article×article ρ 0.3 worlds without bridges. Conditional on R1–R2 overlapping — R3
+(= proposal 2) cross-relation support of mixedness for articles and children; R5 for organisations and journals,
+whether the articles tied to a mixed entity are themselves split over the two dimensions. **Built:**
+`fit/planted_bridges_jobs.py` → `fit/slurm/jobs_planted_bridges.jsonl` (100 distinct job ids, no overlap with any
+earlier list), `fit/slurm/planted_bridges.sh` (13 tasks × 8), `fit/run_fit.py` also saves `truth_U.npz` for bridge
+worlds; smoke test 3 jobs at 40 epochs (child, journal, arm B) wrote every file, arm-B truth off-diagonal only in
+article×article (0.18 of the largest diagonal cell), 2.2 GB peak. Cost ≈ 10–15 CPU-hours. Not submitted. Arms, shares,
+fraction, thresholds and readings are proposals, not decisions.]*
