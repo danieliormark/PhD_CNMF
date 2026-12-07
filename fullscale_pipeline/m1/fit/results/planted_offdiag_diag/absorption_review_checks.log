@@ -1,0 +1,14 @@
+(b) planted fitted     article       |E|/S median 0.0005, q90 0.0029 (medians over fits) | per-relation |res|/x median: child_article 0.102, article_affiliation 0.321, article_article 0.392, article_journal 0.531
+(b) planted fitted     child         |E|/S median 0.0021, q90 0.0141 (medians over fits) | per-relation |res|/x median: parent_child 0.291, child_article 0.311
+(b) planted fitted     journal       |E|/S median 0.0006, q90 0.0079 (medians over fits) | per-relation |res|/x median: article_journal 0.001
+(b) planted fitted     organisation  |E|/S median 0.0005, q90 0.0035 (medians over fits) | per-relation |res|/x median: article_affiliation 0.000
+(b) planted fitted     parent        |E|/S median 0.0009, q90 0.0050 (medians over fits) | per-relation |res|/x median: parent_child 0.001
+(e1) planted fitted     article_affiliation  diag |gamma| max 0.0058; off-diag gamma min 0.3686 (median of fit minima 0.5842); fits with a cell < -0.001: 0/25; max off-diag Z 1.00e-07
+(e1) planted fitted     article_article      diag |gamma| max 0.0354; off-diag gamma min -0.4513 (median of fit minima 0.5944); fits with a cell < -0.001: 8/25; max off-diag Z 1.00e-07
+(e1) planted fitted     article_journal      diag |gamma| max 0.0109; off-diag gamma min 0.2240 (median of fit minima 0.3008); fits with a cell < -0.001: 0/25; max off-diag Z 1.00e-07
+(e1) planted fitted     child_article        diag |gamma| max 0.0061; off-diag gamma min -0.3205 (median of fit minima 0.1744); fits with a cell < -0.001: 10/25; max off-diag Z 1.00e-07
+(e1) planted fitted     parent_child         diag |gamma| max 0.0024; off-diag gamma min 0.2846 (median of fit minima 0.4317); fits with a cell < -0.001: 0/25; max off-diag Z 1.00e-07
+(e1) planted cells ('fitted', 'article_article', 0.3): gamma planted min -0.0114 median 0.0212; other off-diag min 0.6544 median 0.7553
+(e1) planted cells ('fitted', 'article_article', 0.6): gamma planted min -0.4513 median -0.3214; other off-diag min 0.6022 median 0.7387
+(e1) planted cells ('fitted', 'child_article', 0.3): gamma planted min -0.3205 median -0.0004; other off-diag min -0.0294 median 0.3232
+(e1) planted cells ('fitted', 'child_article', 0.6): gamma planted min -0.2844 median -0.0027; other off-diag min -0.0607 median 0.2252

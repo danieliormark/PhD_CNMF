@@ -1,8 +1,8 @@
-# Where does a between-community tie pattern go when the core stays diagonal? Absorption into shared memberships at either end of a relation, and the "seesaw" diagnostic — summary for an independent check (version 2)
+# Where does a between-community tie pattern go when the core stays diagonal? Absorption into shared memberships at either end of a relation, and the "seesaw" diagnostic — summary for an independent check (version 3)
 
-Status: interpretation and descriptive diagnostic under discussion, not adopted. Version 2 (2026-12-06), revised after
-an independent review of version 1; checks that need new fits (more simulated worlds, refits from strongly non-diagonal
-starts, cores held diagonal) are running and will be added. Written so that a reviewer (human or language model) can
+Status: interpretation and descriptive diagnostic under discussion, not adopted. Version 3 (2026-12-07): version 2
+(2026-12-06, revised after an independent review of version 1) plus the results of the checks that needed new fits
+(50 no-link worlds, 20 worlds per planted cell, refits from strongly non-diagonal starts, cores held diagonal). Written so that a reviewer (human or language model) can
 check the argument without access to the project. Please check the reasoning, not only the arithmetic.
 
 ## 0. What changed from version 1
@@ -23,6 +23,16 @@ check the argument without access to the project. Please check the reasoning, no
 8. Correction: the drop of detection at the strongest planted link (ρ 0.6) in child×article comes from planted
    communities lost by the fit, not from the community link kept in the core (that explanation holds for article×article
    only).
+
+**Changes in version 3.**
+1. §6 "Optimisation checks" is new: refits of the real data from random starts, from starts with off-diagonal cells at
+   50 %, and with every core held diagonal; planted worlds with cores held diagonal.
+2. References and planted rates now come from 50 no-link worlds and 20 worlds per planted cell (Table 4 replaces version 2's Table 2; new Tables 2, 3 and 5).
+3. **Revision:** version 2 said the real article×article → article×organisation signal on one community pair was
+   matched by no-link worlds. With 50 worlds it is not (§6, real fits); that statement came from 5 worlds.
+4. Amendment of change 8 above: over 20 worlds the ρ-0.6 child×article drop comes from both the link kept in the core
+   (10 worlds) and lost communities (7 worlds); the 5 worlds of version 2 had all lost a community.
+5. γ is now read against 50 no-link worlds and against weak-link worlds; caveats and questions updated.
 
 ## 1. Setting
 
@@ -193,77 +203,143 @@ community link k → l would feed, weighted by a_ik b_jl). Real fits: every off-
 fit (smallest 0.08, child×article); diagonal |γ| ≤ 0.06. So the diagonal solutions are local optima in which every
 community link would raise the loss. Planted worlds: where a link is partly kept in the core, γ ≈ 0 at its cells; where
 it is absorbed, γ at the planted cells is positive but lower than at the other off-diagonal cells (e.g. child×article
-ρ 0.1: median 0.19 vs 0.38; article×organisation ρ 0.3: 0.39 vs 0.63) — including relations with a single-relation facet,
-where the seesaw cannot show. Real fits' smallest γ is lower than in the 5 no-link worlds in four of five relations
-(e.g. child×article median 0.16 vs 0.20–0.26), which fits weak community links or real data being more heterogeneous
-than model-generated worlds; not separable yet.
+ρ 0.1: median 0.21 vs 0.38; article×organisation ρ 0.3: 0.39 vs 0.63; 20 worlds) — including relations with a single-relation facet,
+where the seesaw cannot show. Real fits' smallest γ against 50 no-link worlds (Table 5):
+lower than in every world in article×organisation, article×article and article×journal, lower than in 49 of 50 in
+child×article, at the no-link level in parent×child. This fits weak community links or real data being more
+heterogeneous than model-generated worlds; the two are not separable with worlds drawn from the model itself.
 
 **Starts.** The production start has off-diagonal core cells at 10 % of the diagonal; in an earlier start test (real
 data, K = 13) starts at 5, 10 and 20 % all ended diagonal, while fully random starts kept some off-diagonal weight at a
 higher training loss. In planted worlds, fits started at the planted truth (link in the core) keep more of a strong
-child×article link (recovery 0.79 vs 0.42 at ρ 0.6) at a lower training loss (about 13 lower on ≈ 1,600, beyond the
-difference without a link), so a better full-core solution exists there that the production start does not reach.
+child×article link (recovery 0.79 vs 0.42 at ρ 0.6) at a lower training loss, so a better full-core solution exists
+there that the production start does not reach (Table 3).
+
+**Optimisation checks (new in version 3).** Real data, K = 4, both variants; each check fit is paired with the
+production fit of the same data split and seed. Reference for "a different start alone": production fits of the same
+split with different seeds (5 seeds, 100 pairs per variant).
+
+| Fits (per variant: 1st / 2nd) | Δ training data loss vs paired production, mean (SE) | Lower than production | Δ held-out existence score | Membership agreement with paired production (min matched cosine, median) | Off-diagonal share at the end |
+|---|---|---|---|---|---|
+| Production, other seed (reference) | \|Δ\| median 1.0, 95th pct 3.1 / 2.6 | — | SD 0.003 | 0.89 | 0.0000 |
+| Every core held diagonal (10 / 10) | +0.39 (0.14) / +0.40 (0.17) | 2/10, 2/10 | −0.001 | 0.98 | 0 by construction |
+| Off-diagonal cells start at 50 % (20 / 20) | +2.02 (0.21) / +0.66 (0.15) | 0/20, 2/20 | ±0.0003 | 0.97 | 0.0000 |
+| Random start (20 / 20) | +25.3 (2.8) / +35.4 (2.1) | 0/20, 0/20 | −0.013 / −0.015 (SE 0.001) | 0.45 / 0.40 | parent×child 0.16 / 0.28, child×article 0.11 / 0.16, others ≤ 0.09 |
+
+*Table 2. Real data, K = 4; mean training data loss of production fits 1,631 / 1,510. Δ = check fit − paired production
+fit. Membership agreement: Hungarian-matched cosine between the two fits' weighted membership columns stacked over all
+facets, smallest of the 4 matched pairs, median over fits. Off-diagonal share: share of the reconstructed tie weight in
+off-diagonal core parts, median over fits.*
+
+So at K = 4 the diagonal cores are not an artefact of the start: links seeded at 50 % close again; fits held diagonal
+reach the production loss and memberships; random starts keep some links open but end at a loss about ten times the
+seed-to-seed 95th percentile above production, with lower held-out scores and different memberships. Their remaining
+off-diagonal gradients are near zero (≥ −0.03) and their large diagonal gradients sit on diagonal cells at the
+positivity floor (closed within-community blocks), so they are other stationary regions, not unfinished runs. Every
+off-diagonal γ in the diagonal-held real fits is positive (smallest 0.13).
+
+| Planted world | Δ loss, cores held diagonal − production | Δ loss, truth start − production | Production core recovery | Smallest matched cosine: diagonal / production / truth start |
+|---|---|---|---|---|
+| No link | −0.2 | −2.1 | — | 0.72–0.76 / 0.72–0.76 / 0.71–0.76 |
+| article×article, ρ 0.3 | −0.3 | −2.3 | 0.00–0.43 | same as no link |
+| article×article, ρ 0.6 | +0.7 (all 5 > 0) | −2.2 | 0.86–0.99 | same as no link |
+| child×article, ρ 0.3 | +0.2 | −5.8 (one world −19.6) | 0.36–0.45 | one world 0.14 / 0.13 / 0.75 |
+| child×article, ρ 0.6 | +2.7 (+1.2..+4.7) | −15.4 (−10..−22) | 0.34–0.48 (truth start 0.77–0.81) | 0.18–0.52 / 0.18–0.59 / 0.70–0.73 |
+
+*Table 3. Planted worlds (truth = memberships of a real fit), worlds 1–5, mean over worlds of the training data loss
+difference (loss ≈ 1,500); "truth start" = fit started at the planted truth. The no-link row is the reference: the
+truth start is about 2 lower everywhere, so only the excess beyond −2.1 is specific to the link.*
+
+Two things follow. In article×article the loss barely tells a community link from mixed memberships: removing a link
+that the production fit keeps almost entirely in the core costs 0.7 on ≈ 1,500. In child×article a fit that keeps the
+link is about 13 lower beyond the reference, so there the production start misses a clearly better full-core solution;
+the real-data starts above are not truth-like, so such a solution cannot be excluded for real data. γ in the planted
+fits held diagonal is strongly negative at the planted cells of a strong link (article×article ρ 0.6: median −0.32) but
+not of a ρ-0.3 one (+0.02): a positive γ everywhere in the real diagonal fits excludes a suppressed strong link, not a
+weak one.
 
 **Planted worlds (truth = memberships of a real fit with diagonal cores; one relation gets a community link on pairs
-{1,2} and {3,4}, strength ρ = expected tie weight of block (k, l) ÷ √(block (k, k) × block (l, l)); 5 worlds per cell).**
-No-link reference, pooled 95th percentile 0.036 (bootstrap over worlds, 90 % range 0.034–0.038; 414 scores); family-wise
-value from 5 worlds 0.100 (too few worlds to use).
+{1,2} and {3,4}, strength ρ = expected tie weight of block (k, l) ÷ √(block (k, k) × block (l, l)); 20 worlds per cell).**
+No-link reference from 50 worlds: pooled 95th percentile 0.032 (bootstrap over worlds, 90 % range 0.031–0.034; 4,140
+scores); family-wise value (95th percentile over worlds of each world's largest score) 0.083; per relation pair 0.005 to
+0.054.
 
-| Carrier → relation read | Planted pairs above, ρ 0.1 / 0.3 / 0.6 (Wilson 95 %) | Other pairs above | Absorbed, communities kept | Community lost | Kept in core |
-|---|---|---|---|---|---|
-| child×article → parent×child | 10/10 (0.72–1.00) / 9/10 (0.60–0.98) / 2/10 (0.06–0.51) | 0/20 / 1/20 / 6/20 | 10/10 / 8/8 / 1/2 | — / 1/2 / 1/8 | — |
-| child×article → article×article | 8/10 (0.49–0.94) / 9/10 (0.60–0.98) / 4/10 (0.17–0.69) | 3/19 / 2/19 / 7/20 | 8/10 / 8/8 / 1/2 | — / 1/2 / 3/8 | — |
-| child×article → article×organisation | 5/10 / 8/10 / 3/10 | 0/20 / 0/20 / 4/20 | 5/10 / 7/8 / 0/2 | — / 1/2 / 3/8 | — |
-| child×article → article×journal | 5/10 / 3/10 / 1/10 | 0/20 / 0/20 / 1/20 | 5/10 / 3/8 / 0/2 | — / 0/2 / 1/8 | — |
-| article×article → article×organisation | 8/10 (0.49–0.94) / 10/10 (0.72–1.00) / 0/10 (0.00–0.28) | 3/19 / 4/20 / 3/20 | 8/10 / 10/10 / — | — | — / — / 0/10 |
-| article×article → article×journal | 4/10 / 5/10 / 2/10 | 0/19 / 0/20 / 0/20 | 4/10 / 5/10 / — | — | — / — / 2/10 |
-| article×article → child×article | 0/10 / 0/10 / 0/10 | 0 | 0/10 / 0/10 / — | — | — / — / 0/10 |
-| parent×child → child×article | 0/10 / 2/10 / 8/10 (0.49–0.94) | 0/20 | 0/10 / 2/8 / 8/8 | — / 0/2 / 0/2 | — |
-| article×organisation, article×journal → any | 0–3/10 | 0–1/20 | — | — | — |
+| Carrier → relation read | Planted pairs above, ρ 0.1 / 0.3 / 0.6 (of 40; Wilson 95 %) | Other pairs above (of ≈ 80) | Worlds by outcome, ρ 0.1 / 0.3 / 0.6 (absorbed, communities kept · community lost · kept in core) |
+|---|---|---|---|
+| child×article → parent×child | 40 (0.91–1.00) / 39 (0.87–1.00) / 18 (0.31–0.60) | 7 / 11 / 13 | 20·0·0 / 19·1·0 / 3·7·10 |
+| child×article → article×article | 37 (0.80–0.97) / 39 (0.87–1.00) / 21 (0.37–0.67) | 16 / 14 / 16 | as above |
+| child×article → article×organisation | 23 (0.42–0.71) / 35 (0.74–0.95) / 14 (0.22–0.50) | 1 / 2 / 9 | as above |
+| child×article → article×journal | 11 / 6 / 8 | 0 / 1 / 3 | as above |
+| article×article → article×organisation | 31 (0.62–0.88) / 37 (0.80–0.97) / 14 (0.22–0.50) | 9 / 14 / 11 | 20·0·0 / 16·0·4 / 0·0·20 |
+| article×article → article×journal | 11 / 11 / 7 | 2 / 2 / 3 | as above |
+| article×article → child×article | 0 / 0 / 0 | 0 | as above |
+| parent×child → child×article | 0 / 24 (0.45–0.74) / 36 (0.77–0.96) | 0 / 0 / 0 | 20·0·0 / 19·1·0 / 18·2·0 |
+| article×organisation → any | 0 / 0 / 0 | 0 | 20·0·0 throughout |
+| article×journal → any | 0–11 / 0–3 / 0–1 | 0–4 | 20·0·0 throughout |
 
-*Table 2. Truth = memberships of a real fit. Seesaw scores above the no-link pooled 95th percentile: planted pairs (10 =
-5 worlds × 2 pairs) and the 4 other pairs (≈ 20; a few pairs fall below the minimum attributed tie count); Wilson
-intervals treat scores as independent (bootstrap-over-worlds intervals are wider). Split of the planted-pair scores by
-what happened in the fit: "kept in core" = fitted off-diagonal share of the carrier ≥ half the planted share; else
-"community lost" = a planted community matched at cosine < 0.5 (no-link worlds: 0.72–0.76); else "absorbed, communities
-kept". In child×article the core keeps about 0.4 of the planted share at ρ 0.3 and at ρ 0.6 alike, so the drop at ρ 0.6
-comes from lost communities (8 of 10 scores), not from the core.*
+*Table 4. Truth = memberships of a real fit. Seesaw scores above the no-link pooled 95th percentile: planted pairs
+(40 = 20 worlds × 2 pairs) and the 4 other pairs (about 80; a few fall below the minimum attributed tie count). Wilson
+intervals treat scores as independent; bootstrap-over-worlds intervals are close to them here. Outcome of each world:
+"kept in core" = fitted off-diagonal share of the carrier ≥ half the planted share; else "community lost" = a planted
+community matched at cosine < 0.5 (no-link worlds 0.72–0.76); else "absorbed, communities kept". With row-normalised
+loadings instead of membership shares the rates change by at most 6 of 40.*
 
 Read as support for the interpretation: when a community link is absorbed and the planted communities survive, a
-child×article link leaves seesaws toward parent×child (18 of 18 scores at ρ 0.1–0.3) and article×article (16 of 18), and
-an article×article link toward article×organisation (18 of 20); links in relations with a single-relation facet leave
-none. Against it, or unexplained: an article×article link never leaves one toward child×article.
+child×article link leaves seesaws toward parent×child (78 of 78 scores at ρ 0.1–0.3) and article×article (75 of 78),
+and an article×article link toward article×organisation (61 of 72); links in relations with a single-relation facet
+(organisations) leave none. Against it, or unexplained: an article×article link never leaves one toward child×article;
+and in link worlds the non-planted pairs of the same relation pair also exceed the reference at up to 20 % (5 %
+expected), so the reading locates the relation pair more sharply than the community pair.
 
-**Real fits (50 per variant).** No child×article seesaw above the reference (0 of 1,200 scores in the variant studied;
-largest 0.033). Article×article → article×organisation: 56 of 300 scores above (51 with row-normalised loadings),
-42 of them on one community pair; no-link worlds built from the same real fits under-rebuild that pair in article×article
-in 4 of 5 worlds by about the same amount, so it is not specific to a community link. In a second variant (authors as a
-facet; no planted calibration) author×article → author×organisation: 27 of 300 above with membership shares but 5 of 300
-with row-normalised loadings — the attribution changes the reading. Alignment match strength ≥ 0.99999 in every relation
-and fit (with diagonal cores nearly all tie weight falls on matching numbers).
+**Real fits (50 per variant).** No child×article seesaw: the median over fits of each fit's largest child×article score
+toward parent×child (0.023) and toward article×article (0.025) is below the corresponding largest score of 47 and 50
+of the 50 no-link worlds. Article×article → article×organisation: 56 of 300 scores above the pooled reference,
+47 above this relation pair's own reference, 24 above the family-wise reference; 21 of 50 fits have their largest score
+above the family-wise reference (2.5 expected without a link). 42 of the 56 are on one community pair {1, 2}, high in all
+10 data splits. On that pair article×article rebuilds 0.81 of the attributed tie weight (no-link worlds median 1.02,
+5th percentile 0.85) and article×organisation 1.08 (worlds 95th percentile 1.055); its score (median 0.071) is above the
+same pair's score in all 50 no-link worlds, and the real median of each fit's largest score in this relation pair (0.078)
+is reached by 1 of 50 worlds. **This revises version 2**, which called the pattern matched by no-link worlds on the
+evidence of 5 worlds. Size: between the planted-pair scores of a ρ-0.1 and a ρ-0.3 article×article link (medians 0.051
+and 0.073); the article×article under-rebuild (0.81) and γ (Table 5) are weaker than at ρ 0.1. In a second variant
+(authors as a facet; no planted calibration) author×article → author×organisation: 35 of 300 above with membership
+shares but 6 with row-normalised loadings, none above the family-wise reference — the attribution changes the reading.
+Alignment match strength ≥ 0.99999 in every relation and fit.
 
-**Pending (fits running).** 50 no-link worlds (per-relation-pair and family-wise references); 20 worlds per planted cell;
-real fits at K = 4 from random starts and from starts with off-diagonal cells at 50 %; fits with every core held diagonal
-(real and planted) to measure what the off-diagonal freedom buys.
+| Relation | Real fits: median of each fit's smallest off-diagonal γ | No-link worlds: median [5th pct] of the same | Worlds at or below the real value | Carrier worlds, ρ 0.1 / 0.3 |
+|---|---|---|---|---|
+| article×organisation | 0.480 | 0.610 [0.575] | 0 of 50 | 0.477 / 0.343 |
+| article×article | 0.593 | 0.725 [0.677] | 0 of 50 | 0.406 / −0.001 |
+| article×journal | 0.214 | 0.298 [0.223] | 0 of 50 | 0.235 / 0.163 |
+| child×article | 0.164 | 0.223 [0.182] | 1 of 50 | 0.050 / −0.006 |
+| parent×child | 0.455 | 0.439 [0.427] | 49 of 50 | 0.367 / 0.275 |
+
+*Table 5. Off-diagonal core gradient γ_kl = 1 − H_kl ÷ G_kl (§6 above) in the variant with planted calibration; per fit
+the smallest of the 12 off-diagonal cells of the relation. "Carrier worlds": worlds with a link of strength ρ planted in
+that relation (median over 20).*
 
 ## 7. Known caveats
 
 1. The toy uses squared error, equal relation weights, K = 2, identical loadings within groups and hand-set values. The
    mechanism is argued, not derived for the production loss; the exact statements are the two stationary-point
    properties and the narrow one-loading form of (ii).
-2. In planted worlds a better full-core solution exists that the production start does not reach (truth-started fits);
-   in real fits every off-diagonal gradient is positive, which shows a local optimum, not that no better full-core
-   solution exists.
+2. In planted worlds a better full-core solution exists that the production start does not reach (truth-started fits,
+   child×article). In real fits every off-diagonal gradient is positive, links seeded at 50 % close and random starts end
+   worse; this shows that the starts tried find no better full-core solution, not that none exists.
 3. Many entities change together in a fit (all loadings move every step; shared core cells and column factors; the
    regulariser couples similar children); the per-entity description simplifies this.
 4. The attribution uses the fitted shares, which are shaped by the absorption; the second-variant signal depends on the
    attribution (shares vs row-normalised loadings).
-5. A seesaw can arise without any community link; the reference pools relation pairs with different noise, comes from 5
-   worlds per truth, and the worlds come from the model's own form (no misspecification).
+5. A seesaw can arise without any community link; the references come from worlds generated by the model's own form
+   (no misspecification), so exceeding them shows structure the K = 4 model with diagonal cores does not produce, which
+   may be a community link or something the model does not represent.
 6. The over-rebuilding is uneven across the other relations: an article×article community link left no seesaw toward
    child×article in any planted world. Unexplained.
 7. For relations with a single-relation facet the seesaw cannot work; the gradient reading γ separates planted from other
-   cells there, but has no calibration yet and is also lowered by misspecification.
+   cells there and is now read against 50 no-link worlds and weak-link worlds, but it is also lowered by
+   misspecification.
+8. In article×article the training loss barely distinguishes a community link from mixed memberships (Table 3), so
+   "absorbed" there may be close to an equivalent description rather than a loss of fit.
 
 ## 8. Questions for the reviewer
 
@@ -274,6 +350,8 @@ real fits at K = 4 from random starts and from starts with off-diagonal cells at
    a fit, or worlds that include misspecification)?
 3. Is γ (§6) a sensible score-test-like reading of whether a fit "wants" a community link, and how should it be
    calibrated given that real data are more heterogeneous than model-generated worlds?
-4. Is the design of the pending fits (random and 50 % off-diagonal starts at K = 4; cores held diagonal; 50 no-link
-   worlds; 20 worlds per planted cell) adequate to answer the points of the first review?
+4. Do the optimisation checks (Tables 2 and 3) answer the first review's question whether the diagonal cores are a
+   start artefact? What further check would separate a weak community link from misspecification for the
+   article×article pattern on pair {1, 2} (e.g. no-link worlds generated at a larger K and fitted at K = 4, a reading at
+   K = 6, or a content reading of the two communities)?
 5. Is anything in the revised argument, the diagnostic or its interpretation wrong?

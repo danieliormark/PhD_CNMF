@@ -15,6 +15,7 @@
 # Summary per cell (truth — "fitted_lambda0" for the bridging arm, RL-488 — link relation, rho, density, start): mean ± SE over world seeds; paired differences against
 # rho = 0 of the same world seed, density and start; truth start − production start per world.
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.planted_offdiag_analysis --stage planted_offdiag --out fit/results/planted_offdiag/readings.json --workers 10
+# (--reuse: keep the rows already in --out and compute only fits added since; RL-513)
 import os
 os.environ["M1_ALIGNED"] = "0"                    # fitted planted-world fits are read as fitted (no alignment files)
 import argparse, glob, json, math
@@ -117,11 +118,17 @@ def summarise(rows):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--stage", default="planted_offdiag"); ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--reuse", action="store_true", help="keep per-fit rows already in --out; compute only new fit dirs (RL-513)")
     a = ap.parse_args()
     dirs = sorted(d for d in glob.glob(f"{ROOT}/{a.stage}/*") if os.path.exists(d + "/measures.json"))
-    print(len(dirs), "fits", flush=True)
+    old = {}
+    if a.reuse and os.path.exists(a.out):
+        old = {r["dir"]: r for r in json.load(open(a.out))["per_fit"]}
+    new = [d for d in dirs if d not in old]
+    print(len(dirs), "fits,", len(new), "to compute", flush=True)
     with Pool(a.workers) as p:
-        rows = p.map(one, dirs)
+        got = dict(zip(new, p.map(one, new)))
+    rows = [old.get(d) or got[d] for d in dirs]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump({"summary": summarise(rows), "per_fit": rows}, open(a.out, "w"), indent=1, default=float)
     print("written", a.out)

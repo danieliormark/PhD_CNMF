@@ -18,6 +18,8 @@
 # (e2) Alignment match strength of the real fits (fit/align.py, aligned.json: share of each relation's tie weight on
 #     matching community numbers after alignment).
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.absorption_review_checks [--planted-stage planted_offdiag]
+# RL-513: --planted-stage planted_offdiag_diag (h2, every core held diagonal) reads its maps from and writes to
+# fit/results/<stage>/; --skip-real leaves out the real fits.
 import os
 os.environ.setdefault("M1_ALIGNED", "1")
 import argparse, glob, json
@@ -26,7 +28,7 @@ from multiprocessing import Pool
 import numpy as np
 
 ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
-OUT = "fit/results/planted_offdiag/absorption_review_checks"
+OUT = "fit/results/{stage}/absorption_review_checks"
 
 
 def _hidden_obs(rd):
@@ -133,9 +135,11 @@ MAPS = {}
 def main():
     global MAPS
     ap = argparse.ArgumentParser(); ap.add_argument("--planted-stage", default="planted_offdiag"); ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--skip-real", action="store_true")
     a = ap.parse_args()
     from .stage2_readings import stage2_cells
-    for x in json.load(open("fit/results/planted_offdiag/community_link_readings.json"))["per_fit"]:
+    out = OUT.format(stage=a.planted_stage)
+    for x in json.load(open(f"fit/results/{a.planted_stage}/community_link_readings.json"))["per_fit"]:
         MAPS[x["dir"]] = {f: np.array(m) for f, m in x["maps"].items()}
     dirs = []
     for d in sorted(glob.glob(f"{ROOT}/{a.planted_stage}/*")):
@@ -145,13 +149,15 @@ def main():
         if w["start"] == "production" and w["density"] == 1.0 and w.get("lambda_child") != 0:
             dirs.append(d)
     with Pool(a.workers) as p:
-        real = [x for u in p.map(unit_real, stage2_cells({1: (4,), 2: (4,)})) for x in u]
+        real = [] if a.skip_real else [x for u in p.map(unit_real, stage2_cells({1: (4,), 2: (4,)})) for x in u]
         planted = p.map(unit_planted, dirs)
     log = []
     # (b)
     for nm, rows in (("real approach 1", [x for x in real if x["approach"] == 1]), ("real approach 2", [x for x in real if x["approach"] == 2]),
                      ("planted fitted", [x for x in planted if x["world"]["truth"] == "fitted"]),
                      ("planted synthetic", [x for x in planted if x["world"]["truth"] == "synthetic"])):
+        if not rows:
+            continue
         for f in sorted(rows[0]["identity"]):
             q50 = np.median([x["identity"][f]["imbalance_q50"] for x in rows]); q90 = np.median([x["identity"][f]["imbalance_q90"] for x in rows])
             pr = {r: np.median([x["identity"][f]["per_relation_residual_q50"][r] for x in rows]) for r in rows[0]["identity"][f]["per_relation_residual_q50"]}
@@ -161,6 +167,8 @@ def main():
     for nm, rows in (("real approach 1", [x for x in real if x["approach"] == 1]), ("real approach 2", [x for x in real if x["approach"] == 2]),
                      ("planted fitted", [x for x in planted if x["world"]["truth"] == "fitted"]),
                      ("planted synthetic", [x for x in planted if x["world"]["truth"] == "synthetic"])):
+        if not rows:
+            continue
         for r in sorted(rows[0]["gamma"]):
             g = [x["gamma"][r] for x in rows]
             log.append(f"(e1) {nm:<18} {r:<20} diag |gamma| max {max(t['diag_abs_max'] for t in g):.4f}; off-diag gamma min "
@@ -174,6 +182,20 @@ def main():
     for k, v in sorted(cells.items(), key=lambda t: str(t[0])):
         pc = np.concatenate([t["planted_cells"] for t in v]); oc = np.concatenate([t["other_offdiag"] for t in v])
         log.append(f"(e1) planted cells {k}: gamma planted min {pc.min():.4f} median {np.median(pc):.4f}; other off-diag min {oc.min():.4f} median {np.median(oc):.4f}")
+    # (e3, RL-513) real approach-2 fits against the fitted-truth no-link worlds: per relation, each fit's smallest
+    # off-diagonal gamma; real median of these minima vs the distribution of the worlds' minima (count of worlds at or
+    # below the real median; 5th percentile and median of the world minima).
+    nl = [x for x in planted if x["world"]["truth"] == "fitted" and x["world"]["rho"] == 0]
+    r2 = [x for x in real if x["approach"] == 2]
+    if nl and r2:
+        for r in sorted(r2[0]["gamma"]):
+            if r not in nl[0]["gamma"]:
+                continue
+            rm = float(np.median([x["gamma"][r]["offdiag_min"] for x in r2]))
+            wm = np.array([x["gamma"][r]["offdiag_min"] for x in nl])
+            log.append(f"(e3) {r:<20} real approach 2 median fit minimum {rm:.4f}; no-link worlds ({len(wm)}) minimum q05 "
+                       f"{np.percentile(wm, 5):.4f}, median {np.median(wm):.4f}, range {wm.min():.4f}-{wm.max():.4f}; "
+                       f"worlds at or below the real median: {int((wm <= rm).sum())}/{len(wm)}")
     # (e2)
     ms = defaultdict(list)
     for x in real:
@@ -181,8 +203,8 @@ def main():
             ms[(x["approach"], r)].append(v)
     for k, v in sorted(ms.items()):
         log.append(f"(e2) approach {k[0]} {k[1]:<20} match strength min {min(v):.5f} median {np.median(v):.5f}")
-    json.dump({"real": real, "planted": planted}, open(OUT + ".json", "w"), default=float)
-    open(OUT + ".log", "w").write("\n".join(log) + "\n")
+    json.dump({"real": real, "planted": planted}, open(out + ".json", "w"), default=float)
+    open(out + ".log", "w").write("\n".join(log) + "\n")
     print("\n".join(log))
 
 

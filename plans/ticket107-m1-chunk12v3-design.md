@@ -3416,3 +3416,29 @@ in every real fit (local optima). Correction: the child×article ρ-0.6 drop in 
 core recovery. New uncalibrated reading γ (off-diagonal gradient) lower in real fits than in 5 no-link worlds in four
 relations — weak links or misspecification, open. GLOSSARY E14 and brief version 2 revised. CSF: 410 fits
 (`fit/slurm/absorption_review.sh`) for the owner to submit.]*
+
+*[2026-12-07, **review checks (g)–(h) done** (owner: "The csf job has beem performed. Please report on the results and on
+what follows from them."; RL-513): 410 CSF fits, all converged. (h) Real data, K 4: production cores are diagonal in
+effect (off-diagonal share of reconstructed tie weight 0.0000 in every relation); holding every core diagonal changes
+the training data loss by +0.4 (seed-pair median 1.0) and leaves memberships unchanged (matched cosine 0.98); starting
+with off-diagonal cells at 50 % they close again (loss +0.7 / +2.0, never lower in approach 1); random starts end with
+some links open at a clearly worse loss (+25 / +35, about 10 × the seed-pair 95th percentile) and lower held-out
+existence (−0.013 / −0.015, 4–5 seed SDs). So the diagonal cores are a property of the loss landscape at K 4, not of the
+10 % start; all between-community tie weight in the fits is carried by memberships. Planted, cores held diagonal: the
+loss barely separates a community link from mixed memberships in article×article (+0.7 at ρ 0.6, 0 at ρ 0.3), while in
+child×article a truth-started fit is about 13 lower than production beyond the no-link difference (ρ 0.6), so the
+production start can miss a better full-core solution there; the real-data starts tried are not truth-like, so this
+cannot be excluded for real data. γ in diagonal fits flags a strong planted link (article×article ρ 0.6: −0.32 at the
+planted cells) but not a ρ-0.3 one (+0.02); real diagonal fits have γ > 0 in every cell. (g) 50 no-link worlds: pooled
+reference 0.032, family-wise 0.083; planted detection (20 worlds) repeats the RL-512 pattern with narrow intervals, but
+non-planted pairs in link worlds also exceed at up to 20 % (vs 5 %): the reading locates the relation pair better than
+the community pair. **Revision of RL-504/RL-512:** the real article×article → article×affiliation signal at pair {1,2}
+is NOT matched by no-link worlds once there are 50 of them (real median fit maximum 0.078 reached by 1 of 50 worlds;
+pair-{1,2} score above all 50; article×article rebuilds 0.81 of the pair's attributed tie weight vs 1.02 in the worlds,
+5th percentile 0.85); γ in article×article, article×affiliation and article×journal is lower than in all 50 worlds.
+Size comparable to a weak planted link (ρ 0.1–0.3 by the score, weaker than ρ 0.1 by β and γ). Two explanations remain
+and are not separable with worlds drawn from the model itself: a weak community link carried in memberships, or
+structure the K-4 model does not represent. Proposed next steps, not decided: a cheap read at K 6 on saved fits and a
+content reading of communities 1 and 2; misspecified no-link worlds if the owner wants a calibration; brief version 3
+for a second review round (owner's call). The approach-1 author×article → author×affiliation signal stays
+attribution-dependent (35 vs 6 of 300), none above the family-wise reference.]*

@@ -1,0 +1,34 @@
+=== approach 1: production seed pairs (100): |d data loss| median 1.01 q95 3.07 (mean data loss 1630.5); |d objective| median 1.12 q95 2.91; d held-out existence SD 0.0028, value SD 0.0045; matched cosine min q05/q50 0.861/0.891, mean q05/q50 0.892/0.913
+    production (seeds 1-2) off-diagonal share median [max]: article_journal 0.0000 [0.0000], author_affiliation 0.0000 [0.0000], author_article 0.0000 [0.0000], child_article 0.0000 [0.0000], parent_child 0.0000 [0.0000]
+--- random: 20 fits, converged 20, epochs median 3106 max 3332
+    d data loss (variant - paired production) mean +25.27 (SE 2.79; range +12.08..+39.66; lower in 0/20); d objective mean +21.17 (range +9.44..+33.82; lower in 0/20)
+    d held-out existence -0.0128 (SE 0.0011), value -0.0130 (SE 0.0018); matched cosine with paired production min q05/q50 0.415/0.452, mean q50 0.557
+    off-diagonal share median [max]: article_journal 0.0006 [0.0006], author_affiliation 0.0037 [0.0040], author_article 0.0086 [0.0093], child_article 0.1097 [0.1942], parent_child 0.1588 [0.2898]
+    gamma off-diag min: article_journal +0.182 (0 fits < -0.001), author_affiliation +0.688 (0 fits < -0.001), author_article +0.380 (0 fits < -0.001), child_article -0.011 (18 fits < -0.001), parent_child -0.024 (10 fits < -0.001); diag |gamma| max 0.371
+--- offdiag50: 20 fits, converged 20, epochs median 1526 max 1668
+    d data loss (variant - paired production) mean +2.02 (SE 0.21; range +0.43..+3.69; lower in 0/20); d objective mean +1.94 (range +0.56..+3.55; lower in 0/20)
+    d held-out existence -0.0002 (SE 0.0003), value -0.0033 (SE 0.0005); matched cosine with paired production min q05/q50 0.968/0.974, mean q50 0.981
+    off-diagonal share median [max]: article_journal 0.0000 [0.0000], author_affiliation 0.0000 [0.0000], author_article 0.0000 [0.0000], child_article 0.0000 [0.0000], parent_child 0.0000 [0.0000]
+    gamma off-diag min: article_journal +0.165 (0 fits < -0.001), author_affiliation +0.558 (0 fits < -0.001), author_article +0.499 (0 fits < -0.001), child_article +0.069 (0 fits < -0.001), parent_child +0.452 (0 fits < -0.001); diag |gamma| max 0.031
+--- diagonal: 10 fits, converged 10, epochs median 1417 max 1484
+    d data loss (variant - paired production) mean +0.39 (SE 0.14; range -0.22..+1.00; lower in 2/10); d objective mean +0.27 (range -0.38..+0.84; lower in 2/10)
+    d held-out existence -0.0008 (SE 0.0003), value -0.0007 (SE 0.0006); matched cosine with paired production min q05/q50 0.973/0.981, mean q50 0.985
+    off-diagonal share median [max]: article_journal 0.0000 [0.0000], author_affiliation 0.0000 [0.0000], author_article 0.0000 [0.0000], child_article 0.0000 [0.0000], parent_child 0.0000 [0.0000]
+    gamma off-diag min: article_journal +0.181 (0 fits < -0.001), author_affiliation +0.739 (0 fits < -0.001), author_article +0.639 (0 fits < -0.001), child_article +0.145 (0 fits < -0.001), parent_child +0.448 (0 fits < -0.001); diag |gamma| max 0.022
+=== approach 2: production seed pairs (100): |d data loss| median 0.97 q95 2.61 (mean data loss 1509.6); |d objective| median 0.91 q95 2.53; d held-out existence SD 0.0032, value SD 0.0051; matched cosine min q05/q50 0.863/0.892, mean q05/q50 0.902/0.919
+    production (seeds 1-2) off-diagonal share median [max]: article_affiliation 0.0000 [0.0000], article_article 0.0000 [0.0000], article_journal 0.0000 [0.0000], child_article 0.0000 [0.0000], parent_child 0.0000 [0.0000]
+--- random: 20 fits, converged 20, epochs median 3250 max 3888
+    d data loss (variant - paired production) mean +35.39 (SE 2.08; range +23.73..+50.64; lower in 0/20); d objective mean +29.40 (range +19.88..+42.61; lower in 0/20)
+    d held-out existence -0.0150 (SE 0.0013), value -0.0254 (SE 0.0040); matched cosine with paired production min q05/q50 0.352/0.397, mean q50 0.553
+    off-diagonal share median [max]: article_affiliation 0.0027 [0.2709], article_article 0.0116 [0.0153], article_journal 0.0878 [0.1972], child_article 0.1572 [0.3478], parent_child 0.2838 [0.3392]
+    gamma off-diag min: article_affiliation +0.001 (0 fits < -0.001), article_article +0.415 (0 fits < -0.001), article_journal -0.003 (2 fits < -0.001), child_article -0.008 (20 fits < -0.001), parent_child -0.034 (20 fits < -0.001); diag |gamma| max 0.792
+--- offdiag50: 20 fits, converged 20, epochs median 1212 max 1398
+    d data loss (variant - paired production) mean +0.66 (SE 0.15; range -0.47..+2.38; lower in 2/20); d objective mean +0.68 (range -0.47..+2.32; lower in 1/20)
+    d held-out existence +0.0003 (SE 0.0003), value -0.0004 (SE 0.0005); matched cosine with paired production min q05/q50 0.973/0.976, mean q50 0.982
+    off-diagonal share median [max]: article_affiliation 0.0000 [0.0000], article_article 0.0000 [0.0000], article_journal 0.0000 [0.0000], child_article 0.0000 [0.0000], parent_child 0.0000 [0.0000]
+    gamma off-diag min: article_affiliation +0.460 (0 fits < -0.001), article_article +0.485 (0 fits < -0.001), article_journal +0.155 (0 fits < -0.001), child_article +0.130 (0 fits < -0.001), parent_child +0.441 (0 fits < -0.001); diag |gamma| max 0.020
+--- diagonal: 10 fits, converged 10, epochs median 1336 max 1493
+    d data loss (variant - paired production) mean +0.40 (SE 0.17; range -0.36..+1.31; lower in 2/10); d objective mean +0.43 (range -0.32..+1.32; lower in 2/10)
+    d held-out existence -0.0011 (SE 0.0004), value +0.0004 (SE 0.0008); matched cosine with paired production min q05/q50 0.980/0.984, mean q50 0.988
+    off-diagonal share median [max]: article_affiliation 0.0000 [0.0000], article_article 0.0000 [0.0000], article_journal 0.0000 [0.0000], child_article 0.0000 [0.0000], parent_child 0.0000 [0.0000]
+    gamma off-diag min: article_affiliation +0.442 (0 fits < -0.001), article_article +0.527 (0 fits < -0.001), article_journal +0.134 (0 fits < -0.001), child_article +0.148 (0 fits < -0.001), parent_child +0.443 (0 fits < -0.001); diag |gamma| max 0.034

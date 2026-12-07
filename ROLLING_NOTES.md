@@ -7,110 +7,160 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-06, ticket 107 M1 — K₁ = K₂ = 4 decided; review of the absorption reading: checks (a)–(f) done, (g)–(h) on CSF)
+## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; review of the absorption reading: (a)–(h) all done, RL-513)
 
 * **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501). Agenda
   (owner: "I agree with the proposed agenda"): points (1)–(2) DONE (RL-504); proposals 2 (membership consistency across
   an entity's relations) and 3 (planted bridging entities) still to discuss.
-* **Triangulation of the absorption / seesaw reading:** brief v1 (RL-509) → owner's external review (repository root,
-  `triangulation on community link absorption`, commit ebf1dad) → assessment RL-510 → owner: "I approve tests a-f as well
-  as g-h. If csf is needed let me know". (a)–(f) DONE (RL-512): β absolute (`fit/community_link_readings.py`), analyses
-  `fit/absorption_review_readings.py` and `fit/absorption_review_checks.py` (results in `fit/results/planted_offdiag/
-  absorption_review_*`), GLOSSARY terms 6/9/10 + E14 revised, brief v2. (g)–(h) BUILT (RL-511): 410 fits,
-  `bash fit/slurm/absorption_review.sh` — **waiting for the owner to submit on CSF**. After the fits: rerun
-  `community_link_readings` (planted, both `--shares`; and `--stage planted_offdiag_diag`), `absorption_review_readings`,
-  `absorption_review_checks`; write an (h) analysis (core_start_K4 vs stage-2 production: off-diagonal share, paired
-  training loss, held-out; diagonal-constrained planted vs production and truth start); update brief v2 numbers; owner
-  decides on a second review round. Open: γ calibration (real minima below no-link worlds in 4 of 5 relations).
+* **Triangulation of the absorption / seesaw reading:** brief v1 (RL-509) → external review (repository root,
+  `triangulation on community link absorption`) → RL-510 → owner approved (a)–(h) → (a)–(f) RL-512 → CSF (g)–(h) 410
+  fits (array 25961851) read in RL-513. Results: real K-4 cores diagonal in effect and not a start artefact; planted
+  article×article: loss barely separates link from mixed memberships; child×article: production start misses a better
+  full-core solution in planted worlds; **revision:** real article×article → article×affiliation pair {1,2} is beyond 50
+  no-link worlds (RL-504/512 said matched — 5-world artefact); γ lower than all 50 worlds in 3 relations. Brief
+  version 3 written (`plans/ticket107_layer2/community_link_absorption_triangulation.md`).
+* **Waiting for the owner:** second review round with brief v3?; which of the three checks for weak link vs
+  misspecification (K-6 read on saved stage-2 fits — minutes, no fits; content reading of communities 1 and 2;
+  misspecified no-link worlds — CSF); whether the "diagonal cores at K 4" finding enters the method note.
 * **Other open items:** whether the RL-504 readings enter the method note; approach-1 planted check (only with
   permission); penalty question; stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check;
   mode-detection procedure for stage 4; loss re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs.
 
-## Latest output (2026-12-06, reply to "I approve tests a-f as well as g-h. If csf is needed let me know")
+## Latest output (2026-12-07, reply to "The csf job has beem performed. Please report on the results and on what follows from them.")
 
-Written for (brief version 2 only): an independent reviewer without access to the project, as for version 1. The rest of this message is for you.
+Written for (brief version 3 only): an independent reviewer without access to the project, as for versions 1 and 2. The rest of this message is for you.
 
-I finished (a)–(f) on incline without new fits. (g) and (h) are built and need your CSF submission (the command posted above):
+All 410 CSF fits converged, with no errors. I read them on incline without running new fits; everything is recorded as RL-513. The terms used below:
 
-```
-bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/absorption_review.sh
-```
+- **Training data loss** is the relation-weighted generalised KL at the end of a fit. It is about 1,510–1,630 for the real fits and about 1,500 for the planted worlds.
+- **Off-diagonal share** is the share of a relation's reconstructed tie weight that falls on community links, that is, on the off-diagonal core cells.
+- **Seed yardstick** is the difference between two production fits of the same hold-out group that differ only in seed (100 pairs per approach). It shows what changing the start seed alone does.
+- **Matched cosine** is the cosine between two fits' weighted membership columns (all facets stacked), after a one-to-one matching of communities. I quote the smallest of the 4 matched pairs.
+- **γ** is the off-diagonal core gradient of GLOSSARY E14. It is negative when raising the community link Z_kl would lower the loss:
 
-| Check | Result | What it changes |
-|---|---|---|
-| (a) β from absolute amounts | s moves by at most 0.018 on real fits. The no-link yardstick is 0.036 (was 0.037). Real-fit results are unchanged: no child×article seesaw (0 of 1,200 scores, largest 0.033); article×article → article×affiliation 56 of 300 scores above, 42 of them on pair {1,2}. | β is now absolute in the code, the glossary and the brief. |
-| (b) Per-entity identity | Summed over its relations, an entity's weighted residual is 0.07–0.4 % of its weighted data total (median). Within any single relation it is 10–60 %. | The derivation holds on the fits. |
-| (c) Attribution by row-normalised loadings | The approach-2 signal holds (51 of 300). The approach-1 author×article → author×affiliation signal falls from 27 to 5 of 300. | The approach-1 signal depends on how ties are attributed. |
-| (d) Planted rates with intervals, split by outcome | When the community link is absorbed and the communities survive, the seesaw shows almost every time (details below). | A correction to the brief's caption (below). |
-| (e) Off-diagonal gradients; alignment | In every real fit, raising any off-diagonal core cell would raise the loss (smallest γ 0.08). Alignment match strength is ≥ 0.99999 everywhere. | The real diagonal solutions are local optima, and alignment is not a source of error. |
-| (f) Revisions | GLOSSARY terms 6, 9, 10 and E14; brief version 2, which lists its changes in §0. | — |
+$$\gamma_{kl} = 1 - \frac{H_{kl}}{G_{kl}},\qquad G_{kl}=\sum_{(i,j)\in\Omega_r} a_{ik}\,b_{jl},\qquad H_{kl}=\sum_{\text{ties }(i,j)} \frac{x_{ij}}{\hat x_{ij}}\,a_{ik}\,b_{jl}$$
 
-*Table 1. "Check" is the step you approved. "Result" is the main finding on the saved fits: 100 real stage-2 K-4 fits and 160 planted fits. "What it changes" is the consequence for our records or readings.*
+- **Seesaw score** s for a community pair {k, l} and two relations r, r′ that share a facet. It is positive only when the pair is under-rebuilt in r and over-rebuilt in r′:
 
-### Three things worth your attention
+$$s = \min\left(1-\beta_r,\ \beta_{r'}-1\right)$$
 
-**1. A correction from (d).** In the brief I wrote that at ρ 0.6 part of the community link stays in the core, so less is absorbed. That holds for article×article (core recovery 0.93), but not for child×article. There the core keeps about 0.4 of the planted share at both ρ 0.3 and ρ 0.6. What changes at ρ 0.6 is that the fit loses a planted community in all five worlds: the smallest matched cosine is 0.18–0.59, against 0.72–0.76 without a community link. The seesaw is then read on pairs that no longer match the planted ones.
+  Here β is the pair-attributed reconstructed tie weight divided by the pair-attributed data tie weight.
 
-When the community link was absorbed and the communities survived, the seesaw shows almost every time:
-- child×article → parent×child: 18 of 18 scores at ρ 0.1–0.3;
-- child×article → article×article: 16 of 18;
-- article×article → article×affiliation: 18 of 20.
+### 1. (h) The diagonal cores are not an artefact of the start, at K 4
 
-The rates are still uncertain. For example, 8 of 10 has a 95 % Wilson interval of 0.49–0.94, which (g) will narrow.
+| Fits (approach 1 / approach 2) | Δ training data loss vs paired production, mean (SE) | Fits with lower loss | Δ held-out existence | Matched cosine with paired production | Off-diagonal share at the end |
+|---|---|---|---|---|---|
+| Production, other seed (seed yardstick) | \|Δ\| median 1.0, 95th percentile 3.1 / 2.6 | — | SD 0.003 | 0.89 | 0.0000 in every relation |
+| Every core held diagonal (10 / 10) | +0.39 (0.14) / +0.40 (0.17) | 2 of 10 / 2 of 10 | −0.001 | 0.98 | 0 by construction |
+| Off-diagonal cells start at 50 % (20 / 20) | +2.02 (0.21) / +0.66 (0.15) | 0 of 20 / 2 of 20 | ±0.0003 | 0.97 | 0.0000 |
+| Random start (20 / 20) | +25.3 (2.8) / +35.4 (2.1) | 0 of 20 / 0 of 20 | −0.013 / −0.015 (SE 0.001) | 0.45 / 0.40 | parent×child 0.16 / 0.28, child×article 0.11 / 0.16, others ≤ 0.09 |
 
-**2. The attribution matters in approach 1 (c).** The approach-2 article×article signal survives both ways of attributing ties to community pairs. The approach-1 author×article → author×affiliation signal does not: 27 of 300 scores with membership shares, 5 of 300 with row-normalised loadings. Approach 1 also has no planted calibration, so I would not read that signal as evidence of anything.
+*Table 1. Real data, K 4. Each check fit is paired with the stage-2 production fit of the same approach, hold-out group and seed. Δ = check fit − paired production fit. Held-out existence is the two-part held-out score with the main-setting weights. Matched cosine and off-diagonal share are medians over fits.*
 
-**3. A new reading from (e): the gradient of an off-diagonal core cell.** For relation r and core cell (k, l), let
+- **The production fits are diagonal-core models in effect.** Their off-diagonal share is 0.0000 in every relation. Holding every core diagonal changes the loss by +0.4, which is less than the seed yardstick's median of 1.0, and leaves the memberships as they were (0.98).
+- **Seeding community links at 50 % does not help.** Every link closes again, and the loss ends slightly higher. In approach 1 it is +2.0 and never lower in 20 fits; that is within the seed yardstick's 95th percentile (3.1) but systematic.
+- **Random starts keep some links open but end in clearly worse places.**
+  - The loss is about ten times the seed yardstick's 95th percentile higher.
+  - Held-out existence is lower by 4–5 seed SDs.
+  - The memberships are different (0.40–0.45 against 0.89 between production seeds).
+  - Their remaining off-diagonal γ is near zero (≥ −0.03). Their large diagonal γ sits on cells at the positivity floor, which are closed within-community blocks. So these are other stationary regions, not unfinished runs.
 
-$$\gamma^{(r)}_{kl}=1-\frac{\sum_{\text{visible }(i,j)}\dfrac{x_{ij}}{\hat x_{ij}}\,a_{ik}\,b_{jl}}{\sum_{(i,j)\in\Omega_r}a_{ik}\,b_{jl}}$$
+### 2. (h) Planted worlds with the cores held diagonal
 
-Here a and b are the factor matrices of r's row and column facets, $x_{ij}$ is the data and $\hat x_{ij}$ the reconstruction, and $\Omega_r$ is the set of cells the loss sees. The derivative of $w_r\,\mathrm{loss}_r$ with respect to $Z^{(r)}_{kl}$ equals $w_r$ times the denominator times γ. So γ < 0 means that adding the community link k → l would lower the loss.
+| Planted world (worlds 1–5) | Δ loss, cores diagonal − production | Δ loss, truth start − production | Production core recovery | Smallest matched cosine: diagonal / production / truth start |
+|---|---|---|---|---|
+| No link (reference) | −0.2 | −2.1 | — | 0.72–0.76 / 0.72–0.76 / 0.71–0.76 |
+| article×article, ρ 0.3 | −0.3 | −2.3 | 0.00–0.43 | as no link |
+| article×article, ρ 0.6 | +0.7 (all 5 > 0) | −2.2 | 0.86–0.99 | as no link |
+| child×article, ρ 0.3 | +0.2 | −5.8 (one world −19.6) | 0.36–0.45 | one world 0.14 / 0.13 / 0.75 |
+| child×article, ρ 0.6 | +2.7 (+1.2 to +4.7) | −15.4 (−10 to −22) | 0.34–0.48 (truth start 0.77–0.81) | 0.18–0.52 / 0.18–0.59 / 0.70–0.73 |
 
-The fraction is the average data-to-reconstruction ratio over the cells that link would feed. Weighting by $a_{ik}b_{jl}$ means a cell counts more the more the link would raise its reconstruction.
+*Table 2. Fitted truth, density × 1. Values are means over the 5 worlds of the training data loss difference. Recovery is the fitted off-diagonal share of the carrier divided by the planted share. The no-link row is the reference: the truth start is about 2 lower in every world, so only the part beyond −2.1 is due to the link.*
 
-What it shows:
-- **Real fits:** γ is positive in every off-diagonal cell, so the diagonal solutions are local optima.
-- **Planted worlds:** γ at the planted cells is lower than at the other cells, for example child×article ρ 0.1, median 0.19 vs 0.38. This also holds in relations with a single-relation facet, where the seesaw is blind.
-- **Real fits against no-link worlds:** real fits have lower minimum γ in four of five relations (Table 2).
+- **In article×article the loss barely separates a community link from mixed memberships.** Even where the production fit keeps almost all of the planted link in the core (ρ 0.6), removing the link costs 0.7 on about 1,500, and the memberships do not change. So in article×article "absorbed" is close to an equivalent description, not a failure of fit.
+- **In child×article, a fit that keeps the link (truth start) is about 13 lower than production beyond the reference.** The production start misses a clearly better full-core solution there. The starts tried on real data are not truth-like, so such a solution cannot be ruled out for real data. Table 1 only shows that the starts tried find none.
+- **γ in the diagonal planted fits flags a strong link but not a weak one.** At the planted cells it is −0.32 for article×article at ρ 0.6, but +0.02 at ρ 0.3. So the positive γ everywhere in the real diagonal fits (smallest 0.13) rules out a suppressed strong link, not a weak one.
 
-| Relation (approach 2) | Real fits: median of each fit's smallest off-diagonal γ | 5 no-link worlds: smallest γ, range |
-|---|---|---|
-| article×affiliation | 0.48 | 0.57–0.61 |
-| article×article | 0.59 | 0.67–0.72 |
-| article×journal | 0.21 | 0.25–0.31 |
-| child×article | 0.16 | 0.20–0.26 |
-| parent×child | 0.455 | 0.43–0.45 |
+### 3. (g) References from 50 no-link worlds and planted rates from 20 worlds
 
-*Table 2. γ as defined above, for each fit the smallest value over the 12 off-diagonal cells of the relation. "Real fits": median over 50 approach-2 stage-2 K-4 fits. "No-link worlds": the 5 fitted-truth planted worlds without any community link, production start. Lower means closer to "the fit would gain from a community link".*
+The no-link reference, the pooled 95th percentile of the seesaw scores, is now 0.032 (bootstrap 90 % range 0.031–0.034, from 4,140 scores); with 5 worlds it was 0.036. The family-wise reference is 0.083: the 95th percentile, over worlds, of each world's largest score. Per relation pair, the reference ranges from 0.005 to 0.054.
 
-There are two possible readings. The real data may carry weak community links in these relations. Or real data may simply be lumpier than worlds generated from the model itself, which would lower γ without any community link. I cannot separate the two yet.
+| Carrier → relation read | Planted pairs above the reference, ρ 0.1 / 0.3 / 0.6 (of 40) | Other pairs above (of about 80) | Worlds: absorbed with communities kept · community lost · kept in core, ρ 0.1 / 0.3 / 0.6 |
+|---|---|---|---|
+| child×article → parent×child | 40 / 39 / 18 | 7 / 11 / 13 | 20·0·0 / 19·1·0 / 3·7·10 |
+| child×article → article×article | 37 / 39 / 21 | 16 / 14 / 16 | (same worlds) |
+| article×article → article×affiliation | 31 / 37 / 14 | 9 / 14 / 11 | 20·0·0 / 16·0·4 / 0·0·20 |
+| article×article → child×article | 0 / 0 / 0 | 0 | (same worlds) |
+| parent×child → child×article | 0 / 24 / 36 | 0 / 0 / 0 | 20·0·0 / 19·1·0 / 18·2·0 |
+| article×affiliation → any | 0 / 0 / 0 | 0 | all absorbed |
+| article×journal → any | ≤ 11 / ≤ 3 / ≤ 1 | ≤ 4 | all absorbed |
 
-γ is worth calibrating because it is the only reading so far that might work for single-relation facets. I added it to the brief as a question for the reviewer. Calibration needs (g)'s 50 no-link worlds and possibly a null that includes misspecification. I have not built that null; whether to do so is your call.
+*Table 3. Fitted truth. Planted pairs: 20 worlds × 2 planted pairs. The 95 % Wilson intervals of the main rows are about ±0.10 around the rate (for example 31 of 40: 0.62–0.88). Other pairs are the 4 community pairs that were not planted. "Kept in core" means the fitted off-diagonal share is at least half the planted share. "Community lost" means a planted community is matched at cosine below 0.5. With row-normalised loadings, the rates change by at most 6 of 40. Full table: brief Table 4, RUN_LOG RL-513.*
 
-### Found while designing (h)
+The pattern of RL-512 holds, now with narrow intervals. Two points are new:
 
-The production start already sets off-diagonal core cells at 10 % of the diagonal in every relation. Two earlier results already answer part of the reviewer's point 6:
-- **Start test 2 (K 13, real data):** starts at 5, 10 and 20 % all ended diagonal; random starts kept some off-diagonal weight but at a higher training loss.
-- **Planted truth starts:** in child×article at ρ 0.6, starting at the truth kept more of the link in the core at a lower loss, so a better full-core solution exists there.
+- **Pair specificity.** In worlds with a link, the non-planted pairs of the same relation pair also exceed the reference, at up to 20 % where 5 % is expected. The seesaw locates the relation pair more sharply than the community pair.
+- **Amendment to RL-512.** For child×article at ρ 0.6, 10 of the 20 worlds keep the link in the core, 7 lose a community and 3 absorb it. The 5 worlds of RL-512 had all lost a community. So the drop at ρ 0.6 comes from both causes.
 
-(h) therefore covers what is missing:
-- K 4 refits from random starts and from 50 % off-diagonal starts;
-- fits with every core held diagonal, both real and planted.
+### 4. The real fits against the new references, with one revision
 
-For the second arm I added a `diagonal_cores` option to the solver. It is off by default, and a rerun of a saved production fit reproduces its loss history exactly.
+| Reading (approach 2) | Real fits | 50 no-link worlds | Planted link worlds, ρ 0.1 / 0.3 (carrier article×article unless named) |
+|---|---|---|---|
+| article×article → article×affiliation: scores above the pooled / per-pair / family-wise reference | 56 / 47 / 24 of 300 | about 15 expected for the pooled and per-pair references, far fewer for the family-wise one | — |
+| Fits whose largest score (any relation pair) exceeds the family-wise reference; all of them in this relation pair | 21 of 50 | 2.5 expected | — |
+| Seesaw score of pair {1, 2}, median over fits | 0.071 | median −0.021, largest 0.065 (0 of 50 at or above 0.071) | 0.051 / 0.073 (planted pairs) |
+| β article×article, pair {1, 2} | 0.81 | 1.02 (5th percentile 0.85) | 0.66 / 0.60 |
+| Smallest off-diagonal γ, article×article | 0.593 | 0.725 (5th percentile 0.677); 0 of 50 at or below | 0.406 / −0.001 |
+| Smallest off-diagonal γ, article×affiliation | 0.480 | 0.610 (0.575); 0 of 50 | 0.477 / 0.343 (carrier = article×affiliation) |
+| Smallest off-diagonal γ, article×journal | 0.214 | 0.298 (0.223); 0 of 50 | 0.235 / 0.163 (carrier = article×journal) |
+| Smallest off-diagonal γ, child×article | 0.164 | 0.223 (0.182); 1 of 50 | 0.050 / −0.006 (carrier = child×article) |
+| Smallest off-diagonal γ, parent×child | 0.455 | 0.439 (0.427); 49 of 50 | 0.367 / 0.275 (carrier = parent×child) |
 
-### Next
+*Table 4. Real values are medians over the 50 approach-2 K-4 fits. World values are medians over worlds, with the 5th percentile in brackets and the count of worlds at or below the real value. "Smallest γ" is each fit's smallest off-diagonal γ in that relation. Planted values are medians over 20 worlds with the link in the named carrier.*
 
-When the CSF fits finish, I'll rerun the readings on incline (about 10 minutes). That gives:
-- per-relation-pair and family-wise yardsticks;
-- planted rates from 20 worlds per cell;
-- the (h) comparisons.
+- **The revision.** RL-504 and RL-512 said the article×article → article×affiliation pattern on pair {1, 2} is matched by no-link worlds. With 50 worlds it is not. The pattern is high in all 10 hold-out groups, and its size lies between that of a ρ-0.1 and a ρ-0.3 planted article×article link. The earlier statement rested on 5 worlds.
+- **γ points the same way.** It is lower than in every no-link world in article×article, article×affiliation and article×journal. Taking article×article as the example, the real value is 0.13 below the worlds' median, while the worlds' own 5th percentile is 0.05 below it.
+- **Two explanations remain, and these worlds cannot separate them.**
+  1. A weak article×article community link carried in memberships: communities 1 and 2 share authors more than a diagonal model produces.
+  2. Structure the K-4 model does not represent (misspecification).
 
-Then I'll update the brief, and you can decide whether it goes to the reviewer for a second round.
+  The no-link worlds are generated by the model itself, so they have neither.
+- **Unchanged.** There is no child×article seesaw. The approach-1 author×article → author×affiliation signal still depends on the attribution (35 of 300 with membership shares, 6 with row-normalised loadings), and none of its scores is above the family-wise reference.
 
-This is recorded as RL-511 and RL-512 in the run log, the design doc, M1_PROGRESS and ROLLING_NOTES, and is committed and pushed.
+### 5. What follows
+
+These are proposals, not decisions.
+
+1. **For the method note.** At K 4 the fitted cores are diagonal because of the loss landscape, not the start, so all between-community tie weight sits in memberships. Any reading of between-community structure has to come from memberships (seesaw, closure ratio, γ), not from the core. The production start stays: nothing better was found.
+2. **The absorption reading is supported as a description,** and the seesaw now has calibrated references. Its limits are:
+   - it locates the relation pair more sharply than the community pair;
+   - it cannot read relations with a single-relation facet (only γ can);
+   - it is clear for strong links and weak for weak ones;
+   - in article×article it describes a near-equivalent representation, not lost fit.
+3. **The article×article pair {1, 2} is now a finding:** between-community structure beyond model-generated worlds. Three ways to tell a weak link from misspecification, cheapest first; none has been run.
+   1. Read the same scores on the 100 saved stage-2 K-6 fits. This takes minutes and needs no fits. If K 6 splits communities 1 and 2 and the pattern disappears, misspecification at K 4 is the likelier reading.
+   2. A content reading of communities 1 and 2: titles and journals, with authors and organisations only as counts.
+   3. Misspecified no-link worlds as a second reference (for example generated at K 6 and fitted at K 4). These need CSF fits, roughly 50–100 small ones.
+4. **Brief version 3 is written:** new Tables 2, 3 and 5, Table 4 replacing version 2's Table 2, the revision stated in §0, and new caveat 8 and question 4. Do you want a second review round?
+5. **Still open from before:**
+   - whether the RL-504 readings enter the method note;
+   - the approach-1 planted check (only with your permission);
+   - the penalty question;
+   - proposals 2 and 3;
+   - the stage-3 analysis (`stage3_analysis.sh 4` / `6`);
+   - the D1 re-check;
+   - the stage-4 mode-detection procedure;
+   - the loss re-check at K 4.
+
+Code changes, all readings only:
+
+- New scripts: `fit/core_start_analysis.py`, `fit/planted_diag_analysis.py`.
+- New options: `--reuse` in `fit/planted_offdiag_analysis.py`; `--skip-real` and per-stage paths in `fit/absorption_review_checks.py`, which also gained the (e3) comparison.
+- Results: `fit/results/core_start_K4/`, `fit/results/planted_offdiag_diag/`, `fit/results/planted_offdiag/absorption_review_*`.
+
+Records: design doc, RUN_LOG RL-513, M1_PROGRESS, ROLLING_NOTES and the brief, committed and pushed.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 
