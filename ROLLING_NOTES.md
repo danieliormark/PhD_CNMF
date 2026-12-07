@@ -7,119 +7,76 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; proposal 3 (planted bridges) SUBMITTED, RL-516/517)
+## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; planted bridges approach 2 SUBMITTED (RL-516/517), approach-1 arm BUILT (RL-518))
 
 * **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); agenda
   points (1)–(2) DONE (RL-504). **Triangulation parsimonious** (owner): only short math-claim chains (memory
-  `feedback-triangulation-parsimony`). Community = latent dimension (RL-515).
-* **Proposal 3 (planted bridges):** SUBMITTED by the owner (stage `planted_bridges`, 100 fits, approach 2 only, RL-516).
-  Arms, shares, thresholds and readings plan are proposals. R5 corrected to the homogeneity reading (term 12) (RL-517).
-* **Waiting for the owner:** approach-1 arm (60 fits, ≈ 8–10 CPU-hours; author and organisation bridges, author×article
-  link; recommended now, RL-517). GLOSSARY E15 added (link vs mixed loadings outside single-relation facets).
-* **Next (mine):** code the readings (`fit/planted_bridges_readings.py`: R1, R2, R4; R5 = term-12 reading) while the fits
-  run; R2 can already run on the existing planted_offdiag link worlds; then proposal 2 on saved fits if R1–R2 overlap.
+  `feedback-triangulation-parsimony`). Community = latent dimension (RL-515). Approach-1 bridges arm approved (RL-518).
+* **Proposal 3 (planted bridges):** approach 2 SUBMITTED by the owner (stage `planted_bridges`, 100 fits; had not started
+  at RL-518). Approach-1 arm BUILT and smoke-tested (stage `planted_bridges_a1`, 60 fits, `bash
+  fit/slurm/planted_bridges_a1.sh`), owner to submit. Optional author×affiliation link worlds (10) offered, not included.
+  R5 = homogeneity reading (term 12) (RL-517). GLOSSARY E15 (RL-517).
+* **Next (mine):** code the readings (`fit/planted_bridges_readings.py`: R1, R2, R4, R5; both approaches; truth of
+  no-link / link worlds = `fitted_truth(ws, 4, approach)`) while the fits run; then proposal 2 on saved fits if R1–R2
+  overlap.
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
   re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs.
 
-## Latest output (2026-12-07, reply to "I have submitted the task. 1. ... author facet present in approach 1. Why? 2. ... Shouldn't triangulation through other facets also lead to a similar distinghushing problem?")
+## Latest output (2026-12-07, reply to "I approve the approach-1 arm, please build it")
 
-Thank you for submitting. I recorded the submission in M1_PROGRESS.
+The approach-1 arm is built and smoke-tested. It has not been submitted. To submit, from a CSF3 login node:
 
-### 1. Why the test leaves out approach 1 (authors)
+```
+bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_bridges_a1.sh
+```
 
-I built proposal 3 on the planted-world code, and that code supports approach 2 only. Its truths are approach-2 stage-2 fits, and its relations are approach 2's (RL-485).
+That is 60 fits in 8 array tasks, about 8–10 CPU-hours, in stage `planted_bridges_a1`.
 
-Approach-1 planted checks were left open in RL-504 ("whether an approach-1 planted check is wanted"). In RL-514 I sorted them as needed only if approach 1 is reported, and that is not settled: stage 3a compares the two approaches, and stage 4 runs 100 seeds for each. I should have said in the design report that the test covers approach 2 only.
+**Table 1. The approach-1 arm.**
+- *m:* the planted partner share.
+- *Worlds:* world seeds. Seed s takes its truth from the stage-2 approach-1 K-4 fit of hold-out group (s − 1) mod 10 (that group's lowest seed).
 
-What this leaves untested in approach 1:
-- In approach 1, authors are a facet in two relations (author×article and author×affiliation). Organisations attach to authors, not articles.
-- A co-authorship community link would sit in author×article, not in article×article.
-- RL-504 found that at least about half of approach-1 organisations' cross-community tie cells are entity-level. That reading has no planted calibration.
+| Part | Bridges in | m | Community link | Worlds | Fits |
+|---|---|---|---|---|---|
+| No-link reference | – | – | none | 1–10 | 10 |
+| Author bridges | author | 0.25, 0.5 | none | 1–10 | 20 |
+| Organisation bridges | organisation | 0.25, 0.5 | none | 1–10 | 20 |
+| Link reference | – | – | author×article, ρ 0.3 | 1–10 | 10 |
 
-**Proposal:** an approach-1 arm, built like the approach-2 one.
-- `approach` becomes a world-spec key with default 2, so existing worlds stay identical.
-- Truths come from the stage-2 approach-1 K-4 fits, with approach 1's λ_child (702.80).
-- Fits (60 in total):
-  - 10 no-link worlds;
-  - 20 with author bridges (2 shares × 10 worlds);
-  - 20 with organisation bridges (2 shares × 10 worlds);
-  - 10 with an author×article community link at ρ 0.3.
-- Optionally, 10 more with an author×affiliation link, for the organisations' homogeneity reading.
-- Approach-1 fits take a median of 8.0 minutes (6.6 for approach 2), so the 60 fits need about 8–10 CPU-hours.
-- Author data stay on RDS, and the readings report counts only.
+**Table 2. Planted bridges in approach-1 world 1.**
+- *Eligible:* entities with main share ≥ 0.9 and at least 2 ties.
+- *Chosen:* entities given bridge loadings (10 % of eligible).
+- *Median ties:* median tie count of the chosen entities, over all their relations.
+- *Realised partner share:* share on the partner dimension after planting.
 
-I recommend building it now, because approach 1 enters stage 4 either way and the cost is small. Whether approach 1 is reported is your decision. If you prefer to wait for stage 3a, nothing is lost.
+| Facet | Entities | Eligible | Chosen | Median ties | Realised partner share |
+|---|---|---|---|---|---|
+| author | 10,052 | 6,467 | 647 | 2 | equal to m (0.250 / 0.500) |
+| organisation | 2,511 | 1,286 | 129 | 4 | equal to m (0.250 / 0.500) |
 
-### 2. What separates a community link from mixed loadings outside single-relation facets
+What each part tests:
+- **Authors** are in two relations in approach 1, so they test R1 and R2 for a social facet in more than one relation.
+- **Organisations** are a single-relation facet in approach 1 (author×affiliation only). Their bridges give a planted check of the homogeneity reading (term 12) there.
+- **The author×article link** at ρ 0.3 carries 0.229 of that relation's expected tie weight. The other relations stay diagonal.
 
-The glossary already has the basis:
-- Term 7 defines a **single-relation facet**, which RL-503 called a leaf facet.
-- E13 explains that within one relation a community link and mixed loadings are the same fit, and that across relations they can differ.
+What changed in the code:
+- Planted worlds take an optional `approach` key, default 2. The true structures and relations follow it.
+- Approach-2 worlds are byte-identical to before: the same three hashes.
+- `run_fit` stops a job whose world approach differs from the job's approach.
+- The approach-1 production settings are copied from the stage-2 approach-1 specs. They match approach 2 except λ_child = 702.80 (basis 2,342.68 × r 0.3).
+- New job list `jobs_planted_bridges_a1.jsonl` (60 distinct ids, none shared with an earlier list) and script `planted_bridges_a1.sh`.
+- The submitted approach-2 list is untouched, because the array reads it by line number. The jobs module still regenerates it byte-identically.
 
-Your second question goes further, so I added E15. In short:
+Smoke test: author bridges, organisation bridges and the author×article link world, at 40 epochs each. All outputs were written, approach 1 is recorded in world and spec, and peak memory was 2.3 GB.
 
-**What makes the difference.** Two features of the apparatus:
-- An entity's loadings are shared by all its relations, while a core matrix belongs to one relation.
-- Every factor and core cell is non-negative.
+Effect on your submitted approach-2 array: none of its fits had started, so they will all run the edited code. For approach-2 jobs the edits change no result, because the new key defaults to 2. Only the code hashes recorded in the manifests change.
 
-As a result, the two descriptions add predicted ties in different places.
+**Not included:** the optional author×affiliation link worlds (10 fits). I read your approval as covering the 60 fits I listed. Those worlds would give the organisations' homogeneity reading a link reference in approach 1, as the article×affiliation link worlds do in approach 2. One flag adds them (`--with-affiliation-link`); tell me if you want them.
 
-**Table 1. Where each description adds predicted cross-dimension ties.**
-- *Relations:* which relations get the extra predicted ties.
-- *Entities:* between which entities.
-
-| | Community link Z^(r)_kl | Entity i with loadings on k and l |
-|---|---|---|
-| Relations | relation r only | every relation of i |
-| Entities | every entity loading on k with every entity loading on l, in proportion to the two loadings | entity i with every entity loading on l |
-
-**Worked example**, K = 2, dimensions A and B. Suppose the truth has a community link from A to B in article×article: Z = [[1, 0.3], [0, 1]].
-- Moving the link into the articles' loadings keeps article×article unchanged.
-- Keeping child×article unchanged as well would need its core to become Z⁻¹ = [[1, −0.3], [0, 1]]. That has a negative cell, which is not allowed.
-- Without that cell, each A-article with a loading on B predicts ties to B-children in child×article that the data do not have.
-
-That is the cost the seesaw reading looks for: under-reconstruction in the relation carrying the link, together with over-reconstruction in another relation.
-
-A single-relation facet has no other relation, so there the rewrite is free (E13). Example: the same link in article×journal gives exactly the same fit as moving every B-journal's loading from (0, 1) to (0.3, 1). I checked this numerically; the largest difference was 1e-16.
-
-**Does triangulation through other facets bring the problem back?** Not in general. The evidence in the other relation does not depend on reading individual partners correctly:
-- A loading on B predicts ties to all of dimension B, in proportion to each entity's B-loading.
-- So giving the article's own children some B-loading does not remove its over-prediction to the other B-children.
-- It also makes those children over-predict in their own relations (parent×child, and ties to other articles).
-- Nothing can cancel, so the cost builds up along the chain instead of being passed on.
-
-The evidence does rest on one thing: dimension B must be anchored by many entities whose ties stay within B. This is E13's "pure entities" condition.
-
-The problem does come back in three cases:
-1. **The same pattern in every relation.** Suppose every core can be written as Z^(r) = M_a D_r M_bᵀ, with one non-negative matrix M_f per facet and D_r diagonal. Then mixing each facet's loadings by its M_f, with diagonal cores, gives exactly the same fit.
-   - Example: M = [[1, 0.2], [0.2, 1]] in every facet gives M Mᵀ = [[1.04, 0.4], [0.4, 1.04]], a community link of 0.4 in every relation. I checked this numerically.
-   - In that case, "a relationship between communities in every relation" and "every entity partly on both dimensions" (overlapping dimensions) are one fit. No entity is pure, so nothing anchors the distinction.
-   - A single-relation facet is the special case: with only one relation, any core factors this way.
-2. **Few ties.** What the mixed description costs in another relation grows with the entity's ties there. An entity with ties in only one relation behaves like an entity of a single-relation facet, whatever its facet. Children have a median of 2 ties.
-3. **The search.** That the model can in principle tell the two apart does not mean the fit finds the better description.
-   - Real K-4 fits are diagonal in effect.
-   - In planted child×article worlds, the production start missed better full-core solutions (RL-513).
-   - So the distinction shows up as misfit (the seesaw), not as a community link in the core.
-
-The planted record follows this ordering:
-- Community links in single-relation facets were never kept in the core (RL-503).
-- Article×article kept 0.93 of a strong link (ρ 0.6), but only 0.15 at ρ 0.3.
-- The seesaw reading detected an absorbed child×article link (RL-504).
-
-So for entities in several relations the distinction is a matter of degree. It depends on how many ties the entity has, and on how much the pattern differs between relations. Proposal 3's R1 and R2 measure how far it goes, per facet and tie-count band.
-
-**Correction to R5 in the readings plan.** I wrote that R5 asks whether the articles tied to a mixed organisation or journal are themselves split over the two dimensions. Under a diagonal core that holds by construction, so it cannot separate the two cases.
-
-What can separate them within a single-relation facet:
-- A community link gives the same re-mixing to every entity of the facet: U^(b)Zᵀ applies one matrix to all rows.
-- Bridges concentrate the mixing on some entities.
-
-That is what the existing homogeneity reading (term 12) tests. It counts the entities with no cross-dimension tie cells, against what one common cross rate would allow. R5 is now that reading. It will be calibrated for the first time on known bridges (arm A's organisations and journals), against the article×affiliation and article×journal link worlds. No new fits are needed.
-
-Recorded as RL-517 (GLOSSARY E15, design doc, RUN_LOG, M1_PROGRESS, ROLLING_NOTES) and pushed.
+Recorded as RL-518 (design doc, RUN_LOG, M1_PROGRESS, ROLLING_NOTES) and pushed.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

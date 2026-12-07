@@ -7025,3 +7025,14 @@ again when every core factors as M_a D_r M_bᵀ with one non-negative matrix per
 link 0.4 in every relation, checked to 1e-16), weak for entities with few ties in other relations, and seen only as
 misfit when cores stay diagonal. R5 (RL-516 plan) corrected to the homogeneity reading (term 12) on arm A organisation /
 journal bridges vs link worlds.
+
+### RL-518 — 2026-12-07 — Approach-1 bridges arm approved and built, smoke-tested, not submitted
+Owner: "I approve the approach-1 arm, please build it". Stage `planted_bridges_a1`, 60 fits: no-link worlds 1–10, author
+bridges and organisation bridges × m 0.25 / 0.5 × worlds 1–10, author×article link ρ 0.3 worlds 1–10. Approach-1 settings
+from stage-2 approach-1 spec.json (λ_child 702.80, basis 2342.6778). World 1: authors 647 / 6,467 eligible (median 2
+ties), organisations 129 / 1,286 (median 4), realised partner share = m; link share 0.229. Code: `approach` world-spec
+key (default 2; approach-2 world hashes unchanged), run_fit approach guard, jobs module `--arm a1`,
+`fit/slurm/jobs_planted_bridges_a1.jsonl`, `fit/slurm/planted_bridges_a1.sh`. Smoke test 3 jobs × 40 epochs passed
+(2.3 GB). Submitted approach-2 array (RL-517) had not started: it runs the edited code, results unaffected (key defaults
+to 2), manifest code hashes differ. Optional author×affiliation link worlds (10) not included (not separately approved).
+Owner submits: `bash fit/slurm/planted_bridges_a1.sh`.

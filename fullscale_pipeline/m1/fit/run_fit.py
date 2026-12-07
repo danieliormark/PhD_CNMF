@@ -89,6 +89,7 @@ def run_one(job, out_root):
     world = None
     if job.get("world"):             # planted off-diagonal test (2026-12-04, RL-485): a planted world replaces the data
         from .planted_offdiag import make_world
+        assert int(job["world"].get("approach", 2)) == int(job["approach"]), "world and job approach differ"
         rds, Ut_w, Zt_w, world = make_world(job["world"], build)
         json.dump(world, open(os.path.join(d, "world.json"), "w"), indent=1)
         np.savez_compressed(os.path.join(d, "truth_Z.npz"), **{r: z for r, z in Zt_w.items()})

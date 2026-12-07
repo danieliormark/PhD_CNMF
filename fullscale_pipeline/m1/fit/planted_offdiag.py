@@ -7,7 +7,8 @@
 # (no links between communities strong enough to detect) or the method on data this sparse (links that exist are turned
 # into mixed memberships)?
 #
-# World (approach 2, K_true = 4, the trial's own facet sizes, missing rows and hold-out rules):
+# World (approach 2 unless the spec says "approach": 1 (approach-1 bridges arm, RL-518), K_true = 4, the trial's own facet
+# sizes, missing rows and hold-out rules):
 #   truth "fitted":    memberships and diagonal cores of a real stage-2 approach-2 K-4 fit at r* (one hold-out group per
 #                      world seed, its lowest seed); realistic membership mixing and degrees; child hyperedges are the real
 #                      ones, so the word-similarity regulariser (lambda_child) acts as in production.
@@ -41,14 +42,15 @@ TRUTH_STAGE_DIR = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
 
 
 # --------------------------------------------------------------------------------------------- truth
-def truth_fit_dir(world_seed, K=4):
-    """The stage-2 approach-2 fit at r* (J*) that is the planted truth of a world seed: hold-out group (world_seed - 1)
+def truth_fit_dir(world_seed, K=4, approach=APPROACH):
+    """The stage-2 fit at r* (J*) of the approach (default 2; approach 1 for the approach-1 bridges arm, RL-518) that is
+    the planted truth of a world seed: hold-out group (world_seed - 1)
     mod 10, and among that group's fits the seed of rank (world_seed - 1) // 10 (rank 0 = lowest seed). World seeds 1-10
     are unchanged (lowest seed of group world_seed - 1); 11-50 (more worlds, RL-511) use the groups' other seeds."""
     os.environ.setdefault("M1_ALIGNED", "1")
     from .stage2_readings import stage2_cells
     g, rank = (world_seed - 1) % 10, (world_seed - 1) // 10
-    t = [x for x in stage2_cells({APPROACH: (K,)}) if x[3] == g]
+    t = [x for x in stage2_cells({approach: (K,)}) if x[3] == g]
     assert t, f"no stage-2 fits for group {g}"
     dirs = t[0][4]
     seeds = [json.load(open(d + "/spec.json"))["job"]["seed"] for d in dirs]
@@ -56,10 +58,10 @@ def truth_fit_dir(world_seed, K=4):
     return dirs[int(np.argsort(seeds, kind="stable")[rank])]
 
 
-def fitted_truth(world_seed, K=4):
+def fitted_truth(world_seed, K=4, approach=APPROACH):
     os.environ["M1_ALIGNED"] = "1"                       # aligned numbering: community k is the same across facets
     from .aggregate import load_UZ
-    d = truth_fit_dir(world_seed, K)
+    d = truth_fit_dir(world_seed, K, approach)
     U, Z = load_UZ(d)
     Z = {r: np.diag(np.diag(z)) for r, z in Z.items()}   # off-diagonal cells (at the positivity floor) set to 0
     return U, Z, d
@@ -222,17 +224,21 @@ def relation_data(name, shape, r, c, v, missing_rows, weight, rng, diag):
 
 
 def make_world(spec, build=None):
-    """spec: {"truth": "fitted"|"synthetic", "world_seed": int, "link_relation": str, "rho": float, "density": float, "K": 4}.
-    Returns (rds, U_true, Z_true on the data's scale, info)."""
+    """spec: {"truth": "fitted"|"synthetic", "world_seed": int, "link_relation": str, "rho": float, "density": float, "K": 4}
+    (+ optional "approach": 1 | 2, default 2 — approach-1 bridges arm, RL-518; absent = worlds unchanged; + optional
+    "bridges", RL-516). Returns (rds, U_true, Z_true on the data's scale, info)."""
     build = build or D.Build()
     K = spec.get("K", 4); ws = int(spec["world_seed"])
-    trial = D.fit_data(build, APPROACH, group=0)
+    ap = int(spec.get("approach", APPROACH))
+    trial = D.fit_data(build, ap, group=0)
     if spec["truth"] == "fitted":
-        U, Z, src = fitted_truth(ws, K)
+        U, Z, src = fitted_truth(ws, K, ap)
     else:
         U, Z = synthetic_truth(ws, trial, K); src = None
     rng = np.random.default_rng(20_000 + ws)
     rds, Zt, info = [], {}, {"truth_source": src, "relations": {}}
+    if "approach" in spec:
+        info["approach"] = ap
     if spec.get("bridges"):                              # planted mixed entities (proposal 3, RL-516); absent: unchanged
         bs = spec["bridges"]
         rel = {td.name: (td.row_facet, td.col_facet) for td in trial}
