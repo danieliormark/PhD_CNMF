@@ -72,7 +72,17 @@ Example: `(dummy_sibling help/P/en)` and `(dummy_cousin help/P/en)` are one chil
 scaled to Frobenius norm 1 before fitting (so every relation enters the loss with the same total size; line ~860,
 `target_norm_sq = 1.0`).
 
-**Community** — one of the K latent groups; column k of every factor matrix. Indexed k, l.
+**Community (latent dimension) k** — one of the K latent dimensions of the factorisation, shared by every facet:
+column k of every factor matrix and row / column k of every core matrix. Indexed k, l. *Owner (2026-12-07): at the
+level of the apparatus a community is a dimension, a latent interaction space, not a set of entities — with soft
+loadings no entity is inside or outside it ("community a contains 0.6 of an article" is not what the model says);
+theoretical readings are kept apart and come later.* Every entity i of facet f has a non-negative loading U^(f)_ik on
+every dimension, and a membership share p_ik (its weighted loadings normalised to sum 1). A tie's reconstructed weight
+is a sum over pairs of dimensions, x̂_ij = s_r Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl: core cell Z^(r)_kl sets how strongly
+dimension k on facet a's side combines with dimension l on facet b's side in relation r. With a diagonal core a tie is
+reconstructed only through dimensions on which both its ends load. "Member of community k", "k-entity" (entity whose
+largest share is on k) and "mixed membership" (loadings spread over several dimensions) are shorthand for loadings and
+shares, never for set membership.
 
 **Factor matrix U^(f)** — N_f × K, non-negative; cell U^(f)_ik = how strongly entity i loads on community k. These cells
 are parameters, changed by Adam (`U_raw` / `U_pos`, lines 785–797). Every column has N_f cells.
@@ -324,6 +334,8 @@ Explanation E3.
 *Owner (2026-12-05): "if you use word link, the reader should understand which link do you mean at that moment: between
 communities in core tensor Z, between entities, the link in data or the link we reconstruct". The terms below are used in
 that sense only; "link" alone always means a community link (term 3).*
+*Owner (2026-12-07): "community" = latent dimension (entry "Community (latent dimension) k" above); "members of community
+k" below means entities in proportion to their loadings on dimension k.*
 
 1. **Tie (data tie)** — a non-zero cell x_ij of relation r's data matrix X_r (rows = entities of facet a, columns =
    entities of facet b): an observed connection between entity i and entity j (article i appears in journal j; article i

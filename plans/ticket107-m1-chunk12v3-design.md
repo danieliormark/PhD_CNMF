@@ -3462,3 +3462,16 @@ fits, calibrated by proposal 3), method-note wording (owner's decision), {1,2} a
 interpretation; DROP (curiosity) — K-6 read, misspecified worlds, separate content reading of 1 and 2, γ calibration
 against misspecification, approach-1 attribution and planted check unless approach 1 is reported, second review round.
 Order: stage-3 analysis, proposal-3 design for approval, proposal 2.]*
+
+*[2026-12-07, **communities described as latent dimensions; K recheck and loss comparisons** (owner: "I'd rather think
+of them as dimentions/latent interaction spaces ... distinguishing what we are detecting in terms of cnmf apparatus from
+potential theoretical interpretations ... should try to align with how cnmf works"; "do we need to recheck anything for
+different K to see if non-diagonal solutions could have ended up with smaller or equivalent loss/prediction accuracy?
+... for equal K we can use loss to compare some models options?"; RL-515). **Terminology (owner):** at the apparatus
+level community k = latent dimension k (column k of every factor matrix, row / column k of every core); entities have
+loadings, not set membership; theory readings kept apart (GLOSSARY entry "Community (latent dimension) k"). Proposed,
+not decided: no K recheck for the K-4 analysis — K 13 (RL-280) and K 4 (RL-513) agree (structured starts end diagonal;
+random-start links come with higher training loss and lower held-out scores); a small K-6 start check (≈ 40 fits) only if
+K 6 is used; unreachable better solutions cannot be excluded by start tests at any K. Training loss compares fits only
+for the same problem (same loss cells, relation weights, loss form, regulariser, K), judged against the seed spread;
+otherwise held-out scores; at equal loss the diagonal core (K vs K² cells) is preferred.]*

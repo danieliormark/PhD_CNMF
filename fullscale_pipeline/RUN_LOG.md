@@ -6985,3 +6985,13 @@ second review round of brief v3. Substantive reading and the necessary / drop so
 support of mixedness), method-note wording, {1,2} co-authorship excess as one line of the stage-3/4 interpretation;
 dropped as curiosity = K-6 read, misspecified no-link worlds, separate content reading of 1 and 2, γ calibration
 against misspecification, approach-1 attribution / planted check (unless approach 1 is reported), second review round.
+
+### RL-515 — 2026-12-07 — Communities as latent dimensions (terminology); K recheck not needed; when loss compares fits (no fits)
+Owner: communities to be explained "as dimentions/latent interaction spaces", aligned with how CNMF works, apart from
+theory; asked whether other K need a recheck of non-diagonal solutions and whether loss can compare options at equal K.
+GLOSSARY: "Community" entry rewritten as "Community (latent dimension) k" plus a note in the terminology section; memory
+`feedback-community-as-dimension`. Answer (proposals): no K recheck for the K-4 analysis (K 13 start test 2, RL-280:
+5 / 10 / 20 % starts end diagonal, random article×article core +1.18 (SE 0.27) data loss, held-out value −0.0061; K 4,
+RL-513); small K-6 check only if K 6 is used. Loss compares fits only with an identical objective on identical loss
+cells (starts, seeds, diagonal vs full core); options that change the objective, the facets, K or the hold-out group are
+compared by held-out scores.

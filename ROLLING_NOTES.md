@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; absorption review (a)–(h) done, RL-513; next steps sorted, RL-514)
+## State (2026-12-07, ticket 107 M1 — K₁ = K₂ = 4 decided; absorption review (a)–(h) done, RL-513; next steps sorted, RL-514; terminology RL-515)
 
 * **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); agenda
   points (1)–(2) DONE (RL-504). **Triangulation parsimonious** (owner, 2026-12-07): only short math-claim chains;
@@ -21,66 +21,74 @@
   method-note wording (K-4 cores diagonal; read relations between communities through memberships); drop as curiosity:
   K-6 read, misspecified worlds, separate content reading of 1 and 2, γ calibration vs misspecification, approach-1
   attribution / planted check unless approach 1 is reported. Order: stage-3 analysis → proposal-3 design → proposal 2.
+* **Terminology (owner, RL-515):** community = latent dimension (GLOSSARY); no K recheck proposed (K-6 start check only if
+  K 6 is used); loss compares fits only for the same problem, else held-out scores.
 * **Other open items:** whether the RL-504 readings enter the method note; penalty question; stage-3 analysis (owner
   submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs.
 
-## Latest output (2026-12-07, reply to "1. an organisational thing: I do not have a subscrition for the model performing triangulations ... 2. what do the findings of the test mean substantively? ...")
+## Latest output (2026-12-07, reply to "0. overall a great report ... 1. ... dimentions/latent interaction spaces ... 3. do we need to recheck anything for different K ...")
 
-### 1. Triangulation
+Thank you.
 
-I mostly agree, with one qualification.
+### 1. Communities as dimensions
 
-- **Where I agree.** External triangulation is worth its cost mainly for derivations I present as exact and that you cannot check yourself: for example, the two properties every stationary point has, or what γ measures. Empirical claims are better checked by tests we run ourselves, such as planted worlds and no-link worlds. That is what (g)–(h) did.
-- **My qualification.** A short reasoning chain from mathematics to interpretation also deserves a check when one step is not obvious, for example "this pattern can only arise from X". It should still be short.
-- **The last report.** It was written for you. Brief version 3 was the reviewer document, and at about 350 lines it is far too long for that use.
-- **Proposal.** No second review round. The brief's main mathematical claims, the two stationary-point properties, have meanwhile been checked numerically on the fits. Per relation, the reconstructed total is 0.987–1.007 of the data total. Each entity's weighted residual summed over its relations is 0.07–0.4 % of its data, against 10–60 % within one relation. So I see nothing that currently needs triangulation. In future I would propose a triangulation only for a derivation, as a math-only note of about one page. I saved this as a working rule.
+I agree. Set language is not what the model computes. At the level of the apparatus, community k is **latent dimension k**, shared by every facet. It is column k of every factor matrix, and row and column k of every core matrix.
 
-### 2. What the findings mean substantively
+No entity is inside or outside a dimension. Each entity has a non-negative loading on every dimension. A tie's reconstructed weight is a sum over pairs of dimensions:
 
-Three terms first:
+$$\hat x_{ij} = s_r \sum_{k}\sum_{l} U^{(a)}_{ik}\, Z^{(r)}_{kl}\, U^{(b)}_{jl}$$
 
-- A **community** is a group of entities spread across facets: articles, word sets, organisations, journals.
-- A **community link** is an off-diagonal core cell. It says "members of community A systematically tie to members of community B" in one relation, for example "A's articles share authors with B's articles".
-- A **mixed membership** means one entity belongs partly to A and partly to B.
+Here x̂_ij is the reconstructed weight of the tie between entity i of facet a and entity j of facet b in relation r. U^(a)_ik is entity i's loading on dimension k. Z^(r)_kl is the core cell that sets how strongly dimension k on a's side combines with dimension l on b's side. s_r is the relation's scale. "Latent interaction space" fits this well: each dimension is a channel through which ties are reconstructed.
 
-**What we now know**
+Worked example: an article whose shares are (0.6, 0.4, 0, 0). The model does not say "community 1 contains 0.6 of this article". It says the article's ties are reconstructed through dimensions 1 and 2, more through dimension 1.
 
-1. **At K 4 the model describes the field as four overlapping communities, never as four communities joined by community links.**
-   - Every tie between communities is represented by entities that belong partly to both.
-   - This is what the data and the model prefer, not a by-product of how fits start. Starts with links open close them again or end clearly worse.
-   - Consequence for interpretation: anything we say about relations between communities has to be read from the mixed members, such as which articles, organisations or journals sit between A and B. It cannot be read from the core.
+The last report's results, restated in this language:
 
-2. **Whether that loses substance depends on the relation.**
-   - **Co-authorship (article×article).** Suppose A's articles often share an author with B's articles. The model can say this either as a community link A→B or by making a few articles partly A and partly B. In the planted worlds both descriptions fit the data almost equally well (a difference of 0.7 on a loss of about 1,500). So for co-authorship they are the same claim as far as the data can tell, and reading overlap loses nothing.
-   - **Semantics (child×article).** A strong pattern of A's word sets appearing in B's articles would not be represented as such; in planted worlds the model then often blurs or loses a community. The real data show no sign of this. There is no seesaw, and γ (0.16) is far from what even a weak planted link produces (0.05 at ρ 0.1). So the semantic communities are not distorted by hidden borrowing of any size we can detect.
-   - **Organisations, journals, parents.** These entities take part in one relation only, so a community link and mixed memberships are literally the same fit there (known since RL-503/504). An organisation's mixedness may therefore be a community-level tie.
+- **Diagonal cores.** At K 4 every core is diagonal in effect. So each tie is reconstructed only through dimensions on which both its ends load. Take a tie between an article that loads mainly on dimension 1 and one that loads mainly on dimension 2. The model rebuilds it only to the extent that one or both of them also load on the other's dimension. That is what "absorption into mixed memberships" means at the apparatus level.
+- **Pair {1, 2}.** Co-authorship ties between articles loading mainly on dimension 1 and articles loading mainly on dimension 2 are more numerous than this reconstruction gives.
+- **Theory kept apart.** Whether a dimension corresponds to an epistemic community is a question for the later theory–maths step.
 
-3. **One substantive signal: communities 1 and 2 share more co-authorship than four overlapping communities generate.**
-   - The excess is in article×article; the same pair is over-predicted in article×affiliation.
-   - In plain terms, articles of communities 1 and 2 share authors more than their organisations' overlap would lead one to expect. That is consistent with people working across 1 and 2 without their organisations being shared to the same degree.
-   - It is weak: between a planted link of strength 0.1 and one of 0.3.
-   - Whether it is a "bridge" or the four-community partition lumping something cannot be settled with simulated worlds. By point 2, for co-authorship that distinction would not change what the data say.
+I updated the GLOSSARY entry ("Community (latent dimension) k") and noted that "member", "k-entity" and "mixed membership" are shorthand for loadings and shares. I also saved this as a working rule.
 
-**What to explore next**
+### 3a. Do other K values need a recheck for non-diagonal solutions?
 
-| Item | Necessary or curiosity | Why |
+Not for what we report at K 4. Two values of K far apart give the same picture, in both approaches:
+
+- **K 4 (this test).**
+  - Starts with community links at 50 % ended diagonal.
+  - Random starts that kept links ended with a training data loss 25–35 higher. The seed-to-seed 95th percentile is about 3.
+  - The same random starts had lower held-out existence scores (by 4–5 seed SDs).
+- **K 13 (start test 2, RL-280).**
+  - Starts with links at 5, 10 and 20 % all ended diagonal, apart from a trace in article×journal at 20 %.
+  - A start with a random article×article core kept a link, but its training loss was higher (+1.2, SE 0.3) and its held-out value score lower (−0.006).
+
+A recheck becomes necessary only if K 6, the reserve, is ever used. Then a small version of this test at K 6 would do: random starts and 50 % starts, about 40 fits.
+
+One limitation does not go away at any K. No start test can rule out a better non-diagonal solution that none of our starts reaches; the planted child×article worlds show such solutions can exist. More start tests would not remove that limitation. I therefore class further K rechecks as curiosity.
+
+### 3b. Can loss compare model options at equal K?
+
+Yes, but only when the two fits solve the same problem. That means the same data and hold-out split (hence the same loss cells), the same relation weights and loss form, the same regulariser and weight, and the same K. Then a lower training objective means a better solution of that problem. Differences must be judged against the seed-to-seed spread: a median of about 1 and a 95th percentile of about 3 on a loss of about 1,500. When an option changes the problem, use the held-out scores. These are existence and value, scored by a fixed rule on held-out cells, which is how K and the approaches are compared.
+
+| Option compared (same K) | Same problem? | Compare by |
 |---|---|---|
-| Proposal 3: planted bridging entities (known bridging and pure entities, with and without community links) | **Necessary** | Point 1 makes mixed memberships the only route to between-community relations. We need to know whether a mixed entity in a fit is a genuine bridge or a pure member made to look mixed because its community as a whole ties to another. Needs CSF fits; I would bring a design first (rough size 100–200 small fits). |
-| Proposal 2: is an entity's mixedness supported in all its relations or only one? | **Necessary**, but only after proposal 3 | This is the reading for the real fits. Mixedness that absorbs a community link should show up in one relation only. Proposal 3 tells us whether that separation works. Saved fits only. |
-| Method note: K-4 cores are diagonal; between-community structure is read through memberships; seesaw and γ as a check, with the {1, 2} result | **Necessary** (writing, your decision) | It changes how every later result is phrased. |
-| The {1, 2} co-authorship excess | Necessary only as one line in the stage-3/4 interpretation | Those community readings happen anyway. |
-| K-6 read, misspecified no-link worlds, separate content reading of 1 and 2 | Curiosity, drop | They would separate "link" from "lumping", which point 2 shows makes no difference for co-authorship; K is decided. |
-| γ calibration against misspecification | Curiosity, drop | It answers the same link-vs-lumping question. |
-| Approach-1 attribution question; approach-1 planted check | Drop unless approach 1 becomes the reported approach | The signal is not robust and nothing rests on it. |
-| Second review round of brief version 3 | Drop | See part 1. |
+| Starts (production, 50 %, random), seeds | yes | training objective and held-out scores; seeds give the noise yardstick |
+| Diagonal vs full core | yes (the diagonal model is a special case) | training objective, then parsimony; held-out scores |
+| λ_child, relation weights (e.g. D1 journal weighting), damping | no: the objective itself changes | held-out scores |
+| Approach 1 vs 2 | no: different facets and relations | held-out scores on a common rule |
+| Different K | no: training loss always falls as K grows | held-out scores |
+| Different hold-out groups | no: different loss cells | compare only within a group (pairing) |
 
-*Table 1. Candidate next steps. "Necessary" means a result we plan to report depends on it. "Curiosity" means it would not change what we report.*
+*Table 1. When training loss can compare two fits. "Same problem" means an identical objective on identical loss cells. "Training objective" is the data loss plus the λ_child term; the data loss alone and the held-out scores show which fit describes the data better.*
 
-Suggested order: the stage-3 analysis first (already queued for you to submit), then my design for proposal 3 for your approval, then proposal 2 on the saved fits.
+Two cautions follow from the table:
 
-(The background-task notice above refers to a waiting loop from earlier; its outputs are complete and were used in the last report.)
+- **Which loss to compare.** With a regulariser, the full objective says which solution optimises better. The data loss and the held-out scores say which fit describes the data better.
+- **Parsimony.** At equal loss, fewer free parameters favour the simpler model. A diagonal core has K free cells per relation instead of K². At K 4 it also matches the full-core fits on held-out existence (−0.001, within noise), so it is preferred on both counts.
+
+Recorded as RL-515, pushed.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 
