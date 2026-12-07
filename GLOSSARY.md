@@ -1143,6 +1143,46 @@ worlds (whole worlds resampled), which with 5 worlds still understates the uncer
 worlds of each world's largest score, which controls the chance of any false flag among a fit's 84 scores rather than per
 score.
 
+### E15. Outside single-relation facets, what lets the fit tell a community link from mixed loadings, and when does that fail?
+*(2026-12-07, owner: "We agreed that for leaf facets and their entities we cannot distinguish ... But what allows us to
+make such a distinghusing for non-leaf facets and their entities? Shouldn't triangulation through other facets also lead
+to a similar distinghushing problem?"; concepts only, builds on E13; RL-517.)* Communities are latent dimensions
+(terminology note, RL-515).
+
+**Why the rewrite costs.** Two features of the apparatus: an entity's loadings are shared by all its relations, while a
+core matrix belongs to one relation; and every factor and core cell is non-negative. A loading on dimension l therefore
+predicts ties to the whole of dimension l (every entity loading on l, in proportion to its loading) in every relation of
+the entity; a community link Z^(r)_kl adds predicted ties in relation r only, between every entity loading on k and every
+entity loading on l. Rewriting a community link of relation r as mixed loadings of a facet that also enters relation r′
+keeps r′ unchanged only with a compensating core in r′ that has a negative cell. K = 2: Z^(r) = [[1, 0.3], [0, 1]] moved
+into the facet's loadings needs Z^(r′) = (Z^(r))⁻¹ = [[1, −0.3], [0, 1]]. Without it, the mixed description over-predicts
+ties in r′ wherever the entity's ties there stay within one dimension (the seesaw, term 10; E14).
+
+**Why triangulation through other facets does not, in general, bring the single-relation problem back.** The evidence in
+r′ is not a reading of individual partners' loadings: an added loading on l predicts ties to all of dimension l, so giving
+the entity's own partners in r′ a loading on l does not remove its over-prediction to the other entities of l, and it
+makes those partners over-predict in their own relations. Nothing cancels (non-negativity), so the cost accumulates along
+the chain instead of being passed on. The evidence rests on dimension l being anchored by entities whose ties stay within
+l (E13 (iii)).
+
+**When it fails.**
+1. *The same pattern in every relation.* If every core can be written Z^(r) = M_a D_r M_bᵀ, with one non-negative matrix
+   M_f per facet f and D_r diagonal, then mixed loadings U^(f) M_f with diagonal cores D_r are the same fit:
+   $$U^{(a)} M_a D_r M_b^{\top} U^{(b)\top} = \big(U^{(a)}M_a\big)\,D_r\,\big(U^{(b)}M_b\big)^{\top}.$$
+   Example: M = [[1, 0.2], [0.2, 1]] in every facet gives M Mᵀ = [[1.04, 0.4], [0.4, 1.04]], a community link of 0.4 in
+   every relation. "Between-community ties in every relation" and "every entity partly on both dimensions" (overlapping
+   dimensions) are then one fit; no entity is pure, so nothing anchors the distinction. A single-relation facet is the
+   special case: with one relation, any core factors this way (M_b = Zᵀ, the other matrices identity).
+2. *Few ties.* What the mixed description costs in r′ grows with the entity's ties in r′. An entity with ties in one
+   relation only behaves like an entity of a single-relation facet, whatever its facet.
+3. *The search.* Identifiable in principle is not found in practice: when the fit keeps cores diagonal, the evidence shows
+   only as misfit (seesaw reading), not as a community link in the core.
+
+**Within a single-relation facet**, the rewrite U^(b)Zᵀ applies one matrix to every entity of the facet: a community link
+is the same fit as one common re-mixing of all its entities (E13). Mixing concentrated on particular entities (bridges)
+is not; that contrast is what the homogeneity reading (term 12) uses. A mixed entity of such a facet has tie cells in
+both dimensions by construction (its loadings follow its own ties), so that per-entity fact separates nothing.
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community

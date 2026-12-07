@@ -3508,3 +3508,25 @@ earlier list), `fit/slurm/planted_bridges.sh` (13 tasks × 8), `fit/run_fit.py` 
 worlds; smoke test 3 jobs at 40 epochs (child, journal, arm B) wrote every file, arm-B truth off-diagonal only in
 article×article (0.18 of the largest diagonal cell), 2.2 GB peak. Cost ≈ 10–15 CPU-hours. Not submitted. Arms, shares,
 fraction, thresholds and readings are proposals, not decisions.]*
+
+*[2026-12-07, **proposal 3 submitted; approach 1 not covered; what separates a community link from mixed loadings
+outside single-relation facets** (owner: "I have submitted the task. 1. I noticed that your test may not account for
+author facet present in approach 1. Why? 2. ... what allows us to make such a distinghusing for non-leaf facets and their
+entities? Shouldn't triangulation through other facets also lead to a similar distinghushing problem?"; RL-517).
+**Submitted** (owner): stage `planted_bridges`, 100 fits. **(1)** The planted-world code is approach-2 only (truths and
+relations, RL-485); approach-1 planted checks were open (RL-504) and sorted as needed only if approach 1 is reported
+(RL-514), which stage 3a / stage 4 leave open; the design report should have said so. Untested in approach 1: authors
+(two relations), co-authorship link in author×article, approach-1 organisations (RL-504 provisional reading). Proposed,
+not decided: approach-1 arm (`approach` world-spec key, default 2; truths stage-2 approach-1 K-4; λ_child 702.80):
+no-link 10, author bridges 2 shares × 10, organisation bridges 2 × 10, author×article link ρ 0.3 10 = 60 fits
+(optionally author×affiliation link 10), ≈ 8–10 CPU-hours (approach-1 stage-2 K-4 fits: median 8.0 min vs 6.6);
+recommended now. **(2)** Concept entry GLOSSARY E15: shared loadings + per-relation cores + non-negativity make the
+rewrite of a community link into mixed loadings cost in the entity's other relations (compensation would need a negative
+core cell); triangulation does not in general bring back the single-relation problem (a loading on l predicts ties to all
+of dimension l, nothing cancels), but does when (i) every core factors as Z^(r) = M_a D_r M_bᵀ with one non-negative
+matrix per facet (exactly the same fit as overlapping dimensions; single-relation facets are the special case),
+(ii) entities have few ties in their other relations, (iii) the fit does not find the better description (diagonal in
+effect; seesaw only). Algebra checked numerically (identities to 1e-16; Z⁻¹ has −0.3). **R5 corrected:** a mixed
+single-relation entity has tie cells in both dimensions by construction, so R5 = the existing homogeneity reading
+(term 12), calibrated on arm A organisation / journal bridges against the article×affiliation / article×journal link
+worlds (no new fits).]*

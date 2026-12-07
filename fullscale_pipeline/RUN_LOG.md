@@ -7011,3 +7011,17 @@ only in article×article (0.18 of max diagonal); 2.2 GB peak. Readings plan R1 (
 worlds), R4 (both present) necessary; R3 (= proposal 2) and R5 (organisations / journals) only if R1–R2 overlap.
 Design doc entry 2026-12-07 (RL-516). Design choices proposed, not decided. Owner submits:
 `bash fit/slurm/planted_bridges.sh`.
+
+### RL-517 — 2026-12-07 — Planted bridges submitted; approach 1 not covered (arm proposed); link vs mixed loadings outside single-relation facets (GLOSSARY E15); R5 corrected
+Owner: "I have submitted the task." (stage `planted_bridges`, 100 fits) and asked why approach 1's author facet is not in
+the test, and what distinguishes a community link from mixed loadings for facets in several relations ("Shouldn't
+triangulation through other facets also lead to a similar distinghushing problem?"). (1) Planted-world code is
+approach-2 only; approach-1 planted check open since RL-504, sorted as conditional in RL-514; omission not flagged in the
+RL-516 report. Proposed (not decided): approach-1 arm, 60 fits (no-link 10, author bridges 20, organisation bridges 20,
+author×article link ρ 0.3 10; optional author×affiliation link 10), ≈ 8–10 CPU-hours (approach-1 stage-2 K-4 median
+8.0 min per fit vs 6.6 approach 2). (2) GLOSSARY E15 added (concepts only): the rewrite costs outside single-relation
+facets because loadings are shared and cells non-negative (K 2 example: compensation needs core cell −0.3); it is free
+again when every core factors as M_a D_r M_bᵀ with one non-negative matrix per facet (M = [[1, 0.2], [0.2, 1]] →
+link 0.4 in every relation, checked to 1e-16), weak for entities with few ties in other relations, and seen only as
+misfit when cores stay diagonal. R5 (RL-516 plan) corrected to the homogeneity reading (term 12) on arm A organisation /
+journal bridges vs link worlds.
