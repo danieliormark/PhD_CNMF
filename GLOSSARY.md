@@ -931,6 +931,13 @@ prediction of that relation are unchanged: community links (off-diagonal cells o
 memberships of either facet. Worked example, K = 2: articles a1 (pure community 1) and a2 (pure 2), journal J. Reading A:
 J pure in 1, community link Z_12 = 0.5 → reconstructed J–a1 : J–a2 = 1 : 0.5. Reading B: J mixed (2/3, 1/3), Z diagonal →
 the same 1 : 0.5. The data of this relation hold only that ratio.
+*[Correction 2026-12-07 (RL-519): "never" holds for relations between two different facets. In a relation of a facet
+with itself (article×article) both ends of a tie use the same loading rows, so a mixing M of the loadings enters at both
+ends and can imitate only a core matrix of the form M D Mᵀ (M non-negative, D diagonal): symmetric, and with every cross
+cell at most the geometric mean of the two within cells, Z_kl ≤ √(Z_kk Z_ll) (Cauchy–Schwarz; K = 2 with rows (a, b) and
+(b, a): within a² + b² ≥ cross 2ab because (a − b)² ≥ 0). A stronger article×article community link can be told apart
+from mixed loadings within the relation itself. Planted article×article links (Z_kl = ρ √(Z_kk Z_ll), ρ ≤ 0.6) were all
+below this limit.]*
 
 **Across relations: sometimes.** A facet's factor matrix is shared by all its relations. Moving a community link of
 relation r into facet f's memberships changes f's rows for every relation of f; the other relations' cores would need
@@ -1155,7 +1162,9 @@ predicts ties to the whole of dimension l (every entity loading on l, in proport
 the entity; a community link Z^(r)_kl adds predicted ties in relation r only, between every entity loading on k and every
 entity loading on l. Rewriting a community link of relation r as mixed loadings of a facet that also enters relation r′
 keeps r′ unchanged only with a compensating core in r′ that has a negative cell. K = 2: Z^(r) = [[1, 0.3], [0, 1]] moved
-into the facet's loadings needs Z^(r′) = (Z^(r))⁻¹ = [[1, −0.3], [0, 1]]. Without it, the mixed description over-predicts
+into the facet's loadings needs Z^(r′) = (Z^(r))⁻¹ = [[1, −0.3], [0, 1]]. (The facet is at the row end of both relations, as articles
+are in child×article and article×journal in `fit/data.RELATIONS`; with the facet at the column end the negative number
+sits in the other off-diagonal cell. Worked through cell by cell in RL-519.) Without it, the mixed description over-predicts
 ties in r′ wherever the entity's ties there stay within one dimension (the seesaw, term 10; E14).
 
 **Why triangulation through other facets does not, in general, bring the single-relation problem back.** The evidence in
@@ -1177,6 +1186,12 @@ l (E13 (iii)).
    relation only behaves like an entity of a single-relation facet, whatever its facet.
 3. *The search.* Identifiable in principle is not found in practice: when the fit keeps cores diagonal, the evidence shows
    only as misfit (seesaw reading), not as a community link in the core.
+
+**Relations of a facet with itself (article×article).** Both ends use the same loading rows, so the imitating mixing M
+must satisfy M D Mᵀ = Z (E13 correction): Z = [[1, 0.3], [0.3, 1]] is imitated by A-articles (0.988, 0.152) and
+B-articles (0.152, 0.988) with an identity core matrix; multiplying every article row by Z itself would give within-A
+ties of 1.09 instead of 1. Undoing this mixing in the articles' other relations needs M⁻¹ = [[1.036, −0.159], [−0.159,
+1.036]], again negative cells. A community link with a cross cell above √(Z_kk Z_ll) cannot be imitated at all.
 
 **Within a single-relation facet**, the rewrite U^(b)Zᵀ applies one matrix to every entity of the facet: a community link
 is the same fit as one common re-mixing of all its entities (E13). Mixing concentrated on particular entities (bridges)

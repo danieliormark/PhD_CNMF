@@ -7036,3 +7036,14 @@ key (default 2; approach-2 world hashes unchanged), run_fit approach guard, jobs
 (2.3 GB). Submitted approach-2 array (RL-517) had not started: it runs the edited code, results unaffected (key defaults
 to 2), manifest code hashes differ. Optional author×affiliation link worlds (10) not included (not separately approved).
 Owner submits: `bash fit/slurm/planted_bridges_a1.sh`.
+
+### RL-519 — 2026-12-07 — Link vs mixed loadings re-explained; article×article example corrected (GLOSSARY E13, E15); planted bridges approach 2 complete
+Owner questioned the RL-517 example (article×article as example; how a link moves into one facet's loadings; why the
+other relation needs Z⁻¹) and asked for a re-explanation for limited matrix algebra ("please be careful with
+language"). Correction: in article×article the same loading rows sit at both ends, so mixing imitates only core matrices
+M D Mᵀ (symmetric, cross ≤ √(Z_kk Z_ll)); multiplying rows by Z gives within-A 1.09 instead of 1; [[1, 0.3], [0.3, 1]]
+= mixing (0.988, 0.152) / (0.152, 0.988); undoing it elsewhere needs M⁻¹ with −0.159. Between two facets: rows × Z with
+identity core matrix reproduce the relation exactly; article×journal would then need Z⁻¹ = [[1, −0.3], [0, 1]] (articles
+at the row end). GLOSSARY E13 correction note and E15 additions made in this step (the previous reply had claimed them
+before making them). Memory `feedback-explanation-style` extended (spell out matrix objects). CSF: stage
+`planted_bridges` 100 / 100 finished, 0 errors (last 19:45); stage `planted_bridges_a1` submitted by the owner, 8 / 60.
