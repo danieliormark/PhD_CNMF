@@ -6974,3 +6974,14 @@ Reading: diagonal cores at K 4 come from the loss landscape, not the 10 % start;
 by memberships; the real article×article {1,2} pattern exceeds model-generated no-link worlds; weak community link vs
 structure outside the K-4 model not separable with worlds drawn from the model. Proposed (not decided): K-6 read on saved
 stage-2 fits; content reading of communities 1 and 2; misspecified no-link worlds; brief version 3 for a second review.
+
+### RL-514 — 2026-12-07 — Triangulation kept parsimonious; substantive reading of (g)–(h); next steps sorted (no fits)
+Owner: "I do not have a subscrition for the model performing triangulations. Therefore I cannot triangulate any output
+you make or too long outputs. We should approach triangulation somewhat parsimoniously ... primarily for complex chains
+of mathematical claims"; and asked what the findings mean substantively, what we know and what is necessary next vs
+curiosity. Recorded: owner's triangulation rule (memory `feedback-triangulation-parsimony`). Proposed (not decided): no
+second review round of brief v3. Substantive reading and the necessary / drop sorting as in the design doc entry of
+2026-12-07 (RL-514): necessary = proposal 3 (planted bridging entities; design first), then proposal 2 (cross-relation
+support of mixedness), method-note wording, {1,2} co-authorship excess as one line of the stage-3/4 interpretation;
+dropped as curiosity = K-6 read, misspecified no-link worlds, separate content reading of 1 and 2, γ calibration
+against misspecification, approach-1 attribution / planted check (unless approach 1 is reported), second review round.

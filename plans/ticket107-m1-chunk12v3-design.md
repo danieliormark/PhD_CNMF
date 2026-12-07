@@ -3442,3 +3442,23 @@ structure the K-4 model does not represent. Proposed next steps, not decided: a 
 content reading of communities 1 and 2; misspecified no-link worlds if the owner wants a calibration; brief version 3
 for a second review round (owner's call). The approach-1 author×article → author×affiliation signal stays
 attribution-dependent (35 vs 6 of 300), none above the family-wise reference.]*
+
+*[2026-12-07, **triangulation kept parsimonious; substantive reading of (g)–(h); next steps sorted** (owner: "I do not
+have a subscrition for the model performing triangulations ... We should approach triangulation somewhat
+parsimoniously. ... Triangulation in my opinion (you can disagree/partially agree) is primarily for complex chains of
+mathematical claims"; "what do the findings of the test mean substantively? What do we already know and what should we
+explore next? ... distinguish the necessary analysis from things merely satisdying curiosity - the latter can be
+dropped"; RL-514). Owner's rule: triangulate sparingly, short inputs, mainly mathematical claim chains (my partial
+agreement: also a short non-obvious math-to-interpretation step; empirical claims are checked by planted / null worlds).
+Proposed, not decided: no second review round of brief v3 (its mathematical claims are checked numerically). Substantive
+reading: at K 4 the model describes four overlapping communities, never communities joined by community links; relations
+between communities must be read from mixed members; for co-authorship a community link and overlap are equivalent in
+the data (planted Δ 0.7 on ≈ 1,500), for semantics a strong link would distort communities but the real data show none;
+single-relation facets: link = mixedness (RL-503/504); communities 1 and 2 share more co-authorship than four overlapping
+communities generate (weak, ρ 0.1–0.3 equivalent), not mirrored in shared organisations. Next steps proposed: NECESSARY —
+proposal 3 (planted bridging entities: does a fitted mixed membership mark a genuine bridge or an absorbed community
+link? design first, ≈ 100–200 small CSF fits), then proposal 2 (cross-relation support of an entity's mixedness, saved
+fits, calibrated by proposal 3), method-note wording (owner's decision), {1,2} as one line in the stage-3/4
+interpretation; DROP (curiosity) — K-6 read, misspecified worlds, separate content reading of 1 and 2, γ calibration
+against misspecification, approach-1 attribution and planted check unless approach 1 is reported, second review round.
+Order: stage-3 analysis, proposal-3 design for approval, proposal 2.]*
