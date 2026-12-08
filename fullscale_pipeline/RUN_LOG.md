@@ -7136,3 +7136,29 @@ fitted truth, no link: parent×child 534.1, child×article 474.5, article×affil
 density × 4: 2,146.3 / 1,974.3 / 353.6 / 140.6; world 2 parent×child 536.3; synthetic world 1: 0.00034 / 0.0051 /
 0.0063 / 0.0015. Orientation on community links vs mixed memberships given (summary of RL-503–524; tables in the reply,
 ROLLING_NOTES); no decision.
+
+### RL-526 — 2026-12-08 — Re-readings job finished; seesaw relation pair vs dimension pair; "structure outside the K-4 model" (no fits)
+Job 26123985 (`fit/slurm/truth_scale_rereadings.sh`) finished 21:28: step 1 (planted off-diagonal readings, 1,005 fits)
+20:56–21:27 → `fit/results/planted_offdiag/readings.json`; step 2 (planted-bridges readings, 420 fits) 21:27–21:28 →
+`fit/results/planted_bridges/readings.json` and RDS `m1_fits/readings/planted_bridges_entities.npz`. Old-vs-new
+comparison and amendments of RL-503/512/513/520/521 next. Owner: "1. what do you mean by It finds the right relation pair
+better than the right pair of dimensions. 2. what do you mean by or structure the K-4 model doesn't represent;". Scratch
+readings of `fit/results/planted_offdiag/community_link_readings.json` and `fit/results/stage2/community_link_readings.json`
+(weighted, β absolute, line = pooled no-link q95 0.0321; fitted truth, production start, density 1; 20 worlds per cell;
+planted pairs {0,1}, {2,3}); scripts in the scratchpad (q1_otherpairs.py, q1_toppair.py, q1_wrongrel.py), not committed.
+RL-513 counts reproduced. (1) Non-planted pairs above the line, hits in worlds with no planted pair above / all such hits,
+ρ 0.1 / 0.3: child×article → parent×child 0/7, 0/11; → article×article 0/16, 0/14; article×article → article×affiliation
+1/9, 0/14 (ρ 0.6: 2/13, 2/16, 4/11). Highest-scoring of the six pairs is planted (chance 1/3): child×article →
+parent×child 20, 20, 13 of 20 at ρ 0.1 / 0.3 / 0.6; → article×article 20, 20, 12; article×article → article×affiliation
+18, 18, 12. Median score planted / other: 0.089 / 0.008, 0.100 / 0.014 (→ parent×child); 0.051 / −0.043, 0.073 / −0.042
+(article×article → article×affiliation). Relations other than the carrier as r (all r′, all pairs): 0.04 / 0.06
+(child×article link ρ 0.1 / 0.3), 0.02 / 0.02 (article×article link); carrier as r, all r′: planted pairs 0.69 / 0.74,
+0.35 / 0.40, other pairs 0.05–0.09; no-link worlds 0.05. Real approach 2, article×article → article×affiliation, 50 fits,
+per pair above / median / top-pair count: {1,2} 42 / 0.071 / 39; {0,2} 13 / −0.051 / 9; {1,3} 0 / −0.020 / 2; {0,1} 1 /
+−0.306 / 0; {0,3} 0 / −0.296 / 0; {2,3} 0 / −0.050 / 0. Reading (descriptive): the reading locates the relation pair at
+the no-link rate elsewhere; "every pair above the line" over-reads dimension pairs (side-effect hits alongside the true
+pair); the top pair locates the linked pair at ρ 0.1–0.3; the real {1,2} pattern has the planted shape, {0,2} not
+separable from a side-effect. (2) Explained: the no-link worlds contain only what the K-4 model with diagonal cores
+generates; the real excess is (a) a weak community link or (b) structure outside the model's form (a further dimension;
+blocks of article×article ties from authors publishing in both), not separable with worlds drawn from the model;
+separating checks on the RL-514 drop list (not decided). No decision.

@@ -24,112 +24,118 @@
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
 * **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
-* **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 SUBMITTED by the owner (step 1 started 20:56)** — when done: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP readings stand. s_cal explained (RL-525).
+* **Seesaw clarified (RL-526):** relation pair reliable; top-scoring dimension pair planted in 18–20 / 20 worlds at ρ 0.1–0.3; real {1,2} top in 39 / 50 fits; weak link vs structure outside the K-4 model not separable (checks on the RL-514 drop list).
+* **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 FINISHED 21:28 (both steps written; RL-526)** — next: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP readings stand. s_cal explained (RL-525).
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
   re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-08, reply to "1. I have submitted the job 2. what is the purpose of having different s values? 3. could you please orient me where are we now in the process of exploring the sesaw & tie vs mixed memebrship mechanisms? What we already know what remains to test?"; RL-525)
+## Latest output (2026-12-08, reply to "1. what do you mean by It finds the right relation pair better than the right pair of dimensions. 2. what do you mean by or structure the K-4 model doesn't represent;"; RL-526)
 
-### 1. Job
+Job 26123985 finished at 21:28. Both steps ran and wrote their outputs. My next step is to compare the old and new "community lost" counts and amend RL-503, 512, 513, 520 and 521.
 
-Noted. Job 26123985 is running; step 1 (the planted off-diagonal readings, 1,005 fits) started at 20:56. The old outputs are already copied to RDS.
+### 1. "It finds the right relation pair better than the right pair of dimensions"
 
-**A correction to my time estimate.** The planted-bridges readings (step 2) take about 2 minutes (RL-520: 102 s on 8 workers), not the 20 minutes I wrote in RL-523/524. Step 1 is the long part, because it regenerates every world.
+**What the seesaw score reads.** It is computed for three things at once:
+- a relation r in which a pair of dimensions {k, l} is **under-rebuilt**: the fit puts less tie weight on the pair than the data do;
+- a relation r′ that shares a facet with r, in which the same pair is **over-rebuilt**;
+- the pair of dimensions {k, l} itself.
 
-**Also:** the approach-1 bridges arm has finished, 60 of 60 fits.
+$$s = \min\big(1-\beta_r\{k,l\},\; \beta_{r'}\{k,l\}-1\big)$$
 
-### 2. Why the s values differ
+- β_r{k, l}, the pair rebuild ratio, is the tie weight the fit's reconstruction puts between dimensions k and l in relation r, divided by the tie weight the data put there.
+- Each tie is split over the dimension pairs by the fitted weighted memberships of its two ends. Data and reconstruction are split the same way.
+- β = 1 means the pair is rebuilt as in the data; below 1 it is under-rebuilt; above 1 it is over-rebuilt.
+- s is positive only when both things happen: the pair is under-rebuilt in r and over-rebuilt in r′.
 
-s_cal has one job: to give each planted relation **the real relation's number of tied cells**. Everything else about a world comes from the planted loadings and core matrices. s_cal only sets how many ties are drawn from that pattern. Because the pattern differs between relations, worlds and arms, the s that hits the target differs too.
+Worked example: β_r = 0.85 and β_r′ = 1.08 give s = min(0.15, 0.08) = 0.08.
 
-**Table 1. s_cal in planted worlds (fitted truth unless stated).**
-- Columns 3–6: s_cal of each relation, by world.
-- Column 2: the real relation's number of tied cells (visible + hidden), which each world reproduces to within 0.3 %. The density-×4 world draws about 4 times as many ties.
-- Article × journal has no s_cal.
+A positive score therefore makes two claims:
+- **The relation pair (r → r′):** a link may sit in relation r. The entities of the facet that r shares with r′ took it into their loadings, which is how r′ got the surplus.
+- **The dimension pair {k, l}:** the link joins dimensions k and l.
 
-| Relation | Real tied cells | World 1, no link | World 1, article×article link ρ 0.6 | World 1, child×article link ρ 0.6 | World 1, no link, density × 4 |
+**The line.** A score counts as "above the line" when it exceeds 0.032. That is the 95th percentile of all scores in 50 planted worlds without a link, so with no link 5 % of scores are above the line by construction.
+
+**What the planted worlds show.** Each link world has a link planted on two of its six dimension pairs, {0, 1} and {2, 3}. The other four pairs have no link.
+
+*Table 1. Seesaw scores in planted link worlds.* The worlds take their truth from real stage-2 fits; fits start as the real fits do; real density; 20 worlds per row. ρ is the planted link strength (0.1 weak, 0.6 strong).
+- Columns 3–4: scores above the line ÷ scores read (one score per fit and dimension pair). Without a link, 5 % are expected. Each world has 2 planted and 4 other pairs, and fewer "other" scores are read when a pair has under 25 attributed ties.
+- Column 5: how many of column 4's hits come from worlds where neither planted pair is above the line.
+- Column 6: worlds whose highest-scoring pair is one of the two planted pairs. Chance is 2 of 6, about 7 of 20.
+
+| Link planted in, ρ | Read toward r′ | Planted pairs above the line | Other pairs above the line | Other-pair hits with no planted pair above | Highest-scoring pair is planted |
 |---|---|---|---|---|---|
-| parent × child | 231,223 | 534.1 | 534.1 | 534.1 | 2,146.3 |
-| child × article | 175,086 | 474.5 | 474.5 | **296.3** | 1,974.3 |
-| article × affiliation | 6,051 | 87.2 | 87.2 | 87.2 | 353.6 |
-| article × article | 2,214 | 35.1 | **21.8** | 35.1 | 140.6 |
-| article × journal | 2,132 (one per observed article) | — | — | — | — |
+| child × article, 0.1 | parent × child | 40 / 40 | 7 / 80 (9 %) | 0 of 7 | 20 / 20 |
+| child × article, 0.3 | parent × child | 39 / 40 | 11 / 80 (14 %) | 0 of 11 | 20 / 20 |
+| child × article, 0.1 | article × article | 37 / 40 | 16 / 76 (21 %) | 0 of 16 | 20 / 20 |
+| child × article, 0.3 | article × article | 39 / 40 | 14 / 76 (18 %) | 0 of 14 | 20 / 20 |
+| article × article, 0.1 | article × affiliation | 31 / 40 | 9 / 77 (12 %) | 1 of 9 | 18 / 20 |
+| article × article, 0.3 | article × affiliation | 37 / 40 | 14 / 80 (18 %) | 0 of 14 | 18 / 20 |
 
-Four reasons the values differ:
-- **Between relations (down a column).** Each relation has its own number of real ties (231,223 vs 2,214), and its own total of planted expected values x_ij, which depends on that relation's core matrix. One common s would make some relations far too dense and others far too sparse.
-- **With a planted link (bold cells).** A link adds expected tie weight between two dimensions. With s unchanged, the world would get *more* ties. s is lowered instead (35.1 → 21.8), so the relation keeps 2,214 tied cells.
-  - The link then changes only **where** the ties fall (more between the paired dimensions, fewer within them), not how many there are.
-  - Without this, "link vs no link" would be confounded with "denser vs sparser", and recovering a link would partly measure density.
-- **Density arm.** Here the target is deliberately 4 times the real count, so s is about 4 times larger. This arm asks whether links are recovered once the data are less sparse (RL-503: often yes).
-- **Between worlds.** Each world seed takes its truth from a different stage-2 fit, so s moves slightly (world 2: parent × child 536.3 vs 534.1). The synthetic-truth worlds have s between 0.0003 and 0.006, because their loadings are on a much larger scale: a pure member has loading about 1, times the square root of its tie count relative to its facet's mean. So an s value means nothing on its own; it only fixes a tie count together with that world's x_ij.
+I left out the ρ 0.6 rows. At that strength part of the link stays in the core matrix and the seesaw is weaker: 18–21 of 40 planted pairs are above the line, and the top pair is planted in 12–13 of 20 worlds.
 
-In every case s_cal is a setting of the world generator. It never enters the fit, because the fitted core matrix absorbs any factor common to a relation.
+**What I meant, plus a sharper version:**
+- **The relation pair is reliable.** When the under-rebuilt relation r is *not* the one carrying the link, 2–6 % of scores are above the line, which is the no-link rate. The reading rarely points at the wrong relation.
+- **Reading "every dimension pair above the line" gives too many pairs.** Pairs without a link are above the line in 9–21 % of cases, against 5 % expected. My sentence referred to this (RL-513).
+- **These extra pairs are a side-effect of the real link, not independent false alarms.** Nearly all of them occur in worlds where a planted pair is also above the line: 1 exception in 71 hits (column 5).
+- **Reading "the highest-scoring dimension pair" is reliable for weak links.** That pair is a planted one in 18–20 of 20 worlds at ρ 0.1–0.3, against about 7 of 20 by chance. This is new today, from saved results with no fits. For this reading my sentence was too pessimistic.
+- **Limit:** in these worlds, every pair without a link shares one dimension with each planted pair. For example, {0, 2} shares 0 with {0, 1} and 2 with {2, 3}. So we can't tell whether the side-effect prefers pairs that share a dimension with the linked pair.
 
-(One more reason to keep the name s_cal: GLOSSARY already uses s for the seesaw score.)
+**Applied to the real data.**
 
-### 3. Where we are: community links vs mixed memberships, and the seesaw
+*Table 2. Real approach-2 fits (50 = 10 hold-out groups × 5 seeds), relation pair article × article → article × affiliation.*
+- Column 2: fits whose score for the pair is above the line. Without a link, about 2–3 of 50 are expected.
+- Column 3: median score over the 50 fits.
+- Column 4: fits in which this pair has the highest of the six scores.
 
-#### The question and the terms
-
-**Your question (2026-12-05, GLOSSARY E13):** can CNMF tell a **community link** apart from **mixed entities**?
-- **Community link:** an off-diagonal cell Z^(r)_kl of relation r's core matrix. It means all k-entities tie to all l-entities in proportion to their loadings.
-- **Mixed entities:** entities whose loadings are spread over k and l.
-
-Both produce ties between k-entities and l-entities. The real K-4 fits have diagonal core matrices (off-diagonal share of the rebuilt tie weight 0.000). So the question becomes: are there no relations between dimensions, or are they hidden in mixed loadings?
-
-- **Absorption:** the fit rebuilds a link's ties through mixed loadings instead of through the off-diagonal core cell.
-- **Pair rebuild ratio β_r{k, l}:** relation r's rebuilt tie weight between the k- and l-dimensions ÷ its data tie weight between them. Both are attributed through the two ends' weighted memberships.
-- **Seesaw:** the same pair {k, l} is under-rebuilt (β < 1) in one relation and over-rebuilt (β > 1) in another relation of the same facet. This is the trace absorption can leave when the absorbing facet takes part in several relations (E14).
-- **Seesaw score:** how far both happen at once.
-- **Single-relation facet:** a facet in one relation only (approach 2: parents, organisations, journals).
-- **Planted bridge:** an entity whose loadings we split on purpose between two dimensions (proposal 3).
-
-#### What we already know
-
-**Table 2. Findings so far.**
-
-| Question | Evidence | Finding | Status |
+| Dimension pair | Above the line | Median score | Highest-scoring pair in |
 |---|---|---|---|
-| Can a single-relation facet distinguish the two at all? | algebra; planted links (RL-503) | No. The link can be moved into that facet's loadings with exactly the same fit. Planted links there are never kept in the core (recovery 0.000); they reappear as mixed leaf entities. | settled |
-| Same, with readings (admissible-link range, homogeneity) | planted + real (RL-504, RL-520 R5) | The range rarely rules a link out. The homogeneity reading responds to links but not to bridges, and its level depends on the world. In the real approach-2 fits, journals and organisations look like the ρ 0.3–0.6 worlds. | descriptive only; cannot separate |
-| Facets in several relations: why absorption costs, and where it shows | algebra and toy (E14, E15; RL-505–508); external review (RL-510) | Absorption costs fit in the facet's other relations, unless every relation's core matrix has the same mixed form. The cost can be split between both ends and show as a seesaw. That is possible, not necessary. | settled as a mechanism |
-| Does the seesaw reading detect absorbed links? | 50 no-link + 20 link worlds (RL-513) | Child × article link → seesaw toward parent × child in 40 / 40 and 39 / 40 planted pairs at ρ 0.1 / 0.3. Article × article → article × affiliation 31 / 40 and 37 / 40. It finds the right relation pair better than the right dimension pair. | calibrated (approach 2) |
-| Are the real diagonal core matrices an artefact of the start? | real refits (RL-513) | No. Constraining the core matrices to be diagonal changes nothing. 50 % off-diagonal starts close every link. Random starts keep some links but at +25–35 training loss. | settled at K 4 |
-| Links kept in the core when present? | planted (RL-503, RL-513) | article × article: ρ 0.6 kept in the core (20 / 20), ρ 0.3 mostly absorbed (16 / 20), ρ 0.1 not kept. child × article: partly kept, and only with the child word-similarity term. | **"community lost" counts being re-read now (RL-523/524)** |
-| Real data: any seesaw? | real fits vs 50 no-link worlds (RL-513) | child × article: none (the real maximum is below all 50 worlds'). Approach 2, article × article → article × affiliation, pair {1, 2}: more co-authorship between dimensions 1 and 2 than four overlapping dimensions generate (score 0.071, above all 50 worlds' max 0.065). This is either a weak link (like ρ 0.1–0.3) or structure the K-4 model does not represent; not separable. | open, reported as one line |
-| Is a fitted mixed entity a real bridge or an absorbed link? | planted bridges, approach 2 (RL-520/521; AP within tie-count bands) | **Articles:** found well (AP 0.72 / 0.97, chance 0.10), and clean under article × affiliation and article × journal links. A child × article link spoils it (overlap AP 0.63 / 0.35 / 0.14 at ρ 0.1 / 0.3 / 0.6). **Children:** weak (AP 0.24 / 0.40), good from 21 tie cells. **Journals / organisations:** a mixed entity cannot be told from a link (organisations AP 0.12 at ρ 0.3, chance 0.10). **Bridges together with an article × article link:** the link is absorbed into unmixed articles in 20 / 20 worlds, and bridges are harder to find (AP −0.19, 10 / 10 worlds). | AP readings stand after RL-523; R2 / R4 "community lost" counts being re-read |
+| {1, 2} | 42 / 50 | 0.071 | 39 fits |
+| {0, 2} | 13 / 50 | −0.051 | 9 fits |
+| {1, 3} | 0 / 50 | −0.020 | 2 fits |
+| {0, 1} | 1 / 50 | −0.306 | 0 |
+| {0, 3} | 0 / 50 | −0.296 | 0 |
+| {2, 3} | 0 / 50 | −0.050 | 0 |
 
-**What this adds up to.** At K 4 the model describes four overlapping dimensions and never dimensions joined through the core. Any relation between dimensions has to be read from mixed entities. How far a mixed entity can be trusted depends on the facet:
-- **articles:** mostly trustworthy;
-- **children:** only with many ties;
-- **journals and organisations:** "mixed entity or link", undecidable from the data.
+The real data have the same shape as a planted link: one main pair plus a weaker one.
+- {1, 2} is the best-supported dimension pair. As a noise yardstick, the seed SD of its score is 0.038, and the medians of all 10 hold-out groups lie between 0.042 and 0.105 (RL-504/513).
+- {0, 2} shares dimension 2 with {1, 2}. It may be a side-effect of {1, 2}, or a second, weaker excess. The planted worlds can't separate these, because of the limit above.
 
-#### What remains
+### 2. "Structure the K-4 model doesn't represent"
 
-**Table 3. Open items, in my proposed order.**
+**What was compared.** Each of the 50 no-link worlds is drawn from one real K-4 fit:
+- the world takes the fit's loadings and its diagonal core matrices, so it has no community links;
+- each cell's ties are drawn on their own, Poisson with mean s_cal × x̂_ij.
 
-| Item | Purpose | Status | Who acts |
-|---|---|---|---|
-| 1. Re-readings with the truth on the data's scale | correct the "community lost" counts (RL-503, RL-512, RL-513, RL-520, RL-521) | running (job 26123985) | me, when it finishes |
-| 2. Your re-examination of the planted-bridges report | — | can start now; the AP readings stand | you |
-| 3. Approach-1 bridges readings | authors and organisations; AP primary; references are the arm's own no-link and link worlds | fits 60 / 60 done; readings code to adapt (incline, minutes) | me, on your go-ahead |
-| 4. R3 = proposal 2: does an entity's mixedness show in each of its relations? | a real bridge should be mixed in all its relations; an absorbed link only in the carrier relation. Calibrated on the bridge worlds, AP primary. Needed for articles under child × article links and for children (RL-520/521) | proposed as necessary (RL-514), triggered (RL-521), not designed | me: design for your approval |
-| 5. Method-note wording | how mixed entities and diagonal core matrices are reported, by facet and tie count | points proposed (RL-520/521) | you decide |
-| 6. {1, 2} co-authorship excess | one line in the stage-3/4 interpretation | proposed (RL-514) | at stage 3/4 |
+A world therefore contains only what a K-4 model with diagonal core matrices can produce: four overlapping dimensions, with each tie drawn independently given the loadings. The real {1, 2} score (median 0.071) is higher than the {1, 2} score in all 50 worlds (highest 0.065).
 
-**Proposed as dropped, as curiosity (RL-514; you have not decided this explicitly):**
-- a K-6 read;
-- misspecified no-link worlds;
-- a separate content reading of dimensions 1 and 2;
-- calibrating the off-diagonal gradients;
-- a second review round.
+That shows only that the real data differ from the fitted model in a way that leaves this seesaw. Two kinds of difference fit the result.
 
-The approach-1 check was on that list "unless approach 1 is reported", but you have since approved the approach-1 arm (RL-518).
+**(a) A weak community link, which the model's form can express.**
+- The true article × article core matrix has an off-diagonal cell between dimensions 1 and 2.
+- Every dimension-1 article is then a bit more likely to share an author with every dimension-2 article, in proportion to their loadings.
+- A K-4 model can express this with one non-zero core cell. The fit put it into mixed loadings instead, as it does in the planted worlds.
+- By its score, it would be the size of a planted link of ρ 0.1–0.3.
 
-Recorded as RL-525. Nothing was decided in this step.
+**(b) Structure the model's form cannot express.** Here the data have a shape that no K-4 model of this form can reproduce, whatever its core matrices. The fit would have to squeeze it into dimension-1/2 loadings of the articles involved, which would leave the same seesaw. This last step has not been tested. Two examples:
+1. **More than four dimensions.** A group of articles between 1 and 2 forms its own co-authorship circle but has no organisations or topics of its own. At K 4 there is no dimension left for it, so it is split over 1 and 2.
+2. **Ties that come in blocks.** An article × article tie means the two articles share an author. A prolific author or a stable team publishing in both 1 and 2 ties all their articles to each other at once. The result is a block of ties among a few specific articles; our weight 1/(n_p − 1) damps it, but it stays a block. The model draws every article pair independently from the loadings, so it cannot produce such a block except through a separate dimension. None of the 50 worlds contains one.
+
+*Table 3. What each explanation would mean, and which check could separate it.*
+
+| Explanation | What it would mean | Check that could separate it |
+|---|---|---|
+| (a) weak link | dimensions 1 and 2 are related through co-authorship as wholes | content reading: the 1–2 co-authorship ties spread over many articles of both dimensions |
+| (b1) a further dimension | a smaller co-authorship group sits between 1 and 2 | K-6 read on the saved fits: does the excess move into a new dimension? |
+| (b2) blocks of ties | a few author teams work across 1 and 2 | content reading: the ties concentrate on a few authors; or worlds with planted author blocks ("misspecified no-link worlds") |
+
+**Why the worlds can't decide.** Every world is drawn from the model, so it only shows what the fit does with data the model can produce. To learn what the fit does with a fifth dimension or with author blocks, the worlds would have to contain them.
+
+The three checks in Table 3 are on the list I proposed to drop as curiosity (RL-514), and you haven't decided on that list. For the thesis I'd keep the one line already proposed: "Dimensions 1 and 2 share more co-authorship than four overlapping dimensions generate; the data cannot tell whether this is a weak link or structure outside the K-4 model."
+
+Recorded as RL-526, with no decision. The new numbers (Table 1, columns 5–6; Table 2) come from scratch readings of saved results; no fits were run.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

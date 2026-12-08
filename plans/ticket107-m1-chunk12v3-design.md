@@ -3681,3 +3681,25 @@ show as a seesaw; seesaw reading calibrated (approach 2); diagonal cores are a l
 bridges: articles mostly separable, children only from many tie cells, journals / organisations not. Open, in proposed
 order: re-readings (running), owner's re-examination of the bridges report, approach-1 bridges readings (fits complete),
 R3 = proposal 2 design, method-note wording, {1,2} as one stage-3/4 line; RL-514 drop list proposed, not decided.]*
+
+*[2026-12-08, **seesaw: relation pair vs dimension pair; "structure the K-4 model does not represent"** (owner: "1. what
+do you mean by It finds the right relation pair better than the right pair of dimensions. 2. what do you mean by or
+structure the K-4 model doesn't represent;"; RL-526; scratch readings of saved results, no fits). (1) A positive seesaw
+score claims a relation pair (link in r, absorbed by the facet r shares with r′) and a dimension pair {k, l}. Fitted-truth
+link worlds (20 per cell, planted pairs {0,1}, {2,3}): when the under-rebuilt relation is not the carrier, 2–6 % of scores
+exceed the no-link line (0.032; 5 % by construction) — the relation pair is reliable; non-planted dimension pairs exceed
+in 9–21 % (RL-513), but 70 of these 71 hits (ρ 0.1–0.3) occur in worlds where a planted pair also exceeds (a side-effect
+of the link, not independent false alarms); the highest-scoring pair is a planted one in 20 / 20 (child × article →
+parent × child, → article × article) and 18 / 20 (article × article → article × affiliation) worlds at ρ 0.1–0.3 (chance
+≈ 7 / 20); ρ 0.6: 12–13 / 20. So "every pair above the line" over-reads dimension pairs; "the top pair" locates the
+linked pair at weak links. Limit: every non-planted pair shares one dimension with each planted pair, so a preference
+of the side-effect for pairs sharing a dimension is not testable in these worlds. Real approach 2, article × article →
+article × affiliation (50 fits): {1,2} above the line 42 / 50, median 0.071, top pair in 39; {0,2} 13 / 50, −0.051, top
+in 9; {1,3} top in 2; others ≤ 1 / 50 — one main pair plus a weaker one sharing dimension 2 (side-effect or a second
+excess, not separable). (2) No-link worlds are drawn from the fitted K-4 model (its loadings, diagonal cores, ties
+independent given the loadings), so exceeding all 50 shows only that the data differ from the fitted model: (a) a weak
+community link (expressible at K 4, absorbed) or (b) structure outside the model's form — e.g. a further dimension
+between 1 and 2 (co-authorship circle without own organisations / topics) or blocks of ties from prolific authors / teams
+publishing in both (article × article ties are shared authors; damped by 1/(n_p − 1) but still blocks), which the model
+cannot generate without a separate dimension. Separating checks (content reading, K-6 read, misspecified no-link worlds)
+are on the RL-514 drop list, not decided. Job 26123985 finished 21:28 (both steps written).]*
