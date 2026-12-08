@@ -3560,3 +3560,30 @@ holds: undoing a mixing in the facet's other relations needs a negative core-mat
 M⁻¹ = [[1.036, −0.159], [−0.159, 1.036]]). GLOSSARY E13 dated correction note (the RL-518 reply had said this was done
 before it was); E15 orientation note and same-facet paragraph. Planted bridges approach 2: 100 / 100 fits finished, no
 errors (last 19:45); approach-1 arm submitted by the owner, 8 / 60 at this check. Not yet read (owner: discussion first).]*
+
+*[2026-12-08, **planted bridges approach 2: readings R1, R2, R4, R5** (owner: "please report on the approach-2 planted
+bridges results"; RL-520). `fit/planted_bridges_readings.py` over 100 bridge fits + 20 no-link + 300 link fits of stage
+`planted_offdiag` (fitted truth, production start, density × 1, production λ_child; link worlds 1–20); all converged.
+Measure: fitted partner share p_ib (weighted membership share, GLOSSARY term 14, on the true partner dimension; per-facet
+Hungarian match on cosine of weighted columns; equal to the joint match in every fit that kept all communities).
+**R1** (arm A; median over worlds 1–10 [min, max]): AUC bridges vs unmixed (same fit) article 0.923 [0.879, 0.948] /
+0.995 (m 0.25 / 0.5), child 0.698 / 0.820, journal 0.745 / 0.871, organisation 0.720 / 0.879; size recovered for
+articles (0.190 for 0.25, 0.503 for 0.5); same entities in the no-link fit 0.000, unmixed entities' paired change 0.000;
+sensitivity rises with tie cells (child 21+: 0.973 / 0.997); bridges with fitted share < 0.01 (child 0.55 at m 0.25)
+≈ chance that all drawn tie cells fall in the main dimension (0.75² = 0.56). **R2** (unmixed entities with partner share
+≥ 0.25, no link → ρ 0.1 / 0.3 / 0.6, worlds 1–20): one-relation facets journal 0.072 → 0.18 / 0.38 / 0.57, organisation
+0.079 → 0.18 / 0.36 / 0.50, parent 0.055 → 0.15 / 0.32 / 0.47; articles clean under article×affiliation /
+article×journal / article×article links (≤ 0.027 vs 0.007; article×article ρ 0.6 kept in core 20 / 20) but not under
+child×article (0.017 / 0.063 / 0.229; 7 / 20 communities lost at ρ 0.6); children 0.037 → up to 0.28. Overlap AUC
+(bridges m 0.25 vs unmixed of the link fit): journal 0.68 / 0.54 / 0.40, organisation 0.64 / 0.52 / 0.40 (no link 0.76 /
+0.74) — E15 prediction measured. **R4** (arm B): bridge AUC 0.896 vs 0.923 (paired −0.032, 9 / 10 lower; m 0.5 −0.007,
+10 / 10), bridges' fitted share unchanged; link absorbed in 20 / 20 (recovery 0.00 in 18) vs link alone 1 kept / 9
+absorbed (recovery 0.17 [0.00, 0.80]); unmixed articles with share ≥ 0.10 0.024 → 0.081 — the link moved into unmixed
+articles' loadings; one fit per world (fit-to-fit noise unmeasured). **R5** (term 12): links move φ ratio towards 1 and
+link-compatible share to 1 (organisation 1.53 → 1.14, 0.77 → 1.00 at ρ 0.6); bridges do not move it (organisation
+1.52 / 1.51, 0.78; journal shifts in the link direction, = link ρ 0.1) because planting moves pure entities to a cross
+share near μ, narrowing the spread. **Proposed, not decided:** method-note points — articles: mixing readable as genuine
+except under child×article links; one-relation facets: "mixed entity or community link"; few-tie entities reported by
+tie-count band; diagonal core matrix does not exclude a link between dimensions sharing mixed entities. R3 (proposal 2)
+triggered for articles under child×article links and children (R1–R2 overlap), design first, saved fits. Fixed: R2
+summary keys = union over worlds (organisation AUCs had been dropped). Approach-1 arm 16 / 60 finished.]*

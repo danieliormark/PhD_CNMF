@@ -7048,3 +7048,18 @@ at the row end). GLOSSARY E13 correction note and E15 additions made in this ste
 before making them). Memory `feedback-explanation-style` extended (spell out matrix objects). CSF: stage
 `planted_bridges` 100 / 100 finished, 0 errors (last 19:45); stage `planted_bridges_a1` submitted by the owner, 8 / 60.
 Explanation saved at the owner's request (2026-12-08) as `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`.
+
+### RL-520 — 2026-12-08 — Planted bridges approach 2: readings R1, R2, R4, R5
+Owner: "please report on the approach-2 planted bridges results". `fit/planted_bridges_readings.py` (100 bridge fits,
+20 no-link and 300 link fits of `planted_offdiag`, link worlds 1–20; 102 s, 8 workers) →
+`fit/results/planted_bridges/readings.json` (+ `.log`); entity arrays `m1_fits/readings/planted_bridges_entities.npz`
+(RDS). All 420 converged; per-facet match ≠ joint match in 6 fits, all link worlds with a community lost.
+R1: AUC bridges vs unmixed article 0.923 / 0.995 (m 0.25 / 0.5), child 0.698 / 0.820, journal 0.745 / 0.871,
+organisation 0.720 / 0.879; articles' fitted partner share 0.190 / 0.503; rises with tie cells. R2 (share ≥ 0.25):
+journal 0.072 → 0.38 at ρ 0.3, organisation 0.079 → 0.36, parent 0.055 → 0.32; articles clean except child×article
+links (0.063 / 0.229 at ρ 0.3 / 0.6); overlap AUC journal / organisation ≈ 0.52–0.54 at ρ 0.3, 0.40 at ρ 0.6. R4: bridges
+detectable with the link (AUC −0.032, 9 / 10 worlds lower), link absorbed 20 / 20 (vs 9 / 10 absorbed without bridges)
+into unmixed articles (share ≥ 0.10 0.024 → 0.081). R5: homogeneity reading responds to links, not to bridges.
+Proposed (not decided): method-note points; R3 (proposal 2) triggered for articles (child×article) and children.
+Bug fixed before reporting: R2 summary keys from first world only. Provisional ECDF plot in scratch, not committed.
+Approach-1 arm 16 / 60 finished.
