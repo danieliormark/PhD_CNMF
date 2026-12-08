@@ -7,18 +7,22 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-08, ticket 107 M1 — planted bridges approach 2 READ (RL-520); approach-1 arm running)
+## State (2026-12-08, ticket 107 M1 — planted bridges approach 2 READ with AP (RL-520, corrected RL-521); approach-1 arm running)
 
 * **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); agenda
   points (1)–(2) DONE (RL-504). **Triangulation parsimonious** (owner): only short math-claim chains. Community = latent
-  dimension (RL-515). Approach-1 bridges arm approved (RL-518).
-* **Proposal 3 (planted bridges), approach 2 READ (RL-520):** articles — planted mixing found and sized, not imitated by
-  links except child×article; journals / organisations — mixed entity vs link not separable (entity level and
-  homogeneity reading); children weak (2 tie cells); arm B — link absorbed into unmixed articles 20 / 20. Proposed, not
-  decided: method-note points; R3 (proposal 2) triggered (articles under child×article links, children), design first.
+  dimension (RL-515). Approach-1 bridges arm approved (RL-518). **AP within tie-count bands (+ chance) is the primary
+  separation measure for entity readings too (owner challenge RL-521; E11); AUC beside only.**
+* **Proposal 3 (planted bridges), approach 2 (RL-520 + RL-521 corrections):** articles — AP 0.72 / 0.97 (chance 0.10),
+  clean under article×affiliation / article×journal links only (article×article ρ 0.1–0.3 and child×article lower AP);
+  journals / organisations — mixed entity vs link not separable (AP at / below chance at ρ ≥ 0.3; homogeneity reading
+  responds to links only); children / organisations weak (AP 0.24–0.57), children good only from 21 tie cells; arm B —
+  AP −0.19 in 10 / 10 worlds, link absorbed 20 / 20 into unmixed articles. Proposed, not decided: method-note points;
+  R3 (proposal 2) triggered (articles, children), design first. RL-520 reply (Tables 1–6) is in git history; RL-521
+  replaces its Tables 1, 2, 4 and the AUC rows of 5 by Tables 7–10.
 * **Approach-1 arm** (stage `planted_bridges_a1`): 16 / 60 finished at 02:30 (tasks 0–1; tasks 2–7 no log yet). Readings
-  when complete: adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references = the arm's own
-  no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
+  when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
+  the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
 * **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md` (owner to inspect).
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
@@ -26,244 +30,107 @@
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-08, reply to "please report on the approach-2 planted bridges results")
+## Latest output (2026-12-08, reply to "why did you again used auc instead of ap given we have sparse matrices?")
 
-All 100 bridge fits converged. I read them together with 20 no-link fits and 300 community-link fits from the earlier planted-link stage; no new fits were run.
+You're right, and here it changes three of my conclusions.
 
-### Short answer
+### Why it happened
 
-1. **Articles:** the fit finds planted mixed articles and recovers how mixed they are. Community links in article×affiliation, article×journal and article×article do not make unmixed articles look mixed. The one exception is a community link in child×article at ρ ≥ 0.3, which does.
-2. **Journals and organisations** (each in only one relation in approach 2): as GLOSSARY E15 predicted, a mixed entity and a community link cannot be told apart.
-   - With a link of strength ρ 0.3, unmixed journals and organisations look as mixed as planted bridges with partner share 0.25.
-   - The group-level homogeneity reading does not separate them either: it responds to links but not to bridges.
-3. **Children:** sensitivity is weak, mostly because 92 % of child bridges have only 2 tie cells, and those 2 drawn tie cells often carry no trace of the mixing. Links in child×article and parent×child also make unmixed children look mixed.
-4. **Arm B** (article bridges plus an article×article link on the same pairs of dimensions): the bridges stay detectable. The link, however, disappears from the core matrix in 18 of 20 fits and none keeps it. Most of it ends up in the loadings of unmixed articles.
+The decided measure for telling rare positives from many negatives is AP within tie-count classes, with AUC reported beside it only (design doc 2026-11-13; GLOSSARY E11). I wrote AUC into the RL-516 readings plan and coded it without checking the plan against that rule. I took the rule to cover only held-out tie cells, because here entities are ranked rather than matrix cells. That was wrong in substance, because the reason for the rule holds here too:
+- **The positives are rare.** Bridges are 10 % of the eligible entities.
+- **Most negatives are easy.** 77–97 % of unmixed entities have a fitted partner share below 0.01. AUC counts every bridge-versus-such-entity pair as a win, so AUC is dominated by them.
+- **The question that matters is about the top of the ranking:** among the entities that look most mixed, how many are real bridges? That is what AP measures.
 
-### Terms used below
+It is the same error as RL-483, which you corrected in RL-484.
 
-- **Planted bridge with partner share m.** Before ties are drawn, a nearly single-dimension entity has its weighted loading split:
-  - who is eligible: true main share ≥ 0.9 and at least 2 tie cells;
-  - the split: share 1 − m on its main dimension a, share m on the partner dimension b, 0 elsewhere;
-  - partner pairs are 0↔1 and 2↔3, the same pairs as the planted links;
-  - how many: 10 % of the eligible entities of one facet; m is 0.25 or 0.5; worlds 1–10.
-- **Arm A** = bridges alone. **Arm B** = article bridges plus an article×article community link of strength ρ 0.3 on the same pairs.
-- **Unmixed entity:** an eligible entity that was not chosen as a bridge.
-- **Tie cells of an entity:** its non-zero cells in all relations, training and held-out together.
-- **Fitted partner share** of entity i: its fitted weighted membership share on the true partner dimension b:
-$$p_{ib} = \frac{y_{ib}}{\sum_{l=1}^{4} y_{il}},\qquad y_{ik} = U_{ik}\,c_k$$
-  - U_ik is the fitted loading of entity i on dimension k.
-  - c_k is the column weight of dimension k in the entity's facet (GLOSSARY term 14).
-  - Fitted dimensions are matched to the true ones per facet (best one-to-one match on the cosine of the weighted columns).
-  - For an unmixed entity, b is the partner of its true main dimension.
-  - Reading: 0 = no trace of mixing; m = the planted mixing recovered exactly.
-- **AUC** (bridges against unmixed entities): the probability that a randomly drawn bridge has a higher fitted partner share than a randomly drawn unmixed entity (ties count one half). 0.5 = no separation, 1 = full separation; below 0.5, unmixed entities look *more* mixed than bridges.
-- **Worlds:** synthetic data drawn from a true model.
-  - The truth for world s is the K-4 approach-2 production fit of hold-out group (s − 1) mod 10.
-  - A **link world** adds a community link of strength ρ (0.1 / 0.3 / 0.6) to one relation (the **carrier**), on the same pairs of dimensions. Link worlds 1–20.
-- **Community lost:** the fit lost a true dimension (its best joint match has cosine below 0.5).
-- **Yardstick:** each number is the median over worlds, with [minimum, maximum over worlds]. That spread is the noise yardstick for differences.
+### What I did (no new fits, about 100 s)
 
-Figure (provisional, not committed) — cumulative distributions of the fitted partner share per facet, for unmixed entities without and with a ρ 0.3 link and for bridges at m 0.25 / 0.5: `/tmp/claude-766719/-mnt-hum01-home01-p91688di/c37b6c8f-0a98-41fc-8ef0-f898a4724f86/scratchpad/pb_ecdf.png`
+I added AP to `fit/planted_bridges_readings.py` and re-ran it.
+- **AP**, as in E11:
+  - sort the entities by fitted partner share, from highest to lowest;
+  - at each bridge, take the share of bridges among the entities scored at or above it;
+  - AP is the mean of these shares over the bridges.
+- **Positives and negatives:** bridges are the positives; unmixed entities are the negatives.
+- **Within tie-count bands** (2, 3–5, 6–20, 21+ tie cells): AP is computed inside each band, and the bands are averaged, weighted by their numbers of bridges. This is the analogue of E11's tie-count classes.
+- **Chance level:** the AP a random ordering gives, which is the share of bridges among the entities compared, weighted the same way.
+  - It is 0.10 everywhere except journals (0.40).
+  - Journals are higher because few journals are eligible and the minimum of 20 bridges applies.
+- **Scores rounded to 3 decimals:** shares below 0.0005 count as "no mixing".
+  - Their order is numerical noise (values of 1e-7 to 1e-4).
+  - Leaving them unrounded raises AP by 0.006–0.09; that version is stored beside the main one.
 
-### R1 — Are planted bridges visible? (arm A, no link)
+All values below are median [min, max] over worlds.
 
-**Table 1.** Sensitivity per facet and partner share m (worlds 1–10, one fit each). Columns:
-- n = bridges per world;
-- bridges' fitted partner share = median over bridges, then median [min, max] over worlds;
-- bridges < 0.01 = share of bridges whose fitted partner share is below 0.01, pooled over worlds;
-- unmixed 90th pct = 90th percentile of the unmixed entities' fitted partner share, median [min, max] over worlds;
-- AUC = bridges against unmixed entities in the same fit, median [min, max].
+**Table 7** (replaces the AUC column of Table 1). Bridges against unmixed entities in the same fit, arm A (bridges alone), worlds 1–10.
 
-| facet | m | n | bridges' fitted partner share | bridges < 0.01 | unmixed 90th pct | AUC |
-|---|---|---|---|---|---|---|
-| article | 0.25 | 156 | 0.190 [0.168, 0.209] | 0.19 | 0.000 [0.000, 0.000] | 0.923 [0.879, 0.948] |
-| article | 0.5 | 156 | 0.503 [0.488, 0.574] | 0.02 | 0.000 [0.000, 0.000] | 0.995 [0.988, 0.999] |
-| child | 0.25 | 4,498 | 0.000 [0.000, 0.000] | 0.55 | 0.044 [0.023, 0.064] | 0.698 [0.691, 0.705] |
-| child | 0.5 | 4,498 | 0.167 [0.152, 0.179] | 0.33 | 0.068 [0.057, 0.090] | 0.820 [0.816, 0.823] |
-| journal | 0.25 | 20 | 0.170 [0.000, 0.369] | 0.44 | 0.000 [0.000, 0.269] | 0.745 [0.695, 0.866] |
-| journal | 0.5 | 20 | 0.425 [0.316, 0.620] | 0.22 | 0.077 [0.000, 0.295] | 0.871 [0.840, 0.974] |
-| organisation | 0.25 | 47 | 0.181 [0.000, 0.275] | 0.42 | 0.233 [0.199, 0.271] | 0.720 [0.634, 0.822] |
-| organisation | 0.5 | 47 | 0.377 [0.307, 0.483] | 0.22 | 0.217 [0.170, 0.257] | 0.879 [0.826, 0.897] |
+| facet | m | AP | chance | AUC (previous) |
+|---|---|---|---|---|
+| article | 0.25 | 0.723 [0.659, 0.778] | 0.10 | 0.923 |
+| article | 0.5 | 0.971 [0.929, 0.992] | 0.10 | 0.995 |
+| child | 0.25 | 0.235 [0.223, 0.244] | 0.10 | 0.698 |
+| child | 0.5 | 0.400 [0.382, 0.408] | 0.10 | 0.820 |
+| journal | 0.25 | 0.683 [0.555, 0.788] | 0.40 | 0.745 |
+| journal | 0.5 | 0.822 [0.743, 0.946] | 0.40 | 0.871 |
+| organisation | 0.25 | 0.320 [0.226, 0.508] | 0.10 | 0.720 |
+| organisation | 0.5 | 0.570 [0.466, 0.671] | 0.10 | 0.879 |
 
-**Paired check.**
-- In the no-link fit of the same world, the same bridge entities have a fitted partner share of 0.000 (median, every facet and every world).
-- The unmixed entities' fitted partner share changes by 0.000 (median) between the no-link fit and the bridge fit.
-- So the fitted mixing comes from the planting, and it does not spill over onto other entities.
-- Organisations are noisy even without planting: about one unmixed organisation in five gets a fitted partner share above 0.01.
-
-**Why few tie cells hide the mixing (worked example).** Take a child bridge with 2 tie cells and m 0.25.
-- Roughly, each tie cell lands in the partner dimension with probability 0.25.
-- The chance that both land in the main dimension is 0.75 × 0.75 = 0.5625. Then the data contain no trace of the mixing, and no fit can find it.
-- Observed: 0.55 of child bridges at m 0.25 get a fitted partner share below 0.01.
-- At m 0.5:
-  - both tie cells land in the main dimension with probability 0.5 × 0.5 = 0.25; observed, 0.33 of the bridges are below 0.01;
-  - both land in the partner dimension with probability 0.25; observed, 0.15 are above 0.99.
-
-The arithmetic is approximate, because where a tie cell lands also depends on the other entity's loadings. Still, it shows that most of the missing sensitivity for children, journals and organisations comes from the drawn data, not from the fit.
-
-**Table 2.** AUC (bridges against unmixed entities, same fit) by the bridge's number of tie cells. Each cell shows:
-- n = bridges per world in the band (median);
-- AUC at m 0.25 / AUC at m 0.5, each median [min, max] over worlds.
-
-AUCs are computed only in worlds with at least 5 bridges in the band; when fewer than 10 worlds qualify, the count is given.
+**Table 8** (replaces Table 2). AP per tie-count band; each cell is m 0.25 / m 0.5 (chance level). Bands with fewer than 5 bridges in a world are skipped.
 
 | facet | 2 tie cells | 3–5 | 6–20 | 21+ |
 |---|---|---|---|---|
-| article | none | n 1.5, not computed | n 59: 0.864 [0.727, 0.924] / 0.989 [0.979, 0.998] | n 95.5: 0.951 [0.921, 0.974] / 0.999 [0.993, 1.000] |
-| child | n 4,119: 0.691 [0.683, 0.699] / 0.813 [0.811, 0.817] | n 314.5: 0.734 [0.706, 0.774] / 0.862 [0.821, 0.882] | n 58.5: 0.830 [0.756, 0.891] / 0.937 [0.882, 0.969] | n 7 (9 worlds): 0.973 [0.899, 1.000] / 0.997 [0.968, 1.000] |
-| journal | n 9.5: 0.701 [0.572, 0.952] / 0.854 [0.766, 0.952] | n 8.5 (8 worlds): 0.735 [0.697, 0.853] / 0.914 [0.849, 0.981] | n 2, not computed | n 1, not computed |
-| organisation | n 27.5: 0.666 [0.596, 0.815] / 0.831 [0.760, 0.914] | n 15.5: 0.790 [0.660, 0.916] / 0.912 [0.849, 0.951] | n 4.5 (5 worlds): 0.815 [0.780, 0.933] / 0.972 [0.841, 1.000] | none |
+| article | none | not computed | 0.557 [0.406, 0.634] / 0.940 (0.10) | 0.827 [0.765, 0.891] / 0.988 (0.10) |
+| child | 0.229 / 0.391 (0.10) | 0.268 / 0.453 (0.10) | 0.437 [0.332, 0.575] / 0.679 (0.09) | 0.859 [0.547, 1.000] / 0.967 (0.09) |
+| journal | 0.608 / 0.812 (0.37) | 0.695 / 0.848 (0.37) | not computed | not computed |
+| organisation | 0.226 / 0.515 (0.10) | 0.390 / 0.614 (0.10) | 0.670 / 0.833 (0.17; 5 worlds) | none |
 
-Sensitivity rises with the number of tie cells in every facet. With 21 or more tie cells, child bridges are found about as well as article bridges.
-
-### R2 — Do community links make unmixed entities look mixed? (link worlds, no bridges)
-
-**Table 3.** Share of unmixed entities whose fitted partner share is ≥ 0.25, by facet and carrier. Values compare the no-link fit with the link fits of the same world; median [min, max] over worlds 1–20.
-- The number in brackets after a facet is how many relations it is in.
-- ″ = the same no-link value as the row above.
-- "lost" = number of worlds (of 20) in which the link fit lost a community, at ρ 0.1 / 0.3 / 0.6.
-
-| facet (relations) | carrier | no link | ρ 0.1 | ρ 0.3 | ρ 0.6 | lost |
-|---|---|---|---|---|---|---|
-| article (4) | article×affiliation | 0.007 [0.003, 0.012] | 0.008 [0.004, 0.013] | 0.009 [0.003, 0.014] | 0.009 [0.003, 0.014] | 0/0/0 |
-| article | article×journal | ″ | 0.010 [0.005, 0.016] | 0.010 [0.005, 0.016] | 0.009 [0.006, 0.016] | 0/0/0 |
-| article | article×article | ″ | 0.015 [0.007, 0.021] | 0.027 [0.006, 0.037] | 0.011 [0.004, 0.016] | 0/0/0 |
-| article | child×article | ″ | 0.017 [0.012, 0.025] | 0.063 [0.053, 0.273] | 0.229 [0.166, 0.425] | 0/1/7 |
-| child (2) | child×article | 0.037 [0.032, 0.054] | 0.085 [0.075, 0.107] | 0.149 [0.136, 0.368] | 0.278 [0.178, 0.391] | 0/1/7 |
-| child | parent×child | ″ | 0.073 [0.068, 0.089] | 0.127 [0.117, 0.208] | 0.161 [0.151, 0.192] | 0/1/2 |
-| parent (1) | parent×child | 0.055 [0.050, 0.061] | 0.154 [0.147, 0.164] | 0.317 [0.290, 0.321] | 0.472 [0.388, 0.485] | 0/1/2 |
-| journal (1) | article×journal | 0.072 [0.000, 0.132] | 0.183 [0.067, 0.246] | 0.380 [0.317, 0.548] | 0.574 [0.450, 0.655] | 0/0/0 |
-| organisation (1) | article×affiliation | 0.079 [0.040, 0.178] | 0.181 [0.139, 0.292] | 0.359 [0.310, 0.464] | 0.503 [0.451, 0.618] | 0/0/0 |
-
-What Table 3 shows:
-- **One-relation facets (parent, journal, organisation):** false mixing grows with ρ and is clearly outside the no-link range from ρ 0.1 on.
-- **Articles under links in three of their four relations:** they stay clean.
-  - The article×article rise at ρ 0.3 (0.007 → 0.027) is small.
-  - It disappears at ρ 0.6, where the planted-link readings show that link kept in the core matrix in 20 of 20 worlds (4 of 20 at ρ 0.3).
-- **Articles under a child×article link, and children under both of their links:** false mixing well outside the no-link range.
-  - At child×article ρ 0.6, 7 of 20 fits also lost a community, so there the fit breaks down rather than absorbing the link cleanly.
-
-**Table 4.** Can a planted bridge be told apart from an unmixed entity in a link world?
-- Each cell is the AUC of bridges at m 0.25 (in brackets, m 0.5) against the unmixed entities of the link fit of the same world, worlds 1–10.
+**Table 9** (replaces Table 4). Can a planted bridge be told apart from an unmixed entity in a link world?
+- Each cell is the AP of bridges at m 0.25 (in brackets, m 0.5) against the unmixed entities of the link fit of the same world, with the bridge entities themselves excluded.
 - The "no link" column uses the unmixed entities of the no-link fit instead.
-- Values are median [min, max] over worlds. The first article row gives the lowest–highest median over its three carriers.
+- For articles the no-link value (0.735) differs slightly from Table 7 (0.723) because the negatives come from a different fit.
 
-| facet | carrier | no link | ρ 0.1 | ρ 0.3 | ρ 0.6 |
-|---|---|---|---|---|---|
-| article | article×affiliation, article×journal, article×article | 0.922 [0.888, 0.949] (0.995) | 0.911–0.920 (0.993–0.995) | 0.894–0.921 (0.989–0.995) | 0.917–0.920 (0.995) |
-| article | child×article | ″ | 0.899 [0.855, 0.929] (0.991) | 0.842 [0.672, 0.850] (0.972) | 0.687 [0.537, 0.746] (0.838) |
-| child | child×article | 0.700 [0.694, 0.717] (0.829) | 0.643 [0.621, 0.654] (0.775) | 0.583 [0.441, 0.589] (0.718) | 0.520 [0.437, 0.583] (0.638) |
-| child | parent×child | ″ | 0.673 [0.665, 0.684] (0.801) | 0.634 [0.510, 0.648] (0.760) | 0.610 [0.546, 0.621] (0.734) |
-| journal | article×journal | 0.761 [0.648, 0.853] (0.875) | 0.680 [0.562, 0.770] (0.818) | 0.540 [0.439, 0.606] (0.709) | 0.402 [0.323, 0.546] (0.621) |
-| organisation | article×affiliation | 0.735 [0.643, 0.839] (0.891) | 0.643 [0.560, 0.749] (0.808) | 0.520 [0.446, 0.609] (0.705) | 0.402 [0.338, 0.517] (0.605) |
+| facet | carrier | no link | ρ 0.1 | ρ 0.3 | ρ 0.6 | chance |
+|---|---|---|---|---|---|---|
+| article | article×affiliation | 0.735 [0.690, 0.790] (0.967) | 0.723 (0.970) | 0.724 (0.966) | 0.707 (0.956) | 0.10 |
+| article | article×journal | ″ | 0.713 (0.960) | 0.715 (0.961) | 0.711 (0.963) | 0.10 |
+| article | article×article | ″ | 0.640 [0.586, 0.710] (0.951) | 0.539 [0.455, 0.623] (0.915) | 0.700 [0.634, 0.747] (0.959) | 0.10 |
+| article | child×article | ″ | 0.629 [0.536, 0.670] (0.942) | 0.351 [0.131, 0.391] (0.756) | 0.139 [0.097, 0.182] (0.237) | 0.10 |
+| child | child×article | 0.245 [0.231, 0.258] (0.433) | 0.166 (0.301) | 0.122 (0.205) | 0.094 (0.127) | 0.10 |
+| child | parent×child | ″ | 0.174 (0.310) | 0.133 (0.222) | 0.116 (0.185) | 0.10 |
+| journal | article×journal | 0.668 [0.508, 0.785] (0.828) | 0.551 (0.732) | 0.467 [0.390, 0.660] (0.631) | 0.356 (0.504) | 0.40 |
+| organisation | article×affiliation | 0.358 [0.263, 0.468] (0.575) | 0.181 (0.366) | 0.118 [0.104, 0.181] (0.225) | 0.092 (0.147) | 0.10 |
 
-For journals and organisations at ρ 0.3 the AUC is about 0.5. So an entity with a given fitted partner share is as likely to be an unmixed entity in a link world as a planted m 0.25 bridge. At ρ 0.6 the unmixed entities look *more* mixed than the bridges. This is E15's prediction for one-relation facets, now measured.
-
-### R4 — Arm B: article bridges plus an article×article link (ρ 0.3) on the same pairs
-
-**Recovery** of the link:
-- numerator: the fitted share of the relation's tie weight carried by the four off-diagonal cells (0,1), (1,0), (2,3), (3,2) of the core matrix Z^(article×article);
-- denominator: the planted share.
-
-Outcome classes:
-- **kept in the core matrix** if recovery ≥ 0.5;
-- **community lost** if a joint match has cosine below 0.5;
-- **absorbed** otherwise.
-
-**Table 5.** Arm B against arm A (same worlds, same bridges, no link) and against the link alone (same worlds, no bridges). Worlds 1–10; median [min, max]; paired difference = arm B − arm A, per world.
+**Table 10** (replaces the AUC rows of Table 5). Arm B (article bridges plus an article×article link at ρ 0.3) against arm A, worlds 1–10. Paired difference = arm B − arm A, per world. Chance level 0.10.
 
 | | m 0.25 | m 0.5 |
 |---|---|---|
-| bridge AUC, arm B | 0.896 [0.859, 0.911] | 0.989 [0.979, 0.993] |
-| bridge AUC, arm A | 0.923 [0.879, 0.948] | 0.995 [0.988, 0.999] |
-| paired difference (worlds where arm B is lower) | −0.032 [−0.049, +0.003] (9 of 10) | −0.007 [−0.015, −0.004] (10 of 10) |
-| bridges' fitted partner share, arm B / arm A | 0.199 / 0.190 | 0.502 / 0.503 |
-| unmixed articles with fitted partner share ≥ 0.10, arm B / arm A | 0.081 [0.061, 0.090] / 0.024 [0.015, 0.033] | 0.083 [0.063, 0.091] / 0.022 [0.011, 0.029] |
-| link: kept / absorbed / community lost | 0 / 10 / 0 | 0 / 10 / 0 |
-| link recovery | 0.00 in 8 worlds; 0.14 and 0.37 in two | 0.00 in all 10 |
-| link alone (no bridges): kept / absorbed / lost; recovery | 1 / 9 / 0; 0.17 [0.00, 0.80] | same reference |
+| AP, arm B | 0.543 [0.452, 0.592] | 0.916 [0.864, 0.938] |
+| AP, arm A | 0.723 [0.659, 0.778] | 0.971 [0.929, 0.992] |
+| paired difference (worlds where arm B is lower) | −0.187 [−0.258, −0.067] (10 of 10) | −0.047 [−0.089, −0.025] (10 of 10) |
 
-What Table 5 shows:
-- **The bridges remain detectable.**
-  - The AUC loss at m 0.25 (−0.03) has a consistent sign but is smaller than arm A's world-to-world spread (0.879–0.948).
-  - The bridges' fitted partner shares are unchanged.
-- **The link does not survive.**
-  - Without bridges, 6 of 10 worlds kept 0.16–0.80 of it in the core matrix Z^(article×article).
-  - With bridges, recovery is 0.00 in 18 of 20 fits.
-  - Most of the link went into the loadings of *unmixed* articles: their share with fitted partner share ≥ 0.10 rose from 0.024 to 0.081, outside arm A's range.
-- So genuinely mixed entities on a pair of dimensions make a real link on that pair more likely to vanish from the core matrix.
-- **Caveat:** there is one fit per world, so the fit-to-fit noise of recovery is not measured. The link-alone reference already had 4 of 10 worlds at 0.00.
+### Corrections to my previous report
 
-### R5 — Group-level homogeneity reading for journals and organisations
+1. **Arm B: withdrawn.** I wrote that the bridges "remain detectable" and that the AUC loss (−0.03) was smaller than the world-to-world spread.
+   - Under AP the loss at m 0.25 is −0.19, with arm B lower in every world. That is larger than arm A's whole world range (0.66–0.78).
+   - The bridges are still well above chance (0.54 against 0.10). But among the articles that look most mixed, many are now unmixed articles carrying the absorbed link.
+2. **Articles: clean under two carriers, not three.** I wrote that links in three of the four article relations do not imitate mixing.
+   - Under AP this holds only for article×affiliation and article×journal, which stay inside the no-link range.
+   - An article×article link at ρ 0.1 or 0.3 (the strengths that are mostly absorbed) lowers AP from 0.735 to 0.640 and 0.539.
+   - AUC hid this: the extra mixed-looking unmixed articles (2 % → 7 %, about 70 per world) are few against all unmixed articles but many against 156 bridges.
+   - At ρ 0.6 the link stays in the core matrix Z^(article×article), and AP recovers to 0.700.
+3. **Children and organisations are weak, not moderate.** AUC made them look moderate (0.70–0.88). Under AP:
+   - children score 0.24 / 0.40 and organisations 0.32 / 0.57 (m 0.25 / 0.5), against chance 0.10;
+   - only children with 21 or more tie cells reach 0.86 / 0.97;
+   - so my proposed method-note point "report children's mixing by tie-count band, from 6 tie cells" should read "from 21 tie cells" (proposal, not decided).
+4. **Unchanged, and now stronger: one-relation facets.** A mixed entity and a community link cannot be told apart. At ρ 0.3, organisations reach AP 0.118 against chance 0.10; at ρ 0.6, both organisations and journals fall below chance.
 
-This is the existing reading for one-relation facets (GLOSSARY term 12), computed as for the planted links. For journals (organisations analogously):
-1. Every article gets its fitted main dimension (its largest fitted membership share).
-2. For each journal with at least 2 tie cells, its tie cells are counted by the main dimension of the article at the other end.
-   - The journal's **main partner dimension** is the dimension with most of its tie cells.
-   - Its **cross tie cells** are all the others.
-3. Journals are grouped by main partner dimension. In each group:
-   - **μ** = sum of cross tie cells / sum of tie cells: the group's pooled cross share.
-   - **φ ratio** = the spread of the journals' cross shares, divided by the spread expected if every journal in the group had the same cross share (100 simulated redraws).
-     - A pure community link gives every journal of a dimension the same cross share, so φ ratio ≈ 1.
-     - Mixed journals concentrate the cross tie cells, so φ ratio > 1.
-   - **Link-compatible share** = the part of μ that one common cross share could explain while still leaving as many journals with no cross tie cell as observed. 1 = all cross ties are compatible with a link.
-   - **Pure share** = the share of journals with no cross tie cell.
-4. The values are averaged over the 4 groups, weighted by tie cells.
+Table 3 (share of unmixed entities with fitted partner share ≥ 0.25) and Table 6 (homogeneity reading) did not use AUC and stand as reported. AUC is still stored in the results, beside AP only.
 
-**Table 6.** Homogeneity reading, median [min, max] over fits. No link: 50 fits. Bridges: 10 fits (worlds 1–10, not paired with the no-link fits). Links: 20 fits.
+### Records
 
-| facet | world | μ | φ ratio | link-compatible share | pure share |
-|---|---|---|---|---|---|
-| organisation | no link | 0.259 | 1.53 [1.46, 1.65] | 0.77 [0.72, 0.82] | 0.51 |
-| organisation | bridges m 0.25 | 0.261 | 1.52 [1.46, 1.56] | 0.78 [0.74, 0.80] | 0.50 |
-| organisation | bridges m 0.5 | 0.264 | 1.51 [1.45, 1.59] | 0.78 [0.74, 0.81] | 0.49 |
-| organisation | link ρ 0.1 | 0.304 | 1.43 [1.32, 1.54] | 0.88 [0.81, 0.91] | 0.41 |
-| organisation | link ρ 0.3 | 0.363 | 1.24 [1.16, 1.33] | 0.98 [0.94, 1.00] | 0.29 |
-| organisation | link ρ 0.6 | 0.405 | 1.14 [1.09, 1.20] | 1.00 [0.97, 1.00] | 0.23 |
-| journal | no link | 0.391 | 2.59 [1.98, 3.02] | 0.66 [0.57, 0.75] | 0.44 |
-| journal | bridges m 0.25 | 0.392 | 2.23 [1.95, 2.68] | 0.76 [0.59, 0.87] | 0.39 |
-| journal | bridges m 0.5 | 0.399 | 2.17 [1.87, 2.38] | 0.78 [0.71, 0.87] | 0.38 |
-| journal | link ρ 0.1 | 0.419 | 2.27 [2.02, 2.74] | 0.79 [0.70, 0.87] | 0.35 |
-| journal | link ρ 0.3 | 0.463 | 1.87 [1.61, 2.19] | 0.89 [0.82, 1.00] | 0.26 |
-| journal | link ρ 0.6 | 0.493 | 1.62 [1.36, 2.04] | 0.98 [0.81, 1.00] | 0.22 |
-
-What Table 6 shows:
-- **Links move the reading as designed:** as ρ grows, the φ ratio falls towards 1 and the link-compatible share rises to 1.
-- **Bridges do not move it the other way.**
-  - Organisation bridges look the same as the no-link world.
-  - Journal bridges shift slightly in the *link* direction, stay inside the no-link range, and coincide with link ρ 0.1.
-- **Why:**
-  - The no-link worlds already contain mixed and pure entities (φ ratio 1.5 for organisations, 2.6 for journals).
-  - Planting moves pure entities (cross share 0) to a cross share near m, which is close to μ (0.26 for organisations, 0.39 for journals).
-  - That narrows the spread instead of widening it.
-- So R5 can flag a strong link (ρ ≥ 0.3) but cannot confirm mixed entities; a weak link and bridges give the same values.
-
-### What this means
-
-**Necessary for the method note** (proposed points, not decided):
-1. **Articles:** a mixed article in a real fit can be read as a genuinely mixed article.
-   - Planted mixing is found (AUC 0.92 at m 0.25, 0.995 at m 0.5) and its size is recovered (0.19 for 0.25; 0.50 for 0.50).
-   - Links in three of the four article relations do not imitate it.
-   - Exception: a link in child×article (ρ ≥ 0.3) would show up as extra mixed articles on the linked pair.
-2. **One-relation facets (journal, organisation, parent):** a mixed loading reads as "mixed entity or community link". The two cannot be separated, either at entity level or with the homogeneity reading.
-3. **Entities with few tie cells:** a fitted partner share of 0 says little, because with 2 tie cells the data often contain no trace of mixing. Mixing readings for children should be reported by tie-count band: AUC 0.83–0.94 with 6–20 tie cells, 0.97–0.997 with 21 or more.
-4. **Arm B:** when mixed articles exist on a pair of dimensions, a real link on that pair tends to disappear from the core matrix and to show up as extra mixed articles. So a diagonal core matrix does not rule out a link between dimensions that share mixed entities.
-
-**Proposed next steps (not decided):**
-- **R3 (proposal 2)** asks whether each of an entity's relations separately supports its mixing. The RL-516 plan made it conditional on R1 and R2 overlapping. They overlap for articles under child×article links and for children under both of their links, so R3 is now triggered for those cases. It uses saved fits (no new fits); I would write its design first.
-- **Approach-1 arm:** 16 of 60 fits have finished (array tasks 0–1, last one at 23:38). Tasks 2–7 have no log yet, so they are presumably still waiting in the queue; I cannot see the queue from incline. I will run its readings when all 60 are in.
-
-**Curiosity, not needed:** why child×article links contaminate articles. One plausible reason is that child×article carries most of an article's tie cells, so mixing an article costs little in its other relations. Not tested.
-
-### Housekeeping
-
-- Code and outputs:
-  - readings script: `fit/planted_bridges_readings.py`;
-  - results: `fit/results/planted_bridges/readings.json` and `.log`;
-  - entity-level arrays on RDS: `m1_fits/readings/planted_bridges_entities.npz`.
-- Fixed before reporting: the R2 summary took its columns from the first world only, which dropped the organisation AUCs. It now uses all worlds.
-- Matching check: in 6 of 420 fits the per-facet matching differs from the joint one. All six are link worlds that lost a community (child×article or parent×child, ρ ≥ 0.3), so no bridge reading is affected.
-- Recorded as RL-520 (design doc, RUN_LOG, M1_PROGRESS, ROLLING_NOTES), committed and pushed.
+- The script header now names AP within tie-count bands as the primary measure (E11), with AUC beside it.
+- The results JSON is re-written.
+- Recorded as RL-521, which corrects RL-520, in the design doc, RUN_LOG, M1_PROGRESS and ROLLING_NOTES; committed and pushed.
+- Memory: the AP rule now covers every reading that separates rare positives from many negatives, whether cells or entities. I also added a step: check every measure in a readings plan against E11 before coding.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

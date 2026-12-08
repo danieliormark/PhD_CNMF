@@ -3587,3 +3587,23 @@ except under child×article links; one-relation facets: "mixed entity or communi
 tie-count band; diagonal core matrix does not exclude a link between dimensions sharing mixed entities. R3 (proposal 2)
 triggered for articles under child×article links and children (R1–R2 overlap), design first, saved fits. Fixed: R2
 summary keys = union over worlds (organisation AUCs had been dropped). Approach-1 arm 16 / 60 finished.]*
+
+*[2026-12-08, **planted bridges approach 2: AP replaces AUC as the primary separation measure; RL-520 conclusions
+corrected** (owner: "why did you again used auc instead of ap given we have sparse matrices?"; RL-521). The RL-516 plan
+and RL-520 used AUC, against the decided measure (AP within tie-count classes, AUC beside only; design doc 2026-11-13,
+GLOSSARY E11; same error as RL-483 → RL-484): bridges are 10 % of eligible entities and 77–97 % of unmixed entities
+have fitted partner share < 0.01, so AUC was dominated by easy negatives. Now: AP of bridges (positives) against
+unmixed entities (negatives), score = fitted partner share rounded to 3 decimals, within tie-count bands 2 / 3–5 /
+6–20 / 21+ weighted by bridges; chance = weighted bridge prevalence (0.10; journals 0.40); unrounded AP and AUC beside.
+**R1** AP (m 0.25 / 0.5): article 0.723 [0.659, 0.778] / 0.971, child 0.235 / 0.400, journal 0.683 / 0.822 (chance
+0.40), organisation 0.320 / 0.570; child 21+ tie cells 0.859 / 0.967, 6–20 0.437 / 0.679. **R2 overlap** (bridges m
+0.25 vs unmixed of the link fit; no link 0.735 [0.690, 0.790] articles): article×affiliation / article×journal links
+0.707–0.724 (within range); article×article 0.640 / 0.539 / 0.700 (ρ 0.1 / 0.3 / 0.6); child×article 0.629 / 0.351 /
+0.139; organisation 0.358 → 0.181 / 0.118 / 0.092 (chance 0.10); journal 0.668 → 0.551 / 0.467 / 0.356 (chance 0.40).
+**R4** AP arm B 0.543 vs arm A 0.723, paired −0.187 [−0.258, −0.067], 10 / 10 worlds (m 0.5: −0.047, 10 / 10).
+**Corrections to RL-520:** (1) arm B — "bridges remain detectable, loss within world spread" withdrawn: the AP loss
+exceeds arm A's world range; the most mixed-looking articles include many unmixed articles carrying the absorbed link.
+(2) articles are clean under two of four carriers (affiliation, journal), not three: absorbed article×article links
+(ρ 0.1–0.3) lower AP. (3) children / organisations weak (AP 0.24–0.57 vs chance 0.10); proposed band for child mixing
+readings: 21+ tie cells, not 6+. Unchanged: one-relation facets not separable (now at or below chance at ρ ≥ 0.3);
+Tables 3 and 6 (no AUC). Script header states the measure.]*

@@ -22,6 +22,12 @@
 # R4 both present (arm B: article bridges + article x article community link rho 0.3): AUC as R1 vs arm A of the same
 #    seed and share; the link's outcome (kept in core: pair recovery >= 0.5; community lost: smallest joint matched cosine
 #    < 0.5; else absorbed) vs the article x article rho 0.3 worlds 1-10 without bridges (stored planted readings).
+# Measure (owner 2026-12-08: "why did you again used auc instead of ap given we have sparse matrices?"; RL-521): the
+#    primary separation measure is AP within tie-count bands (as the decided held-out existence measure, GLOSSARY E11):
+#    bridges = positives, unmixed entities = negatives, score = fitted partner share rounded to 3 decimals (shares below
+#    0.0005 count as no mixing; their order is numerical noise), AP per band, bands averaged weighted by bridges, bands
+#    without unmixed entities left out (share of bridges kept reported); chance level = the same weighted average of the
+#    bands' bridge prevalence. AP on unrounded shares ("_raw") and AUC (unrounded) are reported beside it.
 # R5 homogeneity reading (GLOSSARY term 12; fit/community_link_readings.single_relation) for organisations and journals in
 #    the arm-A bridge worlds, beside the stored readings of the no-link and link worlds (n_min 2, tie-weighted over k).
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.planted_bridges_readings --out fit/results/planted_bridges/readings.json --workers 8
@@ -57,6 +63,38 @@ def auc(a, b):
         return None
     r = rankdata(np.concatenate([a, b]))
     return float((r[:len(a)].sum() - len(a) * (len(a) + 1) / 2) / (len(a) * len(b)))
+
+
+SCORE_DEC = 3
+
+
+def ap(pos, neg):
+    """AP of positives ranked against negatives (GLOSSARY E11 formula: at each positive t, positives scored >= t over all
+    scored >= t; mean over positives). Ties are counted at or above."""
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    if len(pos) == 0 or len(neg) == 0:
+        return None
+    allv = np.sort(np.concatenate([pos, neg])); ps = np.sort(pos)
+    npos = len(ps) - np.searchsorted(ps, pos, "left"); nall = len(allv) - np.searchsorted(allv, pos, "left")
+    return float(np.mean(npos / nall))
+
+
+def ap_banded(pos, pdeg, neg, ndeg, rnd=True):
+    """AP within tie-count bands, weighted by positives; returns (AP, chance, share of positives in bands used)."""
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    if rnd:
+        pos, neg = np.round(pos, SCORE_DEC), np.round(neg, SCORE_DEC)
+    pdeg, ndeg = np.asarray(pdeg), np.asarray(ndeg)
+    vals, chs, wts = [], [], []
+    for _, lo, hi in BANDS:
+        mp = (pdeg >= lo) & (pdeg <= hi); mn = (ndeg >= lo) & (ndeg <= hi)
+        if mp.sum() == 0 or mn.sum() == 0:
+            continue
+        vals.append(ap(pos[mp], neg[mn])); chs.append(mp.sum() / (mp.sum() + mn.sum())); wts.append(mp.sum())
+    if not wts:
+        return None, None, 0.0
+    w = np.array(wts, float)
+    return float(np.average(vals, weights=w)), float(np.average(chs, weights=w)), float(w.sum() / max(len(pos), 1))
 
 
 def load(d):
@@ -190,11 +228,15 @@ def summarise(rows, ref_link_readings, ref_clr):
                "paired_nolink_median": float(np.median(y)) if len(y) else None,
                "ctrl_paired_diff_median": float(np.median(xc - yc)) if len(xc) else None,
                "auc": auc(b["fpart"], b["ctrl_fpart"]), "min_cosine_joint": r["min_cosine_joint"],
+               **dict(zip(("ap", "chance", "ap_bands_share"), ap_banded(b["fpart"], b["deg"], b["ctrl_fpart"], b["ctrl_deg"]))),
+               "ap_raw": ap_banded(b["fpart"], b["deg"], b["ctrl_fpart"], b["ctrl_deg"], rnd=False)[0],
                "fmain_median": float(np.median(b["fmain"])),
                "band": {}}
         for nm, lo, hi in BANDS:
             mb = (b["deg"] >= lo) & (b["deg"] <= hi); mc = (b["ctrl_deg"] >= lo) & (b["ctrl_deg"] <= hi)
             row["band"][nm] = {"n_bridges": int(mb.sum()), "auc": auc(b["fpart"][mb], b["ctrl_fpart"][mc]) if mb.sum() >= 5 else None,
+                               "ap": ap(np.round(b["fpart"][mb], SCORE_DEC), np.round(b["ctrl_fpart"][mc], SCORE_DEC)) if mb.sum() >= 5 else None,
+                               "chance": float(mb.sum() / (mb.sum() + mc.sum())) if mb.sum() >= 5 and mc.sum() else None,
                                "bridge_fpart_median": float(np.median(b["fpart"][mb])) if mb.any() else None}
         R1.setdefault(key, []).append(row)
     S["R1"] = {}
@@ -202,9 +244,11 @@ def summarise(rows, ref_link_readings, ref_clr):
         c = {k: _sum([q[k] for q in rs]) for k in ("n_bridges", "n_ctrl", "bridge_fpart_median", "bridge_fpart_q10",
                                                    "bridge_fpart_q90", "ctrl_fpart_median", "ctrl_fpart_q90",
                                                    "paired_diff_median", "paired_nolink_median", "ctrl_paired_diff_median",
-                                                   "auc", "min_cosine_joint", "fmain_median")}
+                                                   "auc", "ap", "chance", "ap_bands_share", "ap_raw",
+                                                   "min_cosine_joint", "fmain_median")}
         c["band"] = {nm: {"n_bridges": _sum([q["band"][nm]["n_bridges"] for q in rs]),
                           "auc": _sum([q["band"][nm]["auc"] for q in rs]),
+                          "ap": _sum([q["band"][nm]["ap"] for q in rs]), "chance": _sum([q["band"][nm]["chance"] for q in rs]),
                           "bridge_fpart_median": _sum([q["band"][nm]["bridge_fpart_median"] for q in rs])} for nm, _, _ in BANDS}
         c["communities_lost"] = sum(q["min_cosine_joint"] < 0.5 for q in rs)
         c["per_world"] = rs
@@ -232,6 +276,8 @@ def summarise(rows, ref_link_readings, ref_clr):
                     keep = ~np.isin(a["ent"], b["entities"]); keep0 = ~np.isin(nl["ent"], b["entities"])
                     row[f"auc_bridges_{m}_vs_link"] = auc(b["fpart"], a["fpart"][keep])
                     row[f"auc_bridges_{m}_vs_nolink"] = auc(b["fpart"], nl["fpart"][keep0])
+                    row[f"ap_bridges_{m}_vs_link"], row[f"chance_bridges_{m}_vs_link"], _ = ap_banded(b["fpart"], b["deg"], a["fpart"][keep], a["deg"][keep])
+                    row[f"ap_bridges_{m}_vs_nolink"], row[f"chance_bridges_{m}_vs_nolink"], _ = ap_banded(b["fpart"], b["deg"], nl["fpart"][keep0], nl["deg"][keep0])
             R2.setdefault(f'{w["link_relation"]}|{w["rho"]}|{f}', []).append(row)
     S["R2"] = {}
     for key, rs in sorted(R2.items()):
@@ -250,15 +296,20 @@ def summarise(rows, ref_link_readings, ref_clr):
         cls = "community lost" if r["min_cosine_joint"] < 0.5 else ("kept in core" if rec >= 0.5 else "absorbed")
         R4.setdefault(b["share"], []).append({
             "ws": ws, "auc_with_link": auc(b["fpart"], b["ctrl_fpart"]),
+            "ap_with_link": ap_banded(b["fpart"], b["deg"], b["ctrl_fpart"], b["ctrl_deg"])[0],
+            "ap_armA": ap_banded(a["bridge"]["fpart"], a["bridge"]["deg"], a["bridge"]["ctrl_fpart"], a["bridge"]["ctrl_deg"])[0] if a else None,
+            "chance": ap_banded(b["fpart"], b["deg"], b["ctrl_fpart"], b["ctrl_deg"])[1],
             "auc_armA": auc(a["bridge"]["fpart"], a["bridge"]["ctrl_fpart"]) if a else None,
             "bridge_fpart_median": float(np.median(b["fpart"])),
             "bridge_fpart_median_armA": float(np.median(a["bridge"]["fpart"])) if a else None,
             "recovery": rec, "class": cls, "min_cosine_joint": r["min_cosine_joint"]})
     S["R4"] = {}
     for m, rs in sorted(R4.items()):
-        S["R4"][m] = {k: _sum([q[k] for q in rs]) for k in ("auc_with_link", "auc_armA", "bridge_fpart_median",
+        S["R4"][m] = {k: _sum([q[k] for q in rs]) for k in ("auc_with_link", "auc_armA", "ap_with_link", "ap_armA", "chance", "bridge_fpart_median",
                                                           "bridge_fpart_median_armA", "recovery")}
         S["R4"][m]["auc_diff_paired"] = _sum([q["auc_with_link"] - q["auc_armA"] for q in rs if q["auc_armA"] is not None])
+        S["R4"][m]["ap_diff_paired"] = _sum([q["ap_with_link"] - q["ap_armA"] for q in rs if q["ap_armA"] is not None])
+        S["R4"][m]["ap_lower_worlds"] = sum(q["ap_with_link"] < q["ap_armA"] for q in rs if q["ap_armA"] is not None)
         S["R4"][m]["classes"] = {c: sum(q["class"] == c for q in rs) for c in ("kept in core", "absorbed", "community lost")}
         S["R4"][m]["per_world"] = rs
     ref = [x for x in ref_link_readings if x["world"].get("link_relation") == "article_article" and x["world"]["rho"] == 0.3

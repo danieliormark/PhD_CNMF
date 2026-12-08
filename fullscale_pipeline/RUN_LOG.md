@@ -7063,3 +7063,15 @@ into unmixed articles (share ≥ 0.10 0.024 → 0.081). R5: homogeneity reading 
 Proposed (not decided): method-note points; R3 (proposal 2) triggered for articles (child×article) and children.
 Bug fixed before reporting: R2 summary keys from first world only. Provisional ECDF plot in scratch, not committed.
 Approach-1 arm 16 / 60 finished.
+
+### RL-521 — 2026-12-08 — Planted bridges approach 2: AP within tie-count bands replaces AUC; RL-520 corrected
+Owner: "why did you again used auc instead of ap given we have sparse matrices?". RL-516 plan / RL-520 used AUC against
+the decided measure (AP within tie-count classes, AUC beside; GLOSSARY E11). `fit/planted_bridges_readings.py` now
+computes AP (E11 formula; bridges positive, unmixed entities negative; fitted partner share rounded to 3 decimals; bands
+2 / 3–5 / 6–20 / 21+ weighted by bridges; chance = weighted prevalence) beside unrounded AP and AUC; re-run 420 fits
+(~100 s). R1 AP m 0.25 / 0.5: article 0.723 / 0.971, child 0.235 / 0.400, journal 0.683 / 0.822 (chance 0.40),
+organisation 0.320 / 0.570 (chance 0.10 otherwise). R2 overlap AP (articles, m 0.25; no link 0.735): article×article
+0.640 / 0.539 / 0.700, child×article 0.629 / 0.351 / 0.139, affiliation / journal 0.707–0.724; organisation 0.118 at
+ρ 0.3 (chance 0.10). R4: AP 0.543 vs 0.723, paired −0.187, 10 / 10 worlds. Corrections: arm-B "loss within spread"
+withdrawn; articles clean under 2 (not 3) carriers; child readings from 21+ tie cells. Memory: AP rule covers entity
+separations too.
