@@ -7125,3 +7125,14 @@ from the old truth; only a refit would change that (not proposed as necessary). 
 fullscale_pipeline/m1/fit/slurm/truth_scale_rereadings.sh` (16 cores, ≤ 4 h, ≈ 1 h expected): planted off-diagonal
 readings (1,005 fits) then planted-bridges readings (420 fits); previous outputs copied to RDS
 `m1_fits/readings/*_pre_rl523.*`. Ready for the owner to submit.
+
+### RL-525 — 2026-12-08 — Re-readings submitted; why s_cal differs; orientation on links vs mixed memberships (no fits)
+Owner: "I have submitted the job" (26123985, `fit/slurm/truth_scale_rereadings.sh`; step 1 started 20:56; old outputs
+copied to RDS `m1_fits/readings/*_pre_rl523.*`). Stage `planted_bridges_a1`: 60 / 60 fits with measures.json. Correction:
+the planted-bridges readings take ≈ 2 min (RL-520: 102 s, 8 workers), not ≈ 20 min as stated in RL-523/524. Owner: "what
+is the purpose of having different s values?" — s_cal per relation and world from world.json (`scale`): world 1
+fitted truth, no link: parent×child 534.1, child×article 474.5, article×affiliation 87.2, article×article 35.1
+(article×journal none); article×article link ρ 0.6 → 21.8, child×article link ρ 0.6 → 296.3 (tie counts kept);
+density × 4: 2,146.3 / 1,974.3 / 353.6 / 140.6; world 2 parent×child 536.3; synthetic world 1: 0.00034 / 0.0051 /
+0.0063 / 0.0015. Orientation on community links vs mixed memberships given (summary of RL-503–524; tables in the reply,
+ROLLING_NOTES); no decision.

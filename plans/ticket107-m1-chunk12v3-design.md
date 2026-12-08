@@ -3667,3 +3667,17 @@ RDS `readings/*_pre_rl523.*`), for the owner to submit; smoke test: new code = s
 "community lost" fit 0.393 → 0.493. F3: s_cal = the calibration scale of a planted world's Poisson relation (the code's
 s), set by bisection so the world relation has the real relation's number of tied cells (× density); none in article ×
 journal; no counterpart in the fitted model; s_r stays D1's realised share.]*
+
+*[2026-12-08, **why s_cal differs; orientation on community links vs mixed memberships** (owner: "I have submitted the
+job"; "what is the purpose of having different s values?"; "could you please orient me where are we now in the process
+of exploring the sesaw & tie vs mixed memebrship mechanisms? What we already know what remains to test?"; RL-525). s_cal
+holds each world relation's number of tied cells at the real relation's (× density); it differs between relations
+(own tie counts and planted totals: world 1 parent × child 534.1 … article × article 35.1), falls when a link is planted
+so that the link moves ties between blocks without adding ties (article × article ρ 0.6 35.1 → 21.8; child × article
+ρ 0.6 474.5 → 296.3), is ≈ 4 × in the density-×4 arm, varies slightly between worlds, and is 0.0003–0.006 in
+synthetic-truth worlds (larger loadings); it never enters the fit. Orientation (summary of RL-503–524, no decision):
+settled — single-relation facets cannot separate link from mixedness; absorption costs in multi-relation facets and can
+show as a seesaw; seesaw reading calibrated (approach 2); diagonal cores are a loss-landscape property at K 4; planted
+bridges: articles mostly separable, children only from many tie cells, journals / organisations not. Open, in proposed
+order: re-readings (running), owner's re-examination of the bridges report, approach-1 bridges readings (fits complete),
+R3 = proposal 2 design, method-note wording, {1,2} as one stage-3/4 line; RL-514 drop list proposed, not decided.]*
