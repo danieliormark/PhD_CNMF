@@ -30,6 +30,8 @@
 #    bands' bridge prevalence. AP on unrounded shares ("_raw") and AUC (unrounded) are reported beside it.
 # R5 homogeneity reading (GLOSSARY term 12; fit/community_link_readings.single_relation) for organisations and journals in
 #    the arm-A bridge worlds, beside the stored readings of the no-link and link worlds (n_min 2, tie-weighted over k).
+# Truth scale (RL-523): the true memberships use the planted truth on the expected data's scale; truth_Z.npz of fits made
+#    before RL-523 is converted on loading (planted_offdiag.saved_truth_on_data_scale).
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.planted_bridges_readings --out fit/results/planted_bridges/readings.json --workers 8
 import os
 os.environ["M1_ALIGNED"] = "0"                    # planted fits are read as fitted (no alignment files)
@@ -99,7 +101,7 @@ def ap_banded(pos, pdeg, neg, ndeg, rnd=True):
 
 def load(d):
     from . import measures as M
-    from .planted_offdiag import fitted_truth
+    from .planted_offdiag import fitted_truth, saved_truth_on_data_scale, journal_obs_rows
     spec = json.load(open(d + "/spec.json"))["job"]; res = json.load(open(d + "/result.json"))
     z = np.load(d + "/UZ.npz")
     U = {k[3:]: z[k].astype(np.float64) for k in z.files if k.startswith("U__")}
@@ -113,6 +115,7 @@ def load(d):
         os.environ["M1_ALIGNED"] = "0"
         Ut = {f: np.maximum(u, 1e-7) for f, u in Ut0.items()}
     t = np.load(d + "/truth_Z.npz"); Zt = {r: t[r].astype(np.float64) for r in t.files}
+    Zt = saved_truth_on_data_scale(Zt, Ut, rel, json.load(open(d + "/world.json")), journal_obs_rows(int(w.get("approach", 2))))
     WM = M.weighted_memberships(U, Z, rel); WT = M.weighted_memberships(Ut, Zt, rel)
     maps, fcos = {}, {}
     for f in WM:
@@ -351,6 +354,8 @@ def main():
     ap.add_argument("--link-worlds", type=int, default=20)
     a = ap.parse_args()
     DEG.update(trial_degrees(2))
+    from .planted_offdiag import journal_obs_rows
+    journal_obs_rows(2)                            # cached before the workers fork
     tasks = [("bridge", d) for d in sorted(glob.glob(ROOT + "/planted_bridges/*/")) if os.path.exists(d + "measures.json")]
     ref = json.load(open("fit/results/planted_offdiag/readings.json"))["per_fit"]
     for x in ref:

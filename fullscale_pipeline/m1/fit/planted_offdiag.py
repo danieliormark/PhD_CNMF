@@ -27,7 +27,11 @@
 #      article: symmetric, no diagonal (events on unordered pairs).
 #   masks: the trial's missing rows; one hold-out group drawn by the trial's rules (data._draw_tie_groups; empty cells as
 #      data._draw_empty_groups, group 0 only); Frobenius normalisation of visible values; the production relation weights.
-# Truth on the data's normalised scale: Z_true = Z_planted x s / fro (as fit/worlds.code_check_world).
+# Truth on the data's normalised scale: Z_true = Z_planted x s / fro (as fit/worlds.code_check_world), except (RL-523,
+#   s_r audit, 2026-12-08) article x article: (Z + Z^T) x s / fro (unordered pairs: expected cell s (x_ij + x_ji)), and
+#   article x journal: Z / (fro x mean row total) (expected cell P(j | i) / fro); see truth_on_data_scale. Worlds made
+#   before RL-523 stored Z x s / fro and Z / fro there; their saved truth_Z.npz is converted by saved_truth_on_data_scale
+#   (world.json without "truth_scale": "data").
 # Planted mixed entities (proposal 3, RL-516; world spec key "bridges", absent = unchanged worlds): before the links are
 #   planted and the ties drawn, a share of one facet's nearly single-dimension entities get loadings split between their
 #   main dimension and its partner (PARTNER); see plant_bridges. Chosen entities are listed in world.json ("bridges").
@@ -196,6 +200,51 @@ def sample_journal(Ua, z, Ub, obs_rows, rng):
     return obs_rows.astype(np.int64), cols, np.ones(len(obs_rows))
 
 
+# --------------------------------------------------------------------------------------------- truth scale (RL-523)
+TRUTH_FLOOR = 1e-7                                       # the positivity floor of the stored truth (as the fit's clamp)
+
+
+def truth_on_data_scale(Zt, Ut, relations, fro_journal, obs_journal):
+    """Planted core matrices on the scale of the expected data, the scale the fit sees (RL-523). Input: the truth before
+    the floor, as make_world built it before RL-523 (z x s / fro; article x journal z / fro). Two relations change:
+      article_article: ties are unordered pairs, so the expected cell is s (x_ij + x_ji) / fro -> Zt + Zt^T;
+      article_journal: one journal per observed article, expected cell P(j | i) / fro = x_ij / (R_i fro), R_i = sum_j x_ij.
+        This divides each row by its own total and is not of the form U Z U^T; the single factor used is the mean row
+        total over observed articles: Zt / (fro x mean_i R_i(Zt)), which gives the truth the data's total (on average
+        1 / fro per observed article, as the data).
+    The other relations are unchanged (z x s / fro is their expected cell). Ut: the truth loadings (floored)."""
+    Z = dict(Zt)
+    if "article_article" in Z:
+        Z["article_article"] = Zt["article_article"] + Zt["article_article"].T
+    if "article_journal" in Z:
+        a, b = relations["article_journal"]
+        R = (Ut[a][obs_journal] @ Zt["article_journal"]) @ Ut[b].sum(0)
+        Z["article_journal"] = Zt["article_journal"] / (fro_journal * R.mean())
+    return Z
+
+
+def saved_truth_on_data_scale(Zt_saved, Ut, relations, world_info, obs_journal):
+    """truth_Z.npz of a fit made before RL-523 (world.json without "truth_scale") -> the truth make_world stores now.
+    Cells at the floor are the planted core's zeros: set to 0, converted by truth_on_data_scale, floored again."""
+    if world_info.get("truth_scale") == "data":
+        return Zt_saved
+    Z0 = {r: np.where(z <= TRUTH_FLOOR * (1 + 1e-9), 0.0, z) for r, z in Zt_saved.items()}
+    fro_j = world_info["relations"]["article_journal"]["fro"] if "article_journal" in Z0 else None
+    Z = truth_on_data_scale(Z0, Ut, relations, fro_j, obs_journal)
+    return {r: np.maximum(z, TRUTH_FLOOR) for r, z in Z.items()}
+
+
+_OBS_J = {}
+
+
+def journal_obs_rows(approach=APPROACH):
+    """Observed article rows of the trial's article x journal relation (hold-out group 0, as make_world)."""
+    if approach not in _OBS_J:
+        td = next((t for t in D.fit_data(D.Build(), approach, group=0) if t.name == "article_journal"), None)
+        _OBS_J[approach] = None if td is None else np.nonzero(td.obs_row_mask)[0]
+    return _OBS_J[approach]
+
+
 # --------------------------------------------------------------------------------------------- relation data
 def relation_data(name, shape, r, c, v, missing_rows, weight, rng, diag):
     """RelationData by the trial's rules: missing rows removed, one hold-out group (group 0) of ties and empty cells."""
@@ -285,8 +334,13 @@ def make_world(spec, build=None):
                                    "planted_offdiag_share_expected": planted, "fro": rd.fro,
                                    "visible": int(len(rd.tie_row)), "hidden": int(len(rd.hid_tie_row)),
                                    "hidden_empty": int(len(rd.hid_empty_row))}
-    Ut = {f: np.maximum(u, 1e-7) for f, u in U.items()}
-    Zt = {r: np.maximum(z, 1e-7) for r, z in Zt.items()}
+    Ut = {f: np.maximum(u, TRUTH_FLOOR) for f, u in U.items()}
+    tdj = next((td for td in trial if td.name == "article_journal"), None)      # truth on the data's scale (RL-523)
+    Zt = truth_on_data_scale(Zt, Ut, {td.name: (td.row_facet, td.col_facet) for td in trial},
+                             info["relations"]["article_journal"]["fro"] if tdj is not None else None,
+                             np.nonzero(tdj.obs_row_mask)[0] if tdj is not None else None)
+    info["truth_scale"] = "data"
+    Zt = {r: np.maximum(z, TRUTH_FLOOR) for r, z in Zt.items()}
     return rds, Ut, Zt, info
 
 

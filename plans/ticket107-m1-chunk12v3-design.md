@@ -3646,3 +3646,24 @@ its amendment, RL-520/521 R2 "communities lost" counts and R4 classes. **Propose
 `make_world` and the readers; F2 re-run of `planted_bridges_readings` (420 fits, ≈ 20 min on 12 cores; my attempt was
 blocked by the session's permission check) and of the planted off-diagonal readings (1,005 fits); F3 s_cal for the
 world's calibration scale in new text, s_r kept for D1.]*
+
+*[2026-12-08, **planted truth on the data's scale: helper DECIDED, re-readings built; s_cal defined** (owner: "F1 how
+comprehensive the hepler is as compared to rerun alternative? if it is expected to produce equivalently correct results
+helper is ok"; "F2 please provide the code so I could submit it to csf. If no csf needed you can act"; "F3 ok but what is
+planted world's calibration factor s_cal?"; RL-524). F1: `fit/planted_offdiag.py` `truth_on_data_scale` (article ×
+article Zt + Ztᵀ; article × journal Zt ÷ (fro × mean row total of U Zt Uᵀ over observed articles)) is applied in
+`make_world` (world.json gains "truth_scale": "data"); `saved_truth_on_data_scale` converts the truth_Z.npz of earlier
+fits (floor cells → 0, convert, floor again); used by `planted_bridges_readings.load`; readers that regenerate worlds
+(planted_offdiag_analysis, community_link_readings, absorption_review_checks) get it from make_world. Equivalence with
+the rerun alternative: the data and the fits do not depend on the stored truth (it is computed after the ties are
+drawn), so regenerating worlds or refitting would give the same fits; helper on the saved truth vs the corrected
+make_world's regenerated truth: identical (maximum difference 0.0) in 10 / 10 fits (fitted / synthetic truth, no link /
+article×article / article×journal links, truth start, density × 4, bridging arm, bridge worlds). Exception not covered by
+any helper: the 320 truth-started fits started from the old truth (article × article core matrix ½ ×, article × journal
+≈ 1/46 × (fitted truth) or ≈ 58 × (synthetic truth)); only a refit changes that. The journal correction is an
+approximation in both routes (the expected journal cell divides each row by its own total). F2: one CSF job,
+`fit/slurm/truth_scale_rereadings.sh` (planted off-diagonal readings then planted-bridges readings; old outputs copied to
+RDS `readings/*_pre_rl523.*`), for the owner to submit; smoke test: new code = scratch numbers (4 bridge fits), one
+"community lost" fit 0.393 → 0.493. F3: s_cal = the calibration scale of a planted world's Poisson relation (the code's
+s), set by bisection so the world relation has the real relation's number of tied cells (× density); none in article ×
+journal; no counterpart in the fitted model; s_r stays D1's realised share.]*

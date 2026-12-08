@@ -7106,3 +7106,22 @@ stand; "community lost" counts (joint cosine < 0.5) are not yet re-checked: plan
 F1 `truth_on_data_scale` helper (make_world + readers), F2 re-run of `planted_bridges_readings` (≈ 20 min, 12 cores) and
 the planted off-diagonal readings, F3 symbol s_cal for the world scale. A background re-run of the bridges readings was
 blocked by the session's permission check and not run.
+
+### RL-524 — 2026-12-08 — Planted truth on the data's scale (helper), re-readings job built (no fits)
+Owner: "if it is expected to produce equivalently correct results helper is ok"; "please provide the code so I could
+submit it to csf"; "what is planted world's calibration factor s_cal?". Code: `fit/planted_offdiag.py` —
+`TRUTH_FLOOR`, `truth_on_data_scale` (article×article Zt + Ztᵀ; article×journal Zt ÷ (fro × mean over observed articles
+of the row total of U Zt Uᵀ)), `saved_truth_on_data_scale` (pre-RL-523 truth_Z.npz: floor cells → 0, convert, floor),
+`journal_obs_rows`; `make_world` applies the conversion and writes "truth_scale": "data" into world info; header comment
+corrected. `fit/planted_bridges_readings.py` `load` converts saved truths. Checks (scratch `helper_equivalence.py`,
+`synth_journal.py`, `smoke523.py`; incline, read-only): helper on saved truth = regenerated corrected truth, maximum
+relative difference 0.0 in 10 / 10 fits (fitted and synthetic truth; no link, article×article ρ 0.3 / 0.6,
+article×journal ρ 0.1 / 0.6, child×article ρ 0.3 truth start density × 4, bridging arm, two bridge worlds); other
+relations unchanged (saved = regenerated). Factors: article×article × 2 everywhere; article×journal × 29–46 (fitted
+truth) and × 0.017 (synthetic truth: 0.0217 → 0.00037 per diagonal cell). New code reproduces the RL-523 scratch AP and
+cosines (4 bridge fits); one fitted child×article ρ 0.6 "community lost" fit: min matched cosine 0.393 → 0.493. Not
+re-run (scale-free): community_link_readings, absorption_review_checks / _readings. Truth-started fits (320) started
+from the old truth; only a refit would change that (not proposed as necessary). Job: `sbatch
+fullscale_pipeline/m1/fit/slurm/truth_scale_rereadings.sh` (16 cores, ≤ 4 h, ≈ 1 h expected): planted off-diagonal
+readings (1,005 fits) then planted-bridges readings (420 fits); previous outputs copied to RDS
+`m1_fits/readings/*_pre_rl523.*`. Ready for the owner to submit.
