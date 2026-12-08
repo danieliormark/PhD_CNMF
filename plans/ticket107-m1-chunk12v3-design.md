@@ -3181,7 +3181,7 @@ approach-2 relations; density × 1 / × 4 (void for article×journal, one journa
 *[2026-12-04, **planted off-diagonal test — truth source DECIDED: both** (owner: "I think we can work with both
 syntetic and fitted ground truth and compare results if they are comparable"): 640 fits (320 per truth source), job list
 unchanged. Correction to the 2026-12-04 explanation: the world's expected cell value is
-E[x_ij] = s_r Σ_k Σ_l U^a_ik Z^r_kl U^b_jl, with the full K×K core; the planted links are the off-diagonal cells
+E[x_ij] = s_r Σ_k Σ_l U^a_ik Z^r_kl U^b_jl, with the full K×K core [Correction 2026-12-08, RL-523: exact for parent × child, child × article and article × affiliation only. Article × article (unordered pairs): s_r (x_ij + x_ji) = 2 s_r x_ij with a symmetric core. Article × journal: no s_r; one journal per observed article, P(j | i) = x_ij ÷ Σ_j' x_ij'.]; the planted links are the off-diagonal cells
 (0, 1), (1, 0), (2, 3), (3, 2) of the carrier relation; the diagonal-only form shown in that explanation is the ρ = 0
 world. The fit's core matrices are full K×K and free (clamped at 1e-7 only; no off-diagonal penalty in these jobs), with
 off-diagonal cells started at 0.1 × √(d_k d_l) in every relation (production start) or at the planted values (truth
@@ -3618,8 +3618,31 @@ from chunk13 (collective NMTF); literature: tri-factorisation Ding, Li, Peng & P
 factorisation of related matrices Long, Zhang et al. (2006, ICML) — existence, titles, venues web-checked; Long et al.'s
 exact formula and full author list not checked. (2) **Correction:** the fitted model has no s_r; it exists only in the
 planted-world generator (Poisson mean s × U Z Uᵀ, s by bisection to the real relation's number of tied cells; folded
-into the stored truth Z_true = Z × s / fro). It entered GLOSSARY term 2 and the "Community (latent dimension) k" entry
+into the stored truth Z_true = Z × s / fro [2026-12-08, RL-523: on the data's scale for 3 of 5 relations only; article × article is half the data's scale, article × journal is z / fro]). It entered GLOSSARY term 2 and the "Community (latent dimension) k" entry
 in RL-504 by copying the worlds' formula (design doc 2026-12-04, correct for worlds); both entries corrected with a dated
 note. A common factor of a relation is absorbable into its core matrix. (3) Explanation file revised: "Key terms"
 section (mixed entity; facet-wide mixing with mixing matrix M; rename / stretch is not a mixing; undoing = M⁻¹;
 facet-wide vs planted bridge), Part 1 point 3 (source, no s_r, why both ends), Part 4 names the mixing matrices.]*
+
+*[2026-12-08, **general tie formula for K dimensions; audit of s_r and of the planted truth's scale** (owner: "am I
+right that it also has a more general way to formulate it, given the method deals with any K number of communities ...
+How does it look in a more general way?"; "great vigilance! Please check the text and potentially code pieces to check
+that we do not have misuse of sr"; RL-523). (1) x̂^(r)_ij = Σ_{k=1..K} Σ_{l=1..K} U^(a)_ik Z^(r)_kl U^(b)_jl (K × K
+products; K diagonal, K² − K community links; no links: Σ_k U_ik Z_kk U_jk); added to the explanation file, Part 1
+point 3, with a K = 3 example. (2) Text: fitted-model definitions free of s_r since RL-522; D1's s_r (realised share)
+is a symbol clash, not a misuse; the world formula E[x_ij] = s_r x_ij (2026-12-04 entry, RL-487) is exact for parent ×
+child, child × article, article × affiliation only (article × article: s_r (x_ij + x_ji); article × journal: one journal
+per observed article, P(j | i), no s_r) — dated notes added there and at the RL-522 statements of Z_true. Code:
+`make_world` stores the truth half the data's scale in article × article and as z / fro ("scale only") in article ×
+journal; only readers are affected (the fits learn the right scale), and among true shares only the articles'. Measured
+(approach-2 no-link bridge fits; scratch, no fits): true partner share of article bridges 0.236 / 0.481 stored vs 0.249 /
+0.499 corrected (planned 0.25 / 0.5); unmixed-article sets Jaccard ≥ 0.976; R1 article AP m 0.25 0.723 → 0.737 (paired
+mean +0.008, SE over worlds 0.012), m 0.5 0.971 → 0.972; **smallest joint matched cosine 0.746 / 0.743 → 0.904 / 0.904
+(+0.13 to +0.21 in all 20 article-bridge fits)**. Not affected: bridge planting (source cores), per-facet matching,
+true link shares (from z), code-check worlds, non-article facets. Records resting on the joint cosine ("community lost"
+< 0.5) not yet re-checked: planted off-diagonal readings (79 of 1,005 fits lost, 36 in [0.30, 0.50)), RL-503, RL-512 and
+its amendment, RL-520/521 R2 "communities lost" counts and R4 classes. **Proposed, not decided:** F1 helper
+`truth_on_data_scale` (article × article (z + zᵀ) s / fro; article × journal z / (fro × mean row total)) used by
+`make_world` and the readers; F2 re-run of `planted_bridges_readings` (420 fits, ≈ 20 min on 12 cores; my attempt was
+blocked by the session's permission check) and of the planted off-diagonal readings (1,005 fits); F3 s_cal for the
+world's calibration scale in new text, s_r kept for D1.]*

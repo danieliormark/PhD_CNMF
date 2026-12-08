@@ -23,102 +23,167 @@
 * **Approach-1 arm** (stage `planted_bridges_a1`): 16 / 60 finished at 02:30 (tasks 0–1; tasks 2–7 no log yet). Readings
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
-* **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY). The owner then wants to re-examine the planted-bridges report (RL-520/521).
+* **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
+* **s_r / planted-truth scale audit (RL-523):** stored truth (`make_world`) is half the data's scale in article×article and z / fro in article×journal → readers' true article shares off (fits unaffected). AP readings stand (R1 article +0.008, < 1 SE); **smallest joint matched cosine +0.13 to +0.21** → "community lost" counts (planted off-diagonal 79 / 1,005, 36 in [0.30, 0.50); RL-503, RL-512, RL-520/521 R2 / R4) not yet re-checked. **Awaiting owner:** F1 helper `truth_on_data_scale`, F2 re-runs (bridges readings ≈ 20 min / 12 cores — my background attempt was blocked by the permission check; planted off-diagonal readings 1,005 fits), F3 symbol s_cal.
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
   re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-08, reply to "Before we reexamine your report, I'd like to revisit your explanation links vs mixed loadings ... 1. ... source of the information ... 2. ... relation scale sr ... 3. what did you mean by mixing")
+## Latest output (2026-12-08, reply to "1. ... a more general way to formulate it ... any K number of communities ... 2. ... check that we do not have misuse of sr 3. ok"; RL-523)
 
-### 1. Why a rebuilt tie uses the loadings of both entities, and where the formula comes from
+### 1. The general formula for K dimensions
 
-**What is rebuilt is a tie, not an entity's value.** The model never rebuilds a value that belongs to one entity. The data are relation matrices. Each cell of a relation matrix is a tie between two entities: the row entity i and the column entity j (article i appears in journal j). The fit chooses loadings and core matrices so that the rebuilt cells come close to the observed cells. A cell belongs to a pair, so its rebuilt value must be able to differ from pair to pair. If it used only article i's loadings, article i would get the same predicted tie with every journal.
+Yes. The K = 2 formula is a special case, and the general form sums over all pairs of dimensions. For relation r, between entity i at the row end (facet a) and entity j at the column end (facet b):
 
-The formula, for K = 2 dimensions A and B:
+$$\hat x^{(r)}_{ij} = \sum_{k=1}^{K}\sum_{l=1}^{K} U^{(a)}_{ik}\, Z^{(r)}_{kl}\, U^{(b)}_{jl}$$
 
-$$\hat x_{ij} = u_A\,Z_{AA}\,v_A + u_A\,Z_{AB}\,v_B + u_B\,Z_{BA}\,v_A + u_B\,Z_{BB}\,v_B$$
+- K: the number of dimensions (K = 4 in the trial). k numbers the dimension at the row end and l the dimension at the column end, each from 1 to K.
+- U^(a)_ik: entity i's loading on dimension k (row i, column k of facet a's factor matrix U^(a)). U^(b)_jl: entity j's loading on dimension l.
+- Z^(r)_kl: the cell in row k, column l of relation r's core matrix Z^(r) (K rows, K columns).
+- Σ_{k=1}^{K}: "add up over k = 1, 2, …, K". The two sums together run over all K × K pairs (k, l).
 
-- u_A, u_B: the loadings of the row entity i;
-- v_A, v_B: the loadings of the column entity j;
-- Z_AA … Z_BB: the four cells of the core matrix Z^(r) of the relation r.
+**In words:** for each dimension k of the row entity i, and for each dimension l of the column entity j:
+1. take i's loading on k;
+2. take the core-matrix cell (k, l) of relation r;
+3. take j's loading on l;
+4. multiply the three numbers.
 
-Each product is zero when either end has zero loading on its dimension. So a pair of dimensions contributes to a tie only if both ends load on it. Its contribution then grows with both loadings and with how strongly the core matrix Z^(r) combines those two dimensions.
+Then add all K × K products.
+- The K pairs with k = l use the within-dimension (diagonal) cells of the core matrix.
+- The other K × K − K pairs use its off-diagonal cells, the community links. With K = 4 that is 4 diagonal and 12 off-diagonal products.
+- With K = 2, writing A = 1 and B = 2, you get exactly the four products of the file (u_A = U^(a)_i1, v_B = U^(b)_j2, Z_AB = Z^(r)_12, and so on).
 
-Worked example: article i = (0.8, 0.2), journal j = (0.5, 0.5), core matrix Z^(r) = [[1, 0.3], [0, 1]].
-- u_A Z_AA v_A = 0.8 × 1 × 0.5 = 0.40
-- u_A Z_AB v_B = 0.8 × 0.3 × 0.5 = 0.12
-- u_B Z_BA v_A = 0.2 × 0 × 0.5 = 0
-- u_B Z_BB v_B = 0.2 × 1 × 0.5 = 0.10
-- rebuilt tie weight: 0.62
+**Two special cases:**
+- **No community links** (all off-diagonal cells 0): only the K diagonal pairs remain, x̂_ij = Σ_k U^(a)_ik Z^(r)_kk U^(b)_jk. The trial's fitted core matrices behave like this in practice: the off-diagonal share of the rebuilt tie weight is 0.000 (RL-481).
+- **Article × article:** both ends are articles, so both loadings come from the same factor matrix.
 
-**Source 1: the fitting code.** This is how the code rebuilds every cell of every relation: [loss.py:38-42](PhD_CNMF/fullscale_pipeline/m1/fit/loss.py#L38-L42), function `cell_values`, line `((A[r] @ Z) * B[c]).sum(1)`. In words:
-1. Multiply the row entity's loading row by the core matrix (the row × matrix recipe in the explanation file, Part 1, point 5). Here (0.8, 0.2) × Z = (0.8·1 + 0.2·0, 0.8·0.3 + 0.2·1) = (0.8, 0.44).
-2. Multiply each of these numbers by the column entity's loading on the same dimension, and add: 0.8 × 0.5 + 0.44 × 0.5 = 0.40 + 0.22 = 0.62.
+**How the code groups it** (`cell_values`):
+1. Multiply i's loading row by the core matrix, which gives K numbers, number l = Σ_k U^(a)_ik Z^(r)_kl.
+2. Multiply number l by j's loading on l, and add over l.
 
-That is the same four-product sum, grouped differently. The loss then compares each rebuilt value with the observed tie value ([loss.py:45-72](PhD_CNMF/fullscale_pipeline/m1/fit/loss.py#L45-L72)). [model.py](PhD_CNMF/fullscale_pipeline/m1/fit/model.py) holds the parameters: one factor matrix per facet, used in all of that facet's relations, and one core matrix per relation.
+**Example with K = 3.**
+- Article i = (0.6, 0.3, 0.1), journal j = (0.5, 0.2, 0.3).
+- Core matrix Z = [[1, 0.2, 0], [0, 1, 0], [0, 0.1, 1]] (row k, column l).
 
-**Source 2: where the model form comes from.** It was inherited from the earlier chunk13 pipeline; CLAUDE.md §1 calls it a "collective non-negative matrix tri-factorisation". In the literature:
-- For one relation matrix, the form X ≈ F S Gᵀ (row factor matrix, core matrix, column factor matrix) is the non-negative matrix tri-factorisation of Ding, Li, Peng & Park (2006, KDD, "Orthogonal nonnegative matrix t-factorizations for clustering").
-- Several related matrices that share each object type's factor matrix is the "collective factorization of related matrices" of Long, Zhang et al. (2006, ICML, "Spectral clustering for multi-type relational data").
+The nine products, grouped by k:
+- k = 1: 0.6 × 1 × 0.5 = 0.30; 0.6 × 0.2 × 0.2 = 0.024; 0.6 × 0 × 0.3 = 0
+- k = 2: 0.3 × 0 × 0.5 = 0; 0.3 × 1 × 0.2 = 0.06; 0.3 × 0 × 0.3 = 0
+- k = 3: 0.1 × 0 × 0.5 = 0; 0.1 × 0.1 × 0.2 = 0.002; 0.1 × 1 × 0.3 = 0.03
 
-I checked that both papers exist with these titles, venues and years. For Long et al. I confirmed the model's name and the shared-factor idea, but I have not checked the exact formula in the paper text or the full author list. The project record had not cited either paper before.
+The total is 0.416:
+- 0.39 comes from the diagonal cells;
+- 0.026 (6 %) comes from the two community links Z_12 and Z_32.
 
-**What the formula assumes.** One way to read the formula: ties arise through pairs of dimensions. The planted-world generator draws ties exactly this way:
-1. pick a pair of dimensions (k, l), with weight Z_kl × (the row facet's total loading on k) × (the column facet's total loading on l);
-2. pick the row entity in proportion to its loading on k;
-3. pick the column entity in proportion to its loading on l.
+The code's two steps give the same number: (0.6, 0.3, 0.1) × Z = (0.6, 0.43, 0.1), then 0.6 × 0.5 + 0.43 × 0.2 + 0.1 × 0.3 = 0.416.
 
-The expected tie weight of cell (i, j) is then proportional to the four-product sum ([planted_offdiag.py:22-25](PhD_CNMF/fullscale_pipeline/m1/fit/planted_offdiag.py#L22-L25)). This is a modelling assumption of the whole approach, not something derived from the data.
+I added this to the explanation file (Part 1, point 3, after the K = 2 example), with a revision note.
 
-### 2. The relation scale s_r
+### 2. Audit of s_r and of the planted truth's scale
 
-**It was my error: the fitted model has no s_r.** The code above rebuilds a cell with no extra factor.
+**Terms used below.**
+- **x_ij** (in a planted world) = Σ_k Σ_l U_ik Z_kl U_jl, computed from the planted loadings and core matrix.
+- **fro:** the Frobenius norm of a relation's visible tie values (the square root of the sum of their squares). Each relation's data are divided by it before fitting.
+- **Stored truth Z_true:** the planted core matrices saved with every planted-world fit (`truth_Z.npz`). The readings compute the planted (true) memberships from them.
+- **Weighted membership share p_ik** (GLOSSARY term 14): entity i's loading on k times the column weight of k, divided by the entity's row total. The column weight of dimension k on a facet adds up contributions from all relations of that facet, through their core matrices. So the scales of different relations' core matrices matter relative to each other.
+- **Per-facet matching:** fitted dimensions are matched to planted ones separately for each facet, with each column scaled to length 1. This is used for the partner shares, the AP readings and the community-link readings.
+- **Joint matched cosine:** one matching for all facets at once. Each dimension's weighted columns of all facets are stacked into one long column. For each planted dimension, it is the cosine between that column and its matched fitted column.
+- **"Community lost":** the smallest joint matched cosine is below 0.5.
 
-**How it got into the text.**
-- s_r exists only in the generator of the planted worlds ([planted_offdiag.py:23-25](PhD_CNMF/fullscale_pipeline/m1/fit/planted_offdiag.py#L23-L25); `calibrate_scale`, line 167).
-- There, the cell counts of a synthetic relation are drawn from a Poisson distribution with mean s × (U_row Z U_colᵀ)_ij.
-- s is set by bisection so that the synthetic relation has as many tied cells as the real trial relation. Its purpose is to give each synthetic relation the real relation's sparsity.
-- The design doc explained the worlds' expected cell value with this s_r on 2026-12-04, and for the worlds that is correct.
-- On 2026-12-05 (RL-504) I copied that world formula into the glossary definition of the fitted model's rebuilt tie weight, with "s_r: the relation's scale". The explanation file then said "I leave out the relation's overall scale s_r". That was wrong.
+**What I checked.**
+- Text: every mention of s_r and of the truth's scale in the design doc, RUN_LOG, GLOSSARY, D1 preregistration, explanation file and ROLLING_NOTES.
+- Code:
+  - the world generator (`make_world`, `sample_counts`, `sample_journal`, `relation_data`);
+  - the code-check worlds (`worlds.code_check_world`);
+  - every reader of the stored truth (11 files).
 
-**Why the fit needs no such factor.** A number that multiplies every cell of a relation can always be moved into the relation's core matrix, because each of the four products contains exactly one core-matrix cell. With s = 2 in the example:
-- 2 × 0.62 = 1.24;
-- the same result comes from the core matrix [[2, 0.6], [0, 2]]: 0.8·2·0.5 + 0.8·0.6·0.5 + 0.2·0·0.5 + 0.2·2·0.5 = 0.80 + 0.24 + 0 + 0.20 = 1.24.
+**Table 1. Where s_r or the truth's scale appears.** Columns: place; what it says; status.
 
-So the core matrix Z^(r) already carries the overall size of relation r. The planted-world code folds its s into the stored true core matrix in exactly this way: Z_true = Z × s / fro. Here fro is the Frobenius norm by which each relation's data matrix is divided before fitting. That division and the relation weights w_r in the loss are fixed settings of the data and the loss, not factors of the model.
+| Place | What it says | Status |
+|---|---|---|
+| Fitted-model definitions: GLOSSARY term 2, "Community (latent dimension) k", explanation file | no s_r since RL-522 | correct |
+| D1 texts: design doc (D1 entry), RUN_LOG lines 5182 and 5349, D1 preregistration line 329, `d1_analysis.py`, `d1m3_kl_check.py` | s_r = realised share of relation r = w_r ΔL_r ÷ Σ_q w_q ΔL_q | a different quantity with the same symbol, used consistently within D1: a symbol clash, not a misuse |
+| World formula: design doc entry of 2026-12-04 and RUN_LOG RL-487 | E[x_ij] = s_r x_ij for every relation | correct for parent × child, child × article and article × affiliation only; wrong for article × article and article × journal (below). Dated correction notes added |
+| RL-522 records: GLOSSARY term 2 note, design doc, RUN_LOG, my last reply | "stored truth Z_true = Z × s / fro" | describes the code correctly, but for two relations the code's truth is not on the data's scale. Notes added |
+| Code comment in the `planted_offdiag.py` header | "Truth on the data's normalised scale" | wrong for the same two relations; left unchanged until you decide on fix F1 |
 
-**Corrected:** the two glossary entries that carried s_r (term 2 "Reconstructed tie weight of a cell", and the entry "Community (latent dimension) k"), with a dated note, and the explanation file. The RUN_LOG and design-doc passages that use s_r describe the planted worlds and are correct as they stand.
+**The two relations.**
+- **Article × article.** Ties are drawn as unordered pairs, and both orders of a pair come from the same events. So the expected value of cell (i, j) is s × (x_ij + x_ji). The planted core matrices are symmetric (diagonal truth, planted links set in both directions), so this equals 2 s x_ij. The stored truth keeps s x_ij / fro, which is **half the data's scale**.
+- **Article × journal.** There is no s. Each observed article gets exactly one journal, drawn with probability P(j | i) = x_ij ÷ Σ_j' x_ij', so the expected cell is P(j | i) / fro. The stored truth keeps z / fro: the code says "scale only". This equals the expected cell times the article's row total.
+  - In world 1, the stored ÷ source-fit diagonal cells are 0.022 for this relation.
+  - For comparison, they are 1.12–1.16 for the three correct relations and 0.74 for article × article.
 
-### 3. "Mixing"
+**Why this matters, and where it does not.**
+- Only the readers are affected, not the fits. A fit learns its core matrices from the data, which carry the right scale.
+- In the truth, a wrong scale for one relation changes the true shares of every facet in that relation, unless the facet has no other relation (then a common factor cancels). So only the articles' true shares are off.
+- Not affected:
+  - the planting of bridges: it uses the source fit's core matrices, and the bridges' true partner shares come out as planned;
+  - per-facet matching: scaling each column to length 1 removes the column weights;
+  - the true link shares: computed from the planted core matrix directly;
+  - the code-check worlds: every cell is drawn independently, so their truth is exact;
+  - the true shares of children, journals and organisations: identical (Jaccard 1.000 in all 80 fits).
 
-You are right that the file used the term without defining it. I did both things you suggested: the file now has a section "Key terms: mixed entity and mixing" before the summary, and Part 4 names the mixing matrix wherever it says "mixing". The definitions:
+**Table 2. Effect of putting the stored truth on the data's scale.**
+- Rows 1–3: the 80 approach-2 no-link bridge fits (4 facets × 2 bridge shares m × 10 worlds).
+- Rows 4–6: the 20 article-bridge fits among them.
+- Corrected truth:
+  - article × article core matrix × 2;
+  - article × journal core matrix ÷ (fro × mean row total of U Z_true Uᵀ). This is an approximation: the real journal truth divides each article's row by its own total, which cannot be written as U Z Uᵀ.
+- Columns: reading; value under the stored truth; under the corrected truth; difference; noise yardstick.
 
-- **Mixed entity (mixed loadings):** an entity whose loadings are spread over more than one dimension. (1, 0.3) is mixed; (1, 0) is not.
-- **A mixing of a facet's loadings:** one fixed recipe applied to the loading row of *every* entity of one facet. The recipe is a K × K table of numbers of 0 or more, the **mixing matrix M**; each entity's new row is its old row multiplied by M. With M = [[1, 0.3], [0, 1]]:
-  - an A-article (1, 0) becomes (1·1 + 0·0, 1·0.3 + 0·1) = (1, 0.3);
-  - a B-article (0, 1) stays (0, 1).
+| Reading | Stored | Corrected | Difference | Yardstick |
+|---|---|---|---|---|
+| 1. True partner share of the planted article bridges, median over worlds, m 0.25 / 0.5 | 0.236 / 0.481 | 0.249 / 0.499 | +0.013 / +0.018 | planned 0.250 / 0.500 |
+| 2. Largest change in any article's true share: 99th percentile over articles, median over fits (maximum over fits) | — | — | 0.072 (0.103) | — |
+| 3. Unmixed articles (true main share ≥ 0.9, ≥ 2 ties): number, median over fits; overlap of the two sets | 1,569 | 1,561 | Jaccard median 0.984, min 0.976 | — |
+| 4. R1 article AP (bridges vs unmixed articles, within tie-count bands), m 0.25, median over 10 worlds | 0.723 | 0.737 | paired mean +0.008 (−0.004 to +0.024) | SE over worlds 0.012 (SD 0.037); chance 0.100 / 0.101 |
+| 5. The same, m 0.5 | 0.971 | 0.972 | paired mean 0.000 (−0.009 to +0.004) | SE 0.006 (SD 0.020) |
+| 6. Smallest joint matched cosine, median, m 0.25 / 0.5 | 0.746 / 0.743 | 0.904 / 0.904 | +0.13 to +0.21, higher in all 20 fits | SD over worlds about 0.02 |
 
-  So every A-article now carries, besides its A-loading, 0.3 of it on B.
-- **Not a mixing:** an M that only renames the dimensions ([[0, 1], [1, 0]]) or only stretches them ([[2, 0], [0, 1]]). Every single-dimension entity stays on a single dimension. A **genuine mixing** is any M that does more than that.
-- **Undoing a mixing:** turning the mixed rows back into the original ones. This needs the inverse M⁻¹, which for a genuine mixing always has a negative cell.
-- **Facet-wide, unlike a planted bridge:** a mixing changes all entities of the facet by the same recipe. A planted bridge is one selected entity whose loadings were split. The file is about facet-wide mixings, because those are what can stand in for a community link.
+**Reading Table 2.**
+- The AP conclusions of RL-521 stand. Row 4 rises by less than one standard error, and row 5 does not move.
+- The joint matched cosine is strongly affected. The stored truth makes every fit look further from the truth than it is, by about 0.16. That is eight times its spread over worlds.
 
-Part 4 uses two mixing matrices on all articles:
-- M = [[1, 0.3], [0, 1]] fails in article×article: two A-articles get 1.09 instead of 1.
-- M = [[0.988, 0.152], [0.152, 0.988]] works: every article gets 0.152 on the other dimension.
-  - Undoing it in the articles' other relations needs M⁻¹ = [[1.036, −0.159], [−0.159, 1.036]], which has negative cells.
+**Records that rest on the joint matched cosine (not yet re-checked):**
+- **Planted off-diagonal readings:** RL-503, RL-512 and its amendment, and the ρ 0.6 reading that "the drop comes from planted communities lost".
+  - 79 of 1,005 fits are "community lost".
+  - 36 of them have a smallest cosine between 0.30 and 0.50 and could leave that class with a rise of about 0.16.
+  - 43 are below 0.30.
+  - The rise was measured only in no-link worlds, where no community is lost. How it behaves when a fitted dimension is really missing is not measured.
+- **Planted-bridges readings (RL-520/521):** the R2 "communities lost" counts (child × article ρ 0.3: 1, ρ 0.6: 7; parent × child ρ 0.3: 1, ρ 0.6: 2) and the R4 classes (kept in core 1, absorbed 9, lost 0).
+- **Truth-started fits:** they started from the stored truth, so two of their five core matrices started off-scale. This concerns only their start. I have not checked whether any reading uses those start values.
+
+**Proposed fixes (not decided).**
+- **F1, code.** Add one helper, `truth_on_data_scale`, in `fit/planted_offdiag.py`:
+  - Before: Z_true = z s / fro (journal: z / fro).
+  - After: article × article (z + zᵀ) s / fro; article × journal z / (fro × mean row total); the other relations unchanged.
+  - `make_world` would store the corrected truth for new worlds, and the readers would apply the helper to the saved `truth_Z.npz` of past fits.
+  - No refits are needed.
+  - Cost: the journal part is an approximation. Check: repeat Table 2 with the median instead of the mean row total. If rows 4–6 move by less than their yardstick, the approximation is harmless.
+- **F2, re-run the readings that use true article shares or the joint cosine,** then amend RL-503, RL-512, RL-520 and RL-521 where class counts change:
+  - `planted_bridges_readings` (420 fits, about 20 minutes on 12 cores). I tried to start it for this audit, but the session's permission check blocked it, so it needs your go-ahead.
+  - The planted off-diagonal readings (1,005 fits). These regenerate every world, so they take longer; the time is not measured.
+- **F3, symbol.** Keep s_r for D1's realised share, since it is in the preregistration. In new text, write the planted world's calibration factor as s_cal ("calibration scale"). Old records stay as they are.
+
+Your re-examination of the planted-bridges report can rely on the AP readings now. The "communities lost" counts in R2 and R4 should wait for F2.
+
+### 3. "ok"
+
+Noted; nothing further on the mixing definitions.
 
 ### Records
 
-Recorded as RL-522 (design doc, RUN_LOG, ROLLING_NOTES): the glossary correction (s_r removed, with a dated note) and the revised explanation file `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`. Committed and pushed.
+Recorded as RL-523 (design doc, RUN_LOG, ROLLING_NOTES), then committed and pushed.
+- Text changes:
+  - the general-K paragraph in the explanation file;
+  - dated correction notes at the world formula (design doc 2026-12-04 entry, RUN_LOG RL-487) and at the RL-522 statements of Z_true (GLOSSARY term 2, design doc, RUN_LOG).
+- Code unchanged.
+- Scratch scripts:
+  - /tmp/claude-766719/s/730757839602/scratchpad/scale_check.py
+  - /tmp/claude-766719/s/730757839602/scratchpad/r1_article_corrected.py
 
-Sources:
-- [Ding, Li, Peng & Park (2006), Orthogonal nonnegative matrix t-factorizations for clustering — Crossref record](https://api.crossref.org/works/10.1145%2F1150402.1150420)
-- [Ding et al. (2006) — KDD bibtex entry](https://bibtex.github.io/KDD-2006-DingLPP.html)
-- [Long, Zhang et al. (2006), Spectral clustering for multi-type relational data — DOI](https://dx.doi.org/10.1145/1143844.1143918)
-- [Spectral clustering for multi-type relational data — IBM Research listing](https://researchweb.draco.res.ibm.com/publications/spectral-clustering-for-multi-type-relational-data)
+Shall I apply fix F1 (the truth-scale helper in planted_offdiag.py and its use in the readers) and then run the two readings re-runs of F2 (planted-bridges readings, about 20 minutes on 12 cores; planted off-diagonal readings, longer)?
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

@@ -348,7 +348,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    relation's scale") since RL-504. The fitted model has no such factor. s_r exists only in the planted-world generator
    (`fit/planted_offdiag.py`): the Poisson mean of a synthetic relation's cells is s × (U_row Z U_colᵀ), with s set by
    bisection so that the synthetic relation has as many tied cells as the real one; the stored truth folds it into the
-   core matrix (Z_true = Z × s / fro). A common factor of a relation is always absorbable into its core matrix, because
+   core matrix (Z_true = Z × s / fro [2026-12-08, RL-523: on the data's scale for 3 of 5 relations only; article × article is half the data's scale, article × journal is z / fro]). A common factor of a relation is always absorbable into its core matrix, because
    every product in the sum contains exactly one core cell.*
 3. **Community link (core link)** — an off-diagonal cell Z^(r)_kl, k ≠ l, of relation r's core matrix above the
    positivity floor (1e-7). It states that in relation r the members of community k on facet a's side tie to the members

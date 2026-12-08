@@ -6420,7 +6420,7 @@ communities 0.24–0.26, blocks 0.24–0.26. Truth source(s) await the owner.
 ### RL-487 — 2026-12-04 — Planted off-diagonal test: both truth sources (no fits)
 Owner: "I think we can work with both syntetic and fitted ground truth and compare results if they are comparable".
 Job list `fit/slurm/jobs_planted_offdiag.jsonl` unchanged (640 = 320 fitted + 320 synthetic). Correction to the
-explanation given to the owner: the expected cell value of a world is s_r Σ_k Σ_l U^a_ik Z^r_kl U^b_jl (full core; the
+explanation given to the owner: the expected cell value of a world is s_r Σ_k Σ_l U^a_ik Z^r_kl U^b_jl [Correction 2026-12-08, RL-523: exact for parent × child, child × article and article × affiliation only. Article × article (unordered pairs): s_r (x_ij + x_ji) = 2 s_r x_ij with a symmetric core. Article × journal: no s_r; one journal per observed article, P(j | i) = x_ij ÷ Σ_j' x_ij'.] (full core; the
 code — `plant_links`, `sample_counts` — always used the full core); planted links are cells (0,1), (1,0), (2,3), (3,2) of
 the carrier relation's core. Fit cores are full K×K, free above the 1e-7 clamp, no off-diagonal penalty in these jobs;
 start: off-diagonal 0.1 × √(d_k d_l) (production) or the planted values (truth start). Comparability caveat: fitted vs
@@ -7081,7 +7081,28 @@ Owner's questions on `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md
 entities' loadings and the source — cells are ties between pairs; code `fit/loss.py` `cell_values`, `fit/model.py`;
 form inherited from chunk13; literature Ding, Li, Peng & Park (2006, KDD), Long, Zhang et al. (2006, ICML) (existence
 web-checked). (2) s_r: not part of the fitted model; planted-world generator only (`fit/planted_offdiag.py`, Poisson mean
-s × U Z Uᵀ, s calibrated to the real number of tied cells); copied into GLOSSARY term 2 and the "Community (latent
+s × U Z Uᵀ, s calibrated to the real number of tied cells [2026-12-08, RL-523: the stored truth z × s / fro is on the data's scale for 3 of 5 relations only; article × article is half the data's scale, article × journal is z / fro]); copied into GLOSSARY term 2 and the "Community (latent
 dimension) k" entry in RL-504 — corrected with a dated note. (3) "Mixing" defined in a new "Key terms" section of the
 file (mixing matrix M, facet-wide; rename / stretch excluded; undoing needs M⁻¹); Part 1 point 3 and Part 4 revised. No
 computations.
+
+### RL-523 — 2026-12-08 — General tie formula for K dimensions; s_r and planted-truth scale audit (no fits)
+Owner: "How does it look in a more general way?" and "Please check the text and potentially code pieces to check that
+we do not have misuse of sr". (1) x̂^(r)_ij = Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl over all K × K pairs; added to
+`plans/ticket107_layer2/link_vs_mixed_loadings_explained.md` (Part 1 point 3, K = 3 example). (2) Text: D1's s_r
+(realised share) is a symbol clash only; the world formula E[x_ij] = s_r x_ij (design doc 2026-12-04, RL-487) is exact
+for 3 of 5 relations — article × article is s_r (x_ij + x_ji), article × journal has no s_r (one journal per observed
+article, P(j | i)); dated notes added there and at the RL-522 statements of Z_true (GLOSSARY term 2, design doc,
+RL-522). Code: `fit/planted_offdiag.py` `make_world` stores Z_true = z s / fro, which is half the data's scale for
+article × article and z / fro ("scale only") for article × journal; fits unaffected, readers' true article shares
+affected. Scratch checks (`scale_check.py`, `r1_article_corrected.py`, session scratchpad; read-only on the approach-2
+no-link bridge fits): article bridges' true partner share 0.236 / 0.481 stored vs 0.249 / 0.499 corrected (planned 0.25 /
+0.5); per-article true share change 99th percentile 0.072 (max 0.103); unmixed-article sets Jaccard median 0.984 (min
+0.976); other facets identical; R1 article AP (median over 10 worlds) m 0.25 0.723 → 0.737 (paired mean +0.008, range
+−0.004 to +0.024; SE over worlds 0.012), m 0.5 0.971 → 0.972 (paired 0.000; SE 0.006); smallest joint matched cosine
+0.746 / 0.743 → 0.904 / 0.904 (rise +0.13 to +0.21 in 20 / 20 fits; SD over worlds ≈ 0.02). RL-521's AP conclusions
+stand; "community lost" counts (joint cosine < 0.5) are not yet re-checked: planted off-diagonal readings 79 / 1,005 lost
+(36 in [0.30, 0.50)), RL-503, RL-512 (+ amendment), RL-520/521 R2 counts and R4 classes. Proposed, awaiting the owner:
+F1 `truth_on_data_scale` helper (make_world + readers), F2 re-run of `planted_bridges_readings` (≈ 20 min, 12 cores) and
+the planted off-diagonal readings, F3 symbol s_cal for the world scale. A background re-run of the bridges readings was
+blocked by the session's permission check and not run.

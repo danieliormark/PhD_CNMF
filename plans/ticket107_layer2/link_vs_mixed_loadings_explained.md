@@ -9,6 +9,9 @@ no fit results. Related glossary entries: E13 (with its 2026-12-07 correction no
 mixing); Part 1 point 3 now gives the source of the tie formula and no longer mentions a "relation scale" s_r, which
 the fitted model does not have; Part 4 names the mixing matrix wherever it says "mixing".*
 
+*Revised 2026-12-08 (RL-523), owner's question on the K = 2 formula: Part 1 point 3 now also gives the general form
+for any number of dimensions K, in words, with its two special cases and a K = 3 worked example.*
+
 ## Questions answered
 
 Owner, 2026-12-07, about the example "K = 2, dimensions A and B. Suppose the truth has a community link from A to B in
@@ -98,6 +101,45 @@ Why both entities' loadings: what the model rebuilds is a cell of a relation's d
 Source: this is how the fitting code rebuilds every cell of every relation (`fullscale_pipeline/m1/fit/loss.py`, function `cell_values`, lines 38–42). The code multiplies the row-end entity's loading row by the core matrix (recipe in point 5) and sums the result against the column-end entity's loading row, which gives exactly these four products. The loss then compares each rebuilt value with the observed tie value. The model form (one factor matrix per facet, shared by all its relations, and one core matrix per relation; `fit/model.py`) was inherited from the earlier chunk13 pipeline. In the literature it is the non-negative matrix tri-factorisation (Ding, Li, Peng & Park 2006, KDD), extended to several related matrices that share factor matrices (collective factorisation of related matrices, Long, Zhang et al. 2006, ICML).
 
 Example: article a1 = (1, 0), child c2 = (0, 1), and the core matrix Z from Table 1. Only the second product is non-zero: 1 × 0.3 × 1 = 0.3. So a1 (an A-article) and c2 (a B-child) get a tie weight of 0.3 only because of the community link Z_AB.
+
+**General form for any number of dimensions K** (added 2026-12-08, owner's question, RL-523). This file uses K = 2 dimensions (A and B) to keep the arithmetic short. A fit has K dimensions, numbered 1 to K (K = 4 in the trial). The rebuilt tie weight is then a sum of K × K products:
+
+$$\hat x^{(r)}_{ij} = \sum_{k=1}^{K}\sum_{l=1}^{K} U^{(a)}_{ik}\, Z^{(r)}_{kl}\, U^{(b)}_{jl}$$
+
+- r: the relation (for example article × journal); a: the facet at its row end (articles); b: the facet at its column end (journals).
+- i: an entity of facet a (a row of relation r's data matrix); j: an entity of facet b (a column).
+- K: the number of dimensions; k numbers the row end's dimension and l the column end's, each from 1 to K.
+- U^(a)_ik: entity i's loading on dimension k (row i, column k of facet a's factor matrix U^(a)); U^(b)_jl: entity j's loading on dimension l.
+- Z^(r)_kl: the cell in row k, column l of relation r's core matrix Z^(r), which has K rows and K columns.
+- Σ_{k=1}^{K}: "add up over k = 1, 2, …, K". The two sums together run over all K × K pairs (k, l).
+
+In words: for each dimension k of the row entity i, and for each dimension l of the column entity j,
+1. take i's loading on k;
+2. take the core-matrix cell (k, l) of relation r;
+3. take j's loading on l;
+4. multiply the three numbers.
+
+Then add all K × K products.
+- The K pairs with k = l use the within-dimension (diagonal) cells of the core matrix.
+- The other K × K − K pairs use its off-diagonal cells, the community links.
+- With K = 2 and A = 1, B = 2, this is exactly the four-product formula above (u_A = U^(a)_i1, v_B = U^(b)_j2, Z_AB = Z^(r)_12, and so on).
+
+Two special cases:
+- **No community links** (every off-diagonal cell 0): only the K pairs with k = l remain, x̂_ij = Σ_k U^(a)_ik Z^(r)_kk U^(b)_jk. The trial's fitted core matrices are of this kind in practice (off-diagonal share of the rebuilt tie weight 0.000, RL-481).
+- **Article × article:** both ends are articles, so both loadings come from the same factor matrix (a = b = article).
+
+The code computes the same sum in two steps (`cell_values`):
+1. multiply i's loading row by the core matrix (point 5, now with K entries: entry l = Σ_k U^(a)_ik Z^(r)_kl);
+2. multiply entry l by j's loading on l, and add over l.
+
+Example with K = 3: article i = (0.6, 0.3, 0.1), journal j = (0.5, 0.2, 0.3), core matrix Z = [[1, 0.2, 0], [0, 1, 0], [0, 0.1, 1]] (row k, column l). The nine products, grouped by k:
+- k = 1: 0.6 × 1 × 0.5 = 0.30; 0.6 × 0.2 × 0.2 = 0.024; 0.6 × 0 × 0.3 = 0;
+- k = 2: 0.3 × 0 × 0.5 = 0; 0.3 × 1 × 0.2 = 0.06; 0.3 × 0 × 0.3 = 0;
+- k = 3: 0.1 × 0 × 0.5 = 0; 0.1 × 0.1 × 0.2 = 0.002; 0.1 × 1 × 0.3 = 0.03.
+
+Rebuilt tie weight: 0.416. Of this, 0.39 comes from the diagonal cells and 0.026 (6 %) from the two community links Z_12 and Z_32. The code's two steps give the same number:
+1. (0.6, 0.3, 0.1) × Z = (0.6·1 + 0.3·0 + 0.1·0, 0.6·0.2 + 0.3·1 + 0.1·0.1, 0.6·0 + 0.3·0 + 0.1·1) = (0.6, 0.43, 0.1);
+2. 0.6 × 0.5 + 0.43 × 0.2 + 0.1 × 0.3 = 0.30 + 0.086 + 0.03 = 0.416.
 
 **4. Identity matrix I.** This is the core matrix with 1 in both within-dimension cells and 0 in both off-diagonal cells: I = [[1, 0], [0, 1]].
 - As a core matrix it means that A combines only with A and B only with B, both with weight 1, with no community link.
