@@ -23,114 +23,102 @@
 * **Approach-1 arm** (stage `planted_bridges_a1`): 16 / 60 finished at 02:30 (tasks 0–1; tasks 2–7 no log yet). Readings
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
-* **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md` (owner to inspect).
+* **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY). The owner then wants to re-examine the planted-bridges report (RL-520/521).
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
   re-check at K 4.
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-08, reply to "why did you again used auc instead of ap given we have sparse matrices?")
+## Latest output (2026-12-08, reply to "Before we reexamine your report, I'd like to revisit your explanation links vs mixed loadings ... 1. ... source of the information ... 2. ... relation scale sr ... 3. what did you mean by mixing")
 
-You're right, and here it changes three of my conclusions.
+### 1. Why a rebuilt tie uses the loadings of both entities, and where the formula comes from
 
-### Why it happened
+**What is rebuilt is a tie, not an entity's value.** The model never rebuilds a value that belongs to one entity. The data are relation matrices. Each cell of a relation matrix is a tie between two entities: the row entity i and the column entity j (article i appears in journal j). The fit chooses loadings and core matrices so that the rebuilt cells come close to the observed cells. A cell belongs to a pair, so its rebuilt value must be able to differ from pair to pair. If it used only article i's loadings, article i would get the same predicted tie with every journal.
 
-The decided measure for telling rare positives from many negatives is AP within tie-count classes, with AUC reported beside it only (design doc 2026-11-13; GLOSSARY E11). I wrote AUC into the RL-516 readings plan and coded it without checking the plan against that rule. I took the rule to cover only held-out tie cells, because here entities are ranked rather than matrix cells. That was wrong in substance, because the reason for the rule holds here too:
-- **The positives are rare.** Bridges are 10 % of the eligible entities.
-- **Most negatives are easy.** 77–97 % of unmixed entities have a fitted partner share below 0.01. AUC counts every bridge-versus-such-entity pair as a win, so AUC is dominated by them.
-- **The question that matters is about the top of the ranking:** among the entities that look most mixed, how many are real bridges? That is what AP measures.
+The formula, for K = 2 dimensions A and B:
 
-It is the same error as RL-483, which you corrected in RL-484.
+$$\hat x_{ij} = u_A\,Z_{AA}\,v_A + u_A\,Z_{AB}\,v_B + u_B\,Z_{BA}\,v_A + u_B\,Z_{BB}\,v_B$$
 
-### What I did (no new fits, about 100 s)
+- u_A, u_B: the loadings of the row entity i;
+- v_A, v_B: the loadings of the column entity j;
+- Z_AA … Z_BB: the four cells of the core matrix Z^(r) of the relation r.
 
-I added AP to `fit/planted_bridges_readings.py` and re-ran it.
-- **AP**, as in E11:
-  - sort the entities by fitted partner share, from highest to lowest;
-  - at each bridge, take the share of bridges among the entities scored at or above it;
-  - AP is the mean of these shares over the bridges.
-- **Positives and negatives:** bridges are the positives; unmixed entities are the negatives.
-- **Within tie-count bands** (2, 3–5, 6–20, 21+ tie cells): AP is computed inside each band, and the bands are averaged, weighted by their numbers of bridges. This is the analogue of E11's tie-count classes.
-- **Chance level:** the AP a random ordering gives, which is the share of bridges among the entities compared, weighted the same way.
-  - It is 0.10 everywhere except journals (0.40).
-  - Journals are higher because few journals are eligible and the minimum of 20 bridges applies.
-- **Scores rounded to 3 decimals:** shares below 0.0005 count as "no mixing".
-  - Their order is numerical noise (values of 1e-7 to 1e-4).
-  - Leaving them unrounded raises AP by 0.006–0.09; that version is stored beside the main one.
+Each product is zero when either end has zero loading on its dimension. So a pair of dimensions contributes to a tie only if both ends load on it. Its contribution then grows with both loadings and with how strongly the core matrix Z^(r) combines those two dimensions.
 
-All values below are median [min, max] over worlds.
+Worked example: article i = (0.8, 0.2), journal j = (0.5, 0.5), core matrix Z^(r) = [[1, 0.3], [0, 1]].
+- u_A Z_AA v_A = 0.8 × 1 × 0.5 = 0.40
+- u_A Z_AB v_B = 0.8 × 0.3 × 0.5 = 0.12
+- u_B Z_BA v_A = 0.2 × 0 × 0.5 = 0
+- u_B Z_BB v_B = 0.2 × 1 × 0.5 = 0.10
+- rebuilt tie weight: 0.62
 
-**Table 7** (replaces the AUC column of Table 1). Bridges against unmixed entities in the same fit, arm A (bridges alone), worlds 1–10.
+**Source 1: the fitting code.** This is how the code rebuilds every cell of every relation: [loss.py:38-42](fullscale_pipeline/m1/fit/loss.py#L38-L42), function `cell_values`, line `((A[r] @ Z) * B[c]).sum(1)`. In words:
+1. Multiply the row entity's loading row by the core matrix (the row × matrix recipe in the explanation file, Part 1, point 5). Here (0.8, 0.2) × Z = (0.8·1 + 0.2·0, 0.8·0.3 + 0.2·1) = (0.8, 0.44).
+2. Multiply each of these numbers by the column entity's loading on the same dimension, and add: 0.8 × 0.5 + 0.44 × 0.5 = 0.40 + 0.22 = 0.62.
 
-| facet | m | AP | chance | AUC (previous) |
-|---|---|---|---|---|
-| article | 0.25 | 0.723 [0.659, 0.778] | 0.10 | 0.923 |
-| article | 0.5 | 0.971 [0.929, 0.992] | 0.10 | 0.995 |
-| child | 0.25 | 0.235 [0.223, 0.244] | 0.10 | 0.698 |
-| child | 0.5 | 0.400 [0.382, 0.408] | 0.10 | 0.820 |
-| journal | 0.25 | 0.683 [0.555, 0.788] | 0.40 | 0.745 |
-| journal | 0.5 | 0.822 [0.743, 0.946] | 0.40 | 0.871 |
-| organisation | 0.25 | 0.320 [0.226, 0.508] | 0.10 | 0.720 |
-| organisation | 0.5 | 0.570 [0.466, 0.671] | 0.10 | 0.879 |
+That is the same four-product sum, grouped differently. The loss then compares each rebuilt value with the observed tie value ([loss.py:45-72](fullscale_pipeline/m1/fit/loss.py#L45-L72)). [model.py](fullscale_pipeline/m1/fit/model.py) holds the parameters: one factor matrix per facet, used in all of that facet's relations, and one core matrix per relation.
 
-**Table 8** (replaces Table 2). AP per tie-count band; each cell is m 0.25 / m 0.5 (chance level). Bands with fewer than 5 bridges in a world are skipped.
+**Source 2: where the model form comes from.** It was inherited from the earlier chunk13 pipeline; CLAUDE.md §1 calls it a "collective non-negative matrix tri-factorisation". In the literature:
+- For one relation matrix, the form X ≈ F S Gᵀ (row factor matrix, core matrix, column factor matrix) is the non-negative matrix tri-factorisation of Ding, Li, Peng & Park (2006, KDD, "Orthogonal nonnegative matrix t-factorizations for clustering").
+- Several related matrices that share each object type's factor matrix is the "collective factorization of related matrices" of Long, Zhang et al. (2006, ICML, "Spectral clustering for multi-type relational data").
 
-| facet | 2 tie cells | 3–5 | 6–20 | 21+ |
-|---|---|---|---|---|
-| article | none | not computed | 0.557 [0.406, 0.634] / 0.940 (0.10) | 0.827 [0.765, 0.891] / 0.988 (0.10) |
-| child | 0.229 / 0.391 (0.10) | 0.268 / 0.453 (0.10) | 0.437 [0.332, 0.575] / 0.679 (0.09) | 0.859 [0.547, 1.000] / 0.967 (0.09) |
-| journal | 0.608 / 0.812 (0.37) | 0.695 / 0.848 (0.37) | not computed | not computed |
-| organisation | 0.226 / 0.515 (0.10) | 0.390 / 0.614 (0.10) | 0.670 / 0.833 (0.17; 5 worlds) | none |
+I checked that both papers exist with these titles, venues and years. For Long et al. I confirmed the model's name and the shared-factor idea, but I have not checked the exact formula in the paper text or the full author list. The project record had not cited either paper before.
 
-**Table 9** (replaces Table 4). Can a planted bridge be told apart from an unmixed entity in a link world?
-- Each cell is the AP of bridges at m 0.25 (in brackets, m 0.5) against the unmixed entities of the link fit of the same world, with the bridge entities themselves excluded.
-- The "no link" column uses the unmixed entities of the no-link fit instead.
-- For articles the no-link value (0.735) differs slightly from Table 7 (0.723) because the negatives come from a different fit.
+**What the formula assumes.** One way to read the formula: ties arise through pairs of dimensions. The planted-world generator draws ties exactly this way:
+1. pick a pair of dimensions (k, l), with weight Z_kl × (the row facet's total loading on k) × (the column facet's total loading on l);
+2. pick the row entity in proportion to its loading on k;
+3. pick the column entity in proportion to its loading on l.
 
-| facet | carrier | no link | ρ 0.1 | ρ 0.3 | ρ 0.6 | chance |
-|---|---|---|---|---|---|---|
-| article | article×affiliation | 0.735 [0.690, 0.790] (0.967) | 0.723 (0.970) | 0.724 (0.966) | 0.707 (0.956) | 0.10 |
-| article | article×journal | ″ | 0.713 (0.960) | 0.715 (0.961) | 0.711 (0.963) | 0.10 |
-| article | article×article | ″ | 0.640 [0.586, 0.710] (0.951) | 0.539 [0.455, 0.623] (0.915) | 0.700 [0.634, 0.747] (0.959) | 0.10 |
-| article | child×article | ″ | 0.629 [0.536, 0.670] (0.942) | 0.351 [0.131, 0.391] (0.756) | 0.139 [0.097, 0.182] (0.237) | 0.10 |
-| child | child×article | 0.245 [0.231, 0.258] (0.433) | 0.166 (0.301) | 0.122 (0.205) | 0.094 (0.127) | 0.10 |
-| child | parent×child | ″ | 0.174 (0.310) | 0.133 (0.222) | 0.116 (0.185) | 0.10 |
-| journal | article×journal | 0.668 [0.508, 0.785] (0.828) | 0.551 (0.732) | 0.467 [0.390, 0.660] (0.631) | 0.356 (0.504) | 0.40 |
-| organisation | article×affiliation | 0.358 [0.263, 0.468] (0.575) | 0.181 (0.366) | 0.118 [0.104, 0.181] (0.225) | 0.092 (0.147) | 0.10 |
+The expected tie weight of cell (i, j) is then proportional to the four-product sum ([planted_offdiag.py:22-25](fullscale_pipeline/m1/fit/planted_offdiag.py#L22-L25)). This is a modelling assumption of the whole approach, not something derived from the data.
 
-**Table 10** (replaces the AUC rows of Table 5). Arm B (article bridges plus an article×article link at ρ 0.3) against arm A, worlds 1–10. Paired difference = arm B − arm A, per world. Chance level 0.10.
+### 2. The relation scale s_r
 
-| | m 0.25 | m 0.5 |
-|---|---|---|
-| AP, arm B | 0.543 [0.452, 0.592] | 0.916 [0.864, 0.938] |
-| AP, arm A | 0.723 [0.659, 0.778] | 0.971 [0.929, 0.992] |
-| paired difference (worlds where arm B is lower) | −0.187 [−0.258, −0.067] (10 of 10) | −0.047 [−0.089, −0.025] (10 of 10) |
+**It was my error: the fitted model has no s_r.** The code above rebuilds a cell with no extra factor.
 
-### Corrections to my previous report
+**How it got into the text.**
+- s_r exists only in the generator of the planted worlds ([planted_offdiag.py:23-25](fullscale_pipeline/m1/fit/planted_offdiag.py#L23-L25); `calibrate_scale`, line 167).
+- There, the cell counts of a synthetic relation are drawn from a Poisson distribution with mean s × (U_row Z U_colᵀ)_ij.
+- s is set by bisection so that the synthetic relation has as many tied cells as the real trial relation. Its purpose is to give each synthetic relation the real relation's sparsity.
+- The design doc explained the worlds' expected cell value with this s_r on 2026-12-04, and for the worlds that is correct.
+- On 2026-12-05 (RL-504) I copied that world formula into the glossary definition of the fitted model's rebuilt tie weight, with "s_r: the relation's scale". The explanation file then said "I leave out the relation's overall scale s_r". That was wrong.
 
-1. **Arm B: withdrawn.** I wrote that the bridges "remain detectable" and that the AUC loss (−0.03) was smaller than the world-to-world spread.
-   - Under AP the loss at m 0.25 is −0.19, with arm B lower in every world. That is larger than arm A's whole world range (0.66–0.78).
-   - The bridges are still well above chance (0.54 against 0.10). But among the articles that look most mixed, many are now unmixed articles carrying the absorbed link.
-2. **Articles: clean under two carriers, not three.** I wrote that links in three of the four article relations do not imitate mixing.
-   - Under AP this holds only for article×affiliation and article×journal, which stay inside the no-link range.
-   - An article×article link at ρ 0.1 or 0.3 (the strengths that are mostly absorbed) lowers AP from 0.735 to 0.640 and 0.539.
-   - AUC hid this: the extra mixed-looking unmixed articles (2 % → 7 %, about 70 per world) are few against all unmixed articles but many against 156 bridges.
-   - At ρ 0.6 the link stays in the core matrix Z^(article×article), and AP recovers to 0.700.
-3. **Children and organisations are weak, not moderate.** AUC made them look moderate (0.70–0.88). Under AP:
-   - children score 0.24 / 0.40 and organisations 0.32 / 0.57 (m 0.25 / 0.5), against chance 0.10;
-   - only children with 21 or more tie cells reach 0.86 / 0.97;
-   - so my proposed method-note point "report children's mixing by tie-count band, from 6 tie cells" should read "from 21 tie cells" (proposal, not decided).
-4. **Unchanged, and now stronger: one-relation facets.** A mixed entity and a community link cannot be told apart. At ρ 0.3, organisations reach AP 0.118 against chance 0.10; at ρ 0.6, both organisations and journals fall below chance.
+**Why the fit needs no such factor.** A number that multiplies every cell of a relation can always be moved into the relation's core matrix, because each of the four products contains exactly one core-matrix cell. With s = 2 in the example:
+- 2 × 0.62 = 1.24;
+- the same result comes from the core matrix [[2, 0.6], [0, 2]]: 0.8·2·0.5 + 0.8·0.6·0.5 + 0.2·0·0.5 + 0.2·2·0.5 = 0.80 + 0.24 + 0 + 0.20 = 1.24.
 
-Table 3 (share of unmixed entities with fitted partner share ≥ 0.25) and Table 6 (homogeneity reading) did not use AUC and stand as reported. AUC is still stored in the results, beside AP only.
+So the core matrix Z^(r) already carries the overall size of relation r. The planted-world code folds its s into the stored true core matrix in exactly this way: Z_true = Z × s / fro. Here fro is the Frobenius norm by which each relation's data matrix is divided before fitting. That division and the relation weights w_r in the loss are fixed settings of the data and the loss, not factors of the model.
+
+**Corrected:** the two glossary entries that carried s_r (term 2 "Reconstructed tie weight of a cell", and the entry "Community (latent dimension) k"), with a dated note, and the explanation file. The RUN_LOG and design-doc passages that use s_r describe the planted worlds and are correct as they stand.
+
+### 3. "Mixing"
+
+You are right that the file used the term without defining it. I did both things you suggested: the file now has a section "Key terms: mixed entity and mixing" before the summary, and Part 4 names the mixing matrix wherever it says "mixing". The definitions:
+
+- **Mixed entity (mixed loadings):** an entity whose loadings are spread over more than one dimension. (1, 0.3) is mixed; (1, 0) is not.
+- **A mixing of a facet's loadings:** one fixed recipe applied to the loading row of *every* entity of one facet. The recipe is a K × K table of numbers of 0 or more, the **mixing matrix M**; each entity's new row is its old row multiplied by M. With M = [[1, 0.3], [0, 1]]:
+  - an A-article (1, 0) becomes (1·1 + 0·0, 1·0.3 + 0·1) = (1, 0.3);
+  - a B-article (0, 1) stays (0, 1).
+
+  So every A-article now carries, besides its A-loading, 0.3 of it on B.
+- **Not a mixing:** an M that only renames the dimensions ([[0, 1], [1, 0]]) or only stretches them ([[2, 0], [0, 1]]). Every single-dimension entity stays on a single dimension. A **genuine mixing** is any M that does more than that.
+- **Undoing a mixing:** turning the mixed rows back into the original ones. This needs the inverse M⁻¹, which for a genuine mixing always has a negative cell.
+- **Facet-wide, unlike a planted bridge:** a mixing changes all entities of the facet by the same recipe. A planted bridge is one selected entity whose loadings were split. The file is about facet-wide mixings, because those are what can stand in for a community link.
+
+Part 4 uses two mixing matrices on all articles:
+- M = [[1, 0.3], [0, 1]] fails in article×article: two A-articles get 1.09 instead of 1.
+- M = [[0.988, 0.152], [0.152, 0.988]] works: every article gets 0.152 on the other dimension.
+  - Undoing it in the articles' other relations needs M⁻¹ = [[1.036, −0.159], [−0.159, 1.036]], which has negative cells.
 
 ### Records
 
-- The script header now names AP within tie-count bands as the primary measure (E11), with AUC beside it.
-- The results JSON is re-written.
-- Recorded as RL-521, which corrects RL-520, in the design doc, RUN_LOG, M1_PROGRESS and ROLLING_NOTES; committed and pushed.
-- Memory: the AP rule now covers every reading that separates rare positives from many negatives, whether cells or entities. I also added a step: check every measure in a readings plan against E11 before coding.
+Recorded as RL-522 (design doc, RUN_LOG, ROLLING_NOTES): the glossary correction (s_r removed, with a dated note) and the revised explanation file `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`. Committed and pushed.
+
+Sources:
+- [Ding, Li, Peng & Park (2006), Orthogonal nonnegative matrix t-factorizations for clustering — Crossref record](https://api.crossref.org/works/10.1145%2F1150402.1150420)
+- [Ding et al. (2006) — KDD bibtex entry](https://bibtex.github.io/KDD-2006-DingLPP.html)
+- [Long, Zhang et al. (2006), Spectral clustering for multi-type relational data — DOI](https://dx.doi.org/10.1145/1143844.1143918)
+- [Spectral clustering for multi-type relational data — IBM Research listing](https://researchweb.draco.res.ibm.com/publications/spectral-clustering-for-multi-type-relational-data)
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

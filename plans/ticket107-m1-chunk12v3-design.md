@@ -3607,3 +3607,19 @@ exceeds arm A's world range; the most mixed-looking articles include many unmixe
 (ρ 0.1–0.3) lower AP. (3) children / organisations weak (AP 0.24–0.57 vs chance 0.10); proposed band for child mixing
 readings: 21+ tie cells, not 6+. Unchanged: one-relation facets not separable (now at or below chance at ρ ≥ 0.3);
 Tables 3 and 6 (no AUC). Script header states the measure.]*
+
+*[2026-12-08, **explanation file questions: source of the tie formula, the "relation scale" s_r, "mixing"** (owner:
+"1. ... Why does reconstructing an entity value require to account for loadings of the related values? And more
+importantly what is the source of the information on which this claim is based? 2. What is the function/purpose of
+relation scale sr? How did we get this? 3. what did you mean by mixing ... define this term in the beginning of the file
+or edit the text"; RL-522). (1) The model rebuilds cells (ties between a row and a column entity), not entity values;
+source: `fit/loss.py` `cell_values` (row × core matrix, summed against the other row) and `fit/model.py`; form inherited
+from chunk13 (collective NMTF); literature: tri-factorisation Ding, Li, Peng & Park (2006, KDD), collective
+factorisation of related matrices Long, Zhang et al. (2006, ICML) — existence, titles, venues web-checked; Long et al.'s
+exact formula and full author list not checked. (2) **Correction:** the fitted model has no s_r; it exists only in the
+planted-world generator (Poisson mean s × U Z Uᵀ, s by bisection to the real relation's number of tied cells; folded
+into the stored truth Z_true = Z × s / fro). It entered GLOSSARY term 2 and the "Community (latent dimension) k" entry
+in RL-504 by copying the worlds' formula (design doc 2026-12-04, correct for worlds); both entries corrected with a dated
+note. A common factor of a relation is absorbable into its core matrix. (3) Explanation file revised: "Key terms"
+section (mixed entity; facet-wide mixing with mixing matrix M; rename / stretch is not a mixing; undoing = M⁻¹;
+facet-wide vs planted bridge), Part 1 point 3 (source, no s_r, why both ends), Part 4 names the mixing matrices.]*

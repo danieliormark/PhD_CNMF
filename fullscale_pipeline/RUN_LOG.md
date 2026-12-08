@@ -7075,3 +7075,13 @@ organisation 0.320 / 0.570 (chance 0.10 otherwise). R2 overlap AP (articles, m 0
 ρ 0.3 (chance 0.10). R4: AP 0.543 vs 0.723, paired −0.187, 10 / 10 worlds. Corrections: arm-B "loss within spread"
 withdrawn; articles clean under 2 (not 3) carriers; child readings from 21+ tie cells. Memory: AP rule covers entity
 separations too.
+
+### RL-522 — 2026-12-08 — Explanation file: source of the tie formula, s_r removed (glossary correction), "mixing" defined
+Owner's questions on `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: (1) why a rebuilt tie uses both
+entities' loadings and the source — cells are ties between pairs; code `fit/loss.py` `cell_values`, `fit/model.py`;
+form inherited from chunk13; literature Ding, Li, Peng & Park (2006, KDD), Long, Zhang et al. (2006, ICML) (existence
+web-checked). (2) s_r: not part of the fitted model; planted-world generator only (`fit/planted_offdiag.py`, Poisson mean
+s × U Z Uᵀ, s calibrated to the real number of tied cells); copied into GLOSSARY term 2 and the "Community (latent
+dimension) k" entry in RL-504 — corrected with a dated note. (3) "Mixing" defined in a new "Key terms" section of the
+file (mixing matrix M, facet-wide; rename / stretch excluded; undoing needs M⁻¹); Part 1 point 3 and Part 4 revised. No
+computations.

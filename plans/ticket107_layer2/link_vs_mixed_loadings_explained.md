@@ -5,6 +5,10 @@
 no fit results. Related glossary entries: E13 (with its 2026-12-07 correction note), E14 (the seesaw reading), E15
 (community link vs mixed loadings outside single-relation facets).*
 
+*Revised 2026-12-08 (RL-522), after the owner's questions on this file: "Key terms" section added (mixed entity,
+mixing); Part 1 point 3 now gives the source of the tie formula and no longer mentions a "relation scale" s_r, which
+the fitted model does not have; Part 4 names the mixing matrix wherever it says "mixing".*
+
 ## Questions answered
 
 Owner, 2026-12-07, about the example "K = 2, dimensions A and B. Suppose the truth has a community link from A to B in
@@ -21,6 +25,30 @@ and: "please be careful with language ... My knowledge of matrix algebra is limi
 
 Part 1 sets out the building blocks. Parts 2–4 answer questions 1, 2 and 0, in that order, because question 0 is easiest
 to see after the other two.
+
+## Key terms: mixed entity and mixing
+
+Both terms are about loadings: each entity's numbers on the K latent dimensions (Part 1, point 1). With K = 2
+dimensions A and B, an entity's loadings are written as a row (u_A, u_B).
+
+- **Mixed entity (mixed loadings).** An entity whose loadings are spread over more than one dimension. Example: an
+  article with loadings (1, 0.3) loads mainly on A and also on B. An article with (1, 0) is not mixed: it loads on A only.
+- **A mixing of a facet's loadings.** One fixed recipe applied to the loading row of *every* entity of one facet (every
+  article, say), which moves part of each entity's loading on one dimension onto another dimension. The recipe is a K × K
+  table of numbers of 0 or more, the **mixing matrix M**. Each entity's new row is its old row multiplied by M (how to
+  multiply a row by a matrix is spelled out in Part 1, point 5). Example with M = [[1, 0.3], [0, 1]]:
+  - an A-article (1, 0) becomes (1·1 + 0·0, 1·0.3 + 0·1) = (1, 0.3): it is now a mixed entity;
+  - a B-article (0, 1) becomes (0·1 + 1·0, 0·0.3 + 1·1) = (0, 1): unchanged.
+
+  So this mixing makes every A-article carry, besides its A-loading, 0.3 of it on B.
+- **What does not count as a mixing.** A matrix M that only renames the dimensions (M = [[0, 1], [1, 0]] turns (1, 0) into
+  (0, 1)) or only stretches them (M = [[2, 0], [0, 1]] turns (1, 0) into (2, 0)) leaves every single-dimension entity on a
+  single dimension. It mixes nothing. A **genuine mixing** is any M that does more than rename or stretch.
+- **Undoing a mixing.** Turning the mixed rows back into the original rows. That needs the inverse of M, M⁻¹ (Part 1,
+  point 6), which for a genuine mixing always contains a negative number (Part 3).
+- **A mixing is facet-wide; a planted bridge is not.** A mixing changes all entities of the facet by the same recipe.
+  A planted bridge (proposal 3) is one selected entity whose loadings were split; other entities are untouched. This
+  file is about facet-wide mixings, because those are what can stand in for a community link.
 
 ## Summary
 
@@ -63,7 +91,11 @@ dimension of the entity at the column end; cells: how strongly the two loadings 
 
 $$\hat x_{ij} = u_A\,Z_{AA}\,v_A + u_A\,Z_{AB}\,v_B + u_B\,Z_{BA}\,v_A + u_B\,Z_{BB}\,v_B$$
 
-Here x̂_ij is the rebuilt (reconstructed) tie weight between i and j in relation r. u_A and u_B are i's loadings, v_A and v_B are j's loadings, and the Z's are the four cells of relation r's core matrix. I leave out the relation's overall scale s_r. It multiplies every tie of the relation by the same number, so it changes nothing below.
+Here x̂_ij is the rebuilt (reconstructed) tie weight between i and j in relation r. u_A and u_B are i's loadings, v_A and v_B are j's loadings, and the Z's are the four cells of relation r's core matrix. There is no further factor. (An earlier version of this file mentioned a "relation scale" s_r. The fitted model has none; s_r exists only in the generator of the planted worlds. Correction 2026-12-08, RL-522.)
+
+Why both entities' loadings: what the model rebuilds is a cell of a relation's data matrix, and a cell is a tie between two entities (article i appears in journal j). The rebuilt value must differ from pair to pair. If it used only i's loadings, article i would get the same predicted tie with every journal. Each product is zero when either end has zero loading on its dimension, so a pair of dimensions contributes to a tie only if both ends load on it.
+
+Source: this is how the fitting code rebuilds every cell of every relation (`fullscale_pipeline/m1/fit/loss.py`, function `cell_values`, lines 38–42). The code multiplies the row-end entity's loading row by the core matrix (recipe in point 5) and sums the result against the column-end entity's loading row, which gives exactly these four products. The loss then compares each rebuilt value with the observed tie value. The model form (one factor matrix per facet, shared by all its relations, and one core matrix per relation; `fit/model.py`) was inherited from the earlier chunk13 pipeline. In the literature it is the non-negative matrix tri-factorisation (Ding, Li, Peng & Park 2006, KDD), extended to several related matrices that share factor matrices (collective factorisation of related matrices, Long, Zhang et al. 2006, ICML).
 
 Example: article a1 = (1, 0), child c2 = (0, 1), and the core matrix Z from Table 1. Only the second product is non-zero: 1 × 0.3 × 1 = 0.3. So a1 (an A-article) and c2 (a B-child) get a tie weight of 0.3 only because of the community link Z_AB.
 
@@ -97,7 +129,7 @@ The setting is the relation child×article, with articles at the row end and chi
 
 There are two descriptions of the same ties:
 - **Description 1 (community link):** the loadings as given, with core matrix Z.
-- **Description 2 (mixed articles):** each article's loading row multiplied by Z (recipe 5), with core matrix I.
+- **Description 2 (mixed articles):** a mixing of the articles' loadings with mixing matrix M = Z: each article's loading row multiplied by Z (recipe 5), with core matrix I.
   - a1 becomes (1, 0) × Z = (1, 0.3). It now has loading 0.3 on B, so a1 is a mixed entity.
   - a2 becomes (0, 1) × Z = (0·1 + 1·0, 0·0.3 + 1·1) = (0, 1). It is unchanged.
 
@@ -151,7 +183,7 @@ So D′ = [[1, −0.3], [0, 1]], which is exactly Z⁻¹ (point 6). Its cell d_A
 
 Changing the journals instead fails in the same way: j2 would need the loading row (−0.3, 1).
 
-This is general: undoing a genuine mixing of loadings always needs a negative number. (In mathematical terms: a matrix of non-negative numbers has a non-negative inverse only if it just rescales or reorders the dimensions, that is, if it mixes nothing.)
+This is general: undoing a genuine mixing of loadings (any mixing matrix M that does more than rename or stretch the dimensions; Key terms) always needs a negative number. (In mathematical terms: a matrix of non-negative numbers has a non-negative inverse only if it just rescales or reorders the dimensions, that is, if it mixes nothing.)
 
 So within child×article the two descriptions are equal (Table 2). But description 2 predicts false ties in article×journal (Table 3), and likewise in every other relation of the articles. That difference is what lets the data choose between them, and it is what the seesaw reading looks for.
 
@@ -159,7 +191,7 @@ Orientation note: where the negative cell sits depends on which facet is at the 
 
 ## Part 4. Question 0: is article×article a proper example?
 
-It differs in one important way. Both ends of a tie are articles, so the same loading rows are used at both ends. If every article's row is changed, the change enters each tie twice.
+It differs in one important way. Both ends of a tie are articles, so the same loading rows are used at both ends. If the articles' loadings are mixed (every article's row multiplied by the same mixing matrix M), the mixing enters each tie twice: once through the article at the row end and once through the article at the column end.
 
 The setting:
 - Four articles: a1 and a3 on A = (1, 0); a2 and a4 on B = (0, 1).
@@ -171,29 +203,29 @@ Rebuilt ties with the community link (four-product formula):
 - an A-article and a B-article (a1–a2): 0.3;
 - two B-articles (a2–a4): 1.
 
-The first version of this example (RL-517) said that multiplying every article row by Z = [[1, 0.3], [0, 1]] keeps article×article unchanged. Check it: A-articles become (1, 0.3), and B-articles stay (0, 1). With core matrix I:
+The first version of this example (RL-517) said that a mixing with mixing matrix M = [[1, 0.3], [0, 1]] (every article row multiplied by it) keeps article×article unchanged. Check it: A-articles become (1, 0.3), and B-articles stay (0, 1). With core matrix I:
 - a1–a3: 1·1 + 0.3·0.3 = **1.09**, which should be 1;
 - a1–a2: 1·0 + 0.3·1 = 0.3;
 - a2–a4: 1.
 
 The ties between two A-articles come out wrong, because the 0.3 now sits at both ends of the tie and gets multiplied by itself. So that claim was wrong for article×article.
 
-What does work is a mixing chosen so that, applied at both ends, it gives Z. Here A-articles become (0.988, 0.152) and B-articles become (0.152, 0.988). With core matrix I:
+What does work is a mixing matrix chosen so that, applied at both ends and combined through core matrix I, it rebuilds the same ties as Z. Here it is M = [[0.988, 0.152], [0.152, 0.988]]: A-articles (1, 0) become (0.988, 0.152), and B-articles (0, 1) become (0.152, 0.988). With core matrix I:
 - a1–a3: 0.988·0.988 + 0.152·0.152 = 0.977 + 0.023 = 1.000;
 - a1–a2: 0.988·0.152 + 0.152·0.988 = 0.150 + 0.150 = 0.300;
 - a2–a4: 1.000.
 
-I found 0.988 and 0.152 by solving a² + b² = 1 and 2ab = 0.3. Every article becomes slightly mixed: A-articles towards B, and B-articles towards A.
+I found 0.988 and 0.152 by solving a² + b² = 1 and 2ab = 0.3. Every article becomes a slightly mixed entity: A-articles carry 0.152 on B, and B-articles carry 0.152 on A.
 
 This has three consequences:
 1. **There is a limit within the relation.**
    - With A-articles at (a, b) and B-articles at (b, a), two A-articles tie with weight a² + b², and an A–B pair with 2ab.
-   - Since a² + b² − 2ab = (a − b)², which is never negative, mixing can never make two articles of different dimensions more tied to each other than two articles of the same dimension.
+   - Since a² + b² − 2ab = (a − b)², which is never negative, no mixing matrix of this form can make two articles of different dimensions more tied to each other than two articles of the same dimension.
    - Example: suppose the data had more co-authorship between A and B than within A or within B, say core matrix [[1, 1.2], [1.2, 1]]. No mixing could reproduce that, so article×article alone would show the community link.
-   - The general statement, for any mixing: the cross cell can be at most the geometric mean of the two within cells, √(Z_AA × Z_BB).
+   - The general statement, for any mixing matrix M: the cross cell can be at most the geometric mean of the two within cells, √(Z_AA × Z_BB).
    - In the planted worlds the article×article link cell was ρ × √(Z_AA × Z_BB) with ρ at most 0.6, so every planted link was below this limit.
 2. **Only symmetric community links can be imitated**, because both ends use the same rows. That fits co-authorship.
-3. **The cost elsewhere is the same as in Part 3.** The mixed article rows are also used in child×article and article×journal. Undoing the mixing there needs negative numbers, here the matrix [[1.036, −0.159], [−0.159, 1.036]].
+3. **The cost elsewhere is the same as in Part 3.** The mixed article rows are also used in child×article and article×journal. Undoing the mixing there needs the inverse of the mixing matrix, M⁻¹ = [[1.036, −0.159], [−0.159, 1.036]], which has negative cells.
 
 *Table 4. What a mixing of loadings can imitate, by kind of relation.*
 
@@ -201,7 +233,7 @@ This has three consequences:
 |---|---|---|
 | Where the mixing enters a tie | at one end | at both ends |
 | Community links that mixing can imitate within the relation | any (every core matrix of non-negative numbers) | only symmetric ones, with each cross cell at most the geometric mean of the two within cells |
-| Mixing that imitates a link of 0.3 | A-articles become (1, 0.3) | every article gets 0.152 on the other dimension |
+| Mixing matrix M that imitates a link of 0.3 | M = [[1, 0.3], [0, 1]]: A-articles become (1, 0.3) | M = [[0.988, 0.152], [0.152, 0.988]]: every article gets 0.152 on the other dimension |
 | Cost in the facet's other relations | false ties; removing them needs a negative cell in a core matrix | the same |
 
 So article×article is a proper example of the cost in the other relations. It is a poor example of the first step, because there the two descriptions are equal only within the limit in consequence 1.

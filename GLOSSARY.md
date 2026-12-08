@@ -78,7 +78,7 @@ level of the apparatus a community is a dimension, a latent interaction space, n
 loadings no entity is inside or outside it ("community a contains 0.6 of an article" is not what the model says);
 theoretical readings are kept apart and come later.* Every entity i of facet f has a non-negative loading U^(f)_ik on
 every dimension, and a membership share p_ik (its weighted loadings normalised to sum 1). A tie's reconstructed weight
-is a sum over pairs of dimensions, x̂_ij = s_r Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl: core cell Z^(r)_kl sets how strongly
+is a sum over pairs of dimensions, x̂_ij = Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl: core cell Z^(r)_kl sets how strongly
 dimension k on facet a's side combines with dimension l on facet b's side in relation r. With a diagonal core a tie is
 reconstructed only through dimensions on which both its ends load. "Member of community k", "k-entity" (entity whose
 largest share is on k) and "mixed membership" (loadings spread over several dimensions) are shorthand for loadings and
@@ -340,9 +340,16 @@ k" below means entities in proportion to their loadings on dimension k.*
 1. **Tie (data tie)** — a non-zero cell x_ij of relation r's data matrix X_r (rows = entities of facet a, columns =
    entities of facet b): an observed connection between entity i and entity j (article i appears in journal j; article i
    contains child hyperedge j). A **visible tie** is a tie outside the fit's hold-out group. A tie is never called a link.
-2. **Reconstructed tie weight of a cell** — the model's expected value x̂_ij = s_r Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl, defined
+2. **Reconstructed tie weight of a cell** — the model's expected value x̂_ij = Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl, defined
    for every cell the loss sees, tied or empty (U^(a), U^(b): factor matrices of facets a and b, rows = entities, columns =
-   communities; Z^(r): relation r's K × K core matrix; s_r: the relation's scale).
+   communities; Z^(r): relation r's K × K core matrix). Code: `fit/loss.py`, `cell_values` (row of U^(a) × Z^(r), then
+   summed against the row of U^(b)). *Correction 2026-12-08 (owner: "What is the function/purpose of relation scale sr?
+   How did we get this?"; RL-522): this entry and the "Community (latent dimension) k" entry had carried a factor s_r ("the
+   relation's scale") since RL-504. The fitted model has no such factor. s_r exists only in the planted-world generator
+   (`fit/planted_offdiag.py`): the Poisson mean of a synthetic relation's cells is s × (U_row Z U_colᵀ), with s set by
+   bisection so that the synthetic relation has as many tied cells as the real one; the stored truth folds it into the
+   core matrix (Z_true = Z × s / fro). A common factor of a relation is always absorbable into its core matrix, because
+   every product in the sum contains exactly one core cell.*
 3. **Community link (core link)** — an off-diagonal cell Z^(r)_kl, k ≠ l, of relation r's core matrix above the
    positivity floor (1e-7). It states that in relation r the members of community k on facet a's side tie to the members
    of community l on facet b's side, each in proportion to its memberships — every member, not selected entities. It
