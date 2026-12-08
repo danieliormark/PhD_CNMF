@@ -19,6 +19,7 @@
   row, core matrix, rebuilt tie as four products, identity matrix, row × matrix, inverse) and corrected the article×article
   example (same-facet relations: mixing imitates only M D Mᵀ, cross ≤ geometric mean of within). GLOSSARY E13 correction
   note, E15 additions. Owner's matrix algebra is limited: spell out every matrix object (memory updated).
+  Saved as `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md` (2026-12-08, owner to inspect).
 * **Next (mine):** after the discussion, code the readings (`fit/planted_bridges_readings.py`: R1, R2, R4, R5; both
   approaches; truth of no-link / link worlds = `fitted_truth(ws, 4, approach)`); then proposal 2 if R1–R2 overlap.
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;

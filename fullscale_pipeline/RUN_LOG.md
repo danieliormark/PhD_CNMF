@@ -7047,3 +7047,4 @@ identity core matrix reproduce the relation exactly; article×journal would then
 at the row end). GLOSSARY E13 correction note and E15 additions made in this step (the previous reply had claimed them
 before making them). Memory `feedback-explanation-style` extended (spell out matrix objects). CSF: stage
 `planted_bridges` 100 / 100 finished, 0 errors (last 19:45); stage `planted_bridges_a1` submitted by the owner, 8 / 60.
+Explanation saved at the owner's request (2026-12-08) as `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`.

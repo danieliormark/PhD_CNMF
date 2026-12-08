@@ -1164,7 +1164,8 @@ entity loading on l. Rewriting a community link of relation r as mixed loadings 
 keeps r′ unchanged only with a compensating core in r′ that has a negative cell. K = 2: Z^(r) = [[1, 0.3], [0, 1]] moved
 into the facet's loadings needs Z^(r′) = (Z^(r))⁻¹ = [[1, −0.3], [0, 1]]. (The facet is at the row end of both relations, as articles
 are in child×article and article×journal in `fit/data.RELATIONS`; with the facet at the column end the negative number
-sits in the other off-diagonal cell. Worked through cell by cell in RL-519.) Without it, the mixed description over-predicts
+sits in the other off-diagonal cell. Worked through cell by cell in
+`plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`, RL-519.) Without it, the mixed description over-predicts
 ties in r′ wherever the entity's ties there stay within one dimension (the seesaw, term 10; E14).
 
 **Why triangulation through other facets does not, in general, bring the single-relation problem back.** The evidence in
