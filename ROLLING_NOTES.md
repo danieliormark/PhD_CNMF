@@ -53,11 +53,11 @@ Worked example: article i = (0.8, 0.2), journal j = (0.5, 0.5), core matrix Z^(r
 - u_B Z_BB v_B = 0.2 × 1 × 0.5 = 0.10
 - rebuilt tie weight: 0.62
 
-**Source 1: the fitting code.** This is how the code rebuilds every cell of every relation: [loss.py:38-42](fullscale_pipeline/m1/fit/loss.py#L38-L42), function `cell_values`, line `((A[r] @ Z) * B[c]).sum(1)`. In words:
+**Source 1: the fitting code.** This is how the code rebuilds every cell of every relation: [loss.py:38-42](PhD_CNMF/fullscale_pipeline/m1/fit/loss.py#L38-L42), function `cell_values`, line `((A[r] @ Z) * B[c]).sum(1)`. In words:
 1. Multiply the row entity's loading row by the core matrix (the row × matrix recipe in the explanation file, Part 1, point 5). Here (0.8, 0.2) × Z = (0.8·1 + 0.2·0, 0.8·0.3 + 0.2·1) = (0.8, 0.44).
 2. Multiply each of these numbers by the column entity's loading on the same dimension, and add: 0.8 × 0.5 + 0.44 × 0.5 = 0.40 + 0.22 = 0.62.
 
-That is the same four-product sum, grouped differently. The loss then compares each rebuilt value with the observed tie value ([loss.py:45-72](fullscale_pipeline/m1/fit/loss.py#L45-L72)). [model.py](fullscale_pipeline/m1/fit/model.py) holds the parameters: one factor matrix per facet, used in all of that facet's relations, and one core matrix per relation.
+That is the same four-product sum, grouped differently. The loss then compares each rebuilt value with the observed tie value ([loss.py:45-72](PhD_CNMF/fullscale_pipeline/m1/fit/loss.py#L45-L72)). [model.py](PhD_CNMF/fullscale_pipeline/m1/fit/model.py) holds the parameters: one factor matrix per facet, used in all of that facet's relations, and one core matrix per relation.
 
 **Source 2: where the model form comes from.** It was inherited from the earlier chunk13 pipeline; CLAUDE.md §1 calls it a "collective non-negative matrix tri-factorisation". In the literature:
 - For one relation matrix, the form X ≈ F S Gᵀ (row factor matrix, core matrix, column factor matrix) is the non-negative matrix tri-factorisation of Ding, Li, Peng & Park (2006, KDD, "Orthogonal nonnegative matrix t-factorizations for clustering").
@@ -70,14 +70,14 @@ I checked that both papers exist with these titles, venues and years. For Long e
 2. pick the row entity in proportion to its loading on k;
 3. pick the column entity in proportion to its loading on l.
 
-The expected tie weight of cell (i, j) is then proportional to the four-product sum ([planted_offdiag.py:22-25](fullscale_pipeline/m1/fit/planted_offdiag.py#L22-L25)). This is a modelling assumption of the whole approach, not something derived from the data.
+The expected tie weight of cell (i, j) is then proportional to the four-product sum ([planted_offdiag.py:22-25](PhD_CNMF/fullscale_pipeline/m1/fit/planted_offdiag.py#L22-L25)). This is a modelling assumption of the whole approach, not something derived from the data.
 
 ### 2. The relation scale s_r
 
 **It was my error: the fitted model has no s_r.** The code above rebuilds a cell with no extra factor.
 
 **How it got into the text.**
-- s_r exists only in the generator of the planted worlds ([planted_offdiag.py:23-25](fullscale_pipeline/m1/fit/planted_offdiag.py#L23-L25); `calibrate_scale`, line 167).
+- s_r exists only in the generator of the planted worlds ([planted_offdiag.py:23-25](PhD_CNMF/fullscale_pipeline/m1/fit/planted_offdiag.py#L23-L25); `calibrate_scale`, line 167).
 - There, the cell counts of a synthetic relation are drawn from a Poisson distribution with mean s × (U_row Z U_colᵀ)_ij.
 - s is set by bisection so that the synthetic relation has as many tied cells as the real trial relation. Its purpose is to give each synthetic relation the real relation's sparsity.
 - The design doc explained the worlds' expected cell value with this s_r on 2026-12-04, and for the worlds that is correct.
