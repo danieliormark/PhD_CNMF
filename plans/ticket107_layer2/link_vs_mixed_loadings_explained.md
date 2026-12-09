@@ -2,7 +2,7 @@
 
 *Ticket 107, M1. Written 2026-12-07 (RL-519) for the owner; kept as a separate file at the owner's request
 (2026-12-08: "Could you please record this explanation on git in a separate .md file?"). Concepts and arithmetic only,
-no fit results. Related glossary entries: E13 (with its 2026-12-07 correction note), E14 (the seesaw reading), E15
+no fit results. Related glossary entries: E13 (with its 2026-12-07 correction note), E14 (the seesaw measurement), E15
 (community link vs mixed loadings outside single-relation facets).*
 
 *Revised 2026-12-08 (RL-522), after the owner's questions on this file: "Key terms" section added (mixed entity,
@@ -227,7 +227,7 @@ Changing the journals instead fails in the same way: j2 would need the loading r
 
 This is general: undoing a genuine mixing of loadings (any mixing matrix M that does more than rename or stretch the dimensions; Key terms) always needs a negative number. (In mathematical terms: a matrix of non-negative numbers has a non-negative inverse only if it just rescales or reorders the dimensions, that is, if it mixes nothing.)
 
-So within child×article the two descriptions are equal (Table 2). But description 2 predicts false ties in article×journal (Table 3), and likewise in every other relation of the articles. That difference is what lets the data choose between them, and it is what the seesaw reading looks for.
+So within child×article the two descriptions are equal (Table 2). But description 2 predicts false ties in article×journal (Table 3), and likewise in every other relation of the articles. That difference is what lets the data choose between them, and it is what the seesaw measurement looks for.
 
 Orientation note: where the negative cell sits depends on which facet is at the row end. In the code, articles are at the row end of both relations, so the negative number sits in cell d_AB, as here. If the articles were at the column end, it would sit in the other off-diagonal cell, d_BA.
 

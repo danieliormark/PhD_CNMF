@@ -1,5 +1,8 @@
 # Ticket 107 — the new matrix builder (M1, "chunk12v3"): representation decisions
 
+> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). New text uses those three words (GLOSSARY term 21; SESSION_PROTOCOL §L). Historical entries and owner quotes are not rewritten; file and job names (`readings.json`, re-readings job) keep the old word.
+
+
 > **STATUS (2026-10-13): DESIGN IN PROGRESS. Sections 1 and 2 are owner decisions; section 3
 > records observations about the temporal extension (not decisions); section 5 lists what is
 > still open. Nothing is built.** Decisions were reached in discussion with the owner on
@@ -3798,3 +3801,8 @@ in RL-531, not decided.]*
 measure, you should firstly receive my approval"; "I agree with author-facet approach and article*article approach
 namings"; RL-532). Approach 1 = author-facet approach, approach 2 = article×article approach (GLOSSARY term 20).
 SESSION_PROTOCOL §L items 7–8. Lean + Mathlib installed in `~/lean_pilot` for a pilot (claim to be chosen with the owner).]*
+
+*[2026-12-09, **"reading" replaced by measure / measurement / interpretation** (owner: "Measures are instruments like AP
+which have their values. Measurements are procedures we do after fit in which we apply the measures"; RL-533). Above, the
+"seesaw reading" = seesaw measurement (the seesaw score is its measure); "per-cell reading" = the per-cell comparison with
+no-link worlds (a measurement); "reading R-A" = interpretation R-A. GLOSSARY term 21.]*

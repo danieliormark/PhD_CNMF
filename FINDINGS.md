@@ -1,5 +1,8 @@
 # FINDINGS.md — Chunk 13v9 Analytical Record
 
+> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). New text uses those three words (GLOSSARY term 21; SESSION_PROTOCOL §L). Historical entries and owner quotes are not rewritten; file and job names (`readings.json`, re-readings job) keep the old word.
+
+
 > Companion to CLAUDE.md. CLAUDE.md covers architecture, contracts, and the
 > defect register — *what the code is*. This file covers *what we have learned
 > about the model*: findings, the evidence behind them, hypotheses that were

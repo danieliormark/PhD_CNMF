@@ -1,5 +1,8 @@
 # Full-scale run log (append-only)
 
+> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). New text uses those three words (GLOSSARY term 21; SESSION_PROTOCOL §L). Historical entries and owner quotes are not rewritten; file and job names (`readings.json`, re-readings job) keep the old word.
+
+
 Every action on full-scale data or code is recorded here, newest at the bottom. Rules:
 `SESSION_PROTOCOL.md` §J. Stage IDs refer to [`PIPELINE.md`](PIPELINE.md). Entries are never edited
 afterwards; a correction is a new entry that cites the old one.
@@ -7291,3 +7294,21 @@ community, judged by the owner), not a new measure; the wording was loose. "Iden
 example (scratch `sympy_identity_demo.py`: tie split over shared persons sums to the tie; column scaling compensated in
 the core matrix leaves the reconstruction unchanged; both simplify to 0). Lean: elan + Mathlib project `~/lean_pilot`
 installed in the home directory (owner's go-ahead), outside the git repository.
+
+### RL-533 — 2026-12-09 — "Reading" replaced: measure / measurement / interpretation (owner); texts corrected (no computation)
+Owner: "0. could you please theck the texts on git and correct the word use of "reading" 1. As regards post-fit measure, I
+think we should distinguish between the (post-fit) measures and (post-fit) measurements. Measures are instruments like AP
+which have their values. Measurements are procedures we do after fit in which we apply the measures." **Decided:**
+GLOSSARY term 21 (measure = instrument with formula and value; measurement = procedure applying measures, after the fit
+or to the data; interpretation = what we conclude); SESSION_PROTOCOL §L item 7(b) updated. **Corrected in the living
+documents** (922 occurrences of "reading(s)" in tracked markdown; ordinary-English uses such as reading a file or an
+article left): GLOSSARY (38 changes, e.g. term 10 "Seesaw measurement", term 12 "homogeneity measurement", "link-only
+reference", E13 "Interpretation A / B", "owner's decided interpretation R-A"), SESSION_PROTOCOL (1), stage-3 analysis
+spec (20; table columns "Measure" / "Interpretation"), two-component note (title "Two-component measurement …"; Table 3
+columns "defensible interpretation / interpretation to avoid"), link-vs-mixed explanation (1), M1_PROGRESS (non-quoted
+uses), ROLLING_NOTES State section. **Not rewritten** (historical records, by the recording convention): RUN_LOG, design
+doc, FINDINGS (terminology note added at the top of each), CLAUDE.md, triangulation records, older plans, generated result
+files; owner quotes everywhere; file and job names (`readings.json`, re-readings job). **Correction of RL-532:** Lean
+toolchain (elan 4.5.0, Lean v4.37.0-rc2) and the Mathlib project `~/lean_pilot` were created, but the Mathlib cache
+download failed (curl could not find the CA certificates, path `/etc/ssl/certs/ca-certificates`); retried with the
+system bundle `/etc/pki/tls/certs/ca-bundle.crt`.

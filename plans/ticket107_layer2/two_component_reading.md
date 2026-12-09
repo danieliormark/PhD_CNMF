@@ -1,6 +1,6 @@
-# Two-component reading of instability across restarts — method note
+# Two-component measurement of instability across restarts — method note
 
-**Status: proposal, revision 2 (2026-12-05). Not adopted.** The owner will decide whether to make the reading official
+**Status: proposal, revision 2 (2026-12-05). Not adopted.** The owner will decide whether to make the measurement official
 after the planted-world check is discussed (owner: "on making the reading above official once we are sure we are on the
 same page"). Revision 1 is `two_component_reading_triangulation.md`, the version reviewed by another model; the review is
 `Triangulation on the two-component model of entropy(instability)` (same folder). Records: RUN_LOG RL-497 to RL-502,
@@ -22,7 +22,7 @@ restart to restart, and what that variation may and may not mean.
 | Stage 4: 100 seeds per approach at K 4 (K-6 reserve, if used: 100) | decided | owner, 2026-12-05 (RL-501) |
 | Compare membership distributions, not ranks of communities | owner's view | owner, 2026-12-04 (RL-497) |
 | Names of the two parts: **within-fit membership mixedness** and **restart disagreement** | decided | owner, 2026-12-05 (RL-501) |
-| The reading itself (sections 3–8) | proposal | this note |
+| The measurement itself (sections 3–8) | proposal | this note |
 | Planted-world check of the interpretation (section 9) | to be discussed | owner, 2026-12-04 |
 | Mode-detection procedure, thresholds | not set | sections 6 and 8 |
 
@@ -38,25 +38,25 @@ $$p^{(s)}_{ik}=\frac{\tilde U^{(s)}_{ik}\,w^{(s)}_k}{\sum_{l}\tilde U^{(s)}_{il}
 where $\tilde U^{(s)}$ is the facet's factor matrix with unit-norm columns and $w^{(s)}_k$ is community k's weight (its
 size in the reconstruction, squared-size form; `fit/measures.weighted_memberships`). The weighted membership is the
 entity's share of participation in the reconstructed ties. It moves when the entity's own factor row moves **and** when
-the community weights move. A sensitivity reading without weights is reported beside it: the row of $\tilde U^{(s)}$
-normalised to sum to 1. The two readings need not agree; where they differ, the community weights drive the variation.
+the community weights move. A sensitivity measurement without weights is reported beside it: the row of $\tilde U^{(s)}$
+normalised to sum to 1. The two measurements need not agree; where they differ, the community weights drive the variation.
 
 ### 3.2 Matching restarts
 
 Community numbers are arbitrary in each restart, and the model also lets each facet number its communities
 independently within one fit (GLOSSARY, "Community numbering and link structure"). Two uses need two procedures:
 
-- **Per-entity readings (this note).** Each facet is matched on its own. Every restart s is matched to the reported fit
+- **Per-entity measurements (this note).** Each facet is matched on its own. Every restart s is matched to the reported fit
   by the Hungarian algorithm on the cosine between that facet's weighted-membership columns. This needs no assumption
   about how facets correspond within a fit.
 - **Statements that link communities across facets** (e.g. "the authors of article community 2"). Each fit is first
   aligned within itself (the decided alignment, `fit/align.py`, 2026-11-17), then the article-anchored numbering is
   matched across restarts and applied to all facets.
 - **Standing check.** The share of communities for which the joint matching (all facets stacked, as the decided
-  membership-change reading C6) gives the same partner as each facet's own matching. Stage 2: 100 % at K 4, 95–100 %
+  membership-change measurement C6) gives the same partner as each facet's own matching. Stage 2: 100 % at K 4, 95–100 %
   at K 5–9 (RL-498).
 
-Robustness: the same readings with every restart matched to the medoid seed instead of the reported fit. Joint
+Robustness: the same measurements with every restart matched to the medoid seed instead of the reported fit. Joint
 alignment of all restarts at once (as CLUMPP does) is an alternative not yet tried.
 
 ### 3.3 The decomposition
@@ -95,9 +95,9 @@ the same single swap occurs, yet only B is a real change.
 
 ## 4. Interpretation
 
-**Table 3.** What each part may and may not be read as. *Columns: quantity; defensible reading; reading to avoid.*
+**Table 3.** What each part may and may not be read as. *Columns: quantity; defensible interpretation; interpretation to avoid.*
 
-| Quantity | Defensible reading | Reading to avoid |
+| Quantity | Defensible interpretation | Interpretation to avoid |
 |---|---|---|
 | Within-fit membership mixedness | how diffusely the fitted solutions spread the entity's participation over communities | "aleatoric" uncertainty; proof that the entity is substantively intermediate (diffuseness can also come from weak information or the model's preference for spread memberships) |
 | Restart disagreement | how sensitive the entity's membership is to the optimisation start (path dependence, near-equal optima) | "epistemic" uncertainty about its true community; uncertainty given the data (restarts use the same data and are not posterior samples) |
@@ -128,7 +128,7 @@ held-out prediction of its ties where hold-out fits exist (stage 2; stage 4 has 
 Stability is not correctness: an entity with a single tie can be perfectly stable because that tie fixes its
 membership (stage 0: authors with 1 tie more stable than authors with 3 or more, RL-356).
 
-## 5. Readings per entity
+## 5. Measurements per entity
 
 For every entity with at least one tie, per facet:
 
@@ -145,7 +145,7 @@ counts in the four cells.
 
 ## 6. Community-level checks come first
 
-A community that is split or merged in another restart makes every member look unstable, so entity readings are
+A community that is split or merged in another restart makes every member look unstable, so entity measurements are
 interpreted only after these checks. For two restarts s and t, the article (or any facet's) membership mass the two
 share is
 
@@ -165,7 +165,7 @@ to single outlier fits. The mode-detection procedure (agreement measure, cluster
 to be fixed before the stage-4 fits are read; candidates: average-linkage clustering of the restarts' agreement matrix
 with a stated gap rule, or Markov clustering as in Clumpak (Kopelman et al. 2015). After fitting, the stopping score of
 Calatayud et al. (2019) is computed: the share of held-out restarts that fall into modes found among the others; if it
-is below 0.9, more restarts are added. If modes exist, entity readings are computed within each mode, and the
+is below 0.9, more restarts are added. If modes exist, entity measurements are computed within each mode, and the
 difference between modes is reported separately.
 
 ## 7. Reference: degree-stratified permutation
@@ -238,16 +238,16 @@ communities are renumbered independently; numbers of ties, community sizes and s
 | Gfeller, Chappelier & De Los Rios (2005), PRE 72:056135 | entities that move under perturbation of edge weights lie between clusters | the same for perturbation of the start |
 | Jakobsson & Rosenberg (2007, CLUMPP); Kopelman et al. (2015, Clumpak); Behr et al. (2016, pong) | matching replicate mixed-membership runs; label switching vs genuine modes; runs per mode | the stacked-cosine matching used here |
 | Calatayud et al. (2019), PRE 100:052308 | clustering solutions into a landscape; consensus blurs distinct solutions; stopping score for the number of searches | — |
-| Belford, Mac Namee & Greene (2018), Expert Syst. Appl. 91:159 | instability of NMF topic models across initialisations, including document–topic associations | the two-component reading |
+| Belford, Mac Namee & Greene (2018), Expert Syst. Appl. 91:159 | instability of NMF topic models across initialisations, including document–topic associations | the two-component measurement |
 | Brunet et al. (2004), PNAS | number of runs chosen by stabilisation of the consensus matrix; rank chosen where the cophenetic correlation starts to fall | — |
 
 No source was found that applies this split to mixed memberships of a factorisation across optimisation restarts. The
-reading is a theoretically motivated adaptation: the restarts as the ensemble, the use of matched weighted memberships,
+measurement is a theoretically motivated adaptation: the restarts as the ensemble, the use of matched weighted memberships,
 the labels of Table 4 and the count of main communities are the project's own.
 
 ## 12. Open items
 
-1. Adoption of the reading (owner), after the planted-world check is discussed.
+1. Adoption of the measurement (owner), after the planted-world check is discussed.
 2. The mode-detection procedure and the rule for adding restarts, fixed before stage-4 fits are read.
 3. Tie-count strata for the permutation reference (which relations, which band edges).
 4. Whether a joint alignment of all restarts (CLUMPP-style) replaces matching to the reported fit.
@@ -257,7 +257,7 @@ the labels of Table 4 and the count of main communities are the project's own.
 
 - Revision 1 (2026-12-04, `two_component_reading_triangulation.md`): first summary, reviewed by another model.
 - Revision 2 (2026-12-05, this note): owner's names for the parts; divergence in bits throughout (examples no longer in
-  distance units); per-facet matching for entity readings and within-fit alignment for cross-facet statements; descriptive
-  labels with three explanations for "contested"; unweighted memberships as a sensitivity reading; directional overlap
+  distance units); per-facet matching for entity measurements and within-fit alignment for cross-facet statements; descriptive
+  labels with three explanations for "contested"; unweighted memberships as a sensitivity measurement; directional overlap
   defined; degree-stratified permutation reference; two estimation targets and a stabilisation curve; five planted
   entity types; Belford et al. (2018) added; correction to the review: restarts do not share anchor subsets.

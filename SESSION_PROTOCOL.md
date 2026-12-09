@@ -125,7 +125,7 @@ decoders  .../Star_epistemic_decoders_global.pkl   (contains idf_global; nothing
     yardstick (n × SE, naming which noise — hold-out draws, seeds), or states
     explicitly "not applicable, because …". SEs over seeds or hold-out groups are
     signal-to-noise yardsticks, not p-values. They are built into the reported
-    numbers and the reading, not set out in a separate section on whether they
+    numbers and their interpretation, not set out in a separate section on whether they
     change the conclusions (owner refinement, same day). Tables are
     numbered (Table 1, 2, … across the report) and captioned: what a row is and
     what every column reports (quantity, unit, whose share of which total, how
@@ -398,7 +398,8 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    check on random numbers → SymPy identity check → Lean for central, purely mathematical, unpublished claims →
    triangulation (parsimonious) for arguments that mix levels. (b) model level: every explanation says whether it
    describes **the fit** (what the solver does) or what is computed **after the fit** from a finished fit (wording of the
-   latter pending: "post-fit measure" vs "interpretation", RL-532). (c) research level has two parts: **measurement**
+   latter decided RL-533: **measures** = instruments with values (AP, β, seesaw score); **measurements** = procedures
+   applying measures after the fit; **interpretation** = what we conclude; "reading" is not used, GLOSSARY term 21). (c) research level has two parts: **measurement**
    (how our data were obtained and weighted; what a number is a number of) and **inference** (what a result allows us to
    say: data source, method vs our data, effect size and noise yardstick). (d) theory level: name an assumption's
    theoretical origin where it enters.

@@ -76,7 +76,7 @@ scaled to Frobenius norm 1 before fitting (so every relation enters the loss wit
 column k of every factor matrix and row / column k of every core matrix. Indexed k, l. *Owner (2026-12-07): at the
 level of the apparatus a community is a dimension, a latent interaction space, not a set of entities — with soft
 loadings no entity is inside or outside it ("community a contains 0.6 of an article" is not what the model says);
-theoretical readings are kept apart and come later.* Every entity i of facet f has a non-negative loading U^(f)_ik on
+theoretical interpretations are kept apart and come later.* Every entity i of facet f has a non-negative loading U^(f)_ik on
 every dimension, and a membership share p_ik (its weighted loadings normalised to sum 1). A tie's reconstructed weight
 is a sum over pairs of dimensions, x̂_ij = Σ_k Σ_l U^(a)_ik Z^(r)_kl U^(b)_jl: core cell Z^(r)_kl sets how strongly
 dimension k on facet a's side combines with dimension l on facet b's side in relation r. With a diagonal core a tie is
@@ -263,7 +263,7 @@ rescaled to sum to 1 ≈ the share of i's reconstructed ties passing through eac
 u_ik · w_k per relation); counterpart of Lin et al.'s p(k|i) ∝ p(i|k) p(k). Why needed: every U column has norm 1 even
 when the community carries nothing in that facet; toy example (FINDINGS §30): atom "computational", raw row (0.0048,
 3e-7, 3e-6), read 0.999 in a community with zero reconstructed data. The cut-off does not remove the community (it stays
-in the fit, in K, and possibly alive in other facets); it removes it from that facet's membership reading. Entities whose
+in the fit, in K, and possibly alive in other facets); it removes it from that facet's membership measures. Entities whose
 weighted mass falls below 1e-3 × the live median are **unengaged** and are left out of membership-based measures (not
 reassigned). Squared size (these weights) leans towards the squared-error loss; summed size towards generalised KL.
 
@@ -294,7 +294,7 @@ step 6.
 **Numbering freedom** — with free core matrices, renumbering the communities of ANY one facet f (reordering the columns of
 U^(f) by a permutation π_f) and reordering the matching side of every core matrix touching f leaves every reconstructed
 value unchanged: (U^(f) P)(Pᵀ Z) = U^(f) Z, because P Pᵀ = I. So the loss never fixes that community k of one facet is
-community k of another (the owner's decided reading R-A, 2026-11-06); only the start (NNDSVD aligns children, parents and
+community k of another (the owner's decided interpretation R-A, 2026-11-06); only the start (NNDSVD aligns children, parents and
 articles; propagation aligns authors, organisations and journals to articles) and the optimisation path do. Verified on
 a real fit (RL-259, max change 1e-16). What would fix it: a term that treats matching numbers specially (the toy's λ_z,
 O3, a diagonal-constrained core). Earlier wording "single-relation facets only" (RL-253/255) was wrong.
@@ -304,8 +304,8 @@ each fit, at read time (saved fits untouched), every facet's numbering is aligne
 relations (children → articles via child×article; parents → children via child×parent; authors → articles via
 author×article; organisations → authors via author×affiliation (approach 1) or → articles via article×affiliation
 (approach 2); journals → articles via article×journal). Each step: one-to-one assignment (Hungarian) maximising the tie
-weight on matching numbers. Always applied (option a), with the **match strength** reported beside every reading.
-Readings that combine facets by community number are reported aligned, with the fitted numbering beside them. History:
+weight on matching numbers. Always applied (option a), with the **match strength** reported beside every post-fit measure.
+Post-fit measures that combine facets by community number are reported aligned, with the fitted numbering beside them. History:
 chunk13v3/v4 relabelled leaf facets physically; chunk13v9 relabelled per relation at read time with a confidence rule
 (CLAUDE.md §4.20, FINDINGS §14/§16). Explanation E2.
 
@@ -373,7 +373,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    decomposition of x̂_ij into core cells: a cell is attributed to (k, l) through p_ik q_jl even when the core has no
    cell Z_kl, and the shares p, q come from the same fit (they are not independent of what they attribute). Both sums run
    over the same cells (the loss cells Ω_r: observed rows × all columns, minus hidden cells and the article×article
-   diagonal; visible ties are the only non-zero data cells there). Sensitivity reading: row-normalised loadings
+   diagonal; visible ties are the only non-zero data cells there). Sensitivity measurement: the same measure with row-normalised loadings
    U_ic ÷ Σ_d U_id instead of p (RL-512).
 7. **Single-relation facet** — a facet that takes part in only one relation of the approach: parents (parent×child),
    organisations (article×affiliation in approach 2, author×affiliation in approach 1), journals (article×journal). Called
@@ -394,13 +394,13 @@ k" below means entities in proportion to their loadings on dimension k.*
    worlds. Read in the fit's aligned
    numbering (within-fit alignment, decided 2026-11-17), so that {k, l} names the same communities in every relation of
    one fit. (β is unrelated to the planted link strength ρ.)
-10. **Seesaw reading** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive reading, not a
+10. **Seesaw measurement** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive measurement, not a
    decision rule. For one fit, one unordered pair {k, l}, a relation r and another relation r′ sharing a facet f with r:
    seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-rebuilt in r AND over-rebuilt
-   in r′. Reading: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
+   in r′. Interpretation: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
    entities; since memberships are shared across relations, r′ then receives reconstructed between-community tie weight on
    {k, l} that its data do not have. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
-   and above it in r′ (RL-503). Reference: the same reading in planted worlds without a planted community link. Not proof
+   and above it in r′ (RL-503). Reference: the same measurement in planted worlds without a planted community link. Not proof
    of a community link (other causes of under- and over-rebuilding: relation weighting, sparsity, regularisers); blind to
    absorption into a single-relation facet (no other relation receives it). *(2026-12-06, RL-510–512:)* a possible, not a
    necessary, consequence of absorption (E14); at a stationary point every entity's relation-weighted residual tie total
@@ -410,7 +410,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    all members of k (diffuse); bridging entities carry cross-community ties concentrated on themselves (entity-level).
    For single-relation facets the data separate the two only through how cross-community tie cells are spread over the
    entities (term 12), and only under the assumption that a community link applies to every member.
-12. **Admissible-link range and homogeneity reading (single-relation facets)** — agenda decided 2026-12-05; the assistant's
+12. **Admissible-link range and homogeneity measurement (single-relation facets)** — agenda decided 2026-12-05; the assistant's
    adaptation (no direct source), descriptive. For the entities of a single-relation facet with at least n_min visible
    tie cells: a tie cell's **partner community** = the main community (largest weighted membership) of the tie's other
    end; an entity's **main partner community** k_j = the community holding most of its tie cells; its **cross count** x_j =
@@ -418,7 +418,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    values. Per k: pooled cross share μ_k = Σ x_j ÷ Σ n_j over the N_k entities with k_j = k (n_j = the entity's tie
    cells). Main communities are read from the fitted weighted memberships, so the partner communities are the fit's, not
    the truth's.
-   The **link-only reading** of community k: every member of k sends each of its tie cells to a community other than k
+   The **link-only reference** of community k: every member of k sends each of its tie cells to a community other than k
    with the same probability λ, independently, and the cross-community tie cells go to the other communities l with the
    members' pooled shares c_l (Σ_l c_l = 1). Under it a member with n_j tie cells is pure with probability
    $$\pi_j(\lambda) = (1-\lambda)^{n_j} + \sum_{l \ne k} (\lambda c_l)^{n_j}$$
@@ -444,7 +444,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    rather an entity than a community attribute because entities are in rows while communities are in column".)*
 14. **Membership shares, main community, k-entity** — entity i's membership shares p_i = (p_i1, …, p_iK): its loading row
    with each column divided by the column's Euclidean norm, multiplied by the column weights, rescaled to sum to 1
-   (section "Column weights and reconstructed tie weight"); a reading of the fit, not a solver variable. Equivalently
+   (section "Column weights and reconstructed tie weight"); a post-fit measure, not a solver variable. Equivalently
    (column norms cancel; checked numerically 2026-12-06 against `fit/terms.weighted_membership`, difference 1e-16):
    $$p_{ic} = \frac{U^{(f)}_{ic}\,v_c}{\sum_{d=1}^{K} U^{(f)}_{id}\,v_d}, \qquad v_c = \Big(\sum_{r \ni f} \big\lVert U^{(g_r)} Z^{(r)}[c,:]^{\top} \big\rVert^2\Big)^{1/2}$$
    (g_r = r's other facet; Z^(r)[c, :] = row c of the core matrix, written with f as its row facet; columns below the
@@ -480,13 +480,23 @@ k" below means entities in proportion to their loadings on dimension k.*
    source a number rests on, by its full name: **data only** (matrices, author lists; no model); **real fits** (fits to
    the real data; they supply dimensions, loadings, memberships, β); **planted worlds** (artificial data generated from
    real fits, then refitted; they supply reference distributions and calibration rates). And say whether a finding is
-   about **the method** (follows from the model's form or the reading's construction, so it holds for other data) or
+   about **the method** (follows from the model's form or the measure's construction, so it holds for other data) or
    about **our data** (Psychology data set, approach, K, these fitted dimensions).
 20. **Author-facet approach; article×article approach** *(owner 2026-12-09, RL-532: "I agree with author-facet approach and
    article*article approach namings")* — the full names of approach 1 and approach 2. **Author-facet approach** (approach
    1): authors are a facet; social relations author×article, author×affiliation, article×journal. **Article×article
    approach** (approach 2): no author facet; authors enter only through article×article ties (term 17); social relations
    article×article, article×affiliation, article×journal. Records before RL-532 use the numbers.
+21. **Measure; measurement; interpretation** *(owner 2026-12-09, RL-533: "Measures are instruments like AP which have
+   their values. Measurements are procedures we do after fit in which we apply the measures"; replaces the assistant's
+   word "reading", which had been used in all three senses)* — a **measure** is an instrument with a stated formula and a
+   value (AP, β, the seesaw score, a membership share, an empirical p-value). A **measurement** is a procedure that
+   applies measures, after the fit or to the data (the seesaw measurement: compute the seesaw score per cell in the real
+   fits and compare it with the same cell in no-link worlds). An **interpretation** is what we conclude from measured
+   values (e.g. "a community link may have been absorbed into mixed memberships"). The research level's "measurement"
+   part (SESSION_PROTOCOL §L item 7) covers both the measurement of the data (e.g. building article×article ties with the
+   tie-weight formula) and post-fit measurements. Older records use "reading" for any of the three; file and job names
+   (`readings.json`, re-readings job) keep the old word.
 
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 
@@ -525,7 +535,7 @@ organisation column 3, author community 1 has one partner community.
   memberships (column weights) sum over relations without w_r; no entity is weighted.
 - Other conventions: core cells at the positivity floor (≤ 1e-7) count as 0; rows with no data (missing affiliation or
   journal) are left out of the row sums; the effective number of partners averages communities by their tie weight.
-- Trade-off: reading with w_r would show what the loss emphasised; reading without shows each relation on its own terms
+- Trade-off: measuring with w_r would show what the loss emphasised; measuring without shows each relation on its own terms
   (the decided choice for presence).
 
 **The table of parts is not the core matrix** (asked 2026-11-17). Z_kl is the strength of the tie between community k of
@@ -541,7 +551,7 @@ They depend on the numbering of communities across facets (E2), except the effec
 ### E2. Why are communities renumbered after the fit, and how? (numbering freedom, alignment)
 
 *Asked 2026-11-17.* **Cause:** (1) the model leaves each facet's numbering free (entry "Numbering freedom"); (2) our
-readings and R-A treat the same number as one community in every facet (presence by domain, mono-domain rule,
+post-fit measures and R-A treat the same number as one community in every facet (presence by domain, mono-domain rule,
 detachment, Track A/B matching of stacked facets); (3) the fit's numbering comes only from the start, and on the social
 side it is not kept: the social core matrices start random, so from the first step author community 4 is tied to a mix
 of article communities, and an author column can end closest to another article column (KL author×article: 44% of the
@@ -557,7 +567,7 @@ changes no reconstructed value, and community 1 = physics authors + physics orga
 author×affiliation, share on matching numbers 0.23 as fitted → 0.96 aligned, ≈ 1.04 partner communities.
 
 **Is the aligned numbering "the correct" one?** Not in the model's own terms: every numbering gives the same loss, so the
-fit has no correct or wrong numbering, and nothing in the fit is corrected. The error was in our *reading* of the fitted
+fit has no correct or wrong numbering, and nothing in the fit is corrected. The error was in our *interpretation* of the fitted
 numbering as if one number were one group across facets (R-A). Alignment chooses, for each facet, the numbering under
 which community k is the community most strongly tied (by reconstructed tie weight) to community k of the facet it is
 matched to, ending at the articles. Where the structure is one-to-one (KL) this yields a numbering under which one number
@@ -610,7 +620,7 @@ differences are always reported in full.
 ### E4. What does presence mean at the level of an entity, a fit, a set of seeds, and the model?
 
 *Asked 2026-11-17.* **Entity:** has no presence of its own; it contributes through its loadings (times how strongly its
-community is tied, through the core, to the other facet). Its own reading is the weighted membership (shares sum to 1),
+community is tied, through the core, to the other facet). Its own measure is the weighted membership (shares sum to 1),
 which can disagree with presence: membership gives every entity a full split however little weight it carries.
 **Community in one fit** (one hold-out group, one seed): p_k(r) = how much of relation r the model builds through k
 relative to an average community (1 = 1/K of T_r; 0.1 = a tenth). Example: K = 20, p = 0.056 → 0.28% of child×article's
@@ -627,7 +637,7 @@ across facets (E2).
 reading substituting the midpoint line"); see `plans/ticket107_start_test.md` §4. Kept for the record.]*
 
 *Asked 2026-11-17 (three times; restructured to start from the problem).*
-**The problem.** The owner's reading R-A says one community is one group across facets: community 4's articles, authors,
+**The problem.** The owner's interpretation R-A says one community is one group across facets: community 4's articles, authors,
 organisations and journals belong together. That can hold only if, in each relation, a community's reconstructed tie
 weight goes mostly to **one** community of the other facet (one partner). Pass 1 shows it does under KL (≈ 1–1.8 partner
 communities) but not under squared error (3–5 at K*, rising with K).
@@ -673,11 +683,11 @@ larger K: tests whether a fixed K leaves no spare communities to separate the do
 **What presence can and cannot show.** A community is present in both domains when its reconstructed tie weight lies in
 both (E4). If each article's social ties are rebuilt through the article's own communities, whichever people it
 received, a community is present in both domains whether or not people and ideas are linked, so an unchanged presence
-reading does not show that heterogeneity is manufactured. What the link should change is *which* people's articles are
-grouped with which ideas: the readings of E7.
-**Limit.** Presence readings answer whether a community spans both domains, not why.
+measure does not show that heterogeneity is manufactured. What the link should change is *which* people's articles are
+grouped with which ideas: the measurements of E7.
+**Limit.** Presence measures answer whether a community spans both domains, not why.
 
-### E7. How is check W4 read? (swap response, flatness, units, and the follow-up readings)
+### E7. How is check W4 read? (swap response, flatness, units, and the follow-up measurements)
 
 *Written 2026-11-27 (owner: "go ahead and write the W4 documentation"; concepts only — results: design doc 2026-11-27,
 RUN_LOG RL-413, RL-415–RL-423).*
@@ -749,12 +759,12 @@ articles): low for mixed ones would mean the mixtures are noise; high means they
 {a3, a4}, {a5, a6} — main origins 1, 0.5, 1; nesting (2/6)·1 + (2/6)·0.5 + (2/6)·1 = 0.83; one mixed community holding
 1/3 of the mass.
 
-### E9. How do modularity, the planted-partition model and our coherence readings relate?
+### E9. How do modularity, the planted-partition model and our coherence measures relate?
 
 *Written 2026-12-03 (owner: "Please elaborate more details on point 3 It is another model's objective. Also please
 elaborate on your claim about the coherence reading and excess"); **corrected 2026-12-04** (owner: "you can correct
 glossary e9"): the likelihood equivalence holds for hard partitions only; our loss is Poisson-like (weighted ties); the
-coherence readings are self-pair-excluded variants; tie alignment is related to, not identical with, bipartite
+coherence measures are self-pair-excluded variants; tie alignment is related to, not identical with, bipartite
 modularity; fitted cores are diagonal in practice, which narrows the model difference. Concepts only, no results.
 Sources (years and claims checked at abstract level; Barber's null form k_i d_j / m from secondary sources): Newman 2016, Phys. Rev. E 94, 052315; Barber 2007, Phys. Rev. E 76,
 066102; Fortunato & Barthélemy 2007, PNAS 104, 36–41; Good, de Montjoye & Clauset 2010, Phys. Rev. E 81, 046106.*
@@ -874,7 +884,7 @@ proportion to how much each end has, with no communities (the degree null of E9)
 $$\hat x^{0}_{ij} = \frac{s_i\, s_j}{S}$$
 
 Used (a) by the placed rule, as an expected cell value; (b) as the held-out reference score in every "gain over the
-degree-only reference" (λ rule C, the weight curve, D1, stage-2 readings). The code ranks cells by $s_i s_j$; dividing
+degree-only reference" (λ rule C, the weight curve, D1, stage-2 measurements). The code ranks cells by $s_i s_j$; dividing
 by $S$ (the same for every cell of the relation) does not change the ranking.
 
 **Worked example.** Article *a* has three visible child ties with values 1, 1, 2 ($n_a = 3$, $s_a = 4$); child hyperedge
@@ -924,7 +934,7 @@ $$\mathrm{JSD}(p,q) = H(m) - \tfrac12\big(H(p)+H(q)\big) = \tfrac12\,\mathrm{KL}
 
 It is 0 for identical vectors and at most 1 bit (= ln 2 ≈ 0.693 nats) for vectors with no community in common. It extends
 to any number of vectors, $\mathrm{JSD}(p^{(1)},\dots,p^{(S)}) = H(\bar p) - \tfrac1S\sum_s H(p^{(s)})$ (Lin 1991), which is
-why it is the term that adds up exactly in an entropy split such as the two-component reading of stability across seeds.
+why it is the term that adds up exactly in an entropy split such as the two-component measurement of stability across seeds.
 
 **Distance.** $d_{\mathrm{JS}}(p,q) = \sqrt{\mathrm{JSD}(p,q)}$. Unlike the divergence, it satisfies the triangle
 inequality, so it is a true metric (Endres & Schindelin 2003, *IEEE Trans. Inf. Theory* 49:1858). Range 0 to 1 when
@@ -964,8 +974,8 @@ $$U^{(a)}\,Z\,U^{(b)\top} \;=\; \big(U^{(a)}Z\big)\,I\,U^{(b)\top} \;=\; U^{(a)}
 
 and U^(a)Z, U^(b)Zᵀ are non-negative factor matrices. Every reconstructed tie weight, the loss and every held-out
 prediction of that relation are unchanged: community links (off-diagonal cells of Z) can always be rewritten as mixed
-memberships of either facet. Worked example, K = 2: articles a1 (pure community 1) and a2 (pure 2), journal J. Reading A:
-J pure in 1, community link Z_12 = 0.5 → reconstructed J–a1 : J–a2 = 1 : 0.5. Reading B: J mixed (2/3, 1/3), Z diagonal →
+memberships of either facet. Worked example, K = 2: articles a1 (pure community 1) and a2 (pure 2), journal J. Interpretation A:
+J pure in 1, community link Z_12 = 0.5 → reconstructed J–a1 : J–a2 = 1 : 0.5. Interpretation B: J mixed (2/3, 1/3), Z diagonal →
 the same 1 : 0.5. The data of this relation hold only that ratio.
 *[Correction 2026-12-07 (RL-519): "never" holds for relations between two different facets. In a relation of a facet
 with itself (article×article) both ends of a tie use the same loading rows, so a mixing M of the loadings enters at both
@@ -977,7 +987,7 @@ below this limit.]*
 
 **Across relations: sometimes.** A facet's factor matrix is shared by all its relations. Moving a community link of
 relation r into facet f's memberships changes f's rows for every relation of f; the other relations' cores would need
-compensating cells that would have to be negative, so the rewrite is no longer free. What can separate the two readings:
+compensating cells that would have to be negative, so the rewrite is no longer free. What can separate the two interpretations:
 (i) across relations — a community link shows cross-community ties in one relation only, mixed memberships in every
 relation of the entity; (ii) across entities — a community link spreads cross-community ties over all members in
 proportion to their ties, mixed memberships concentrate them on particular entities; (iii) pure entities — if a
@@ -993,9 +1003,9 @@ show between-community structure only as community links; soft memberships with 
 identifiability, not architecture, decides which is reported. Peixoto (2015, PRX 5:011033) compares overlapping and
 non-overlapping block models by description length.
 
-**Readings that use (i)–(iii).** Seesaw reading (terminology term 10): uses (i), for facets in several relations.
-Admissible-link range and homogeneity reading (term 12): use (ii) and (iii), for single-relation facets, where (i) is
-unavailable; they give a range and a parsimony indication, not a verdict, because within one relation the two readings
+**Measurements that use (i)–(iii).** Seesaw measurement (terminology term 10): uses (i), for facets in several relations.
+Admissible-link range and homogeneity measurement (term 12): use (ii) and (iii), for single-relation facets, where (i) is
+unavailable; they give a range and a parsimony indication, not a verdict, because within one relation the two interpretations
 are the same fit.
 
 ### E14. Why does a community link absorbed into shared memberships leave a seesaw, and what is the no-link yardstick?
@@ -1147,7 +1157,7 @@ tie weight on the pair, both attributed with the same membership shares; squared
 total, so the toy keeps the share form); seesaw score = min(1 − β_child×article, β_parent×child − 1);
 losses = summed squared error over the relation's cells.* At η_child = 0.168 a k-child's reconstructed tie weight is
 0.163 to each l-parent (data 0) and 0.169 to each l-article (data 0.2). Parent×child's data have a between-community
-share (0.084) because the reading attributes every tie through the membership shares of its two entities: a k-child
+share (0.084) because the measure attributes every tie through the membership shares of its two entities: a k-child
 with share 0.17 in l tying to a k-parent counts 0.17 of that tie toward {k, l}. Data and reconstruction are attributed
 the same way, so β compares where the reconstruction puts tie weight with where the data have it.
 
@@ -1205,7 +1215,7 @@ sits in the other off-diagonal cell. Worked through cell by cell in
 ties in r′ wherever the entity's ties there stay within one dimension (the seesaw, term 10; E14).
 
 **Why triangulation through other facets does not, in general, bring the single-relation problem back.** The evidence in
-r′ is not a reading of individual partners' loadings: an added loading on l predicts ties to all of dimension l, so giving
+r′ is not a measure of individual partners' loadings: an added loading on l predicts ties to all of dimension l, so giving
 the entity's own partners in r′ a loading on l does not remove its over-prediction to the other entities of l, and it
 makes those partners over-predict in their own relations. Nothing cancels (non-negativity), so the cost accumulates along
 the chain instead of being passed on. The evidence rests on dimension l being anchored by entities whose ties stay within
@@ -1222,7 +1232,7 @@ l (E13 (iii)).
 2. *Few ties.* What the mixed description costs in r′ grows with the entity's ties in r′. An entity with ties in one
    relation only behaves like an entity of a single-relation facet, whatever its facet.
 3. *The search.* Identifiable in principle is not found in practice: when the fit keeps cores diagonal, the evidence shows
-   only as misfit (seesaw reading), not as a community link in the core.
+   only as misfit (seesaw measurement), not as a community link in the core.
 
 **Relations of a facet with itself (article×article).** Both ends use the same loading rows, so the imitating mixing M
 must satisfy M D Mᵀ = Z (E13 correction): Z = [[1, 0.3], [0.3, 1]] is imitated by A-articles (0.988, 0.152) and
@@ -1232,7 +1242,7 @@ ties of 1.09 instead of 1. Undoing this mixing in the articles' other relations 
 
 **Within a single-relation facet**, the rewrite U^(b)Zᵀ applies one matrix to every entity of the facet: a community link
 is the same fit as one common re-mixing of all its entities (E13). Mixing concentrated on particular entities (bridges)
-is not; that contrast is what the homogeneity reading (term 12) uses. A mixed entity of such a facet has tie cells in
+is not; that contrast is what the homogeneity measurement (term 12) uses. A mixed entity of such a facet has tie cells in
 both dimensions by construction (its loadings follow its own ties), so that per-entity fact separates nothing.
 
 ## Measures on membership distributions — preferred uses
@@ -1245,7 +1255,7 @@ weighted memberships, rows summing to 1).
 
 | Measure | What it says | Preferred use | Caution |
 |---|---|---|---|
-| main community (largest membership) | one label per entity | listing members; a yes/no partition where one is unavoidable (secondary reading of within/between ties) | discards mixing: 0.51/0.49 and 0.49/0.51 get different labels, 0.95 and 0.51 the same |
+| main community (largest membership) | one label per entity | listing members; a yes/no partition where one is unavoidable (secondary measure of within/between ties) | discards mixing: 0.51/0.49 and 0.49/0.51 get different labels, 0.95 and 0.51 the same |
 | co-membership Σ_k p_k q_k | chance that both fall in the same community if each draws one from its own distribution | **ties**: soft within-community share of a tie (closure checks, swap measure B); pairs of articles | depends on concentration (two identical even spreads give 1/K): compare with chance |
 | overlap Σ_k min(p_k, q_k) | share of membership the two have in common, 0–1 (= weighted Jaccard numerator; weighted Jaccard = Σ min ÷ Σ max) | **similarity of two entities' profiles** (e.g. swap overlap of an article's social and semantic sides) | treats all communities alike |
 | Jensen–Shannon distance | bounded, symmetric difference of two distributions | agreement of the same entity across seeds or fits (Track A) | natural-log floor ≈ 0.17 between unrelated distributions in the toy convention |
@@ -1253,4 +1263,4 @@ weighted memberships, rows summing to 1).
 | Spearman rank over K | order of communities | **not recommended** over all K (ranks of many near-zero entries are noise); top-m Jaccard (overlap of the m largest communities) instead when order matters | — |
 
 Choose by the question: a tie or pair → co-membership; two profiles → overlap or Jensen–Shannon; one label → main
-community, reported beside a soft reading.
+community, reported beside a soft measure.

@@ -54,7 +54,7 @@ At K 6 the same arms are in `stage3_K6`, plus J1 (100 fits). The J2 reference is
 ## 1. Common conventions (C1–C10)
 
 **C1 — Unit and noise.**
-- Every reading is first averaged over the converged seeds of one hold-out group g = 1, …, G, with G = 10.
+- Every measure is first averaged over the converged seeds of one hold-out group g = 1, …, G, with G = 10.
 - Differences between arms are formed within the group, so they are paired by hold-out draw.
 - The noise of a mean difference is its standard error (SE) over the 10 groups, with 9 degrees of freedom.
 - The seed SD is reported beside it as a second yardstick.
@@ -129,7 +129,7 @@ $$D = \frac{\bar W - \bar C}{\bar W}$$
 - **Arm comparison:** $\bar\Delta$ = extra flagged communities per fit, the arm minus the reference, mean over groups.
   It is tested one-sided by a within-group permutation test (9,999 shuffles), and the arm "has more" only if
   $p < 0.05$ **and** $\bar\Delta \ge 0.2$ (RL-397/399).
-- **Mass reading** reported: the share of article membership in flagged communities, the arm minus the reference.
+- **Mass measure** reported: the share of article membership in flagged communities, the arm minus the reference.
 
 **C8 — Effect sizes.** Every difference is reported three ways:
 - as an absolute value;
@@ -147,7 +147,7 @@ The seed SD is reported beside it.
 
 **C10 — Stability gate.** Each arm's stability gate (Track A/B against chance, from the aggregation) is reported.
 - 3a: an approach that fails the gate is not ranked (L2.5 Part 4). Both approaches passed at K 4 in stage 2 (RL-464).
-- 3b–3d: an arm that fails is flagged, and its readings are kept.
+- 3b–3d: an arm that fails is flagged, and its measured values are kept.
 
 ## 2. 3a — approach 1 vs approach 2 (L2.5 Part 4)
 
@@ -199,7 +199,7 @@ Only counts and averages leave RDS (author data rule).
 
 **Text check — DEFERRED (owner 2026-12-04: "I would so far defer text check because I am not convinced how accurate
 and robust is the abstract-based check").** The proposal kept here for the record (reader-based checks dropped, RL-461):
-- The abstract-similarity level reading: Spearman correlation over article pairs between text similarity and
+- The abstract-similarity level measure: Spearman correlation over article pairs between text similarity and
   co-membership $\sum_k p_{ik}p_{jk}$, per group, approach 2 − approach 1, with SE over groups.
 - Primary: whole abstracts, plain. Reported: the focal-text and masked variants.
 - It reuses the stage-2 abstract features (RL-465/466).
@@ -209,10 +209,10 @@ and robust is the abstract-based check").** The proposal kept here for the recor
   difference in pull);
 - idea and people coherence (FINDINGS §33).
 
-**Table 2 — 3a reading (pre-registered, L2.5 Part 4; the ranking is always the owner's).** *M1*: class of the
+**Table 2 — 3a interpretation (pre-registered, L2.5 Part 4; the ranking is always the owner's).** *M1*: class of the
 semantic held-out comparison. *M2*: whether memberships changed between the approaches (C6).
 
-| M1 | M2 | Reading |
+| M1 | M2 | Interpretation |
 |---|---|---|
 | equivalent | not changed | representation does not matter; choose by research aim (author memberships vs parsimony) |
 | equivalent | changed | report both; text check and M3 inform the owner's choice of which leads |
@@ -236,11 +236,11 @@ $$c_r = 1 - \frac{L_r(\mathrm{fit})}{L_r(\mathrm{ref})}$$
 - "fit" is the fitted model; "ref" is the degree-only reference (tie weights).
 - $c_r$ is computed in-sample on the training cells.
 
-**Table 3 — A1 criteria.** Every criterion's own verdict is reported, and each failing criterion is flagged (owner 2026-12-04). All criteria must hold (B5 deferred: until a text check exists, the result is "B1–B4 met, text check pending") for "A1 meets the criteria" (C9). *Reading*: the quantity compared.
+**Table 3 — A1 criteria.** Every criterion's own verdict is reported, and each failing criterion is flagged (owner 2026-12-04). All criteria must hold (B5 deferred: until a text check exists, the result is "B1–B4 met, text check pending") for "A1 meets the criteria" (C9). *Measure*: the quantity compared.
 *Condition*: the condition on A1 − A0, read paired by group (C3). The margin is 10 % of A0's value of the same
-reading (O2, O3).
+measure (O2, O3).
 
-| # | Pre-registered wording | Reading | Condition |
+| # | Pre-registered wording | Measure | Condition |
 |---|---|---|---|
 | B1 | A1 raises child×parent's captured share beyond seed variation | $c_{\mathrm{cp}}$ | read both ways (O3, DECIDED): (a) 95 % interval > 0 and mean difference ≥ 10 % of A0's $c_{\mathrm{cp}}$; (b) 95 % interval > 0. If they disagree (a reliable rise below 10 %), B1 is flagged to the owner |
 | B2 | child×article's captured share stays within seed variation | $c_{\mathrm{ca}}$ | one-sided test at 5 %: $\bar\Delta - 1.833\,\mathrm{SE} > -$10 % of A0's $c_{\mathrm{ca}}$ (non-inferiority, O2) |
@@ -249,7 +249,7 @@ reading (O2, O3).
 | B5 | the text check favours A1 | DEFERRED with the text check (owner 2026-12-04) | — |
 
 **Context for B3.** In the 100 stage-2 J2 fits at K 4, all four communities have presence ≥ 0.5 in both domains in
-every fit (share 1.000). So B3 can only register a loss. The continuous reading, the mean over communities of
+every fit (share 1.000). So B3 can only register a loss. The continuous measure, the mean over communities of
 min(semantic presence, social presence), is reported beside it: 0.909 (seed SD 0.010) in approach 1 and 0.825 (0.019)
 in approach 2.
 
@@ -308,21 +308,21 @@ than N. M2 qualifies every row: if the memberships did not change, the matrix ha
 - Under W1, the semantic side holds 83 % (approach 1) / 90 % (approach 2) of the KL pull; the arm sets 0.65.
 - 3d also separates the weighting effect from the journal effect: at 0.65, binary journals formed journal-shaped
   communities in stage 1.
-- W1 stays the main weighting (RL-368). Every reading is reported, never acted on automatically. The flags below go to
+- W1 stays the main weighting (RL-368). Every measured value is reported, never acted on automatically. The flags below go to
   the owner.
 
-**Table 5 — 3d contrasts.** *Contrast*: arm vs reference (same approach unless stated). *Readings*: as in C2–C7; idea
+**Table 5 — 3d contrasts.** *Contrast*: arm vs reference (same approach unless stated). *Measures*: as in C2–C7; idea
 and people coherence as FINDINGS §33 (idea correlation and idea excess; co-author-tie, organisation and journal
 excess). *Flags*: what is put to the owner.
 
-| # | Contrast | Readings | Flags |
+| # | Contrast | Measures | Flags |
 |---|---|---|---|
 | D-a | J2_s065 vs J2 (0.65 vs W1, binary journals) | M1 class (δ = 10 % of W1's gain); C6; journal-shaped Δ̄ (C7); affiliation held-out gain; idea and people coherence | misleads; memberships changed; more journal-shaped |
 | D-b | J1_s065 vs J1 (0.65 vs W1, no journals) | as D-a without journal-shaped | misleads; memberships changed |
 | D-c | J2_s065 vs J1_s065 (journal effect at 0.65) | D1-M1 class, D1-M4 "more", D1-M2 "changed" → journal problem (D1 rule step 2); set beside the same contrast at W1 (D1 re-check) | journal problem at 0.65 but not at W1 |
 | D-d | approach 2 vs approach 1 at J2_s065, and at J1_s065 | 3a's M1 and M2 (matched semantic share) | an M1 class or M2 verdict that differs from 3a's |
 
-RL-403's "one-SE K band" reading does not apply at a single K.
+RL-403's "one-SE K band" rule does not apply at a single K.
 
 ## 6. K 6
 
@@ -339,11 +339,11 @@ It is reported beside K 4 to show whether the K-4 verdicts hold at the reserve r
     which the team-shaped test copies with co-author groups in place of journals;
   - the cross-approach pairing of `fit/stage2_approach_preview.py`;
   - presence, the mono flags and $c_r$ from `fit/measures.py` and the D1-M3 code;
-  - the level reading of `textcheck/abstract_similarity.py`.
+  - the level measure of `textcheck/abstract_similarity.py`.
 - **Tests:** unit tests on toy inputs before the real run.
 - **Outputs:** `fit/results/stage3/stage3_analysis_K4.{json,log}` and `…_K6`, plus numbered tables in Markdown.
-- **Cost:** no fits. The analysis is about 1–2 CPU-hours per K (D1 analysis about 30 min at 16 workers; abstract
-  reading about 20 min).
+- **Cost:** no fits. The analysis is about 1–2 CPU-hours per K (D1 analysis about 30 min at 16 workers; abstract-
+  similarity measurement about 20 min).
 - **When:** after the stage-3 post-processing. 3d also needs the D1 re-check fits.
 - **Written 2026-12-04 (RL-495):** `fit/stage3_analysis.py`, tests `fit/tests/test_stage3_analysis.py`, job
   `fit/slurm/stage3_analysis.sh K`. The choices the code makes beyond this text are listed in the design doc
@@ -359,9 +359,9 @@ decision). *Why*: the reason.
 | # | Question | Options | Recommended | Why |
 |---|---|---|---|---|
 | O1 | δ for 3a, which has no reference arm | (a) 10 % of the mean of both approaches' semantic gains; (b) 10 % of approach 1's gain (as the stage-2 preview used); (c) 10 % of the smaller gain | (a) | symmetric: neither approach is the reference |
-| O2 | "stays within seed variation" (A1 criteria B2–B4) | (a) non-inferiority: A1 not worse than 10 % of A0; (b) equivalence, two-sided (the literal reading) | (a) | the criteria guard against A1 *costing* something; (b) would also reject an A1 that improves held-out prediction or child×article |
+| O2 | "stays within seed variation" (A1 criteria B2–B4) | (a) non-inferiority: A1 not worse than 10 % of A0; (b) equivalence, two-sided (the literal interpretation) | (a) | the criteria guard against A1 *costing* something; (b) would also reject an A1 that improves held-out prediction or child×article |
 | O3 | "raises beyond seed variation" (B1) | (a) interval > 0 and ≥ 10 % of A0's $c_{\mathrm{cp}}$; (b) interval > 0 only | (a) | the same minimum-size convention as every other class (C5) |
-| O4 | which reading decides B3, and its minimum | (a) count of communities present (≥ 0.5) in both domains, "fewer than A0" by the C7 count rule (0.2 per fit), continuous reading beside; (b) the same count with 10 % of A0's share (= 0.4 communities per fit at K 4); (c) mean weaker-domain presence | (a) (revised 2026-12-04) | the wording holds; a count of communities is tested like the other counts (C7); (b) would let 4 in 10 fits lose a two-domain community before B3 fails |
+| O4 | which measure decides B3, and its minimum | (a) count of communities present (≥ 0.5) in both domains, "fewer than A0" by the C7 count rule (0.2 per fit), continuous measure beside; (b) the same count with 10 % of A0's share (= 0.4 communities per fit at K 4); (c) mean weaker-domain presence | (a) (revised 2026-12-04) | the wording holds; a count of communities is tested like the other counts (C7); (b) would let 4 in 10 fits lose a two-domain community before B3 fails |
 | O5 | text check in 3a and B5 | — | **DEFERRED (owner 2026-12-04)** | owner not convinced of the accuracy and robustness of the abstract-based check |
 | O6 | minimum for "W has more team-shaped communities" (3c) | (a) Δ̄ ≥ 0.2 per fit, as D1-M4; (b) no minimum | (a) | the same detection-based minimum as the journal-shaped test (RL-399) |
 | O7 | multiplicity across 3a–3d | (a) none (each comparison is its own decision); (b) Holm across the M1 comparisons | (a) | different questions with separate actions; within a comparison, criteria are combined as all-must-hold |
@@ -372,7 +372,7 @@ decision). *Why*: the reason.
 - O1 DECIDED: (a), 10 % of the mean of both approaches' gains ("I approve the proposal").
 - O2 DECIDED (owner: "O2 I approve"): non-inferiority decides B2 and B4 (one-sided test at 5 %, margin 10 % of A0's
   value); the equivalence verdict is reported beside each, and a gain beyond δ is shown (B3 follows O4).
-- O3 DECIDED: both readings of B1 reported (owner: "Isn't it more simple to have 2 arms one for a and one for b unless one
+- O3 DECIDED: both measures of B1 reported (owner: "Isn't it more simple to have 2 arms one for a and one for b unless one
   option is evidently more justified?"; neither is: (a) follows the convention of every other class, (b) the literal
   "beyond seed variation"). Disagreement (a reliable rise below 10 %) is flagged to the owner.
 - O4 DECIDED: the revised proposal (count of two-domain communities, C7 rule) ("I approve your revised proposal"), and
