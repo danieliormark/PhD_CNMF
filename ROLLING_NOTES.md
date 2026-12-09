@@ -24,7 +24,7 @@
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
 * **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
-* **Seesaw readings (RL-526 → corrected RL-527 → RL-528):** **per-cell reading DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of co-authorship; {1,2} co-authorship 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits.
+* **Seesaw readings (RL-526 → corrected RL-527 → RL-528):** **per-cell reading DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of shared-author tie weight; {1,2} shared-author tie weight 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits. Terms (RL-529): Psychology data set, person, shared-author tie, block author (GLOSSARY 15–19); always state provenance (A data / B real fits / C planted worlds) and method vs data.
 * **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 FINISHED 21:28 (both steps written; RL-526)** — next: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP readings stand. s_cal explained (RL-525).
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
@@ -32,133 +32,74 @@
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-09, reply to "1. I agree with Reading each cell against its own no-link distribution would. But be careful with the interpretation ... 2. you can make the analysis you rproposed ... But please explain what is its purpose: what it can show"; RL-528)
+## Latest output (2026-12-09, reply to "0. we should again make a language clean up ... which results are based on whcih data and how they can be generalized: for the method we use or for the data we use"; RL-529)
 
-## 1. What "reading each cell against its own no-link distribution" means
+## 0. Language clean-up
 
-#### Mathematically
+I've added these terms to GLOSSARY (terms 15–19) and will use them from now on.
 
-For a cell c (an ordered relation pair r → r′ with a dimension pair {k, l}):
-- the real statistic is T_c, the median over the 50 real fits of the cell's seesaw score;
-- the reference is the same cell's score in each of the W = 50 no-link worlds, s_c^(w).
+- **Psychology data set** (replaces "trial articles"). These are the articles of our first M1 trial: corpus articles whose OpenAlex primary-topic field is Psychology, after the exclusions decided on 2026-10-26. The build has 2,136 of them. A person's **article count** is the number of these articles that carry a byline of that person.
+- **Person.** An author identity built from OpenAlex author IDs and ORCIDs under our identity rules (AUTHOR_IDENTITY R1–R6). Bylines whose OpenAlex ID failed those rules are left out. The data set has 10,052 persons.
+- **Shared-author tie** (replaces "co-authorship tie"). This is a tie, a non-zero cell, of approach 2's article × article matrix. Articles A and B are tied when at least one person appears on both.
+  - It records **the same person on two articles**, not two people working together, so "co-authorship" was a misleading name.
+  - The cell's value, the tie weight, sums 1/(n − 1) over the shared persons, where n is a person's article count. It is then divided by the number of distinct persons on the two articles, and finally scaled by both articles' row norms (the decided weighting).
+  - 1,107 article pairs have such a tie.
+- **A person's block.** All pairs among one person's articles: a person with n articles ties n(n − 1)/2 pairs. **Block authors** are persons with an article count of 3 or more; with 2 articles the "block" is a single pair.
+  - My earlier phrase "blocks touch 3/4 of the tie cells" means: of the 1,107 tied article pairs, 840 share at least one block author.
 
-$$p_c = \frac{1 + \#\{w : s_c^{(w)} \ge T_c\}}{1 + W}$$
+### 1. Which result rests on which data
 
-The worlds sit in the denominator ("1 +") alongside the real data, so the smallest possible value is 1/51 ≈ 0.02.
+There are three sources, and they must not be mixed up.
 
-**What p_c estimates.** It estimates the probability that data generated by the fitted K-4 model without community links, and then refitted, give a score at least this high in this cell. Each world is generated the same way:
-- it uses one real fit's loadings and diagonal core matrices;
-- ties are drawn as Poisson counts, scaled to the real tie count.
+- **(A) Data only:** the article × article matrix and the persons on each article, with no model involved.
+- **(B) Real fits:** the 50 fits of approach 2 at K 4 to the Psychology data set (10 hold-out groups × 5 seeds). They supply the four dimensions, each article's memberships, and the rebuild ratios β.
+- **(C) Planted worlds:** artificial data generated from the real fits (with or without a planted link), then refitted. They supply the reference distributions (what scores look like without a link, or with one) and the detection rates. Planted worlds exist only for approach 2.
 
-So the hypothesis being tested is "the fitted K-4 description with no links is the whole truth". It is not "there is no link between k and l". It is a model check, like a parametric bootstrap: the fitted model generates the reference.
+Where each recent result comes from:
+- **How many persons have several articles, and how much shared-author tie weight their blocks carry:** (A) only.
+- **How much of the tie weight between dimensions 1 and 2 comes from block authors, and how few persons carry it:** (A) + (B). The fits are needed only to split each tie over dimension pairs, using the two articles' memberships. No planted worlds are involved.
+- **The model rebuilds shared-author ties only as amounts between dimensions:** (A) + (B).
+- **The {1, 2} excess** (the fit gives the pair less shared-author tie weight than the data have): measured in (B), judged against (C). The per-cell p of 0.02 and the family-wise p of 0.16 compare the real fits with the no-link worlds.
+- **Last time's correction** (the pooled line is not 5 % per cell; planted pairs vs other pairs; the top-pair chance level): (C) only. These describe how our reading behaves.
 
-**Worked example: the same score means different things in different cells.** A score of 0.033 lies just above the pooled line.
-- In article × article → article × affiliation, {1, 2}: 18 % of no-link worlds reach 0.033, so p ≈ 0.18.
-- In child × article → article × article, {2, 3}: 78 % of no-link worlds reach it (that cell's no-link median is 0.047), so p ≈ 0.78, an ordinary value.
+### 2. What we got, substantively
 
-The pooled line treated both as equally unusual.
+1. **Most shared authorship in the Psychology data set is thin.**
+   - 92 % of persons have one article and create no ties at all.
+   - Persons with exactly two articles produce about two thirds of the shared-author tie weight, one tie each.
+   - A small group of 158 persons (1.6 %) with three or more articles produces the remaining third. Because each of them ties all their articles to one another, they create tight clusters of tied articles.
+2. **The extra shared authorship between dimensions 1 and 2 comes from a few such persons.**
+   - The model's dimensions 1 and 2 have more shared authorship between them than four overlapping dimensions generate. That finding stays exploratory, since it is not significant after correcting for the 84 cells read.
+   - The shared authorship between these two dimensions rests on block authors more than shared authorship in general does: 58 % against 36 %.
+   - It is carried by roughly half as many persons as dimension pairs of the same size: about 14 persons produce half of it, against 27–29 for those pairs.
+   - In plain terms: the overlap between dimensions 1 and 2 in *who publishes there* is not spread across the two groups of authors. It is mostly a handful of prolific people who publish repeatedly in both.
+3. **What that means for our two explanations.**
+   - The footprint fits "a few persons bridge dimensions 1 and 2" (an entity-level relation) better than "dimensions 1 and 2 overlap as wholes" (a dimension-level relation, which the model would express as a community link).
+   - It does not prove the cause: without refitting, we can't check that these persons create the excess.
+   - Substantively, the two may not even be rivals: a relation between two research directions *can* consist of a few people working in both. The analysis tells us which description fits these data, not that a link is impossible.
+4. **How the model sees it.**
+   - The model does not reproduce *which* article pairs share an author. On the 1,107 tied pairs it puts back only 0.1–0.4 % of their tie weight. The rest it spreads thinly over all 2.28 million article pairs, following the loadings.
+   - So β compares amounts between dimensions, not individual ties.
+   - A person bridging two dimensions can show up in the model only by giving that person's articles loadings on both dimensions. Those loadings also act in the articles' other relations (affiliations, journals), and that is how a seesaw can arise.
 
-**Four technical points:**
-1. **It is one-sided and ignores the sign.** p_c only asks whether the score is high for this cell. A negative score can still get a small p, as the four child × article cells of RL-527 did. A seesaw needs both s > 0 and a small p.
-2. **The comparison is conservative.** The real statistic is a median over 50 fits, which removes most fit-to-fit noise. Each world score is a single fit, carrying data noise plus fit noise. The reference is therefore wider than the true null distribution of the median, so p_c tends to be too large rather than too small.
-3. **Resolution.** With 50 worlds, p_c moves in steps of 0.02 and cannot go below 0.02.
-4. **Many cells.** A single small p_c among 84 cells is expected by chance. Claims about the real data need the family-wise reference (RL-527).
+### 3. How far the results generalise
 
-#### Substantively
+**About the method.** These follow from how the model and the readings are built, so they hold for other data too; only the sizes change.
+- A per-cell p-value is a check of the fitted no-link model, not a test for a link (last time).
+- A line pooled over cells misleads whenever the reference worlds are built from the real fits: the worlds inherit each fit's pattern per dimension pair, so the false-alarm rate differs between cells.
+- For a sparse relation, a K-dimensional reconstruction rebuilds the amounts of tie weight between dimensions, not which pairs are tied. How small the tie-cell part is (0.1–0.4 % here) depends on the data's sparsity and on K.
+- Our planted worlds draw every tie independently, so they contain no person blocks. Any shared-author relation built from real bylines contains blocks once some persons have three or more articles. Every planted calibration of an article × article relation therefore assumes less clustering than real data have. How much less depends on the data.
+- Bonferroni and Holm corrections over many cells need thousands of reference worlds.
 
-*Table 1. What a per-cell result can and cannot say.*
+**About our data.** These hold for the Psychology data set, approach 2, K 4 and these fitted dimensions only.
+- The block numbers: 158 block authors and 36 % of tie weight in blocks. They depend on the corpus (a larger or multi-year data set has more multi-article persons, hence more blocks) and on our tie weighting.
+- The {1, 2} excess and its concentration on about 14 persons, which concern these four dimensions; at another K or in another discipline the dimensions differ.
+- The four child × article cells where the real fits differ from the no-link worlds.
+- The planted detection rates. They were calibrated on worlds built from our fits, so on other data they give an order of magnitude only and would need to be rerun.
 
-| Result in a cell | What it says | What it does not say |
-|---|---|---|
-| s > 0 and p small | In relations r and r′, the pair k–l is rebuilt the way the no-link K-4 model rarely produces: the model's description misses something about how k and l relate in these two relations. | That k and l are linked. A link is one explanation; structure outside the model (blocks of ties, more dimensions) and differences between how the worlds and the real data are generated are others. Nor does it rule out chance across 84 cells; that needs the family-wise reference. |
-| s > 0 and p not small | The score is within what the no-link model produces in this cell. | That there is no link. Weak links can hide; the planted calibration measures how often a link of a given strength is caught in a cell. |
-| s ≤ 0 and p small | The data differ from the model's worlds in this cell, but not as a seesaw. | Anything about a link. |
+**A possible thesis line, reworded:** "In the Psychology data set at K 4, dimensions 1 and 2 share more authors than four overlapping dimensions generate (exploratory; not significant after correcting for the 84 cells read). This shared authorship is concentrated on a few persons with several articles: half of it comes from 14 persons, against 27–29 for dimension pairs of the same size."
 
-Two further limits on the substantive reading:
-- **The result is conditional on the fitted dimensions.** The worlds are built from the same fits, with the same aligned numbering, so "k" and "l" are these fits' dimensions. At another K, the cells and their meaning change.
-- **The three pieces answer different questions.** The no-link reference tells what the model does without links (false alarms). The planted link worlds tell what it does with links (detection). Neither covers data the model cannot generate, which is why "link" and "structure outside the model" remain separate explanations.
-
-### 2. The author-block analysis
-
-#### Purpose: what it can and cannot show
-
-**Terms.**
-- An author's **block** is all the co-authorship ties among that author's trial articles. An author with n articles ties all of them to each other, giving n(n − 1)/2 article pairs.
-- **Block authors** are authors with 3 or more trial articles.
-
-Because the tie weight is a sum over shared authors, every co-authorship tie splits exactly into the parts its shared authors contribute:
-
-$$x_{AB} = \frac{\sum_{p \in S_A \cap S_B} 1/(n_p - 1)}{|S_A \cup S_B|} \cdot \frac{1}{(s_A s_B)^{1/4}}$$
-
-Here:
-- n_p is author p's number of trial articles;
-- S_A is article A's set of authors;
-- s_A is the Euclidean norm of article A's row of tie weights before this last scaling step (the decided weighting).
-
-All factors after the sum belong to the cell, so author p's part of the tie is x_AB × (1/(n_p − 1)) ÷ Σ_shared 1/(n_q − 1). The tie weight attributed to dimension pair {1, 2} is then split over authors the same way, with the fits' weighted memberships, as in the seesaw reading.
-
-**What it can show.** The two explanations of the {1, 2} excess leave different footprints:
-- **(a) A weak link** between dimensions 1 and 2 as wholes predicts co-authorship between them that is spread over many authors, about like co-authorship in general.
-- **(b2) Blocks** predict co-authorship between 1 and 2 that is carried by a few authors with several articles in both.
-
-The analysis measures which footprint the real 1–2 co-authorship has.
-
-**What it cannot show.**
-- **The cause.** Without refitting, we cannot check whether the excess would vanish if those blocks were absent.
-- **That concentration rules out a link.** A link between two research areas may well be carried by a few people. What concentration does show is that an entity-level description ("these authors bridge 1 and 2") fits better than a dimension-level one ("1 and 2 are related as wholes").
-- **That {1, 2} is real in the first place.** It stays exploratory (RL-527).
-
-#### Results
-
-Both checks pass. The saved co-authorship matrix is rebuilt exactly from the bylines (largest relative error 3 × 10⁻¹⁶). The pair shares and β values match the stored seesaw readings to 10⁻¹⁵ in all 50 fits. The script is `fit/author_blocks.py`; the results are in `fit/results/stage2/author_blocks.{json,log}` (counts and shares only).
-
-*Table 2. Authors and their blocks in the trial (data only, no fits).* Shares are of the total co-authorship tie weight.
-
-| Quantity | Value |
-|---|---|
-| Authors (kept bylines) | 10,052 |
-| with 1 / 2 / 3 / 4 / 5 / 6+ trial articles | 9,259 / 635 / 112 / 22 / 9 / 15 (largest: 17) |
-| Block authors (3+ articles) | 158 (1.6 % of authors) |
-| Co-authorship tie cells (article pairs) | 1,107, of which 840 (76 %) lie in at least one block |
-| Tie weight from block authors / from authors with exactly 2 articles | 36 % / 64 % |
-| Tie weight from the 15 authors with 6+ articles | 10 % |
-| Authors carrying half of all tie weight | 209 (effective number 440) |
-
-*Table 3. Co-authorship attributed to each dimension pair, split over authors.* Approach 2, K 4, 50 fits; median [5th–95th percentile over fits, the fit-noise yardstick].
-- Share: the pair's share of all co-authorship tie weight.
-- From block authors: the share of the pair's tie weight contributed by authors with 3+ articles.
-- Authors for half: the fewest authors whose contributions add up to half of the pair's tie weight.
-- Effective number of authors: 1 ÷ Σ (author's share)². For example, 4 authors with 25 % each give 4; one author with everything gives 1.
-- β: the pair rebuild ratio, reconstructed ÷ data tie weight over all cells.
-
-| Pair | Share | From block authors | Authors for half | Effective number of authors | β |
-|---|---|---|---|---|---|
-| {1, 2} | 4.3 % | **58 % [47–66]** | **14 [10–18]** | **32 [25–45]** | 0.81 |
-| {0, 3} | 4.3 % | 37 % [33–43] | 27 [22–36] | 71 [56–89] | 1.30 |
-| {1, 3} | 4.6 % | 38 % [31–45] | 29 [24–34] | 75 [62–89] | 1.00 |
-| {0, 1} | 3.1 % | 31 % [22–39] | 24 [18–29] | 62 [45–76] | 1.31 |
-| {2, 3} | 2.9 % | 39 % [27–51] | 15 [12–19] | 40 [28–51] | 0.88 |
-| {0, 2} | 1.9 % | 53 % [36–68] | 10 [7–13] | 26 [19–33] | 1.05 |
-| within 0 / 1 / 2 / 3 | 10 / 22 / 12 / 34 % | 30–36 % | 27 / 58 / 28 / 90 | 68 / 126 / 65 / 205 | 0.86 / 1.03 / 1.01 / 0.97 |
-
-#### What it shows
-
-1. **Blocks exist and carry a large part of co-authorship.** Only 158 authors have 3 or more trial articles, yet their blocks touch three quarters of the tie cells and carry 36 % of the tie weight.
-2. **Co-authorship between 1 and 2 leans on block authors more than co-authorship in general.** 58 % comes from block authors, against 36 % overall and 30–39 % within each dimension and in {0, 1}, {0, 3}, {1, 3} and {2, 3}; the fit-noise range for {1, 2}, 47–66 %, excludes all of these. Only {0, 2} is similar (53 %, range 36–68 %).
-3. **It is carried by about half as many authors as pairs of the same size.** {0, 3} and {1, 3} hold the same share of co-authorship (4.3–4.6 %). Yet half of {1, 2}'s tie weight comes from 14 authors, against 27–29 for those two pairs, and its effective number of authors is 32 against 71–75. The fit-noise ranges do not overlap: 25–45 against 56–89.
-4. **No firm link between concentration and under-rebuilding.** The concentrated pairs {1, 2} and {2, 3} are under-rebuilt (β 0.81 and 0.88), but {0, 2} is concentrated and not under-rebuilt (β 1.05). With six pairs, no relation can be established.
-5. **Side result: the model rebuilds co-authorship only as totals between dimensions.**
-   - On the 1,107 tie cells themselves, the reconstruction puts back 0.1–0.4 % of each pair's data tie weight. The rest is spread thinly over the 2.28 million article pairs, following the loadings.
-   - β therefore compares totals between dimensions, not individual ties, and a block cannot be rebuilt as a block. It can only act by shifting loadings, and that is exactly how it could produce a seesaw.
-   - A consequence for every article × article calibration: the planted worlds draw co-authorship ties cell by cell, so they contain no blocks. The real data have 36 % of their co-authorship tie weight in blocks, so the worlds are less clustered than the data.
-
-**Reading (descriptive; nothing decided).** The 1–2 co-authorship excess sits in co-authorship that a relatively small number of authors with several articles carry. That footprint fits explanation (b2), "a few authors or teams bridge dimensions 1 and 2", better than (a), "dimensions 1 and 2 are related as wholes". It does not establish the cause, and {1, 2} remains exploratory.
-
-A decisive test would need fits: refit without the largest blocks, or planted worlds with author blocks. Both sit near the RL-514 drop list. I'd only do it if {1, 2} is to carry more than one line in the thesis.
-
-**Suggested thesis line, if you want it updated:** "Dimensions 1 and 2 share more co-authorship than four overlapping dimensions generate (exploratory; not significant after correcting for the 84 cells read). This co-authorship is concentrated on few authors with several articles: half of it comes from 14 authors, against 27–29 for dimension pairs of the same size."
-
-Recorded as RL-528. Your agreement to read seesaw scores per cell is recorded as decided, with the interpretation above (a model check, not a link test). Nothing else was decided.
+This is recorded as RL-529 and pushed, with dated notes at RL-527/528 saying that "co-authorship" there means shared-author ties.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 

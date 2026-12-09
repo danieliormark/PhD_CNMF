@@ -458,6 +458,28 @@ k" below means entities in proportion to their loadings on dimension k.*
    community with its largest share. A **k-entity of facet f** (k-child, k-article, k-parent, k-journal, …) = an entity
    of facet f whose main community is k; say whether the main community is read from the truth (planted worlds, toys)
    or from the fit. Mixed membership (term 5) = more than one sizeable share.
+15. **Psychology data set** *(2026-12-09, owner's language clean-up, RL-529; replaces "trial articles")* — the articles
+   of the first M1 trial: corpus articles whose OpenAlex primary-topic field is Psychology, after the exclusions decided
+   2026-10-26 (design doc addendum, RL-193–199); 2,136 articles in the build `psych_trial_v3`. An author's **article count**
+   = the number of these articles with a kept byline of that person.
+16. **Person** — an author identity built from OpenAlex author IDs and ORCIDs under the identity rules R1–R6
+   (`fullscale_pipeline/AUTHOR_IDENTITY.md`); bylines whose OpenAlex ID failed the rules are dropped from the author facet
+   and from article×article ("kept bylines" = the others). 10,052 persons in the Psychology data set.
+17. **Shared-author tie** *(RL-529; replaces "co-authorship tie", which suggests collaboration between people)* — a tie
+   (term 1) of approach 2's article×article matrix: articles A and B are tied when at least one person has a kept byline
+   on both. It records the same person on two articles, not two people working together. Tie weight (decided 2026-10-27 /
+   2026-11-01): x_AB = [Σ over shared persons p of 1/(n_p − 1)] ÷ |S_A ∪ S_B| ÷ (s_A s_B)^¼ (n_p = p's article count;
+   S_A = A's persons; s_A = Euclidean norm of A's row before the last step). 1,107 tied article pairs (2,214 non-zero
+   cells, both triangles). A person's **part** of a tie = x_AB × (1/(n_p − 1)) ÷ Σ_shared 1/(n_q − 1) (exact split).
+18. **Block of a person; block author** — the article pairs among one person's articles: n_p(n_p − 1)/2 pairs, all tied
+   through that person. **Block author** = person with article count ≥ 3 (with 2 the block is one pair). "A tie lies in a
+   block" = the two articles share at least one block author.
+19. **Data provenance of a result** — say which of three sources a number rests on: **(A) data only** (matrices, author
+   lists; no model); **(B) real fits** (fits to the real data; they supply dimensions, loadings, memberships, β); **(C)
+   planted worlds** (artificial data generated from real fits, then refitted; they supply reference distributions and
+   calibration rates). And say whether a finding is about **the method** (follows from the model's form or the reading's
+   construction, so it holds for other data) or about **our data** (Psychology data set, approach, K, these fitted
+   dimensions).
 
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 

@@ -7163,7 +7163,7 @@ generates; the real excess is (a) a weak community link or (b) structure outside
 blocks of article×article ties from authors publishing in both), not separable with worlds drawn from the model;
 separating checks on the RL-514 drop list (not decided). No decision.
 
-### RL-527 — 2026-12-09 — Seesaw line per cell, q95 vs q99, multiple comparisons; RL-513 / RL-526 baseline corrected (no fits)
+### RL-527 — 2026-12-09 — Seesaw line per cell, q95 vs q99, multiple comparisons; RL-513 / RL-526 baseline corrected (no fits) *[2026-12-09, RL-529 language clean-up: "co-authorship" here = shared-author ties of the article×article matrix (same person on two articles; GLOSSARY term 17); "trial articles" = articles of the Psychology data set (term 15).]*
 Owner: "1. how sound isin your opinion our method when we use 95 percentile ... Shall we consider at least using 99th
 percentile? What are the pros/contras? 2. have you accounted for potential multiple comparisent problem and using holm,
 bonferoni or smth similar? ... 3. do I correctly understand that in real data under K=4 we have 2 communities linked? 4.
@@ -7195,7 +7195,7 @@ decision): read scores per cell; {1,2} exploratory, not significant after correc
 structures outside K 4 exist in general (co-authorship blocks by construction, K-6 evidence, other real-vs-world
 differences), their role in {1,2} untested. Offered: count of authors with ≥ 3 trial articles and their blocks' share.
 
-### RL-528 — 2026-12-09 — Per-cell seesaw reading decided (owner); author blocks in co-authorship (saved build and fits; no fits)
+### RL-528 — 2026-12-09 — Per-cell seesaw reading decided (owner); author blocks in co-authorship (saved build and fits; no fits) *[2026-12-09, RL-529 language clean-up: "co-authorship" here = shared-author ties of the article×article matrix (same person on two articles; GLOSSARY term 17); "trial articles" = articles of the Psychology data set (term 15).]*
 Owner: "1. I agree with Reading each cell against its own no-link distribution would. But be careful with the
 interpretation - what would such comparicent mean mathematically and substantively 2. you can make the analysis you
 rproposed related to count the trial's authors with 3 or more articles and the share of co-authorship tie weight their
@@ -7221,3 +7221,13 @@ is carried by the empty-cell part (dimension-level totals). Reading (descriptive
 on block authors more than any other pair except {0,2}, and is carried by about half as many authors as same-size pairs;
 consistent with explanation (b2), cause not established; {1,2} exploratory. Planted worlds contain no blocks (36 % of real
 co-authorship tie weight is in blocks): a limit of every article×article calibration.
+
+### RL-529 — 2026-12-09 — Language clean-up (GLOSSARY terms 15–19); data provenance and generality of RL-527/528 (no computation)
+Owner: "0. we should again make a language clean up. you need to abandon term trial article or define it. ... it is
+not clear how coauthorship ties are defined. Are they ties in article*article relational matrix? It is also not clear
+... whether the results you got are from planted worlds or from K4 fits. ... which results are based on whcih data and
+how they can be generalized: for the method we use or for the data we use". GLOSSARY terms 15 (Psychology data set,
+2,136 articles in `psych_trial_v3`), 16 (person; kept bylines; 10,052), 17 (shared-author tie = article×article tie,
+same person on two articles; weight formula; 1,107 tied pairs; a person's part), 18 (block of a person, block author
+n_p ≥ 3; "a tie lies in a block"), 19 (data provenance A / B / C; method vs our data). Dated notes at RL-527 and RL-528
+(RUN_LOG and design doc). Provenance and generality as in the design doc entry. No decision.

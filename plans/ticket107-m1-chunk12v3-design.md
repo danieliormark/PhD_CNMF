@@ -3704,7 +3704,7 @@ publishing in both (article × article ties are shared authors; damped by 1/(n_p
 cannot generate without a separate dimension. Separating checks (content reading, K-6 read, misspecified no-link worlds)
 are on the RL-514 drop list, not decided. Job 26123985 finished 21:28 (both steps written).]*
 
-*[2026-12-09, **seesaw line, multiple comparisons, "are 1 and 2 linked", structures outside K 4; correction of RL-513 /
+*[2026-12-09, **seesaw line, multiple comparisons, "are 1 and 2 linked", structures outside K 4; correction of RL-513 / *[2026-12-09, RL-529 language clean-up: "co-authorship" here = shared-author ties of the article×article matrix (same person on two articles; GLOSSARY term 17); "trial articles" = articles of the Psychology data set (term 15).]*
 RL-526** (owner: "1. how sound isin your opinion our method when we use 95 percentile which renders 5% of scores to be
 above the threshold? Shall we consider at least using 99th percentile? What are the pros/contras? 2. have you accounted
 for potential multiple comparisent problem and using holm, bonferoni or smth similar? I do not insist that they should be
@@ -3734,7 +3734,7 @@ differences exist (child × article cells; γ lower in three relations, RL-513).
 checks on the RL-514 drop list; offered: count of authors with ≥ 3 trial articles and their blocks' tie-weight share
 (saved data, counts only).]*
 
-*[2026-12-09, **per-cell seesaw reading DECIDED; author-block analysis** (owner: "1. I agree with Reading each cell
+*[2026-12-09, **per-cell seesaw reading DECIDED; author-block analysis** (owner: "1. I agree with Reading each cell *[2026-12-09, RL-529 language clean-up: "co-authorship" here = shared-author ties of the article×article matrix (same person on two articles; GLOSSARY term 17); "trial articles" = articles of the Psychology data set (term 15).]*
 against its own no-link distribution would. But be careful with the interpretation - what would such comparicent mean
 mathematically and substantively 2. you can make the analysis you rproposed related to count the trial's authors with 3
 or more articles and the share of co-authorship tie weight their blocks carry, overall and between dimensions 1 and 2. But
@@ -3758,3 +3758,21 @@ less clustering than the data (36 % of weight in blocks). Reading (descriptive):
 carried by few authors with several articles — fits (b2) "a few authors / teams bridge 1 and 2" better than (a) a
 dimension-level link; cause not established; {1,2} exploratory. A decisive test needs fits (refit without the largest
 blocks, or planted worlds with blocks), not proposed.]*
+
+*[2026-12-09, **language clean-up; data provenance and generality of RL-527/528** (owner: "0. we should again make a
+language clean up. you need to abandon term trial article or define it. Like wise it is unclear what do you mean by a
+block touching 3/4 of the tie cells. Also it is not clear how coauthorship ties are defined. Are they ties in
+article*article relational matrix? It is also not clear from your text whether the results you got are from planted
+worlds or from K4 fits. I think it is essential for us to understand which results are based on whcih data and how they
+can be generalized: for the method we use or for the data we use"; RL-529; no new computation). GLOSSARY terms 15–19
+added: Psychology data set (replaces "trial articles"), person, shared-author tie (replaces "co-authorship tie": same
+person on two articles, a tie of approach 2's article × article matrix), block of a person / block author ("a tie lies
+in a block" = the two articles share a person with ≥ 3 articles), data provenance (A data only, B real fits, C planted
+worlds; method vs our data). Provenance of RL-527/528: block counts and block share (A); {1,2} reliance on block authors,
+concentration, tie-cell part of the reconstruction (A + B, no planted worlds); {1,2} excess and its p-values (B against
+C); per-cell baselines, planted vs other pairs, top-pair chance (C). Method-level: per-cell p is a model check; pooled
+lines mislead when worlds inherit the fits' per-pair pattern; a rank-K reconstruction of a sparse relation rebuilds
+between-dimension amounts, not which pairs are tied; planted worlds without person blocks understate the clustering of
+any shared-author relation; Bonferroni / Holm need thousands of worlds. Data-level (Psychology data set, approach 2, K 4,
+these dimensions): block numbers, the {1,2} excess and its concentration, the four child × article cells, the planted
+detection rates. Thesis line reworded with "share more authors".]*
