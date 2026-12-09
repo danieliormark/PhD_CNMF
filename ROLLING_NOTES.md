@@ -24,7 +24,7 @@
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
 * **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
-* **Seesaw readings (RL-526 → corrected RL-527 → RL-528):** **per-cell reading DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of shared-author tie weight; {1,2} shared-author tie weight 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits. Terms (RL-529): Psychology data set, person, shared-author tie, block author (GLOSSARY 15–19); always state provenance (A data / B real fits / C planted worlds) and method vs data. **RL-530 (owner): "block author"/"block" RETIRED → "authors with more than two articles" / "the set of all article pairs written by an author with more than two articles"; new concepts only via a "Proposed concepts" end section; SESSION_PROTOCOL §L Language; {1,2} thesis line corrected (β 0.81 vs no-link refits 1.02, q05 0.85). Pending owner: keep/drop "shared-author tie" and (A)/(B)/(C) labels. Owner said more administrative items follow ("This is the first set").**
+* **Seesaw readings (RL-526 → corrected RL-527 → RL-528):** **per-cell reading DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of shared-author tie weight; {1,2} shared-author tie weight 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits. Terms (RL-529): Psychology data set, person, shared-author tie, block author (GLOSSARY 15–19); always state provenance (A data / B real fits / C planted worlds) and method vs data. **RL-530 (owner): "block author"/"block" RETIRED → "authors with more than two articles" / "the set of all article pairs written by an author with more than two articles"; new concepts only via a "Proposed concepts" end section; SESSION_PROTOCOL §L Language; {1,2} thesis line corrected (β 0.81 vs no-link refits 1.02, q05 0.85). Pending owner: keep/drop "shared-author tie" and (A)/(B)/(C) labels. Owner said more administrative items follow ("This is the first set").** **RL-531 (owner): "article×article tie" (not shared-author tie); no (A)/(B)/(C) letters — "data only / real fits / planted worlds"; fewer labels generally (§L item 6). Owner draft of explanation levels (mathematical / model / research / theory) in §L item 7; my refinements + Lean tiers proposed, pending; Lean pilot offered (not installed). Proposed: "author-facet approach" / "article×article approach" names.**
 * **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 FINISHED 21:28 (both steps written; RL-526)** — next: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP readings stand. s_cal explained (RL-525).
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
@@ -32,29 +32,53 @@
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-09, reply to "so far you tend to overinvent and overintroduce new conceptual entities … This reads horribly"; RL-530)
+## Latest output (2026-12-09, reply to "article*article tie is a better word use … we better not use provenance labels … levels/modes of explanation"; RL-531)
 
-**1. "Block author" and "block" are retired.** From now on: "authors with more than two articles" (158 in the Psychology data set) and "the set of all article pairs written by an author with more than two articles". GLOSSARY term 18 is marked retired; where RL-528/529 and the design doc use the old words, they mean exactly these.
+**1–2. Terms.** Done. "Article×article tie" replaces "shared-author tie" (GLOSSARY term 17; the old name is marked retired). The letter labels are gone: term 19 now names the three data sources in full, as data only, real fits and planted worlds. SESSION_PROTOCOL §L also has a general rule on labels: I write what an agenda point or explanation is, not "b2", "R3" or "W4". Where a numbered label is established record vocabulary (approach 1 / 2, stages 0–4), I give its content beside it at first use in each response.
 
-**2. New concepts only as proposals.** If I think a short name is really needed, I put it in a "Proposed concepts" section at the end of the response and do not use it until you accept it. The section appears only when there is something to propose. Standard terms from the literature are used and defined at first use.
+**3. Levels of explanation.** I recorded your draft as a draft in §L item 7. My comments and proposals:
+- **Mathematical level.** I agree. One distinction inside it matters for checking: a property established in the literature (cited, with year) versus one we derived ourselves. Only the second kind needs triangulation, or Lean.
+- **Model level.** Your description, "step 1: take object o_i from matrix X_i and multiply it by …", is a step-by-step account of a procedure. We explain two different kinds of procedure at this level, and mixing them has caused confusion before:
+  - **the fit:** what the solver does to the factor matrices and core matrices Z^(r) to lower the loss;
+  - **the readings computed on a finished fit:** memberships, β, the seesaw score, p-values.
 
-**3. Language section in the session protocol.** SESSION_PROTOCOL §L "Language" collects these rules in one place: no new concepts by default; how to propose one; literature terms; every comparison names both sides; pointer to the agreed GLOSSARY terms and the word rules.
+  For example, "the model rebuilds 81 %" is a reading: we divide the reconstructed tie weight by the data tie weight. The solver does nothing called "rebuilding". **Proposal:** each model-level explanation says which of the two it describes. At each step it names the object (matrix, row, column, cell), the operation, and the result, with a small worked example.
+- **Research level.** I agree, and propose making two parts explicit, because both have caused problems:
+  - **measurement:** how our data came to be what they are (corpus selection, author identity rules, tie weights), i.e. what a number is a number of;
+  - **inference:** what a result allows us to say: which data source it rests on, whether it is about the method or about our data, and its effect size with a noise yardstick.
 
-**4. The thesis line.** Rewording alone does not fix it; the quantity was wrong too. We did not count shared authors. We compared how much of the shared-author tie weight between dimensions 1 and 2 the fitted model rebuilds:
-- What I meant by "four overlapping dimensions": the fitted K-4 model with no community links in its core matrices Z^(r), so dimensions 1 and 2 are related only through articles that load on both.
-- What I meant by "generate": data simulated from that model (the no-link worlds), then refitted.
+  When you ask for a "substantive" explanation, as last time, I'll read it at this level unless you say otherwise. One thing does not fit cleanly: reading the dimensions in the field's own terms (what dimensions 1 and 2 are as directions of psychology research, from titles and journals). I would keep it at the research level rather than add a fifth level, but you may see it differently.
+- **Theory level.** I agree. **Proposal:** where an assumption at another level comes from theory, I name its origin at that point. Example: "communities are latent dimensions" comes from our extension of the sociosemantic framework.
+- **Using the levels.** You can prefix a request with a level ("model level: …"). When a response mixes levels, I head its parts by level and say when a claim at one level rests on another; for example, a research conclusion may rest on a mathematical property.
+- **Checks per level:**
+  - mathematical: derivation, plus a numerical check on random numbers;
+  - model: the actual code, and reproducing the worked example by running it;
+  - research: the records and the data;
+  - theory: verified citations with years and scope.
 
-Corrected line:
+**Lean, my opinion:**
+- **What it gives.** A machine-checked proof of a precisely stated theorem. Its mathematics library, Mathlib, covers matrices, finite sums and real inequalities.
+- **Where it fits our work.** Only purely mathematical claims about our formulas. Examples:
+  - the parts of an article×article tie, split over the shared persons, sum exactly to the tie;
+  - scaling a column of a factor matrix and compensating in the core matrix Z^(r) leaves the reconstruction unchanged.
 
-> In the Psychology data set at K 4, the fitted model rebuilds 81 % of the shared-author tie weight attributed to dimensions 1 and 2 (median over 50 fits). For comparison, we simulated data from the same fits with no community links (dimensions related only through articles' loadings on several dimensions) and refitted it; those refits rebuild a median 102 % (5th percentile 85 %). This is exploratory: it is not significant after correcting for the 84 cells read. Of the tie weight between dimensions 1 and 2, 58 % comes from authors with more than two articles (36 % over all shared-author tie weight). Half of it comes from 14 authors, against 27–29 for dimension pairs with a similar amount of tie weight.
+  Such claims are short, and computing both sides on random numbers already checks them almost for free.
+- **Where it cannot help.** Claims about what the solver finds (non-convex loss, Adam, stopping rule), about statistical behaviour (p-values, detection rates), and about our data. Most of our contested claims are of these kinds, such as whether a community link is absorbed into mixed memberships or whether a seesaw appears. Only planted worlds can test those.
+- **Main risk.** The formal statement may not say what the prose claim says. Lean checks the proof, not the translation, so someone must still read the formal statement against the claim. It shrinks what has to be read from a whole argument to one statement, but it does not remove the reading.
+- **Cost.** Lean is not installed on the cluster. It can be installed in your home directory without admin rights, but Mathlib is a download of several GB. A proof usually takes several compile-and-fix rounds. For a short algebraic claim that is likely cheaper than a triangulation round; for anything involving rank, argmax or limits it is much more expensive.
+- **Compared with triangulation by another model.** Triangulation is cheap per claim and can check a whole argument that crosses levels, wording included. But it is not a proof, and two models can share a blind spot.
+- **Recommendation**, in increasing cost:
+  1. a numerical check on random numbers for every mathematical claim we derive (already our practice);
+  2. a symbolic check with SymPy, a Python algebra library already in tensor_env, for identities;
+  3. Lean only for the few central claims the thesis rests on that are purely mathematical and not in the literature;
+  4. triangulation, kept parsimonious as now, for argument chains that mix levels.
 
-Recorded as RL-530 (RUN_LOG, design doc, GLOSSARY, SESSION_PROTOCOL §L) and pushed.
+  If you want to try Lean, I suggest a pilot: install Lean and Mathlib in your home directory and prove one claim we choose together, to measure the real cost. I won't install anything without your go-ahead.
+
+Recorded as RL-531 (RUN_LOG, design doc, GLOSSARY, SESSION_PROTOCOL §L) and pushed.
 
 ### Proposed concepts
-
-I coined two terms last time without proposing them. Should they stay?
-- **"Shared-author tie"** (GLOSSARY term 17). The plain phrase is "a tie of approach 2's article×article matrix", which needs a note that this matrix records the same author on two articles. I proposed it because "co-authorship" wrongly suggests collaboration. It can be dropped in favour of the plain phrase.
-- **Provenance labels (A) data only / (B) real fits / (C) planted worlds** (term 19). Without them every sentence says "from the data alone", "from the 50 K-4 fits to the Psychology data set" or "from the planted worlds". The labels only shorten that.
+- **"Author-facet approach"** for approach 1 (authors are a facet: author×article, author×affiliation, article×journal) and **"article×article approach"** for approach 2 (no author facet; authors enter only through article×article ties, plus article×affiliation and article×journal). Reason: "approach 1 / 2" is a number label whose content the reader has to recall. These names are also not one-word, so plain "approach 1 (author facet)" at first use may be enough. Your choice.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 
