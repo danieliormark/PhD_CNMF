@@ -182,3 +182,156 @@ Steps 1–4 decide which lines the stage-3 report can contain. Without them, sta
 ## Proposed concepts
 
 None. "Identification" and "estimation" uncertainty are literature terms, used here in their standard sense.
+
+## Latest output (2) (2026-12-09, reply to the owner's section-by-section review of RL-538, part 0 "language and terminology"; RL-539)
+
+## 0a. "Rebuild" → "under-reconstructed" / "over-reconstructed"
+
+Agreed, and recorded as your decision (SESSION_PROTOCOL §L item 5, GLOSSARY terms 9–10).
+
+One correction to the premise: β is **reconstructed ÷ data**, not data ÷ reconstructed. So:
+
+- **β < 1:** the pair is **under-reconstructed**. The fit puts less tie weight on the dimension pair than the data do.
+- **β > 1:** the pair is **over-reconstructed**.
+
+Two things are left for you:
+
+- **β's own name**, now "pair rebuild ratio". I suggest **"pair reconstruction ratio"**. It renames an existing quantity, so it adds no new concept.
+- **The older records.** About 15 other "rebuild/rebuilt" uses remain in the GLOSSARY explanations, and more in RUN_LOG and the design doc. I have changed only GLOSSARY terms 9–10 so far.
+
+## 0b. What D_r[k, l] and D_r[l, k] are, and how we get them
+
+**Level: model, after the fit.** Nothing here is part of the fit. It is a measure computed from a finished fit and the data.
+
+**What k and l are.**
+- k and l are two of the fit's K dimensions (communities).
+- Every relation r has a row facet and a column facet. In child×article, the rows are children and the columns are articles.
+- In D_r[k, l], the **first index belongs to the row facet** and the **second to the column facet**:
+  - **D_r[k, l]** is tie weight between *row entities on dimension k* and *column entities on dimension l*.
+  - **D_r[l, k]** is tie weight between *row entities on l* and *column entities on k*.
+- In child×article these are two different things: children of dimension 1 tied to articles of dimension 2, versus children of dimension 2 tied to articles of dimension 1.
+- β asks about the unordered pair {k, l}, so it adds both directions.
+- In article×article the rows and columns are the same articles, so the two directions are equal.
+
+**What the fit gives us.**
+- The data matrix X_r. The sums below use only the cells the loss sees: hold-out cells are left out, and so is the article×article diagonal.
+- The reconstruction $\hat x_{ij}$ for every such cell.
+- Each entity's **weighted membership**: a row of K non-negative shares summing to 1. It is written p_i for a row entity i and q_j for a column entity j.
+  - It is built from the entity's row of its factor matrix U (each column scaled to norm 1).
+  - Each dimension is multiplied by a column weight w_k, the size of the part of the reconstruction that comes from dimension k across the facet's relations.
+  - The row is then rescaled to sum to 1.
+  - It is roughly the share of the entity's reconstructed ties that passes through each dimension (GLOSSARY, "Column weights").
+
+**The formulas.** Each tie, and each reconstructed cell, is split over dimension pairs in proportion to the two ends' memberships:
+
+$$D_r[k,l] = \sum_{(i,j)} x_{ij}\, p_{ik}\, q_{jl}, \qquad R_r[k,l] = \sum_{(i,j)} \hat x_{ij}\, p_{ik}\, q_{jl}$$
+
+$$\beta_r\{k,l\} = \frac{R_r[k,l] + R_r[l,k]}{D_r[k,l] + D_r[l,k]}$$
+
+- Both sums run over the same cells.
+- In D, only the cells that hold a tie contribute, because $x_{ij} = 0$ elsewhere.
+- R also collects reconstructed weight on cells where the data have no tie.
+
+**Worked example.** K = 2, relation child×article.
+- Child i has p_i = (0.8, 0.2). Article j has q_j = (0.5, 0.5). Article j′ has q_j′ = (0, 1).
+- The data have one tie, x_ij = 2. Cell (i, j′) is empty: x_ij′ = 0.
+- The fit reconstructs $\hat x_{ij}$ = 1.6 and $\hat x_{ij'}$ = 0.3.
+
+**Table 1.** How one tie and two reconstructed cells are split over the four ordered dimension pairs. Each entry = cell value × p_ik × q_jl. Rows: pair (k, l), with k = the child's dimension and l = the article's dimension.
+
+| (k, l) | data: tie (i, j), x = 2 | reconstruction: cell (i, j), x̂ = 1.6 | reconstruction: cell (i, j′), x̂ = 0.3 |
+|---|---|---|---|
+| (1, 1) | 2 × 0.8 × 0.5 = 0.80 | 0.64 | 0.3 × 0.8 × 0 = 0 |
+| (1, 2) | 2 × 0.8 × 0.5 = 0.80 | 0.64 | 0.3 × 0.8 × 1 = 0.24 |
+| (2, 1) | 2 × 0.2 × 0.5 = 0.20 | 0.16 | 0 |
+| (2, 2) | 0.20 | 0.16 | 0.06 |
+
+For the pair {1, 2}:
+
+$$D[1,2] + D[2,1] = 0.80 + 0.20 = 1.00$$
+
+$$R[1,2] + R[2,1] = (0.64 + 0.24) + 0.16 = 1.04$$
+
+$$\beta = \frac{1.04}{1.00} = 1.04$$
+
+So the pair is slightly over-reconstructed. All of the excess comes from weight the fit puts on an empty cell.
+
+**Why memberships and not the core matrix.** The reconstruction can be split exactly by core-matrix cells:
+
+$$\text{part}(k,l) = Z^{(r)}_{kl} \times \sum_i U_{ik} \times \sum_j U_{jl}$$
+
+- Under a diagonal core matrix (our real fits at K 4), every part with k ≠ l is zero by construction.
+- That split therefore cannot show tie weight between dimensions carried by *mixed memberships*, which is exactly what absorption produces.
+- The membership split sees that weight.
+
+**Two caveats.**
+1. It is an *attribution*, not an exact split. A cell is attributed to (k, l) through p_ik q_jl even where Z_kl = 0.
+2. p and q come from the same fit whose reconstruction they attribute.
+
+The data and the reconstruction go through the *same* p and q. So β differs from 1 only because x and x̂ differ, not because of how the tie weight is split.
+
+**Level: research.** β_r{k, l} = 0.81 for article×article at {1, 2} means: seen through the fit's own memberships, the fit puts 81 % as much article×article tie weight between dimensions 1 and 2 as the data do. A pair gets no β when its attributed tie count is below 25 (too noisy).
+
+## 0c. λ_max and the link-compatible share
+
+**Level: model, after the fit.** These use the data's tie cells plus one thing from the fit: the main dimension (largest weighted membership) of each tie's other end. They apply only to facets in a single relation. Take journals in article×journal:
+
+- **n_j:** the number of journal j's tie cells (its articles).
+- **Partner dimension of a tie cell:** the main dimension of the article at the other end.
+- **Main partner dimension k_j:** the dimension that holds most of journal j's tie cells.
+- **Cross count x_j:** how many of journal j's tie cells have a partner dimension other than k_j.
+- **Pure journal:** x_j = 0.
+- **μ_k:** the pooled cross share of the journals whose main partner dimension is k:
+
+$$\mu_k = \frac{\sum_j x_j}{\sum_j n_j}$$
+
+**What a community link alone would produce (link-only reference).**
+- Suppose all cross-dimension tie cells of dimension k came from a community link. The model's form $U Z^{(r)} V^\top$ spreads a link over all members of k.
+- Then every journal of k would send each tie cell outside k with the same probability λ, independently.
+- So a journal with n_j cells would be pure with probability
+
+$$\pi_j(\lambda) = (1-\lambda)^{n_j} + \sum_{l\neq k} (\lambda c_l)^{n_j}$$
+
+  where c_l is the share of k's cross tie cells that go to dimension l.
+- The more link (larger λ), the fewer pure journals we should see.
+
+**λ_max(k)** is the largest λ under which the observed number of pure journals is still plausible: P(this many or more pure journals) ≥ 0.05.
+
+**Link-compatible share** is the largest share of k's cross-dimension tie cells that the community link alone could produce:
+
+$$\text{link-compatible share} = \frac{\min(\lambda_{\max}, \mu_k)}{\mu_k}$$
+
+The rest, at least $1 - \text{share}$, must be entity-level: mixed or bridging journals.
+
+**Worked example** (computed exactly).
+- Dimension k has 20 journals with 8 articles each, so 160 tie cells.
+- 16 journals are pure. The other 4 have 3 cross cells each: 12 cross cells, μ_k = 12/160 = 0.075.
+- If all 12 came from a link, then λ = 0.075 and each journal would be pure with probability 0.925⁸ ≈ 0.536. We would expect about 10.7 pure journals.
+- Seeing 16 or more under that assumption has probability 0.014, so a link that large is rejected.
+- Lowering λ until that probability reaches 0.05 gives λ_max = 0.062.
+- Link-compatible share = 0.062 / 0.075 = 0.83. At most 83 % of the cross cells can be community link, and at least 17 % must be mixed journals.
+
+The cause is that the cross cells sit on *a few* journals, while a link would spread them over *many*.
+
+**Level: research.** For dimension k of a single-relation facet, the result is a range for the share of its cross-dimension tie cells that a community link could account for:
+
+$$0 \;\le\; \text{link share} \;\le\; \text{link-compatible share}$$
+
+- The lower end is always 0, because mixed memberships alone can reproduce everything (0d below).
+- Our real values:
+  - article×article approach: journals 0.81–1.00, organisations 0.88–0.99. Almost any split is possible.
+  - author-facet approach, organisations: 0.48–0.52. So at least about half are entity-level (provisional).
+
+**Limits:**
+- It counts tie cells and ignores their values.
+- It relies on the *fitted* main dimensions of the partners, an argmax label.
+- It assumes a link reaches every member equally.
+- It is only an upper bound, because it uses nothing but the number of pure entities.
+- In planted worlds the bound wrongly excluded the true link in 0–2 of 20 cases at ρ 0.1–0.3, and more often at ρ 0.6 (RL-504).
+- It is the assistant's adaptation with no direct literature source (GLOSSARY term 12).
+
+**Correction to my previous reply.** I wrote "between 0 and λ_max of the between-community tie weight". The correct statement is "between 0 and the **link-compatible share** of the cross-dimension **tie cells**". λ_max is a probability per tie cell, not a share of tie weight. The share is a count of cells, not a weight.
+
+## 0d. Identification limit vs estimation uncertainty
+
+Thank you. Both are literature terms; the identification problem goes back to econometrics. If you want them in the GLOSSARY, I will check the original sources and years before recording them, as with other citations.

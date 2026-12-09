@@ -384,10 +384,10 @@ k" below means entities in proportion to their loadings on dimension k.*
    (planted worlds) or could have generated (real data) through mixed memberships instead of an off-diagonal core cell.
    Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
    other relations (term 10).
-9. **Pair rebuild ratio β_r{k, l}** — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
+9. **Pair rebuild ratio β_r{k, l}** *(name under review, RL-539: proposed "pair reconstruction ratio"; "under-/over-reconstructed" decided)* — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
    (external review point 4, RL-512):* β_r{k, l} = (R_r[k, l] + R_r[l, k]) ÷ (D_r[k, l] + D_r[l, k]), the absolute
-   amounts of term 6. 1 = the reconstruction puts as much tie weight on the pair as the data; < 1 under-rebuilt; > 1
-   over-rebuilt. No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25 (relative Poisson
+   amounts of term 6. 1 = the reconstruction puts as much tie weight on the pair as the data; < 1 under-reconstructed; > 1
+   over-reconstructed. No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25 (relative Poisson
    error of the denominator > 0.2). The RL-504 form with the shares D̃, R̃ ("β_share") equals β × T_X ÷ T_X̂ (T = the
    relation's total data / reconstructed tie weight over Ω_r); at a stationary point of generalised KL with a
    per-relation core T_X̂ = T_X, measured 0.987–1.007 on the real K-4 fits (RL-510), up to 1.058 in synthetic planted
@@ -396,12 +396,12 @@ k" below means entities in proportion to their loadings on dimension k.*
    one fit. (β is unrelated to the planted link strength ρ.)
 10. **Seesaw measurement** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive measurement, not a
    decision rule. For one fit, one unordered pair {k, l}, a relation r and another relation r′ sharing a facet f with r:
-   seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-rebuilt in r AND over-rebuilt
+   seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-reconstructed in r AND over-reconstructed
    in r′. Interpretation: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
    entities; since memberships are shared across relations, r′ then receives reconstructed between-community tie weight on
    {k, l} that its data do not have. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
    and above it in r′ (RL-503). Reference: the same measurement in planted worlds without a planted community link. Not proof
-   of a community link (other causes of under- and over-rebuilding: relation weighting, sparsity, regularisers); blind to
+   of a community link (other causes of under- and over-reconstruction: relation weighting, sparsity, regularisers); blind to
    absorption into a single-relation facet (no other relation receives it). *(2026-12-06, RL-510–512:)* a possible, not a
    necessary, consequence of absorption (E14); at a stationary point every entity's relation-weighted residual tie total
    across its relations is zero, so offsets between relations exist at entity level with or without community links — the
@@ -839,7 +839,7 @@ main community. It discards the rest of the vector: (0.51, 0.49) and (1, 0) both
 communities can be rebuilt only through the mixed memberships of its two ends. If the model rebuilds less weight between
 communities than the data have, it presents the communities as more closed (more separated) than the evidence — e.g.
 two groups that do share authors would look as if they did not. The overall loss can be good while this minority of
-ties is systematically under-rebuilt; the closure ratio targets that failure.
+ties is systematically under-reconstructed; the closure ratio targets that failure.
 **Hard form.** Every entity gets its main community; a tie is "crossing" if its ends' main communities differ. Data
 between share = observed crossing weight ÷ all observed weight; reconstructed between share = the same over the
 reconstruction (all cells the loss sees); ratio = reconstructed ÷ data (1 = as much boundary-crossing as the data; < 1 =
@@ -1119,12 +1119,12 @@ data, the cores, the other ends' loadings, the λ_child term and the optimisatio
 of what r alone would need. Only a narrow form of (ii) holds: with every other parameter held fixed, x̂ is linear in one
 loading and generalised KL is convex in x̂, so each relation's loss is convex in that loading, and if the other relations'
 loss rises with it at the value r alone would choose, the best value for the whole loss is lower. With all parameters free
-the cores and other loadings can offset or redistribute the side-effects. So the seesaw — the pair {k, l} under-rebuilt in
-r (β_r{k, l} < 1) and over-rebuilt in another relation of an absorbing facet (β_r′{k, l} > 1) — is a possible outcome, the
+the cores and other loadings can offset or redistribute the side-effects. So the seesaw — the pair {k, l} under-reconstructed in
+r (β_r{k, l} < 1) and over-reconstructed in another relation of an absorbing facet (β_r′{k, l} > 1) — is a possible outcome, the
 pattern expected when (ii) holds and the side-effects are not offset, not a necessary one. The toy (below) and the planted
 worlds show that it occurs, not that it must (an article×article community link never left one toward child×article). The score
 min(1 − β_r, β_r′ − 1) is computed for every relation r′ that shares a facet with r, so it covers absorption in either factor matrix. A pair
-under-rebuilt in r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
+under-reconstructed in r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
 **Single-relation facet:** if one facet of r takes part in no other relation, absorption in its factor matrix has no side-effect, absorbing
 there is exact and free (U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, E13), and the fit can put all of it there, leaving no seesaw. Option
 (a) is the better fit; the absorbing solution is where the production fit can end (RL-503).

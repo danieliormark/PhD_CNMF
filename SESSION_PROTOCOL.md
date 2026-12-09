@@ -378,6 +378,8 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    retired terms marked) and the word rules in MEMORY: no "hub", "neighbour", "events" (say "scenarios"); "community
    link" = off-diagonal cell of a core matrix Z^(r), written out in full; "mixed membership" = an entity's loadings on
    several dimensions; communities are latent dimensions, not sets.
+   *(Owner, 2026-12-09, RL-539:)* "instead of rebuild, underrebuild, overrebuild we can use underreconstructed or
+   overreconstructed" → write "under-reconstructed" / "over-reconstructed" (β < 1 / β > 1); "rebuild" is not used in new text.
 6. **Full names, not letter or number labels (owner, 2026-12-09, RL-531):** "we better not use provenance labels. Each of
    them stands for 2 words, so we can use the full 2 words names instead. We too frequently use letter labels for
    approaches or other agenda points." Write "data only / real fits / planted worlds", not (A)/(B)/(C); write what an

@@ -7424,3 +7424,15 @@ the non-leaf facets." Reply (ROLLING_NOTES "Latest output", Tables 1–3) states
 * a cheaper first step was offered: the RL-537 check on the article×article approach's planted worlds (saved fits);
 * restoration instrument (proposal 2 + moving the unsupported share into the core matrix, or a mixedness penalty; planted
   calibration) is PROPOSED, not decided, and needs owner approval as a new measurement.
+
+### RL-539 — 2026-12-09 — Section-by-section review of RL-538, part 0 (language): under-/over-reconstructed decided; β attribution and λ_max explained (no computation)
+Owner: "I think instead of rebuild, udnerrebuild, overrebuild we can use underreconstructed or overreconstructed" →
+**decided:** "under-reconstructed" / "over-reconstructed" (β = reconstructed ÷ data; < 1 / > 1); SESSION_PROTOCOL §L item 5
+and GLOSSARY terms 9–10 updated. Proposed, not decided: β renamed "pair reconstruction ratio"; rewrite of the remaining
+"rebuild" uses in older records (awaiting owner). Explained (ROLLING_NOTES "Latest output (2)"): D_r[k, l] / D_r[l, k]
+= row facet on k × column facet on l and the reverse, membership-weighted attribution after the fit (K-2 worked example,
+β 1.04); why the exact core-matrix split cannot show absorbed links under a diagonal core; λ_max and link-compatible share
+at model and research level (worked example: 20 journals × 8 tie cells, 16 pure, μ 0.075 → λ_max 0.062, share 0.83;
+exact binomial, scratch). **Correction to RL-538 reply:** the leaf-facet range is "0 to the link-compatible share of the
+cross-dimension tie cells", not "0 to λ_max of the between-community tie weight". Owner endorsed the identification vs
+estimation distinction (0d); GLOSSARY entry offered, citation check first.
