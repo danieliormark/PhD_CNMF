@@ -7408,3 +7408,19 @@ fits'. Consistent with the candidate cause (worlds redraw each author's ties ind
 real clustering of an author's articles is lost), not proof of it. Consequences: these worlds are not an adequate
 reference for seesaw cells involving author×article (RL-536 cells not read as evidence about our data); the bridge
 detection rates for authors and organisations (RL-535) are measured against a noisier baseline than the real fits show.
+
+### RL-538 — 2026-12-09 — Research-level summary of the community-link vs mixed-membership results; what clustering-preserving no-link worlds would add (no computation)
+Owner: "Do answer this question I need to better understand what the current results mean on the level of our research.
+And results we could obtain by running the fits you propose would add? … Ideally with the instruments allowing us to
+estimate the uncertainty we have because of the seesaw for the leaf facets and restore the "true" membership and links for
+the non-leaf facets." Reply (ROLLING_NOTES "Latest output", Tables 1–3) states:
+* single-relation facets have no seesaw. A community link and mixed memberships give identical reconstructions there
+  (worked K-2 example: core matrix with Z_12 = 0.3 ≡ identity core with journal loadings Zv). This is an identification
+  limit, reported as the admissible-link range (term 12); it is distinct from estimation uncertainty (stage-4 seeds);
+* no established community link in the real fits; article×article {1, 2} exploratory; author-facet cells cannot be
+  interpreted (RL-537);
+* clustering-preserving no-link worlds would give a valid yardstick and false-mixing rates per tie-count band. They would
+  not restore memberships or links;
+* a cheaper first step was offered: the RL-537 check on the article×article approach's planted worlds (saved fits);
+* restoration instrument (proposal 2 + moving the unsupported share into the core matrix, or a mixedness penalty; planted
+  calibration) is PROPOSED, not decided, and needs owner approval as a new measurement.
