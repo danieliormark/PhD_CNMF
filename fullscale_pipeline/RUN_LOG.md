@@ -6955,11 +6955,11 @@ other 9/77, 14/80, 11/80; → article×journal 11 / 11 / 7; → child×article 0
 kept in core 10, community lost 7, absorbed with communities kept 3 (**amends RL-512**: in worlds 1–5 all lost a
 community; over 20 worlds the ρ-0.6 drop comes from both the core and lost communities); child×article ρ 0.3 absorbed 19,
 lost 1; article×article ρ 0.3 absorbed 16, core 4; ρ 0.6 core 20. Non-planted pairs in link worlds exceed at up to 20 %
-(5 % expected): the reading locates the relation pair better than the community pair.
+(5 % expected): the reading locates the relation pair better than the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]*
 Real fits against the 50-world references (β_abs, weighted): approach 2 article×article → article×affiliation 56 / 300
 above pooled, 47 above its per-pair q95, 24 above family-wise; 21 of 50 fits have their largest score above the
 family-wise q95 (2.5 expected); the real median fit maximum in this relation pair (0.078) is reached by 1 of 50 world
-maxima; pair {1,2}: real median score 0.071 above all 50 worlds' pair-{1,2} scores (median −0.021, max 0.065), high in
+maxima; pair {1,2}: real median score 0.071 above all 50 worlds' pair-{1,2} scores (median −0.021, max 0.065) *[2026-12-09, RL-527: per-cell result only. Family-wise over the 84 cells (real cell median vs no-link world maxima): p 0.16 raw, 0.77 with each cell scaled by its no-link spread — not significant; {1,2} is exploratory.]*, high in
 all 10 hold-out groups (group medians 0.042–0.105); β article×article {1,2} 0.81 (worlds median 1.02, q05 0.85),
 β article×affiliation {1,2} 1.08 (worlds q95 1.055). **Revises RL-504 / RL-512** ("matched by no-link worlds": a
 5-world artefact). Planted comparison: article×article planted-pair score median 0.051 / 0.073 at ρ 0.1 / 0.3, planted-pair
@@ -7158,7 +7158,39 @@ per pair above / median / top-pair count: {1,2} 42 / 0.071 / 39; {0,2} 13 / −0
 −0.306 / 0; {0,3} 0 / −0.296 / 0; {2,3} 0 / −0.050 / 0. Reading (descriptive): the reading locates the relation pair at
 the no-link rate elsewhere; "every pair above the line" over-reads dimension pairs (side-effect hits alongside the true
 pair); the top pair locates the linked pair at ρ 0.1–0.3; the real {1,2} pattern has the planted shape, {0,2} not
-separable from a side-effect. (2) Explained: the no-link worlds contain only what the K-4 model with diagonal cores
+separable from a side-effect. *[2026-12-09 correction, RL-527: the 5 % / chance-1/3 baselines were wrong. Against the same cells in no-link worlds the non-planted hits are at their no-link rates (no side-effect); the co-occurrence count is uninformative (planted pairs fire in almost every link world); top-pair chance = no-link share 18 / 36 / 19 of 50, not 1/3; the {1,2} cell exceeds the line in 9 of 50 no-link worlds, not 2–3.]* (2) Explained: the no-link worlds contain only what the K-4 model with diagonal cores
 generates; the real excess is (a) a weak community link or (b) structure outside the model's form (a further dimension;
 blocks of article×article ties from authors publishing in both), not separable with worlds drawn from the model;
 separating checks on the RL-514 drop list (not decided). No decision.
+
+### RL-527 — 2026-12-09 — Seesaw line per cell, q95 vs q99, multiple comparisons; RL-513 / RL-526 baseline corrected (no fits)
+Owner: "1. how sound isin your opinion our method when we use 95 percentile ... Shall we consider at least using 99th
+percentile? What are the pros/contras? 2. have you accounted for potential multiple comparisent problem and using holm,
+bonferoni or smth similar? ... 3. do I correctly understand that in real data under K=4 we have 2 communities linked? 4.
+are structures the model under K=4 cannot represent hypothetical ... or we suspect/know thet they exist in our data?".
+Scratch scripts (scratchpad: q527_thresholds.py, q527_baselines.py, q527_familywise.py, q527_noncarrier.py; not
+committed) on `fit/results/planted_offdiag/community_link_readings.json` (50 fitted-truth no-link worlds, production
+start, density 1; 4,140 scores, 84 cells per world) and `fit/results/stage2/community_link_readings.json` (approach 2, 50
+fits, 4,200 scores). Pooled q95 0.0321 (boot90 0.0306–0.0342), q99 0.0536 (0.0514–0.0558; 42 scores above); per no-link
+fit mean scores above 4.1 / 0.84; fits with ≥ 1 above 98 % / 58 %; family-wise q95 0.0828. Per relation pair, no-link
+share above q95 / q99: child×article → article×article 0.272 / 0.055, article×article → article×affiliation 0.121 /
+0.038, article×journal → article×article 0.110 / 0.031, child×article → parent×child 0.073 / 0, others ≤ 0.059 / 0.014.
+Per cell up to 0.80 (child×article → article×article {1,3}, {2,3}); article×article → article×affiliation per pair
+{0,1} 0.20, {0,2} 0.24, {0,3} 0.04, {1,2} 0.18, {1,3} 0.02, {2,3} 0.06. **Correction of RL-513 / RL-526:** link-world
+hits vs same-cell no-link expectation — planted 40 / 39 vs 3.2 (→ parent×child), 37 / 39 vs 16 (child×article →
+article×article), 31 / 37 vs 5.2 (article×article → article×affiliation); non-planted 7 / 11 vs 6.0, 16 / 14 vs 16.0,
+9 / 14 vs 8.9 / 9.7; non-carrier relations 48 / 67 vs 37 (child×article link, of 1,180), 29 / 26 vs 63 (article×article
+link). Top pair ∈ {{0,1},{2,3}} in no-link worlds 18 / 36 / 19 of 50 (link worlds 20 / 20 / 18 of 20). RL-513's
+"locates the relation pair better than the community pair" and RL-526's side-effect reading withdrawn; dated notes at
+RL-513, RL-526, design doc, GLOSSARY E14, triangulation brief. q99 planted: child×article → parent×child 40 / 38 (ρ 0.1 /
+0.3), → article×article 35 / 38, article×article → article×affiliation 17 / 29 (q95 31 / 37). Real at q99: 51 / 4,200;
+{1,2} 36 / 50 (no-link 3 / 50). Multiple comparisons (statistic = median over the 50 real fits per cell; m = 84): {1,2}
+0.071, per-cell empirical p 0.020 (floor 1/51); family-wise max statistic raw p 0.157 (7 of 50 world maxima ≥ 0.071),
+scaled by each cell's (q95 − q50) p 0.765; Bonferroni / Holm need p < 0.0006 (≥ 1,679 worlds); normal p unusable
+({1,2} worlds median −0.021, max 0.065, SD 0.093). Surviving family-wise (scaled p 0.020): article×affiliation /
+article×journal → child×article {2,3}, {1,3}, real medians −0.006 to −0.002 vs worlds −0.050 / −0.041 — real child×article
+β {1,3} 0.999, {2,3} 0.994 vs worlds 0.959 [q95 0.972], 0.950 [0.960]. Citations web-checked: Holm 1979 (Scand. J. Stat.
+6(2) 65–70), Westfall & Young 1993 (Wiley), Benjamini & Hochberg 1995 (JRSS B 57, 289–300). Reading (descriptive; no
+decision): read scores per cell; {1,2} exploratory, not significant after correction; no community link in the fits;
+structures outside K 4 exist in general (co-authorship blocks by construction, K-6 evidence, other real-vs-world
+differences), their role in {1,2} untested. Offered: count of authors with ≥ 3 trial articles and their blocks' share.

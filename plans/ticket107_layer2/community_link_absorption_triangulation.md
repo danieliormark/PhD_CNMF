@@ -289,7 +289,7 @@ child×article link leaves seesaws toward parent×child (78 of 78 scores at ρ 0
 and an article×article link toward article×organisation (61 of 72); links in relations with a single-relation facet
 (organisations) leave none. Against it, or unexplained: an article×article link never leaves one toward child×article;
 and in link worlds the non-planted pairs of the same relation pair also exceed the reference at up to 20 % (5 %
-expected), so the reading locates the relation pair more sharply than the community pair.
+expected), so the reading locates the relation pair more sharply than the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]*
 
 **Real fits (50 per variant).** No child×article seesaw: the median over fits of each fit's largest child×article score
 toward parent×child (0.023) and toward article×article (0.025) is below the corresponding largest score of 47 and 50

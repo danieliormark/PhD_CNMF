@@ -1155,7 +1155,7 @@ worlds it is an **exploratory pooled no-link reference**, not a calibrated signi
 worlds (whole worlds resampled), which with 5 worlds still understates the uncertainty. Sharper versions need more worlds
 (RL-511 (g): 50 no-link worlds): a per-relation-pair 95th percentile, and a family-wise one — the 95th percentile over
 worlds of each world's largest score, which controls the chance of any false flag among a fit's 84 scores rather than per
-score.
+score. *(2026-12-09, RL-527:)* the pooled 95th percentile is 5 % only on average over the 84 cells (cell = relation pair × dimension pair); per cell its no-link rate is 0–80 % (the worlds inherit the real fits' pattern per dimension pair), 0–27 % per relation pair. Read each score against the same cell in the no-link worlds (empirical p-value, smallest 1/51 with 50 worlds), and claims about real data against the family-wise reference; Bonferroni / Holm need p-values below 0.05/84 and so ≈ 1,700 worlds. The 99th percentile (0.054) shrinks but does not remove the per-cell spread (0–5.5 % per relation pair) and loses weak article×article links (31 → 17 of 40 at ρ 0.1).
 
 ### E15. Outside single-relation facets, what lets the fit tell a community link from mixed loadings, and when does that fail?
 *(2026-12-07, owner: "We agreed that for leaf facets and their entities we cannot distinguish ... But what allows us to

@@ -3432,9 +3432,9 @@ cannot be excluded for real data. γ in diagonal fits flags a strong planted lin
 planted cells) but not a ρ-0.3 one (+0.02); real diagonal fits have γ > 0 in every cell. (g) 50 no-link worlds: pooled
 reference 0.032, family-wise 0.083; planted detection (20 worlds) repeats the RL-512 pattern with narrow intervals, but
 non-planted pairs in link worlds also exceed at up to 20 % (vs 5 %): the reading locates the relation pair better than
-the community pair. **Revision of RL-504/RL-512:** the real article×article → article×affiliation signal at pair {1,2}
+the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]* **Revision of RL-504/RL-512:** the real article×article → article×affiliation signal at pair {1,2}
 is NOT matched by no-link worlds once there are 50 of them (real median fit maximum 0.078 reached by 1 of 50 worlds;
-pair-{1,2} score above all 50; article×article rebuilds 0.81 of the pair's attributed tie weight vs 1.02 in the worlds,
+pair-{1,2} score above all 50 *[2026-12-09, RL-527: per-cell result only. Family-wise over the 84 cells (real cell median vs no-link world maxima): p 0.16 raw, 0.77 with each cell scaled by its no-link spread — not significant; {1,2} is exploratory.]*; article×article rebuilds 0.81 of the pair's attributed tie weight vs 1.02 in the worlds,
 5th percentile 0.85); γ in article×article, article×affiliation and article×journal is lower than in all 50 worlds.
 Size comparable to a weak planted link (ρ 0.1–0.3 by the score, weaker than ρ 0.1 by β and γ). Two explanations remain
 and are not separable with worlds drawn from the model itself: a weak community link carried in memberships, or
@@ -3696,10 +3696,40 @@ linked pair at weak links. Limit: every non-planted pair shares one dimension wi
 of the side-effect for pairs sharing a dimension is not testable in these worlds. Real approach 2, article × article →
 article × affiliation (50 fits): {1,2} above the line 42 / 50, median 0.071, top pair in 39; {0,2} 13 / 50, −0.051, top
 in 9; {1,3} top in 2; others ≤ 1 / 50 — one main pair plus a weaker one sharing dimension 2 (side-effect or a second
-excess, not separable). (2) No-link worlds are drawn from the fitted K-4 model (its loadings, diagonal cores, ties
+excess, not separable). *[2026-12-09 correction, RL-527: the 5 % / chance-1/3 baselines were wrong. Against the same cells in no-link worlds the non-planted hits are at their no-link rates (no side-effect); the co-occurrence count is uninformative (planted pairs fire in almost every link world); top-pair chance = no-link share 18 / 36 / 19 of 50, not 1/3; the {1,2} cell exceeds the line in 9 of 50 no-link worlds, not 2–3.]* (2) No-link worlds are drawn from the fitted K-4 model (its loadings, diagonal cores, ties
 independent given the loadings), so exceeding all 50 shows only that the data differ from the fitted model: (a) a weak
 community link (expressible at K 4, absorbed) or (b) structure outside the model's form — e.g. a further dimension
 between 1 and 2 (co-authorship circle without own organisations / topics) or blocks of ties from prolific authors / teams
 publishing in both (article × article ties are shared authors; damped by 1/(n_p − 1) but still blocks), which the model
 cannot generate without a separate dimension. Separating checks (content reading, K-6 read, misspecified no-link worlds)
 are on the RL-514 drop list, not decided. Job 26123985 finished 21:28 (both steps written).]*
+
+*[2026-12-09, **seesaw line, multiple comparisons, "are 1 and 2 linked", structures outside K 4; correction of RL-513 /
+RL-526** (owner: "1. how sound isin your opinion our method when we use 95 percentile which renders 5% of scores to be
+above the threshold? Shall we consider at least using 99th percentile? What are the pros/contras? 2. have you accounted
+for potential multiple comparisent problem and using holm, bonferoni or smth similar? I do not insist that they should be
+used, but I would consider their applicability 3. do I correctly understand that in real data under K=4 we have 2
+communities linked? 4. are structures the model under K=4 cannot represent hypothetical (can exist and planted worlds test
+showed that they are not represented by the model) or we suspect/know thet they exist in our data?"; RL-527; scratch
+readings of saved results, no fits). **Correction:** the pooled line (0.032) is 5 % only on average over the 84 cells
+(relation pair × dimension pair); per cell its no-link rate is 0–80 % (no-link worlds inherit the real fits' pattern per
+dimension pair). Against the same cells: non-planted pairs in link worlds exceed at their no-link rates (no spill-over;
+RL-513's "relation pair better than community pair" and RL-526's side-effect reading withdrawn); top-pair chance is the
+no-link share (18 / 36 / 19 of 50), so the dimension pair is located well for child × article → parent × child and
+article × article → article × affiliation links, not informatively for child × article → article × article. (1) q99
+(0.054) vs q95: fewer chance exceedances per score (0.84 vs 4.1 per fit) but still 0–5.5 % per relation pair, 58 % of
+no-link fits with ≥ 1 exceedance, and weak article × article links lost (31 → 17 of 40 at ρ 0.1); proposed (not decided):
+read each score against its own cell (empirical p-value), claims about real data family-wise, percentile lines only as
+plot markers. (2) Family-wise reference existed (RL-511/513, max statistic, Westfall & Young 1993) but the {1,2} headline
+was per cell. Bonferroni / Holm (1979) need p < 0.05/84 = 0.0006 → ≈ 1,700 worlds; normal p-values unusable (skewed); BH
+(1995) same limit. Max statistic on real cell medians: {1,2} 0.071, per-cell p 0.02, family-wise p 0.16 (raw) / 0.77
+(scaled by each cell's no-link spread) — not significant; exploratory. Four cells into child × article ({1,3}, {2,3},
+from article × affiliation and article × journal) survive (scaled p 0.02): negative scores, not seesaws; real child ×
+article β 0.999 / 0.994 vs world refits 0.959 / 0.950. (3) No: cores diagonal; {1,2} is a possible co-authorship excess
+(β 0.81 vs worlds 1.02; article × affiliation 1.08 vs q95 1.055), not significant after correction, not separable from
+misspecification. (4) The planted worlds never contained such structures; non-representability follows from the model's
+form. Blocks of co-authorship ties exist by construction (an author's n ≥ 3 articles); more dimensions: some evidence (K 6
+adds an abstract-check excess, RL-466/482; article × article soft closure 1.060 → 0.992, RL-481); other real-vs-world
+differences exist (child × article cells; γ lower in three relations, RL-513). Their role in {1,2} untested; separating
+checks on the RL-514 drop list; offered: count of authors with ≥ 3 trial articles and their blocks' tie-weight share
+(saved data, counts only).]*

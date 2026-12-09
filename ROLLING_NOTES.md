@@ -24,7 +24,7 @@
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
 * **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
-* **Seesaw clarified (RL-526):** relation pair reliable; top-scoring dimension pair planted in 18–20 / 20 worlds at ρ 0.1–0.3; real {1,2} top in 39 / 50 fits; weak link vs structure outside the K-4 model not separable (checks on the RL-514 drop list).
+* **Seesaw readings (RL-526 → corrected RL-527):** pooled line 0.032 is 5 % only on average; per cell 0–80 % → read each score against its own cell; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory, not significant. No community link in fits. Offered: count of authors with ≥ 3 trial articles (counts only). Proposed: per-cell empirical p + family-wise for real claims.
 * **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 FINISHED 21:28 (both steps written; RL-526)** — next: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP readings stand. s_cal explained (RL-525).
 * **Other open items:** method-note wording (owner); whether the RL-504 readings enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
@@ -32,110 +32,154 @@
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 
-## Latest output (2026-12-08, reply to "1. what do you mean by It finds the right relation pair better than the right pair of dimensions. 2. what do you mean by or structure the K-4 model doesn't represent;"; RL-526)
+## Latest output (2026-12-09, reply to "1. how sound isin your opinion our method when we use 95 percentile ... 2. have you accounted for potential multiple comparisent problem ... 3. ... 2 communities linked? 4. are structures the model under K=4 cannot represent hypothetical ..."; RL-527)
 
-Job 26123985 finished at 21:28. Both steps ran and wrote their outputs. My next step is to compare the old and new "community lost" counts and amend RL-503, 512, 513, 520 and 521.
+Working through your questions turned up an error in yesterday's answer (RL-526) and in the RL-513 sentence it explained. It bears on questions 1–3, so the correction comes first.
 
-### 1. "It finds the right relation pair better than the right pair of dimensions"
+### 0. Correction: the 0.032 line is not a 5 % line in each cell
 
-**What the seesaw score reads.** It is computed for three things at once:
-- a relation r in which a pair of dimensions {k, l} is **under-rebuilt**: the fit puts less tie weight on the pair than the data do;
-- a relation r′ that shares a facet with r, in which the same pair is **over-rebuilt**;
-- the pair of dimensions {k, l} itself.
+**Terms.**
+- A **cell** is one ordered relation pair (r → r′) combined with one dimension pair {k, l}. Each fit has 14 relation pairs × 6 dimension pairs = 84 cells, so it gets 84 seesaw scores.
+- The **no-link worlds** are the 50 planted worlds without a link. Each is drawn from one real K-4 fit and then refitted.
+- **The line (0.032)** is the 95th percentile of all 4,140 no-link scores, pooled over the cells. So 5 % of no-link scores lie above it on average over all cells, not in each cell.
 
-$$s = \min\big(1-\beta_r\{k,l\},\; \beta_{r'}\{k,l\}-1\big)$$
+**What I missed.** The share of no-link scores above the line ranges from 0 % to 80 % between cells. The reason is that the no-link worlds are drawn from the real fits, so they inherit each fit's pattern per dimension pair. Two examples:
+- in child × article → article × article, pairs {1, 3} and {2, 3} are above the line in 80 % of no-link worlds;
+- in article × article → article × affiliation, pair {1, 2} is above it in 18 %.
 
-- β_r{k, l}, the pair rebuild ratio, is the tie weight the fit's reconstruction puts between dimensions k and l in relation r, divided by the tie weight the data put there.
-- Each tie is split over the dimension pairs by the fitted weighted memberships of its two ends. Data and reconstruction are split the same way.
-- β = 1 means the pair is rebuilt as in the data; below 1 it is under-rebuilt; above 1 it is over-rebuilt.
-- s is positive only when both things happen: the pair is under-rebuilt in r and over-rebuilt in r′.
+Yesterday I compared everything with 5 %. Table 1 compares each count with the same cells in the no-link worlds.
 
-Worked example: β_r = 0.85 and β_r′ = 1.08 give s = min(0.15, 0.08) = 0.08.
+*Table 1. Link worlds read against the same cells in no-link worlds.* The worlds take their truth from real stage-2 fits; 20 link worlds per row, 50 no-link worlds.
+- Columns 3–4: scores above the line in the link worlds (observed) vs the number expected from the same cells' rate in no-link worlds. There are 40 planted-pair scores per row, and 76–80 other-pair scores.
+- Column 5: worlds whose highest-scoring dimension pair is {0, 1} or {2, 3}, in link worlds (of 20) vs no-link worlds (of 50).
 
-A positive score therefore makes two claims:
-- **The relation pair (r → r′):** a link may sit in relation r. The entities of the facet that r shares with r′ took it into their loadings, which is how r′ got the surplus.
-- **The dimension pair {k, l}:** the link joins dimensions k and l.
+| Link in, ρ | Read toward r′ | Planted pairs: observed / expected | Other pairs: observed / expected | Top pair {0,1} or {2,3}: link / no-link worlds |
+|---|---|---|---|---|
+| child × article, 0.1 | parent × child | 40 / 3.2 | 7 / 6.0 | 20 of 20 / 18 of 50 |
+| child × article, 0.3 | parent × child | 39 / 3.2 | 11 / 6.0 | 20 of 20 / 18 of 50 |
+| child × article, 0.1 | article × article | 37 / 16 | 16 / 16 | 20 of 20 / 36 of 50 |
+| child × article, 0.3 | article × article | 39 / 16 | 14 / 16 | 20 of 20 / 36 of 50 |
+| article × article, 0.1 | article × affiliation | 31 / 5.2 | 9 / 8.9 | 18 of 20 / 19 of 50 |
+| article × article, 0.3 | article × affiliation | 37 / 5.2 | 14 / 9.7 | 18 of 20 / 19 of 50 |
 
-**The line.** A score counts as "above the line" when it exceeds 0.032. That is the 95th percentile of all scores in 50 planted worlds without a link, so with no link 5 % of scores are above the line by construction.
+What changes:
+- **Withdrawn:**
+  - the claim that pairs without a link are above the line in 9–21 % of cases against 5 % expected;
+  - my "side-effect" reading;
+  - RL-513's "the reading locates the relation pair better than the community pair".
 
-**What the planted worlds show.** Each link world has a link planted on two of its six dimension pairs, {0, 1} and {2, 3}. The other four pairs have no link.
+  Pairs without a link are above the line at their own no-link rate (column 4), so there is no spill-over. Yesterday's co-occurrence column told us nothing: planted pairs are above the line in almost every link world, so any other hit has to fall in such a world.
+- **The chance level for the top pair is the no-link column, not 1/3.**
+  - For links read toward parent × child and toward article × affiliation, the dimension pair is located well.
+  - For child × article → article × article, the planted pair {2, 3} is already on top in 36 of 50 no-link worlds, so that row says little.
+- **Wrong relations:** cells outside the relation that carries the link are above the line about as often as in no-link worlds.
+  - child × article link: 48 and 67 hits vs 37 expected, of 1,180;
+  - article × article link: 29 and 26 vs 63 expected, of about 1,300.
+- **Real {1, 2}:** in the no-link worlds this cell is above the line in 9 of 50, not "2–3 of 50". In the real fits it is above in 42 of 50.
 
-*Table 1. Seesaw scores in planted link worlds.* The worlds take their truth from real stage-2 fits; fits start as the real fits do; real density; 20 worlds per row. ρ is the planted link strength (0.1 weak, 0.6 strong).
-- Columns 3–4: scores above the line ÷ scores read (one score per fit and dimension pair). Without a link, 5 % are expected. Each world has 2 planted and 4 other pairs, and fewer "other" scores are read when a pair has under 25 attributed ties.
-- Column 5: how many of column 4's hits come from worlds where neither planted pair is above the line.
-- Column 6: worlds whose highest-scoring pair is one of the two planted pairs. Chance is 2 of 6, about 7 of 20.
+### 1. Is the 95th percentile sound? Would the 99th be better?
 
-| Link planted in, ρ | Read toward r′ | Planted pairs above the line | Other pairs above the line | Other-pair hits with no planted pair above | Highest-scoring pair is planted |
-|---|---|---|---|---|---|
-| child × article, 0.1 | parent × child | 40 / 40 | 7 / 80 (9 %) | 0 of 7 | 20 / 20 |
-| child × article, 0.3 | parent × child | 39 / 40 | 11 / 80 (14 %) | 0 of 11 | 20 / 20 |
-| child × article, 0.1 | article × article | 37 / 40 | 16 / 76 (21 %) | 0 of 16 | 20 / 20 |
-| child × article, 0.3 | article × article | 39 / 40 | 14 / 76 (18 %) | 0 of 14 | 20 / 20 |
-| article × article, 0.1 | article × affiliation | 31 / 40 | 9 / 77 (12 %) | 1 of 9 | 18 / 20 |
-| article × article, 0.3 | article × affiliation | 37 / 40 | 14 / 80 (18 %) | 0 of 14 | 18 / 20 |
+**Short answer:** moving to the 99th percentile would not fix the main weakness. Reading each cell against its own no-link distribution would. As a pooled line, neither percentile means what it seems to mean.
 
-I left out the ρ 0.6 rows. At that strength part of the link stays in the core matrix and the seesaw is weaker: 18–21 of 40 planted pairs are above the line, and the top pair is planted in 12–13 of 20 worlds.
+*Table 2. The pooled line at the 95th and the 99th percentile.* 50 no-link worlds, 4,140 scores, 84 cells per fit. In the "Planted" rows, the numbers are planted pairs above the line, of 40 (20 link worlds × 2 pairs), at ρ 0.1 / 0.3.
 
-**What I meant, plus a sharper version:**
-- **The relation pair is reliable.** When the under-rebuilt relation r is *not* the one carrying the link, 2–6 % of scores are above the line, which is the no-link rate. The reading rarely points at the wrong relation.
-- **Reading "every dimension pair above the line" gives too many pairs.** Pairs without a link are above the line in 9–21 % of cases, against 5 % expected. My sentence referred to this (RL-513).
-- **These extra pairs are a side-effect of the real link, not independent false alarms.** Nearly all of them occur in worlds where a planted pair is also above the line: 1 exception in 71 hits (column 5).
-- **Reading "the highest-scoring dimension pair" is reliable for weak links.** That pair is a planted one in 18–20 of 20 worlds at ρ 0.1–0.3, against about 7 of 20 by chance. This is new today, from saved results with no fits. For this reading my sentence was too pessimistic.
-- **Limit:** in these worlds, every pair without a link shares one dimension with each planted pair. For example, {0, 2} shares 0 with {0, 1} and 2 with {2, 3}. So we can't tell whether the side-effect prefers pairs that share a dimension with the linked pair.
-
-**Applied to the real data.**
-
-*Table 2. Real approach-2 fits (50 = 10 hold-out groups × 5 seeds), relation pair article × article → article × affiliation.*
-- Column 2: fits whose score for the pair is above the line. Without a link, about 2–3 of 50 are expected.
-- Column 3: median score over the 50 fits.
-- Column 4: fits in which this pair has the highest of the six scores.
-
-| Dimension pair | Above the line | Median score | Highest-scoring pair in |
-|---|---|---|---|
-| {1, 2} | 42 / 50 | 0.071 | 39 fits |
-| {0, 2} | 13 / 50 | −0.051 | 9 fits |
-| {1, 3} | 0 / 50 | −0.020 | 2 fits |
-| {0, 1} | 1 / 50 | −0.306 | 0 |
-| {0, 3} | 0 / 50 | −0.296 | 0 |
-| {2, 3} | 0 / 50 | −0.050 | 0 |
-
-The real data have the same shape as a planted link: one main pair plus a weaker one.
-- {1, 2} is the best-supported dimension pair. As a noise yardstick, the seed SD of its score is 0.038, and the medians of all 10 hold-out groups lie between 0.042 and 0.105 (RL-504/513).
-- {0, 2} shares dimension 2 with {1, 2}. It may be a side-effect of {1, 2}, or a second, weaker excess. The planted worlds can't separate these, because of the limit above.
-
-### 2. "Structure the K-4 model doesn't represent"
-
-**What was compared.** Each of the 50 no-link worlds is drawn from one real K-4 fit:
-- the world takes the fit's loadings and its diagonal core matrices, so it has no community links;
-- each cell's ties are drawn on their own, Poisson with mean s_cal × x̂_ij.
-
-A world therefore contains only what a K-4 model with diagonal core matrices can produce: four overlapping dimensions, with each tie drawn independently given the loadings. The real {1, 2} score (median 0.071) is higher than the {1, 2} score in all 50 worlds (highest 0.065).
-
-That shows only that the real data differ from the fitted model in a way that leaves this seesaw. Two kinds of difference fit the result.
-
-**(a) A weak community link, which the model's form can express.**
-- The true article × article core matrix has an off-diagonal cell between dimensions 1 and 2.
-- Every dimension-1 article is then a bit more likely to share an author with every dimension-2 article, in proportion to their loadings.
-- A K-4 model can express this with one non-zero core cell. The fit put it into mixed loadings instead, as it does in the planted worlds.
-- By its score, it would be the size of a planted link of ρ 0.1–0.3.
-
-**(b) Structure the model's form cannot express.** Here the data have a shape that no K-4 model of this form can reproduce, whatever its core matrices. The fit would have to squeeze it into dimension-1/2 loadings of the articles involved, which would leave the same seesaw. This last step has not been tested. Two examples:
-1. **More than four dimensions.** A group of articles between 1 and 2 forms its own co-authorship circle but has no organisations or topics of its own. At K 4 there is no dimension left for it, so it is split over 1 and 2.
-2. **Ties that come in blocks.** An article × article tie means the two articles share an author. A prolific author or a stable team publishing in both 1 and 2 ties all their articles to each other at once. The result is a block of ties among a few specific articles; our weight 1/(n_p − 1) damps it, but it stays a block. The model draws every article pair independently from the loadings, so it cannot produce such a block except through a separate dimension. None of the 50 worlds contains one.
-
-*Table 3. What each explanation would mean, and which check could separate it.*
-
-| Explanation | What it would mean | Check that could separate it |
+| | 95th percentile | 99th percentile |
 |---|---|---|
-| (a) weak link | dimensions 1 and 2 are related through co-authorship as wholes | content reading: the 1–2 co-authorship ties spread over many articles of both dimensions |
-| (b1) a further dimension | a smaller co-authorship group sits between 1 and 2 | K-6 read on the saved fits: does the excess move into a new dimension? |
-| (b2) blocks of ties | a few author teams work across 1 and 2 | content reading: the ties concentrate on a few authors; or worlds with planted author blocks ("misspecified no-link worlds") |
+| Line (90 % range when the worlds are resampled) | 0.032 (0.031–0.034) | 0.054 (0.051–0.056) |
+| Share of no-link scores above it, range over the 14 relation pairs | 0–27 % | 0–5.5 % |
+| Scores above it per no-link fit (of 84), mean | 4.1 | 0.84 |
+| No-link fits with at least one score above it | 98 % | 58 % |
+| Planted, child × article → parent × child | 40 / 39 | 40 / 38 |
+| Planted, article × article → article × affiliation | 31 / 37 | 17 / 29 |
+| Real {1, 2} cell: real fits above it, of 50 (no-link worlds above it, of 50) | 42 (9) | 36 (3) |
 
-**Why the worlds can't decide.** Every world is drawn from the model, so it only shows what the fit does with data the model can produce. To learn what the fit does with a fifth dimension or with author blocks, the worlds would have to contain them.
+**For the 99th percentile:**
+- Chance exceedances per score drop five-fold (1 % instead of 5 %).
+- Strong links are still found: child × article → parent × child barely changes.
 
-The three checks in Table 3 are on the list I proposed to drop as curiosity (RL-514), and you haven't decided on that list. For the thesis I'd keep the one line already proposed: "Dimensions 1 and 2 share more co-authorship than four overlapping dimensions generate; the data cannot tell whether this is a weak link or structure outside the K-4 model."
+**Against:**
+- It loses weak article × article links, which are the size the real {1, 2} pattern resembles: 31 → 17 of 40 at ρ 0.1.
+- It only shrinks the per-cell problem; it doesn't remove it. Relation pairs still range from 0 to 5.5 %, and the {1, 2} cell is still at 6 %.
+- It doesn't solve the many-cells problem: 58 % of no-link fits still have at least one score above it (question 2).
+- A per-cell 99th percentile can't be estimated from 50 worlds: it would just be the single highest score. That needs several hundred worlds per cell.
 
-Recorded as RL-526, with no decision. The new numbers (Table 1, columns 5–6; Table 2) come from scratch readings of saved results; no fits were run.
+**What I'd do instead:**
+- Read each score against the same cell in the no-link worlds, and report where it ranks there, as an empirical p-value: the share of no-link scores at or above it. Report that instead of "above or below a line". With 50 worlds the smallest possible p-value is 1/51 ≈ 0.02.
+- For claims about the real data, use a family-wise reference (question 2).
+- Keep a percentile line only as a descriptive marker in plots. Whether it is the 95th or the 99th then matters little.
+
+### 2. Multiple comparisons
+
+**The problem here.** For the real data we read 84 cells per approach and then discussed the one that stood out, {1, 2}. Even with no link anywhere, some cell is always the highest. The question is whether {1, 2} is higher than the highest cell of a no-link world.
+
+**What was already accounted for.** RL-511/513 built a family-wise reference: take each no-link world's largest score over its 84 cells. The 95th percentile of these 50 maxima is 0.083. This is the max-statistic idea behind resampling-based multiple testing (Westfall & Young 1993). It controls the chance of any false flag among the 84 cells, and it allows for correlation between cells.
+
+The headline claim, however, was a per-cell comparison: "the real {1, 2} score is above all 50 worlds' {1, 2} scores". It was not corrected for having scanned 84 cells.
+
+**Bonferroni and Holm.**
+- **Bonferroni:** a cell counts only if its p-value is below 0.05 ÷ 84 = 0.0006.
+- **Holm (1979):** the same test done step by step. The smallest p-value must be below 0.05/84, the next below 0.05/83, and so on. It always rejects at least as much as Bonferroni.
+- Both are valid whatever the correlation between cells. Both are conservative when cells are correlated, and ours are: one β enters several scores, and dimension pairs share dimensions.
+- **They can't be applied with 50 worlds.** Our p-values come from ranking against the worlds, so the smallest possible is 1/51 ≈ 0.02, far above 0.0006. Reaching 0.0006 would take about 1,680 no-link worlds, 34 times what we have.
+- Normal-approximation p-values are not an option either, because the world scores are strongly skewed. In the {1, 2} cell the median is −0.021 and the highest is 0.065, but the SD is 0.093 because of a long tail of negative scores.
+- **False-discovery-rate control** (Benjamini & Hochberg 1995) runs into the same limit: 50 worlds give p-values that are too coarse. It is also proven for independent statistics, and ours are not independent.
+
+**The max-statistic test applied to the real data (new today).** For each cell, the statistic is the median over the 50 real fits.
+- **{1, 2} (article × article → article × affiliation):** the real median is 0.071, the highest of the 84 cells.
+  - Per cell, it is above all 50 worlds' scores for that cell (p = 0.02).
+  - Family-wise, scores as they are: 7 of 50 no-link worlds have a largest score of at least 0.071, so p = 0.16.
+  - Family-wise, with each cell's score scaled by its own no-link spread, (score − median) ÷ (95th percentile − median): p = 0.77. The {1, 2} cell has a wide no-link spread, so 0.071 is unremarkable on that scale.
+- **So, corrected for the 84 cells, the {1, 2} excess is not significant at the 5 % level.** It is the highest real cell, but a no-link world produces a highest cell that high about once in six.
+- **Four cells do survive the family-wise test.** They lead from article × affiliation and from article × journal into child × article, at pairs {1, 3} and {2, 3}; scaled p = 0.02, the smallest possible.
+  - Their scores are negative, so they are not seesaws.
+  - They show a difference between the real data and the model's own worlds. The real fits rebuild the child × article tie weight between dimensions 1 and 3 and between 2 and 3 in full (β 0.999 and 0.994). Refits of worlds drawn from the model under-rebuild it (median β 0.959 and 0.950; 95 % of worlds below 0.972 and 0.960).
+
+**Where corrections are not needed:** the planted calibration, which estimates rates with intervals rather than testing, and the descriptive readings.
+
+**My recommendation:** treat {1, 2} as exploratory. It was found by scanning, it was not specified in advance, and it is not significant after correction. A possible thesis line: "Of the 84 relation-pair × dimension-pair cells, the co-authorship cell for dimensions 1 and 2 had the largest seesaw score (median 0.071); corrected for the 84 cells read, it is not significant (family-wise p 0.16)."
+
+A confirmatory test would need about 1,700 no-link worlds, or a test specified in advance on independent data. I don't think either is worth it.
+
+### 3. Are two communities linked in the real data at K 4?
+
+No, for three reasons.
+1. **In the fitted model, no dimensions are linked.** Every core matrix of every real fit is diagonal: the off-diagonal share of reconstructed tie weight is 0.0000 in every relation (RL-481/513). The model describes four overlapping dimensions. All tie weight between dimensions is carried by entities with mixed loadings, so in that sense every pair of dimensions shares ties.
+2. **For {1, 2} we found an excess, not a link.** Dimensions 1 and 2 share more co-authorship than the worlds drawn from the K-4 model produce.
+   - The fit rebuilds 81 % of the co-authorship tie weight attributed to the pair; the worlds' median is 102 %. The shortfall is 1.6 % of all co-authorship tie weight.
+   - In article × affiliation the same pair is over-rebuilt: 108 %, while 95 % of worlds stay below 105.5 %.
+   - This is the pattern an absorbed link would leave, about the size of a weak planted link.
+3. **It is weak evidence.** It is not significant after correcting for the 84 cells (question 2). Even if real, it can't be told apart from structure outside the model (question 4).
+
+The semantic relations show nothing similar: child × article has no seesaw. Approach 1 has no planted calibration, and nothing there exceeds the family-wise reference.
+
+The accurate wording is therefore "a possible excess of co-authorship between dimensions 1 and 2", not "two linked communities".
+
+### 4. Structures outside the K-4 model: hypothetical, or present in our data?
+
+**First, a correction to the premise.** The planted worlds never contained such structures, so they did not test them. That a K-4 model can't represent them follows from the model's form:
+- one loading matrix per facet, shared by all of that facet's relations;
+- four dimensions;
+- a reconstruction in which every tie between two entities comes from their loadings, x̂_ij = Σ_k Σ_l U_ik Z_kl U_jl.
+
+A small block of ties among a few specific articles, or a fifth group, has no place in that form except by bending the four dimensions.
+
+**Whether they are in our data.**
+
+*Table 3. Structures outside the K-4 model.* Column 2: whether the structure is present. Column 3: the evidence. Column 4: whether it has been shown to produce the {1, 2} reading.
+
+| Structure | In our data? | Evidence | Shown to cause {1, 2}? |
+|---|---|---|---|
+| Blocks of co-authorship ties | Yes, by construction | An author with n ≥ 3 trial articles ties all of them to each other: n(n − 1)/2 article pairs, each weighted 1/(n − 1). How many such authors the trial has, and how large their blocks are, is not on record. | Not tested |
+| More dimensions than four | Some evidence | In approach 2, K 6 adds structure that K 4 lacks: an abstract-check excess of +10.8 × 10⁻³, 4.8 SE (RL-466/482). The article × article soft closure ratio moves from 1.060 at K 4 to 0.992 at K 6 (−0.068 ± 0.009, RL-481). | Not tested (K-6 read) |
+| Other differences between the data and the model's worlds | Yes | The four child × article cells of question 2 (family-wise p 0.02). Also γ (how much opening the cheapest link would raise the loss) is lower in the real fits than in all 50 worlds in article × article, article × affiliation and article × journal: 0.59 vs a median of 0.73 for article × article. Opening a link still raises the loss everywhere. | These differences lie elsewhere, not at {1, 2} |
+
+So it is known that the real data contain structure the K-4 model doesn't represent, as would be true for any model. That such structure produces the {1, 2} reading is a hypothesis, and so is the weak link.
+
+The checks that would decide (a content reading of the co-authorship ties between dimensions 1 and 2, a K-6 read, worlds with planted author blocks) are on the RL-514 drop list, which you haven't decided on. There is one cheap step if you want it: count the trial's authors with 3 or more articles and the share of co-authorship tie weight their blocks carry, overall and between dimensions 1 and 2. That uses saved data, takes a few minutes on incline, outputs counts only, and keeps the data on RDS.
+
+Recorded as RL-527, with dated correction notes at RL-513, RL-526, GLOSSARY E14 and the triangulation brief; nothing was decided. The new numbers come from scratch readings of saved results; no fits were run.
+
+References: Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics* 6(2), 65–70. Westfall, P. H., & Young, S. S. (1993). *Resampling-Based Multiple Testing*. Wiley. Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *Journal of the Royal Statistical Society, Series B* 57, 289–300.
 
 ## Owner questions in progress (2026-11-27, W4 follow-up; RL-413–418) — address one at a time
 
