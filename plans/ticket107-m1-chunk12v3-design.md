@@ -3733,3 +3733,28 @@ adds an abstract-check excess, RL-466/482; article × article soft closure 1.060
 differences exist (child × article cells; γ lower in three relations, RL-513). Their role in {1,2} untested; separating
 checks on the RL-514 drop list; offered: count of authors with ≥ 3 trial articles and their blocks' tie-weight share
 (saved data, counts only).]*
+
+*[2026-12-09, **per-cell seesaw reading DECIDED; author-block analysis** (owner: "1. I agree with Reading each cell
+against its own no-link distribution would. But be careful with the interpretation - what would such comparicent mean
+mathematically and substantively 2. you can make the analysis you rproposed related to count the trial's authors with 3
+or more articles and the share of co-authorship tie weight their blocks carry, overall and between dimensions 1 and 2. But
+please explain what is its purpose: what it can show"; RL-528). **Decided (owner): each seesaw score is read against the
+same cell (relation pair × dimension pair) in the no-link worlds**, p_c = (1 + #worlds with score ≥ T_c) / (1 + W), T_c
+= median over real fits. Interpretation recorded with it: a model check (parametric-bootstrap style) of "the fitted K-4
+description without links is the whole truth", not a test of a link; one-sided (a seesaw needs s > 0 and small p);
+conservative (median of fits vs single-fit worlds); resolution 1/51; conditional on the fitted dimensions; a small p
+admits a link, structure outside the model, or differences between world generation and real data; family-wise
+reference for claims about real data (proposed in RL-527, not part of the owner's words). Example: score 0.033 has p ≈
+0.18 in article × article → article × affiliation {1,2} but ≈ 0.78 in child × article → article × article {2,3}.
+Author blocks (`fit/author_blocks.py`, saved build + 50 approach-2 K-4 fits; counts and shares only): 158 of 10,052
+authors have ≥ 3 trial articles (max 17); their blocks touch 840 of 1,107 tie cells and carry 36 % of co-authorship tie
+weight (6+ articles: 10 %). {1,2}: 58 % [47–66] of its attributed tie weight from block authors (overall 36 %, other
+pairs and within dimensions 30–39 %, {0,2} 53 %); half from 14 [10–18] authors vs 27–29 for same-size pairs {0,3},
+{1,3}; effective number 32 [25–45] vs 71–75 [56–89]. Concentrated pairs {1,2}, {2,3} under-rebuilt (0.81, 0.88), {0,2}
+concentrated but 1.05 — no relation established with six pairs. Side result: the reconstruction puts 0.1–0.4 % of each
+pair's data weight back on the tie cells themselves — β compares dimension-level totals; blocks act only through
+loadings; planted worlds draw co-authorship cell by cell (no blocks), so every article × article calibration assumes
+less clustering than the data (36 % of weight in blocks). Reading (descriptive): the {1,2} excess sits in co-authorship
+carried by few authors with several articles — fits (b2) "a few authors / teams bridge 1 and 2" better than (a) a
+dimension-level link; cause not established; {1,2} exploratory. A decisive test needs fits (refit without the largest
+blocks, or planted worlds with blocks), not proposed.]*

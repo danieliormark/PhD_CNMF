@@ -1,0 +1,46 @@
+{
+ "data": {
+  "persons": 10052,
+  "persons_by_articles": {
+   "1": 9259,
+   "2": 635,
+   "3": 112,
+   "4": 22,
+   "5": 9
+  },
+  "persons_6plus": 15,
+  "persons_3plus": 158,
+  "max_articles": 17,
+  "articles_3plus_q50_q90": [
+   3.0,
+   5.0
+  ],
+  "tie_cells": 1107,
+  "tie_cells_touching_a_block": 840,
+  "share_weight_from_3plus": 0.3556484117496086,
+  "share_weight_from_2": 0.6443515882503914,
+  "share_weight_from_6plus": 0.10189616417032336,
+  "concentration_all": {
+   "persons": 793,
+   "n_eff": 439.83359231593863,
+   "persons_for_half": 209,
+   "top10_share": 0.08662053767865278
+  }
+ },
+ "checks": {
+  "rebuild_max_rel_err": 3.119238733730334e-16,
+  "fits_checked": 50,
+  "max_abs_err_data_share": 4.85722573273506e-17,
+  "max_abs_err_beta": 8.881784197001252e-16
+ }
+}
+01: share 0.0313 | from 3+ 0.308 [0.221, 0.385] | n_eff 61.9 | half by 24 | top10 0.287 | beta 1.306 = ties 0.002 + empty 1.304 | ties top10 0.003 vs others 0.002 | top10 share of tie-cell shortfall 0.288
+02: share 0.0191 | from 3+ 0.530 [0.356, 0.682] | n_eff 26.0 | half by 10 | top10 0.515 | beta 1.051 = ties 0.004 + empty 1.049 | ties top10 0.005 vs others 0.002 | top10 share of tie-cell shortfall 0.514
+03: share 0.0428 | from 3+ 0.371 [0.325, 0.425] | n_eff 71.1 | half by 27 | top10 0.245 | beta 1.296 = ties 0.002 + empty 1.294 | ties top10 0.001 vs others 0.002 | top10 share of tie-cell shortfall 0.246
+12: share 0.0435 | from 3+ 0.575 [0.474, 0.659] | n_eff 31.8 | half by 14 | top10 0.432 | beta 0.813 = ties 0.004 + empty 0.809 | ties top10 0.006 vs others 0.002 | top10 share of tie-cell shortfall 0.431
+13: share 0.0456 | from 3+ 0.378 [0.312, 0.446] | n_eff 75.2 | half by 29 | top10 0.245 | beta 1.002 = ties 0.002 + empty 1.001 | ties top10 0.002 vs others 0.002 | top10 share of tie-cell shortfall 0.245
+23: share 0.0288 | from 3+ 0.391 [0.271, 0.508] | n_eff 39.7 | half by 15 | top10 0.379 | beta 0.881 = ties 0.001 + empty 0.880 | ties top10 0.001 vs others 0.001 | top10 share of tie-cell shortfall 0.379
+00: share 0.0997 | from 3+ 0.300 [0.216, 0.388] | n_eff 67.6 | half by 27 | top10 0.272 | beta 0.860 = ties 0.002 + empty 0.858 | ties top10 0.003 vs others 0.002 | top10 share of tie-cell shortfall 0.272
+11: share 0.2189 | from 3+ 0.328 [0.255, 0.384] | n_eff 125.7 | half by 58 | top10 0.181 | beta 1.028 = ties 0.003 + empty 1.025 | ties top10 0.006 vs others 0.002 | top10 share of tie-cell shortfall 0.180
+22: share 0.1235 | from 3+ 0.357 [0.262, 0.465] | n_eff 64.7 | half by 28 | top10 0.269 | beta 1.011 = ties 0.003 + empty 1.008 | ties top10 0.008 vs others 0.002 | top10 share of tie-cell shortfall 0.268
+33: share 0.3446 | from 3+ 0.341 [0.315, 0.361] | n_eff 205.4 | half by 90 | top10 0.127 | beta 0.965 = ties 0.002 + empty 0.963 | ties top10 0.005 vs others 0.001 | top10 share of tie-cell shortfall 0.127

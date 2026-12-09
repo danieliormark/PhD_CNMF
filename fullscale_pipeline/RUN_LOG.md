@@ -7194,3 +7194,30 @@ article×journal → child×article {2,3}, {1,3}, real medians −0.006 to −0.
 decision): read scores per cell; {1,2} exploratory, not significant after correction; no community link in the fits;
 structures outside K 4 exist in general (co-authorship blocks by construction, K-6 evidence, other real-vs-world
 differences), their role in {1,2} untested. Offered: count of authors with ≥ 3 trial articles and their blocks' share.
+
+### RL-528 — 2026-12-09 — Per-cell seesaw reading decided (owner); author blocks in co-authorship (saved build and fits; no fits)
+Owner: "1. I agree with Reading each cell against its own no-link distribution would. But be careful with the
+interpretation - what would such comparicent mean mathematically and substantively 2. you can make the analysis you
+rproposed related to count the trial's authors with 3 or more articles and the share of co-authorship tie weight their
+blocks carry, overall and between dimensions 1 and 2. But please explain what is its purpose: what it can show".
+**Decided:** seesaw scores are read per cell against the same cell in the no-link worlds (empirical p, (1 + #≥) / 51);
+interpretation as a model check of the fitted no-link K-4 description (design doc entry). Illustration (scratch): score
+0.033 → p ≈ 0.18 in article×article → article×affiliation {1,2}, ≈ 0.78 in child×article → article×article {2,3} (no-link
+median 0.047, q95 0.063). New `fit/author_blocks.py` → `fit/results/stage2/author_blocks.{json,log}` (30 s, incline;
+approach 2, K 4, 50 stage-2 fits, aligned numbering, weighted memberships; counts and shares only, no person identifiers).
+Decomposition: x_AB = Σ_shared g_p / |S_A ∪ S_B| / (s_A s_B)^¼, g_p = 1/(n_p − 1), split over shared persons by g_p /
+Σ g_q. Checks: P5 rebuilt from P1's byline pattern, max relative error 3.1e-16; data_pair_share and β vs stored
+community_link_readings: max |Δ| 4.9e-17 / 8.9e-16 (50 fits). Data: 10,052 persons; 1 / 2 / 3 / 4 / 5 / 6+ trial
+articles: 9,259 / 635 / 112 / 22 / 9 / 15 (max 17); 1,107 tie cells, 840 touching a block (n_p ≥ 3); tie weight from
+n_p ≥ 3 0.356, n_p = 2 0.644, n_p ≥ 6 0.102; all co-authorship: 793 contributing persons, half by 209, effective number
+440, top-10 share 0.087. Per pair (median [q05, q95] over 50 fits): share / from n_p ≥ 3 / persons for half / effective
+number / top-10 share / β: {0,1} 0.031 / 0.308 [0.221, 0.385] / 24 / 62 [45, 76] / 0.287 / 1.306; {0,2} 0.019 / 0.530
+[0.356, 0.682] / 10 / 26 [19, 33] / 0.515 / 1.051; {0,3} 0.043 / 0.371 [0.325, 0.425] / 27 / 71 [56, 89] / 0.245 / 1.296;
+{1,2} 0.043 / 0.575 [0.474, 0.659] / 14 [10, 18] / 32 [25, 45] / 0.432 / 0.813; {1,3} 0.046 / 0.378 [0.312, 0.446] / 29 /
+75 [62, 89] / 0.245 / 1.002; {2,3} 0.029 / 0.391 [0.271, 0.508] / 15 / 40 [28, 51] / 0.379 / 0.881; within 0 / 1 / 2 / 3:
+share 0.100 / 0.219 / 0.123 / 0.345, from n_p ≥ 3 0.300 / 0.328 / 0.357 / 0.341, effective number 68 / 126 / 65 / 205,
+β 0.860 / 1.028 / 1.011 / 0.965. Reconstruction on the tie cells themselves / data weight: 0.001–0.004 (median), i.e. β
+is carried by the empty-cell part (dimension-level totals). Reading (descriptive): co-authorship between 1 and 2 relies
+on block authors more than any other pair except {0,2}, and is carried by about half as many authors as same-size pairs;
+consistent with explanation (b2), cause not established; {1,2} exploratory. Planted worlds contain no blocks (36 % of real
+co-authorship tie weight is in blocks): a limit of every article×article calibration.
