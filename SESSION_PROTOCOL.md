@@ -393,3 +393,16 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    - **research level** — connects the abstract, generalisable model (planted worlds, other subsets) to our stage 0–4
      study, whose data were obtained and measured in a very particular way;
    - **theory level** — where many assumptions live and are taken from; rarely touched, kept in mind.
+   **Decided refinements (owner, 2026-12-09, RL-532):** (a) mathematical level: trivial derived claims are checked on our
+   data or numerically; Lean-based verification only for more complex, less testable claims; recommended order: numerical
+   check on random numbers → SymPy identity check → Lean for central, purely mathematical, unpublished claims →
+   triangulation (parsimonious) for arguments that mix levels. (b) model level: every explanation says whether it
+   describes **the fit** (what the solver does) or what is computed **after the fit** from a finished fit (wording of the
+   latter pending: "post-fit measure" vs "interpretation", RL-532). (c) research level has two parts: **measurement**
+   (how our data were obtained and weighted; what a number is a number of) and **inference** (what a result allows us to
+   say: data source, method vs our data, effect size and noise yardstick). (d) theory level: name an assumption's
+   theoretical origin where it enters.
+8. **New measures need the owner's approval before use (owner, 2026-12-09, RL-532):** "when you consider a new measure,
+   you should firstly receive my approval. Otherwise, I will not understand what you are talking about." This includes
+   any operation requiring qualitative judgement (e.g. labelling fitted communities by titles or journals). Propose the
+   measure (what is computed, from which data, what it can show), wait for approval, then compute and report.

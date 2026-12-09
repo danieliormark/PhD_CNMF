@@ -3793,3 +3793,8 @@ exact"; "we better not use provenance labels"; RL-531). "Shared-author tie" abov
 "(A) data only / (B) real fits / (C) planted worlds" above = the full names without letters. Owner's four explanation
 levels (mathematical, model, research, theory) in SESSION_PROTOCOL §L item 7, draft; refinements and Lean tiers proposed
 in RL-531, not decided.]*
+
+*[2026-12-09, **explanation levels refined; new-measure approval rule; approach names** (owner: "when you consider a new
+measure, you should firstly receive my approval"; "I agree with author-facet approach and article*article approach
+namings"; RL-532). Approach 1 = author-facet approach, approach 2 = article×article approach (GLOSSARY term 20).
+SESSION_PROTOCOL §L items 7–8. Lean + Mathlib installed in `~/lean_pilot` for a pilot (claim to be chosen with the owner).]*

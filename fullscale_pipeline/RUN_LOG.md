@@ -7270,3 +7270,24 @@ statement must still be read against the prose claim; Lean/Mathlib not installed
 recommended tiers: numerical check on random instances → SymPy (1.14.0 in tensor_env) → Lean for few central unpublished
 mathematical claims → model triangulation for chains mixing levels; pilot offered, not started. Proposed concept: names
 "author-facet approach" (approach 1) / "article×article approach" (approach 2).
+
+### RL-532 — 2026-12-09 — Levels of explanation refined (owner decisions); new measures need approval; approach names; Lean install (no computation on data)
+Owner: "1. mathematical level I agree. I think that some trivial things we derive may not need to be tested on lean (e.g.
+if we can check if on our data instead). Something more complex, less testable can be considered for lean-based
+triangulation. 2. A great proposal to clarify what do you mean: the fit or the post-fit interpretation … what do you mean
+by a reading? … 3. great point on measurement and inference, I agree. … when you consider a new measure, you should
+firstly receive my approval … 4. theory level - I agree. 5. I am in general agree with your recomendations … 6. you can
+install lean and mathlib to the directory. 7. I agree with author-facet approach and article*article approach namings".
+**Decided:** SESSION_PROTOCOL §L item 7 refinements (Lean only for complex, less testable claims; fit vs after-fit
+stated in model-level explanations; research level = measurement + inference; theory origin named); §L item 8 (new
+measures, including qualitative operations, need approval first); GLOSSARY term 20 (author-facet approach = approach 1;
+article×article approach = approach 2). **Explained:** "reading" has been used in three senses — a quantity computed
+from a finished fit by a stated formula (membership reading, seesaw score), the way such a quantity is judged against a
+reference (the decided "per-cell reading" = each cell's score compared with the same cell in no-link worlds), and an
+interpretation (the owner's decided reading R-A); proposed: retire "reading" in new text, use "post-fit measure" for the
+first, name the comparison for the second, "interpretation" for the third (pending owner). The "dimensions in the field's
+terms" remark meant the existing stage-2 inspection (RL-457: top-loading articles' titles and journal names per fitted
+community, judged by the owner), not a new measure; the wording was loose. "Identity check" explained with a SymPy
+example (scratch `sympy_identity_demo.py`: tie split over shared persons sums to the tie; column scaling compensated in
+the core matrix leaves the reconstruction unchanged; both simplify to 0). Lean: elan + Mathlib project `~/lean_pilot`
+installed in the home directory (owner's go-ahead), outside the git repository.

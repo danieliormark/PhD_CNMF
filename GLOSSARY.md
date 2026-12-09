@@ -482,6 +482,11 @@ k" below means entities in proportion to their loadings on dimension k.*
    real fits, then refitted; they supply reference distributions and calibration rates). And say whether a finding is
    about **the method** (follows from the model's form or the reading's construction, so it holds for other data) or
    about **our data** (Psychology data set, approach, K, these fitted dimensions).
+20. **Author-facet approach; article×article approach** *(owner 2026-12-09, RL-532: "I agree with author-facet approach and
+   article*article approach namings")* — the full names of approach 1 and approach 2. **Author-facet approach** (approach
+   1): authors are a facet; social relations author×article, author×affiliation, article×journal. **Article×article
+   approach** (approach 2): no author facet; authors enter only through article×article ties (term 17); social relations
+   article×article, article×affiliation, article×journal. Records before RL-532 use the numbers.
 
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 
