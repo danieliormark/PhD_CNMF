@@ -18,7 +18,7 @@ check the argument without access to the project. Please check the reasoning, no
    attributed ties get no β.
 6. The attribution of ties to community pairs is named for what it is (membership-weighted, not an exact decomposition)
    and read a second way (row-normalised loadings).
-7. New readings: per-relation totals, the per-entity identity, gradients of the off-diagonal core cells, alignment
+7. New measurements: per-relation totals, the per-entity identity, gradients of the off-diagonal core cells, alignment
    match strength, planted rates with intervals and split by what happened to the community link.
 8. Correction: the drop of detection at the strongest planted link (ρ 0.6) in child×article comes from planted
    communities lost by the fit, not from the community link kept in the core (that explanation holds for article×article
@@ -146,7 +146,7 @@ of its own group; every article to both journals of its own group. η_child = ea
 total). "n/a": no between-community tie weight in that relation, data or reconstruction; "—": not computed. The toy shows
 that the pattern can occur, not that it must.*
 
-## 4. Diagnostic: the seesaw reading
+## 4. Diagnostic: the seesaw measurement
 
 **Membership-weighted pair attribution.** For relation r and community pair (k, l), with the fitted membership shares p
 (row end) and q (column end), over the same cells Ω_r:
@@ -155,7 +155,7 @@ that the pattern can occur, not that it must.*
     R_r[k,l] = Σ_{(i,j)∈Ω_r} x̂_ij p_ik q_jl             (reconstruction)
 
 This is a fuzzy allocation, not an exact decomposition of x̂_ij into core cells: a cell is attributed to (k, l) even when
-Z_kl = 0, and p, q come from the same fit. Sensitivity reading: row-normalised loadings U_ic ÷ Σ_d U_id instead of p, q.
+Z_kl = 0, and p, q come from the same fit. Sensitivity measurement: row-normalised loadings U_ic ÷ Σ_d U_id instead of p, q.
 
     β_r{k,l} = (R_r[k,l] + R_r[l,k]) ÷ (D_r[k,l] + D_r[l,k])     (pair rebuild ratio; 1 = as much as in the data)
     s = min(1 − β_r{k,l}, β_r′{k,l} − 1)                          (seesaw score, for relations r, r′ sharing a facet)
@@ -186,7 +186,7 @@ to the planted ones by a Hungarian assignment on the cosine between fitted and p
 | Generalised KL preserves row and column sums at stationary points of two-factor NMF | Ho & Van Dooren (2008), Linear Algebra Appl. 429:1020–1025 | literature; the per-relation and per-entity properties of §3 are the analyst's derivation for the collective model |
 | Coupled models with only shared factors miss structure present in one dataset; adding unshared components | Acar et al. (2014), BMC Bioinformatics 15:239 | literature; closest analogue (here the relation-specific structure is a core pattern forced into shared factors) |
 | Model families: soft memberships + full core (Airoldi et al. 2008, JMLR 9); soft + diagonal core (Ball, Karrer & Newman 2011, PRE 84:036103; Yang & Leskovec 2013, WSDM) | cited works | literature |
-| Absorption at either end; the seesaw as an expected pattern; the score s; the no-link reference; the gradient reading γ (§6) | the analyst | adaptation; checked only in the toy and planted worlds |
+| Absorption at either end; the seesaw as an expected pattern; the score s; the no-link reference; the gradient measure γ (§6) | the analyst | adaptation; checked only in the toy and planted worlds |
 
 ## 6. Empirical context
 
@@ -289,7 +289,7 @@ child×article link leaves seesaws toward parent×child (78 of 78 scores at ρ 0
 and an article×article link toward article×organisation (61 of 72); links in relations with a single-relation facet
 (organisations) leave none. Against it, or unexplained: an article×article link never leaves one toward child×article;
 and in link worlds the non-planted pairs of the same relation pair also exceed the reference at up to 20 % (5 %
-expected), so the reading locates the relation pair more sharply than the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]*
+expected), so the measurement locates the relation pair more sharply than the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]*
 
 **Real fits (50 per variant).** No child×article seesaw: the median over fits of each fit's largest child×article score
 toward parent×child (0.023) and toward article×article (0.025) is below the corresponding largest score of 47 and 50
@@ -303,7 +303,7 @@ is reached by 1 of 50 worlds. **This revises version 2**, which called the patte
 evidence of 5 worlds. Size: between the planted-pair scores of a ρ-0.1 and a ρ-0.3 article×article link (medians 0.051
 and 0.073); the article×article under-rebuild (0.81) and γ (Table 5) are weaker than at ρ 0.1. In a second variant
 (authors as a facet; no planted calibration) author×article → author×organisation: 35 of 300 above with membership
-shares but 6 with row-normalised loadings, none above the family-wise reference — the attribution changes the reading.
+shares but 6 with row-normalised loadings, none above the family-wise reference — the attribution changes the measurement.
 Alignment match strength ≥ 0.99999 in every relation and fit.
 
 | Relation | Real fits: median of each fit's smallest off-diagonal γ | No-link worlds: median [5th pct] of the same | Worlds at or below the real value | Carrier worlds, ρ 0.1 / 0.3 |
@@ -335,7 +335,7 @@ that relation (median over 20).*
    may be a community link or something the model does not represent.
 6. The over-rebuilding is uneven across the other relations: an article×article community link left no seesaw toward
    child×article in any planted world. Unexplained.
-7. For relations with a single-relation facet the seesaw cannot work; the gradient reading γ separates planted from other
+7. For relations with a single-relation facet the seesaw cannot work; the gradient measure γ separates planted from other
    cells there and is now read against 50 no-link worlds and weak-link worlds, but it is also lowered by
    misspecification.
 8. In article×article the training loss barely distinguishes a community link from mixed memberships (Table 3), so
@@ -348,10 +348,10 @@ that relation (median over 20).*
 2. Given that entity-level offsets between relations always exist, is reading their concentration on one community pair
    against no-link worlds the right test, or is there a better reference (e.g. a permutation of community labels within
    a fit, or worlds that include misspecification)?
-3. Is γ (§6) a sensible score-test-like reading of whether a fit "wants" a community link, and how should it be
+3. Is γ (§6) a sensible score-test-like measure of whether a fit "wants" a community link, and how should it be
    calibrated given that real data are more heterogeneous than model-generated worlds?
 4. Do the optimisation checks (Tables 2 and 3) answer the first review's question whether the diagonal cores are a
    start artefact? What further check would separate a weak community link from misspecification for the
-   article×article pattern on pair {1, 2} (e.g. no-link worlds generated at a larger K and fitted at K = 4, a reading at
-   K = 6, or a content reading of the two communities)?
+   article×article pattern on pair {1, 2} (e.g. no-link worlds generated at a larger K and fitted at K = 4, a measurement at
+   K = 6, or a content inspection of the two communities)?
 5. Is anything in the revised argument, the diagnostic or its interpretation wrong?

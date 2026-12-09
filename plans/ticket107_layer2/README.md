@@ -56,7 +56,7 @@ Each script's output is saved beside it as `<script>.txt`.
 4. **Checks** (`bethe_hessian_checks.txt`): row and column permutations identical; ‖PHP − LU‖/‖H‖ and
    ‖U − diag(U)Lᵀ‖/‖U‖ ≤ 4e-14; identical counts from Lanczos (three graphs) and from a dense LDLᵀ with Bunch–Kaufman
    pivoting (five graphs up to 12.2k nodes); counts unchanged under H ± δI (δ = 1e-6 × max |diagonal|).
-5. **Reading** (after the owner's triangulation with Gemini and ChatGPT): the counts are exploratory diagnostics, not
+5. **Interpretation** (after the owner's triangulation with Gemini and ChatGPT): the counts are exploratory diagnostics, not
    estimates or upper bounds of the shared K. They depend strongly on r (child×parent 1–51; author×affiliation 27–108;
    article×affiliation 5–23; child×article 1–7). article×journal's 0 is structural: a disjoint union of stars has no
    negative Bethe Hessian eigenvalues for r > 1. K_max = 20 is a motivated initial search range; K = 32 is added to

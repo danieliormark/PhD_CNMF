@@ -1,7 +1,7 @@
-# Diagonal-start test — design, reading rule and expected outcomes (ticket 107)
+# Diagonal-start test — design, interpretation rule and expected outcomes (ticket 107)
 
 Written 2026-11-17, **before any fit of this test has run**, at the owner's request ("Please prepare the code and
-document the expected outcomes so we could compare the results with them"). The reading rule below is a proposal for
+document the expected outcomes so we could compare the results with them"). The interpretation rule below is a proposal for
 the owner's confirmation; once confirmed it is applied unchanged by `fit/start_test_analysis.py`. Background: RUN_LOG
 RL-253 (facet detachment, link structure), RL-255 (renumbering vs genuine spread).
 
@@ -9,7 +9,7 @@ RL-253 (facet detachment, link structure), RL-255 (renumbering vs genuine spread
 
 Under squared error, a community's ties in the social relation matrices go to about 3–5 **partner communities**
 (RL-255). For example, community 4's authors are tied to organisations spread over communities 2, 7, 11 and 15. Under
-KL it is about 1 partner, once single-relation facets are renumbered. The owner's decided reading R-A (2026-11-06)
+KL it is about 1 partner, once single-relation facets are renumbered. The owner's decided measurement R-A (2026-11-06)
 is that a heterogeneous community is the same community number across facets. That needs about one partner.
 
 **Question:** does squared error spread because of **where it starts**, or because **the loss and data favour it**?
@@ -47,7 +47,7 @@ does not lock anything in.
 - **Presence:** mixed share at 0.1, weaker-domain median, and detached communities per fit (after renumbering
   single-relation facets).
 
-## 4. Reading rule — REVISED 2026-11-18 (before any start-test fit was read)
+## 4. Interpretation rule — REVISED 2026-11-18 (before any start-test fit was read)
 
 **Owner (2026-11-18):** "I approve your revised reading substituting the midpoint line; importantly for child*article
 we should still have >0.5 for within community main diagonal". Background: the owner's statement on the assumption
@@ -55,7 +55,7 @@ we should still have >0.5 for within community main diagonal". Background: the o
 socio-semantic); for the other relations the assumption may be relaxed to "main diagonal > any off-diagonal value";
 true communities may still break it (an ongoing split publishing in different journals; an emerging community whose
 members are at different universities and rarely collaborate). The midpoint rule of the first version (§4 point 2,
-never decided) is withdrawn. All readings use the **aligned numbering** (RL-260).
+never decided) is withdrawn. All measurements use the **aligned numbering** (RL-260).
 
 1. **Paired by seed** (DECIDED 2026-11-17, owner: "I approve the 2se rule"). Both arms share the same membership start
    for each seed. For every measure: difference = diagonal − reference over the seeds where both converged; mean, SE =
@@ -162,10 +162,10 @@ seed-dependent. KL: unchanged; its article×article failures recur in about half
 
 ## 9. Results (2026-11-18, RUN_LOG RL-269)
 
-- **KL (control): changed — the diagonal start is better on every reading** (data loss, held-out existence and value,
+- **KL (control): changed — the diagonal start is better on every measurement** (data loss, held-out existence and value,
   diagonal rule 1.00 in every relation, fewer detached communities, higher stability; anchor met).
 - **Squared error: not readable by the decided rule** — 3/10 (approach 1) and 0/10 (approach 2) fits converged within
-  8,000 epochs; all still descending slowly. Supplementary reading (all fits at their last epoch, labelled): lower data
+  8,000 epochs; all still descending slowly. Supplementary measurement (all fits at their last epoch, labelled): lower data
   loss, diagonal rule ≈ 1.00, but held-out existence lower, more communities failing the child×article requirement, and
   communities separating by domain (weaker-domain median 0.43 → 0.12). By the pre-stated logic this is outcome 3, set
   off by held-out existence and the anchor guard; the §5 explanation for outcome 3 ("the data fit the off-diagonal one

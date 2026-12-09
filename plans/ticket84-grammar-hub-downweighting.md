@@ -342,7 +342,7 @@ differences. Much of FINDINGS §21's 0.144 SD is which local optimum a seed land
 component pairing removes. This is the single largest lever against the noise floor.
 
 - **Primary:** ρ(row degree, `U_prob` row-max) per facet over live entities (166–307 per facet
-  — aggregates far more stable than per-community readings). Noise floor: run §21's exact
+  — aggregates far more stable than per-community measurements). Noise floor: run §21's exact
   5-seed + Track-A alignment protocol on **unchanged** data, take across-seed SD of ρ. Bar:
   correct sign (toward less positive) in **≥4 of 5 facets across both slices**, with
   |Δρ| > 2·SD_paired in ≥2. **Direction consistency across facets is the real test** —
@@ -724,7 +724,7 @@ have to hunt for them. None of these block anything currently in progress.
      `maps['cousin_he']`, ruling out a `sweep_periphery` misclassification. Per the user:
      the corpus was deliberately built by selecting sentences *because* they contain focal
      words (llm, bert, etc.), so this facet's degree concentration is a designed property of
-     the sampling, not an artifact — the earlier idf-based "generic anchor term" reading was
+     the sampling, not an artifact — the earlier idf-based "generic anchor term" interpretation was
      a misattribution, corrected once this context was supplied.
    - **Does that (real, deliberate) concentration distort the fit anyway?** Tested directly —
      `cousin_child_column_test.py`, paired baseline (`chunk12v2`, column undamped) vs.

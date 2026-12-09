@@ -42,7 +42,7 @@ child×parent, child×article and the journal matrix); coarse K = 3, 5, 8, 13, 2
 | J4 | journal column × idf | 1/6 | journals with many articles count less per article (idf = inverse document frequency) |
 | J5 | columns × 1/√n_j, singleton-journal ties missing | 1/6 | every journal of ≥ 2 articles carries equal total weight; one-article journals carry none |
 
-*Caveat for reading J4 and J5:* they down-weight journals with many articles — which, in this subset, are the more
+*Caveat for measurement J4 and J5:* they down-weight journals with many articles — which, in this subset, are the more
 psychology-centred ones (§1). A good result for J4/J5 means the fit is better when the core journals count less.
 
 ## 3. Terms and notation
@@ -225,7 +225,7 @@ S = 10). This also covers a final K above 20.
 **Rule, per approach:**
 1. Exclude arms classified **misleads** (D1-M1).
 2. An arm has a **journal problem** if it has more journal-shaped communities than J1 (D1-M4) **and** its memberships
-   changed relative to J1 (D1-M2). The D1-M3 flag is reported beside it, as an aggravating reading, never alone.
+   changed relative to J1 (D1-M2). The D1-M3 flag is reported beside it, as an aggravating measurement, never alone.
 3. Among the remaining arms: if any **adds information**, take the best held-out score among those (ties within δ → J2
    if among them, else the highest journal realised share). If none adds information, take **J2** (P4, the decided
    default: the ablation tests P4, it does not overturn it) if it remains, else the remaining arm with the highest
@@ -246,7 +246,7 @@ S = 10). This also covers a final K above 20.
 | J3b | redundant | 1 | no | remains |
 
 Nothing adds information and J2 is out, so the default is the remaining arm with the highest journal realised share:
-J3a (weight 0.056). Reading: binary journals at full weight create journal-shaped communities without improving
+J3a (weight 0.056). Interpretation: binary journals at full weight create journal-shaped communities without improving
 prediction; a quarter of the weight keeps journal information without that effect.
 
 ## 6. Multiple comparisons and test power — OPEN
@@ -277,7 +277,7 @@ mean Δ; `d1_examples.txt`):
 | 10 | own SE (9) | 2.26 / 3.06 / 3.25 | 0.43 / 0.76 / 0.94 / 0.99 | 0.21 / 0.51 / 0.80 / 0.95 | 0.18 / 0.45 / 0.75 / 0.93 |
 | 10 | pooled block error (45) | 2.01 / 2.61 / 2.69 | 0.50 / 0.84 / 0.97 / 1.00 | 0.28 / 0.65 / 0.91 / 0.99 | 0.26 / 0.62 / 0.90 / 0.99 |
 
-Readings: (i) with 5 groups and each comparison's own error, any correction leaves little power; (ii) the larger
+Interpretations: (i) with 5 groups and each comparison's own error, any correction leaves little power; (ii) the larger
 gains come from the error estimate and the number of groups, not from Dunnett vs Bonferroni (whose difference shrinks
 as df grow); (iii) *pooled block error*: all arms share the hold-out groups (a randomised block design), so one error
 estimate from all arms, with (groups − 1)(arms − 1) df, is the classical analysis — at the cost of assuming every arm's
@@ -329,14 +329,14 @@ Replaces the definition in §4.1 where they differ (design doc 2026-11-24/25, RU
   reference (tie weights: row total × column total ÷ grand total of visible tie values); realised share s_r = w_r ΔL_r ÷
   Σ_q w_q ΔL_q, ΔL = L(ref) − L(fit) (identical to the pre-registered w_r c_r ÷ Σ w c under squared error with ‖X‖² = 1 and
   a zero reference). Flag unchanged (journal s ≥ semantic-domain s), never acting alone. Reported beside: c_r per matrix,
-  pull share p_r = w_r L_r(ref) ÷ Σ w L(ref), journal s/p. Stage-0 reading (J2 setting): journal s 0.9–1.7 %, semantic
+  pull share p_r = w_r L_r(ref) ÷ Σ w L(ref), journal s/p. Stage-0 measurement (J2 setting): journal s 0.9–1.7 %, semantic
   81–98 %, journal p ≈ 2 % — the §1 concern (journals 64–70 % of the pull) was a squared-error property.
 - D1-M2 restated 2026-11-25 (design doc; RL-394/395).
 - **D1-M4 — comparison with J1 DECIDED 2026-11-26 (owner; RL-397).** Replaces "difference exceeds the seed-half noise
   margin": within-group permutation test of Δ̄ (mean over the 10 groups of Jx's minus J1's mean count of journal-shaped
   communities per fit), one-sided; Holm across the five arms (also for D1-M2), 9,999 label shuffles for these arm tests;
   uncorrected verdicts reported. Community-level test unchanged. **Minimum: observed Δ̄ ≥ 0.2** (owner 2026-11-26,
-  RL-399); reported: verdict at 0.5, mass reading (Jx − J1), detection limit per K and arm from the observed noise.
+  RL-399); reported: verdict at 0.5, mass measurement (Jx − J1), detection limit per K and arm from the observed noise.
 - **Decision rule — DECIDED 2026-11-26 (owner; RL-401/402).** §5's steps with the restated measures. Step 2: a journal
   problem at a candidate K = D1-M4 "more" and D1-M2 "changed"; an arm is excluded if it has one at **at least half** of
   its candidate K. Reported: share of candidate K with a problem and the exact K; within each K the share of Jx fits with

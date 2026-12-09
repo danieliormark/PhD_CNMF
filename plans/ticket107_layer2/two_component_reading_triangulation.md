@@ -1,4 +1,4 @@
-# Two-component reading of an entity's stability across restarts — summary for an independent check
+# Two-component measurement of an entity's stability across restarts — summary for an independent check
 
 > **Superseded (2026-12-05)** by `two_component_reading.md` (revision 2, after the review in this folder). Kept
 > unchanged below as the version that was reviewed.
@@ -28,9 +28,9 @@ The aim is to use how much an entity's membership varies across restarts, beside
 Ranks of communities per entity were rejected. An evenly spread entity, e.g. (0.26, 0.25, 0.25, 0.24) in one restart
 and (0.24, 0.26, 0.24, 0.26) in another, reshuffles every rank while its membership barely changes (Jensen–Shannon
 distance 0.02). A sharp entity that switches community, (0.9, 0.1, 0, 0) → (0.1, 0.9, 0, 0), shows a single rank swap
-but a large change (distance 0.61). The reading therefore uses the membership distributions themselves.
+but a large change (distance 0.61). The measurement therefore uses the membership distributions themselves.
 
-## 3. Proposed reading
+## 3. Proposed measurement
 
 With S restarts matched to the reference, p_i^(s) is entity i's membership vector in restart s, and the average over
 restarts is
@@ -103,7 +103,7 @@ restart makes all of its members look unstable. These checks are:
 
 1. Restarts are not posterior samples. The disagreement term measures path dependence of the optimiser (several
    near-equal optima), not uncertainty given the data.
-2. The reading depends on the matching; mismatched communities inflate disagreement.
+2. The measurement depends on the matching; mismatched communities inflate disagreement.
 3. Plug-in estimates from S restarts are biased. By concavity, H of the sample mean under-estimates H of the expected
    membership, so the disagreement term is under-estimated at small S.
 4. Stability is not correctness. An entity with a single tie may be perfectly stable because that tie fixes its

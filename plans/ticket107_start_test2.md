@@ -22,7 +22,7 @@ from the same membership start per seed (hybrid NNDSVD start, social cores diago
 Each changed core matrix is rescaled so the relation's starting reconstruction keeps its size (`init.offdiagonal_start`).
 References (existing fits, same seeds): diagonal (start test) and random (pass 1).
 
-## 3. Readings (fit/start_test2_analysis.py; aligned numbering)
+## 3. Measurements (fit/start_test2_analysis.py; aligned numbering)
 Per relation: training loss (and w_r × loss, which sums to the total); closure ratio; off-diagonal share of
 reconstructed tie weight; share of off-diagonal core cells at the floor; diagonal-rule share; crossing share,
 co-membership on crossing ties, spread of the entities at the ends of crossing ties. Per fit: data loss, held-out
@@ -55,6 +55,6 @@ are closest to 1 and whose stability is higher. Held-out existence and value are
 130/130 converged. S2/S3 → outcome 1: off-diagonal cells return to the floor at every level in every relation
 (exception: article×journal at 20 %, off-diagonal share 0.2–2.6 %); training loss equal or slightly lower than the
 diagonal arm at 5–10 % (≤ 0.1 %); existence unchanged; value lower at 10–20 % (S2) and 20 % (S3); stability rises with
-the level. S1 → outcome 3: article×article keeps 19 % off-diagonal weight (closure ratio 0.66) but every fit reading is
+the level. S1 → outcome 3: article×article keeps 19 % off-diagonal weight (closure ratio 0.66) but every fit measurement is
 worse, article×article's own loss included; not adopted by the §4 criterion. Start rule (§5, proposal): S3 5 % and
 10 % tied on loss; tie-break → S3 10 %.

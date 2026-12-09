@@ -1,6 +1,6 @@
 # FINDINGS.md — Chunk 13v9 Analytical Record
 
-> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). New text uses those three words (GLOSSARY term 21; SESSION_PROTOCOL §L). Historical entries and owner quotes are not rewritten; file and job names (`readings.json`, re-readings job) keep the old word.
+> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). Rewritten in place on 2026-12-09 at the owner's request (RL-534: "yes, rewrite the historical records too") to those three words (GLOSSARY term 21; SESSION_PROTOCOL §L); "content reading" became "content inspection". Kept: owner quotes, ordinary-English uses (reading a file, an article or a sample; blind reading and reading checks of texts), file and job names (`readings.json`, re-readings job), and RL-532/533, which discuss the word itself.
 
 
 > Companion to CLAUDE.md. CLAUDE.md covers architecture, contracts, and the
@@ -908,7 +908,7 @@ paired with an outer-loop reality check (`z_offdiag_loss`/`collapse_pen`).
   make the measure blind to exactly the social↔semantic binding a genuinely heterogeneous
   community shows up through, and would violate §4.15's rule against special-casing for
   anchor count. Measured (not assumed) how much this choice matters: mean "anchor
-  sensitivity" (reading with vs. without anchors, per community) is modest — T1 0.052, T2
+  sensitivity" (measurement with vs. without anchors, per community) is modest — T1 0.052, T2
   0.061 — but with a real per-cell outlier at `T1/C5/K4` (0.21), worth a caveat rather than a
   reason to switch.
 
@@ -947,9 +947,9 @@ with another's articles at a real rate) and a remainder (`0.001335`) attributabl
 `c_u=U_normᵀU_norm` not being the identity — i.e. community-loading collinearity, the same
 phenomenon [[chunk13-collinearity-legitimacy]] already treats as potentially legitimate
 cross-cutting structure rather than a defect. **This matters more, not less, under entity
-weighting**: since `auth` now dominates the social-domain reading (vs. getting 1 vote of 4
+weighting**: since `auth` now dominates the social-domain measurement (vs. getting 1 vote of 4
 under equal weighting), whatever interference level lives specifically in `auth`'s own
-relations (`S_Art_Auth`, `S_Auth_Affil`) now propagates into the whole social-side reading
+relations (`S_Art_Auth`, `S_Auth_Affil`) now propagates into the whole social-side measurement
 almost directly, rather than being diluted by three other equally-weighted facets.
 
 **Checked (this update): how closely the entity-weighted `soc_k` tracks `auth` alone.**
@@ -957,7 +957,7 @@ Recomputed `soc_k` (entity-weighted, `u_prob` space) against `auth`'s own raw pe
 profile directly, across all 22 converged E1 cells: `max_k |soc_k - auth_k|` averages `0.082`
 (median `0.085`), topping out at `0.164` (`T2/C2/K3`). `auth` is not literally standing in for
 the whole social domain — `art`/`affil`/`journ` (25% of the entity-weighted social pool
-combined) still move the reading by a real, bounded amount — but it is close enough that
+combined) still move the measurement by a real, bounded amount — but it is close enough that
 `auth`'s own community assignment is the dominant driver of the social-domain signal under
 this weighting, not one contributor among several. `core_atom` (the largest semantic facet,
 642 entities) does **not** play a comparable role on the semantic side — see composition
@@ -969,7 +969,7 @@ interference-level differences between the two dominant facets.
 Re-ran E1's full grid (`domain_balance_measurement.json`, same 22 converged cells,
 `diagnostic_blocks` 1.12.0 — no new fitting, entity weighting was already computed alongside
 equal weighting in the original run, this is a re-tabulation of existing output) with entity
-weighting as the primary reading, per the plan's D2/D3 gate.
+weighting as the primary measurement, per the plan's D2/D3 gate.
 
 **Domain composition under entity weighting, first — this shapes everything below.** Social
 domain: `auth` is 75.2% (T1) / 74.2% (T2) of the entity-weighted pool; `art`/`affil`/`journ`
@@ -980,7 +980,7 @@ dominates the way `auth` dominates social. This is exactly the risk the original
 ("`auth` is ~75% of the social domain, so 'social' effectively becomes 'authors'") — now
 measured, not hypothetical, and asymmetric between domains rather than a matched effect.
 
-**`dev_k` distribution, entity-weighted, `u_prob` space (the in-loop-relevant reading):**
+**`dev_k` distribution, entity-weighted, `u_prob` space (the in-loop-relevant measurement):**
 
 | | T1 (n=42) | T2 (n=34) |
 |---|---|---|
@@ -994,11 +994,11 @@ measured, not hypothetical, and asymmetric between domains rather than a matched
 
 `z_scaled` (outer-loop) space shows the same pattern more strongly, and diverges between
 slices: mean `dev_k` 0.177 (T1) / 0.261 (T2) under V1 (anchors included), similarly under V2.
-T2's `z_scaled` reading is markedly worse than its `u_prob` reading (0.261 vs 0.126 mean) —
+T2's `z_scaled` measurement is markedly worse than its `u_prob` measurement (0.261 vs 0.126 mean) —
 a two-space disagreement of a kind not yet explained; flagged for E3 rather than resolved here.
 
 **This is materially larger than the equal-weighted pilot (mean ≈0.08, both slices) —
-confirmed, not just anticipated.** Two readings of why, both partially true, stated so `TOL`
+confirmed, not just anticipated.** Two interpretations of why, both partially true, stated so `TOL`
 isn't set on a misread of the mechanism:
 1. **Some of this is a real measurement-fidelity gain.** Equal weighting's mean is an average
    over 4 (social) and 5 (semantic) roughly-independent facet-level signals; averaging across
@@ -1011,10 +1011,10 @@ isn't set on a misread of the mechanism:
 2. **Some of it is not an artifact.** The direction is no longer symmetric the way the
    equal-weighted pilot's was: under entity weighting (`u_prob`, TOL=0.10, T1+T2 pooled, 76
    communities total), 28 skew semantic, only 17 skew social, 31 sit inside the band — a
-   ~1.6:1 lean toward semantic-dominant communities that the equal-weighted reading (26/25/25,
+   ~1.6:1 lean toward semantic-dominant communities that the equal-weighted measurement (26/25/25,
    effectively even) did not show. That directional shift is a genuine consequence of
    reweighting, not just added noise, and is worth carrying forward as a finding in its own
-   right: under a true population-mass reading, communities lean semantic more often than they
+   right: under a true population-mass measurement, communities lean semantic more often than they
    lean social on this corpus.
 
 **Concrete cases** (entity-weighted, `u_prob`): most skewed social-leaning is `T2/C2/K4`
@@ -1026,7 +1026,7 @@ cases (`r=0.745`/`r=0.304`).
 would flag a majority of communities in both slices (57-62%) — too strict to be a useful
 in-loop pressure term if applied unmodified, given point 1 above. A `TOL` in the `0.20-0.25`
 range keeps the flagged fraction in the same rough neighbourhood (~15-26%) as the
-equal-weighted pilot's `TOL=0.10` reading, but that match is a calibration choice, not a
+equal-weighted pilot's `TOL=0.10` measurement, but that match is a calibration choice, not a
 principled derivation — **`TOL` under entity weighting should be set with point 1's
 variance-loss effect explicitly in mind, not by porting a band-width tuned on the
 equal-weighted numbers.** Left as the next open call (D3), not resolved by this re-tabulation.
@@ -1053,7 +1053,7 @@ completeness gain, and the reason the T2 columns are not exactly like-for-like.
 | T1, `z_scaled_v1` | 0.177 | **0.119** |
 | T2, `z_scaled_v1` | 0.261 | 0.245 |
 
-The parameter-space (`u_prob`) reading fell 22-27% in both slices, consistent with §21's
+The parameter-space (`u_prob`) measurement fell 22-27% in both slices, consistent with §21's
 `TOL` re-derivation drawn from the same file. Domain composition is unchanged (`auth` 75.2%
 -> 76.0% of the entity-weighted social pool in T1, 74.2% -> 74.2% in T2; the only material
 move is `journ`, 5.0% -> 3.9% in T1, as expected from the journal-resolution fix). Anchor
@@ -1061,8 +1061,8 @@ sensitivity fell on T1 (mean 0.052 -> 0.033, max 0.210 -> 0.126) and is unchange
 (0.061 -> 0.060), so the V1/V2 anchor-inclusion choice matters slightly less than before.
 
 **The T1/T2 two-space disagreement flagged above is NOT resolved and did not narrow.** T1's
-two readings converged (gap 0.028 -> 0.016); T2's did not (0.137 -> 0.153). T2's
-reconstruction-space reading remains roughly 2.5x its parameter-space reading (0.245 vs
+two measurements converged (gap 0.028 -> 0.016); T2's did not (0.137 -> 0.153). T2's
+reconstruction-space measurement remains roughly 2.5x its parameter-space measurement (0.245 vs
 0.099). This was flagged for "E3" when first recorded and remains open.
 
 **Mean vs worst community — the statistic matters and was not previously reported.** The
@@ -1074,7 +1074,7 @@ communities. Read instead as "does this fit contain *any* badly-skewed community
 | T1 | 7 of 12 | 5 of 12 |
 | T2 | 6 of 12 | **12 of 12** |
 
-In T2's reconstruction-space reading, 11 of 12 fits contain two or more such communities. The
+In T2's reconstruction-space measurement, 11 of 12 fits contain two or more such communities. The
 mean of the per-fit worst deviations runs roughly 1.5-1.8x the mean of the per-fit means, so
 the choice between the two statistics materially changes the picture.
 
@@ -1909,7 +1909,7 @@ seeds first — community index is only meaningful within one fit (§14).
 
 Initially measured with a single-facet (`art`-only) Hungarian match on column-similarity —
 the simplest alignment available, not the pipeline's own method. Result: ~45% of
-(config, K, community) triples had a sign-consistent domain-skew reading across 5 seeds
+(config, K, community) triples had a sign-consistent domain-skew measurement across 5 seeds
 (1000/2000/3000/4000/5000), C1–C6 × K∈{3,4}. A concern was raised in discussion: could this
 weak alignment be *understating* true stability, making the model look less reproducible
 than it really is? Never written up formally — recorded here directly against the corrected
@@ -1962,7 +1962,7 @@ probability of the 4 non-reference seeds all matching by chance is `(1/2)⁴ = 6
 observed 38–40% is **roughly 6× the chance rate**, so domain-skew identity is not
 *non-reproducible* in the sense of carrying no signal — there is real, detectable
 consistency, just far short of reliable. This doesn't overturn the section's conclusion (both
-readings agree the underlying property is not robust enough to lean on across fits), but it
+measurements agree the underlying property is not robust enough to lean on across fits), but it
 sharpens how the headline number should be read: "far above chance, far below reliable," not
 "close to random."
 
@@ -2160,7 +2160,7 @@ terms), and the opposite direction from what a "cheap `collapse_pen` improvement
 would need. The correlation between how much `mass_max` moved and how much `mem_max` moved
 (the two *deltas*, per cell) was weak and not significant: Pearson r=0.478 (p=0.116), Spearman
 r=0.357 (p=0.255) — the two measures are loosely, not tightly, coupled under pressure, echoing
-Test 2's revised reading. One cell (`C3/K=4`) showed the literal exploit shape in its delta
+Test 2's revised interpretation. One cell (`C3/K=4`) showed the literal exploit shape in its delta
 (`mass_max` −0.070, `mem_max` +0.002) but `collapse_pen` was 0.0 both before and after — a
 directionless move inside the sub-threshold region, not evidence of dodging an active penalty.
 
@@ -2185,7 +2185,7 @@ Design: faithfully mirrors `create_optuna_objective`'s real sequence (`run_inner
 `evaluate_complete_solution`, same lambda handling, same `NSGAIISampler(seed=MASTER_SEED)`) —
 called directly against the loaded module, not reimplemented — but written as a parallel
 inline copy (not a call to the production factory function itself) so that `U_final`/`Z_final`
-could additionally be captured per trial for the independent `mem_max` reading, which
+could additionally be captured per trial for the independent `mem_max` measurement, which
 production's real `objective()` never exposes outward. **Module 4 (adaptive grid dispatch,
 Pareto extraction, archiving, §S5 stability) was not exercised at all** — in-memory Optuna
 storage, flat `n_trials=20` per cell (user-agreed as representative for this diagnostic pass,
@@ -2220,7 +2220,7 @@ config/K combination tested. Consequently the exploit pattern also never occurre
 trivially — there was never a threshold-adjacent case to diverge on. Pooled correlation across
 the 220 converged trials: Pearson r=0.220 (p=0.0010), Spearman r=0.201 (p=0.0027) —
 statistically significant given the large n, but numerically weak, consistent with Tests 1–2's
-moderate-not-strong reading.
+moderate-not-strong measurement.
 
 **Conclusion for Problem 2, T1 only:** the original worry — a gameable `collapse_pen`
 distorting which hyperparameters look best on the Pareto front — has nowhere to operate in
@@ -2279,7 +2279,7 @@ strengthens the *pattern* (it's not noise) without yet establishing how far into
 high-lambda range it extends.
 
 **Naming caveat, also worth stating explicitly:** "exploit pattern" implies a shared target —
-that `mass_max` and `mem_max` are two readings of the same underlying quantity, one gamed and
+that `mass_max` and `mem_max` are two measurements of the same underlying quantity, one gamed and
 one honest. They are not: `mass_max` is a relation-mass-weighted, permutation-corrected share;
 `mem_max` is an unweighted, equal-per-facet entity fraction (§20's own "Method" section above).
 Some divergence between them is expected by construction, not only under gaming pressure —
@@ -2392,11 +2392,11 @@ that one channel — it says nothing about whether `Z_scaled`'s raw diagonal/off
 depend on for the article, can be reshaped by the same training-dynamics-driven slack,
 independent of whether any outer-loop penalty ever notices.
 
-**Method:** an independent, non-`Z_scaled`-derived reading of "how coupled are community k1
+**Method:** an independent, non-`Z_scaled`-derived measure of "how coupled are community k1
 and k2 in relation r" — `data_reading[k1,k2] = U_prob_f1[:,k1]ᵀ @ X_r @ U_prob_f2[:,k2]`, i.e.
 how much of the relation's *real raw edges* connect an entity plausibly in k1 to one plausibly
 in k2, soft-weighted by membership, never touching `Z` — compared against `Z_scaled`'s own
-full K×K reading, both normalised to sum to 1 over the grid (diagonal AND off-diagonal, not
+full K×K measurement, both normalised to sum to 1 over the grid (diagonal AND off-diagonal, not
 just the max).
 
 **A methodological correction happened mid-investigation, worth recording in full since it
@@ -2423,7 +2423,7 @@ two clusters are really the same community, just numbered differently" should co
 within), but applying that same relabelling here **breaks** alignment with `data_share`'s
 native, unpermuted indexing rather than fixing it. The tool is correct for its designed
 purpose (§4.20) and wrong for this comparison. **Conclusion: the original raw (uncorrected)
-method was the methodologically appropriate one — reverted to it as the primary reading.**
+method was the methodologically appropriate one — reverted to it as the primary measurement.**
 Recorded here in full, not silently dropped, per this project's standing practice for
 self-corrections (§9's spirit, §18/§19's precedent this session).
 
@@ -2435,9 +2435,9 @@ than the max_share-only comparison (community-level Pearson topped out at 0.42�
 - Off-diagonal (between-community, n=3,300): Pearson r=0.630, **Spearman r=0.416**
 
 Spearman (rank correlation, less dominated by a few large values) shows off-diagonal terms
-tracking the independent reading noticeably worse than diagonal terms. **Practically:
-within-community coupling readings from `Z_scaled` are more trustworthy than between-community
-coupling readings** — worth an explicit caveat wherever the article leans on `Z`'s off-diagonal
+tracking the independent measurement noticeably worse than diagonal terms. **Practically:
+within-community coupling measurements from `Z_scaled` are more trustworthy than between-community
+coupling measurements** — worth an explicit caveat wherever the article leans on `Z`'s off-diagonal
 specifically to claim a between-community relationship.
 
 **Under increasing `lambda_z_offdiag` pressure (0.0→2.0), correspondence declines mildly but
@@ -2472,7 +2472,7 @@ grounding is needed before leaning on this in the article.
 tickets 86/87 Stage 0e — first write-up of this script, not a re-derivation of an earlier number)
 
 **Why this check exists.** `mass_max` (the quantity `collapse_pen` reads) and `mem_max` (the
-independent membership-based reading used throughout this section) are each the *largest
+independent membership-based measurement used throughout this section) are each the *largest
 entry* of a length-K vector. `mass_share` averages, across the active relations, each
 relation's share of reconstructed mass held by community *k* (from `Z_scaled`, via
 `_relation_community_share`); `mem_share` averages, across the active facets, the mean
@@ -2553,7 +2553,7 @@ Diagnostic scripts: `diagnostic_scripts/collapse_pen_mass_vs_membership_check.py
 first pass, raw method, T1), `diagnostic_scripts/z_scaled_offdiag_calibration_test.py`
 (permutation-corrected re-run + seed-baseline, corrected method),
 `diagnostic_scripts/z_scaled_offdiag_calibration_test_raw.py` (seed-baseline re-run on the
-raw method, the primary reading). Results in
+raw method, the primary measurement). Results in
 `diagnostic_results/collapse_pen_mass_vs_membership_check.json`,
 `diagnostic_results/collapse_pen_exploitability_sweep.json`,
 `diagnostic_results/collapse_pen_optuna_study.json`,
@@ -2645,7 +2645,7 @@ increase above, read through one additional, well-known nonlinearity.
 ### Absolute noise floor — multi-seed reproducibility of `r_k`
 
 The spread/mean analysis above compares two *weighting schemes* against each other; it says
-nothing about how reliable a *single fit's* `r_k` reading is in absolute terms — the question
+nothing about how reliable a *single fit's* `r_k` measurement is in absolute terms — the question
 needed to set `TOL` so it exceeds genuine noise rather than firing on communities that are
 not actually imbalanced, just unluckily seeded.
 
@@ -2656,9 +2656,9 @@ init noise (ticket 74) and which of the model's many local optima (§9) the opti
 in. Community labels are not consistent across independent fits (label-switching), so each
 non-reference seed is realigned onto the reference seed's labeling via
 `s5_dual_track_alignment`'s Track A (JSD/probability-space Hungarian assignment — the same
-space `u_prob`'s domain-balance reading uses) — **faithful reuse of production's own §S5
+space `u_prob`'s domain-balance measurement uses) — **faithful reuse of production's own §S5
 stability-analysis alignment code**, not a new alignment invented for this test. `r_k`
-(entity-weighted, `u_prob` space — D2's decided primary reading) is recomputed under each
+(entity-weighted, `u_prob` space — D2's decided primary measurement) is recomputed under each
 seed's aligned labeling; the across-seed standard deviation per community is the noise floor.
 Smoke-tested first: `C1` (documented weakest, §4.15, single-anchor) showed much larger
 seed-to-seed swings than `C6` (dual-anchor, strong) in a 2-seed pilot, confirming the
@@ -2763,8 +2763,8 @@ Script/results unchanged (re-run as-is, no code modified):
 `diagnostic_results/domain_balance_measurement.json`.
 
 **Single-fit vs. multi-fit reliability — why more seeds don't just fix this for the in-loop
-term.** Averaging several aligned seeds' `r_k` readings would give a materially more reliable
-*point estimate* (standard averaging reduces error with more independent readings) — exactly
+term.** Averaging several aligned seeds' `r_k` measurements would give a materially more reliable
+*point estimate* (standard averaging reduces error with more independent measurements) — exactly
 the "stability/consensus across seeds" idea already named as a candidate model-quality check
 in §10. But the in-loop penalty must compute `r_k` from the model's *current* parameters at
 every training epoch to produce a gradient; there is only one parameter set being trained at
@@ -2829,7 +2829,7 @@ weight(r, c) = count(r, c) * damped_mass / degree
 ```
 
 Confirmed to match the real matrix to 4 decimal places (`article 17`, degree=65,
-`actual_mass=6.0444` = `predicted=log2(66)=6.0444`, exactly). Two readings of "higher-degree
+`actual_mass=6.0444` = `predicted=log2(66)=6.0444`, exactly). Two interpretations of "higher-degree
 still more emphasized, but the gap shrinks," which behave *oppositely*:
 
 - **Total row mass** (an article's overall presence/influence): matches that description
@@ -3158,7 +3158,7 @@ community-slots (v1) below 1% or 2%.** The `K`-relative thresholds do fire, and 
 at `0.5/K`, 0/12 cells flagged at K=2, rising to 7/12 at K=6 (v1); `0.25/K` only fires at
 K=5/6. **Multiple ghosts in the same cell, confirmed:** 3 cells (v1) have 2 communities
 simultaneously below `0.5/K` — `T1/C1/K6` (0.063, 0.068 — plus 4 others 0.167–0.321),
-`T1/C3/K6` (0.044, 0.078), `T2/C3/K6` (0.046, 0.073) — a single `min_share` reading would
+`T1/C3/K6` (0.044, 0.078), `T2/C3/K6` (0.046, 0.073) — a single `min_share` measurement would
 have hidden the second ghost in each. v2 reproduced `C1/K6` and `C3/K6` at nearly identical
 magnitudes (`T1_v2/C1/K6`: 0.073, 0.074; `T1_v2/C3/K6`: 0.067, 0.078) and surfaced one new
 multi-ghost cell v1 didn't have (`T2_v2/C4/K5`: 0.052, 0.100). Not purely a non-convergence
@@ -3179,7 +3179,7 @@ entry — `SESSION_PROTOCOL.md` §D). Verdict held on every claim above; two thi
   now hits the 2000-epoch ceiling without converging, where it had converged in the run these
   numbers were originally measured from. Its `community_share` values barely moved despite
   the status change (0.0668→0.0660, 0.0777→0.0778 for the two flagged communities), so the
-  "reproduces closely" reading isn't undermined — disclosed, not discarded.
+  "reproduces closely" interpretation isn't undermined — disclosed, not discarded.
 
 **The 3 v1 / 3 v2 multi-ghost cells are the same cells, identically flagged, on the new
 run** — no cell gained or lost ghost status. Per-community share values moved by at most
@@ -3264,7 +3264,7 @@ magnitude; the same config (`C3`) shows none in either. This means the same over
 (low share) has at least two distinct underlying causes across configs, not one universal
 explanation. Script: `ghost_auth_collinearity_and_concentration.py`.
 
-### Article-side reading — ghosts are not content-starved; the deficit is specifically on
+### Article-side measurement — ghosts are not content-starved; the deficit is specifically on
 the author side
 
 Checked directly (not inferred) whether the article (`art` facet) embedding is thin for
@@ -3622,7 +3622,7 @@ line-by-line audit of the implementations (see "Attribution" below) found **the 
 correct and faithful**; all three copies of it agree to 7.5e-10 on a real fit. The failure is
 therefore **not in the arithmetic of `evaluate_domain_balance` or its in-loop counterpart**.
 It is in the *input*: the fitted community assignments those functions read do not correspond
-to the communities that generated the data, so a faithful reading of them carries no
+to the communities that generated the data, so a faithful interpretation of them carries no
 information about true balance. Phrasings like "the measure is invalid" or "the measure is
 incorrect" are wrong and should not be used; "a faithful reading of an input that does not
 identify the communities" is accurate.
@@ -3818,10 +3818,10 @@ social entities in community 0, all semantic entities in community 1 — zero he
 communities — scores `DCR_sem = 0.5000`, `Dev = 0.0000`, a perfect result. This is the same
 blind spot §4.18 already identifies in the global 50/50 `alpha` weighting.
 
-**Scope of the claim.** As a reading of *global* domain dominance ("is this model overall
+**Scope of the claim.** As a measurement of *global* domain dominance ("is this model overall
 semantic-heavy?") the measure answers a legitimate and different question — but defect 1
 means even that answer can be moved without changing the model, and defect 2 means it cannot
-substitute for a per-community reading. **Nothing was changed in the notebook**; it is
+substitute for a per-community measurement. **Nothing was changed in the notebook**; it is
 recorded here because the CSV it produced may have been used to compare models.
 
 ### Replacement for the notebook's STAR PROFILER built (2026-10-01)
@@ -4078,7 +4078,7 @@ cluster there.
 
 **Within- vs between-community coherence**: weakest-community cohesion mean 0.983 (min
 0.749) — uniformly high. Not informative either way since this term is weighted 0 and its
-own gauge-dependence (§4.17) means a high reading here isn't yet trustworthy.
+own gauge-dependence (§4.17) means a high measurement here isn't yet trustworthy.
 
 **Ghost communities** (`community_share < 0.5 × fair_share`, ticket 86's own threshold):
 29/202 models (14%) have at least one. Rises sharply with K, and the rise survives
@@ -4088,10 +4088,10 @@ restricting to stability-verified models only: 0/48 (K=2), 0/44 (K=3), 3/28 (K=4
 
 **Net picture**: low K avoids ghosts but hoards shared terms; high K avoids hoarding but
 produces ghosts and worse item-attribution — no K in this grid avoids all three. The most
-dramatic single-cell readings (C5/K=6: 10/10 models have a ghost) coincide exactly with 0/10
+dramatic single-cell measurements (C5/K=6: 10/10 models have a ghost) coincide exactly with 0/10
 stability-verified — the clearest-looking failure-mode examples are disproportionately the
 least trustworthy fits, which is itself a pattern to remember before citing an extreme
-reading from a thin, unstable cell as evidence of anything structural.
+measurement from a thin, unstable cell as evidence of anything structural.
 
 **Recommended cells for a closer qualitative look** (stability-verified coverage required):
 - Healthy baseline, nothing flagged: **C1/K=3** (8/8 verified) or **C5/K=3** (8/8 verified).
@@ -4099,7 +4099,7 @@ reading from a thin, unstable cell as evidence of anything structural.
   highest, max_share=0.571, just under the 0.60 ceiling).
 - Clearest reliable ghost example: **C3/K=4** (5/6 verified, 2/6 models show a ghost).
 - Not recommended despite the most dramatic numbers: C5/K=6 (ghosts in all 10 archived
-  models) — 0/10 pass stability, so this reading cannot be trusted on its own.
+  models) — 0/10 pass stability, so this measurement cannot be trusted on its own.
 
 
 ## 30. What the patched v9.3 run rests on: unused columns, shared-term concentration, chance-level stability, epoch extension, cross-machine differences (2026-10-01)
@@ -4226,7 +4226,7 @@ membership above 0.9 in one community (the §30 measure).
 | **0.1 / 0.8, corrected stopping (production)** | **2.6%** | — | **+0.5%** | — | — | **0.077 / 0.106** |
 | *two baseline seeds compared* | *±9 points* | | | *24.4%* | *2.3%* | |
 
-Readings:
+Interpretations:
 - The effect is large and does not need a large weight. Cells without a significant drop are
   those with little to remove (C5/K=5 6.5%, C6/K=4 7.2%, C2/K=2 12.3%); where the baseline is
   high (C1, C3, C4: 27-55%) most of it goes.
@@ -4423,8 +4423,8 @@ inherited value with probability ½).
 
 ## 33. Relation weighting under KL trades idea coherence for social coherence of communities (2026-11-24, ticket 107 M1)
 
-**Record only; interpretation pending (the owner will compare readings before one is written).** Records: RUN_LOG
-RL-339/340 (W3 check), RL-352 (W1 vs W2), RL-353/361 (weight curve), RL-362/366/367 (community readings); design doc
+**Record only; interpretation pending (the owner will compare measurements before one is written).** Records: RUN_LOG
+RL-339/340 (W3 check), RL-352 (W1 vs W2), RL-353/361 (weight curve), RL-362/366/367 (community measurements); design doc
 2026-11-22 … 2026-11-24.
 
 **Setting.** Psychology trial, study A (build with genre hyperedges), KL loss, K 5, word-similarity term r 0.3, both
@@ -4443,7 +4443,7 @@ over all article pairs between co-membership Σ_k p_k q_k (weighted memberships)
 child-hyperedge sets extended by hyperedges with a non-zero similarity in W. Excess: mean co-membership of article pairs sharing ≥ 1 child
 hyperedge (idea) / a co-author tie / an organisation / a journal / an author, minus the mean over all pairs.
 
-| Approach | Reading | W1 | 0.75 | 0.65 | 0.50 (W2) |
+| Approach | Measure | W1 | 0.75 | 0.65 | 0.50 (W2) |
 |---|---|---|---|---|---|
 | 2 | idea correlation | 0.136 | −27 % (54 SE) | −41 % (109 SE) | −54 % (64 SE) |
 | 2 | idea excess | 0.022 | −44 % (41 SE) | −64 % (97 SE) | −78 % (61 SE) |
@@ -4460,7 +4460,7 @@ tie weight between an article and a child hyperedge with different main communit
 Σ_k p_k q_k of an article and its child hyperedge on ties inside one main community. Gain: held-out within-class AP over
 the degree-only reference (semantic = mean of child×article and parent×child). Track A: chance-adjusted seed stability.
 
-| Approach | Reading | W1 | 0.75 | 0.65 | 0.50 (W2) |
+| Approach | Measure | W1 | 0.75 | 0.65 | 0.50 (W2) |
 |---|---|---|---|---|---|
 | 2 | crossing child×article weight | 0.427 | +4 % (17 SE) | +8 % (24 SE) | +12 % (25 SE) |
 | 2 | co-membership on within ties | 0.711 | −2 % (26 SE) | −4 % (71 SE) | −7 % (92 SE) |
@@ -4478,7 +4478,7 @@ Table 33.3 — Social ties. Crossing: share of the relation's tie weight between
 communities; closure ratio: tie weight inside communities relative to what community sizes give; lower domain presence:
 per community the smaller of its social and semantic presence, median over communities.
 
-| Approach | Reading | W1 | 0.75 | 0.65 | 0.50 (W2) |
+| Approach | Measure | W1 | 0.75 | 0.65 | 0.50 (W2) |
 |---|---|---|---|---|---|
 | 2 | article×article crossing weight | 0.200 | −52 % (36 SE) | −65 % (26 SE) | −74 % (37 SE) |
 | 2 | article×article closure ratio | 0.93 | 2.00 (60 SE) | 2.68 (27 SE) | 3.50 (49 SE) |
@@ -4514,7 +4514,7 @@ weight would barely change the communities; they change steadily (idea grouping 
 to +200 % between W1 and 0.65 / 0.50), so the communities' sensitivity to the weighting is itself a measure of how
 loosely people and ideas are coupled in this corpus. At W1 communities are idea clusters with people attached; towards
 W2, social clusters with ideas attached. Both are heterogeneous in the technical sense (every community spans both
-domains, T1 holds), so domain presence does not detect the difference; coherence readings do.
+domains, T1 holds), so domain presence does not detect the difference; coherence measurements do.
 
 *Owner's ideas.* (1) **Sociosemantic (heterogeneous) communities versus social and semantic communities**: a community
 defined on both domains at once is a different object from a social community (people grouped by their interactions) or
@@ -4530,7 +4530,7 @@ the only bridge between the domains, and the semantic side has several levels wi
 coupling the curve measures is partly a property of the data model; another representation (e.g. author×child or
 journal×child ties) would change the observed density and possibly the slope.
 
-*Substantive reading (assistant).* (a) Co-authorship and ideas are already well aligned (co-authored articles strongly
+*Substantive interpretation (assistant).* (a) Co-authorship and ideas are already well aligned (co-authored articles strongly
 grouped at W1, excess 0.415): teams work on shared ideas; social pull raises the grouping further, so collaboration
 clusters also span idea differences the idea-led solution keeps apart. (b) Journals cut across ideas: barely grouping at
 W1 (0.056), strong organisers under social pull (×3 to ×6) — venues spanning several idea clusters rather than carriers of
@@ -4543,7 +4543,7 @@ groups); a heterogeneous community is where the two sets overlap, and the weight
 reproducible backbone: stability falls with social pull; social ties are sparse, so communities organised by them are
 less determined by the data.
 
-*Theoretical reading (assistant).* (i) **Duality and primacy**: socio-semantic analysis holds that social and cultural
+*Theoretical interpretation (assistant).* (i) **Duality and primacy**: socio-semantic analysis holds that social and cultural
 orders are dual and constitute each other (Breiger 1974, Social Forces 53(2):181–190; Basov, Breiger & Hellsten 2020,
 Poetics 78:101433); a joint factorisation turns the duality into one partition, and the finding shows that this partition
 is not fixed by the data alone — it embeds a stance on whether culture or social structure leads, so a sociosemantic
@@ -4552,11 +4552,11 @@ idea coherence lost per unit of social coherence gained could serve as a corpus-
 tracked across time slices it could show coupling changing as a field institutionalises (the coevolution theme of Roth &
 Cointet 2010, Social Networks 32(1):16–29). (iii) **The instrument**: W1 lets the denser evidence lead, and the semantic
 side is denser because extraction yields many semantic ties per article and few social ones; part of W1's idea primacy may
-reflect what the measurement records (cf. owner's idea 3 and the reading of the 22k corpus as an LLM-mediated
+reflect what the measurement records (cf. owner's idea 3 and the interpretation of the 22k corpus as an LLM-mediated
 perception). (iv) **Two failure modes**: W1 risks semantic determinism (topics with people as passengers), W2 social
 determinism (teams and venues with ideas as passengers); the curve makes the choice explicit.
 
-*Evidence that would discriminate between readings:* the slope across K, studies A / B and time slices; planted worlds
+*Evidence that would discriminate between interpretations:* the slope across K, studies A / B and time slices; planted worlds
 with known coupling to calibrate the slope; a text check of idea-led versus people-led communities (design discussed
 2026-11-24, not decided).
 
@@ -4584,7 +4584,7 @@ results: an arm replaces the regulariser if (i) its child×article gain is not b
 1 paired SE, (ii) W-tied hyperedges are less spread beyond 1 SE, (iii) centred stability (chance-adjusted agreement that
 does not credit flat profiles) is not below by more than 1 SE. Differences paired by hold-out group, SE over 5 groups.
 
-Table 34.1 — Readings at K 5 / K 13 (means over groups). Gain: held-out within-class AP of child×article minus its
+Table 34.1 — Measurements at K 5 / K 13 (means over groups). Gain: held-out within-class AP of child×article minus its
 degree-only reference. Spread: median effective number of communities (2^entropy) of W-tied child hyperedges. Centred
 stability: as above. T1 failing: share of fits failing the child×article requirement.
 
@@ -4638,12 +4638,12 @@ other relation in both approaches is above its reference (0.04–0.27), includin
 Its weight in the loss is small: it carries 1.9 % of the weighted reference loss (pull) and gives back −3.1 % (K 5) /
 −0.3 % (K 13) of the achieved weighted loss reduction.
 
-**Possible reading (assistant; not tested).** Article×article ties are few per article and tightly local (co-author
+**Possible interpretation (assistant; not tested).** Article×article ties are few per article and tightly local (co-author
 cliques). Under KL a tie the model gives near-zero value costs x·log(x/x̂), so ties between articles that the shared
 communities place apart are expensive; the degree-only reference spreads value over all pairs and avoids such misses.
 The shared communities are set mostly by the semantic matrices (84–92 % of the pull), so they need not follow co-author
 lines; with more communities (K 13) the deficit nearly closes. This would make article×article the relation whose own
-structure the shared communities represent least in approach 2 — relevant for reading approach 2's social side and for
+structure the shared communities represent least in approach 2 — relevant for measurement approach 2's social side and for
 the approach comparison (stage 3a).
 
 **Scope and limits.** One study, two K, the main weighting; no held-out check (article×article has no hidden cells);

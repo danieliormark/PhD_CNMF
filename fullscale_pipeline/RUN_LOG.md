@@ -1,6 +1,6 @@
 # Full-scale run log (append-only)
 
-> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). New text uses those three words (GLOSSARY term 21; SESSION_PROTOCOL §L). Historical entries and owner quotes are not rewritten; file and job names (`readings.json`, re-readings job) keep the old word.
+> **Terminology note (2026-12-09, RL-533):** in this record "reading" has three meanings — a **measure** (an instrument with a formula and a value: AP, β, seesaw score, membership share), a **measurement** (a procedure applying measures after the fit or to the data), or an **interpretation** (what we conclude). Rewritten in place on 2026-12-09 at the owner's request (RL-534: "yes, rewrite the historical records too") to those three words (GLOSSARY term 21; SESSION_PROTOCOL §L); "content reading" became "content inspection". Kept: owner quotes, ordinary-English uses (reading a file, an article or a sample; blind reading and reading checks of texts), file and job names (`readings.json`, re-readings job), and RL-532/533, which discuss the word itself.
 
 
 Every action on full-scale data or code is recorded here, newest at the bottom. Rules:
@@ -1396,7 +1396,7 @@ deleted, to `PG/g3_v1_rl125/`, so the array can write `PG/g3_v1/` again. Owner t
 **RL-130 · 2026-10-10 · G3 · PRODUCTION RUN · LIVE**
 Owner: `sbatch check_csf_g3.sh` then `sbatch --dependency=afterok:<check id> submit_g3_v1.sh` (check job 22548003, array
 22548004). Race, not a failure: the check job actually ran to completion (sacct: `COMPLETED 0:0`) while its log was read
-mid-write and looked cut off after shard 0; the owner's `scancel 22548004` on that wrong reading lost the race against
+mid-write and looked cut off after shard 0; the owner's `scancel 22548004` on that wrong interpretation lost the race against
 SLURM releasing the array the moment the check's `afterok` dependency was satisfied — by the time the cancel reached the
 scheduler, the array had already launched and (being fast, no parser loaded) finished most or all of its 50 tasks.
 Confirmed clean regardless: all 50 `g3_v1_22548004_*.out` logs end `exit 0`; all 50 shard reports 0 problems, 0 unit
@@ -1568,7 +1568,7 @@ once; each by-year row counts a multi-paper author once per year they published 
 multi-paper authors (71.7%) span 2+ distinct years (avg 1.91), giving 150,345 (author, year) slots from
 133,416 people; multi-paper authors are 23.7% of all slots, matching the observed by-year range. Both
 clarifications added as a dated note to CORPUS_STATISTICS.md §9.9, no committed-figure correction needed
-(RL-138's numbers were right; only the "shouldn't these be comparable" reading needed addressing). [LOG]
+(RL-138's numbers were right; only the "shouldn't these be comparable" interpretation needed addressing). [LOG]
 
 **RL-140 · 2026-10-12 · CORPUS-STATS · AUDIT (read-only) + CODE (new) + OUTPUT + DOC · LIVE**
 Owner: (1) earliest year in the toy corpus, as a cross-check on RL-139's 2019 floor; (2) a table of articles
@@ -1844,7 +1844,7 @@ bucket; the body-text search lost with the session's scratch folder, rerun with 
    "s" or a version "v" + digit (SynLlamas, Mistralv0.1); exclusions added: GPTMS (a silane), CSS-Palm (a tool); plural
    tool names excluded like the singular (BERTopics). On the corpus scan: 23 forms no longer accepted (the biology and
    tool words above; 2 glued typos "MedGemmathe", "Llamalast" lost), 4,911 accepted.
-4. Search terms dropped (evidence rule and PMC's reading): 2,101 containing an evidence-requiring name; 40 that PMC turns
+4. Search terms dropped (evidence rule and PMC's interpretation): 2,101 containing an evidence-requiring name; 40 that PMC turns
    into a search already run; 98 that PMC reads as a word or name; 23 no longer accepted; 144 duplicates; 2,468 kept.
    R1's guarded names that need article evidence (Claude, Grok, Galactica, GROVER, AGBT, KPGT, X-MOL, GO-PRO, Transmol,
    MOLGEN, MoMu, GIMLET, PMLM, KeAP, RITA, GPN, ENBED; 17) are likewise not searched on their own in the body text.
@@ -2111,7 +2111,7 @@ excluded, 1 kept with a misnomer correction; rule 3 name-only articles read by t
 Supplementary Material), ProGen 4/5; rule 4 transformer-only: 143 new without an LLM-related model in the analysed text
 excluded, 20 with one read (2 kept: BERTopic, XLNet; 18 excluded, 14 of them AI-use statements); 13 old automatic
 exclusions whose sentences now hold a v3 name re-read: 5 restored (ProtBert, BERT-base/large, CheXbert, MotionBert, VetBert),
-8 stay. Result 7,067 exclusions (old 6,466 − 5 + 606). Reading of rule 2: an accepted model name counts as evidence (20
+8 stay. Result 7,067 exclusions (old 6,466 − 5 + 606). Interpretation of rule 2: an accepted model name counts as evidence (20
 kept). (2) **Item 7**: rebuilt with the v3 matcher, 169 units (old 162 all reproduced; 7 added; one rule false positive, a
 "BERT: 'cl_tohoku/…'" model list, left by rule). (3) **Item 8**: reflexive table rebuilt from the P6 records of P7b (208 s):
 1,393 units, 1,202 identical to the old table, 3 re-done on their new parse, 188 new. (4) **Stage B rejections**
@@ -2249,7 +2249,7 @@ tiers: gpt_4o_mini 2,499, deepseek_r1 6,983 (was 5,922), deepseek_v3 2,950 (was 
 **RL-181 · 2026-10-23 · Second reading (Sonnet) of the manual checks + G3 notation rule (trial) · CHECK + CODE · LIVE**
 Owner: a separate model reader for the manual decisions and gold sets; and formula-notation sentences. (1) Sonnet re-read
 300 items blind (STAGE_AB_METHOD.md §8): κ 0.959 / 0.980 / 0.959 for F2 senses / statements / group-4 names; 5
-disagreements + 6 unsure read. Assistant's reading: F2 R061 (EFL narrative, "wide access to resources and language
+disagreements + 6 unsure read. Assistant's interpretation: F2 R061 (EFL narrative, "wide access to resources and language
 models") likely wrong as yes; R005 (connectionist language models) yes by the neural rule, borderline; R080
 (neuro-computational language models) no, borderline; R036 (speech-recognition LM) no; R082 (molecular LMs) yes;
 statement R073 (Gemini translation as the study's method) research; group-4 R054 RegulatoryGPT (proposed GPT-based tool)
@@ -2569,7 +2569,7 @@ peer or book as a "language model" for a child; a theory such as the EIF "integr
 "receptive language model" or "single-factor language model"; LIWC called a language model). C are false positives
 of the matcher; B are true language models outside the LLM sense (a scope question for the owner). Exposure inside
 articles that also name an LLM (single non-LLM units) was not measured. **Field check:** 50 Psychology titles, at least
-one per year 2015–2026, rest in proportion (`corpus_statistics/psychology_title_sample.csv`, assistant's reading):
+one per year 2015–2026, rest in proportion (`corpus_statistics/psychology_title_sample.csv`, assistant's interpretation):
 39 psychology or adjacent (clinical, cognitive neuroscience, psycholinguistics, mental-health research), 11 not
 (robotics 4, NLP / affective computing / computer vision 5, pharmacovigilance 1, science education 1); 7 of the 13
 sampled before 2022 are not psychology, 4 of the 37 from 2022 on; weighted by year about 13% of the field is outside
@@ -2895,7 +2895,7 @@ communities) fitted at K = 7, hybrid start, recomputed per-block rate (squared e
 (4,441 / 4,395 epochs; squared-error loss 1e-5). The extra column is **not** empty: all 7 communities carry child×article
 ties (presence of the smallest 0.25–0.31), with or without floor-level core cells read as 0; only under KL is one
 community empty in article×journal (and so in the journal facet). Planted communities matched as at K = 6 (cosines
-0.70–1.0) and the child-only community is still not recovered (0.03 / 0.001). Reading: with a free core matrix per
+0.70–1.0) and the child-only community is still not recovered (0.03 / 0.001). Interpretation: with a free core matrix per
 relation an extra column can split or extend a planted community and still fit exactly, so "the extra column is
 flagged empty" was not a well-posed pass criterion. [LOG]
 
@@ -3010,7 +3010,7 @@ corrected); test_checkpoint3_measures all pass. [LOG]
 ### RL-220 — 2026-11-13 — stage-0 loss comparison code (S0-M1–M4, per-entity fit, decision rule) (code only; incline33)
 `m1/fit/stage0_compare.py` (new): classes over hold-out groups (95% interval and mean vs δ; equivalence by two one-sided
 tests, 90% interval within ±δ), δ from 999 half-splits of each loss's seeds ÷ √2; S0-M1 (D = W̄ − C̄ per track), S0-M2
-option B (existence and value, 2026-11-13), S0-M3 cross-scoring readings, S0-M4 (per track, combined), per-entity
+option B (existence and value, 2026-11-13), S0-M3 cross-scoring measurements, S0-M4 (per track, combined), per-entity
 training AUC by band, decision rule (gate by majority of candidate K → S0-M1 same → S0-M2 → S0-M4 → squared error;
 majority over K, tie → squared error; flags never reverse). `measures.heldout_two_part` now also stores the within-class
 AP split by the sparser entity's visible ties (1 / 2 / 3+). Tests `fit/tests/test_stage0_compare.py` all pass (hand
@@ -3029,7 +3029,7 @@ author 0.10 / 0.10, organisation 0.18 / 0.11, journal 0.03 / 0.18; KL K5 / K20: 
 article 0.77 / 0.86, author 0.76 / 0.99, organisation 0.83 / 0.99, journal 0.71 / 0.97. Not placed with largest
 weighted membership ≥ 0.9: 5–71 % (squared error), 10–87 % (KL). Median row total of not-placed ÷ placed: squared error
 0.03–0.55, KL 0.48–3.3; median reproduced share of not-placed ≈ 0 under squared error, near the placed entities' under
-KL. Reading: under squared error "not placed" is mostly weak engagement; under KL mostly reconstruction no better than
+KL. Interpretation: under squared error "not placed" is mostly weak engagement; under KL mostly reconstruction no better than
 the degree-only reference. Small design (3 seeds, one group, terms off). [LOG]
 
 ### RL-222 — 2026-11-13 — tie weight held by entities regarded as placed (checkpoint-3 fits; no fits; incline33)
@@ -3106,7 +3106,7 @@ loss × K (both approaches), child hyperedges / articles: at epoch 100: KL 0.03�
 0.02–0.17 / 0.07–0.17; at epoch 300: KL 0.011–0.028 / 0.010–0.044, squared error 0.005–0.034 / 0.022–0.025; at epoch
 600: 0.005–0.018 / 0.007–0.038. First epoch below 1 % per 50 epochs: KL child 350–500, articles 325–1,000 (rising with
 K); squared error child 150–1,350, articles 675–1,200 and never in 43–78 % of fits at K 3–8. Below 0.1 %: KL 650–3,950;
-squared error never (K ≥ 5). Reading: the large early reshuffle ends by epochs 200–300; afterwards memberships keep
+squared error never (K ≥ 5). Interpretation: the large early reshuffle ends by epochs 200–300; afterwards memberships keep
 drifting at ~1–3 % per 50 epochs, with no sharp break. [LOG]
 
 ### RL-232 — 2026-11-14 — stage-0 bare loss comparison on pass-1 fits (incline37, 19:55–21:05)
@@ -3233,7 +3233,7 @@ squared error (K = 20): existence −0.0081 / −0.0088 / −0.0033 (mean −0.0
 KL (K = 13): existence +0.0013 / +0.0051 / −0.0030 (mean +0.0011; weighted 0.0924), value +0.0012 / +0.0072 / −0.0015
 (mean +0.0023; weighted 0.044) — no consistent difference.
 Largest membership share of tied child hyperedges unchanged (squared error 0.60–0.61, KL 0.87–0.88).
-Reading: fitting the values does not cost existence prediction under either loss; under squared error the weights help
+Interpretation: fitting the values does not cost existence prediction under either loss; under squared error the weights help
 both existence and value prediction; under KL the fit predicts existence and value equally well with or without the
 values (its value ranking is no better than a value-blind fit's). No case for a two-part or existence-only model.
 
@@ -3263,7 +3263,7 @@ communities: KL 0.75–1.23 (every community near an average share of the modell
 
 ### RL-243 — 2026-11-16 — bare graded cross-domain swap prepared (owner: "You can run the csf code")
 Owner decisions 2026-11-16 (design doc): run alongside pass 2; per-fit counting; "present in both domains" = P_k ≥ 0.1 in
-both (0.5 reported); reading rule with corrections a–d. Code: `run_fit.py` hook (arm `swap_p`: `worlds.graded_swap` on
+both (0.5 reported); interpretation rule with corrections a–d. Code: `run_fit.py` hook (arm `swap_p`: `worlds.graded_swap` on
 the fit's data, swap seed = fit seed so chosen articles nest across p; permutation saved as `swap_perm.npy`, moved share
 in `spec.json`); `plan.py swap_bare` → `slurm/jobs_swap_bare.jsonl` (160 fits: p 0.25/0.5/0.75/1 × 2 approaches × 2 losses
 at K* × hold-out group 1 × seeds 1–10, terms off, fraction 0.03, float32, hybrid start, 8,000-epoch ceiling);
@@ -3271,7 +3271,7 @@ at K* × hold-out group 1 × seeds 1–10, terms off, fraction 0.03, float32, hy
 explanations 1/2 of a "no change": article overlap, band link). Tests `fit/tests/test_swap_bare.py` on the real trial
 data, both approaches: all pass (semantic relations untouched; social degree sequences, hidden-cell counts, values and
 norms kept; swaps within bands; one permutation across social relations; moved share 0.257/0.503/0.746/0.998; run_fit
-hook end-to-end). Reading rule checked on the worked-example curves. pass 2 at the time: 598/600 fits finished, all
+hook end-to-end). Interpretation rule checked on the worked-example curves. pass 2 at the time: 598/600 fits finished, all
 started (code change cannot reach it). p = 0 values (group 1, mean over seeds; squared error a1 9 converged fits):
 mono-domain 0.78 / 0.30 (squared error a1 / a2), 0 / 0 (KL); mixed share at 0.1: 0.977 / 0.989 / 1.000 / 1.000;
 weaker-domain median 0.358 / 0.411 / 0.801 / 0.751; ratio 0.512 / 0.581 / 0.674 / 0.582; article overlap 0.575 / 0.606 /
@@ -3282,7 +3282,7 @@ Pass-2 array 24789580: 599/600 fits finished, 0 errors; 1 still running at the t
 group index 3, seed 6; started 14:02; the chained CSF3 aggregation waits for it). Aggregated on incline with the decided
 code (`fit.aggregate`, scratch output), then `fit/pass2_lambda_rule.py` (new: rule b, largest λ; "stability not worse
 than λ = 0" operationalised as the gate not failing at 0.2 where λ = 0 passes and Track A/B chance-adjusted not below
-λ = 0's by more than λ = 0's SE over groups — assistant's reading of an undefined margin, to be confirmed) →
+λ = 0's by more than λ = 0's SE over groups — assistant's interpretation of an undefined margin, to be confirmed) →
 `results/stage0/pass2_lambda_rule_599.json`; flattening `fit.w_form_diagnostics` → `results/stage0/pass2_flattening_599.json`.
 Existence (within-class AP, mean over 5 groups ± SE): every r within one SE of the best in all four cells (largest gap to
 λ = 0 +0.0014 vs SE 0.002–0.003). Value (partial Spearman): squared error a1 0.097 / 0.101 / 0.103 / 0.105 (λ = 0 / r 0.003
@@ -3332,7 +3332,7 @@ r = 1). The highest-grid-value rule fires again for KL; owner's decision pending
 
 ### RL-248 — 2026-11-17 — bare graded swap results (job 24804741)
 160/160 fits converged. `python -m fit.swap_analysis` → `results/stage0/swap_bare.{json,log}` (p = 0 from pass 1; squared
-error approach 1 has 9 converged p = 0 fits). Decided reading: squared error approach 1, approach 2 and KL approach 1 —
+error approach 1 has 9 converged p = 0 fits). Decided interpretation: squared error approach 1, approach 2 and KL approach 1 —
 "no change" (no verdict measure moves beyond its margin); KL approach 2 — "heterogeneity follows the data" (weaker-domain
 median 0.751 → 0.666 and ratio 0.582 → 0.498, falling with p). Diagnostics: overlap falls with p under squared error
 (approach 1 0.575 → 0.500, approach 2 0.606 → 0.569), flat under KL approach 1 (0.925); band_link 0.02–0.04 throughout.
@@ -3386,7 +3386,7 @@ community have **ordinary tie counts** (median visible ties: child 2 vs 2 for ot
 corrects the RL-251 presentation's inference "weakly tied hyperedges". They are mostly parent hyperedges (≈ 575–925 per
 instance, ≈ 1.6–2.6% of live parents, ≈ 45% of an average community's parent members) with few children (≈ 80–530,
 0.1–0.5% of live children). The community's share of the weighted membership columns: parent ≈ 0.03–0.045, child
-≈ 0.007–0.01 (average community 1/K = 0.05). Reading: the community holds a near-average parent side whose parents are
+≈ 0.007–0.01 (average community 1/K = 0.05). Interpretation: the community holds a near-average parent side whose parents are
 tied mainly to children of other communities; it has almost no child side, and child×article is where its semantic
 presence is lowest. Semantic-only communities have 1–57 social members per facet (authors with 2 ties like other
 authors; a few articles, some with many ties). **(2) Value part of the chance check:** partial Spearman (chance 0)
@@ -3407,7 +3407,7 @@ facets show a similar dominance; are such fits concentrated (K, other settings) 
 facet presence P_k(f) ≥ 0.5 while a facet g tied to f directly is < 0.1 (lines of the mono-domain rule).
 **Parents without children: never** (0 in every fit, every K, both losses and approaches). Reason: child×parent's link
 matrix is diagonal in every fit (off-diagonal entries at the 1e-7 floor), so a community's parent-side and child-side
-readings in that relation are equal. The RL-251/252 "parents" observation is a membership count (≈ 800 parents with
+measurements in that relation are equal. The RL-251/252 "parents" observation is a membership count (≈ 800 parents with
 the community as their largest membership, beside ≈ 80–530 children) of a community with a small semantic side, not a
 detachment. **Other facets:** detachment is common and rises with K in every setting; at K*: author present /
 organisation absent 1.54 per fit (80% of fits) squared error approach 1, 2.40 (100%) KL approach 1; article / journal
@@ -3485,15 +3485,15 @@ unchanged. `run_fit` job key `social_link_start: "diagonal"`; `plan.py start_tes
 real trial data, both approaches, K 13 / 20): U and anchor cores bitwise equal to the hybrid start of the same seed;
 social cores diagonal with off-diagonal 1e-4; reconstruction norm equal to the random core's (≤ 2e-16 relative); random
 cores put 0.04–0.09 of their mass on the diagonal (≈ 1/K); end-to-end K = 3, 30 epochs through `run_fit` passes.
-Reading: `fit/start_test_analysis.py` (paired by seed, 2-SE rule; partner reading by the midpoint between 1 and the
+Measurement: `fit/start_test_analysis.py` (paired by seed, 2-SE rule; partner measurement by the midpoint between 1 and the
 reference median; outcomes 1–4 for squared error, KL as control); dry run with the reference fits as both arms gives
-zero differences and outcome 2 as constructed. Expected outcomes and reading rule written before any fit:
-`plans/ticket107_start_test.md` (reading rule proposed, for the owner's confirmation). Not submitted.
+zero differences and outcome 2 as constructed. Expected outcomes and interpretation rule written before any fit:
+`plans/ticket107_start_test.md` (interpretation rule proposed, for the owner's confirmation). Not submitted.
 
 ### RL-258 — 2026-11-17 — diagonal-start test submitted (owner), job 24849355
 Owner submitted `fit/slurm/start_test.sh` on CSF3: array job **24849355** (40 fits, 5 tasks × 8, 24 h), queued behind
 the swap follow-ups (24848752: tasks 0–2 running at submission, 3–9 pending). Read afterwards with
-`fit/start_test_analysis.py` against `plans/ticket107_start_test.md` (reading rule still awaiting the owner's
+`fit/start_test_analysis.py` against `plans/ticket107_start_test.md` (interpretation rule still awaiting the owner's
 confirmation).
 
 ### RL-259 — 2026-11-17 — off-diagonal diagnostic across K (decided stage-0 diagnostic); every facet's numbering is free (correction)
@@ -3515,9 +3515,9 @@ of rebuilt values at visible ties and hidden cells 5e-17–2e-16). So "community
 articles; propagation aligns authors, organisations and journals to articles) and kept or lost along the optimisation
 path. Measured drift as fitted: semantic facets stay aligned (child×article, child×parent); social facets drift (KL
 author×article 0.44 as fitted vs 0.08 renumbered). Consistent with the toy's per-relation permutation issue
-(FINDINGS §14). Consequence: readings that combine facets by community number (presence by domain, mono-domain rule,
+(FINDINGS §14). Consequence: measurements that combine facets by community number (presence by domain, mono-domain rule,
 detachment, swap presence measures, Track A/B matching across stacked facets) are affected to the extent of the social
-drift; label-free readings (effective partners, held-out, loss) are not. The start test's primary reading (partners) is
+drift; label-free measurements (effective partners, held-out, loss) are not. The start test's primary measurement (partners) is
 label-free.
 
 ### RL-260 — 2026-11-17 — alignment of community numbering implemented (owner: "I approve the renumbering", "I agree with proposal a")
@@ -3538,14 +3538,14 @@ swap presence measures and Track A/B under the aligned numbering follows.
 
 ### RL-261 — 2026-11-17 — swap, mono-domain and detachment re-read under the aligned numbering (no fits)
 `M1_ALIGNED=1` loaders (RL-260) → `results/stage0/aligned/{swap_bare,mono_domain_pass1,facet_detachment_pass1}.{json,log}`;
-fitted-numbering swap reading re-run as a check (`aligned/swap_bare_fitted_check.json`): reproduces RL-248 exactly (swap
-reading now excludes the one-band follow-up fits, which share K* and p = 1). **Swap (decided reading rule unchanged):**
+fitted-numbering swap measurement re-run as a check (`aligned/swap_bare_fitted_check.json`): reproduces RL-248 exactly (swap
+measurement now excludes the one-band follow-up fits, which share K* and p = 1). **Swap (decided interpretation rule unchanged):**
 squared error approach 1 — fitted "no change" → aligned **"heterogeneity follows the data"**: mono-domain per fit 0.67 →
 1.50 (effect +0.83, margin 0.71), mixed share at 0.1 0.965 → 0.862 (−0.103, margin 0.064; falls at every step to p = 0.75);
 weaker-domain median −0.059 (margin 0.088), ratio −0.013 (0.055) not beyond. KL approach 2 — fitted "heterogeneity follows
 the data" → aligned **"no change"** (near miss): weaker-domain median −0.078 vs margin 0.080, ratio −0.061 vs 0.069 (seed
 margins larger under alignment: 0.080 vs 0.045). Squared error approach 2 and KL approach 1: "no change" under both.
-Overlap and band link are article-side readings and do not change. **Mono-domain (pass 1, K*):** per-fit counts at the
+Overlap and band link are article-side measurements and do not change. **Mono-domain (pass 1, K*):** per-fit counts at the
 0.1 line 0.65 → 0.85 (squared error approach 1), 0.40 → 0.52 (approach 2), KL 0 → 0.02 / 0; instances 39 / 26 / 1 / 0;
 mono in the same direction in at most 3 of 9–10 seeds → still **no mono-domain community by the decided rule**.
 **Detachment (K*, per fit, fitted → aligned):** squared error approach 1 article → journal 1.11 → 0.52, child → article
@@ -3587,7 +3587,7 @@ depend on numbering). Squared error approach 1: author 0.545 / −0.002 / 0.594;
 organisation 0.435 / −0.014 / 0.471; article 0.559 / 0.369 / 0.610; child 0.505 / 0.516 / 0.516; parent 0.811 / 0.807 /
 0.810. Approach 2: journal 0.347 / −0.018 / 0.428; organisation 0.498 / −0.003 / 0.557. KL (both approaches): (2) ≈ (3)
 for every facet (e.g. approach 2 organisation 0.166 / 0.337 / 0.294).
-→ **Reading.** Under squared error, each social facet's own grouping of entities is as reproducible across seeds as the
+→ **Interpretation.** Under squared error, each social facet's own grouping of entities is as reproducible across seeds as the
 semantic facets' (3); what is not reproducible is **which article community a social community is aligned to**: under
 the aligned numbering it agrees across seeds at chance level (2 ≈ 0). The agreement under the fitted numbering (1) comes
 from the start (social memberships are propagated from articles and keep the start's numbering), not from the data.
@@ -3620,8 +3620,8 @@ Row-only / column-only shares in the JSON (e.g. squared error approach 1 article
 → Under KL the relaxed rule holds for most communities in every relation except article×article; under squared error
 it holds for about half the tie weight in the social relations (5–6 of 20 communities) and for 13 of 20 in the anchor.
 
-### RL-265 — 2026-11-18 — diagonal-start test: reading revised to the owner's diagonal rule (no fits read)
-Owner approved the revised reading (design doc 2026-11-18). `fit/start_test_analysis.py` rewritten before any start-test
+### RL-265 — 2026-11-18 — diagonal-start test: interpretation rule revised to the owner's diagonal rule (no fits read)
+Owner approved the revised interpretation rule (design doc 2026-11-18). `fit/start_test_analysis.py` rewritten before any start-test
 fit was read (20 of 40 on RDS at the time):
 - aligned numbering throughout;
 - diagonal rule (part(k,k) > every other cell of its row and column) for every relation except child×article, including
@@ -3638,7 +3638,7 @@ Checks: article×article is P5 of chunk12v3 (articles linked through shared pers
 description of it as citations (message of 2026-11-18) was wrong, and RL-260's phrase "its off-diagonal part is
 structure" was an unsupported aside (the relation is not renumbered because both sides are articles). Its masked
 self-cells (an article with itself) are 0.2 % (squared error) / 0.4 % (KL) of the reconstructed tie weight and change
-no reading. Under squared error, only 1.2 % of article×article tie weight lies on the diagonal (KL 0.55; 1/K would be
+no measurement. Under squared error, only 1.2 % of article×article tie weight lies on the diagonal (KL 0.55; 1/K would be
 0.05).
 
 ### RL-266 — 2026-11-18 — child×article requirement per community (owner's decision), measured on pass 1 (no fits)
@@ -3712,7 +3712,7 @@ arm (7–8 failing communities at K = 20, 14 at K = 32), KL passes in every fit;
 consistent change with the swap (e.g. SE a1 author×article 0.46 p = 0, 0.66 banded, 0.46 one band; KL a2 article×article
 0.60 / 0.65 / 0.48 at K = 13, 0.19 / 0.01 at K = 20).
 → Neither explanation of "no change" holds: removing the degree bands (explanation 1) adds nothing to the effect, and a
-larger K (explanation 2) does not let the swap separate the domains. The presence readings change little when people
+larger K (explanation 2) does not let the swap separate the domains. The presence measurements change little when people
 and ideas are unlinked; the article-side overlap stays high under KL even with one band.
 
 ### RL-269 — 2026-11-18 — diagonal-start test read (job 24849355)
@@ -3724,9 +3724,9 @@ rule but still descending: relative change over the last 20 epochs 1.4–4.4e-4 
 About 4 h per squared-error fit (KL 0.5–0.9 h).
 `fit/start_test_analysis.py` (decided rule, converged seeds paired) → `results/stage0/start_test.{json,log}`. Script
 change before reading: an arm with fewer than 2 seeds converged in both arms is reported "not readable" (was a crash);
-recurrence needs ≥ 2 converged seeds. Supplementary reading, **not the decided rule** (every fit at its last epoch
+recurrence needs ≥ 2 converged seeds. Supplementary measurement, **not the decided rule** (every fit at its last epoch
 counted, labelled): `--include-unconverged` → `results/stage0/start_test_supplementary.{json,log}`.
-**KL (control; decided rule, 10 paired seeds): "changed" — the diagonal start is better on every reading.** Data loss
+**KL (control; decided rule, 10 paired seeds): "changed" — the diagonal start is better on every measurement.** Data loss
 lower (approach 1 −5.96, SE 0.59, on ≈ 1,382; approach 2 −4.89, SE 0.33); held-out existence +0.0013 (SE 0.0005) /
 +0.0006 (noise), value +0.0035 / +0.0086 (both beyond 2 SE); social relation losses lower, child×parent loss higher
 (+2.0 / +2.8). Diagonal rule share → 1.00 in every relation (approach 1: author×article 0.96, author×affiliation 0.99,
@@ -3821,7 +3821,7 @@ equivariant; (b) no weight decay, no gradient clipping, no penalty on the size o
 positivity floor (clamp at 1e-7, absolute), Adam's ε (1e-8, absolute), and the start (social core matrices are not
 scaled to the data) — small for q between 1.0 and 1.4. Not raised by the review: the weighted memberships
 (`terms.column_weights`, `measures.weighted_memberships`) add up the relations touching a facet by the size of their
-core matrices, so they read the relations' scale. Data rescaling keeps that reading on the undamped relation's scale;
+core matrices, so they read the relations' scale. Data rescaling keeps that measurement on the undamped relation's scale;
 multiplying w_r would not (Z_r stays at the damped scale) — the two are not equivalent for the membership measures or
 for terms that read them. Open, not in the review: the values the hidden ties are scored against in this arm.
 
@@ -3832,7 +3832,7 @@ points judged not to change the test: matched starts make the start question irr
 `data.damp_values` / `fit_data(log_damping="data"|"weight")` (d = visible ties in the fold, d = 0 read as 1, hidden
 ties get the same factor, mass restored per GPT §F order); `run_fit` arm keys `log_damping`, `damping_start: matched`;
 spec.json records damping info and relation weights; `plan.damping_test` (18 jobs: KL, K 13, both approaches, group
-1, seeds 1–3, arms weight / data_matched / data, diagonal start); `slurm/damping_test.sh`; reading script
+1, seeds 1–3, arms weight / data_matched / data, diagonal start); `slurm/damping_test.sh`; measurement script
 `damping_test_analysis.py`; unit test `tests/test_damping.py`. Checks (no fits; plans/ticket107_damping_test.md §5):
 masses reproduce RL-272; smoke run 30 epochs: matched A and B equal to float32 precision; under the diagonal start
 92 % of core cells sit at the positivity floor (the setting most likely to break exact equivalence); gradients far
@@ -3840,7 +3840,7 @@ above ε; step-size floor not reached. Entity totals (`damping_entity_totals.py`
 journals' mass share 0.47 → 0.12, largest organisations' 0.17 → 0.05; author×article changes little in the trial.
 
 ### RL-275 — 2026-11-18 — Damping test submitted (job 24899341); KL core matrices end exactly diagonal (saved fits, no new fits)
-Owner submitted `damping_test.sh` (18 fits, 3 tasks). Found while dry-running the reading script and checked on the
+Owner submitted `damping_test.sh` (18 fits, 3 tasks). Found while dry-running the measurement script and checked on the
 saved KL fits at K = 13 (hold-out group 1, seeds 1–10; pass 1 = random social start, start test = diagonal social
 start): **share of off-diagonal core cells at the positivity floor (1e-7)** and **off-diagonal share of reconstructed
 tie weight (Σ_{k≠l} part(k,l) ÷ T)**, medians over fits.
@@ -3866,10 +3866,10 @@ over seeds (SE), and weighted by w_r (sums to the total change). Approach 1: chi
 child×article +0.56 (0.42), author×article −9.37 (1.53; −1.6 %), author×affiliation −25.5 (2.7; −4.5 %),
 article×journal −4.75 (0.53; −2.4 %); weighted total −5.96 (0.59). Approach 2: child×parent +2.81 (0.15; +0.09 %),
 child×article −4.33 (0.81; −0.3 %), article×affiliation −14.8 (1.6; −4.4 %), **article×article −2.63 (1.35; −1.3 %)**,
-article×journal −9.66 (0.50; −4.8 %); weighted total −4.89 (0.33). Reading: by training loss the diagonal start does
+article×journal −9.66 (0.50; −4.8 %); weighted total −4.89 (0.33). Interpretation: by training loss the diagonal start does
 not worsen article×article (slightly better, ≈ 2 SE); only child×parent worsens, by < 0.1 %. Yet article×article's
 closure ratio is 0.41 (RL-270): the loss over all cells and the share of cross-community tie weight rebuilt disagree
-for this relation. article×article has no hidden cells, so no held-out reading. Limit: compares random vs fully
+for this relation. article×article has no hidden cells, so no held-out measurement. Limit: compares random vs fully
 diagonal starts only; a start with room for off-diagonal links is not yet fitted.
 
 ### RL-277 — 2026-11-19 — Do memberships blur to make up for missing off-diagonal links? (saved fits, no new fits)
@@ -3886,7 +3886,7 @@ membership: co-membership on crossing ties author×affiliation 0.05 → 0.34, au
 0.07 → 0.22, article×article 0.14 → 0.24, article×journal 0.08 → 0.14 (random start: at or below chance), and the
 row-end entities of crossing ties are more spread than the facet average (authors at crossing author×article ties 0.95
 bits vs 0.45 for all authors; author×affiliation 0.92 vs 0.48; articles at crossing article×article ties 0.53 vs 0.38).
-Reading: the caveat holds in a local form — under diagonal cores the entities at the ends of crossing ties carry mixed
+Interpretation: the caveat holds in a local form — under diagonal cores the entities at the ends of crossing ties carry mixed
 memberships while the rest of their facet sharpens. [Precision added 2026-11-19: their spread is about the same as
 under the random start (authors at crossing author×article ties 0.95 → 0.95 bits, author×affiliation 0.79 → 0.92,
 articles at crossing article×article ties 0.57 → 0.53); what changes is that their memberships now overlap the other
@@ -3902,11 +3902,11 @@ Code: `init.offdiagonal_start` (off-diagonal cell (k,l) = level · √(d_k d_l),
 starting reconstruction keeps its Frobenius norm; social cores, and with `semantic` the anchor cores); `run_fit` job
 keys `random_links` (S1: these relations keep the hybrid start's random core), `offdiag_level`, `offdiag_semantic`;
 `plan.start_test2` (KL, K 13, group 1, seeds 1–10: S1 approach 2 = 10; S2 and S3 × 5/10/20 % × both approaches = 120);
-`slurm/start_test2.sh` (17 tasks × 8 fits, 12 h); reading script `start_test2_analysis.py` (start-test readings plus
-closure ratio, off-diagonal share and floor share, blurring readings, stability; paired against the diagonal and the
+`slurm/start_test2.sh` (17 tasks × 8 fits, 12 h); measurement script `start_test2_analysis.py` (start-test measurements plus
+closure ratio, off-diagonal share and floor share, blurring measurements, stability; paired against the diagonal and the
 random arms). Checks: start shapes and norms as intended (approach 2, level 0.1: off-diagonal ÷ diagonal 0.100 in every
 changed core, starting reconstruction norm unchanged); 3 smoke fits through `run_fit` (25 epochs, RDS scratch, deleted
-afterwards) and `fit.align` ran; dry run of the reading script on them. **Defect found by the dry run:**
+afterwards) and `fit.align` ran; dry run of the measurement script on them. **Defect found by the dry run:**
 `aggregate.cell_key` did not include the start variants, so `latest_fits` would have kept one fit per (approach, seed)
 across all start-test-2 arms. Fixed: `START_KEYS` (social_link_start, random_links, offdiag_level, offdiag_semantic)
 enter the cell key only when set — keys of all existing fits unchanged (400/400 sampled identical); start-test-2 jobs
@@ -3956,7 +3956,7 @@ Child×article requirement: 13/13 communities in every fit of every arm (still m
 higher); child×article +3.14 (0.48), article×affiliation +1.32 (0.41) higher; child×parent −1.57, article×journal
 −0.92 lower; weighted changes: article×article +0.72, child×article +0.78, article×affiliation +0.22, child×parent
 −0.39, article×journal −0.15; held-out value −0.0061 (0.0007, lower); stability 0.452 vs 0.461.
-Reading against the pre-stated outcomes (plans/ticket107_start_test2.md §4): S2/S3 → outcome 1 (off-diagonal cells
+Interpretation against the pre-stated outcomes (plans/ticket107_start_test2.md §4): S2/S3 → outcome 1 (off-diagonal cells
 return to the floor; loss equal or slightly lower at 5–10 %); S1 → outcome 3 (off-diagonal survives, loss higher,
 article×article's own reconstruction worse) — S1 adoption criterion not met. No dose–response in off-diagonal share
 (only article×journal at 20 %); stability rises and held-out value falls with the level. Proposed start rule (§5, not
@@ -3973,7 +3973,7 @@ of that community are used by articles of nearly every other community. Example 
 community's own cell 2.26 is its whole article-side row (2.26), but only 11 % of its child-side column (19.87); its
 next-largest column cells 0.95 and 0.92 come from other article communities. The community holds 2.5–3.2 % of the
 child×article tie weight. In the other fits at K = 32, and in every fit at K ≤ 20, the child×article core is exactly
-diagonal (off-diagonal cells at the floor), so the requirement cannot fail there. Reading: at K = 32 KL forms one
+diagonal (off-diagonal cells at the floor), so the requirement cannot fail there. Interpretation: at K = 32 KL forms one
 "shared vocabulary" child community linked to most article communities — the case the requirement exists to catch
 (semantics not belonging to the community's own articles). Not yet checked under the chosen start (S3 10 %).
 
@@ -3999,15 +3999,15 @@ K = 32, all groups, fitted numbering; failing community vs the median of the oth
 - Same group across fits: overlap of the 100 hyperedges with the largest membership 0.03 (others ≈ 0) — a weak
   measure (memberships near 1 for many generic hyperedges, ties broken arbitrarily); the most-used hyperedges listed
   above recur in both approaches and in different fits.
-Reading: supports the catch-all reading (b) — generic academic language used by everyone plus a few very large
+Interpretation: supports the catch-all interpretation (b) — generic academic language used by everyone plus a few very large
 journals, whose articles carry little semantics of their own in this community — rather than (a) a socially large
 community whose substantive vocabulary others borrow. Upstream question raised (not decided): single-atom generic
 predicate / concept hyperedges in the child facet are close to stopwords for scientific prose.
 
-### RL-283 — 2026-11-19 — child×article requirement: T1 + V1 decided; soft readings of the K = 32 failing communities
+### RL-283 — 2026-11-19 — child×article requirement: T1 + V1 decided; soft measurements of the K = 32 failing communities
 Owner: "I choose T1 + V1" (design doc). Owner on terminology: "article community" misleads (communities span all
 facets) → wording from now on: "community k read on the article side" / "the articles' memberships in k". Soft
-readings beside RL-282's argmax labels (`fit/shared_child_community_soft.py` → `results/stage0/
+measurements beside RL-282's argmax labels (`fit/shared_child_community_soft.py` → `results/stage0/
 shared_child_community_soft.{json,log}`; each entity counted with its weighted membership), failing vs other
 communities of the same fits, approach 1 / 2: soft number of hyperedges Σ_j p_jc 361 / 185 (others 3,186 / 3,168);
 soft number of articles 337 / 261 (others 44 / 44); soft number of journals 3.4 / 6.7 (others 10.2 / 10.5);
@@ -4015,7 +4015,7 @@ membership-weighted mean document frequency of its hyperedges 19.1 / 35.6 (other
 size 44.5 / 25.7 visible articles (others 4.8 / 4.6); co-membership Σ_k p_k q_k of the two ends of child×article ties
 reaching its hyperedges (tie-weighted, weight p_jc) 0.18 / 0.12 (others 0.55 / 0.53; chance 0.027 / 0.028); profile
 overlap between a hyperedge's membership and the mean membership of the articles using it, averaged over hyperedges
-(weight p_jc) 0.83 / 0.75 (others 0.80 / 0.76). Reading: soft sizes agree with the argmax labels; the tie-weighted
+(weight p_jc) 0.83 / 0.75 (others 0.80 / 0.76). Interpretation: soft sizes agree with the argmax labels; the tie-weighted
 co-membership confirms that the ties reaching this community's hyperedges mostly come from articles whose memberships
 lie elsewhere; the hyperedge-averaged overlap does not separate it, because most of its hyperedges by count are used
 by a single article (69 % / 44 %) while the few widely used ones carry the ties — counting hyperedges equally is the
@@ -4055,7 +4055,7 @@ Within-class AP / chance (decided setting, approach 1): all 0.171 / 0.109; G 0.3
 0.105; S 0.052 / 0.021. Across K (pass 1, approach 1): all 0.168 / 0.171 / 0.164 / 0.163 at K 8 / 13 / 20 / 32; G 0.301
 / 0.313 / 0.296 / 0.292; S 0.054 / 0.052 / 0.053 / 0.053 — the variation of the decided score across K follows the
 genre ties; the substantive ties' score is flat.
-Reading: genre hyperedges do not form their own community below K = 32, but they (i) make every community's semantic
+Interpretation: genre hyperedges do not form their own community below K = 32, but they (i) make every community's semantic
 profile partly the same (they roughly triple the mean cosine between communities), and (ii) supply almost half of the
 hidden child×article ties of the decided held-out score, so the K choice partly measures how well the model predicts
 generic language. They matter by the step-2 criterion; the classification is a draft pending the owner's review.
@@ -4120,7 +4120,7 @@ weighted values; S 96,897 / 87.9 / 83.6 / 91.8 %. Final list: `plans/ticket107_g
 membership entropy G 3.03 bits, S 0.84; mean cosine between communities 0.44 all, 0.33 S only; held-out existence
 within-class AP / chance: G 0.330 / 0.201 (2,302 hidden ties, 26.5 %), S 0.129 / 0.074 (6,385). Substantive score
 across K 8 / 13 / 20 / 32 (pass 1): 0.127 / 0.128 / 0.125 / 0.126 (approach 1), 0.129 / 0.128 / 0.128 / 0.118
-(approach 2). Readings of RL-285 hold: genre spread evenly over communities, raises their similarity, and the held-out
+(approach 2). Interpretations of RL-285 hold: genre spread evenly over communities, raises their similarity, and the held-out
 score's variation across K comes from genre ties; on substantive ties alone the score is flat over K 8–32 (approach 2
 lower at K 32).
 
@@ -4227,15 +4227,15 @@ the full (K, r) table). `fit/pass3_readings.py` (aligned; per cell: T1 and would
 share and genre share, mono-domain count and recurrence, off-diagonal share and floor cells, closure ratio,
 co-membership on crossing ties, diagonal-rule shares and partners, mosaic vs blend (floor diagnostics), flattening,
 study A's held-out existence split genre / substantive; 8 workers). `slurm/stage0_pass3.sh` (150 tasks × 8 fits, 12 h)
-chains `slurm/submit_pass3_post.sh` (align → aggregate as fitted and aligned → readings → choice →
+chains `slurm/submit_pass3_post.sh` (align → aggregate as fitted and aligned → measurements → choice →
 `fit/results/stage0/pass3_{choice,readings}_A.{json,log}`). Smoke test (20 fits of 40 epochs, scratch, marked converged
-for the code test only): alignment, both aggregations, choice and readings ran in both approaches (no errors); the
+for the code test only): alignment, both aggregations, choice and measurements ran in both approaches (no errors); the
 S3 10 % start and λ_child reach the fits (spec). Study B's pass 3 uses the same code (`stage0_pass3("B")`) once B's
 pass-1 basis (`pass3_lambda_basis.py --build` B) exists.
 
 ### RL-302 — 2026-11-19 — Pass 3 (study A) submitted (owner, CSF3)
 Fit array job 24948267 (1,200 fits, 150 tasks × 8); post-processing job 24948268 (afterany on 24948267: alignment,
-aggregation as fitted and aligned, readings, J1 choice). Study-B pass 1 submitted earlier the same day (job id not given).
+aggregation as fitted and aligned, measurements, J1 choice). Study-B pass 1 submitted earlier the same day (job id not given).
 
 ### RL-303 — 2026-11-20 — Study B pass 1 finished and read (no genre hyperedges)
 600/600 fits finished, 0 errors, all converged within the ceilings (epochs median 681 at K 3 to 4,968 at K 32; K 32
@@ -4270,7 +4270,7 @@ From the pass-1 aggregates (per-facet Track B, raw; mean over hold-out groups), 
 to the child facet (where it could be the genre rows themselves agreeing): articles, authors and parents are less
 reproducible too; organisations unchanged. Per hold-out group (Track A adjusted), K 5: A 0.41–0.43 in every group;
 B approach 1 0.27–0.43 (three groups ≈ 0.27–0.29), approach 2 0.34–0.45 — some groups of B are much less stable
-(groups are not paired between studies: fresh draws). Owner asked how the "shared anchor" reading can be tested.
+(groups are not paired between studies: fresh draws). Owner asked how the "shared anchor" interpretation can be tested.
 
 ### RL-306 — 2026-11-20 — Lower seed stability in study B: tests 1–3 (no fits)
 Owner: "Run tests 1–3". `fit/stability_genre_tests.py` (`results/stage0/stability_genre_tests.{json,log}`): pass-1 KL
@@ -4309,7 +4309,7 @@ stage-0 decision (2026-11-19, "extended if the new K* falls at the grid's end") 
 flagged only the top end (corrected: both ends, judged on the chosen K) → `plan.stage0_pass3_K3`,
 `slurm/stage0_pass3_K3.sh` (300 fits; λ_child basis at K 3: A 2,501 / 2,299, B 2,347 / 2,145; regenerated pass-3 jobs
 identical to the submitted ones).
-**Readings** (`pass3_readings_A`): T1 fails only at K 20 — approach 1 3–4 / 50 fits, approach 2 10 / 26 / 18 of 50 at
+**Measurements** (`pass3_readings_A`): T1 fails only at K 20 — approach 1 3–4 / 50 fits, approach 2 10 / 26 / 18 of 50 at
 r 0 / 0.3 / 1, would-be V1 at r 0.3 and 1 (approach 2); failing communities carry 3–4 % of child×article tie weight and
 33–37 % genre in their child-side weight (catch-all, as RL-281–283). Off-diagonal share of child×article 0 up to K 13,
 0.006–0.024 at K 20. Mono-domain: none (one non-recurring instance, approach 2 K 20 r 1). Article×article closure ratio
@@ -4319,7 +4319,7 @@ r 0 / 0.3 / 1, would-be V1 at r 0.3 and 1 (approach 2); failing communities carr
 2.12 bits). Study A's held-out existence on substantive hidden ties 0.126–0.139 (chance 0.072), highest at K 5 r 0.3
 (0.139 both approaches); genre ties 0.33–0.36 (chance 0.215).
 
-### RL-308 — 2026-11-20 — Pass 3 K = 3 extension submitted (owner); paired reading of the K choice
+### RL-308 — 2026-11-20 — Pass 3 K = 3 extension submitted (owner); paired measurement of the K choice
 Owner submitted `stage0_pass3_K3.sh` (job id not given). Paired by hold-out group (K 5 at r* minus each other K at its
 r*, mean ± SE over the 5 groups), from `pass3_readings_A`: existence approach 1 +0.0004 ± 0.0021 (K 8), +0.0005 ±
 0.0025 (K 13), +0.0024 ± 0.0026 (K 20); approach 2 +0.0025 ± 0.0013, +0.0020 ± 0.0022, +0.0038 ± 0.0031 — within noise;
@@ -4334,7 +4334,7 @@ removes no K (rule b's value guard, 2026-11-13, no longer removes K); every band
 and convergence checks (and V1 where it acts) is a candidate; inspection and the text check choose among them, as the
 original protocol (2026-11-03/09: "choice within the band after the stability gate by inspection and the text check,
 reasons recorded"). The λ rule over r at each K (pass 2 rule, J1 step 1) is unchanged. Code: `aggregate.choose_k(...,
-value_guard=False)` (default unchanged for earlier readings; reports what rule b would remove), `pass3_choice.py` uses
+value_guard=False)` (default unchanged for earlier measurements; reports what rule b would remove), `pass3_choice.py` uses
 it, keeps rule b beside it, `--v1 reported|acting` (stage 0: reported), grid-end flags on the candidate set.
 Pass 3 study A under (b) (`pass3_choice_A.{json,log}` rewritten): approach 1 band and candidates {5, 8, 13, 20} (r* 0.3 /
 0.3 / 1 / 1); approach 2 band and candidates {5, 8, 13} (r* 0.3 / 1 / 1; K 20 outside the band, and V1 would veto it).
@@ -4396,7 +4396,7 @@ and more stable (0.300 vs 0.292) → **S3 at 10 %, as in A.** S1 (article×artic
 Article×article closure 0.40–0.43 under S2/S3 (A 0.41).
 **Damping test:** (a) implementations A vs B equivalent in practice (ratio to seed spread ≤ 0.022; A ≤ 0.006); (b)
 start scale: approach 2 drift (0.37; A 0.42); approach 1 labelled "not equivalent" (2.05) only on the total-loss
-reading, whose 3-seed spread in B is unusually small (2.3e-4 vs A 1.8e-3); the reconstruction readings are 0.10–0.32 (A
+measurement, whose 3-seed spread in B is unusually small (2.3e-4 vs A 1.8e-3); the reconstruction measurements are 0.10–0.32 (A
 0.08–0.31) and membership overlap under the start change 0.89–0.98 (between seeds 0.24–0.32). No consequence: the decided
 arm runs from the ordinary start, as its reference.
 **Swap (aligned):** bare swap "no change" in both approaches (as A). Follow-ups: no change except approach 2 at K 20
@@ -4414,12 +4414,12 @@ Owner: "Yes, prepare study B's pass 3". `plan.stage0_pass3("B", Ks=(3, 5, 8, 13,
 1,730, approach 2 2,145 / 2,066 / 1,893 / 1,728 / 1,598). Start S3 10 % (B's start test 2 gives the same choice, RL-314).
 `slurm/B_stage0_pass3.sh` (188 tasks × 8 fits, 12 h; ≈ 900–950 CPU-hours) chains `submit_pass3_post.sh` with STUDY=B and
 B's build (→ `pass3_{choice,readings}_B`). Smoke test (16 fits of 40 epochs, scratch, marked converged for the code
-test): fits, alignment, aggregation with B's build, readings (study B: no genre split) and the J1 / option (b) choice ran
+test): fits, alignment, aggregation with B's build, measurements (study B: no genre split) and the J1 / option (b) choice ran
 without errors.
 
 ### RL-316 — 2026-11-20 — Study B pass 3 submitted (owner, CSF3)
 Fit array job 25048179 (1,500 fits, 188 tasks × 8); post-processing job 25048180 (afterany on 25048179: alignment,
-aggregation with B's build, readings, J1 choice under option (b) → `pass3_{choice,readings}_B`).
+aggregation with B's build, measurements, J1 choice under option (b) → `pass3_{choice,readings}_B`).
 
 ### RL-317 — 2026-11-21 — Pass 3 (study B) finished and read
 Jobs 25048179 / 25048180: 1,500/1,500 fits converged, 0 errors; `pass3_{choice,readings}_B`. **r*(K)** (J1 step 1):
@@ -4451,7 +4451,7 @@ Owner: "I approve B2" → in the K protocol a K's place in the band is judged on
 gives existence within one SE of the best K's); the K is then carried forward at r*(K) from the λ rule, and the gate and
 vetoes are read on the carried cell (K, r*(K)) — an implementation choice, stated here (all checks pass in every cell of
 both studies, so it changes nothing now). Applies to stage 2 as option (b) does. Code: `pass3_choice.py --band-at
-best_over_r` (default; `r_star` = the earlier J1 reading). Re-read (`pass3_choice_{A,B}`): **study A** approach 1
+best_over_r` (default; `r_star` = the earlier J1 measurement). Re-read (`pass3_choice_{A,B}`): **study A** approach 1
 {5, 8, 13, 20}, approach 2 {5, 8, 13} (unchanged); **study B** approach 1 {5, 8, 13, 20} (K 13 admitted at r 0, carried
 at r* 1), approach 2 {5, 8, 13, 20} (K 8, 13 admitted at r 0.3 / 0, carried at r* 1). Bands contiguous in all four.
 
@@ -4466,7 +4466,7 @@ baseline (rank by the product of the two entities' visible tie counts, within th
 0.0002, article×affiliation 0.0008. AUC 0.95–0.96 on the semantic relations, but the degree-only rule reaches 0.966 on
 child×article (above the model's 0.961), which is why the decided score is within-class AP.
 
-### RL-321 — 2026-11-21 — Study A pass 3: the readings not yet reported (from pass3_readings_A / aggregates)
+### RL-321 — 2026-11-21 — Study A pass 3: the measurements not yet reported (from pass3_readings_A / aggregates)
 At r*(K), both approaches. **Off-diagonal share** of reconstructed tie weight: 0 (≤ 0.0002) in every relation at every
 K, floor share of off-diagonal core cells 0.97–1.00; exception child×article at K 20 (0.006 / 0.016). **Diagonal rule /
 effective partners:** 1.00 everywhere (child×article 1.03 / 1.08 at K 20). **Closure ratio** (reconstructed ÷ observed
@@ -4494,14 +4494,14 @@ persons with 1 / 2 / 3+; 71 / 19 / 10 % of tie weight): closure ratio 1.32 / 1.0
 empty cells (person × organisation pairs with no tie). **Organisation side**, by size (persons tied; thirds): small 6.0
 / 7.6 / 14.3, medium 2.2 / 2.3 / 2.8, large 1.0 / 1.1 / 1.1 — the data put a small organisation's few persons in its own
 main community (crossing 2–4 %), the reconstruction sends 25–34 % of its weight across. Person membership spread 0.39–0.47
-bits (single-affiliation), 0.53–0.75 (3+); organisations 0.07–0.34. Mechanism (reading): persons' secondary memberships
+bits (single-affiliation), 0.53–0.75 (3+); organisations 0.07–0.34. Mechanism (measurement): persons' secondary memberships
 (from their articles and co-authors) spread reconstructed affiliation weight onto organisations of those other
 communities where no tie exists; the effect grows with K. Consistent with author×affiliation held-out existence no
 better than the degree-only rule at K 5 (RL-320).
 
 ### RL-323 — 2026-11-21 — Affiliation closure: proposals 1–3 agreed (owner)
 Owner: "I agree with your proposals 1-3" → (1) the closure ratio split by persons' number of organisations and by
-organisation size becomes a standing reading (`fit/closure_affiliation_check.py`); (2) it is read again in stage 1's
+organisation size becomes a standing measurement (`fit/closure_affiliation_check.py`); (2) it is read again in stage 1's
 social log-damping arm; (3) interpretation: a community's organisation profile is partly implied by its persons'
 secondary memberships, not only by observed affiliations. Owner raised, not insisting: a larger loss weight for the
 affiliation relations (author×affiliation, article×affiliation). Owner asked whether approach 1 and approach 2 differ
@@ -4530,7 +4530,7 @@ as RL-239); r 0.3 brings the typical W-tied idea to the mix of its most mixed co
 mixed than any context they are observed in (by > 0.5 bit for about half), without better prediction of where they occur.
 
 ### RL-326 — 2026-11-21 — Contexts of an idea's spread, hyperedges with a non-zero similarity in W included (owner's questions on "excess spread")
-Owner questioned the name and the reading (a high-valence idea such as "logit" is used across disciplines), asked
+Owner questioned the name and the interpretation (a high-valence idea such as "logit" is used across disciplines), asked
 which entities' mixture is used and under which r it was measured. `fit/mosaic_w_context.py` (study A pass 3, approach
 1, K 13, group 1, seeds 1–10; medians over the 8,054 W-tied ideas with ≥ 2 articles, then over fits), r 0 / 0.3 / 1:
 own spread 1.43 / 2.17 / 2.88 bits; mix of its articles 1.48 / 1.56 / 1.66; most mixed of articles' and parents' mixes
@@ -4549,7 +4549,7 @@ minus the mean of the three contexts (articles, parents, hyperedges with a non-z
 0.80); minus their median −0.11 / +0.08 / +0.71 (0.26 / 0.56 / 0.76).
 
 ### RL-328 — 2026-11-21 — Spread guard: G0 (owner); r tie-break raised by the owner; stability across r
-Owner: "I choose G0" → no spread guard in λ calibration; excess spread (and the W-context reading) stays reported;
+Owner: "I choose G0" → no spread guard in λ calibration; excess spread (and the W-context measurement) stays reported;
 r is judged by held-out prediction and the decided guards. Owner raised (to settle): "Instead of taking the highest by
 defauls if several values are in the same band, I would consider taking the one with better other characteristics like
 stability, etc". Measured on study A pass 3 (aggregates; paired by hold-out group, mean ± SE over 5 groups), in the five
@@ -4579,7 +4579,7 @@ a decided guard as said earlier the same day.
 ### RL-331 — 2026-11-21 — λ calibration point 2: W-c (owner)
 Owner: "I approve W-c" → first the proposed swap measure ("which people group with which ideas", proposed 2026-11-18)
 on the existing bare-swap fits (no fits); if it detects the swap, the swap with the term on runs at K 13 at the chosen
-r with a λ = 0 reference refitted under S3 10 % (160 fits), read by the decided reading and the new measure.
+r with a λ = 0 reference refitted under S3 10 % (160 fits), read by the decided measurement and the new measure.
 
 ### RL-332 — 2026-11-21 — Swap measure "which people group with which ideas" on the bare-swap fits (no fits)
 `fit/swap_link_measure.py` (KL, K 13, group 1, seeds 1–10, p 0 = pass-1 fits; medians over seeds;
@@ -4591,11 +4591,11 @@ data +0.0015 → 0.00, model +0.0064 → +0.0117 (1.82, rises); journal (53,571)
 +0.0105 → +0.0020 (0.19). Approach 2, co-author tie: data +0.0087 → +0.0020 (0.23), model +0.231 → +0.228 (0.98);
 organisation: data +0.0015 → 0.0007 (0.45), model 0.042 → 0.037 (0.88); journal: data ≈ 0, model +0.0105 → +0.0066 (0.62).
 **Study B:** approach 1 author: data 0.0066 → 0.0002 (0.03), model 0.107 → 0.047 (0.44); organisation model 0.73; journal
-0.32; approach 2 co-author tie model 0.92, organisation 0.94, journal 0.40. Reading: the data link people to ideas through
+0.32; approach 2 co-author tie model 0.92, organisation 0.94, journal 0.40. Interpretation: the data link people to ideas through
 authors and co-author ties (A clear), not through journals; the model keeps articles that share a person together at p 1
 (A approach 1: 81 % of the p-0 co-membership excess remains, approach 2: 98 %; B: 44 % / 92 %) — mostly through the
 social ties themselves; the part that follows shared ideas is ≈ 20 % in A approach 1, ≈ 56 % in B approach 1, ≤ 10 % in
-approach 2. The measure detects the swap where the decided reading did not ("no change") → W-c's condition for the
+approach 2. The measure detects the swap where the decided measurement did not ("no change") → W-c's condition for the
 term-on swap (W-a) is met. Seed SEs of the ratios not yet computed.
 
 ### RL-333 — 2026-11-21 — W-aware semantic similarity in the swap measure; text check allowed; λ calibration (A) prepared
@@ -4609,7 +4609,7 @@ W-tied hyperedges (blind reading of W-tied pairs placed in the same vs different
 (3) λ calibration, study A, prepared: `plan.lambda_cal("A")` → `fit/slurm/jobs_lambda_cal.jsonl` (1,500 jobs; settings
 checked identical to pass 3 except stage, r, λ; e.g. K 13 approach 1 r 1.5 / 2 / 3 → λ 2,856 / 3,807 / 5,711; K 5 approach
 2 r 0.45 / 0.6 / 0.8 → 921 / 1,229 / 1,638); `slurm/lambda_cal.sh` chains `submit_lambda_cal_post.sh` (alignment,
-aggregation, readings, λ rule R2 + K protocol over pass 3's cells and the new ones; `pass3_choice.py --agg` now takes
+aggregation, measurements, λ rule R2 + K protocol over pass 3's cells and the new ones; `pass3_choice.py --agg` now takes
 several aggregations, single-aggregation output unchanged). Smoke test: r 3 at K 13 and r 0.8 at K 5 through 320 epochs
 (term on after the 300-epoch warm-up) ran with finite losses.
 
@@ -4646,11 +4646,11 @@ Fit array 25112302 (1,500 fits, 188 tasks), post-processing 25112303 (afterany).
 (author×journal or author×semantic ties, three-way tensors article × author × semantics / article × author × journal) as a
 limitation and direction for future research, not to test now; recorded in the design doc.
 
-### RL-338 — 2026-11-21 — Swap reading (owner)
-Owner: "record the swap measure as the swap reading" → the swap's reading is the measure "which people group with which
+### RL-338 — 2026-11-21 — Swap measurement (owner)
+Owner: "record the swap measure as the swap reading" → the swap's measurement is the measure "which people group with which
 ideas" (`fit/swap_link_measure.py`: for article pairs sharing a social entity, the semantic similarity of the articles —
 exact and W-aware — and their co-membership, each in excess of all article pairs, against p, paired by seed); the earlier
-decided reading (mixed share, mono-domain counts) is reported beside it. Closes the open item "run the proposed measure
+decided measurement (mixed share, mono-domain counts) is reported beside it. Closes the open item "run the proposed measure
 or close it". Owner then asked whether all entities had the same weight under squared error and whether KL should.
 
 ### RL-339 — 2026-11-22 — Relation and tie weight under squared error vs KL (no fits); L2.1/L2.2 recheck under KL not done
@@ -4677,7 +4677,7 @@ earlier alignment of the damping-test fits used undamped values — numbering on
 `jobs_weight_check.jsonl`: 240 jobs (200 twins of pass-3 jobs at K 5 r 0.3 and K 13 r 1, identical except stage and arm;
 40 swap fits at p 1, K 13, r 1, group 1, under both scalings); λ_child = r × study A's pass-1 basis (not recomputed).
 `fit/weight_check_analysis.py`: paired with pass-3 twins — existence, value, T1, mixed share, lower domain presence,
-relation loss shares, membership spread, stability; swap reading at p 0 / p 1 under each scaling. `slurm/weight_check.sh`
+relation loss shares, membership spread, stability; swap measurement at p 0 / p 1 under each scaling. `slurm/weight_check.sh`
 (30 tasks × 8, 12 h; ≈ 150–200 CPU-hours) chains the post-processing. Smoke test (8 fits, 30 epochs, scratch) ran
 through fits, alignment, aggregation and the analysis.
 
@@ -4716,8 +4716,8 @@ Owner: "I approve B with c = 0.5" → an entity counts (is "covered") if its cov
 over its fitted cells, weighted over its relations — is at least c = 0.5; sensitivity at c = 0.25 and 0.75. Replaces the
 placed rule (l1, 2026-11-13) as item (l)'s criterion in the same uses (l2): Track A, ghost veto, alignment veto,
 sufficient members, membership-mean view (A), excess-spread diagnostic; members for q / m counted among covered entities
-(l3). The placed rule stays a reported reading (share of entities whose reconstruction beats the degree-only reference).
-Remeasurement of the affected readings on saved fits proposed (RL-344 list), not started.
+(l3). The placed rule stays a reported measurement (share of entities whose reconstruction beats the degree-only reference).
+Remeasurement of the affected measurements on saved fits proposed (RL-344 list), not started.
 
 ### RL-346 — 2026-11-23 — λ calibration (A) and W3 check finished incomplete
 λ calibration: 1,452 / 1,500 fits finished, 0 errors; array tasks 28, 32, 36, 39, 41, 42 of 25112302 left no log (never
@@ -4736,7 +4736,7 @@ rule." Code (no fits): `measures.entity_coverage` (RL-344's computation: reconst
 entity's fitted cells, relations weighted by the fit's w_r) and `measures.covered_entities` (group-level, as the placed
 rule: mean coverage over the group's seeds ≥ c). `aggregate.py`: entity set for Track A, the ghost veto and the alignment
 veto = coverage rule c = 0.5 by default (`M1_ENTITY_RULE=placed` reproduces the earlier aggregation); reported beside it:
-placed share, covered shares at c 0.25 / 0.5 / 0.75, median coverage, and a per-fit reading (each fit's own covered set:
+placed share, covered shares at c 0.25 / 0.5 / 0.75, median coverage, and a per-fit measurement (each fit's own covered set:
 per seed for the vetoes, both fits' sets for a Track A pair; reported only) — added because on one cell (study A,
 approach 1, K 13, r 1, group 1) low coverage is seed-specific: authors below 0.5 are ≈ 5 % in each seed, 23 % in some
 seed, 0 % in all ten, 0.9 % by the seed mean; organisations 1.4–4.1 % / 15 % / 0 % / 0 %. Aggregation parallel over
@@ -4749,7 +4749,7 @@ under both. Job `fit/slurm/remeasure_coverage.sh` (5 tasks × 8 cores: pass-3 ag
 1–2 A and B; stability tests 1–3; S3 gate 1); earlier outputs kept as `*_placed.*`. Not remeasured: the stage-0 loss
 comparison's placed-share flag (`stage0_compare`; generalised KL satisfies coverage by construction, so the flag cannot
 compare the losses fairly under it), pass 2 (superseded by pass 3), the membership-mean view and sufficient members (no
-reading has used them yet; sufficient members waits for q / m). The queued λ-calibration and W3 post-processing jobs
+measurement has used them yet; sufficient members waits for q / m). The queued λ-calibration and W3 post-processing jobs
 (25132001, 25132003) read the code at run time and will aggregate under the coverage rule.
 
 ### RL-349 — 2026-11-23 — Remeasurement (25134381), λ calibration (25132000/1) and W3 check (25132002/3) finished
@@ -4764,12 +4764,12 @@ Fixed (local variables); task 4 alone to be resubmitted. Results not yet reporte
 Entity set (group-level, mean coverage over seeds ≥ 0.5), pass 3, mean over cells: ≥ 99.7 % of every facet in both
 studies (placed rule: parents 0.55–0.69, articles 0.60–0.71, child 0.86–0.87, journals 0.85–0.90, organisations
 0.77–0.98, authors 0.91); at c 0.75: authors 0.94–0.95, organisations 0.96–0.98, others ≥ 0.996. **Pass 3, A and B:
-r*(K), K band, candidates, V1 would-be, gate / ghost / alignment outcomes identical to the placed-rule reading.** Track A
+r*(K), K band, candidates, V1 would-be, gate / ghost / alignment outcomes identical to the placed-rule measurement.** Track A
 chance-adjusted lower in every cell by 0.007–0.066 (A) / 0.005–0.072 (B), larger at small K (K 3: 0.04–0.07; K 20:
 0.005–0.02) and at larger r; the shift is systematic (same fits; paired SE over groups ≈ 0.001) and 2–15 × Track A's SE
 over groups in study A (≈ 0.005). λ-rule stability guard passes everywhere under both rules; lowest margin (Track A at r
 minus at λ = 0, in λ = 0's SE; guard fails below −1): A +1.4 → +0.7 (approach 2 K 8 r 0.3), B +0.5 → +0.5. Per-fit
-coverage reading: Track A within 0.006 of the group-level reading, no seed-level check result differs. Start tests 1–2
+coverage interpretation: Track A within 0.006 of the group-level measurement, no seed-level check result differs. Start tests 1–2
 (A, B): only Track A levels change, by 0.008–0.031 per arm and nearly uniformly within a test, so every ordering of arms
 and every verdict stands (diagonal > reference; S2 / S3 levels as before). Stability tests 1–3: test 1 A–B gaps
 0.086 / 0.050 / 0.025 / 0.048 → 0.082 / 0.046 / 0.026 / 0.044 (genre-free child facet changes A by ≤ 0.001 as before);
@@ -4779,7 +4779,7 @@ of solutions, not several clean ones" stands. **Correction to RL-306:** the plac
 splits (study A approach 2, K 5 groups 3–5, K 13 group 5), not only 1/9 and 2/8. λ-calibration choice is under the
 coverage rule only (the provisional placed-rule aggregation was overwritten when the complete set was processed).
 
-### RL-351 — 2026-11-23 — S3 gate 1 under the coverage rule; item (l) option (a) decided, membership readings prepared
+### RL-351 — 2026-11-23 — S3 gate 1 under the coverage rule; item (l) option (a) decided, membership measurements prepared
 **S3 gate 1 rerun** (remeasurement task 4, `--array=4`): every gate verdict is the same under both rules (passes only in
 approach 1 β 1 author, as before). Parts that changed without changing a verdict: approach 2 β 1 organisation and
 journal prevalence now pass (journal difference −0.016 ± 0.003 → +0.055 ± 0.004), harm fails, so the gate fails;
@@ -4793,7 +4793,7 @@ Mach. Learn. 52:91–118; Lancichinetti & Fortunato 2012, Sci. Rep. 2:336), node
 11:021003; Riolo & Newman 2020, PRE 101:052306; Calatayud et al. 2019, PRE 100:052308), matching runs of mixed-membership
 models (CLUMPP, Jakobsson & Rosenberg 2007, Bioinformatics 23:1801; pong, Behr et al. 2016), NMF stability over runs
 (Wu et al. 2016 PNAS 113:4290; Kotliar et al. 2019 eLife), circular analysis (Kriegeskorte et al. 2009, Nat. Neurosci.
-12:535) and data splitting (Cox 1975, Biometrika 62:441). **Readings** (`fit/membership_readings.py`): R1 membership
+12:535) and data splitting (Cox 1975, Biometrika 62:441). **Measurements** (`fit/membership_readings.py`): R1 membership
 agreement per entity (1 − JS distance after Track A/B matching, mean over the group's seed pairs; chance by shuffled
 rows); R2 co-membership agreement per entity, alignment-free (Pearson correlation of its co-memberships Σ_k P_ik P_jk
 with every live entity, each facet one equal vote, self excluded; exact through K × K sums, checked against brute force:
@@ -4849,15 +4849,15 @@ the analysis on the existing points reproduces the W3 values (stability W2 − W
 (b) cross-domain hold-out, (c) shared + domain-specific memberships — added to "NOT YET DESIGNED" in
 `plans/ticket107_layer2/test_architecture.{py,txt}`.
 
-### RL-354 — 2026-11-23 — Weighting rule R-b decided; weight curve and membership readings submitted
+### RL-354 — 2026-11-23 — Weighting rule R-b decided; weight curve and membership measurements submitted
 Owner: "I approve R-b with the guards" — rule fixed before the results (design doc 2026-11-23): per approach, the point
 maximising min(semantic gain share of W1's, affiliation gain share of W2's); fallback R-a if the affiliation relation
 gains nothing at W2 beyond one SE; guards: no T1 failures, author / co-author grouping still falls in the swap.
 Submitted (owner): intermediate weighting check, fits 25199610 (35 tasks, 280 fits), post-processing 25199611
-(dependency). Membership readings (item (l) option (a)) job 25190974: finished 19:38, 75 / 75 tasks, no errors
+(dependency). Membership measurements (item (l) option (a)) job 25190974: finished 19:38, 75 / 75 tasks, no errors
 (`fit/results/stage0/membership_readings.json`, per-entity arrays on RDS `m1_fits/membership_readings/`); not yet read.
 
-### RL-355 — 2026-11-23 — Membership readings (item (l) option (a)) read: 15 pass-3 candidate cells × 5 groups
+### RL-355 — 2026-11-23 — Membership measurements (item (l) option (a)) read: 15 pass-3 candidate cells × 5 groups
 Job 25190974 (RL-354). Covered entities with ≥ 1 visible tie; chance-adjusted = (real − chance)/(1 − chance).
 **R4 circularity, all cells** (gap = chance-adjusted Track A of placed − unplaced entities; mean over cells [range]; SE
 over groups of the cross-fitted gap): child placed rule +0.033 [−0.019, +0.093] → cross-fitted −0.010 [−0.052, +0.022]
@@ -4877,14 +4877,14 @@ ties, n ≈ 10–36).
 **R5 flags:** share of entities whose R1 is within the chance range (≤ 95th percentile of chance means, same facet and
 tie band): ≤ 5 % in most facets and cells at K 5 / 8 with r 0.3; child hyperedges 10–27 % at r = 1 (A approach 1 K 13
 0.20, K 20 0.27; approach 2 K 8 0.10, K 13 0.17; B similar), against 3 % at K 5 r 0.3 and 8 % at B K 20 r 0 — larger at
-r = 1 than at r 0 / 0.3 (hypothesis: the word-similarity term; untested, the readings cover one r per K). **Correction
+r = 1 than at r 0 / 0.3 (hypothesis: the word-similarity term; untested, the measurements cover one r per K). **Correction
 to the R5 design / RL-351:** the R2 chance range is too narrow to discriminate (95th percentile of chance means 0.002–
 0.015; ≥ 99 % of entities pass), so "R1 within, R2 beyond" does not identify matching artefacts: entities with R1 at
 chance also have low R2 (child median 0.08–0.16 vs 0.24–0.58 for the rest) — they are unstable, not mismatched.
 **R3 placement:** share with mean excess > 0: child 0.92–1.00, parent 0.67–0.96, article 0.68–0.98, authors /
 organisations / journals 0.86–1.00 (placed rule 0.49–1.00).
 
-### RL-356 — 2026-11-23 — Membership readings: effect sizes and SEs added (owner asked); one correction
+### RL-356 — 2026-11-23 — Membership measurements: effect sizes and SEs added (owner asked); one correction
 SE = over the 5 hold-out groups (hold-out-draw noise; 4 degrees of freedom; seed noise already averaged inside each group);
 a yardstick, not a test. R1 chance-adjusted per cell: SE 0.003–0.019 (study A), 0.003–0.036 (study B; B varies more
 between groups). K steps (paired by group): −0.06 to −0.18 per step, 2.4–24 SE (smallest: B K 5 → 8, −0.085 ± 0.035
@@ -4898,12 +4898,12 @@ dependence on tie count, within ±0.05"):** tie-band differences are small but r
 vs 2 +0.14 ± 0.007 (B approach 1 K 5); parents and organisations ≤ +0.04. Direction differs by facet; size below one K
 step.
 
-### RL-357 — 2026-11-23 — Membership readings r sweep prepared (owner: "I approve makiong this short test")
+### RL-357 — 2026-11-23 — Membership measurements r sweep prepared (owner: "I approve makiong this short test")
 Purpose: the child hyperedges' share at chance-level agreement is 0.10–0.27 in the r = 1 candidate cells and 0.02–0.08
 at r 0 / 0.3, but r is confounded with K and approach there (RL-356); the sweep separates them. `fit/membership_readings.py
 --set r_sweep`: every (approach, K, r) of study A — pass 3 (r 0 / 0.3 / 1) and the λ calibration (r 0.45 / 0.6 / 0.8 at
 K 3 / 5 / 8 and approach 2 K ≤ 5, r 1.5 / 2 / 3 above) — 60 cells × 5 groups = 300 tasks, 10 seeds each, saved fits only;
-same readings R1–R5 plus membership spread (bits, mean over seeds) per entity and per tie band (to check whether the
+same measurements R1–R5 plus membership spread (bits, mean over seeds) per entity and per tie band (to check whether the
 tie-count differences in agreement follow from how concentrated memberships are). `slurm/membership_readings_r_sweep.sh`
 (1 job × 8 cores, 6 h limit, ≈ 1 h) → `fit/results/stage0/membership_readings_r_sweep.json`; per-entity arrays on RDS
 (the 7 study-A candidate cells are rewritten with the spread added; other values identical).
@@ -4926,12 +4926,12 @@ Owner: "I approve keeping the group level, with per-fit reported" (design doc 20
 aggregations (A and B, 300 groups × 10 seeds): group-level entity set ≥ 0.988 of every facet; per-fit set authors
 0.93–0.97, organisations 0.96–0.98, others ≥ 0.98; per-fit chance-adjusted Track A − group-level +0.0018 on average
 (range −0.0001 to +0.006); gate / ghost / alignment results identical in all 3,000 fits. Code already acts at the group
-level and reports the per-fit reading (`aggregate.group_checks`, RL-348).
+level and reports the per-fit measurement (`aggregate.group_checks`, RL-348).
 
-### RL-360 — 2026-11-24 — Weight curve and membership-readings r sweep finished
+### RL-360 — 2026-11-24 — Weight curve and membership-measurements r sweep finished
 Weight curve: fits 25199610 280 / 280, all converged, no error files; post-processing 25199611 done (alignment,
-aggregation 13 cells, `fit/results/stage0/weight_curve.{json,log}`; its held-out readings already used the main-setting
-weights, RL-358). Membership readings r sweep: job 25206589, 300 / 300 tasks (`fit/results/stage0/
+aggregation 13 cells, `fit/results/stage0/weight_curve.{json,log}`; its held-out measurements already used the main-setting
+weights, RL-358). Membership measurements r sweep: job 25206589, 300 / 300 tasks (`fit/results/stage0/
 membership_readings_r_sweep.json`). Neither yet read.
 
 ### RL-361 — 2026-11-24 — Weight curve read under rule R-b; share definition corrected in the analysis
@@ -4954,12 +4954,12 @@ affiliation gain ×2.9 (0.0034 → 0.0099); lower domain presence (median over c
 balanced communities), approach 1 −0.006 ± 0.006. Journal grouping in the swap at K 5 falls at every point (it did not
 under W2 at K 13, RL-352).
 
-### RL-362 — 2026-11-24 — Community-quality readings across the weighting points prepared (owner: "Yes, please prepare the job")
+### RL-362 — 2026-11-24 — Community-quality measurements across the weighting points prepared (owner: "Yes, please prepare the job")
 Owner's concern: the child×article prediction loss at 0.65 (approach 2: gain over the degree-only reference −49 %) may
 make communities more biased. Training reconstruction (final relation loss, 0.65 vs W1, paired by group): child×article
 +2.8 % (approach 1) / +5.1 % (approach 2), parent×child +0.6 / +0.9 %, social relations −1.0 to −15.9 % — far beyond
 hold-out-draw noise (≥ 79 SE) but modest in size. `fit/weight_curve_community.py`: on W1 / 0.75 / 0.65 / W2 (K 5, r 0.3,
-study A, both approaches, 400 saved fits, relation data with each fit's own weights): pass-3 readings (within-community
+study A, both approaches, 400 saved fits, relation data with each fit's own weights): pass-3 measurements (within-community
 share of child×article tie weight, crossing ties, article coherence "mosaic vs blend", closure ratio, flattening,
 off-diagonal shares, domain presence); new idea coherence (Pearson correlation over article pairs between co-membership
 and W-aware cosine of child-hyperedge sets; co-membership excess of pairs sharing ≥ 1 child hyperedge); people coherence
@@ -4967,7 +4967,7 @@ and W-aware cosine of child-hyperedge sets; co-membership excess of pairs sharin
 tie). Summary: point − W1 paired by (group, seed), mean ± SE over groups, relative, in W1 seed SDs. Test (2 fits, approach 2
 group 1 seed 1): 6–9 s per fit; runs. `slurm/weight_curve_community.sh` (1 job × 8 cores, ≈ 15–30 min).
 
-### RL-363 — 2026-11-24 — Membership-readings r sweep read; R5 flag corrected; two findings of RL-355/356 withdrawn
+### RL-363 — 2026-11-24 — Membership-measurements r sweep read; R5 flag corrected; two findings of RL-355/356 withdrawn
 r sweep (RL-357/360), study A, all (approach, K, r). **R5 flag was an artefact:** it compared each entity's agreement with
 the 95th percentile of the chance means of its facet and tie band; an entity's chance level depends on how spread its
 membership is (W-tied child hyperedges flattened by the word-similarity term have chance means 0.47–0.55 vs 0.25–0.35 for
@@ -4988,17 +4988,17 @@ chance-adjusted agreement, highest − lowest tie band within spread quintiles; 
 child +0.03 (K 5) / −0.004 (K 13 r 1); raw (uncontrolled) differences were small or negative (authors −0.06 / −0.07)
 because entities with more ties have more spread memberships (gap +0.3 to +1.7 bits).
 
-### RL-364 — 2026-11-24 — Does flattening by the word-similarity term cost anything? Readings across r (saved fits only)
+### RL-364 — 2026-11-24 — Does flattening by the word-similarity term cost anything? Measurements across r (saved fits only)
 Owner asked whether the flattening of W-tied child hyperedges at higher r brings instability, lower community quality or
 worse held-out prediction. Study A, both approaches, K 5 / 8 / 13 / 20, every r of pass 3 and the λ calibration; each
-reading as r − r 0, paired by hold-out group, mean ± SE over 5 groups (pass-3 / λ-calibration readings, held-out per
+measurement as r − r 0, paired by hold-out group, mean ± SE over 5 groups (pass-3 / λ-calibration measurements, held-out per
 relation from measures, stability from the r sweep). **Held-out per relation (gain of within-class AP over the
 degree-only reference):** child×article rises at moderate r and falls back beyond — approach 1 K 5: r 0.3 +0.012 ± 0.003
 (+52 %), r 1 +0.001 ± 0.003; K 13: r 1 +0.004 ± 0.002, r 2 −0.006 ± 0.003, r 3 −0.009 ± 0.002 (−38 %); K 20: r 1
 +0.005 ± 0.002, r 2 −0.000 ± 0.001, r 3 −0.004 ± 0.002; approach 2 alike (K 8: r 0.3 +0.007 ± 0.001, r 2 −0.005 ±
 0.001). parent×child falls at high r (approach 1 K 5 r 1 −0.014 ± 0.003, −54 %; approach 2 K 8 r 2 −0.010 ± 0.004).
 Value (partial Spearman): parent×child gains +0.04 to +0.09 at every r > 0 (the term's main benefit); child×article value
-+0.01 to +0.02 at moderate r, back to 0 or below at high r (approach 2 K 20 r 3 −0.021 ± 0.002). **Community readings:**
++0.01 to +0.02 at moderate r, back to 0 or below at high r (approach 2 K 20 r 3 −0.021 ± 0.002). **Community measurements:**
 child×article tie weight between different main communities 0.27–0.38 (r 0) → 0.42–0.54 (r 0.3) → 0.58–0.59 (r 2–3);
 co-membership of an article with its child hyperedges on within ties 0.82–0.86 → 0.48–0.53 (r 2–3; chance 0.07–0.21);
 article membership spread +0.10 to +0.34 bits; largest membership of W-tied hyperedges 0.88–0.91 → 0.23–0.29 (r 2–3),
@@ -5015,11 +5015,11 @@ defaulting to the largest r; variant ("smallest r in the band" or a child×artic
 λ-calibration report, on saved fits. Option 2 (child×child similarity as a relation) added to the staged plan's "NOT YET
 DESIGNED".
 
-### RL-366 — 2026-11-24 — Community-quality readings across weighting points finished
+### RL-366 — 2026-11-24 — Community-quality measurements across weighting points finished
 `weight_curve_community` (RL-362): 400 / 400 fits, 0 errors → `fit/results/stage0/weight_curve_community.{json,log}`.
 Not yet read.
 
-### RL-367 — 2026-11-24 — Community-quality readings across weighting points read (report to the owner)
+### RL-367 — 2026-11-24 — Community-quality measurements across weighting points read (report to the owner)
 Point − W1, paired by (group, seed), mean ± SE over 5 groups; K 5, r 0.3, study A. **Idea vs people coherence of article
 groupings:** correlation over article pairs between co-membership and W-aware idea overlap — approach 1 W1 0.171: 0.75
 −0.051 ± 0.001 (−30 %), 0.65 −0.069 ± 0.001 (−40 %), W2 −0.088 (−51 %); approach 2 W1 0.136: 0.75 −0.037 ± 0.001 (−27 %),
@@ -5039,7 +5039,7 @@ Owner: "I approve option (c), keeping W1 for both approaches" (design doc 2026-1
 0.65 (approach 2) to be carried into stage 1 / 3. Owner: the finding "is worth being documented" — FINDINGS §33
 (measurements, method, scope; interpretation pending, owner to compare with the assistant's before it is written).
 
-### RL-369 — 2026-11-24 — FINDINGS §33 interpretation recorded (owner's ideas and the assistant's reading)
+### RL-369 — 2026-11-24 — FINDINGS §33 interpretation recorded (owner's ideas and the assistant's interpretation)
 Owner: "I think you can record your interpretation as mine was less elaborate"; owner's ideas recorded as theirs
 (sociosemantic vs social / semantic communities; different logics of social and semantic interactions; contingency on
 the data representation). References web-checked (Breiger 1974; Basov, Breiger & Hellsten 2020; Roth & Cointet 2010).
@@ -5104,10 +5104,10 @@ the ties-only relation; `run_fit`, `align.fit_rds`, `aggregate._rds_of` pass the
 matching** (`fit/cc_strength.py`, pass-1 λ = 0 fits, approach 1, group 1, seeds 1–3, core fitted with memberships held
 fixed): data loss K 5 1,552.8 / K 13 1,382.8; relation loss full 5,648.8 / 5,621.5, ties-only 1,065.6 / 1,047.5 (seed spread
 ≤ 0.2 % / 0.9 %); weights full 0.082 (r 0.3) / 0.275 (r 1) at K 5, 0.074 / 0.246 at K 13; ties-only 0.437 / 1.457 and 0.396
-/ 1.320. `plan.cc_test` → `slurm/jobs_cc_test.jsonl` (500 jobs, stage cc_test). `fit/cc_test_analysis.py`: readings and the
-decision rule fixed before results (RL-377), against the regulariser at r* 0.3 (pass 3); companion stability readings
+/ 1.320. `plan.cc_test` → `slurm/jobs_cc_test.jsonl` (500 jobs, stage cc_test). `fit/cc_test_analysis.py`: measurements and the
+decision rule fixed before results (RL-377), against the regulariser at r* 0.3 (pass 3); companion stability measurements
 (centred agreement; information-weighted Track A), chance-adjusted. Smoke test (3 fits, 30 epochs): weights as intended,
-alignment and aggregation run, all readings run on relation fits; reference task (regulariser r 0.3, K 5, group 1): 61 s,
+alignment and aggregation run, all measurements run on relation fits; reference task (regulariser r 0.3, K 5, group 1): 61 s,
 centred agreement 0.648 vs Track A 0.584. `slurm/cc_test.sh` (63 tasks × 8, ≈ 400 CPU-h) + chained post-processing.
 
 ### RL-379 — 2026-11-24 — Sufficient members read (job finished); rule kept as decided (owner); item (l) closed
@@ -5118,7 +5118,7 @@ social never. No community-fit has zero members (0 of 7,600); flagged ones have 
 the cell median). Sensitivity: k 2 raises shares by ≤ 0.1; q 0.2 / 0.4 / 0.5 by ≤ 0.1; articles counted as social: no
 change. Owner: "I approve option (a), keep the rule as decided".
 
-### RL-380 — 2026-11-24 — Membership-weighted tie mass added as a reported reading (owner)
+### RL-380 — 2026-11-24 — Membership-weighted tie mass added as a reported measurement (owner)
 Owner: "Yes, please add it as a reported reading". `fit/sufficient_members.py`: per community and domain / facet, the share
 of the observed tie weight carried by its members, Σ_i p_ik w_i ÷ Σ_i w_i (w_i = the covered entity's visible tie weight,
 Σ_r w_r × tie value after Frobenius scaling), × K (1 = fair share); per cell: quantiles, shares below 0.5 and 0.1,
@@ -5148,7 +5148,7 @@ journal arms at 5 coarse K. δ to be redefined with the restated D1-M1 (stage-1 
 
 ### RL-387 — 2026-11-25 — D1-M1: Δ convention decided; δ definition left open for the owner
 
-### RL-388 — 2026-11-25 — Sufficient-members rerun with member-mass reading finished (job 25292163); earlier readings reproduced identically; child×child test 390 / 500 fits done
+### RL-388 — 2026-11-25 — Sufficient-members rerun with member-mass measurement finished (job 25292163); earlier measurements reproduced identically; child×child test 390 / 500 fits done
 
 ### RL-389 — 2026-11-25 — D1-M1 δ decided: 10 % of J1's semantic gain, hold-out half-split margin reported (owner); D1 pre-registration §8 added
 
@@ -5207,7 +5207,7 @@ reshuffling arm labels within groups, one-sided. Multiplicity across the five ar
 approach and K): Holm on the pairwise permutation p-values, as proposed for both D1-M4 and D1-M2, with 9,999 label
 shuffles for these arm tests (p near 0.01 needs it; no refitting); uncorrected verdicts reported. No correction across
 M2 and M4 (the journal problem needs both; intersection-union, Berger 1982 — reference to verify). Minimum size of Δ̄:
-open (owner questioned 0.5 as lenient). Stage-0 reading (J2 setting, study A, groups 1–5 × seeds 1–5): journal-shaped C
+open (owner questioned 0.5 as lenient). Stage-0 measurement (J2 setting, study A, groups 1–5 × seeds 1–5): journal-shaped C
 = 0 in every fit at K 5 and 13 (largest j_k 0.185–0.249); journal-associated 1.68–4.44 per fit (seed SD 0.4–1.4).
 
 ### RL-398 — 2026-11-26 — D1-M4 noise check at K 20 on saved stage-0 fits (owner: "Yes, please run the K 20 check first")
@@ -5217,7 +5217,7 @@ seeds 1–10 (`fit/d1m4_check.py --k20` → `fit/results/stage0/d1m4_check_K20.j
 `d1m4_check_K5_K13.json`). Approach 1: counts 0/1/2/3 in 10/30/9/1 of 50 fits, mean 1.02 (80 % of fits ≥ 1), seed SD
 0.69, group means 0.8–1.2, between-group variance ≈ 0 (estimate −0.016); largest j_k 0.533. Approach 2: 0/1/2 in 29/17/4,
 mean 0.50 (42 % ≥ 1), seed SD 0.64, group means 0.2–0.8, between-group variance ≈ 0.009; largest j_k 0.352. No singleton-
-journal communities. Journal-associated 3.9 / 6.1 per fit. Reading: the count's noise is seed noise (the hold-out draw adds
+journal communities. Journal-associated 3.9 / 6.1 per fit. Interpretation: the count's noise is seed noise (the hold-out draw adds
 little), variance ≈ 0.5–0.8 × mean. Detection limit of Δ̄ (90 % power, one-sided, 10 groups × 5 seeds) with this noise:
 ≈ 0.2 (Holm 0.01) / 0.14 (0.05) if J1 has no journal-shaped communities; ≈ 0.6 / 0.45 if J1 has 0.5 per fit; ≈ 0.75 /
 0.6 if J1 has 1 per fit (J1's own count unknown).
@@ -5225,12 +5225,12 @@ little), variance ≈ 0.5–0.8 × mean. Detection limit of Δ̄ (90 % power, on
 ### RL-399 — 2026-11-26 — D1-M4 minimum size DECIDED: 0.2 extra journal-shaped communities per fit (owner)
 Owner: "I approve A at 0.2 with the readings you proposed". "Jx has more journal-shaped communities than J1" = the
 within-group permutation test (Holm across the five arms, 9,999 label shuffles; RL-397) **and** observed Δ̄ ≥ 0.2 (extra
-journal-shaped communities per fit, mean over 10 groups × 5 seeds). Reported beside: the verdict at 0.5; the mass reading
+journal-shaped communities per fit, mean over 10 groups × 5 seeds). Reported beside: the verdict at 0.5; the mass measurement
 (share of article membership in journal-shaped communities, Jx − J1); per K and arm, the detection limit of Δ̄ computed
 from the stage-1 noise observed in J1 and Jx (so a "not more" at K 20 reads as "nothing large enough to detect"). Basis:
 RL-398 (detection limit ≈ 0.2 if J1 has none; 0.45–0.8 if J1 has 0.5–1 per fit).
 
-### RL-400 — 2026-11-26 — Why journal-shaped communities appear only at K 20 (J2, saved fits); journal-membership readings added (free reporting)
+### RL-400 — 2026-11-26 — Why journal-shaped communities appear only at K 20 (J2, saved fits); journal-membership measurements added (free reporting)
 Owner questioned the median community size (skew; a journal's membership is itself a distribution of article
 distributions). Stage-0 pass-3, main setting (J2), study A, both approaches, groups 1–5 × seeds 1–3, K 5 / 13 / 20
 (r* 0.3 / 0.3|1.0 / 1.0). Community size s_k = Σ_i m_ik ÷ N (covered articles with a journal): quantiles 0/10/50/90/100 %
@@ -5278,9 +5278,9 @@ J2 only (not at J*: J4/J5 already down-weight large journals). P3: 0.65 arm (sem
 + semantic_pull 0.65) at J1 and J2. P4: all five coarse K. P6: λ_child in the 0.65 arm = W1's absolute value (r* × W1
 basis, as the weight-curve fits behind FINDINGS §33); the term's share of the total loss reported. P5 (conditional): the
 0.65 arm in stage 3 at J*, K₁, K₂, both approaches (matched approach comparison), reusing stage-1 cells where possible —
-runs unless stage 1 shows 0.65 strictly inferior or superior to W1 (operational definition to confirm). Readings (as
+runs unless stage 1 shows 0.65 strictly inferior or superior to W1 (operational definition to confirm). Measurements (as
 proposed): vs the same approach / journal arm / K at W1 undamped — held-out semantic existence class (D1-M1 machinery),
-memberships changed (D1-M2 test, 5 % / 10 %), one-SE K band, D1 contrast J2 vs J1 at 0.65, community readings (idea /
+memberships changed (D1-M2 test, 5 % / 10 %), one-SE K band, D1 contrast J2 vs J1 at 0.65, community measurements (idea /
 people coherence, journal-shaped communities, entity-total diagnostic for damping); reported, never automatic; an arm
 moving the K band or memberships (≥ 5 %) at a candidate K goes to the owner before stage 2 and triggers study B. Size,
 study A: damping 500 fits (≈ 240 CPU-h), 0.65 1,000 (≈ 480), stage 3 ≤ 200 (≤ ≈ 100); stage 1 study A 4,500 fits.
@@ -5289,14 +5289,14 @@ study A: damping 500 fits (≈ 240 CPU-h), 0.65 1,000 (≈ 480), stage 3 ≤ 200
 ### RL-404 — 2026-11-26 — Stage-3 0.65 arm: "strictly inferior / superior" = dominance (owner)
 Owner: "I agree with the dominance definition of strictly". 0.65 is strictly inferior if J2 at 0.65 vs J2 at W1 is
 classed "misleads" (D1-M1 machinery, semantic held-out existence) at the majority of candidate K **and** no social
-reading improves beyond 1 SE over hold-out groups (the approach's affiliation relation: within-class AP minus the
+measurement improves beyond 1 SE over hold-out groups (the approach's affiliation relation: within-class AP minus the
 degree-only reference; people coherence, FINDINGS §33); strictly superior is the mirror (adds information and no social
-reading worse beyond 1 SE). Otherwise the stage-3 0.65 arm runs (expected from stage 0: semantic worse, social better).
+measurement worse beyond 1 SE). Otherwise the stage-3 0.65 arm runs (expected from stage 0: semantic worse, social better).
 
 ### RL-405 — 2026-11-26 — Check W4 (swap with the word-similarity term on): design approved, job ready (owner)
 Owner: "I approve the 70 fits and the paired criterion". Difference-in-differences per cell (approach, K, chosen r):
 [excess p 1 − p 0] term on − [same] term off, paired by seed (same seed = same swap permutation and same start; the term
-switches on after the 300-epoch warm-up, so twins are identical for 300 epochs). Swap reading = model co-membership
+switches on after the 300-epoch warm-up, so twins are identical for 300 epochs). Swap measurement = model co-membership
 excess of article pairs sharing a social entity (RL-338). Cells: (1, 5, 0.3), (2, 5, 0.3), (1, 13, 0.3), (2, 13, 1.0),
 (1, 20, 1.0); study A, W1, settings as pass 3, hold-out group 1, seeds 1–10. Existing corners reused: p 0 = pass 3 (r 0,
 r*); term-on p 1 from the weight curve (K 5 r 0.3) and the weight check (approach 2 K 13 r 1.0). The bare swap of RL-248
@@ -5351,22 +5351,22 @@ half-split margin and value classes reported; majority over candidate K); D1-M2 
 adjusted, within-group label permutation enumerated per group, 9,999 combinations, Holm over the five arms, drop ≥ 5 %,
 10 % reported; Track B, model-level tracks and co-membership R2 reported); D1-M3 (c_r, s_r, p_r against the tie-weight
 reference, flag); D1-M4 (999 journal-label shuffles per fit; Δ̄ permutation test, Holm, Δ̄ ≥ 0.2, 0.5 reported; mass
-reading, detection limit, community size quantiles, journal-membership readings of journal-shaped communities); decision
-rule (RL-402); robustness readings (RL-403/404: log-damping vs J2, 0.65 vs W1 at J1 / J2, the J2-vs-J1 contrast at 0.65,
-social readings, dominance of 0.65, flags to the owner). Tests: `fit/tests/test_d1_analysis.py` (12 known-answer tests:
+measurement, detection limit, community size quantiles, journal-membership measurements of journal-shaped communities); decision
+rule (RL-402); robustness measurements (RL-403/404: log-damping vs J2, 0.65 vs W1 at J1 / J2, the J2-vs-J1 contrast at 0.65,
+social measurements, dominance of 0.65, flags to the owner). Tests: `fit/tests/test_d1_analysis.py` (12 known-answer tests:
 Holm, Dunnett critical value 3.06 at 9 df and correlation 0.5 as in pre-registration §6, classes, majority, half-splits,
 both permutation tests, band, loss shares, journal-shaped test, decision rule incl. "at least half") — all pass. Code-path
 test on saved stage-0 pass-3 fits with stand-in labels (r 0 / 0.3 / 1.0 as J1 / J2 / J3a; approach 1, K 5, groups 1–3 ×
 seeds 1–5): runs end to end in 254 s; journal realised share 0.9–1.1 % (as RL-396). Profiling a K 20 unit: co-membership
 was 54 % of the time → computed for articles only (identical values, max difference 0). `swap_link_measure.one` takes the
-caller's relation data and skips the journal reading when the arm has no journal matrix (W4 analysis unchanged).
+caller's relation data and skips the journal measurement when the arm has no journal matrix (W4 analysis unchanged).
 Job: `bash fit/slurm/d1_analysis.sh` (STUDY=B for study B) after stage 1, 16 workers, est. ≈ 8–10 CPU-h.
 **Implementation choices put to the owner (not decided):** (a) one article set per (approach, K, group) for D1-M2 and
 D1-M4 — covered (≥ 0.5) on average over every arm's fits of that unit, so all arms are compared on the same articles;
 (b) Track matching on the facets both arms share (the journal facet excluded throughout, since J1 lacks it); (c) step 3
 "best held-out score" = mean Δ over the candidate K, "tied" = within the mean δ over the candidate K; (d) robustness
-readings use single comparisons (no Dunnett / Holm), δ = 10 % of the reference arm's gain. Not yet in the script: idea
-coherence and the entity-total diagnostic of the damping arm (RL-403 community readings), the stage-2 re-check, the
+measurements use single comparisons (no Dunnett / Holm), δ = 10 % of the reference arm's gain. Not yet in the script: idea
+coherence and the entity-total diagnostic of the damping arm (RL-403 community measurements), the stage-2 re-check, the
 text-check material.
 
 
@@ -5374,25 +5374,25 @@ text-check material.
 (a) D1-M2 and D1-M4 use one article set **per comparison** (A, B) and (approach, K, hold-out group): articles covered
 (coverage ≥ 0.5, RL-345) on average over the 10 fits of A and B only (5 seeds each). Consequence: J1's journal-shaped count
 is computed afresh on each comparison's set, so J1's count can differ between J1-vs-J2 and J1-vs-J4; each M4 result now
-reports both arms' readings on its own set and the covered-article count per group. Applies to the robustness pairs too
+reports both arms' measurements on its own set and the covered-article count per group. Applies to the robustness pairs too
 (reference arm + robustness arm). (b) Communities of two fits are matched on the facets all arms share, with the journal
 facet excluded in every comparison, including those where both arms have it (J2 vs J2 log-damping, the 0.65 pairs) — now
 explicit in the code (`common` minus "journal"), not a by-product of J1 lacking the facet. Code: `fit/d1_analysis.py`
 (`FAMILIES`, per-comparison block in `unit`, `m2_test` / `m4_test` / `m4_arm_summary` read `units[..]["fam"][A|B]`).
-Checks: 12 known-answer tests pass; stand-in run (as RL-409) 153 s, readings unchanged (J2: M1 Δ +0.0040 ± 0.0047
+Checks: 12 known-answer tests pass; stand-in run (as RL-409) 153 s, measurements unchanged (J2: M1 Δ +0.0040 ± 0.0047
 inconclusive; M2 drop 9.5 %, changed; M4 0 vs 0; all 2,136 articles covered in both comparisons at K 5). Cost: per unit
 ≈ 405 fit pairs (was ≈ 315) and 90 per-fit journal tests (was 45); job estimate ≈ 11–14 CPU-h, still < 1 h on 16 workers.
 (c) and (d) still open: owner asked for an explanation of Δ / δ and of averaging over candidate K (c), and whether the
-robustness readings need a multiple-comparison correction and how robustness and reference arms are defined (d).
+robustness measurements need a multiple-comparison correction and how robustness and reference arms are defined (d).
 
-### RL-411 — 2026-11-26 — D1 robustness readings: Holm across the three pairs' D1-M2 tests (owner: "I approve your proposal for the robustness section")
+### RL-411 — 2026-11-26 — D1 robustness measurements: Holm across the three pairs' D1-M2 tests (owner: "I approve your proposal for the robustness section")
 Robustness pair = robustness arm vs its reference arm (same approach, K, hold-out groups, seeds; one setting changed):
 J2_logdamp vs J2, J1_s065 vs J1, J2_s065 vs J2; the contrast J2_s065 vs J1_s065 is reported only. "Memberships changed"
 in the flag to the owner (which triggers study B) = Holm-adjusted p < 0.05 across the three pairs per approach and
 candidate K, and drop ≥ 5 % (10 % reported); the uncorrected flag reported beside. Reason: the flag fires if any of
 ≈ 3 pairs × candidate K tests fires; uncorrected, independent and with no real change, P(≥ 1 false flag) at 9 tests =
 1 − 0.95⁹ = 37 %. Unchanged and uncorrected: D1-M1 class per pair (single comparison, t interval, δ = 10 % of the
-reference arm's gain), dominance (RL-404; one comparison per K, the 1-SE social readings err towards running the 0.65 arm),
+reference arm's gain), dominance (RL-404; one comparison per K, the 1-SE social measurements err towards running the 0.65 arm),
 the contrast pair, "band moved" (not a test). Code: `fit/d1_analysis.py` (`summarise`: Holm over the pairs' M2 p;
 `robustness_summary` reports corrected and uncorrected per K). 12 known-answer tests pass.
 Step 3 (c) still open: owner asked whether C3 is strictly better than C2 and whether the selection bias of C3 can be removed;
@@ -5413,7 +5413,7 @@ bias); C4 0.045 / 0.045. Price: with one arm truly better by 4 SE, P(only it lef
 2 arms: C3 = C4. Hsu's multiple comparisons with the best (Hsu 1981, Ann. Statist. 9:1026–1034) noted as the sharper
 alternative, not used (assumes a common variance). Code: `fit/d1_analysis.py` (`clearly_worse_all_pairs`; summarise
 stores per-group Δ_g as `M1_groups`; `decide` reports `step3_C4`). Tests: 13 known-answer tests pass (new: C4 cases;
-decide picks the clearly better arm over a higher-s_journal one). Stand-in run (as RL-409/410) 290 s, readings unchanged.
+decide picks the clearly better arm over a higher-s_journal one). Stand-in run (as RL-409/410) 290 s, measurements unchanged.
 
 ### RL-413 — 2026-11-26 — Check W4 finished: no flag in any cell; stage-1 λ unchanged
 All 70 fits converged and were analysed (`fit/results/stage0/w4_swap.{json,log}`). Deciding entity (approach 1 author,
@@ -5433,7 +5433,7 @@ hold-out groups × 5 seeds; coarse K 3 / 5 / 8 / 13 / 20; λ as RL-330, unchange
 `bash fit/slurm/d1_analysis.sh`.
 
 ### RL-415 — 2026-11-26 — W4 corner levels (reporting extra; saved fits only, no new fits)
-Owner asked for a fuller reading of W4 and of the two not-testable cells. `fit/w4_corner_levels.py` →
+Owner asked for a fuller measurement of W4 and of the two not-testable cells. `fit/w4_corner_levels.py` →
 `fit/results/stage0/w4_corner_levels.json`: per cell and entity the mean ± SE over the 10 paired seeds of the model's
 co-membership excess (pairs sharing the entity minus all pairs) at term off / on × p 0 / 1, on − off at p 0 and p 1, the
 share surviving the swap, the excess ÷ all-pairs mean co-membership, and the W-aware data link. Deciding entity:
@@ -5442,7 +5442,7 @@ A2 K5 0.95 / 0.95, A2 K13 0.95 / 0.95, while the data link (Jaccard of child-hyp
 0.0087 = 1.9× the all-pairs mean 0.0097; W-aware 0.0218) falls 96 % (authors) / 76 % (co-author ties). Term on − off
 at p 1 (after the swap): A1 +0.018 ± 0.005 / +0.021 ± 0.005 / +0.021 ± 0.007 (K 5 / 13 / 20), A2 +0.045 ± 0.007 /
 +0.050 ± 0.006; scale-free (÷ all-pairs mean) A1 +0.062 ± 0.024 / +0.094 ± 0.055 / +0.143 ± 0.082, A2 +0.112 ± 0.033 /
-−0.115 ± 0.049. Reading given to the owner: the model's grouping of a person's articles is mostly reproduction of the
+−0.115 ± 0.049. Interpretation given to the owner: the model's grouping of a person's articles is mostly reproduction of the
 social ties, a minority content-led; the term increases the content-led part in approach 1 (opposite of the W4 concern)
 and adds a content-independent amount in both approaches (approach 2 entirely), not caught by the flatness criterion.
 Not a decision; options put to the owner.
@@ -5455,7 +5455,7 @@ organisation through their authors in approach 1 (all pairs 0.80 %), 87.3 % shar
 approach 2 (all pairs 0.63 %). So after the swap a same-author pair still shares, beyond chance, its journal and
 organisations; the excess at p 1 includes reproducing those ties. From RL-415's file, term on − off at p 1, scale-free,
 for pairs sharing a journal: A1 K13 +0.128 ± 0.036, A2 K13 +0.124 ± 0.012, A2 K5 +0.020 ± 0.005; sharing an
-organisation: +0.025 to +0.093, all ≥ 4 SE; A1 K20 journal −0.33 ± 0.09. Reading given to the owner: valid channel; a
+organisation: +0.025 to +0.093, all ≥ 4 SE; A1 K20 journal −0.33 ± 0.09. Interpretation given to the owner: valid channel; a
 check separating concentration (H1) from rearrangement (H2, by channel) proposed, not run.
 
 ### RL-417 — 2026-11-27 — W4 follow-up: H1/H2 check, parts A–C (owner: "yes, build and run parts A–C"; saved fits only)
@@ -5464,7 +5464,7 @@ check separating concentration (H1) from rearrangement (H2, by channel) proposed
 proposal, reported to the owner: the first test showed λ_child RAISES per-article membership entropy (all cells, +0.07
 to +0.15 nats; off 0.07–0.26) while the all-pairs mean co-membership rises, so a community-size counterfactual
 ("size": each community's mean membership set to the other fit's, matched by size rank) and both together ("both") were
-added beside the decided entropy one ("conc"); the common-γ robustness reading found no γ in any fit (all-pairs mean not
+added beside the decided entropy one ("conc"); the common-γ robustness measurement found no γ in any fit (all-pairs mean not
 reachable by a power transform). Results after the swap (p 1), deciding entity, share of λ_child's addition, mean of
 the two orders [95 % seed bootstrap]: conc A1 K5 −0.21, A1 K13 −0.12, A1 K20 −0.19, A2 K5 +0.12, A2 K13 −0.01; size
 −0.13 [−0.66, 0.19] / 0.69 [0.44, 0.96] / 0.61 [0.40, 0.86] / 0.77 [0.43, 1.27] / 1.73 [1.38, 2.15]; both −0.29 /
@@ -5474,7 +5474,7 @@ the two orders [95 % seed bootstrap]: conc A1 K5 −0.21, A1 K13 −0.12, A1 K20
 counterfactual; author side (A1) −0.005 to −0.037, journal side +0.025 to +0.036 (A1), A2 co-author side +0.033 to
 +0.042, organisation +0.008 to +0.012, journal +0.029 to +0.051. Part C (A1): the 15 % of author pairs also sharing a
 journal hold 27 % [16, 59] / 31 % [21, 41] / 37 % [13, 54] of the addition (K 5/13/20; per pair 0.032–0.051 vs
-0.015–0.017); A2: 7–18 %, per-pair addition similar in all subgroups (0.026–0.067). Same pattern at p 0. Reading given
+0.015–0.017); A2: 7–18 %, per-pair addition similar in all subgroups (0.026–0.067). Same pattern at p 0. Interpretation given
 to the owner; not a decision.
 
 ### RL-418 — 2026-11-27 — W4 follow-up: corrections to RL-417's reporting (no new results)
@@ -5482,17 +5482,17 @@ to the owner; not a decision.
 0.095–0.374 bits, on − off +0.10 to +0.22 bits. Shares in Part A are unit-free (entropies matched in either unit).
 `fit/w4_h1h2_check.py` now reports bits. (2) "Community size" in RL-417 is renamed, owner 2026-11-27 ("I'd name it mean
 or average article membership for community k"): m_k = Σ_i p_ik ÷ n, inequality Σ_k m_k²; GLOSSARY entry added. The
-"size" counterfactual = the mean-article-membership counterfactual. (3) Owner agreed to a tie-weighted reading
+"size" counterfactual = the mean-article-membership counterfactual. (3) Owner agreed to a tie-weighted measurement
 (weights = co-author tie values), with doubts about article pairs as the unit; unit to be settled before running.
 
-### RL-419 — 2026-11-27 — Representation question (owner's point 2): data readings, no fits
+### RL-419 — 2026-11-27 — Representation question (owner's point 2): data measurements, no fits
 Owner: a direct author×semantics tie is "a huge assumption" (co-authored wording is negotiated; editors and reviewers
 are latent); parent hyperedges are almost unique, and W exists to reduce child granularity. Data the W4 fits saw
 (hold-out group 1, visible ties): 5.5 % of articles single-author, 19.4 % with ≤ 2 authors; of the 1,107 same-person
 article pairs only 2 are both single-author (34 with both teams ≤ 2). 91.4 % of child hyperedges occur in one article;
 median 24 child hyperedges per article. Same-person pairs share on average 4.3 child hyperedges vs 1.8 for all pairs
 (68 % vs 51 % share at least one); exact Jaccard 0.0184 vs 0.0097 (1.89×); W-aware cosine 0.0458 vs 0.0240 (1.91×) —
-W raises levels but not the relative same-person link. Reading given: the article-mediated representation is a
+W raises levels but not the relative same-person link. Interpretation given: the article-mediated representation is a
 defensible choice (ideas as properties of collectively produced articles), an individual person–idea link is hardly
 identifiable in this corpus; the author×child counterfactual fits are not recommended; parent-level check dropped.
 
@@ -5516,7 +5516,7 @@ value). W-aware cosine overlap, before the swap, λ_child off: ρ_same (sizes + 
 0.181 / 0.148 / 0.129, A2 K5 / K13 0.227 / 0.190; ρ_random (50,000 untied pairs) 0.109 / 0.116 / 0.111 / 0.097 / 0.066;
 gap same − random +0.091 / +0.049 / +0.035 / +0.166 / +0.162 (SE ≤ 0.010). After the swap the gap falls to −0.030…+0.013
 (validity check). λ_child on − off before the swap: ρ_random +0.018…+0.038; gap A1 +0.043 ± 0.007 / +0.050 ± 0.006 /
-+0.060 ± 0.009, A2 +0.005 ± 0.008 / −0.023 ± 0.008. Count and Jaccard overlaps agree. Reading given: the level of
++0.060 ± 0.009, A2 +0.005 ± 0.008 / −0.023 ± 0.008. Count and Jaccard overlaps agree. Interpretation given: the level of
 same-person grouping is mostly social (RL-415/420), but its variation follows content more than for random pairs, and
 λ_child strengthens this in approach 1; restates RL-419's wording.
 
@@ -5536,23 +5536,23 @@ overlap. After the swap (p 1; social groups' content overlap 0.024–0.029 = all
 content: person A1 K5 / K13 / K20 0.128 / 0.115 / 0.118 vs 0.363 / 0.413 / 0.287 (ratio 0.35 / 0.28 / 0.41), A2 K5 /
 K13 0.411 / 0.467 vs 0.272 / 0.310 (1.51 / 1.51); organisation A1 ≤ 0.014 vs 0.21–0.30, A2 0.05 vs 0.24; journal ≤ 0.013
 vs 0.15–0.25 except A1 K20 0.247 ± 0.031 vs 0.153. λ_child on − off: person cue +0.026 to +0.078 (≥ 4 SE) in every
-cell, content cue −0.039 to +0.065; social ÷ content rises at every cell. Co-membership gives the same ratios. Reading
+cell, content cue −0.039 to +0.065; social ÷ content rises at every cell. Co-membership gives the same ratios. Interpretation
 given to the owner; not a decision.
 
 ### RL-423 — 2026-11-27 — W4 follow-up, owner's point 3: is the mean-article-membership explanation observed or theory?
 Status of the RL-417 "size" share: an arithmetic counterfactual on fitted memberships (λ_child-off arrangement with the
 λ_child-on mean article memberships, rank-matched, columns rescaled), not an intervention on the fit; observed part:
 Σ_k m_k² rises with λ_child in every cell (1/Σ m_k² A1 K5 4.77 → 4.60, K13 11.6 → 10.4, K20 13.2 → 12.1; A2 K5 4.76 →
-4.50, K13 10.8 → 9.3). New natural-variation reading `m1/fit/w4_inequality_seeds.py` → `fit/results/stage0/
+4.50, K13 10.8 → 9.3). New natural-variation measurement `m1/fit/w4_inequality_seeds.py` → `fit/results/stage0/
 w4_inequality_seeds.json`: across the 10 seeds per cell, Spearman between Δ Σ m_k² (on − off, p 1) and λ_child's
 addition is −0.49 … +0.56 per cell (all p ≥ 0.09), pooled (standardised within cell, n 50) +0.10 / +0.05 / −0.05
 (pairs / article / tie-weighted; p ≥ 0.47); low power (Δ Σ m_k² CV across seeds 0.16–0.28, A1 K20 0.90). No
-manipulation of the inequality inside a fit has been run. Reading given: the inequality is a descriptive decomposition,
+manipulation of the inequality inside a fit has been run. Interpretation given: the inequality is a descriptive decomposition,
 not an established mechanism; an intervention (a term holding m_k at the λ_child-off values) proposed only as an
 option, not recommended now.
 
 ### RL-424 — 2026-11-27 — Check W4 documented (owner: "go ahead and write the W4 documentation")
-Design doc entry 2026-11-27 (purpose; decided reading and result; limit of the criterion; readings RL-415–RL-423;
+Design doc entry 2026-11-27 (purpose; decided measurement and result; limit of the criterion; measurements RL-415–RL-423;
 interpretation; agreed wording; limits; proposals not decided), GLOSSARY E7, M1_PROGRESS W4 row. No new results.
 
 ### RL-425 — 2026-11-27 — W4 main unit = article level (owner: "I approve the article level as the main W4 unit")
@@ -5572,8 +5572,8 @@ RL-425). Check W4 closed.
 `bash fit/slurm/d1_analysis.sh` → `fit/results/stage1/d1_analysis.json`. Runs alongside the stage-1 post-processing job
 25400363 (alignment done; as-fitted aggregate written, 46 cells; aligned aggregate running), which D1 does not read.
 
-### RL-429 — 2026-11-28 — The four D1 readings not in d1_analysis written (owner: "yes, write the four missing D1 readings")
-`m1/fit/d1_extra.py` (written before any D1 result is read; readings only), tests `fit/tests/test_d1_extra.py` (3 pass;
+### RL-429 — 2026-11-28 — The four D1 measurements not in d1_analysis written (owner: "yes, write the four missing D1 readings")
+`m1/fit/d1_extra.py` (written before any D1 result is read; measurements only), tests `fit/tests/test_d1_extra.py` (3 pass;
 test_d1_analysis still passes). (1) **idea** — idea coherence per stage-1 fit (FINDINGS §33 definition: Pearson of
 co-membership with the W-aware cosine of child-hyperedge sets, and the excess of pairs sharing a child hyperedge), with
 cosine-based and size-partialled versions beside (RL-421 confound); summary per approach and K as group-mean differences
@@ -5602,7 +5602,7 @@ No log or output of the idea-coherence job (`fit/slurm/d1_extra_idea.sh`) exists
 
 ### RL-432 — 2026-11-28 — D1 re-reads: gain vs J1's gain, value classes with δ_value, social held-out gain with SE
 Owner: "I agree with using δ_value = 10 % of J1's value score"; "Please compute the se results". **Code fix**
-(`fit/d1_analysis.py`): the reported value reading had used the existence δ (average-precision units) for the partial
+(`fit/d1_analysis.py`): the reported value measurement had used the existence δ (average-precision units) for the partial
 Spearman; now δ_value = 10 % of J1's value score (the saved study-A JSON keeps the old classes; study B will use the fix).
 `fit/d1_reread.py` → `fit/results/stage1/d1_reread.json` (from the saved JSON, no fits). (1) Δ vs J1's gain: across K
 r 0.18–0.40 per arm (5 points each); across hold-out groups r −0.12 (approach 1) / −0.37 (approach 2), expected negative
@@ -5612,7 +5612,7 @@ redundant at every K except approach 2 K 13 J5 (inconclusive); with the existenc
 (3) Affiliation-relation held-out gain, arm − J1 per group, mean ± SE over 10 groups: approach 1 K 5 −0.00026 to
 −0.00050 (−11 to −21 % of J1's 0.00241; 2.2–2.4 SE) for every journal arm; K 8 / 13 within 1 SE; approach 2 candidate K
 within 1.3 SE; approach 2 K 20 J2 −0.00093 ± 0.00041, J4 −0.00076 ± 0.00038, J5 −0.00115 ± 0.00044 (−9 to −14 %,
-2.0–2.6 SE). Reported readings, no correction for multiple comparisons.
+2.0–2.6 SE). Reported measurements, no correction for multiple comparisons.
 
 ### RL-433 — 2026-11-28 — D1-M3 follow-up: article×article below its degree-only reference (stage 1, approach 2)
 From the saved `d1_analysis.json` (per-fit M3), mean over 10 hold-out groups ± SE over groups. c_article_article
@@ -5625,7 +5625,7 @@ loss's own masked generalised KL for fit and reference (same cells: visible ties
 hidden cells and the masked diagonal excluded); product-formula reference within 0.1 % of the exact masked rank-1 KL
 optimum (RL-396).
 
-### RL-434 — 2026-11-28 — D1 robustness readings: D1-M2 inflated for arm pairs that share a start (found while reading)
+### RL-434 — 2026-11-28 — D1 robustness measurements: D1-M2 inflated for arm pairs that share a start (found while reading)
 In `d1_analysis.json`, the two fits of a robustness pair with the same seed start from (nearly) the same point: Track A
 (chance-adjusted, articles) of same-seed cross-arm pairs 0.80–0.86 (J2_logdamp vs J2; J1_s065 vs J1 in approach 1;
 0.64–0.65 in approach 2) against 0.30–0.60 for different-seed pairs and within-arm pairs. The decided M2 statistic pools
@@ -5658,7 +5658,7 @@ memberships changed 20–24 %; journal-shaped communities +1.0 / +1.5 / +2.8 per
 gain approach 2 +0.0062 to +0.0077 (×2.4–3.0), people coherence approach 2 +0.16 to +0.19. Without journals at 0.65 vs
 W1: approach 1 −8 to −11 % (misleads), approach 2 −29 to −42 % (misleads). Journals vs none at 0.65: approach 2 adds
 information (+13 to +25 %), approach 1 inconclusive; journal problem at every candidate K in both approaches. Dominance
-(RL-404): not strictly inferior (social readings better) → stage-3 0.65 arm runs. Flags to the owner: bands moved and
+(RL-404): not strictly inferior (social measurements better) → stage-3 0.65 arm runs. Flags to the owner: bands moved and
 memberships changed.
 
 ### RL-437 — 2026-11-28 — Journals and semantic prediction at the lower semantic share: step 1 read, step 2 job ready
@@ -5710,7 +5710,7 @@ matched no-journal community (match quality 0.19–0.51) and vs the largest shar
 same journal. Journal-shaped communities (J2 at K 20: 5 in approach 1, 2 in approach 2; J4 at K 20: 2 in approach 1;
 J2 at 0.65 everywhere): content gap z −2.0 to −4.9 on average (p < 0.05 in most), against −0.0 to −1.1 for ordinary
 communities; j_k exceeds the no-journal maximum for the same journal by +0.11 to +0.29 (no-journal maximum 0.09–0.15).
-Reading given to the owner; no decision.
+Interpretation given to the owner; no decision.
 
 ### RL-443 — 2026-11-29 — Journal-shaped communities: people check; owner's later-stage proposal recorded
 Owner asked "what about author-related similarity in journal based and not-journal based communities?". Added (e) to
@@ -5755,20 +5755,20 @@ from the fits); (2) the K protocol D2 (`aggregate.choose_k`, option b) over J*'s
 K at their r*; (3) candidates → owner (inspection, text check) → re-checks. Reported: per-K table (existence, value,
 Track A/B, checks), K curve, B2 band beside B1, flags (K 32 in the band → decided extension; lowest K), basis check
 (basis on each new K's r = 0 fits of group 1 vs the interpolated one; actual r), and with --journal the journal-shaped
-communities per fit at each candidate K (owner's contingency, RL-444). Proposed, for the owner: band reading B1 (every K
+communities per fit at each candidate K (owner's contingency, RL-444). Proposed, for the owner: band measurement B1 (every K
 at its r*), since stage 1 fitted the coarse K at r* only. Tests (`--test-lambda-cal`): rule C on stage-0 pass 3 + λ
 calibration reproduces the decided r* in both approaches; the K protocol on stage 1's J2 cells reproduces D1's bands
 (approach 1 [5, 8], approach 2 [5, 8, 13]; candidates the same); the journal check gives 1.02 per fit at approach 1
 K 20 (D1-M4: 1.00). Run after stage 2 and its post-processing: `PYTHONPATH=. python -m fit.stage2_analysis --journal
 --out fit/results/stage2/stage2_analysis.json`.
 
-### RL-448 — 2026-11-29 — Stage-2 band reading B1 decided (owner: "I agree with B1")
-`fit/stage2_analysis.py` already uses B1 as the primary reading (B2 reported). Next: run it once stage 2 and
+### RL-448 — 2026-11-29 — Stage-2 band measurement B1 decided (owner: "I agree with B1")
+`fit/stage2_analysis.py` already uses B1 as the primary measurement (B2 reported). Next: run it once stage 2 and
 m1_stage2_post have finished.
 
-### RL-449 — 2026-11-30 — Idea coherence of the stage-1 arms read (reading only; no decision)
+### RL-449 — 2026-11-30 — Idea coherence of the stage-1 arms read (measurement only; no decision)
 Owner: "Please proceed with the idea coherence report". Job `fit/slurm/d1_extra_idea.sh` (submitted by the owner,
-finished 2026-11-30 11:47) → `fit/results/stage1/d1_idea_coherence.json`: 4,500 of 4,500 fits, 0 errors. Readings
+finished 2026-11-30 11:47) → `fit/results/stage1/d1_idea_coherence.json`: 4,500 of 4,500 fits, 0 errors. Measurements
 (RL-429): reference = Pearson over all article pairs of co-membership Σ_k p_ik p_jk with the W-aware cosine of the two
 articles' child-hyperedge sets (FINDINGS §33); size-partialled Spearman of the membership-vector cosine with the W-aware
 cosine (both articles' log child-hyperedge counts partialled, RL-421); excess = mean co-membership of pairs sharing ≥ 1
@@ -5776,17 +5776,17 @@ child hyperedge − all-pairs mean. Differences paired by hold-out group (mean o
 of the reference arm and in its seed SD. **Binary journals − no journals** (K 5 / 8 / 13): reference approach 1 −1 / +1 /
 −1 %, approach 2 0 / +4 / 0 % (≤ 0.7 seed SD); size-partialled Spearman approach 1 +14 / −2 / −1 %, approach 2 +22 / +27 /
 +24 % (1.6–4.1 seed SD); excess approach 1 −10 / −8 / −14 %, approach 2 −11 / −5 / −22 % (0.8–2.4 seed SD). K 20: every
-reading lower (reference −16 % approach 1, 4.5 seed SD; −7 % approach 2; excess −46 / −44 %). All-pairs mean cosine of
+measurement lower (reference −16 % approach 1, 4.5 seed SD; −7 % approach 2; excess −46 / −44 %). All-pairs mean cosine of
 membership vectors rises with binary journals (approach 2 K 13 0.118 → 0.137). idf journals (J4) between none and
 binary (K 20 excess −27 / −25 %). **Damping − binary journals:** reference +3 to +10 % at K 5–13, +23 / +20 % at K 20
 (back to the no-journal level); excess +10 to +40 %, +80 / +99 % at K 20; size-partialled Spearman −3 to −9 %.
 **Semantic share 0.65:** no journals − main weighting, reference approach 1 −8 to −13 %, approach 2 −24 to −45 %; binary −
 no journals at 0.65, reference approach 1 −22 to −55 %, approach 2 −2 to −63 %; excess at 0.65 with binary journals turns
-negative at approach 2 K 13 / 20 (pairs sharing a child hyperedge grouped less than an average pair). Reading (proposed,
+negative at approach 2 K 13 / 20 (pairs sharing a child hyperedge grouped less than an average pair). Interpretation (proposed,
 not tested): binary journals add grouping of articles of one journal that follows graded, broad content overlap and
 dilutes grouping by exactly shared child hyperedges; at K ≥ 20 and at 0.65 they displace idea grouping. Consistent with
-D1 (no reading changes the decision; idea coherence is reported only) and with the owner's contingency for K ≥ 20
-(RL-444). Not run (offered): excess by band of W-aware content overlap, to test the reading.
+D1 (no measurement changes the decision; idea coherence is reported only) and with the owner's contingency for K ≥ 20
+(RL-444). Not run (offered): excess by band of W-aware content overlap, to test the interpretation.
 
 ### RL-450 — 2026-12-01 — Stage 2 (study A) finished, post-processing done
 Array 25495256: 2,400 of 2,400 fits finished, 0 failed, 0 convergence failures, every cell 10 hold-out groups scored (48
@@ -5798,7 +5798,7 @@ grid (the λ calibration's highest-grid-value rule); put to the owner. Stage-2 a
 
 ### RL-451 — 2026-12-01 — Stage-2 analysis run; part 1 (λ at each new K) reported
 Owner: "I agree with points 1–3, go ahead". `fit/stage2_analysis.py`: (e) flag when rule C picks the highest r fitted at a
-new K (highest-grid-value rule; extension fits to the owner); (f) idea coherence (RL-429 readings) at every candidate K;
+new K (highest-grid-value rule; extension fits to the owner); (f) idea coherence (RL-429 measurements) at every candidate K;
 fit directories located from `fit/slurm/jobs_<stage>.jsonl` (job_id), not by reading every spec file. `--test-lambda-cal`
 still reproduces the decided r* and stage-1 bands. Run → `fit/results/stage2/stage2_analysis.{json,log}` (~35 min, login
 node). **No flag fired** (no r* at a grid top; K 32 not in a band; bands do not reach K 3). **Part 1 — rule C r*:**
@@ -5821,13 +5821,13 @@ approach 1 gains K 6, 7 and K 13 (cutoff now set by K 6's larger SE); approach 2
 design record: K₁ = approach 1's chosen K, K₂ = approach 2's (L2.5, 2026-11-02); 3a needs cross-fits where the other
 approach has no fits (approach 1 has none at K 9–12).
 
-### RL-453 — 2026-12-01 — Is K 6 the best? Existence differences paired by hold-out group (reading only)
+### RL-453 — 2026-12-01 — Is K 6 the best? Existence differences paired by hold-out group (measurement only)
 Owner: "so do I correctly understand that under both approaches K=6 is the best?". `fit/stage2_paired_K.py` →
 `fit/results/stage2/stage2_paired_K.json` (1 min). K 6 minus each K, paired by group, mean ± SE over 10 groups: approach 1
 K 5 +0.0004 ± 0.0007, K 7 +0.0011 ± 0.0008, K 8 +0.0001 ± 0.0010, K 13 +0.0020 ± 0.0015; outside: K 3 +0.0059 (7.2 SE),
 K 20 +0.0046 (3.0 SE), K 32 +0.0057 (4.0 SE). Approach 2 K 5 +0.0001, K 7 +0.0003, K 9 +0.0005, K 11 +0.0010 (≤ 0.8 SE),
 K 10 +0.0015 (1.6 SE), K 12 +0.0019 (1.8 SE), K 8 +0.0016 (2.5 SE), K 13 +0.0019 (2.2 SE); outside: K 3 (8.5 SE), K 20
-(3.6 SE), K 32 (5.2 SE). Reading: K 6 is the formal best in both approaches but is not distinguishable from K 5, 7, 8
+(3.6 SE), K 32 (5.2 SE). Interpretation: K 6 is the formal best in both approaches but is not distinguishable from K 5, 7, 8
 (approach 1) or K 5, 7, 9, 11 (approach 2); the K inside the bands differ by ≤ 2 % of existence.
 
 ### RL-454 — 2026-12-01 — Stage-2 part 3 (journal check at the candidates) reported
@@ -5840,21 +5840,21 @@ communities have j_k 0.254–0.269 (threshold 0.25; K 20 largest 0.533 / 0.352);
 Scientific Reports (1), the K-20 journals. Approach 1 K 13 (group 5, seeds 3 and 5, the same community): large (15.6 % of
 article mass), 64 % of the journal's 184 articles with membership ≥ 0.3; generic top child hyperedges. Approach 2 K 9 /
 12: small (3.7–6.0 % of article mass), 63–83 % of the journal's articles < 0.1 (a subset of the journal's articles).
-Reading: the owner's contingency (RL-444, K in the zone with frequent journal-shaped communities) is not triggered at
+Interpretation: the owner's contingency (RL-444, K in the zone with frequent journal-shaped communities) is not triggered at
 any candidate K.
 
 ### RL-455 — 2026-12-01 — Stage-2 part 4 (idea coherence at the candidate K) reported
 Owner: "yes, proceed with part 4". J* at each candidate K's r*, 10 groups × 5 seeds (`stage2_analysis` (f); table
 `fit/stage2_idea_table.py` → `fit/results/stage2/stage2_idea_table.json`; paired by group against the band's lowest K, 5).
-Reference reading (Pearson co-membership × W-aware overlap): flat — approach 1 0.158–0.177 (−7 to +4 % of K 5),
+Reference measurement (Pearson co-membership × W-aware overlap): flat — approach 1 0.158–0.177 (−7 to +4 % of K 5),
 approach 2 0.131–0.148 (−4 to +9 %). Size-partialled Spearman: highest at K 5 — approach 1 −17 to −27 % at K 6–8, −4 % at
 K 13; approach 2 −21 to −35 % at K 6–13 (15–19 SE). Absolute excess falls with K (all-pairs co-membership 0.21 → 0.09–0.10);
-relative excess (÷ all-pairs mean) rises: approach 1 +7 to +35 %, approach 2 +12 to +36 %. Across K the readings mix K
-with r* (0.3–1.0; the word-similarity term flattens memberships, RL-364). Reading: idea coherence singles out no K in
-the band; K 5 is highest on the size-partialled reading in both approaches; approach 1 above approach 2 on every reading
+relative excess (÷ all-pairs mean) rises: approach 1 +7 to +35 %, approach 2 +12 to +36 %. Across K the measurements mix K
+with r* (0.3–1.0; the word-similarity term flattens memberships, RL-364). Interpretation: idea coherence singles out no K in
+the band; K 5 is highest on the size-partialled measurement in both approaches; approach 1 above approach 2 on every measurement
 (for part 5).
 
-### RL-456 — 2026-12-01 — Stage-2 part 5: approach 1 vs approach 2 preview (reading only, not 3a)
+### RL-456 — 2026-12-01 — Stage-2 part 5: approach 1 vs approach 2 preview (measurement only, not 3a)
 Owner: "yes, proceed with part 5". `fit/stage2_approach_preview.py` → `fit/results/stage2/stage2_approach_preview.json`.
 Gate: both approaches pass every check at every K (part 2). Semantic held-out existence gain (semantic-equal within-class
 AP − degree-only reference; reference identical per group in both approaches — shared hold-out cells confirmed),
@@ -5862,7 +5862,7 @@ AP − degree-only reference; reference identical per group in both approaches �
 fixed): K 3 −0.0013 [−0.0024, −0.0003] inconclusive; K 5 −0.0012 equivalent; K 6 −0.0018 inconclusive; K 7 −0.0006
 equivalent; K 8 −0.0029 [−0.0049, −0.0010] inconclusive (δ 0.0030); K 13 −0.0007 equivalent; K 20 −0.0016, K 32
 −0.0007 inconclusive. Approach 1 marginally ahead at every K (2–10 % of a gain of ≈ 0.03; approach 2 higher in 1–5 of 10
-groups), never by δ. Semantic value: approach 1 ahead at K 6, 8, 20, 32 (−0.004 to −0.009). Reading: no superiority
+groups), never by δ. Semantic value: approach 1 ahead at K 6, 8, 20, 32 (−0.004 to −0.009). Interpretation: no superiority
 evident on 3a's primary measure; idea coherence (part 4) higher in approach 1, expected from approach 2's larger social
 pull (L2.5 Part 1). Both approaches go forward to the K choice and 3a. Cross-fits for 3a: none if K₁ ∈ {5–8, 13}
 (approach 2 has every such K); if K₂ ∈ {9–12}, approach 1 needs fits there (50 at an interpolated r*, or 250 with rule C).
@@ -5897,7 +5897,7 @@ the K-4 fits (no second fitting round). `stage2_analysis.py`: `--extra-stage`; `
 of globbing RDS (re-read of approach 1 K 6 reproduces the recorded basis exactly, 2187.3416, 5 fits). Rough cost ≈ 150
 CPU-hours (stage 2's K 6–12 averaged ≈ 0.35 CPU-h per fit; K 4 fits are smaller). Not submitted: owner runs
 `bash fit/slurm/stage2_K4.sh`. Other unapplied checks listed to the owner (mono-domain counts — veto from stage 2 still
-open since RL-300; sufficient members / member-mass; membership readings; text check; neighbouring-K check), not decided.
+open since RL-300; sufficient members / member-mass; membership measurements; text check; neighbouring-K check), not decided.
 
 ### RL-459 — 2026-12-01 — K 4 SUBMITTED by the owner
 `bash fit/slurm/stage2_K4.sh`: fit array 25642946 (500 fits, 63 tasks), post-processing 25642947 (afterany), analysis
@@ -5924,7 +5924,7 @@ explain the text similarity of article pairs beyond co-membership at the smaller
 groups, covered articles). Text (owner: "I agree with i; no exclusion"): (i) the model's own rule applied to abstracts —
 P2 windows ± 1 for pronoun resolution (P6 v2: spaCy en_coreference_web_trf + LingMess agreement), then only sentences
 holding a focal term, directly or by replacement (P7 v2 / D14); no exclusion of sentences sharing 8-word phrases with
-the body (overlap share reported; sensitivity reading without them). Variant with focal terms masked; whole abstracts
+the body (overlap share reported; sensitivity measurement without them). Variant with focal terms masked; whole abstracts
 beside it; share of articles without an abstract focal sentence per community. Scope (owner): only the Psychology-trial
 articles that entered the model. Rough lexical version first; graphbrain version later if informative. OpenAlex key given
 in the dialogue: environment variable only, never written to files or git.
@@ -5944,15 +5944,15 @@ sentences within the 599.
 
 ### RL-463 — 2026-12-02 — Abstract-similarity check: coverage handling DECIDED (option c); Key Points included
 Owner: "I approve option c, include Key Points". Given RL-462 (text (i) — focal sentences of abstracts after the model's own
-rule — exists for 599 of the 2,136 model articles, 28 %; whole abstracts for 1,916, 90 %), both readings are main and read
+rule — exists for 599 of the 2,136 model articles, 28 %; whole abstracts for 1,916, 90 %), both measurements are main and read
 together: a split counts as visible in the text where both agree, or where text (i) covers the split's communities; where it
-does not, whole abstracts are the only text evidence (discipline / style caveat stated). Coverage of each reading reported
+does not, whole abstracts are the only text evidence (discipline / style caveat stated). Coverage of each measurement reported
 per community at each K. The abstract block (divider → Introduction heading) keeps Key Points / Significance statements.
 Design doc entries added for RL-461 (missing there) and RL-463. K-4 chain: fits 25642946 and post-processing 25642947
 finished (500 / 500; `m1_fits/stage2_K4/_aggregate*.json`, 11 cells); analysis 25642948 running since 02:10.
 
 ### RL-464 — 2026-12-02 — K 4 analysed (job 25642948): K 4 is in the band in both approaches, the smallest K there
-`fit/results/stage2/stage2_analysis_K4.{json,log}`; J* = binary journals, reading B1 (every K at its own r*), 50 fits per
+`fit/results/stage2/stage2_analysis_K4.{json,log}`; J* = binary journals, measurement B1 (every K at its own r*), 50 fits per
 K (10 hold-out groups × 5 seeds), existence ± SE over hold-out groups.
 * Rule C at K 4: r* = 0.3 in both approaches (inside the r grid, no edge flag); basis check measured / interpolated 0.988
   (approach 1), 0.998 (approach 2). Existence at K 4 by r (approach 1 / 2): r 0 0.0916 / 0.0933, r 0.3 0.0962 / 0.0976,
@@ -5981,14 +5981,14 @@ captions); P2 (v3.1 matcher, anchoring from content regions + abstract) 599 ok, 
 `textcheck/run_abstract_coref.sh` on incline (6 shards × 3 threads, ≈ 20 min): P6 self-test 10 / 10; 599 articles, all
 merged once, 0 errors; 408 pronoun replacements. P7 keep rule (`textcheck/abstracts.py p7`): 1,857 sentences kept (35 focal
 through a replacement only), the other P2 sentences were ± 1 context. Text features (`textcheck/abstract_similarity.py
-text`, 16 s; R/m1_textcheck/abstracts/textsim/): TF-IDF (stop words out, sublinear tf, df ≥ 2 and ≤ 50 %) per reading
+text`, 16 s; R/m1_textcheck/abstracts/textsim/): TF-IDF (stop words out, sublinear tf, df ≥ 2 and ≤ 50 %) per measurement
 and variant — whole abstracts 1,916 articles, 9,427 terms; focal text 599 articles, 2,612 terms; masked (focal-term
 matches blanked) 9,374 / 2,563 terms. 8-word overlap with the article's own G3 units (the model's input sentences): 298 of
 25,502 whole-abstract sentences (1.2 %), 249 of 1,857 focal sentences (13 %); without them 41 of the 599 focal texts are
 empty. Analysis code (`run`): per approach × hold-out group, J* at each band K's r*, co-membership Σ_k p_ik p_jk averaged
 over the group's 5 seeds, covered articles (≥ 0.5); level Spearman(T, C_K); increment = partial Spearman(T, C_Kl | C_Ks,
 size); reverse; chance reference = a second estimate of the smaller K from a seed split (replicate: seeds 4–5 given 1–3)
-against the finer K from the same split (excess = split increment − replicate); coverage of each reading per community.
+against the finer K from the same split (excess = split increment − replicate); coverage of each measurement per community.
 Test, approach 1, group 1, K 4 vs 5 only (one group, no SE — not a result): runs in 13 s; all 1,916 / 599 articles
 covered; excess −0.007 (whole, plain) / −0.010 (focal, plain). Full run (≈ 800 fits, ≈ 2–3 CPU-h, ≈ 20 min with 10
 workers) awaits the owner's permission.
@@ -6006,17 +6006,17 @@ groups, 50 fits per K. Excess = (finer K's co-membership added to text similarit
   (−4.7), 13 −5.5 (−1.4); focal 5 +0.4 (0.2), 6 +10.8 (4.8), 7 +9.4 (4.2), 8 +4.3 (1.7), 9 +17.7 (8.0), 10 +6.1 (2.6),
   11 +8.0 (2.5), 12 +5.6 (3.1), 13 +11.5 (5.9). K 9 holds in every variant (whole masked 8.1, no-overlap 7.2; focal masked
   15.6, no-overlap 7.7 SE); consecutive 8→9 +16.6 (8.3 SE) whole, +20.9 (8.0) focal; 9→10 −10.3 (−4.2) / −13.7 (−6.6).
-* K 5 vs K 4: no plain reading in either approach shows an excess (|excess| ≤ 0.8 SE).
-* Level Spearman(T, C_K) is highest at K 4 in every reading and approach (e.g. whole plain approach 1 0.090 → 0.054 at
+* K 5 vs K 4: no plain measurement in either approach shows an excess (|excess| ≤ 0.8 SE).
+* Level Spearman(T, C_K) is highest at K 4 in every measurement and approach (e.g. whole plain approach 1 0.090 → 0.054 at
   K 13; focal plain approach 2 0.173 → 0.115). Reverse (K_s added beyond K_l) exceeds the increment in every comparison
   from K 4 (e.g. approach 2 whole 4→9 increment 0.046, reverse 0.062); no seed-split yardstick computed for the reverse.
 * Coverage per community: whole abstracts carry ≥ 0.82 of every community's article mass at every K. Focal text (overall
   0.28): minimum community share 0.23 (K 4) → 0.20 (K 6) → 0.16–0.17 (K 8–9) → 0.12–0.13 (K 13); communities below half the
   overall share per fit: 0 at K 4–5, 0.02 at K 6–7, 0.07–0.18 at K 8, 0.11 at K 9 (approach 2), 0.36–0.76 at K 10–13
   (approach 2), 0.98 at K 13 (approach 1).
-* Confound to state: band K are compared at their own r* (reading B1), so r differs across K (approach 2: K 4–8 r 0.3
+* Confound to state: band K are compared at their own r* (measurement B1), so r differs across K (approach 2: K 4–8 r 0.3
   except K 7 0.45; K 9–12 0.6; K 13 1.0); K 10–12 share K 9's r without its excess.
-No rule for reading the excess (threshold, which readings) was fixed before the run; interpretation and the K choice are
+No rule for reading the excess (threshold, which measurements) was fixed before the run; interpretation and the K choice are
 the owner's.
 
 ### RL-467 — 2026-12-02 — Abstract check: approach 2, K 6 vs K 9 (owner: "yes, run the K 6 vs K 9 comparison")
@@ -6028,11 +6028,11 @@ focal 0.0728 vs 0.0653 (+11 %). Reverse (K 6 beyond K 9): whole 0.0412 vs increm
 Smaller than K 9 over K 4 (whole +9.7, 5.3 SE; focal +17.7, 8.0 SE). Focal text covers K 9's communities (0.11 per fit
 under half the overall share).
 
-### RL-468 — 2026-12-02 — Readings (a)–(e) at the candidate K (owner: "run a, b, c, d and e"); saved fits only
+### RL-468 — 2026-12-02 — Measurements (a)–(e) at the candidate K (owner: "run a, b, c, d and e"); saved fits only
 Cells: J* at each K's r* (B1); approach 1 K 4, 5, 6; approach 2 K 4, 5, 6, 9 (K 5 = bridge to the earlier inspection);
 10 groups × 5 seeds. Code: `fit/stage2_readings.py` (new: (b) reproducibility within groups across seeds and across groups
 (seed 1 vs seed 1 of the other 9 groups), chance by shuffled articles; (c) people vs idea coherence per fit, d1_extra /
-swap_link_measure readings), `--sets` in `fit/stage2_inspection.py`, `--set stage2` in `fit/membership_readings.py`
+swap_link_measure measurements), `--sets` in `fit/stage2_inspection.py`, `--set stage2` in `fit/membership_readings.py`
 (label A_s2), `--stage2` in `fit/sufficient_members.py`. Outputs `fit/results/stage2/{inspection_K4/, stage2_readings.json,
 membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, incline, 10 workers).
 * (a) Inspection (group 1, lowest-loss seed). Both approaches, K 4: BERT / transformer applications (0.34–0.36 of article
@@ -6053,8 +6053,8 @@ membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, i
   rises with K (approach 1 0.118 / 0.153 / 0.164; approach 2 0.069 / 0.100 / 0.114 / 0.137) as all-pairs co-membership
   falls. People ÷ idea (relative): approach 1 author 6.15 ± 0.08 / 5.98 ± 0.10 / 6.75 ± 0.08; approach 2 co-author tie
   21.4 ± 0.5 / 19.1 ± 0.3 / 21.8 ± 0.3 / 25.1 ± 0.6, organisation 3.46 / 3.04 / 3.42 / 3.84, journal 3.41 / 2.62 / 2.42 /
-  2.31. Reading: K 5 is the least people-led; K 9 separates co-author ties most relative to ideas (+17 % over K 4 / K 6).
-* (d) Membership readings: R1 chance-adjusted agreement falls with K in every facet (approach 2 child 0.77 / 0.67 / 0.62 /
+  2.31. Interpretation: K 5 is the least people-led; K 9 separates co-author ties most relative to ideas (+17 % over K 4 / K 6).
+* (d) Membership measurements: R1 chance-adjusted agreement falls with K in every facet (approach 2 child 0.77 / 0.67 / 0.62 /
   0.53, article 0.68 / 0.60 / 0.54 / 0.46; approach 1 child 0.77 / 0.66 / 0.64); entities within the chance range small
   and flat (R1 1–6 %, R2 0.4–4 %); placed share 0.59–0.99 by facet, rising slightly with K.
 * (e) Sufficient members: no community without members (failure check passes everywhere). "Relatively small" (k 2.5,
@@ -6062,7 +6062,7 @@ membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, i
   0.256 (social 0.144, child 0.111; social diffuse 0.067). Member mass: smallest relative social member mass approach 2
   K 9 0.34 (0.056 of communities below 0.5); elsewhere ≥ 0.5.
 
-### RL-469 — 2026-12-03 — Readings (i)–(iii) at the candidate K (owner: "Please run i ii and iii"); saved fits only
+### RL-469 — 2026-12-03 — Measurements (i)–(iii) at the candidate K (owner: "Please run i ii and iii"); saved fits only
 `fit/stage2_k_readings.py` → `fit/results/stage2/stage2_k_readings.{json,log}` (16 s, 10 workers). Cells as RL-468.
 * (i) Split vs rearrangement (articles; mean ± SE over groups, all 25 seed pairs per group). Nesting = mass-weighted share
   of a finer community's article membership in its largest coarser community; replicate = another seed of the coarser K
@@ -6072,7 +6072,7 @@ membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, i
   4→9 −0.145, mixed 0.65 / 0.53; 6→9 −0.060, mixed 0.68 (replicate 6→6 0.46). Chance (shuffled articles) 0.24–0.37.
   Across groups (seed 1 per group, chance-adjusted cross-group reproducibility): mixed communities 0.43–0.48 at K 5 / 6,
   0.34–0.35 at K 9; single-parent 0.57–0.65. Child hyperedges: same direction, smaller excess (−0.02 to −0.10), high
-  replicate mixed shares (0.28–0.80; diffuse child memberships). Reading: K 5 and K 6 partly rearrange K 4 (about a third
+  replicate mixed shares (0.28–0.80; diffuse child memberships). Interpretation: K 5 and K 6 partly rearrange K 4 (about a third
   of K-5 and half of K-6 communities draw on several K-4 communities), consistently across groups (mixed communities
   reproduce well above chance, below single-parent ones); K 5's own seeds disagree more than K 4's (replicate mixed 0.29–
   0.32 vs 0.05–0.09).
@@ -6085,37 +6085,37 @@ membership_readings_stage2.json, sufficient_members_stage2.json}` (≈ 15 min, i
   below 0.25. Smallest semantic presence 0.91 (K 4) → 0.79 (K 5) → 0.67–0.69 (K 6); smallest social approach 1 0.84 /
   0.83 / 0.80, approach 2 0.65 / 0.64 / 0.71; approach 2 K 9 smallest social 0.42, 0.13 of communities below 0.5 social.
 
-### RL-470 — 2026-12-03 — Reading (i) corrected by a noise-matched check: the "rearrangement" is mostly the finer K's own seed noise
+### RL-470 — 2026-12-03 — Measurement (i) corrected by a noise-matched check: the "rearrangement" is mostly the finer K's own seed noise
 While writing the explanation of (i) (owner: "Please elaborate more on point i. A propper expl;anation is needed"): the
 replicate yardstick of RL-469 measures K 4's seed noise only, while finer fits are noisier themselves (approach 2: two
 K-6 fits nest 0.60 into each other). Check (`fit/stage2_merged_check.py` → `fit/results/stage2/stage2_merged_check.{json,log}`,
 3 s): a finer fit a mapped onto a K-4 fit c and onto another finer fit b merged into c's communities (same number of
 targets), chance-adjusted per target (merging makes target sizes more unequal: chance 0.41–0.50 vs 0.35–0.37). Merged
 minus K 4, chance-adjusted, mean ± SE over groups: approach 1 K 5 +0.000 ± 0.010, K 6 +0.037 ± 0.008; approach 2 K 5
-−0.011 ± 0.007, K 6 +0.003 ± 0.010. Raw (unadjusted) differences were +0.028 to +0.080. **Correction of RL-469's reading
+−0.011 ± 0.007, K 6 +0.003 ± 0.010. Raw (unadjusted) differences were +0.028 to +0.080. **Correction of RL-469's measurement
 and of the message to the owner of 2026-12-03 ("rearrangement is real and consistent"):** for K 5 (both approaches) and
 approach 2 K 6, a finer fit agrees with another finer fit's cut no better than with K 4, so their lower nesting into
 K 4 is mostly their own seed-to-seed variability, not a consistent alternative cut; approach 1 K 6 has a modest
 systematic part (4.6 SE). RL-469's measured numbers stand. GLOSSARY E8 extended (noise-matched yardstick).
 
-### RL-471 — 2026-12-03 — Reading (iii) re-read with the aligned numbering: identical
+### RL-471 — 2026-12-03 — Measurement (iii) re-read with the aligned numbering: identical
 While writing the explanation of (iii) (owner: "Could you please also elaborate on iii?"): presence by domain pairs
 community k across facets, so it needs the aligned numbering (GLOSSARY E2); RL-469 read the fitted numbering
-(measures.json). `fit/stage2_k_readings.py` now reads aligned.json's domain_presence as the main reading, fitted beside it;
+(measures.json). `fit/stage2_k_readings.py` now reads aligned.json's domain_presence as the main measurement, fitted beside it;
 rerun (16 s): every value identical to RL-469 — these fits start the social core diagonal (social_link_start
 "diagonal"), alignment moved no community (moved share 0 in every facet; match strength aligned ≈ 1.00). Domains:
 semantic = child×article, parent×child (child×child excluded, RL-377); social = approach 1 author×article,
 author×affiliation, article×journal; approach 2 article×affiliation, article×article (co-author ties), article×journal.
 
 ### RL-472 — 2026-12-03 — Correction: affiliation held-out gain is not small relative to its reference
-Message to the owner of 2026-12-03 on reading (ii) said affiliation ties are "barely predictable beyond degree at any
+Message to the owner of 2026-12-03 on measurement (ii) said affiliation ties are "barely predictable beyond degree at any
 K"; that read absolute AP only. Against the degree-only reference (within-class AP, tie weights; all fits of J* at r*,
 stage-2 cells): approach 1 author×affiliation AP 0.0034 vs 0.0016 (+109 %) at K 4, 0.0038 (+136 %) at K 6; approach 2
 article×affiliation 0.0129 vs 0.0104 (+24 %) at K 4, 0.0144 (+38 %) at K 6; semantic for comparison child×article +24 to
 +26 %, parent×child +38 to +48 %. Absolute AP is low because affiliation ties are rare among the cells (chance AP 0.0013 /
 0.0059). Corrected in the next message to the owner (which also wrongly said the correction was already recorded).
 
-### RL-473 — 2026-12-03 — Does approach 2's people grouping cost idea representation? Paired approach differences (reading only)
+### RL-473 — 2026-12-03 — Does approach 2's people grouping cost idea representation? Paired approach differences (measurement only)
 Owner's question. From saved results (stage2_readings, stage2_k_readings, abstract_similarity), approach 2 − approach 1
 paired by hold-out group (shared hidden cells), mean ± SE over 10 groups, K 4 / 5 / 6:
 * idea coherence (relative co-membership excess of article pairs sharing ≥ 1 child hyperedge): −0.049 ± 0.002 (−41 %),
@@ -6124,7 +6124,7 @@ paired by hold-out group (shared hidden cells), mean ± SE over 10 groups, K 4 /
   −0.0012 ± 0.0007 (−4 %), −0.0018 ± 0.0009 (−6 %); value gain −2 % / −1 % / −4 % (−0.0039 ± 0.0008 at K 6).
 * abstract agreement level (Spearman of text similarity with co-membership): whole plain +0.0094 ± 0.0013 (+10 %), +0.0081
   (+10 %), +0.0072 (+9 %); focal plain +6 % / +4 % / +11 %; masked variants +8 to +18 %.
-Reading: approach 2 groups articles that share hyperedges markedly less, predicts hidden semantic ties slightly less
+Interpretation: approach 2 groups articles that share hyperedges markedly less, predicts hidden semantic ties slightly less
 (within D1-M1's δ = 10 %), and its groupings agree more with abstract text similarity — which may itself carry shared
 authorship (co-authors' abstracts resemble each other); not separated here.
 Also: "two K-5 fits disagree on 29–32 % of communities" (RL-469 replicate mixed share) reformulated for the owner — mean
@@ -6144,10 +6144,10 @@ group, K 4 / 5 / 6, plain variant:
 * co-authored pairs only (few pairs; descriptive): whole approach 2 slightly higher (0.32 vs 0.30 at K 4); focal approach 2
   lower (0.19 vs 0.25 at K 4, 0.10 vs 0.27 at K 6) — among co-authored articles approach 2's co-membership follows the
   focal text less.
-Reading: approach 2's higher abstract agreement is not a co-authorship effect (too few co-authored pairs; the indicator
+Interpretation: approach 2's higher abstract agreement is not a co-authorship effect (too few co-authored pairs; the indicator
 adds nothing). In the focal text it is mostly a text-length effect — after length control the approaches differ by ≤ 2 SE;
 in whole abstracts about a third goes with length and +0.005–0.007 (3–5 SE, ≈ 6 % of the level) remains for approach 2.
-The K-choice readings of RL-466 / 467 already control length, so they are unaffected. Shared journals or organisations
+The K-choice interpretations of RL-466 / 467 already control length, so they are unaffected. Shared journals or organisations
 (other routes for a people / venue effect) not tested.
 
 ### RL-475 — 2026-12-03 — Abstract agreement: shared journal and shared organisation (owner: "yes, run the journal and organisation check")
@@ -6159,7 +6159,7 @@ Approach 2 − approach 1, plain, K 4 / 5 / 6, paired by group:
   +0.0065 / +0.0053 / +0.0050; + all three links +0.0063 ± 0.0013 / +0.0051 ± 0.0018 / +0.0048 ± 0.0019 (4.8 / 2.8 /
   2.5 SE). Without the linked pairs (no length control): +0.0090 / +0.0074 / +0.0067. Masked the same.
 * focal, length + all three: +0.0029 ± 0.0015 / −0.0016 ± 0.0021 / +0.0024 ± 0.0019 (≤ 1.9 SE).
-Reading: direct shared people, journals or organisations do not explain approach 2's whole-abstract advantage; after
+Interpretation: direct shared people, journals or organisations do not explain approach 2's whole-abstract advantage; after
 length and all three links it is +0.005–0.006 (≈ 6–7 % of the level; 2.5–4.8 SE). Indirect social proximity (e.g.
 co-authors of co-authors, institutional networks) not tested.
 
@@ -6183,16 +6183,16 @@ pairs (34.6 % of articles have one); journal pairs identical; organisation pairs
   K 6 +0.41 ± 0.67 → −1.11 ± 0.60 (1.8 SE), K 9 +3.70 ± 0.79 → +1.71 ± 0.75 (+9 %, 2.3 SE). Journal ÷ idea falls with K
   in both approaches under both nulls; organisation ÷ idea (degree) falls slightly in approach 1 (−0.19 / −0.20), within
   2 SE of 0 in approach 2 except K 5 (−0.15 ± 0.07).
-Reading: approach 2's lower idea coherence holds after degree correction, smaller (28–29 % at every K, 26–36 SE; was
-30–41 %). The K readings change: approach 1 K 6 is no longer more people-led than K 4 (it is less, like K 5); approach 2
+Interpretation: approach 2's lower idea coherence holds after degree correction, smaller (28–29 % at every K, 26–36 SE; was
+30–41 %). The K measurements change: approach 1 K 6 is no longer more people-led than K 4 (it is less, like K 5); approach 2
 K 9's extra people-lean halves (+17 % → +9 %, 2.3 SE); "K 5 the least people-led K" holds only in approach 2 — in
 approach 1 K 5 and K 6 are about equal.
 
 ### RL-477 — 2026-12-03 — Summed-size sensitivity check of the weighted article memberships (owner: "yes, run the summed-size sensitivity check")
-New `fullscale_pipeline/m1/fit/stage2_summed_size.py`. Main reading (ticket 100): column weight by squared size,
+New `fullscale_pipeline/m1/fit/stage2_summed_size.py`. Main measurement (ticket 100): column weight by squared size,
 w_k = sqrt(Σ_r ‖S_{r,k}‖²), S_{r,k} = Ũ_art[:,k] (Z̃_r[k,:] Ũ_gᵀ). Variant: summed size v_k = Σ_r Σ_l Z̃_r[k,l] b_l
 (b_l = column sum of the other facet's normalised factor matrix, observed rows when it is the row facet; article×article
-both sides; floor and 1e-3 cut-off as the main reading); p_ik ∝ Ũ_art[i,k] v_k is exactly the share of article i's
+both sides; floor and 1e-3 cut-off as the main measurement); p_ik ∝ Ũ_art[i,k] v_k is exactly the share of article i's
 reconstructed tie weight (summed over the relations involving articles) passing through community k. Check: v_k ×
 Ũ_art[i,k] equals the explicit row / column sums of each community's part of the reconstruction to 7e-13 (approach 1
 and 2, K 4, group 0, seed 1). Same cells and pair sets as RL-476 (2.5 min, 10 workers). Mean ± SE over 10 groups.
@@ -6208,11 +6208,11 @@ and 2, K 4, group 0, seed 1). Same cells and pair sets as RL-476 (2.5 min, 10 wo
   +2.04 ± 0.77.
 * Uniform null is more sensitive at approach 2 K 6 / K 9: co-author ÷ idea K 9 − K 4 +3.70 ± 0.79 → +1.02 ± 0.67;
   idea relative excess at K 9 +0.015 ± 0.001 (11 % of 0.137) with summed size.
-Reading: the conclusions of RL-468 / 476 do not depend on the form of the column weight under the degree null; the
+Interpretation: the conclusions of RL-468 / 476 do not depend on the form of the column weight under the degree null; the
 uniform-null people-lean of approach 2 K 9 does (it falls to 1.5 SE with summed size). Memberships at K 4–6 differ by
 about 2–3 % of an article's membership on average.
 
-### RL-478 — 2026-12-03 — Summed-size re-run of the membership-based readings, with a seed-noise yardstick (owner: "yes, re-run them with summed size and the seed-noise yardstick")
+### RL-478 — 2026-12-03 — Summed-size re-run of the membership-based measurements, with a seed-noise yardstick (owner: "yes, re-run them with summed size and the seed-noise yardstick")
 `fit/measures.weighted_memberships` gains a switch (environment `M1_WEIGHT_FORM=summed`; default squared, unchanged;
 summed size without the observed-row mask — differs from RL-477's masked form by ≤ 0.003 in any membership, 0 for
 articles and child hyperedges). New: `fit/stage2_seed_yardstick.py`, `fit/stage2_vetoes_weightform.py`,
@@ -6226,7 +6226,7 @@ adjusted to 1e-14, identical fails); the restricted squared abstract runs reprod
   co-membership correlation over all pairs 0.56 / 0.48 / 0.43 and 0.59 / 0.50 / 0.42 / 0.36. Squared vs summed of one
   fit (RL-477): 0.023–0.034 (K 9 0.056), 4–6 % (8 %), ≥ 0.987 (0.974) — about one tenth of the seed difference.
 * Vetoes: gate, ghost and tie-alignment fails 0 of 50 fits in every cell under both forms (group-level and per-fit
-  readings). Track A chance-adjusted stability summed − squared +0.000 to +0.004 (levels 0.47–0.69); Track B −0.004 to
+  measurements). Track A chance-adjusted stability summed − squared +0.000 to +0.004 (levels 0.47–0.69); Track B −0.004 to
   +0.015; tie alignment (adjusted) +0.005 to +0.014 (levels 0.32–0.39).
 * Reproducibility of communities (article memberships): within-group excess over chance +0.003 to +0.006 (levels
   0.40–0.48), across groups +0.003 to +0.007; near-chance communities unchanged except approach 2 K 9 within group
@@ -6242,11 +6242,11 @@ adjusted to 1e-14, identical fails); the restricted squared abstract runs reprod
 * Abstract agreement, approach 2 − approach 1: +0.001 to +0.003 larger with summed size; whole abstracts after length
   and all three links +0.006–0.008; focal text after length K 4 +0.003 ± 0.002 → +0.005 ± 0.002 (2.9 SE), K 5 ≈ 0, K 6
   +0.004 ± 0.002.
-Reading: the form of the column weight changes no veto, no reproducibility or nesting conclusion and no approach
+Interpretation: the form of the column weight changes no veto, no reproducibility or nesting conclusion and no approach
 comparison. It shifts the abstract check systematically towards finer K (by about one between-group SE): approach 2
-K 6 and K 9 become clearer, and approach 1 K 6 reaches 3 SE in the focal plain reading. Seed-to-seed differences in
+K 6 and K 9 become clearer, and approach 1 K 6 reaches 3 SE in the focal plain measurement. Seed-to-seed differences in
 article memberships are about ten times larger than the weight-form difference: 23–45 % of articles change their
-largest community between two seeds of the same cell (new reading; community-level reproducibility stays well above
+largest community between two seeds of the same cell (new measurement; community-level reproducibility stays well above
 chance).
 *Addendum RL-478 (2026-12-03): the K protocol reads its vetoes under the aligned numbering (`_aggregate_aligned.json`);
 the veto re-run above used the fitted numbering. Re-run with M1_ALIGNED=1, both forms (`weightform/vetoes_aligned_*.json`,
@@ -6256,7 +6256,7 @@ weight on matching numbers ≥ 0.999 in every relation, median ≥ 0.99998), so 
 
 ### RL-479 — 2026-12-04 — Planted off-diagonal test recorded (to run during stage 3); GLOSSARY E9 corrected (no fits)
 Owner: "please make a record to plan and run planted world test for the offdiagonal values while stage 3 will be
-fitting" → design doc entry 2026-12-04 (question, hypothesis, proposed world, arms, readings and reading rule; details not
+fitting" → design doc entry 2026-12-04 (question, hypothesis, proposed world, arms, measurements and interpretation rule; details not
 decided; nothing built). Basis: `fit/worlds.planted_truth` (code-check world, RL-208–210) extended with planted
 off-diagonal cells ρ·√(Z_kk Z_ll); proposed 160 fits on small worlds (ρ 0 / 0.1 / 0.3 / 0.6 × social or semantic link ×
 trial or 4× density × production or truth start × 5 world seeds), after K₁ / K₂ are chosen.
@@ -6285,18 +6285,18 @@ p1 − p2; mean over seeds per group, mean ± SE over groups (SE ≤ 0.012 throu
 * Main community changed between two seeds (articles, matched communities): all 24 / 31 / 35 % (approach 1 K 4/5/6),
   23 / 30 / 36 / 45 % (approach 2 K 4/5/6/9). By the article's margin in the first seed: < 0.1 → 52–66 %; ≥ 0.5 →
   19–41 %. Articles with margin ≥ 0.5 are 76–85 % of articles and give 68–76 % of all changes.
-Reading: near ties raise an article's chance of changing main community between seeds (about 2.5 × at K 4), but most
+Interpretation: near ties raise an article's chance of changing main community between seeds (about 2.5 × at K 4), but most
 changes are of articles that are sharp within each seed — the communities' boundaries differ between seeds (consistent
 with RL-470). Within one fit, the within / crossing class of 13–61 % of tie weight (by relation) is decided by an
 argmax on a near tie (margin < 0.2).
 
-### RL-481 — 2026-12-04 — Closure readings at the stage-2 candidate K, soft (main) and hard (beside) — option (b1)
+### RL-481 — 2026-12-04 — Closure measurements at the stage-2 candidate K, soft (main) and hard (beside) — option (b1)
 Owner: "run b1 with the soft version as main and hard beside". `fit/stage2_closure.py` → `fit/results/stage2/
 stage2_closure.{json,log}` (stage-2 cells approach 1 K 4/5/6, approach 2 K 4/5/6/9; 10 groups × 5 seeds, 350 fits; aligned
 numbering; weighted memberships, squared size; 6.5 min, incline, 10 workers). Definitions GLOSSARY E10: soft ratio =
 reconstructed ÷ observed between share with every tie (cell) weighted by 1 − co-membership; hard ratio = the same with
 main communities (= `fit/closure_check.py`), also split by margin band (both ends margin ≥ 0.2 vs an end < 0.2); standing
-readings: off-diagonal share, co-membership on crossing / within ties. Validation: hard ratio identical to
+interpretations: off-diagonal share, co-membership on crossing / within ties. Validation: hard ratio identical to
 `closure_check.one` (6 digits, 10 relation-fits); soft reconstructed share identical to a dense brute-force computation
 (8 digits, 4 relation-fits). Mean ± SE over groups; seed SD = mean within-group SD. Provisional figure (not committed):
 `fit/results/stage0/provisional_plots/stage2_closure_ratio.png`.
@@ -6312,9 +6312,9 @@ readings: off-diagonal share, co-membership on crossing / within ties. Validatio
   0.89 → 0.81 (approach 2); article×journal 0.83–0.91; article×article 0.92 → 0.81; parent×child 1.13–1.27; social
   affiliation 1.10–1.18. Ties with an end near a tie: 0.95–1.09 (child×article 1.01).
 * Approach 2 − approach 1 (shared relations, soft): ≤ 0.012 in size.
-Reading: under the soft reading the model rebuilds as much tie weight between communities as the data have, within
+Interpretation: under the soft measurement the model rebuilds as much tie weight between communities as the data have, within
 ±10 % in every relation at every candidate K (largest: author×affiliation +9 %, less closed than the data; known
-single-affiliation effect, RL-322); no relation is over-closed by more than 2.2 %. The hard reading is further from 1 in
+single-affiliation effect, RL-322); no relation is over-closed by more than 2.2 %. The hard measurement is further from 1 in
 both directions and more variable. The split by margin shows where crossing weight is rebuilt: ties between two sharply
 placed entities in different main communities are under-rebuilt (78–91 % in child×article, article×journal,
 article×article, falling with K), ties at near-tie entities at ≈ 1 — the mixed-membership mechanism of RL-275/277 (the
@@ -6326,7 +6326,7 @@ Owner: "you can record selecting K=4 as the main value to proceed and 6 as the r
 (both approaches; basis RL-464, 466, 469, 470, 478, 481; K 5 not the reserve because it adds nothing detectable beyond K 4,
 while K 6 does in both approaches). Stage 3 comparisons and the planted off-diagonal test (K_true) at K 4. Owner's question
 on a penalty for under-rebuilt crossing ties between sharply placed entities recorded as raised, not decided, with the
-assistant's assessment and proposed cheap readings (held-out existence by tie class; residual between-community weight).
+assistant's assessment and proposed cheap measurements (held-out existence by tie class; residual between-community weight).
 
 ### RL-483 — 2026-12-04 — Crossing ties between sharply placed entities: (a) held-out existence by tie class, (b) residual weight per community pair (owner: "Please run a and b"); saved fits only
 `fit/stage2_crossing_ties.py` → `fit/results/stage2/crossing_ties.{json,log}` (4 min, 10 workers); approach 1 / 2 × K 4 / 6,
@@ -6352,8 +6352,8 @@ degree-only rule) identical to `measures.heldout_two_part`; between-community sh
   affiliation, author×article 0.40 (K 4) / 0.24 (K 6), article×article 0.14 / 0.30. Hard: below-0.8 share ≤ 0.07 except
   author×article 0.33–0.52, article×article 0.33–0.55. Matched across fits (Hungarian on article membership columns) the
   mean pair matrices agree (matched cosine 0.76 at K 4, 0.66 at K 6 — the averaged matrices are blurred by imperfect matching;
-  the label-free readings do not depend on it).
-Reading: the model ranks hidden crossing ties between sharply placed entities lower than the degree-only rule does
+  the label-free measurements do not depend on it).
+Interpretation: the model ranks hidden crossing ties between sharply placed entities lower than the degree-only rule does
 (a real, class-specific cost: AUC −0.03 to −0.07 semantic, −0.16 to −0.21 affiliation) and within-community ties higher by
 more; net held-out ranking is unchanged (semantic) or mixed (affiliation). Across community pairs nothing is lost in the
 semantic relations, article×journal and the affiliation relations (every pair rebuilt within about ±10–15 %): the deficit
@@ -6361,7 +6361,7 @@ is a relocation of crossing weight from sharply placed pairs to entities with mi
 pairs, not missing links between communities. Exceptions: author×article and article×article, where some community pairs
 are under-rebuilt (< 0.8) and others over-rebuilt (up to 1.4–2.7).
 
-### RL-484 — 2026-12-04 — Reading (a) of RL-483 re-run with the decided existence measure (AP within tie-count classes) and the degree-only reference (tie weights)
+### RL-484 — 2026-12-04 — Measurement (a) of RL-483 re-run with the decided existence measure (AP within tie-count classes) and the degree-only reference (tie weights)
 Owner: "why did you use AUC instead of average percision as a measure?" RL-483 (a) used AUC against all hidden empty
 cells and the degree-only rule (tie counts); the decided existence measure is AP within tie-count classes (2026-11-13) and
 every held-out gain in the project is taken over the degree-only reference (tie weights, ranking s_i·s_j). Re-run:
@@ -6381,14 +6381,14 @@ approach 1 (approach 2 within 0.004):
 * Crossing ties against crossing empty cells only (ranking among cells whose ends the model places sharply in different
   communities): child×article gain +0.033 ± 0.003 (model 0.132, chance 0.057); parent×child −0.002 ± 0.009; affiliation
   +0.0015 to +0.0034.
-Reading: unchanged in direction from RL-483 — hidden ties between sharply placed entities in different communities get
+Interpretation: unchanged in direction from RL-483 — hidden ties between sharply placed entities in different communities get
 lower scores from the model than from the degree-only reference, ties within communities much higher, overall above the
 reference; among crossing cells the model still separates tied from empty ones in child×article. AUC and AP disagree on
 the K 6 vs K 4 direction of the crossing deficit (AUC larger at K 6, AP smaller); no K trend is read from this.
 
 ### RL-485 — 2026-12-04 — Planted off-diagonal test at K 4: built, two test fits (owner: "please start building the planted off-diagonal test at K4"); not submitted
 Code: `fit/planted_offdiag.py` (worlds, job list), `fit/run_fit.py` (job key `world`: a planted world replaces the data;
-`world.start == "truth"` starts from the planted values), `fit/planted_offdiag_analysis.py` (readings), `fit/slurm/
+`world.start == "truth"` starts from the planted values), `fit/planted_offdiag_analysis.py` (measurements), `fit/slurm/
 planted_offdiag.sh` + `planted_offdiag_analysis.sh`, job list `fit/slurm/jobs_planted_offdiag.jsonl` (280).
 Changes from the design-doc proposal (2026-12-04), for the owner's decision: (1) worlds at the trial's full size (real
 K-4 fits take 7–10 min), so ties per entity, density, missing rows and hold-out draws are the trial's; (2) a second truth
@@ -6402,7 +6402,7 @@ largest cell over 4,000 draws; symmetric version 1.2 %); world tie counts match 
 175,086; article×article 2,162 vs 2,214); world build 9–31 s.
 Test fits (stage `planted_offdiag_test`, fitted truth, world seed 1, ρ 0.3 on child×article — planted share 0.230 of its
 expected tie weight — density × 1; incline, one thread): production start converged in 1,620 epochs, 392 s; truth start
-1,240 epochs, 306 s (≈ 30 CPU-hours for 280 fits). Plumbing reading only (one world, not evidence): child×article
+1,240 epochs, 306 s (≈ 30 CPU-hours for 280 fits). Plumbing measurement only (one world, not evidence): child×article
 off-diagonal share of rebuilt weight 0.086 (production start; 0.046 on the planted pairs, 0.040 elsewhere) and 0.082
 (truth start, all on the planted pairs); off-diagonal share 0.000 in the four relations without a link; matched cosines
 to the planted communities 0.13–0.77 (production) and 0.75–0.82 (truth start).
@@ -6436,12 +6436,12 @@ Owner: "please add the bridging arm as well". `fit/planted_offdiag.py` `jobs(bri
 world spec carries "lambda_child": 0 (new job IDs; `make_world` ignores the key). Job list regenerated: 720 lines, the
 first 640 byte-identical to the previous list (so job IDs of the other arms are unchanged). Checks: a bridge world
 (parent×child, ρ 0.1, seed 1) has the same tie counts per relation as its fitted-truth counterpart; `build_terms` gives no
-term for the bridge and the λ_child term for the fitted arm. Readings label the arm "fitted_lambda0"
-(`planted_offdiag_analysis.summarise`). Also: readings job now creates its output folder before `tee` (would have failed
+term for the bridge and the λ_child term for the fitted arm. Measurements label the arm "fitted_lambda0"
+(`planted_offdiag_analysis.summarise`). Also: measurements job now creates its output folder before `tee` (would have failed
 after the fits). Submission (owner): `bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/planted_offdiag.sh`,
 720 fits in 90 tasks, ≈ 73 CPU-hours.
 
-Bridge-only submission script `fit/slurm/planted_offdiag_bridge.sh [MAIN_ARRAY_JOB_ID]` (array tasks 80–89 = lines 641–720; readings re-run after the bridge and, if given, the main array).
+Bridge-only submission script `fit/slurm/planted_offdiag_bridge.sh [MAIN_ARRAY_JOB_ID]` (array tasks 80–89 = lines 641–720; measurements re-run after the bridge and, if given, the main array).
 
 ### RL-489 — 2026-12-04 — D1 re-check at K 4: jobs built (not submitted)
 Owner: "yes, build the D1 re-check jobs at K 4". Stage-2 and K-4 job lists hold only J2 (checked, 2,900 lines), so J1 and
@@ -6518,14 +6518,14 @@ confirm (4)).
 Owner: "I approve your reccomended approach for journals" → spec §2 M2 and §7 updated (journal facet excluded from the
 matching, as C6; with-journal Track A reported). Status at 22:31 (read from RDS; squeue/sacct not available on this
 node): planted off-diagonal test 400 of 720 fits finished (320 fitted truth, 80 synthetic truth; bridge arm not yet),
-no error files, 52 of 90 array tasks started; readings not yet written. stage2_recheck, stage3, stage3_K6: no fit folder
+no error files, 52 of 90 array tasks started; measurements not yet written. stage2_recheck, stage3, stage3_K6: no fit folder
 yet (not started).
 
 ### RL-497 — 2026-12-04 — Stage 4 multi-seed design approved (owner); matching consistency and modes among the stage-2 fits (saved fits only)
 Owner: "I approve having the multi-seeds design for stage 4. However, I think that we should be able to justify the n
 of seeds we use." Number of seeds open (proposal to the owner). Owner also: "I agree that measuring and comparing
-membership distribution is better than measuring and comparing ranks"; the two-way reading and the 20-seed planted
-add-on to be discussed later. **Cheap reading** for the owner's questions on matching and modes (saved fits only):
+membership distribution is better than measuring and comparing ranks"; the two-way measurement and the 20-seed planted
+add-on to be discussed later. **Cheap measurement** for the owner's questions on matching and modes (saved fits only):
 `fit/seed_modes_check.py` → `fit/results/stage2/seed_modes_check.{json,log}` (≈ 12 s per cell, 10 workers). Stage-2
 cells, 50 fits each (10 hold-out groups × 5 seeds pooled); matching as C6 (Hungarian, cosine of weighted-membership
 columns stacked over all facets, fitted numbering); articles with ≥ 1 visible tie in both fits. Purity of a matched
@@ -6564,7 +6564,7 @@ entity the largest SD over communities), median at K 4: approach 1 article 0.155
 0.223, organisation 0.360, parent 0.036; approach 2 article 0.127, child 0.053, journal 0.221, organisation 0.220,
 parent 0.039; 90th percentile 0.45–0.55 everywhere; share of seeds with the same main community as seed 1: 0.74–0.87.
 Seeds needed for SE ≤ 0.05 at the median entity: K 4 ≤ 52 (approach 1 organisations), K 6 ≤ 75. Justification of S 50
-per approach at K 4: design doc 2026-12-05. Two-component reading summarised for an independent check:
+per approach at K 4: design doc 2026-12-05. Two-component measurement summarised for an independent check:
 `plans/ticket107_layer2/two_component_reading_triangulation.md` (proposal, not adopted).
 
 ### RL-499 — 2026-12-05 — Stage 4: 75–100 seeds per approach at K 4 decided (owner); staged plan updated (no fits)
@@ -6577,12 +6577,12 @@ test 632 of 720 fits finished (one error file holds only a ConstantInputWarning 
 and D1 re-check fits not started yet. Owner reports the triangulation summary is in `plans/ticket107_layer2/` (no
 reply from the other model saved yet).
 
-### RL-500 — 2026-12-05 — Triangulation of the two-component reading received (owner's file); assessment (no decision)
+### RL-500 — 2026-12-05 — Triangulation of the two-component measurement received (owner's file); assessment (no decision)
 Owner added `plans/ticket107_layer2/Triangulation on the two-component model of entropy(instability)` (another model's
 review of `two_component_reading_triangulation.md`; merged from GitHub, commit 22991d1). Its verdict: identity correct;
-retain the reading with revisions. Assessment given to the owner (proposed revisions, NOT decided; the reading itself is
+retain the measurement with revisions. Assessment given to the owner (proposed revisions, NOT decided; the measurement itself is
 not yet official): (1) agree — call the terms "within-fit mixedness" and "restart disagreement", never aleatoric /
-epistemic; (2) agree in principle on facet numbering freedom (GLOSSARY E2): for per-entity readings, match each facet on
+epistemic; (2) agree in principle on facet numbering freedom (GLOSSARY E2): for per-entity measurements, match each facet on
 its own (needs no cross-facet assumption); for statements linking communities across facets, align within each fit
 first (fit/align.py, RL-260); the joint-vs-own check (RL-498: 100 % at K 4, 95–100 % at K 5–9) is kept as a standing
 check; (3) agree — "contested" is a descriptive label, not evidence of lying between communities; planted world to
@@ -6595,30 +6595,30 @@ relation-specific tie counts; (8) agree — mode detection to be pre-specified f
 Belford, Mac Namee & Greene (2018), Expert Systems with Applications 91:159–169 (NMF topic-model instability across
 initialisations).
 
-### RL-501 — 2026-12-05 — Stage 4: 100 seeds per approach at K 4 decided (owner); terms of the two-component reading; GLOSSARY E12 (no fits)
+### RL-501 — 2026-12-05 — Stage 4: 100 seeds per approach at K 4 decided (owner); terms of the two-component measurement; GLOSSARY E12 (no fits)
 Owner: "I approve 100 seeds" → stage 4 = 2 approaches × 100 seeds at K 4 (staged plan `test_architecture.{py,txt}`; K-6
 reserve 200 conditional). Owner on terms: "restart disagreement is nice, instead of within-fit mixdness I'd use within-fit
-membership mixdness" → the two parts are "within-fit membership mixedness" and "restart disagreement" (the reading is
+membership mixdness" → the two parts are "within-fit membership mixedness" and "restart disagreement" (the measurement is
 still a proposal). Owner asked the difference between Jensen–Shannon distance and divergence → GLOSSARY E12
 (distance = square root of divergence; metric (Endres & Schindelin 2003, IEEE Trans. Inf. Theory 49:1858); units bits
 vs nats; worked examples; which to use where).
 
-### RL-502 — 2026-12-05 — Two-component reading documented (method note, revision 2; no fits)
+### RL-502 — 2026-12-05 — Two-component measurement documented (method note, revision 2; no fits)
 Owner: "Could you please document the 2-component reading of the instability on git?" →
 `plans/ticket107_layer2/two_component_reading.md`: decided vs open elements; weighted (and unweighted, sensitivity)
-memberships; per-facet matching for entity readings, within-fit alignment for cross-facet statements, joint-vs-own as a
+memberships; per-facet matching for entity measurements, within-fit alignment for cross-facet statements, joint-vs-own as a
 standing check; the split H(mean) = within-fit membership mixedness + restart disagreement (divergence in bits); worked
-examples; defensible readings and readings to avoid; descriptive labels with three explanations for "contested";
-per-entity readings; community-level checks first (directional overlap, forced matches, cycle consistency, modes; mode
+examples; defensible measurements and measurements to avoid; descriptive labels with three explanations for "contested";
+per-entity measurements; community-level checks first (directional overlap, forced matches, cycle consistency, modes; mode
 procedure to be fixed before stage-4 fits are read; Calatayud et al. 2019 stopping score); degree-stratified permutation
 reference; estimation targets and stabilisation curve; planted validation with five entity types (to be discussed);
 stage-2 evidence; literature vs adaptation; open items. Revision 1 (`two_component_reading_triangulation.md`) marked
 superseded, kept as reviewed. Status: proposal, not adopted.
 
-### RL-503 — 2026-12-05 — Planted off-diagonal test at K 4: results (720 fits, readings only)
+### RL-503 — 2026-12-05 — Planted off-diagonal test at K 4: results (720 fits, measurements only)
 Owner: "please report on the planted off-diagonal test". Fits: 720 / 720 converged (main arms 640, bridging arm 80;
 job arrays 25875088, 25875637); readings `fit/results/planted_offdiag/readings.json` (jobs 25875089 and 25875638, each
-over all 720 fits; 144 cells). Derived tables computed from the readings (scratch scripts, not committed). Recovery
+over all 720 fits; 144 cells). Derived tables computed from the measurements (scratch scripts, not committed). Recovery
 ratio = fitted off-diagonal share of the carrier relation's reconstructed tie weight ÷ planted share (planted ≈ 0.09 /
 0.23 / 0.37 at ρ 0.1 / 0.3 / 0.6); mean ± SE over 5 world seeds.
 * **Leaf relations: never recovered.** parent×child, article×affiliation, article×journal: recovery 0.000 at every ρ, truth
@@ -6651,14 +6651,14 @@ ratio = fitted off-diagonal share of the carrier relation's reconstructed tie we
 * **Comparison with the real K-4 fits** (RL-481, approach 2, soft closure ratio, mean ± SE over groups): article×article
   1.060 ± 0.007 (seed SD 0.034) vs 1.048 in the no-link fitted-truth world and 0.77–0.86 with an unrecovered link;
   child×article 0.995 ± 0.000 vs 0.986 no-link and 0.952–0.954 with an unrecovered link. Leaf relations: no diagnostic.
-Reading under the proposed rule (design doc 2026-12-04; not decided): article×article — links of planted share ≈ 0.36
+Interpretation under the proposed rule (design doc 2026-12-04; not decided): article×article — links of planted share ≈ 0.36
 are recovered (≥ half), so the real diagonal core argues against them; smaller links are not recovered but would lower
 the soft closure ratio, which the real fits do not show. child×article — no ρ recovered at half without the child term;
 with it 0.39–0.42; links would distort communities rather than appear as core cells; real closure at the no-link level.
 Leaf relations — the core cannot show a link (identity); the diagonal core says nothing about links there; any link is
 expressed as leaf-entity mixedness.
 
-### RL-504 — 2026-12-05 — Community link vs mixed membership: seesaw reading and single-relation readings (agenda point 1; readings only, no fits)
+### RL-504 — 2026-12-05 — Community link vs mixed membership: seesaw measurement and single-relation measurements (agenda point 1; measurements only, no fits)
 Owner: "I agree with the proposed agenda" (design doc 2026-12-05, agenda DECIDED); terminology rule: "if you use word
 link, the reader should understand which link do you mean at that moment: between communities in core tensor Z, between
 entities, the link in data or the link we reconstruct". Terms (GLOSSARY "Ties, community links and mixed memberships",
@@ -6729,13 +6729,13 @@ tables from scratch scripts (not committed).
   0.13, compatible 0.52 / 0.49 / 0.48 (SE ≤ 0.007), φ ratio 2.08 / 2.79 / 3.85 — below every planted world's compatible
   share (planted worlds are approach 2; no approach-1 calibration). Real vs fitted-truth no-link worlds at n_min 2:
   journals 1.77 vs 2.54, organisations 1.26 vs 1.50 (lower, in the range of the ρ 0.3–0.6 worlds), parents 1.17 vs 1.05.
-Reading (descriptive; no decision): the seesaw reading finds a planted child×article community link absorbed into
+Interpretation (descriptive; no decision): the seesaw measurement finds a planted child×article community link absorbed into
 mixed memberships and, less cleanly, an article×article one; the real fits show no child×article seesaw, and the
 article×article → article×affiliation signal at pair {1, 2} is matched by no-link worlds built from the same fits. For
 single-relation facets the data cannot tell a community link from mixed memberships except through pure entities;
 λ_max is informative only when far below μ (approach-1 organisations: at least about half of their cross-community tie
 cells entity-level, provisional — approach-1 planted check and the bound's failure at strong community links). The φ
-ratio is a relative reading only.
+ratio is a relative measurement only.
 
 ### RL-505 — 2026-12-05 — Seesaw mechanism explained (GLOSSARY E14) and precision of the no-link yardstick (no fits)
 Owner: "please explain this claim in a bit more details … Also please explain what does the yardstick substantively
@@ -6757,7 +6757,7 @@ article×journal relation without a community link): the summed-loss minimum spl
 B-articles 0.085 in A, loss 0.43 (children only 0.65, articles only 0.97); β child×article 0.96, parent×child 1.79,
 article×journal 1.84 (seesaw 0.04 toward each). Consistent with the planted test (RL-504): a child×article community link
 gives seesaw scores toward parent×child (children's end) and toward article×article and article×affiliation (articles'
-end). GLOSSARY E14 mechanism and worked example corrected. The seesaw reading itself is unchanged (it is computed for every
+end). GLOSSARY E14 mechanism and worked example corrected. The seesaw measurement itself is unchanged (it is computed for every
 relation sharing either end).
 
 ### RL-507 — 2026-12-05 — E14 rewritten in precise terms; terminology terms 13–14; how the solver combines relations (no fits)
@@ -6826,7 +6826,7 @@ article×affiliation 0.9989 / 1.0027 / 1.0059, article×article 0.9873 / 0.9940 
 1.0073, child×article 0.9951 / 0.9962 / 0.9975, parent×child 0.9993 / 0.9995 / 0.9997. Reason: each relation has its own
 core, and the derivative of generalised KL with respect to a common factor c on Z^(r) at c = 1 is Σ_Ω x̂ − Σ_Ω x, zero at
 a stationary point. Switching to β_abs moves β by ≤ 1.3 % (median ≤ 0.6 %), s by ≤ about 0.013 (mostly ≤ 0.006) vs
-yardstick 0.037; readings not rerun, so "no conclusion changes" is expected, not shown. Same cells on both sides already
+yardstick 0.037; measurements not rerun, so "no conclusion changes" is expected, not shown. Same cells on both sides already
 (D over visible ties, R over Ω_r = observed rows × all columns minus hidden cells and the article×article diagonal;
 `fit/stage2_closure.recon_kk`); pairs with zero data weight already give no score; no small-denominator rule yet.
 Derived, not yet checked on fits: per entity i of facet f, Σ_{r∋f} w_r (Σ_j x̂ − Σ_j x over i's cells in Ω_r) = 0 at a
@@ -6837,7 +6837,7 @@ worlds. Corrects brief caveat 1. Narrow valid form of (ii): with all other param
 in one loading, so if the other relations' loss rises at the carrier-only best value, the joint best value is lower.
 Expected for point 6: off-diagonal core cells at the clamp under Adam imply non-negative gradients (local optimum), so
 the gradient check cannot show whether a better full-core solution exists; refits can.
-Proposed (not decided): without fits — (a) β_abs with a minimum-denominator rule, readings and yardstick rerun; (b) check
+Proposed (not decided): without fits — (a) β_abs with a minimum-denominator rule, measurements and yardstick rerun; (b) check
 the per-entity identity; (c) attribution sensitivity with row-normalised loadings; (d) planted rates with intervals,
 split by core recovery; (e) off-diagonal core gradients, alignment match strength; (f) revise the brief and GLOSSARY E14.
 With fits (owner's permission): (g) more no-link and planted worlds (pair-specific and family-wise thresholds); (h) refits
@@ -6871,7 +6871,7 @@ data tie weight (absolute, over Ω_r; `fit/stage2_closure.recon_kk`), β_share (
 count per pair with MIN_PAIR_TIES = 25, `--shares rownorm` (row-normalised loadings), `--stage`; reruns →
 `fit/results/{stage2,planted_offdiag}/community_link_readings{,_rownorm}.json` (160 planted fits = production start,
 density 1, fitted + synthetic). `fit/absorption_review_readings.py` → `fit/results/planted_offdiag/absorption_review_
-readings.{json,log}`. `fit/absorption_review_checks.py` → `…/absorption_review_checks.{json,log}` (100 real + 160 planted
+measurements.{json,log}`. `fit/absorption_review_checks.py` → `…/absorption_review_checks.{json,log}` (100 real + 160 planted
 fits; rebuilt planted worlds reproduce a saved fit's relation losses to 2e-7).
 (a) β_abs: |s_abs − s_share| ≤ 0.018 real, ≤ 0.065 planted (synthetic worlds: T_X̂ ÷ T_X up to 1.058 in article×article;
 fitted-truth worlds 0.995–1.005). Minimum rule dropped 0 real and 29 planted pairs (smallest real attributed count 29.4).
@@ -6920,7 +6920,7 @@ design). Already noted while designing (h) (RL-511): production start has 10 % o
 Owner: "The csf job has beem performed. Please report on the results and on what follows from them." CSF array 25961851
 (`fit/slurm/absorption_review.sh`): 410 / 410 fits with measures.json, all converged, 0 errors (core_start_K4: random
 40, max 3,888 epochs; 50 % off-diagonal 40, max 1,668; diagonal 20, max 1,493; planted_offdiag (g) 285, max 2,956;
-planted_offdiag_diag 25, max 2,248). Readings on incline33, no fits. Code: `fit/planted_offdiag_analysis.py --reuse`
+planted_offdiag_diag 25, max 2,248). Measurements on incline33, no fits. Code: `fit/planted_offdiag_analysis.py --reuse`
 (computes only fits added since; 285 new rows → `fit/results/planted_offdiag/readings.json`, 1,005 fits; the 720
 RL-503 rows unchanged); `--stage planted_offdiag_diag` → `fit/results/planted_offdiag_diag/readings.json`;
 `fit/community_link_readings.py` reruns (445 planted fits, weighted and rownorm; 25 diagonal fits);
@@ -6958,7 +6958,7 @@ other 9/77, 14/80, 11/80; → article×journal 11 / 11 / 7; → child×article 0
 kept in core 10, community lost 7, absorbed with communities kept 3 (**amends RL-512**: in worlds 1–5 all lost a
 community; over 20 worlds the ρ-0.6 drop comes from both the core and lost communities); child×article ρ 0.3 absorbed 19,
 lost 1; article×article ρ 0.3 absorbed 16, core 4; ρ 0.6 core 20. Non-planted pairs in link worlds exceed at up to 20 %
-(5 % expected): the reading locates the relation pair better than the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]*
+(5 % expected): the measurement locates the relation pair better than the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]*
 Real fits against the 50-world references (β_abs, weighted): approach 2 article×article → article×affiliation 56 / 300
 above pooled, 47 above its per-pair q95, 24 above family-wise; 21 of 50 fits have their largest score above the
 family-wise q95 (2.5 expected); the real median fit maximum in this relation pair (0.078) is reached by 1 of 50 world
@@ -6973,20 +6973,20 @@ article×affiliation 0.480 vs 0.610 [0.575], 0 of 50 at or below; ρ 0.1 0.477; 
 0 / 50; ρ 0.1 0.406; article×journal 0.214 vs 0.298 [0.223], 0 / 50; ρ 0.1 0.235, ρ 0.3 0.163; child×article 0.164 vs
 0.223 [0.182], 1 / 50; ρ 0.1 0.050; parent×child 0.455 vs 0.439 [0.427] (no-link level). (b) identity unchanged on 445
 planted fits (|E|/S median over entities ≤ 0.0023 fitted truth, ≤ 0.017 synthetic (organisations), median over fits).
-Reading: diagonal cores at K 4 come from the loss landscape, not the 10 % start; between-community tie weight is carried
+Interpretation: diagonal cores at K 4 come from the loss landscape, not the 10 % start; between-community tie weight is carried
 by memberships; the real article×article {1,2} pattern exceeds model-generated no-link worlds; weak community link vs
 structure outside the K-4 model not separable with worlds drawn from the model. Proposed (not decided): K-6 read on saved
-stage-2 fits; content reading of communities 1 and 2; misspecified no-link worlds; brief version 3 for a second review.
+stage-2 fits; content inspection of communities 1 and 2; misspecified no-link worlds; brief version 3 for a second review.
 
-### RL-514 — 2026-12-07 — Triangulation kept parsimonious; substantive reading of (g)–(h); next steps sorted (no fits)
+### RL-514 — 2026-12-07 — Triangulation kept parsimonious; substantive interpretation of (g)–(h); next steps sorted (no fits)
 Owner: "I do not have a subscrition for the model performing triangulations. Therefore I cannot triangulate any output
 you make or too long outputs. We should approach triangulation somewhat parsimoniously ... primarily for complex chains
 of mathematical claims"; and asked what the findings mean substantively, what we know and what is necessary next vs
 curiosity. Recorded: owner's triangulation rule (memory `feedback-triangulation-parsimony`). Proposed (not decided): no
-second review round of brief v3. Substantive reading and the necessary / drop sorting as in the design doc entry of
+second review round of brief v3. Substantive interpretation and the necessary / drop sorting as in the design doc entry of
 2026-12-07 (RL-514): necessary = proposal 3 (planted bridging entities; design first), then proposal 2 (cross-relation
 support of mixedness), method-note wording, {1,2} co-authorship excess as one line of the stage-3/4 interpretation;
-dropped as curiosity = K-6 read, misspecified no-link worlds, separate content reading of 1 and 2, γ calibration
+dropped as curiosity = K-6 read, misspecified no-link worlds, separate content inspection of 1 and 2, γ calibration
 against misspecification, approach-1 attribution / planted check (unless approach 1 is reported), second review round.
 
 ### RL-515 — 2026-12-07 — Communities as latent dimensions (terminology); K recheck not needed; when loss compares fits (no fits)
@@ -7010,7 +7010,7 @@ children 4,426 / 44,264 (2), organisations 48 / 478 (2), journals 20 / 61 (3); r
 Arms (stage `planted_bridges`, fitted truth, production start, density × 1, production λ_child, K 4): A facet × m
 0.25 / 0.5 × worlds 1–10 (80); B article bridges + article×article link ρ 0.3, × m × worlds 1–10 (20). 100 fits,
 13 tasks × 8, ≈ 10–15 CPU-hours. Smoke test (3 jobs, 40 epochs, scratch): all files written; arm-B truth off-diagonal
-only in article×article (0.18 of max diagonal); 2.2 GB peak. Readings plan R1 (sensitivity), R2 (false mixing in link
+only in article×article (0.18 of max diagonal); 2.2 GB peak. Measurements plan R1 (sensitivity), R2 (false mixing in link
 worlds), R4 (both present) necessary; R3 (= proposal 2) and R5 (organisations / journals) only if R1–R2 overlap.
 Design doc entry 2026-12-07 (RL-516). Design choices proposed, not decided. Owner submits:
 `bash fit/slurm/planted_bridges.sh`.
@@ -7026,7 +7026,7 @@ author×article link ρ 0.3 10; optional author×affiliation link 10), ≈ 8–1
 facets because loadings are shared and cells non-negative (K 2 example: compensation needs core cell −0.3); it is free
 again when every core factors as M_a D_r M_bᵀ with one non-negative matrix per facet (M = [[1, 0.2], [0.2, 1]] →
 link 0.4 in every relation, checked to 1e-16), weak for entities with few ties in other relations, and seen only as
-misfit when cores stay diagonal. R5 (RL-516 plan) corrected to the homogeneity reading (term 12) on arm A organisation /
+misfit when cores stay diagonal. R5 (RL-516 plan) corrected to the homogeneity measurement (term 12) on arm A organisation /
 journal bridges vs link worlds.
 
 ### RL-518 — 2026-12-07 — Approach-1 bridges arm approved and built, smoke-tested, not submitted
@@ -7052,7 +7052,7 @@ before making them). Memory `feedback-explanation-style` extended (spell out mat
 `planted_bridges` 100 / 100 finished, 0 errors (last 19:45); stage `planted_bridges_a1` submitted by the owner, 8 / 60.
 Explanation saved at the owner's request (2026-12-08) as `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`.
 
-### RL-520 — 2026-12-08 — Planted bridges approach 2: readings R1, R2, R4, R5
+### RL-520 — 2026-12-08 — Planted bridges approach 2: measurements R1, R2, R4, R5
 Owner: "please report on the approach-2 planted bridges results". `fit/planted_bridges_readings.py` (100 bridge fits,
 20 no-link and 300 link fits of `planted_offdiag`, link worlds 1–20; 102 s, 8 workers) →
 `fit/results/planted_bridges/readings.json` (+ `.log`); entity arrays `m1_fits/readings/planted_bridges_entities.npz`
@@ -7062,7 +7062,7 @@ organisation 0.720 / 0.879; articles' fitted partner share 0.190 / 0.503; rises 
 journal 0.072 → 0.38 at ρ 0.3, organisation 0.079 → 0.36, parent 0.055 → 0.32; articles clean except child×article
 links (0.063 / 0.229 at ρ 0.3 / 0.6); overlap AUC journal / organisation ≈ 0.52–0.54 at ρ 0.3, 0.40 at ρ 0.6. R4: bridges
 detectable with the link (AUC −0.032, 9 / 10 worlds lower), link absorbed 20 / 20 (vs 9 / 10 absorbed without bridges)
-into unmixed articles (share ≥ 0.10 0.024 → 0.081). R5: homogeneity reading responds to links, not to bridges.
+into unmixed articles (share ≥ 0.10 0.024 → 0.081). R5: homogeneity measurement responds to links, not to bridges.
 Proposed (not decided): method-note points; R3 (proposal 2) triggered for articles (child×article) and children.
 Bug fixed before reporting: R2 summary keys from first world only. Provisional ECDF plot in scratch, not committed.
 Approach-1 arm 16 / 60 finished.
@@ -7076,7 +7076,7 @@ computes AP (E11 formula; bridges positive, unmixed entities negative; fitted pa
 organisation 0.320 / 0.570 (chance 0.10 otherwise). R2 overlap AP (articles, m 0.25; no link 0.735): article×article
 0.640 / 0.539 / 0.700, child×article 0.629 / 0.351 / 0.139, affiliation / journal 0.707–0.724; organisation 0.118 at
 ρ 0.3 (chance 0.10). R4: AP 0.543 vs 0.723, paired −0.187, 10 / 10 worlds. Corrections: arm-B "loss within spread"
-withdrawn; articles clean under 2 (not 3) carriers; child readings from 21+ tie cells. Memory: AP rule covers entity
+withdrawn; articles clean under 2 (not 3) carriers; child measurements from 21+ tie cells. Memory: AP rule covers entity
 separations too.
 
 ### RL-522 — 2026-12-08 — Explanation file: source of the tie formula, s_r removed (glossary correction), "mixing" defined
@@ -7104,10 +7104,10 @@ no-link bridge fits): article bridges' true partner share 0.236 / 0.481 stored v
 0.976); other facets identical; R1 article AP (median over 10 worlds) m 0.25 0.723 → 0.737 (paired mean +0.008, range
 −0.004 to +0.024; SE over worlds 0.012), m 0.5 0.971 → 0.972 (paired 0.000; SE 0.006); smallest joint matched cosine
 0.746 / 0.743 → 0.904 / 0.904 (rise +0.13 to +0.21 in 20 / 20 fits; SD over worlds ≈ 0.02). RL-521's AP conclusions
-stand; "community lost" counts (joint cosine < 0.5) are not yet re-checked: planted off-diagonal readings 79 / 1,005 lost
+stand; "community lost" counts (joint cosine < 0.5) are not yet re-checked: planted off-diagonal measurements 79 / 1,005 lost
 (36 in [0.30, 0.50)), RL-503, RL-512 (+ amendment), RL-520/521 R2 counts and R4 classes. Proposed, awaiting the owner:
 F1 `truth_on_data_scale` helper (make_world + readers), F2 re-run of `planted_bridges_readings` (≈ 20 min, 12 cores) and
-the planted off-diagonal readings, F3 symbol s_cal for the world scale. A background re-run of the bridges readings was
+the planted off-diagonal measurements, F3 symbol s_cal for the world scale. A background re-run of the bridges measurements was
 blocked by the session's permission check and not run.
 
 ### RL-524 — 2026-12-08 — Planted truth on the data's scale (helper), re-readings job built (no fits)
@@ -7126,13 +7126,13 @@ cosines (4 bridge fits); one fitted child×article ρ 0.6 "community lost" fit: 
 re-run (scale-free): community_link_readings, absorption_review_checks / _readings. Truth-started fits (320) started
 from the old truth; only a refit would change that (not proposed as necessary). Job: `sbatch
 fullscale_pipeline/m1/fit/slurm/truth_scale_rereadings.sh` (16 cores, ≤ 4 h, ≈ 1 h expected): planted off-diagonal
-readings (1,005 fits) then planted-bridges readings (420 fits); previous outputs copied to RDS
+measurements (1,005 fits) then planted-bridges measurements (420 fits); previous outputs copied to RDS
 `m1_fits/readings/*_pre_rl523.*`. Ready for the owner to submit.
 
 ### RL-525 — 2026-12-08 — Re-readings submitted; why s_cal differs; orientation on links vs mixed memberships (no fits)
 Owner: "I have submitted the job" (26123985, `fit/slurm/truth_scale_rereadings.sh`; step 1 started 20:56; old outputs
 copied to RDS `m1_fits/readings/*_pre_rl523.*`). Stage `planted_bridges_a1`: 60 / 60 fits with measures.json. Correction:
-the planted-bridges readings take ≈ 2 min (RL-520: 102 s, 8 workers), not ≈ 20 min as stated in RL-523/524. Owner: "what
+the planted-bridges measurements take ≈ 2 min (RL-520: 102 s, 8 workers), not ≈ 20 min as stated in RL-523/524. Owner: "what
 is the purpose of having different s values?" — s_cal per relation and world from world.json (`scale`): world 1
 fitted truth, no link: parent×child 534.1, child×article 474.5, article×affiliation 87.2, article×article 35.1
 (article×journal none); article×article link ρ 0.6 → 21.8, child×article link ρ 0.6 → 296.3 (tie counts kept);
@@ -7141,12 +7141,12 @@ density × 4: 2,146.3 / 1,974.3 / 353.6 / 140.6; world 2 parent×child 536.3; sy
 ROLLING_NOTES); no decision.
 
 ### RL-526 — 2026-12-08 — Re-readings job finished; seesaw relation pair vs dimension pair; "structure outside the K-4 model" (no fits)
-Job 26123985 (`fit/slurm/truth_scale_rereadings.sh`) finished 21:28: step 1 (planted off-diagonal readings, 1,005 fits)
-20:56–21:27 → `fit/results/planted_offdiag/readings.json`; step 2 (planted-bridges readings, 420 fits) 21:27–21:28 →
+Job 26123985 (`fit/slurm/truth_scale_rereadings.sh`) finished 21:28: step 1 (planted off-diagonal measurements, 1,005 fits)
+20:56–21:27 → `fit/results/planted_offdiag/readings.json`; step 2 (planted-bridges measurements, 420 fits) 21:27–21:28 →
 `fit/results/planted_bridges/readings.json` and RDS `m1_fits/readings/planted_bridges_entities.npz`. Old-vs-new
 comparison and amendments of RL-503/512/513/520/521 next. Owner: "1. what do you mean by It finds the right relation pair
 better than the right pair of dimensions. 2. what do you mean by or structure the K-4 model doesn't represent;". Scratch
-readings of `fit/results/planted_offdiag/community_link_readings.json` and `fit/results/stage2/community_link_readings.json`
+measurements of `fit/results/planted_offdiag/community_link_readings.json` and `fit/results/stage2/community_link_readings.json`
 (weighted, β absolute, line = pooled no-link q95 0.0321; fitted truth, production start, density 1; 20 worlds per cell;
 planted pairs {0,1}, {2,3}); scripts in the scratchpad (q1_otherpairs.py, q1_toppair.py, q1_wrongrel.py), not committed.
 RL-513 counts reproduced. (1) Non-planted pairs above the line, hits in worlds with no planted pair above / all such hits,
@@ -7158,7 +7158,7 @@ parent×child 20, 20, 13 of 20 at ρ 0.1 / 0.3 / 0.6; → article×article 20, 2
 (child×article link ρ 0.1 / 0.3), 0.02 / 0.02 (article×article link); carrier as r, all r′: planted pairs 0.69 / 0.74,
 0.35 / 0.40, other pairs 0.05–0.09; no-link worlds 0.05. Real approach 2, article×article → article×affiliation, 50 fits,
 per pair above / median / top-pair count: {1,2} 42 / 0.071 / 39; {0,2} 13 / −0.051 / 9; {1,3} 0 / −0.020 / 2; {0,1} 1 /
-−0.306 / 0; {0,3} 0 / −0.296 / 0; {2,3} 0 / −0.050 / 0. Reading (descriptive): the reading locates the relation pair at
+−0.306 / 0; {0,3} 0 / −0.296 / 0; {2,3} 0 / −0.050 / 0. Interpretation (descriptive): the measurement locates the relation pair at
 the no-link rate elsewhere; "every pair above the line" over-reads dimension pairs (side-effect hits alongside the true
 pair); the top pair locates the linked pair at ρ 0.1–0.3; the real {1,2} pattern has the planted shape, {0,2} not
 separable from a side-effect. *[2026-12-09 correction, RL-527: the 5 % / chance-1/3 baselines were wrong. Against the same cells in no-link worlds the non-planted hits are at their no-link rates (no side-effect); the co-occurrence count is uninformative (planted pairs fire in almost every link world); top-pair chance = no-link share 18 / 36 / 19 of 50, not 1/3; the {1,2} cell exceeds the line in 9 of 50 no-link worlds, not 2–3.]* (2) Explained: the no-link worlds contain only what the K-4 model with diagonal cores
@@ -7184,7 +7184,7 @@ hits vs same-cell no-link expectation — planted 40 / 39 vs 3.2 (→ parent×ch
 article×article), 31 / 37 vs 5.2 (article×article → article×affiliation); non-planted 7 / 11 vs 6.0, 16 / 14 vs 16.0,
 9 / 14 vs 8.9 / 9.7; non-carrier relations 48 / 67 vs 37 (child×article link, of 1,180), 29 / 26 vs 63 (article×article
 link). Top pair ∈ {{0,1},{2,3}} in no-link worlds 18 / 36 / 19 of 50 (link worlds 20 / 20 / 18 of 20). RL-513's
-"locates the relation pair better than the community pair" and RL-526's side-effect reading withdrawn; dated notes at
+"locates the relation pair better than the community pair" and RL-526's side-effect measurement withdrawn; dated notes at
 RL-513, RL-526, design doc, GLOSSARY E14, triangulation brief. q99 planted: child×article → parent×child 40 / 38 (ρ 0.1 /
 0.3), → article×article 35 / 38, article×article → article×affiliation 17 / 29 (q95 31 / 37). Real at q99: 51 / 4,200;
 {1,2} 36 / 50 (no-link 3 / 50). Multiple comparisons (statistic = median over the 50 real fits per cell; m = 84): {1,2}
@@ -7193,12 +7193,12 @@ scaled by each cell's (q95 − q50) p 0.765; Bonferroni / Holm need p < 0.0006 (
 ({1,2} worlds median −0.021, max 0.065, SD 0.093). Surviving family-wise (scaled p 0.020): article×affiliation /
 article×journal → child×article {2,3}, {1,3}, real medians −0.006 to −0.002 vs worlds −0.050 / −0.041 — real child×article
 β {1,3} 0.999, {2,3} 0.994 vs worlds 0.959 [q95 0.972], 0.950 [0.960]. Citations web-checked: Holm 1979 (Scand. J. Stat.
-6(2) 65–70), Westfall & Young 1993 (Wiley), Benjamini & Hochberg 1995 (JRSS B 57, 289–300). Reading (descriptive; no
+6(2) 65–70), Westfall & Young 1993 (Wiley), Benjamini & Hochberg 1995 (JRSS B 57, 289–300). Interpretation (descriptive; no
 decision): read scores per cell; {1,2} exploratory, not significant after correction; no community link in the fits;
 structures outside K 4 exist in general (co-authorship blocks by construction, K-6 evidence, other real-vs-world
 differences), their role in {1,2} untested. Offered: count of authors with ≥ 3 trial articles and their blocks' share.
 
-### RL-528 — 2026-12-09 — Per-cell seesaw reading decided (owner); author blocks in co-authorship (saved build and fits; no fits) *[2026-12-09, RL-529 language clean-up: "co-authorship" here = shared-author ties of the article×article matrix (same person on two articles; GLOSSARY term 17); "trial articles" = articles of the Psychology data set (term 15).]*
+### RL-528 — 2026-12-09 — Per-cell seesaw measurement decided (owner); author blocks in co-authorship (saved build and fits; no fits) *[2026-12-09, RL-529 language clean-up: "co-authorship" here = shared-author ties of the article×article matrix (same person on two articles; GLOSSARY term 17); "trial articles" = articles of the Psychology data set (term 15).]*
 Owner: "1. I agree with Reading each cell against its own no-link distribution would. But be careful with the
 interpretation - what would such comparicent mean mathematically and substantively 2. you can make the analysis you
 rproposed related to count the trial's authors with 3 or more articles and the share of co-authorship tie weight their
@@ -7220,7 +7220,7 @@ number / top-10 share / β: {0,1} 0.031 / 0.308 [0.221, 0.385] / 24 / 62 [45, 76
 75 [62, 89] / 0.245 / 1.002; {2,3} 0.029 / 0.391 [0.271, 0.508] / 15 / 40 [28, 51] / 0.379 / 0.881; within 0 / 1 / 2 / 3:
 share 0.100 / 0.219 / 0.123 / 0.345, from n_p ≥ 3 0.300 / 0.328 / 0.357 / 0.341, effective number 68 / 126 / 65 / 205,
 β 0.860 / 1.028 / 1.011 / 0.965. Reconstruction on the tie cells themselves / data weight: 0.001–0.004 (median), i.e. β
-is carried by the empty-cell part (dimension-level totals). Reading (descriptive): co-authorship between 1 and 2 relies
+is carried by the empty-cell part (dimension-level totals). Interpretation (descriptive): co-authorship between 1 and 2 relies
 on block authors more than any other pair except {0,2}, and is carried by about half as many authors as same-size pairs;
 consistent with explanation (b2), cause not established; {1,2} exploratory. Planted worlds contain no blocks (36 % of real
 co-authorship tie weight is in blocks): a limit of every article×article calibration.
@@ -7264,8 +7264,8 @@ letter lables for approaches or other agenda poitns." **Decided (owner's words):
 established numbered labels get their content beside them at first use). Owner's draft classification of explanation
 levels (mathematical, model, research, theory; levels may be combined; "not very comprehensively contemplated, so you can
 correct/propose things") recorded verbatim in §L item 7 as a draft. Proposed, not decided: the model level names which
-procedure it describes (the fit vs readings computed on a fit); the research level has a measurement part and an
-inference part, and "substantive" requests are read at the research level; reading dimensions in the field's terms stays
+procedure it describes (the fit vs measurements computed on a fit); the research level has a measurement part and an
+inference part, and "substantive" requests are read at the research level; measurement dimensions in the field's terms stays
 at the research level (no fifth level); theory-level origin named where an assumption enters; checks per level. Owner
 asked whether Lean could verify claims not established in the literature: opinion given — suitable only for purely
 mathematical claims about our formulas; cannot reach claims about the solver, statistical behaviour or our data; formal
@@ -7312,3 +7312,16 @@ files; owner quotes everywhere; file and job names (`readings.json`, re-readings
 toolchain (elan 4.5.0, Lean v4.37.0-rc2) and the Mathlib project `~/lean_pilot` were created, but the Mathlib cache
 download failed (curl could not find the CA certificates, path `/etc/ssl/certs/ca-certificates`); retried with the
 system bundle `/etc/pki/tls/certs/ca-bundle.crt`.
+
+### RL-534 — 2026-12-09 — Historical records rewritten: "reading" → measure / measurement / interpretation (no computation)
+Owner: "yes, rewrite the historical records too". Rewritten in place: RUN_LOG, design doc, FINDINGS, CLAUDE.md, the
+triangulation records (community-link absorption, two-component), start-test, start-test-2 and damping-test plans,
+tickets 84 and 86–87 plans, D1 pre-registration, layer-2 README, ROLLING_NOTES history sections. 623 occurrences
+classified by context, the list reviewed, then replaced: measurement(s) ≈ 400 (a quantity or procedure: "membership
+measurements", "seesaw measurement", "readings only" → "measurements only"); interpretation(s) ≈ 150 (conclusions:
+"Reading:" result lines, "Reading given to the owner", "assistant's / owner's / substantive / faithful reading",
+"reading R-A"; "reading rule" → "interpretation rule"); "content reading" → "content inspection" (6); table column
+"Reading" → "Measure" (3); kept ≈ 50 (ordinary English: reading files, articles, samples; blind reading and reading checks
+of texts; second reading by Sonnet). Not touched: owner quotes (paired double quotes, multi-line), file and job names,
+RL-532/533 (they discuss the word), corpus and G3 documents and generated result files (ordinary English or article
+titles about reading). The terminology notes at the top of RUN_LOG, design doc and FINDINGS updated accordingly.

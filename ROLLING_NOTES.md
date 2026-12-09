@@ -24,7 +24,7 @@
   when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
   the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
 * **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
-* **Seesaw measurements (RL-526 → corrected RL-527 → RL-528):** **per-cell measurement DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of shared-author tie weight; {1,2} shared-author tie weight 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits. Terms (RL-529): Psychology data set, person, shared-author tie, block author (GLOSSARY 15–19); always state provenance (A data / B real fits / C planted worlds) and method vs data. **RL-530 (owner): "block author"/"block" RETIRED → "authors with more than two articles" / "the set of all article pairs written by an author with more than two articles"; new concepts only via a "Proposed concepts" end section; SESSION_PROTOCOL §L Language; {1,2} thesis line corrected (β 0.81 vs no-link refits 1.02, q05 0.85). Pending owner: keep/drop "shared-author tie" and (A)/(B)/(C) labels. Owner said more administrative items follow ("This is the first set").** **RL-531 (owner): "article×article tie" (not shared-author tie); no (A)/(B)/(C) letters — "data only / real fits / planted worlds"; fewer labels generally (§L item 6). Owner draft of explanation levels (mathematical / model / research / theory) in §L item 7; my refinements + Lean tiers proposed, pending; Lean pilot offered (not installed). Proposed: "author-facet approach" / "article×article approach" names.** **RL-532 decided: §L items 7–8 (Lean only for complex, less testable claims; fit vs after-fit; measurement + inference; NEW MEASURES NEED OWNER APPROVAL FIRST); GLOSSARY 20 author-facet approach (1) / article×article approach (2). Lean pilot claim to choose.** **RL-533 (owner): "reading" REPLACED — measure (instrument with value: AP, β, seesaw score) / measurement (procedure applying measures) / interpretation (conclusion); GLOSSARY 21; living docs corrected, historical records got a top note. Lean: toolchain + ~/lean_pilot created; Mathlib cache first failed (CA path), retried with CURL_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt.**
+* **Seesaw measurements (RL-526 → corrected RL-527 → RL-528):** **per-cell measurement DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of shared-author tie weight; {1,2} shared-author tie weight 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits. Terms (RL-529): Psychology data set, person, shared-author tie, block author (GLOSSARY 15–19); always state provenance (A data / B real fits / C planted worlds) and method vs data. **RL-530 (owner): "block author"/"block" RETIRED → "authors with more than two articles" / "the set of all article pairs written by an author with more than two articles"; new concepts only via a "Proposed concepts" end section; SESSION_PROTOCOL §L Language; {1,2} thesis line corrected (β 0.81 vs no-link refits 1.02, q05 0.85). Pending owner: keep/drop "shared-author tie" and (A)/(B)/(C) labels. Owner said more administrative items follow ("This is the first set").** **RL-531 (owner): "article×article tie" (not shared-author tie); no (A)/(B)/(C) letters — "data only / real fits / planted worlds"; fewer labels generally (§L item 6). Owner draft of explanation levels (mathematical / model / research / theory) in §L item 7; my refinements + Lean tiers proposed, pending; Lean pilot offered (not installed). Proposed: "author-facet approach" / "article×article approach" names.** **RL-532 decided: §L items 7–8 (Lean only for complex, less testable claims; fit vs after-fit; measurement + inference; NEW MEASURES NEED OWNER APPROVAL FIRST); GLOSSARY 20 author-facet approach (1) / article×article approach (2). Lean pilot claim to choose.** **RL-533 (owner): "reading" REPLACED — measure (instrument with value: AP, β, seesaw score) / measurement (procedure applying measures) / interpretation (conclusion); GLOSSARY 21; living docs corrected, historical records got a top note. Lean: toolchain + ~/lean_pilot created; Mathlib cache first failed (CA path), retried with CURL_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt.** **RL-534: historical records rewritten too (owner) — 623 occurrences classified/reviewed; quotes, ordinary English, file/job names, RL-532/533 kept.**
 * **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 FINISHED 21:28 (both steps written; RL-526)** — next: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP measurements stand. s_cal explained (RL-525).
 * **Other open items:** method-note wording (owner); whether the RL-504 measurements enter the method note; penalty question;
   stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
@@ -48,7 +48,7 @@ Recorded as decided (SESSION_PROTOCOL §L items 7–8, GLOSSARY term 20, RL-532)
 
 Owner: "Each of these points may require large cognitive efforts from you. Therefore, you can register them to rolling
 notes and address one by one."
-1. **Three units for the tie-weighted W4 reading** (owner: "I'd actually consider making analysis with all 3 units"):
+1. **Three units for the tie-weighted W4 measurement** (owner: "I'd actually consider making analysis with all 3 units"):
    (a) article pairs weighted by co-author tie value; (b) article level — each article's tie-weighted mean
    co-membership with its tied articles, mean over articles; (c) person level — mean co-membership among a person's
    articles, mean over persons. Same weights in both approaches. — DONE (RL-420), content-dependence check DONE (RL-421)
@@ -60,7 +60,7 @@ notes and address one by one."
    the granularity of child hyperedges; staged test proposed: data check at child and parent level, within-fit
    content-dependence check, then optional author×child counterfactual fits; tensor only long-term). Owner replied:
    author×semantics is a huge assumption (negotiated wording, editors/reviewers); parents almost unique; W reduces
-   granularity. RL-419 data readings; counterfactual fits and parent check dropped from the proposal; remaining:
+   granularity. RL-419 data measurements; counterfactual fits and parent check dropped from the proposal; remaining:
    within-fit content-dependence check (exact count, Jaccard, W-aware; λ_child off vs on). Awaiting owner.
 3. **Is the inequality of mean article memberships (m_k, Σ_k m_k²) explanation theory or observation?** Has it been
    manipulated to test whether λ_child then still adds grouping the data do not support? (Answer so far: observed
@@ -70,13 +70,13 @@ notes and address one by one."
    (no direct author–semantic link in the model; co-authorship entangled with shared affiliation). — ANSWERED
    with a cautious restatement; awaiting owner.
 5. **Which side, social or semantic, has the stronger effect on an article's placement?** — ANSWERED: existing
-   readings only partly tell (Part B overlaps confounded by profile concentration; loss-weight shares fixed by W1);
-   cue-competition reading RUN (RL-422). Wording (point 4) agreed by the owner with person counts added (RL-422).
+   measurements only partly tell (Part B overlaps confounded by profile concentration; loss-weight shares fixed by W1);
+   cue-competition measurement RUN (RL-422). Wording (point 4) agreed by the owner with person counts added (RL-422).
 Agent incident (owner's point, 2026-11-27): a web-fetch Agent call was attempted without permission (blocked, did not
 run); memory rule extended to every Agent type.
 W4 DOCUMENTED 2026-11-27 (RL-424: design doc, GLOSSARY E7, M1_PROGRESS). Main W4 unit DECIDED: article level (RL-425).
 Extra-seed fits NOT run (owner, RL-426); check W4 CLOSED. Stage 1 FINISHED (RL-427); D1 analysis SUBMITTED by the owner
-(RL-428); the four extra D1 readings written (RL-429: idea-coherence job `fit/slurm/d1_extra_idea.sh` awaits the owner;
+(RL-428); the four extra D1 measurements written (RL-429: idea-coherence job `fit/slurm/d1_extra_idea.sh` awaits the owner;
 entity totals done; re-check and text material run after D1 / stage 2). Re-check DECIDED (RL-430): "second-best J*",
 contradiction definition, J* = J1 → J2. D1 READ (parts 1–4a, RL-431–435): default J* = J2 in both approaches;
 M2 shared-start correction DECIDED (RL-435); damping arm planned for study B. D1 report complete (4b, RL-436);
@@ -85,8 +85,8 @@ decisions RL-438 (stage 4 = final refit; 10 × 5 at K₁, K₂; re-check arms J1
 Stage 2 at 10 × 5 throughout (RL-439); paired-seed rule (RL-440); D1 text check + quantitative checks done (RL-441–443);
 owner proceeds with J* = binary journals (RL-444, contingency for K ≥ 20). Next: stage-2 code (open: λ_child at
 non-coarse K), study B plan, reports. UPDATE 2026-11-29: λ option A decided, stage-2 jobs built and
-SUBMITTED (RL-445/446); stage-2 analysis written and tested (RL-447), band reading B1 decided (RL-448); run
-`PYTHONPATH=. python -m fit.stage2_analysis --journal --out fit/results/stage2/stage2_analysis.json` after m1_stage2_post. Content-dependence check run (RL-421). UPDATE 2026-11-30: stage 2 at 1,998 / 2,400 fits (K 32 running); idea coherence of the stage-1 arms READ (RL-449): binary journals neutral on the reference reading at K 5–13, lower at K 20; damping restores; 0.65 costs idea coherence, most with journals.
+SUBMITTED (RL-445/446); stage-2 analysis written and tested (RL-447), band measurement B1 decided (RL-448); run
+`PYTHONPATH=. python -m fit.stage2_analysis --journal --out fit/results/stage2/stage2_analysis.json` after m1_stage2_post. Content-dependence check run (RL-421). UPDATE 2026-11-30: stage 2 at 1,998 / 2,400 fits (K 32 running); idea coherence of the stage-1 arms READ (RL-449): binary journals neutral on the reference measurement at K 5–13, lower at K 20; damping restores; 0.65 costs idea coherence, most with journals.
 
 ## State (2026-11-25, ticket 107 M1 — stage 0 closed except λ-calibration extras; designing stage 1 (D1))
 
@@ -94,7 +94,7 @@ Records: RUN_LOG RL-371–RL-394; design doc entries 2026-11-24/25; FINDINGS §3
 coherence), §34 (regulariser beats child×child relation); D1_journal_preregistration.md §8 (update 2026-11-25).
 **Decided 2026-11-24/25 (owner's words in the design doc):** held-out score uses main-setting weights; coverage group
 level; item (l) closed (sufficient members: tiers core ≥ 0.5 / member ≥ 0.3, child + article facets required, robust
-minimum median − 2.5 × scaled MAD on log counts, zero always fails; member-mass reading reported); W1 in both approaches,
+minimum median − 2.5 × scaled MAD on log counts, zero always fails; member-mass measurement reported); W1 in both approaches,
 0.65 weighting arms in both approaches for stage 1 / 3; λ rule C with amendment → r* approach 1 {3: 0.3, 5: 0.3, 8: 0.45,
 13: 0.3, 20: 1.0}, approach 2 {3: 0.3, 5: 0.3, 8: 0.3, 13: 1.0, 20: 1.0}; stability compared only at equal r (decision A);
 regulariser kept over the child×child relation (decision rule; FINDINGS §34); stage-1 counting fraction 0.2 (stricter
@@ -105,7 +105,7 @@ cross- vs within-arm agreement, 999 label shuffles within groups). Banned term r
 **W4 swap DONE (RL-413): no flag in any cell (2 of 5 not testable); stage-1 λ unchanged. **Stage 1 SUBMITTED 2026-11-26 (RL-414)** → then `bash fit/slurm/d1_analysis.sh`. W4 corner levels (RL-415) reported: term adds content-independent grouping of a person's articles (not caught by flatness); 2 cells not testable; options put to the owner.** **λ text check deferred to after stage 2 (RL-407). Stage-1 jobs A built (`fit/slurm/stage1.sh`, 4,500 fits, not submitted); J4/J5 under KL DECIDED (RL-408: mass restored, J5 = 1/n_j; job list unchanged); submit after W4 is read. D1 analysis code WRITTEN + tested (RL-409, `fit/d1_analysis.py`, job `fit/slurm/d1_analysis.sh`); 4 implementation choices: (a) per comparison + (b) journal excluded DECIDED (RL-410, code changed, tests + stand-in pass); (d) Holm across the robustness pairs' M2 tests DECIDED (RL-411, coded); (c) step 3 = C4 DECIDED (RL-412, coded, 13 tests pass). D1 analysis code complete for the decided rules; still missing: idea coherence, entity-total diagnostic, stage-2 re-check, text-check material.** **Open, in order:** (1) [done: D1-M2 minimum 5 %, 10 % reported, Track A articles decides, RL-395];
 (2) [done: D1-M3 restated — c_r = KL deviance explained vs degree-only, realised share = share of weighted loss
 reduction, flag unchanged, RL-396; FINDINGS §35 approach-2 article×article below degree-only]; (3) D1-M4: permutation test + Holm (also D1-M2), 9,999 arm shuffles, 10 × 5 confirmed (RL-397); minimum Δ̄ ≥ 0.2 DECIDED (RL-399; K 20 noise check RL-398); (4) [done: D1 decision rule decided, RL-401/402 — journal problem at ≥ half of candidate K]; (5) [done: stage-1 point 6, robustness arms placed (study A; damping at J2; 0.65 at J1+J2; 5 K; λ as W1; stage-3 0.65 runs unless dominated / dominating, RL-403/404]; then remaining λ-calibration steps (swap with the term on; optional λ text
-check), study B λ-calibration grid + run, stage-1 job build. Reports pending: member-mass reading
+check), study B λ-calibration grid + run, stage-1 job build. Reports pending: member-mass measurement
 (sufficient_members.json "member_mass"). Housekeeping: membership-readings summaries with corrected R5 flag;
 KL-NMF/PLSA reference check; later-stages summary; representation-invariance limitation.
 
@@ -113,10 +113,10 @@ KL-NMF/PLSA reference check; later-stages summary; representation-invariance lim
 
 Records: RUN_LOG RL-348–RL-370; design doc entries 2026-11-23/24; FINDINGS §33; M1_PROGRESS.
 **Decided 2026-11-23/24 (owner's words in the design doc):** item (l) option (a) (coverage only filter; membership
-readings reported: per-entity agreement R1, co-membership agreement R2, placement R3, circularity check R4, flags R5 —
+measurements reported: per-entity agreement R1, co-membership agreement R2, placement R3, circularity check R4, flags R5 —
 R5 corrected to each entity's own chance, RL-363); coverage acts at group level, per-fit reported; held-out decision
 score uses the approach's main-setting weights (fallback: gain over degree-only reference); weighting: W1 kept in both
-approaches (R-b's 0.65 for approach 2 not adopted after community readings, FINDINGS §33: social pull trades idea
+approaches (R-b's 0.65 for approach 2 not adopted after community measurements, FINDINGS §33: social pull trades idea
 coherence for social coherence); arm at semantic share 0.65 in both approaches for stage 1 / 3; R2 tie-break no longer
 "largest r" (variant chosen with report 3: smallest r in band, or child×article-gain guard); child×child as a relation
 deferred; idea- vs people-led text check deferred until after stages 1–2. Guidelines: numbered captioned tables; effect
@@ -139,9 +139,9 @@ pass 3 grid K 3 / 5 / 8 / 13 / 20 × r 0 / 0.3 / 1; J1 (λ per K, then K); mono-
 band at its best r, carried at r*); no K = 32 in stage 0 (stage 2 fits it); study-B repeats at K 13; G0 (no spread guard;
 words / W neighbours are legitimate context); λ rule R2 (value reported only; tie-break by stability on facets other than
 child hyperedges, > 2 paired SE, else largest r); λ calibration point 1 (all coarse K, new r 0.45 / 0.6 / 0.8 or 1.5 / 2 / 3);
-W-c (swap measure first) → swap measure is the swap's reading; affiliation-closure proposals 1–3; log-damping wording
+W-c (swap measure first) → swap measure is the swap's measurement; affiliation-closure proposals 1–3; log-damping wording
 final (with the clause "relative to the same relation undamped, under whichever relation scaling the main setting uses");
-W3 check approved; item (l) entity criterion = coverage rule, c = 0.5 (replaces the placed rule; placed kept as a reading);
+W3 check approved; item (l) entity criterion = coverage rule, c = 0.5 (replaces the placed rule; placed kept as a measurement);
 text check (optional) permitted, runs at the chosen r.
 **Stage-0 candidates:** study A approach 1 K {5, 8, 13, 20}, approach 2 {5, 8, 13}; study B {5, 8, 13, 20} in both.
 **Key findings:** existence flat over K, value falls with K (option b); genre causes the K 20 T1 failure; without genre
@@ -153,9 +153,9 @@ W term spreads ideas towards their word neighbours (RL-325–327); **under KL wi
 (25132002 / 25132003; 2 missing). First check completeness (1,500 / 240), then report: W3 first (decides W1 keep vs
 W2 mass weights; W2 would redo λ calibration), then λ calibration (report outline in the last reply before compaction:
 completeness; r* by R2 with paired effect sizes — K 3 picks the smaller r; highest-grid-value rule not triggered
-provisionally; K protocol; pass-3 readings at new r incl. a would-be V1 at approach 2 K 20 r 1.5; what follows: λ per K for
+provisionally; K protocol; pass-3 measurements at new r incl. a would-be V1 at approach 2 K 20 r 1.5; what follows: λ per K for
 stage 1, W-a design p 0 / p 1 × 5 groups ≈ 400 fits, text check sample).
-**Next, one by one (owner 2026-11-23):** (1) go-ahead to remeasure readings that used the placed rule under the coverage
+**Next, one by one (owner 2026-11-23):** (1) go-ahead to remeasure measurements that used the placed rule under the coverage
 rule (list RL-344 / reply: stability gate, ghost, alignment vetoes; λ-rule stability guard; Track A levels incl. start
 tie-break and stability tests 1–3; placed-share flag; membership-mean view; S3 gate 1; sufficient members); (2) approve
 q = 0.5, m = 1 (members among covered entities; sensitivity q 0.3 / 0.7, m 3); (3) study B's λ calibration grid (B's r*
@@ -194,7 +194,7 @@ stage-0 pass 1 (needs owner's permission). Push via port 443 (memory reference-g
 - L2.6 complete: held-out captured share; per-fold recomputation; scoring weights; band = one-SE rule on the mean over
   hold-out groups of seed means; K = 32 unconditional, coarse-to-fine inside wide intervals, extension beyond 50 by ×1.25.
 - D1 (journal weighting) pre-registered: `D1_journal_preregistration.md` (measures, rule, Dunnett with own error,
-  999 shuffles, K reading rule, one J* per approach with cross-fits). δ from seed halves ÷ √2 everywhere.
+  999 shuffles, K interpretation rule, one J* per approach with cross-fits). δ from seed halves ÷ √2 everywhere.
 - Hold-out: 10 groups drawn, stage 1 uses all 10, stage 2 groups 1–5; documentation clarified (10% of eligible ties).
 - Stage 0 (loss: squared error vs KL) decided and pre-registered: before λ calibration and stage 1; J2, A0, terms off,
   coarse K, groups 1–5, conditional K = 32, re-check at final K; no planted worlds; measures membership agreement,

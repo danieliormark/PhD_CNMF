@@ -103,7 +103,7 @@ not stylistic; each one weakens a conclusion currently written into `CLAUDE.md` 
 1. **Four of ten scripts read the raw `np.diag(Z)` while selecting communities via the
    permutation-corrected `Z[k,π(k)]`** (`ghost_suspicious_cells_investigation.py:68`,
    `ghost_auth_collinearity_and_concentration.py:91`, `ghost_article_degree_vs_winner_loading.py:44`,
-   `ghost_lambda_z_sensitivity.py:55`). `CLAUDE.md` §4.20 designates the corrected reading as the only
+   `ghost_lambda_z_sensitivity.py:55`). `CLAUDE.md` §4.20 designates the corrected measurement as the only
    legitimate `Z_scaled` mass path. Measured impact: the correction actually fires (trusted *and*
    non-identity) in 5/60 v1 and 6/60 v2 cells for `S_Art_Auth`, and up to 23% of cells for
    `S_Auth_Affil` — so roughly 1 cell in 10 in the headline duopoly table read the wrong entries.
@@ -259,7 +259,7 @@ check**; `CLAUDE.md` §4.22 does not need correcting on this account. C3's arm (
 2000-epoch ceiling (flagged, not excluded, per `SESSION_PROTOCOL` §C.4) — its numbers are not
 treated as comparable; C3's arm (ii) shows `cu_auth` essentially unmoved (−0.008, consistent with
 "auth-collinearity ruled out in C3") while Herfindahl and `min_community_share` move slightly, both
-consistent with the existing "C3's ghost stays nearly unchanged" reading. **Single-seed, matching
+consistent with the existing "C3's ghost stays nearly unchanged" interpretation. **Single-seed, matching
 the original pilot's scope — not a multi-seed claim.**
 
 **0d. Correct `CLAUDE.md` §11's nnz table** for `S_Art_Journ` (24→13 T1, 35→13 T2) and note the
@@ -365,7 +365,7 @@ T1 `M_Atom_Child` has a 74% giant component and n_eff 1.00; `S_Art_Journ` is 11 
 components and n_eff 5.3).
 
 Then regress observed `n_eff` (Stage 1) on these fit-independent structural quantities. This separates
-**"the relation genuinely contains only ~2 blocks"** (B is a correct reading; not a model defect) from
+**"the relation genuinely contains only ~2 blocks"** (B is a correct interpretation; not a model defect) from
 **"the model failed to find blocks that are there"** (B is a defect worth a mechanism). It also closes
 FINDINGS §4's own named-but-never-run test ("singular value spectra of the three social relations have
 not been measured") — now at wider scope.
@@ -440,7 +440,7 @@ changes a production measurement, so it needs the evidence first.
 
 ## What this plan does NOT claim
 
-- Not that B is a defect — Stage 3 exists precisely because it may be a correct reading of the data.
+- Not that B is a defect — Stage 3 exists precisely because it may be a correct interpretation of the data.
 - Not that ghosts are real above noise — Stage 2 exists to find out, and gates Stage 4.
 - Not that removing affiliations helps C1 — Stage 0c tests whether that finding survives its confound.
 - Not a fix for anything at 22k scale; every threshold here is toy-corpus calibrated.
