@@ -465,7 +465,7 @@ k" below means entities in proportion to their loadings on dimension k.*
 16. **Person** — an author identity built from OpenAlex author IDs and ORCIDs under the identity rules R1–R6
    (`fullscale_pipeline/AUTHOR_IDENTITY.md`); bylines whose OpenAlex ID failed the rules are dropped from the author facet
    and from article×article ("kept bylines" = the others). 10,052 persons in the Psychology data set.
-17. **Shared-author tie** *(RL-529; replaces "co-authorship tie", which suggests collaboration between people; keep/drop pending, RL-530)* — a tie
+17. **Article×article tie** *(owner 2026-12-09, RL-531: "article*article tie is a better word use - far more exact"; replaces "co-authorship tie", which suggests collaboration between people, and "shared-author tie" (RL-529/530 records), retired)* — a tie
    (term 1) of approach 2's article×article matrix: articles A and B are tied when at least one person has a kept byline
    on both. It records the same person on two articles, not two people working together. Tie weight (decided 2026-10-27 /
    2026-11-01): x_AB = [Σ over shared persons p of 1/(n_p − 1)] ÷ |S_A ∪ S_B| ÷ (s_A s_B)^¼ (n_p = p's article count;
@@ -475,12 +475,13 @@ k" below means entities in proportion to their loadings on dimension k.*
    **"authors with more than two articles"** (persons with article count n_p > 2; 158 in the Psychology data set) and
    **"the set of all article pairs written by an author with more than two articles"** (n_p(n_p − 1)/2 pairs per author,
    all tied through that author). Earlier records using the retired words mean exactly these.)*
-19. **Data provenance of a result** *(proposed RL-529; keep/drop pending, RL-530)* — say which of three sources a number rests on: **(A) data only** (matrices, author
-   lists; no model); **(B) real fits** (fits to the real data; they supply dimensions, loadings, memberships, β); **(C)
-   planted worlds** (artificial data generated from real fits, then refitted; they supply reference distributions and
-   calibration rates). And say whether a finding is about **the method** (follows from the model's form or the reading's
-   construction, so it holds for other data) or about **our data** (Psychology data set, approach, K, these fitted
-   dimensions).
+19. **Data source of a result** *(RL-529; letter labels (A)/(B)/(C) RETIRED by the owner 2026-12-09, RL-531: "we better not
+   use provenance labels. Each of them stands for 2 words, so we can use the full 2 words names instead")* — say which
+   source a number rests on, by its full name: **data only** (matrices, author lists; no model); **real fits** (fits to
+   the real data; they supply dimensions, loadings, memberships, β); **planted worlds** (artificial data generated from
+   real fits, then refitted; they supply reference distributions and calibration rates). And say whether a finding is
+   about **the method** (follows from the model's form or the reading's construction, so it holds for other data) or
+   about **our data** (Psychology data set, approach, K, these fitted dimensions).
 
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 

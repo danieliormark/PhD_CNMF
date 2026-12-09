@@ -378,3 +378,18 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    retired terms marked) and the word rules in MEMORY: no "hub", "neighbour", "events" (say "scenarios"); "community
    link" = off-diagonal cell of a core matrix Z^(r), written out in full; "mixed membership" = an entity's loadings on
    several dimensions; communities are latent dimensions, not sets.
+6. **Full names, not letter or number labels (owner, 2026-12-09, RL-531):** "we better not use provenance labels. Each of
+   them stands for 2 words, so we can use the full 2 words names instead. We too frequently use letter labels for
+   approaches or other agenda points." Write "data only / real fits / planted worlds", not (A)/(B)/(C); write what an
+   agenda point or explanation is ("the explanation that a few authors bridge dimensions 1 and 2"), not "b2", "R3",
+   "W4", "E14". Where a numbered label is decided record vocabulary (approach 1 / 2, stages 0–4, RL numbers, GLOSSARY
+   E-entries as pointers), give its descriptive content beside it at first use in each response.
+7. **Levels of explanation (owner's draft, 2026-12-09, RL-531; refinements proposed, not decided).** Explanations can
+   work at four levels, and may combine them:
+   - **mathematical level** — how the mathematical principles used in the model work (functions, operations,
+     properties of mathematical objects);
+   - **model level** — the processes, step by step with few equations: "within process/function P we have n steps. On
+     step 1 we take this object o_i from matrix X_i and multiply it by …";
+   - **research level** — connects the abstract, generalisable model (planted worlds, other subsets) to our stage 0–4
+     study, whose data were obtained and measured in a very particular way;
+   - **theory level** — where many assumptions live and are taken from; rarely touched, kept in mind.

@@ -3787,3 +3787,9 @@ shared-author tie weight attributed to dimensions 1 and 2, refits of no-link wor
 exploratory, not significant over 84 cells; 58 % of that weight from authors with more than two articles (36 % overall),
 half of it from 14 authors vs 27–29 for pairs with similar tie weight. Proposed, not decided: keep or drop "shared-author
 tie" and the (A)/(B)/(C) labels.]*
+
+*[2026-12-09, **terms decided; levels of explanation drafted** (owner: "article*article tie is a better word use - far more
+exact"; "we better not use provenance labels"; RL-531). "Shared-author tie" above (RL-529/530) = article×article tie;
+"(A) data only / (B) real fits / (C) planted worlds" above = the full names without letters. Owner's four explanation
+levels (mathematical, model, research, theory) in SESSION_PROTOCOL §L item 7, draft; refinements and Lean tiers proposed
+in RL-531, not decided.]*

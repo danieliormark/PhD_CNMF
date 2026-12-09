@@ -7251,3 +7251,22 @@ significant after correcting for the 84 cells read. Of the tie weight between di
 with more than two articles (36 % over all shared-author tie weight), and half of it from 14 authors, against 27–29 for
 dimension pairs with a similar amount of tie weight." Proposed (not decided): keep or drop "shared-author tie" (term 17)
 and the provenance labels (A)/(B)/(C) (term 19), both coined in RL-529 without a proposal.
+
+### RL-531 — 2026-12-09 — Terms decided (article×article tie; no data-source letter labels; fewer labels); levels of explanation (owner's draft); Lean opinion (no computation)
+Owner: "1. As regards the proposed concepts: article*article tie is a better word use - far more exact. 2. we better not use
+provenance labels. Eah of them stands for 2 words, so we can use the full 2 words names instead. We too frequently use
+letter lables for approaches or other agenda poitns." **Decided (owner's words):** "shared-author tie" (RL-529/530) →
+"article×article tie" (GLOSSARY term 17); letter labels (A)/(B)/(C) retired → "data only", "real fits", "planted worlds"
+(term 19 renamed "Data source of a result"); SESSION_PROTOCOL §L item 6 (full names instead of letter/number labels;
+established numbered labels get their content beside them at first use). Owner's draft classification of explanation
+levels (mathematical, model, research, theory; levels may be combined; "not very comprehensively contemplated, so you can
+correct/propose things") recorded verbatim in §L item 7 as a draft. Proposed, not decided: the model level names which
+procedure it describes (the fit vs readings computed on a fit); the research level has a measurement part and an
+inference part, and "substantive" requests are read at the research level; reading dimensions in the field's terms stays
+at the research level (no fifth level); theory-level origin named where an assumption enters; checks per level. Owner
+asked whether Lean could verify claims not established in the literature: opinion given — suitable only for purely
+mathematical claims about our formulas; cannot reach claims about the solver, statistical behaviour or our data; formal
+statement must still be read against the prose claim; Lean/Mathlib not installed (home install possible, several GB);
+recommended tiers: numerical check on random instances → SymPy (1.14.0 in tensor_env) → Lean for few central unpublished
+mathematical claims → model triangulation for chains mixing levels; pilot offered, not started. Proposed concept: names
+"author-facet approach" (approach 1) / "article×article approach" (approach 2).
