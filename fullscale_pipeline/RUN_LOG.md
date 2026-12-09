@@ -7386,3 +7386,25 @@ does not reproduce the real author×article relation. Candidate cause, untested:
 whereas real authors' ties cluster (co-author groups, authors with more than two articles). Options for the owner (not
 started): check that cause on saved fits (fitted partner shares of authors, real vs worlds, by tie count); a comparison
 not affected by a relation-wide offset (new measure, needs approval); more no-link worlds (fits).
+
+### RL-537 — 2026-12-09 — Why the author-facet no-link worlds miss the real author×article relation: entity memberships, source real fit vs world refit (saved fits, no new fits)
+Owner: "yes, run the first check on saved fits". Scratch `q537_author_mixing.py` (not committed). Each of the 10 no-link
+worlds of stage `planted_bridges_a1` is generated from one real author-facet K-4 fit (its truth, core diagonal). Per
+entity: weighted membership share on its main dimension in the source real fit vs in the refit of the world's data (same
+entity; refit dimensions matched per facet), by tie count in the trial data (all relations). Median [range] over the 10
+worlds. Data sources: real fits vs planted worlds (built from them); the finding concerns the worlds' adequacy as a
+reference for our data. Measures: share of entities with main share < 0.9 (the "unmixed" threshold of the planted
+measurements); share whose main dimension is the same in refit and source fit.
+Authors (10,052; tie count 1: 561, 2: 6,905, 3–5: 2,444, 6–20: 142): main share < 0.9 — source fit vs refit: 1 tie 0.078
+[0.068, 0.098] vs 0.453 [0.440, 0.460]; 2 ties 0.286 [0.273, 0.295] vs 0.393 [0.384, 0.454]; 3–5 0.393 vs 0.398; 6–20 0.500
+vs 0.454. Same main dimension: 0.650 / 0.737 / 0.766 / 0.792. Articles (all ≥ 3 ties; 6–20: 754, 21+: 1,374): mixed 0.196
+vs 0.192 and 0.255 vs 0.183; same main 0.954 / 0.969. Organisations: 1 tie (936) mixed 0.169 vs 0.487, same main 0.510;
+2 ties 0.199 vs 0.339, 0.605; 3–5 0.168 vs 0.221, 0.761; 6+ refit not more mixed.
+Interpretation (assistant; no decision): confirmed in part — in the worlds, authors (and organisations) with one or two
+ties come out of the refit markedly more mixed than in the real fit they were generated from, and a quarter to a third of
+them change main dimension; articles do not. 7,466 of 10,052 authors have one or two ties, so the refits' author
+memberships, and with them the between-dimension author×article reconstruction (β 1.12–1.22, RL-536), differ from the real
+fits'. Consistent with the candidate cause (worlds redraw each author's ties independently from the memberships, so the
+real clustering of an author's articles is lost), not proof of it. Consequences: these worlds are not an adequate
+reference for seesaw cells involving author×article (RL-536 cells not read as evidence about our data); the bridge
+detection rates for authors and organisations (RL-535) are measured against a noisier baseline than the real fits show.

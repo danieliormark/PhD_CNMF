@@ -3820,3 +3820,10 @@ no-link worlds"; RL-536; no fits). 17 of 60 cells beyond all 10 worlds, mostly f
 refits over-rebuild author×article (β 1.12–1.22) where the real fits do not (0.96–1.11), so these worlds are not an
 adequate yardstick for author×article cells. Seesaw shape only weakly: author×article → author×affiliation {0,2} +0.033
 (planted link at ρ 0.3: +0.088 / +0.148); no family-wise signal. No decision; options listed in RL-536.]*
+
+*[2026-12-09, **author-facet no-link worlds: why they miss the real author×article relation** (owner: "yes, run the first
+check on saved fits"; RL-537; saved fits). Authors with one or two ties (7,466 of 10,052) come out of the world refits much
+more mixed than in the real fits the worlds were generated from (main share < 0.9: 0.45 vs 0.08 at one tie, 0.39 vs 0.29 at
+two), and 25–35 % change main dimension; articles do not. Consistent with independent redrawing of authors' ties losing
+the real clustering (not proven). These worlds are not an adequate reference for author×article seesaw cells; the RL-536
+cells are not read as evidence about our data. No decision.]*
