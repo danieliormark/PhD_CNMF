@@ -3776,3 +3776,14 @@ between-dimension amounts, not which pairs are tied; planted worlds without pers
 any shared-author relation; Bonferroni / Holm need thousands of worlds. Data-level (Psychology data set, approach 2, K 4,
 these dimensions): block numbers, the {1,2} excess and its concentration, the four child × article cells, the planted
 detection rates. Thesis line reworded with "share more authors".]*
+
+*[2026-12-09, **language rules; {1,2} thesis line corrected** (owner: "so far you tend to overinvent and overintroduce new
+conceptual entities … we can use authors with >2 papers instead of block authors"; RL-530; no computation). Decided:
+"block author" / "block of a person" retired → "authors with more than two articles" / "the set of all article pairs
+written by an author with more than two articles" (above and in RL-528/529 the old words mean exactly these); new
+concepts only through a "Proposed concepts" section at the end of a response; SESSION_PROTOCOL §L. The RL-529 thesis line
+("share more authors than four overlapping dimensions generate") is replaced: the fitted model rebuilds 81 % of the
+shared-author tie weight attributed to dimensions 1 and 2, refits of no-link worlds a median 102 % (q05 85 %);
+exploratory, not significant over 84 cells; 58 % of that weight from authors with more than two articles (36 % overall),
+half of it from 14 authors vs 27–29 for pairs with similar tie weight. Proposed, not decided: keep or drop "shared-author
+tie" and the (A)/(B)/(C) labels.]*

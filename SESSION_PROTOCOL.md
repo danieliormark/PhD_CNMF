@@ -354,3 +354,27 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
   `tools: Read, Write` (no Bash, Glob, Grep, Edit, web or agent tools), `model:` the reader model chosen for the check
   (e.g. `sonnet`, `haiku`); body: work only with the files named in the prompt; never open folders, keys or other files;
   never write or run code; one answer line per question in the rubric's format; reply with the counts per verdict.
+
+---
+
+## L. Language (owner, 2026-12-09; one place to look up the wording rules)
+
+1. **No new concepts by default (Occam's razor; extends C10–C11).** Describe a thing with the words that already name it,
+   even if the description is longer. Concrete precedent (RL-530): "block author" and "block of a person" were coined for
+   "authors with more than two articles" and "the set of all article pairs written by an author with more than two
+   articles"; they were retired because the reader then has to map the coined word back onto the plain substance.
+2. **Proposing a concept.** If a short name for a long description seems really needed, do not start using it. Put it in a
+   **"Proposed concepts"** section at the end of the response: the proposed name, its one-sentence definition, and why
+   the plain phrase is not enough. Use it only after the owner accepts it; then add it to GLOSSARY. The section appears
+   only when a proposal is made, not in every response.
+3. **Concepts from the literature are not new concepts.** A correctly used standard term (identity matrix, Jaccard
+   index, empirical p-value, …) is used and defined at first use (C10), with a verified citation where it has an author.
+4. **Every comparison names both sides concretely.** Say what is compared with what: which quantity, measured on which
+   data (data only / real fits / planted worlds, GLOSSARY term 19), against which reference. Do not compress a comparison
+   into a verb whose subject cannot do it (precedent, RL-530: "dimensions 1 and 2 share more authors than four
+   overlapping dimensions generate" — "overlapping" was undefined, dimensions do not "generate" authors, and the measured
+   quantity was a rebuild ratio, not a count of shared authors).
+5. **Use the agreed terms** in GLOSSARY ("Ties, community links and mixed memberships — terminology", terms 1–19,
+   retired terms marked) and the word rules in MEMORY: no "hub", "neighbour", "events" (say "scenarios"); "community
+   link" = off-diagonal cell of a core matrix Z^(r), written out in full; "mixed membership" = an entity's loadings on
+   several dimensions; communities are latent dimensions, not sets.

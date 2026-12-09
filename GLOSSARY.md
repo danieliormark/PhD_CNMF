@@ -465,16 +465,17 @@ k" below means entities in proportion to their loadings on dimension k.*
 16. **Person** — an author identity built from OpenAlex author IDs and ORCIDs under the identity rules R1–R6
    (`fullscale_pipeline/AUTHOR_IDENTITY.md`); bylines whose OpenAlex ID failed the rules are dropped from the author facet
    and from article×article ("kept bylines" = the others). 10,052 persons in the Psychology data set.
-17. **Shared-author tie** *(RL-529; replaces "co-authorship tie", which suggests collaboration between people)* — a tie
+17. **Shared-author tie** *(RL-529; replaces "co-authorship tie", which suggests collaboration between people; keep/drop pending, RL-530)* — a tie
    (term 1) of approach 2's article×article matrix: articles A and B are tied when at least one person has a kept byline
    on both. It records the same person on two articles, not two people working together. Tie weight (decided 2026-10-27 /
    2026-11-01): x_AB = [Σ over shared persons p of 1/(n_p − 1)] ÷ |S_A ∪ S_B| ÷ (s_A s_B)^¼ (n_p = p's article count;
    S_A = A's persons; s_A = Euclidean norm of A's row before the last step). 1,107 tied article pairs (2,214 non-zero
    cells, both triangles). A person's **part** of a tie = x_AB × (1/(n_p − 1)) ÷ Σ_shared 1/(n_q − 1) (exact split).
-18. **Block of a person; block author** — the article pairs among one person's articles: n_p(n_p − 1)/2 pairs, all tied
-   through that person. **Block author** = person with article count ≥ 3 (with 2 the block is one pair). "A tie lies in a
-   block" = the two articles share at least one block author.
-19. **Data provenance of a result** — say which of three sources a number rests on: **(A) data only** (matrices, author
+18. *(RETIRED 2026-12-09, owner, RL-530: "block of a person" and "block author" duplicated plain phrases. Write instead
+   **"authors with more than two articles"** (persons with article count n_p > 2; 158 in the Psychology data set) and
+   **"the set of all article pairs written by an author with more than two articles"** (n_p(n_p − 1)/2 pairs per author,
+   all tied through that author). Earlier records using the retired words mean exactly these.)*
+19. **Data provenance of a result** *(proposed RL-529; keep/drop pending, RL-530)* — say which of three sources a number rests on: **(A) data only** (matrices, author
    lists; no model); **(B) real fits** (fits to the real data; they supply dimensions, loadings, memberships, β); **(C)
    planted worlds** (artificial data generated from real fits, then refitted; they supply reference distributions and
    calibration rates). And say whether a finding is about **the method** (follows from the model's form or the reading's

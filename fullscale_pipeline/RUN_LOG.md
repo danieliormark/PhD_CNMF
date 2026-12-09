@@ -7231,3 +7231,23 @@ how they can be generalized: for the method we use or for the data we use". GLOS
 same person on two articles; weight formula; 1,107 tied pairs; a person's part), 18 (block of a person, block author
 n_p ≥ 3; "a tie lies in a block"), 19 (data provenance A / B / C; method vs our data). Dated notes at RL-527 and RL-528
 (RUN_LOG and design doc). Provenance and generality as in the design doc entry. No decision.
+
+### RL-530 — 2026-12-09 — Language rules (owner): "block author" retired; "Proposed concepts" section; SESSION_PROTOCOL §L; {1,2} thesis line corrected (no computation)
+Owner: "so far you tend to overinvent and overintroduce new conceptual entities breaking the occam's razor principle …
+I think we can use authors with >2 papers instead of block authors. Likewise we can say set of all article pairs written
+by an author with >2 papers"; new concepts only as proposals in a "proposed concepts section at the end of your
+responses … only when you believe the invention of a new concept is needed"; literature concepts excepted; "As an
+option, you can make a subsection devoted to language in the session protocol"; the RL-529 line "dimensions 1 and 2 share
+more authors than four overlapping dimensions generate" "reads horribly" ("overlap" between dimensions and "generation"
+undefined). **Decided (owner's words):** "block of a person" / "block author" → "authors with more than two articles" and
+"the set of all article pairs written by an author with more than two articles" (GLOSSARY term 18 retired; RL-528/529 and
+the design doc use the old words with exactly this meaning); new concepts only via a "Proposed concepts" section.
+**Done (offered option taken):** SESSION_PROTOCOL §L "Language". **Thesis line corrected:** the RL-529 line also misstated
+the quantity — the measured excess is a rebuild ratio β, not a count of shared authors. Corrected line: "In the
+Psychology data set at K 4, the fitted model rebuilds 81 % of the shared-author tie weight attributed to dimensions 1 and 2
+(median over 50 fits), while refits of data simulated from the same fits with no community links (dimensions related only
+through articles' loadings on several dimensions) rebuild a median 102 % (5th percentile 85 %). Exploratory: not
+significant after correcting for the 84 cells read. Of the tie weight between dimensions 1 and 2, 58 % comes from authors
+with more than two articles (36 % over all shared-author tie weight), and half of it from 14 authors, against 27–29 for
+dimension pairs with a similar amount of tie weight." Proposed (not decided): keep or drop "shared-author tie" (term 17)
+and the provenance labels (A)/(B)/(C) (term 19), both coined in RL-529 without a proposal.
