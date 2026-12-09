@@ -119,10 +119,10 @@ Row 8 shows the second cause applies to the author-facet approach. For the artic
 **Theory level.** In our extended sociosemantic framework (Roth & Cointet 2010; Basov, Breiger & Hellsten 2020), dimensions are heterogeneous interaction spaces, in which semantics, authors and institutional entities together make up the community.
 - An entity loading on two spaces is an actor or venue active in both.
 - A community link means two spaces are tied *as wholes*: a share of interactions crosses between them regardless of which entity carries it.
-- For journals and organisations our data cannot separate these two readings of the world, so the thesis can only claim the range for them.
+- For journals and organisations our data cannot separate these two descriptions, so the thesis can only claim the range for them.
 - For articles, children and authors it can in principle separate them. The separation is a modelling assumption (a link is spread over all of a dimension's entities, while mixedness belongs to particular entities), and that assumption comes from the model's form $U Z^{(r)} V^\top$, not from the theory.
 
-(Both citations are as recorded in the project's literature notes. What follows about links and mixedness is our model's reading of those spaces, not a claim of those authors.)
+(Both citations are as recorded in the project's literature notes. What follows about links and mixedness is how our model describes those spaces, not a claim of those authors.)
 
 ## 3. What the proposed fits would add, and what they would not
 
