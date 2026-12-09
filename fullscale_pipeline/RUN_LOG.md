@@ -7325,3 +7325,7 @@ measurements", "seesaw measurement", "readings only" → "measurements only"); i
 of texts; second reading by Sonnet). Not touched: owner quotes (paired double quotes, multi-line), file and job names,
 RL-532/533 (they discuss the word), corpus and G3 documents and generated result files (ordinary English or article
 titles about reading). The terminology notes at the top of RUN_LOG, design doc and FINDINGS updated accordingly.
+*Lean status (same day):* Mathlib cache downloaded with the system CA bundle (9,165 files, 0 failures). Test proof
+(`~/lean_pilot/Test.lean`: the three parts of an article×article tie sum to the tie, `field_simp`) compiles against
+Mathlib in about 2 min (loading Mathlib). Disk: `~/lean_pilot` 29 GB, `~/.elan` 7.2 GB, download cache `~/.cache/mathlib`
+2.2 GB (removable). Ready for a pilot claim chosen with the owner.
