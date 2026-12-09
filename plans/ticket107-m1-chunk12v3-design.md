@@ -3806,3 +3806,11 @@ SESSION_PROTOCOL §L items 7–8. Lean + Mathlib installed in `~/lean_pilot` for
 which have their values. Measurements are procedures we do after fit in which we apply the measures"; RL-533). Above, the
 "seesaw reading" = seesaw measurement (the seesaw score is its measure); "per-cell reading" = the per-cell comparison with
 no-link worlds (a measurement); "reading R-A" = interpretation R-A. GLOSSARY term 21.]*
+
+*[2026-12-09, **planted bridges, author-facet approach: results** (owner: "yes, adapt the script and report the results";
+RL-535; saved fits). Planted worlds only (author-facet approach, K 4). The planted author×article link is absorbed in 10 / 10
+worlds (core share 0.000 vs 0.229) and shows as a seesaw author×article → author×affiliation with a positive score in 10 / 10
+worlds on both planted pairs; author bridges never give a positive seesaw score, organisation bridges a weak opposite one
+in 1–3 / 10. Entity-level bridge detection is weak (AP authors 0.25 / 0.44, organisations 0.20 / 0.38, chance 0.10), and
+after an absorbed link bridges are nearly indistinguishable from link-made mixing among authors (AP 0.12 / 0.21).
+Homogeneity measurement: organisations respond to the link, not to bridges. No decision.]*

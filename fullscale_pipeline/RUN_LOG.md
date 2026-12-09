@@ -7329,3 +7329,35 @@ titles about reading). The terminology notes at the top of RUN_LOG, design doc a
 (`~/lean_pilot/Test.lean`: the three parts of an article×article tie sum to the tie, `field_simp`) compiles against
 Mathlib in about 2 min (loading Mathlib). Disk: `~/lean_pilot` 29 GB, `~/.elan` 7.2 GB, download cache `~/.cache/mathlib`
 2.2 GB (removable). Ready for a pilot claim chosen with the owner.
+
+### RL-535 — 2026-12-09 — Planted bridges, author-facet approach (approach 1): measurements and results (saved fits, no new fits)
+Owner: "yes, adapt the script and report the results". `fit/planted_bridges_readings.py --approach 1` (approach-2 path
+unchanged, not re-run): the arm's own worlds (stage `planted_bridges_a1`, RL-518): no-link 1–10, author bridges and
+organisation bridges × partner share m 0.25 / 0.5 × worlds 1–10, author×article community link ρ 0.3 worlds 1–10; 60 / 60
+converged, no community lost, per-facet match = joint match in every fit; 2 min 18 s, 8 workers →
+`fit/results/planted_bridges_a1/readings.json`; entity arrays `m1_fits/readings/planted_bridges_a1_entities.npz` (RDS).
+Added for this arm: seesaw measurement in every world (`community_link_readings.unit_planted`, as approach 2), each cell
+compared with the same cell in the 10 no-link worlds (line = their maximum; a new no-link world exceeds it with
+probability ≈ 1/11), counting also exceedances with a positive score; homogeneity measurement in every world; whether the
+planted link is kept in the core (as the approach-2 classes). All results are from planted worlds built from the
+author-facet approach's K-4 fits to the Psychology data set.
+(1) **Link outcome:** absorbed in 10 / 10 worlds; fitted core share on the planted pairs 0.000 vs planted 0.229.
+(2) **Seesaw:** β author×article on planted pairs 0.871 [0.846, 0.880] (no-link 1.174 [1.139, 1.222]); β author×affiliation
+1.131 [1.110, 1.188] (no-link 0.977 [0.963, 0.995]); cell author×article → author×affiliation, both planted pairs: above
+the line with a positive score in 10 / 10 worlds (medians 0.088 and 0.148; no-link medians −0.124 / −0.221, lines −0.073 /
+−0.177). Other pairs in link worlds: 20 of 400 cell-worlds above the line (16 positive), expected ≈ 36. Author bridges: the
+author×article cells exceed their lines in 7 / 10 (m 0.25) and 10 / 10 (m 0.5) worlds but never with a positive score
+(author×article β on planted pairs 1.135 / 1.103, no relation over-rebuilt). Organisation bridges: weak opposite seesaw
+author×affiliation → author×article in 1–3 / 10 worlds (author×affiliation β 0.958 / 0.962 vs 0.977).
+(3) **Bridge detection** (AP within tie-count bands, chance 0.10; median [range] over 10 worlds): authors 0.250 [0.169,
+0.262] / 0.443 [0.274, 0.484]; organisations 0.204 [0.124, 0.229] / 0.375 [0.215, 0.472] (m 0.25 / 0.5). Approach 2 for
+comparison (RL-521): articles 0.723 / 0.971, organisations 0.320 / 0.570. Author bridges: 490 of 649 have 2 ties. In no-link
+worlds 21.5 % of unmixed authors already have fitted partner share ≥ 0.10.
+(4) **False mixing under the link** (unmixed entities, link vs no-link world of the same seed): authors with fitted
+partner share ≥ 0.10 0.437 vs 0.215, ≥ 0.25 0.290 vs 0.100; articles 0.018 vs 0.011. Bridges vs link-world unmixed
+authors: AP 0.117 / 0.213 (vs no-link 0.254 / 0.461).
+(5) **Homogeneity measurement:** organisations respond to the link (μ 0.204 vs 0.164, pure share 0.403 vs 0.491), barely
+to bridges (μ 0.174–0.180); journals unchanged (μ 0.402–0.405).
+Limits: one link relation at one strength; no worlds with bridges and a link; no author×affiliation link worlds (not
+approved), so whether organisation bridges mimic such a link is untested; planted ties drawn independently (no clusters
+of articles by authors with more than two articles). Interpretation for the owner; no decision.

@@ -32,7 +32,15 @@
 #    the arm-A bridge worlds, beside the stored readings of the no-link and link worlds (n_min 2, tie-weighted over k).
 # Truth scale (RL-523): the true memberships use the planted truth on the expected data's scale; truth_Z.npz of fits made
 #    before RL-523 is converted on loading (planted_offdiag.saved_truth_on_data_scale).
+# Author-facet approach (approach 1; RL-518 arm, stage planted_bridges_a1; owner 2026-12-09: "yes, adapt the script and
+#    report the results"; RL-535): --approach 1. The arm holds its own no-link worlds (1-10), author and organisation
+#    bridges (m 0.25 / 0.5, worlds 1-10) and author x article community link worlds (rho 0.3, worlds 1-10). Bridge
+#    detection and false mixing as above, against the arm's own no-link worlds; no worlds with bridges and a link (no R4);
+#    homogeneity measurement (organisations: author x affiliation only; journals: article x journal only) in every world;
+#    seesaw measurement (fit/community_link_readings.unit_planted, the same code as approach 2) in every world, each cell
+#    (ordered relation pair x dimension pair) compared with the same cell in the 10 no-link worlds (line = their maximum).
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.planted_bridges_readings --out fit/results/planted_bridges/readings.json --workers 8
+#        approach 1: ... --approach 1 --out fit/results/planted_bridges_a1/readings.json
 import os
 os.environ["M1_ALIGNED"] = "0"                    # planted fits are read as fitted (no alignment files)
 import argparse, glob, json
@@ -44,7 +52,8 @@ from scipy.stats import rankdata
 ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
 PARTNER = np.array([1, 0, 3, 2])
 BANDS = (("2", 2, 2), ("3-5", 3, 5), ("6-20", 6, 20), ("21+", 21, 10 ** 9))
-FACETS = ("parent", "child", "article", "organisation", "journal")
+FACETS = ("parent", "child", "article", "author", "organisation", "journal")
+APPROACH = [2]                                     # set in main
 DEG = {}                                           # trial tie counts per facet (set in main, inherited by workers)
 ENT_OUT = ROOT + "/readings/planted_bridges_entities.npz"
 
@@ -148,6 +157,12 @@ def one(task):
            "min_cosine_joint": float(cos.min()), "facet_min_cosine": {f: float(c.min()) for f, c in L["fcos"].items()},
            "facet_map_equals_joint": {f: bool(all(L["maps"][f][k] == perm[k] for k in range(4))) for f in L["maps"]}}
     facets = [f for f in FACETS if f in L["WM"]]
+    if APPROACH[0] == 1:
+        from .community_link_readings import unit_planted
+        o = unit_planted(d.rstrip("/"))
+        out["seesaw_beta"] = {r: v["beta"] for r, v in o["seesaw"].items()}
+        out["shared_pairs"] = [list(p) for p in o["shared_pairs"]]
+        out["single"] = {r: {"facet": v["facet"], **v["by_n_min"][2]} for r, v in o["single"].items()}
     if kind == "bridge":
         b = w["bridges"]; f = b["facet"]
         main, tshare, fpart, fmain = facet_arrays(L, f)
@@ -179,6 +194,17 @@ def one(task):
                         sr = single_relation(rd, P, side, 4)
                         out["homogeneity"] = {"relation": rd.name, "facet": f, **sr["by_n_min"][2]}
     else:
+        if kind == "link" and APPROACH[0] == 1:          # is the planted link kept in the core? (as R4's classes)
+            from .planted_offdiag import make_world
+            from . import measures as M
+            rds, _, _, info_w = make_world(w)
+            os.environ["M1_ALIGNED"] = "0"
+            rd = {r.name: r for r in rds}[w["link_relation"]]
+            P_, T_ = M.parts(L["U"], L["Z"], rd, floor_zero=None)
+            Bt = np.array(info_w["relations"][rd.name]["truth_blocks"])
+            cells = [(p, q) for k, l in ((0, 1), (2, 3)) for p, q in ((k, l), (l, k))]
+            out["link"] = {"pair_share_fit": float(sum(P_[perm[p], perm[q]] for p, q in cells) / T_),
+                           "pair_share_planted": float(sum(Bt[p, q] for p, q in cells))}
         out["facets"] = {}
         for f in facets:
             if kind == "link" and f not in L["rel"][w["link_relation"]]:
@@ -348,14 +374,83 @@ def summarise(rows, ref_link_readings, ref_clr):
     return S
 
 
+def summarise_a1(rows):
+    """Author-facet approach: homogeneity measurement per world kind; seesaw cells against the same cell in the no-link
+    worlds (line = maximum over the no-link worlds)."""
+    from .community_link_readings import seesaw_scores
+    def tag(r):
+        if r["kind"] == "bridge":
+            return f'bridges {r["bridge"]["facet"]} {r["bridge"]["share"]}'
+        return "no link" if r["kind"] == "nolink" else f'link {r["world"]["link_relation"]} rho {r["world"]["rho"]}'
+    H = {}
+    for r in rows:
+        for rname, v in r["single"].items():
+            H.setdefault(f'{v["facet"]}|{tag(r)}', []).append(v.get("tie_weighted") or {})
+    out = {"homogeneity": {k: {q: _sum([t.get(q) for t in ts]) for q in ("mu", "phi_ratio", "lambda_max", "link_compatible_share", "pure_share")}
+                           for k, ts in sorted(H.items())}}
+    planted = {(0, 1), (2, 3)}
+    cells = {}                                         # tag -> cell -> list of scores
+    for r in rows:
+        prs = [tuple(p) for p in r["shared_pairs"]]
+        for sc in seesaw_scores(r["seesaw_beta"], prs, 4):
+            cells.setdefault(tag(r), {}).setdefault((sc[0], sc[1], sc[3], sc[4]), []).append(sc[5])
+    null = cells.get("no link", {})
+    line = {c: max(v) for c, v in null.items()}
+    out["seesaw_line"] = {"no_link_worlds": len(next(iter(null.values()))) if null else 0,
+                          "line_median": float(np.median(list(line.values()))) if line else None}
+    S = {}
+    for t, cs in sorted(cells.items()):
+        if t == "no link":
+            continue
+        rowsP, rowsO = [], []
+        for c, v in cs.items():
+            if c not in line:
+                continue
+            hits = int(sum(x > line[c] for x in v)); rec = {"cell": f"{c[0]}->{c[1]} {{{c[2]},{c[3]}}}", "hits": hits, "n": len(v),
+                                                            "hits_positive": int(sum((x > line[c]) and (x > 0) for x in v)),
+                                                            "median": float(np.median(v)), "line": float(line[c]),
+                                                            "no_link_median": float(np.median(null[c]))}
+            (rowsP if (c[2], c[3]) in planted else rowsO).append(rec)
+        S[t] = {"planted_pairs": sorted(rowsP, key=lambda q: -q["hits"]),
+                "other_pairs_hits": int(sum(q["hits"] for q in rowsO)), "other_pairs_cells": len(rowsO),
+                "other_pairs_hits_positive": int(sum(q["hits_positive"] for q in rowsO)),
+                "other_pairs_top": sorted(rowsO, key=lambda q: -q["hits"])[:6]}
+    out["seesaw"] = S
+    # beta of the author x article relation and the other relations on planted vs other pairs, per kind
+    B = {}
+    for r in rows:
+        for rel, b in r["seesaw_beta"].items():
+            b = np.array(b, float)
+            B.setdefault(f'{rel}|{tag(r)}', {"planted": [], "other": []})
+            B[f'{rel}|{tag(r)}']["planted"].append(float(np.nanmean([b[k, l] for k, l in planted])))
+            B[f'{rel}|{tag(r)}']["other"].append(float(np.nanmean([b[k, l] for k in range(4) for l in range(k + 1, 4) if (k, l) not in planted])))
+    out["beta"] = {k: {q: _sum(v[q]) for q in v} for k, v in sorted(B.items())}
+    lk = []
+    for r in rows:
+        if r["kind"] == "link" and "link" in r:
+            rec = r["link"]["pair_share_fit"] / r["link"]["pair_share_planted"]
+            lk.append({"ws": r["world"]["world_seed"], "recovery": rec, "pair_share_fit": r["link"]["pair_share_fit"],
+                       "pair_share_planted": r["link"]["pair_share_planted"], "min_cosine_joint": r["min_cosine_joint"],
+                       "class": "community lost" if r["min_cosine_joint"] < 0.5 else ("kept in core" if rec >= 0.5 else "absorbed")})
+    out["link_outcome"] = {"recovery": _sum([q["recovery"] for q in lk]), "pair_share_fit": _sum([q["pair_share_fit"] for q in lk]),
+                           "pair_share_planted": _sum([q["pair_share_planted"] for q in lk]),
+                           "classes": {c: sum(q["class"] == c for q in lk) for c in ("kept in core", "absorbed", "community lost")},
+                           "per_world": lk}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--link-worlds", type=int, default=20)
+    ap.add_argument("--approach", type=int, default=2)
     a = ap.parse_args()
-    DEG.update(trial_degrees(2))
+    APPROACH[0] = a.approach
+    DEG.update(trial_degrees(a.approach))
     from .planted_offdiag import journal_obs_rows
-    journal_obs_rows(2)                            # cached before the workers fork
+    journal_obs_rows(a.approach)                   # cached before the workers fork
+    if a.approach == 1:
+        return main_a1(a)
     tasks = [("bridge", d) for d in sorted(glob.glob(ROOT + "/planted_bridges/*/")) if os.path.exists(d + "measures.json")]
     ref = json.load(open("fit/results/planted_offdiag/readings.json"))["per_fit"]
     for x in ref:
@@ -396,6 +491,46 @@ def main():
                                                         if r["kind"] == "bridge" else list(r["facets"].items()))
                            for k, v in arrs.items() if k != "ent"})
     print("written", a.out, "and", ENT_OUT, flush=True)
+
+
+def _clean(o):
+    if isinstance(o, dict):
+        return {str(k): _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    if isinstance(o, np.ndarray):
+        return None
+    if isinstance(o, (np.floating,)):
+        return float(o)
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    return o
+
+
+def main_a1(a):
+    tasks = []
+    for d in sorted(glob.glob(ROOT + "/planted_bridges_a1/*/")):
+        if not os.path.exists(d + "measures.json"):
+            continue
+        w = json.load(open(d + "spec.json"))["job"]["world"]
+        tasks.append(("bridge" if w.get("bridges") else ("nolink" if w["link_relation"] == "none" else "link"), d))
+    print(len(tasks), "fits:", {k: sum(t[0] == k for t in tasks) for k in ("bridge", "nolink", "link")}, flush=True)
+    with Pool(a.workers) as pool:
+        rows = pool.map(one, tasks, chunksize=1)
+    S = summarise(rows, [], [])
+    for k in ("R4", "R4_reference_article_article_rho0.3", "R5"):
+        S.pop(k, None)
+    S["approach_1"] = summarise_a1(rows)
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    json.dump(_clean(S), open(a.out, "w"), indent=1)
+    ent_out = ROOT + "/readings/planted_bridges_a1_entities.npz"
+    np.savez_compressed(ent_out, **{f'{r["kind"]}|{r["world"]["link_relation"]}|{r["world"]["world_seed"]}|'
+                                    f'{r.get("bridge", {}).get("facet", "")}|{r.get("bridge", {}).get("share", "")}|{f}|{k}': v
+                                    for r in rows for f, arrs in ([(r["bridge"]["facet"], {"fpart": r["bridge"]["fpart"], "deg": r["bridge"]["deg"],
+                                                                                            "ctrl_fpart": r["bridge"]["ctrl_fpart"], "ctrl_deg": r["bridge"]["ctrl_deg"]})]
+                                                                 if r["kind"] == "bridge" else list(r["facets"].items()))
+                                    for k, v in arrs.items() if k != "ent"})
+    print("written", a.out, "and", ent_out, flush=True)
 
 
 if __name__ == "__main__":
