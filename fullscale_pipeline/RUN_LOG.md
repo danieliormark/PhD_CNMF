@@ -7361,3 +7361,28 @@ to bridges (μ 0.174–0.180); journals unchanged (μ 0.402–0.405).
 Limits: one link relation at one strength; no worlds with bridges and a link; no author×affiliation link worlds (not
 approved), so whether organisation bridges mimic such a link is untested; planted ties drawn independently (no clusters
 of articles by authors with more than two articles). Interpretation for the owner; no decision.
+
+### RL-536 — 2026-12-09 — Real author-facet K-4 fits vs the arm's 10 no-link worlds, seesaw per cell (saved measurements, no fits)
+Owner: "yes, compare the real fits against these no-link worlds". Scratch `q536_real_a1.py` (not committed): real fits =
+stage-2 approach-1 K-4 fits (10 hold-out groups × 5 seeds = 50; seesaw β from `fit/results/stage2/community_link_readings.json`);
+no-link worlds = the 10 of stage `planted_bridges_a1` (β recomputed with `community_link_readings.unit_planted`). Per cell
+(ordered relation pair × dimension pair; 60 cells): T = median over the 50 real fits, empirical p = (1 + #worlds ≥ T) / 11
+(smallest attainable 0.091; Bonferroni over 60 cells unreachable with 10 worlds). Data sources: real fits vs planted
+worlds; the finding concerns our data (author-facet approach, K 4, these dimensions) and the adequacy of these worlds.
+(1) 17 of 60 cells have T above all 10 worlds (p 0.091). Most have a negative real score (no seesaw shape): they reflect a
+relation-wide mismatch — the worlds' refits over-rebuild author×article between every dimension pair (β medians 1.12–1.22)
+while the real fits rebuild it at 0.96–1.11 ({0,1} 1.100, {0,2} 0.964, {0,3} 0.993, {1,2} 1.107, {1,3} 1.050, {2,3}
+0.997). The no-link description fails as the whole truth for author×article as a relation, not at one pair.
+(2) Seesaw shape (positive score) in the real fits: author×article → author×affiliation {0,2} median +0.033 (positive in
+72 % of fits; β 0.964 / 1.058 vs worlds 1.129 / 0.987; worlds' median −0.129, max −0.100); {0,3} +0.007 (56 %; β 0.993 /
+1.129); child×article → author×article and → parent×child {0,1} +0.024 (100 %; world max 0.021; child×article β 0.976 vs
+0.985). For scale: the planted author×article link at ρ 0.3 gave +0.088 / +0.148 (RL-535).
+(3) Family-wise (maximum over cells): real largest cell median 0.033; every world's largest cell ≥ it (world maxima
+median 0.063, max 0.102) → no family-wise signal on raw scores. Scaled per cell by the other worlds' upper spread: {0,2}
+5.75, exceeded by 2 of 10 world maxima (resolution too coarse to read).
+Interpretation (assistant; no decision): no clear sign of an absorbed community link in the author-facet fits; a weak
+seesaw shape between dimensions 0 and 2 (author×article under-, author×affiliation over-rebuilt), on a yardstick that
+does not reproduce the real author×article relation. Candidate cause, untested: planted ties are drawn independently,
+whereas real authors' ties cluster (co-author groups, authors with more than two articles). Options for the owner (not
+started): check that cause on saved fits (fitted partner shares of authors, real vs worlds, by tie count); a comparison
+not affected by a relation-wide offset (new measure, needs approval); more no-link worlds (fits).

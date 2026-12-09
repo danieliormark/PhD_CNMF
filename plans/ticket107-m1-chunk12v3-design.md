@@ -3814,3 +3814,9 @@ worlds on both planted pairs; author bridges never give a positive seesaw score,
 in 1–3 / 10. Entity-level bridge detection is weak (AP authors 0.25 / 0.44, organisations 0.20 / 0.38, chance 0.10), and
 after an absorbed link bridges are nearly indistinguishable from link-made mixing among authors (AP 0.12 / 0.21).
 Homogeneity measurement: organisations respond to the link, not to bridges. No decision.]*
+
+*[2026-12-09, **real author-facet K-4 fits vs the arm's no-link worlds** (owner: "yes, compare the real fits against these
+no-link worlds"; RL-536; no fits). 17 of 60 cells beyond all 10 worlds, mostly from a relation-wide mismatch: the worlds'
+refits over-rebuild author×article (β 1.12–1.22) where the real fits do not (0.96–1.11), so these worlds are not an
+adequate yardstick for author×article cells. Seesaw shape only weakly: author×article → author×affiliation {0,2} +0.033
+(planted link at ρ 0.3: +0.088 / +0.148); no family-wise signal. No decision; options listed in RL-536.]*
