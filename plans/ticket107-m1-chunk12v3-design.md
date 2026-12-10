@@ -3854,3 +3854,8 @@ by 19–26 % of the linked pair's score; open configuration gives {k,l} 17 % (sa
 44–48 % (two-facet design); no leakage with pure entities only. Consequences: planted worlds need open and closed
 configurations with mixed entities; a pair's score is to be compared with the pairs sharing a community (proposed, not
 decided). `fit/model_level_joint_links.py`, `fit/results/model_level/`.]*
+*[2026-12-10, **RL-547**: RL-546 maths checked (numerical + SymPy): determinant condition, sufficiency for the open
+configuration (explicit S), Gram-matrix argument and factor-analysis bound confirmed; corrections: U S ≥ 0 (not S ≥ 0)
+required; links always movable into loadings only in two-facet matrices; exploratory vs confirmatory factor analysis;
+closed-triangle absorbability shown only at 0.8; relative link strength scale-free only in same-facet matrices (two-facet:
+geometric mean √(Z_kl Z_lk/(Z_kk Z_ll))). "Leak", "open/closed configuration" withdrawn pending owner approval.]*

@@ -7557,3 +7557,23 @@ X2 → no score (no visible leakage). No-link scores ≤ 1e-15. Magnitudes not c
 noise-free); ratios: leaked / linked 0.19–0.26 (single link), 0.17 / ≤ 0 (open, same-facet), 0.44–0.48 (open, two-facet).
 Reply: ROLLING_NOTES "Latest output (10)". Proposed (not decided): name "relative link strength" Z_kl/√(Z_kk Z_ll); compare
 each pair's seesaw score with the pairs sharing one of its communities; planted worlds with open and closed configurations.
+*[2026-12-10, RL-547: corrections — section 2 of the reply: "S must be non-negative" → U S ≥ 0 required (S ≥ 0 sufficient, necessary when every community has a pure entity); "a link can be moved into the loadings" holds always only for two-facet matrices; "the data cannot choose oblique vs orthogonal" holds for exploratory, not confirmatory, factor analysis; "adding the k–l link makes absorption possible again" shown only at equal strengths 0.8. Relative link strength Z_kl/√(Z_kk Z_ll) is scale-free only for same-facet matrices.]*
+
+### RL-547 — 2026-12-10 — Checks of the RL-546 maths (numerical + SymPy) and corrections; owner's clarification questions (no fits)
+Owner: "1. How confident are you in the accuracy and correctness of your maths in 2 and 3? 2. … "absorption is possible
+only if Z is positive semidefinite." Do you mean the possibility of absorbtion mechanism under these conditions or that it
+can both exist and be observed …? Also what do you mean by semidefinite here? 3. … link score vs leak score. If you think
+these new concepts/measures should be introduced, then they should be properly discussed and deined. Moreover, I think we
+first need to define what a leak is. … 4. the concept of relative link strength sounds nice, but how confident are you in
+maths/chain of logical claims behind it? Maybe we could check it using one of the cheking mechanisms we have previously
+discussed?" (point 5 empty). Checks (SESSION_PROTOCOL §L 7a order; `fit/model_level_checks_rl547.py`, seconds):
+determinant of the 3 × 3 core with Z_kl = 0 = abc − a y² − b x² (SymPy ✓); condition x²/(ac) + y²/(bc) ≤ 1 vs smallest
+eigenvalue on 200,000 random cores: agree 200,000/200,000; explicit non-negative S with S Sᵀ = Z for the open
+configuration whenever the condition holds (SymPy ✓ → necessary and sufficient there, K 3); U Z Uᵀ positive semidefinite
+⇔ symmetric part of Z positive semidefinite for full-column-rank U ≥ 0: 3,000/3,000 random cases; factor-analysis bound
+ρ_kl ≥ ρ_km ρ_lm − √((1−ρ_km²)(1−ρ_lm²)) (SymPy ✓; 0.28 at 0.8 / 0.8); relative link strength invariant under column
+rescaling for same-facet matrices (SymPy ✓) but **not** for two-facet matrices (changes by √(c_l d_k / (c_k d_l)));
+there the geometric mean √(Z_kl Z_lk / (Z_kk Z_ll)) is invariant (SymPy ✓). Corrections recorded at RL-546. Not
+proven: masked diagonal (numerical support only, RL-546 Table 2); closed triangle in general. Lean / triangulation not
+proposed (standard linear algebra). "Leak/leakage", "open/closed configuration" were used without definition →
+withdrawn pending approval; proposed definitions in ROLLING_NOTES "Latest output (11)".

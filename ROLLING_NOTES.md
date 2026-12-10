@@ -937,3 +937,108 @@ Code and results: `fit/model_level_joint_links.py`, `fit/results/model_level/` (
 
 1. **Relative link strength** $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$. It compares a core-matrix cell with the two within-community cells it joins, and does not change when columns are rescaled. It would let us state the absorbability condition as "squared relative link strengths of k–m and l–m sum to at most 1".
 2. **Rule for interpreting seesaw scores (a new measurement rule, so it needs your approval):** compare each pair's score with the scores of the pairs that share one of its communities, and attribute a link to a pair only if it clearly exceeds them. I'd calibrate the margin in the planted worlds of point 2 above before proposing a value.
+
+## Latest output (11) (2026-12-10, reply to the owner's clarifications 1–4 on RL-546; RL-547)
+
+Point 5 of your message is empty. Was something cut off?
+
+## 1. How confident I am in the maths of sections 2 and 3
+
+I have now checked every claim in the order we decided (SESSION_PROTOCOL §L item 7a): a numerical check on random numbers, then a SymPy identity check. The algebra holds. Four statements were imprecise or too general, and I correct them below.
+
+**Table 1.** Claims of sections 2 and 3: check and result.
+- *Check*: SymPy = symbolic identity; random = random numbers, with the count of cases that agree.
+- *Status*: holds / corrected.
+
+| Claim | Check | Result | Status |
+|---|---|---|---|
+| $\Lambda\Phi\Lambda^\top = (\Lambda S)(\Lambda S)^\top$ when $\Phi = SS^\top$ | algebra | identity | holds |
+| "Whether to report oblique or orthogonal factors is a choice the data cannot make" | — | True for **exploratory** factor analysis. In **confirmatory** factor analysis, fixing some loadings to zero identifies Φ. That is the counterpart of our pure entities. | corrected |
+| "S must be non-negative" | — | The requirement is $U' = US \ge 0$. S ≥ 0 is enough. It is also necessary when every community has at least one pure entity. | corrected |
+| Table 1 of my last reply: "a link can be moved into the loadings" | — | Always true only for matrices joining two facets. In same-facet matrices it holds only under the condition of section 3. My section 2 contradicted my section 3. | corrected |
+| Factor-analysis bound $\rho_{kl} \ge \rho_{km}\rho_{lm} - \sqrt{(1-\rho_{km}^2)(1-\rho_{lm}^2)}$; 0.28 at 0.8 / 0.8 | SymPy | roots of the determinant match; 0.28 | holds |
+| Determinant of the core with $Z_{kl} = 0$ is $abc - a y^2 - b x^2$ | SymPy | identity | holds |
+| Positive semidefinite ⇔ $x^2/(ac) + y^2/(bc) \le 1$ | random, 200,000 cores | 200,000 / 200,000 | holds |
+| $UZU^\top$ positive semidefinite ⇔ Z positive semidefinite, for U ≥ 0 with independent columns | random, 3,000 cases (K 2–5) | 3,000 / 3,000 | holds, for the **symmetric part** of Z, (Z + Zᵀ)/2. I had left that implicit. |
+| When the condition holds, the open configuration can be absorbed | SymPy: an explicit non-negative S with $SS^\top = Z$ | identity | holds. So with 3 communities the condition is **necessary and sufficient**. |
+| "Adding the k–l link makes absorption possible again" | fit, one case | shown only for equal strengths 0.8 | corrected: shown for one case only, not in general |
+| Same arguments with the diagonal masked (as in production) | fit, one case | residual 0.0031 when not positive semidefinite | numerical support only. The proof covers the full matrix. |
+
+## 2. "Possible": in which sense? And what "semidefinite" means
+
+**Three questions need to be kept apart.**
+1. **Existence.** Is there a description with a diagonal core and mixed memberships that reproduces X_r exactly? This is what "absorption is possible" meant.
+2. **Choice.** Does the fit choose that description? This depends on the start, the optimiser and the other relational matrices, so it is an empirical question. At K 4 our planted fits did absorb a ρ 0.3 link (RL-538, Table 1, row 1).
+3. **Detection.** If a fit absorbs a link that cannot be absorbed exactly, its residual grows. Whether that is visible in sparse, noisy data is also an empirical question.
+
+**What follows from question 1:**
+- **If such a description exists,** X_r alone cannot tell a community link from mixed memberships. The link cannot be observed from that matrix.
+- **If it does not exist,** the link can be observed in principle: a fit that absorbs it pays with a residual.
+
+So "absorption is possible only if Z is positive semidefinite" answers question 1. When Z is not positive semidefinite, the link is identified in that matrix. It is then observable in principle, but questions 2 and 3 are still open.
+
+**Positive semidefinite, defined.** A symmetric matrix A is positive semidefinite if $y^\top A y \ge 0$ for every vector y. Equivalently, all its eigenvalues are ≥ 0.
+
+Worked example:
+
+$$A = \begin{pmatrix} 1 & \rho \\ \rho & 1 \end{pmatrix},\quad y = (1, -1):\quad y^\top A y = 1 - 2\rho + 1 = 2 - 2\rho.$$
+
+The eigenvalues are 1 + ρ and 1 − ρ. So A is positive semidefinite exactly when ρ ≤ 1, i.e. when the link is no stronger than the within-community cells.
+
+**Why it matters, geometrically.**
+- A matrix whose cells are overlaps (inner products) of vectors is always positive semidefinite.
+- The absorbed description writes every reconstructed article×article value as such an overlap: $\hat x_{ij} = \sum_k u'_{ik}\,d_k\,u'_{jk}$. That is the overlap of the two articles' rescaled membership vectors.
+- With no k–l link, the k and l vectors do not overlap, so they point in perpendicular directions.
+- The m vector must overlap with the k vector by x and with the l vector by y.
+- By Pythagoras, a vector's squared length is at least the sum of its squared projections on two perpendicular directions. That gives $c \ge x^2/a + y^2/b$, which is the condition.
+- Example: a = b = c = 1 and x = y = 0.8. The m vector would need squared length at least 1.28, but its own within-community value is 1. So no such vectors exist.
+
+This argument needs the same factor matrix at both ends. For matrices joining two facets there is no such restriction: Z can always be moved into the column facet's loadings.
+
+## 3. Leak: what I meant, and a proper definition
+
+You are right. I used "leak", "leakage", "open configuration" and "closed configuration" without defining them or asking first. I withdraw them from the text and propose them properly below.
+
+**Absorption** (GLOSSARY term 8) happens **in the fit**: the fit reconstructs the observed values a link generated through mixed memberships instead of an off-diagonal core-matrix cell. That matches your recollection.
+
+**What I called leakage happens after the fit, in our measure.**
+- β (term 9) splits each cell's observed and reconstructed values over community pairs, using weights from both ends' membership profiles:
+
+$$w_{ij}\{k,l\} = p_{ik}\,q_{jl} + p_{il}\,q_{jk}.$$
+
+- A cell can be under-reconstructed because of a link in pair {k, m}.
+- If one of its ends also has a k loading and the other an l loading, part of that under-reconstruction is attributed to {k, l}.
+
+**Worked example** (ρ 0.3, link k–m, absorbed):
+- Entity j truly loads only on m. After absorption, its profile becomes (0.23, 0, 0.77) for (k, l, m).
+- Entity i is truly mixed: (0.5, 0.5, 0).
+- The observed value of cell (i, j) contains a part due to the k–m link. A fit that absorbs the link under-reconstructs this cell, because absorbing costs accuracy in the other relational matrices.
+- This cell's weight on {k, l} is $0.5 \cdot 0 + 0.5 \cdot 0.23 = 0.115$.
+
+So 11.5 % of this cell's under-reconstruction is attributed to {k, l}, although k and l have no link. This is a property of the attribution in term 6, not a process in the model.
+
+## 4. Relative link strength: how confident, and checked
+
+**Checked with SymPy.**
+- **Same-facet matrices (article×article):** $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ does not change when columns are rescaled. Confirmed.
+- **Matrices joining two facets:** my claim was **wrong**. Rescaling the row facet's columns by c and the column facet's by d multiplies the measure by $\sqrt{c_l d_k/(c_k d_l)}$. What does stay unchanged there is the geometric mean over both directions, $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$ (SymPy, confirmed).
+
+This matters for us because column scales are not determined by the fit (CLAUDE.md §4.3, ticket 79).
+
+**Two limits of logic, not of algebra:**
+- Our real fits have diagonal cores, so the measure is 0 there. It describes a core that **contains** links: a planted truth, or a hypothetical core with links put back. It is not an instrument for real fits.
+- Its use is to state the identification condition scale-free. That condition holds only for same-facet matrices: with 3 communities and one pair unlinked, the squared values must sum to at most 1. With more communities, the rescaled core must be positive semidefinite (necessary), and I have shown sufficiency only for the 3-community open configuration. It would also describe planted link strengths scale-free.
+
+**Which checking mechanism.** The numerical and SymPy checks are done. I do not propose Lean or triangulation now:
+- These are standard linear-algebra facts (determinants, overlap matrices), and §L item 7a reserves Lean for central, unpublished claims.
+- Triangulation would fit a later argument that mixes levels, such as "this configuration is identified in our data", if it ever becomes part of the thesis argument.
+
+Corrections are recorded at RL-546, the checks as RL-547 (`fit/model_level_checks_rl547.py`), with a design-doc note.
+
+## Proposed concepts
+
+1. **Relative link strength.** For same-facet matrices, $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ on the symmetric part of Z. For matrices joining two facets, $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$. Defined only for cores that contain links (planted truth or a hypothetical core), not for real fits.
+2. **Open and closed configuration** (of three communities k, l, m). Open: two community links share one community (k–m and l–m) and the third pair (k–l) has none. Closed: all three pairs are linked.
+3. **Attribution spillover.** A departure of β from 1, and so a seesaw score, in a community pair without a link, caused by a link in another pair through the membership-weighted attribution of term 6. It can be identified only where the truth is known (planted worlds).
+   - **Spillover ratio (a new measure):** the seesaw score of an unlinked pair divided by the score of the linked pair that shares a community with it, in planted worlds.
+   - The rule I proposed last time (compare each pair with the pairs sharing a community) would be calibrated on this ratio. It waits on this concept.
