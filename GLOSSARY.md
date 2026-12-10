@@ -519,6 +519,11 @@ k" below means entities in proportion to their loadings on dimension k.*
    none. **Closed community triad:** all three pairs are linked. The name is borrowed from network science for brevity
    only; results about triads of entities are not implied for communities.
 
+**Notation note (owner, 2026-12-10, RL-550)** — "relational matrix" means a matrix joining two different facets unless
+stated otherwise; one facet on both sides (article×article) = "same-facet relational matrix". Different relational matrices
+are written X_{r1}, X_{r2}, …; the prime ′ marks only a changed version of the same object (U′ = U S). Older entries using
+r, r′ are read as r1, r2.
+
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 
 Fuller answers to questions that come up repeatedly. Before explaining one of these again, the assistant points to the

@@ -3868,3 +3868,7 @@ the facets involved; the other matrix's core diagonal) via the monomial-inverse 
 separated the article's needs from mechanism research and asked whether planted worlds can be judged: literature tools
 (posterior predictive checks, network GOF, plasmode, specific utility, ADEMP) refute or show robustness, never certify.
 Proposals 1–3 (observable checks, no-link range, conditional reporting rule) not decided.]*
+*[2026-12-10, **RL-550**: owner's notation rules (relational matrix = two facets by default; X_{r1}, X_{r2}). E15
+corollary not independently checked (gap U_A′ = U_A S filled by a rank argument); Lean offered. Research-level role of
+planted worlds proposed: failure demonstrations and effect directions (no realism needed) vs power / null /
+interpretation (realism needed); resampling yardstick and world-family reporting proposed, not decided.]*

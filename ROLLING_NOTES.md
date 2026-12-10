@@ -1290,3 +1290,88 @@ None. I use the literature terms "posterior predictive check", "plasmode" and "s
 Recorded as RL-549 in the RUN_LOG, the design doc, GLOSSARY E15 and ROLLING_NOTES "Latest output (13)"; committed and pushed.
 
 Should I next design proposals 1–2 of part B in detail, or first elaborate attribution spillover (still pending from RL-548)?
+
+## Latest output (14) (2026-12-10, reply to A1, A3.1–A3.3 and the research-level value of planted worlds; RL-550)
+
+## A1 and A3.1: two language rules, now recorded
+
+1. **"Relational matrix" means a matrix joining two different facets** unless stated otherwise. A matrix with the same facet in rows and columns (article×article) is always called a *same-facet relational matrix*.
+2. **Different relational matrices are written $X_{r_1}, X_{r_2}, \dots$**, never $X_r$ and $X_{r'}$. The prime is kept for a *changed version* of the same object, as in $U_A' = U_A S$ below. Seesaw comparisons are now written $(X_{r_1} \to X_{r_2}, \{k,l\})$.
+
+Both are added to SESSION_PROTOCOL §L item 5, to GLOSSARY, and to my standing notes.
+
+## A3.2: Has the proof been checked anywhere?
+
+The parts differ:
+
+**Table 1.** What has been checked in the proof of the E15 claim (RL-549).
+
+| Part | Checked by | Status |
+|---|---|---|
+| Lemma: a non-negative matrix with a non-negative inverse is monomial | literature (Berman & Plemmons 1994; Plemmons & Cline 1972); 147,425 random matrices, K 2–5; SymPy for K = 2 | published and checked numerically. I confirmed the citation through a secondary source and the 1972 paper's abstract; I did not read the book page |
+| Steps 1–3 (pure entities ⇒ S ≥ 0; cancelling the factor matrices; applying the lemma) | only my own derivation | **not checked independently** |
+
+**Re-reading the steps now, I found a gap.** I assumed that any alternative description has loadings of the form $U_A' = U_A S$.
+- This holds, but it needs an argument. $X_{r_2}$'s reconstruction has rank K, so its column space is the column space of $U_A$. Any exact alternative must have the same column space, so $U_A' = U_A S$ with S invertible. The rank of the product forces this, so no extra assumption is needed; but the step was missing from my write-up.
+- I also stated "pure entity" as exact zeros on other communities. Our fits clamp loadings at 1e-7, so on real fits the theorem holds only approximately.
+
+**About my earlier judgement on Lean.** I said Lean was not needed. By our checking order (SESSION_PROTOCOL §L 7a), Lean is for *central, unpublished, purely mathematical* claims. The corollary is all three, since the seesaw interpretation rests on it. So that judgement was wrong. Only the lemma is published.
+- The Lean pilot has Mathlib.
+- I don't know whether Mathlib already contains the monomial lemma. If it doesn't, proving it in Lean for general K is real work, of the order of hours, with compile time on the login node.
+
+## A3.3: Pure entities in the fit
+
+Yes, cheaply. For each facet and community, count the entities whose weighted membership share on that community is at least a cutoff, e.g. 0.99, in the saved fits. Exact purity cannot be seen because of the 1e-7 clamp. This count would be a new measure, so it needs your approval first.
+
+## What do planted worlds add at the research level?
+
+The useful split is not "good vs bad worlds". It is **what kind of claim** a world supports. Some claims need the world to be realistic; others need only that the world is *possible*, meaning our data cannot rule it out.
+
+**Table 2.** Uses of planted worlds for the seesaw / absorption questions.
+- *Needs a realistic world?*: whether the claim transfers to our data only if the world resembles the real data-generating process.
+- *Status*: what our record already has.
+
+| Use | Claim it supports | Needs a realistic world? | Status |
+|---|---|---|---|
+| 1. Code check | the pipeline recovers a known truth when the truth is easy | no | done (code-check worlds) |
+| 2. Demonstrating a failure | "the fit *can* turn a planted link into mixed memberships, so a diagonal fitted core does not show that no link exists" | no: one world that our data cannot rule out is enough | done: RL-503, where article×article links at ρ 0.1 were never recovered and single-relation facets never recovered links |
+| 3. The mechanism under real estimation | what noise, sparsity, the optimiser and the regularisers add to the exact algebra of the model-level results | direction of effects: weakly; sizes: yes | partly (RL-503, RL-527) |
+| 4. Power | "a link of strength ρ would be detected with probability x" | yes, for the numbers | gives numbers only *under the world's assumptions* |
+| 5. Noise yardstick (no-link worlds) | "this β departure is larger than without links" | **yes, most strongly** | weak: see below |
+| 6. Interpretation | "this real score is a link" or "this is spillover" | yes | not established |
+
+**Why use 5 is the weakest.**
+- Fitted-truth worlds take their memberships from the real fit. That fit has diagonal cores, so if real links were absorbed, those worlds already carry the mixed memberships the absorption produced.
+- A no-link world built this way can therefore reproduce the real seesaw *without* a link. Comparing the real score with it is then biased towards "no difference".
+- This is the circularity we noted earlier.
+- The world type also matters a lot: RL-503 recovery at ρ 0.3 was 0.15 (fitted truth) vs 0.84 (synthetic truth), a difference of 0.69, about 6 standard errors.
+
+**So, at the research level, planted worlds add two things that do not depend on their realism:**
+- **Use 2.** Demonstrations that the method *can* fail in a stated way. Together with the model-level proof, this supports the article's central caution: the absence of fitted links is not evidence that there are no links.
+- **Use 3 (direction only).** Effects that hold in every world type we tried. Their direction can be reported, but not their size.
+
+Everything that turns a real score into a statement about our data (uses 4–6) rests on realism that we cannot measure. Observable checks can refute a world but never confirm it. I agree with you on that part.
+
+**Two ways around it, so that uses 4–6 do not rest on one world.** Both are proposals and not decided.
+1. **A noise yardstick without a planted world.**
+   - Refit the real data from several starts, and on resampled real data (articles drawn with replacement). The spread of β and seesaw across these refits is the measure's noise on our data.
+   - This assumes only that articles are exchangeable. It does not assume a generative model.
+   - It answers "is this departure larger than noise?", not "is it a link?".
+   - It needs fits, which you would submit.
+2. **Report over a family of worlds, not one.** Accept a claim about our data only if it holds in every world type our data cannot rule out (fitted truth, synthetic truth, different shares of mixed entities). This replaces "is the world good?", which we cannot answer, with "does the conclusion depend on which world is right?", which we can. If it depends, the article says so.
+
+**What this would mean for the article.**
+- β and the seesaw are reported as descriptions, with a resampling noise yardstick (proposal 1).
+- Planted worlds are used for uses 2 and 3: what the method can miss, and in which direction.
+- The no-link worlds would no longer serve as the null for real scores.
+- Link claims are made only if they hold across the family (proposal 2). Otherwise the article reports "link evidence not established".
+
+## Proposed concepts
+
+None.
+
+Recorded as RL-550 in RUN_LOG, SESSION_PROTOCOL §L, GLOSSARY, the design doc and ROLLING_NOTES "Latest output (14)"; committed and pushed.
+
+Is this research-level framing of planted worlds (uses 2–3 kept, uses 4–6 conditional, proposals 1–2) the direction you want, before I design anything in detail?
+
+Should I try to formalise the E15 corollary in the Lean pilot? First I would check whether Mathlib already has the lemma; it may take a few hours of work and compile time on the login node.

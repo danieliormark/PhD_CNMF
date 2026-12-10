@@ -391,6 +391,11 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    {k, l})"; write "84 comparisons" (article×article approach: 14 ordered matrix pairs × 6 community pairs at K 4) and
    "60 comparisons" (author-facet approach: 10 × 6), not "84 cells" / "60 cells". Applies to new text; older records keep
    their wording.
+   *(Owner, 2026-12-10, RL-550: "I propose presuming a 2-facet matrix as a default matrix … when we use 'relational matrix'
+   we assume 2 different facets. Otherwise we should specify"; "better to have rsubscript1 and rsubscript2 … instead of r and r'")*
+   "relational matrix" = two different facets by default; one facet on both sides is always a "same-facet relational
+   matrix". Different relational matrices are X_{r1}, X_{r2}, … (never X_r, X_r′); the prime marks only a changed version of
+   the same object (U_A′ = U_A S). Seesaw comparison: (X_{r1} → X_{r2}, {k, l}).
 6. **Full names, not letter or number labels (owner, 2026-12-09, RL-531):** "we better not use provenance labels. Each of
    them stands for 2 words, so we can use the full 2 words names instead. We too frequently use letter labels for
    approaches or other agenda points." Write "data only / real fits / planted worlds", not (A)/(B)/(C); write what an

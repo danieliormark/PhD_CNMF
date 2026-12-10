@@ -7629,3 +7629,26 @@ how good are our planted worlds, we can say very little about the measures based
   data (ties per entity per matrix, single-matrix share, density); (2) real β/seesaw against the no-link worlds' range;
   (3) reporting rule: link claims only where fitted- and synthetic-truth worlds agree and check 1 passes, stated
   conditionally.
+
+### RL-550 — 2026-12-10 — Notation rules (two-facet default; r1, r2); proof check status of the E15 corollary; pure-entity count (proposal); research-level value of planted worlds (no fits)
+Owner: "A1. I propose presuming a 2-facet matrix as a default matrix … A3.1 … better to have rsubscript1 and rsubscript2,
+etc. instead of r and r' … A3.2 have you checked your proof anywhere? A3.3 can we check in the fit whether we have
+communities with pire entities? … consider on the research level what is the added value of planted worlds and/including
+the no link worlds tests regarding the seesaw/absorbtion etc mechanisms? Because as far as I understand using them relies
+on assumptions that our planted workds are sufficiently good, which we apparently cannot measure."
+* **Owner's rules recorded** (SESSION_PROTOCOL §L 5, GLOSSARY notation note): relational matrix = two facets by default;
+  "same-facet relational matrix" otherwise; X_{r1}, X_{r2}; prime only for changed versions.
+* A3.2: lemma = literature + numerical + SymPy (citation verified via secondary source and the 1972 abstract, book page not
+  read); corollary steps checked by nothing but my derivation. Gap found on re-reading: U_A′ = U_A S was assumed; it
+  follows from rank K of X̂_{r2} (column spaces equal), now stated. "Pure" is exact zeros; fits clamp at 1e-7, so on real
+  fits the result holds only approximately. Correction: RL-549 said Lean not needed; by §L 7a (central, unpublished,
+  purely mathematical) the corollary qualifies. Lean formalisation offered, awaiting owner.
+* A3.3: count per facet and community of entities with weighted share ≥ cutoff (e.g. 0.99) on saved fits — new measure,
+  proposed, not approved.
+* Planted worlds, research level: uses that need no realism — code check; demonstrating a failure (RL-503: no recovery at
+  article×article ρ 0.1, none in single-relation facets); direction of effects across world types. Uses that need
+  realism — power, no-link null, interpreting real scores. No-link fitted-truth worlds inherit the real fit's (possibly
+  absorbed) memberships → null biased towards "no difference"; world type changed recovery by 0.69 (≈ 6 SE, RL-503).
+  Proposed (NOT decided): (1) noise yardstick from real-data refits (starts + article resampling, needs fits); (2) claims
+  about our data only if they hold across the family of world types not ruled out; article framing: β / seesaw as
+  descriptions, planted worlds for failure demonstration and direction, no-link worlds no longer the null.
