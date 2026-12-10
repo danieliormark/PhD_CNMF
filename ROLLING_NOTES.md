@@ -38,7 +38,7 @@
 ## Short answer
 
 1. **The goal needs one change.** Single-relation facets (journals, organisations) have no seesaw. For them the uncertainty comes from something else: inside one relation, a community link and mixed memberships of the facet's entities produce exactly the same reconstruction. No fit can remove that uncertainty. We can only report it as a range, and the instrument for that range already exists: the admissible-link range λ_max and the homogeneity measurement (GLOSSARY term 12). The seesaw belongs to facets that take part in several relations (articles, children, authors). For those facets, restoring the "true" memberships and links is possible in principle, but we have no instrument for it yet.
-2. **What the current results say about our data.** At K 4 the real fits rebuild the data with diagonal cores. So any community link that exists in the data is hidden in mixed memberships. We have found no data finding that a community link exists:
+2. **What the current results say about our data.** At K 4 the real fits reconstruct the data with diagonal cores. So any community link that exists in the data is hidden in mixed memberships. We have found no data finding that a community link exists:
    - The article×article approach has one exploratory cell, dimensions {1, 2}.
    - The author-facet approach has no cell we can interpret yet, because its no-link worlds are not an adequate yardstick (RL-537).
 3. **What the method findings say.** In planted worlds the seesaw finds an absorbed community link, and bridging entities without a community link do not imitate it. Finding *which* entities are falsely mixed works poorly for entities with few ties.
@@ -51,7 +51,7 @@ Data sources are named in full throughout: **data only**, **real fits**, **plant
 ## 1. Why the two kinds of facet have different uncertainties (mathematical level)
 
 **Notation.**
-- A relation r is rebuilt as $\hat X_r = U\,Z^{(r)}\,V^\top$.
+- A relational matrix X_r (representing relation r) is reconstructed as $\hat X_r = U\,Z^{(r)}\,V^\top$.
 - U holds the row entities' loadings: one row per entity, one column per dimension.
 - V holds the column entities' loadings in the same way.
 - Z^(r) is relation r's **core matrix**, K × K.
@@ -69,7 +69,7 @@ First multiply the row u by the matrix (row × matrix: each result entry is the 
 
 $$uZ = (1\cdot 1 + 0\cdot 0,\; 1\cdot 0.3 + 0\cdot 1) = (1,\ 0.3).$$
 
-Then the rebuilt tie is $\hat x = (1, 0.3)\cdot(0, 1) = 0.3$.
+Then the reconstructed tie is $\hat x = (1, 0.3)\cdot(0, 1) = 0.3$.
 
 *World without a community link.* Take the identity matrix I as the core matrix: 1 on the diagonal, 0 elsewhere. Give the journal mixed loadings, v′ = Zv, which works out to (0.3, 1). Then
 
@@ -80,7 +80,7 @@ The tie is the same. The same holds for every article and every tie of this rela
 **Facets in several relations differ.** An article appears in child×article, article×article, article×affiliation and article×journal.
 - Suppose the article×article ties carry a community link, and the fit replaces it with mixed article loadings.
 - Those same mixed loadings then enter the article's other relations, where the data do not support them.
-- The result is a pair under-rebuilt in one relation and over-rebuilt in another. The seesaw score
+- The result is a pair under-reconstructed in one relation and over-reconstructed in another. The seesaw score
 
 $$s = \min(1-\beta_r,\ \beta_{r'}-1)$$
 
@@ -161,7 +161,7 @@ Row 8 shows the second cause applies to the author-facet approach. For the artic
 
 **Proposal (not decided; a new measurement, so it needs your approval).** Restoration would go in two steps:
 1. **Locate the absorbed link.** Find the share of each entity's mixedness that its other relations do not support. This is the earlier proposal 2, cross-relation support of an entity's mixedness, computed on saved fits.
-2. **Move that share back into the core matrix Z^(r)** of the relation where the pair is under-rebuilt. Alternatively, refit with a penalty on membership mixedness. That ties into the open penalty question.
+2. **Move that share back into the core matrix Z^(r)** of the relation where the pair is under-reconstructed. Alternatively, refit with a penalty on membership mixedness. That ties into the open penalty question.
 
 Either version must first be tested in planted worlds where the truth is known:
 - Does it recover the planted link and the planted memberships?
@@ -401,3 +401,84 @@ Our weight deliberately leaves the core matrix out. It is a measurement conventi
    - At the level of one community k, {1, 2} is mixed with {1, 3} and {1, 4}.
 3. **The cost of pairs is the number of comparisons.** The article×article approach has 84 cells, so each cell must survive a correction for 84 comparisons. In the author-facet approach, with 10 no-link worlds, the smallest attainable p is 0.091. A coarser measure would have more power but could not say which pair is involved.
 4. **The second pairwise element: two relations r and r′.** One relation's β alone can be below 1 for other reasons, such as relation weighting, sparsity or regularisers. Absorption specifically shows as an offset between two relations that share a facet, because the facet's mixed memberships are the same in both relations. That is why the seesaw score combines β_r and β_r′ for the same community pair.
+
+## Latest output (4) (2026-12-10, reply to 0b2.1 w_ij, 0b2.2 renaming/rewriting approved, 0b3 coarser measures; RL-541)
+
+## 0b2.1. Where w_ij{k, l} comes from, and what it means
+
+$$w_{ij}\{k,l\} = p_{ik}\,q_{jl} + p_{il}\,q_{jk}$$
+
+**Where it comes from.** We compute w after the fit, from the fit's factor matrices only:
+- p_i comes from entity i's row of the row facet's factor matrix, and q_j from entity j's row of the column facet's factor matrix.
+- Each is turned into a weighted membership: divide by the column lengths, multiply by the column weights, rescale the row to sum to 1.
+- w uses no core matrix and no data values. It is neither a parameter nor an output of the fit.
+
+**Model level.**
+- **Values and their sum.** w lies between 0 and 1. For each cell, the weights of all unordered pairs, including the diagonal ones {k, k} (w = p_ik q_jk), add up to 1. The weight is:
+  - 1 when one end is pure on k and the other pure on l;
+  - 0 when both ends are pure on the same community;
+  - 0.5 when both ends are (0.5, 0.5) and K = 2.
+- **Link to the model.** A community link Z^(r)_kl would add terms U_ik Z^(r)_kl V_jl to the reconstructed values of X̂_r. Those terms are large exactly in the cells where the row entity loads on k and the column entity loads on l. These are the same cells where w_ij{k, l} is large. So w selects the cells in which a community link between k and l would put its reconstructed values, if the fit had one.
+- **What w is not.** It is not the model's own split of $\hat x_{ij}$. That split multiplies by the core matrix cell and, under our diagonal core matrices, is zero for every k ≠ l.
+
+**Research level.** A cell (i, j) of a relational matrix stands for a possible tie between two entities: an article and its journal, a child hyperedge and an article. w_ij{k, l} says how strongly that cell connects community k with community l, judged only from the two entities' membership profiles. Our earlier example:
+- child (0.8, 0.2) with article (0, 1): w = 0.8. The cell joins a mostly-k entity with an l entity.
+- child (0.8, 0.2) with article (0.5, 0.5): w = 0.5.
+
+β_r{k, l} then compares the observed and reconstructed values of X_r on those cells, each counted by its weight. Its research question is: "on the cells joining entities whose profiles combine k and l, does the matrix hold more ties than the fit reproduces (β < 1), or fewer (β > 1)?"
+
+**Limits:**
+1. The profiles come from the same fit. If a link was absorbed, the profiles themselves have shifted, and so have the weights.
+2. Cells without a tie also get weight. This matters only for the reconstructed sum, which includes values the fit puts on empty cells.
+
+## 0b2.2. Renaming and rewriting: done
+
+**Term 6.** It is now **"membership-weighted sum for community pair (k, l)"**, formerly "between-community tie weight". The definition now states that the values belong to the relational matrices X_r (observed) and X̂_r (reconstructed) that represent relation r, not to the relation. It also defines the weight, notes that the weights of a cell sum to 1, and says that the weight uses neither the core matrix nor the data. GLOSSARY term 8 (absorption) and term 10 (seesaw) are reworded to match.
+
+**"Rebuild" → "reconstruct",** only where it meant the model's reconstruction. Lines changed per file:
+
+| File | Lines |
+|---|---|
+| RUN_LOG | 33 |
+| design doc | 17 |
+| link_vs_mixed_loadings_explained | 13 |
+| GLOSSARY | 9 |
+| triangulation record | 8 |
+| ROLLING_NOTES | 5 |
+| start_test / start_test2 | 4 |
+| SESSION_PROTOCOL | 1 |
+
+- I left "rebuild" where it means rebuilding data or files (rebuilt lists, tables, corpus, the 22k rebuild of chunk12, and so on).
+- I kept owner quotes and the RL-539/540 entries, which document the change.
+- Term 6's old name is replaced in the historical definitions (RUN_LOG RL-504, design doc) with a "formerly …" note. Two sentences that used it ("all between-community tie weight … is carried by memberships") now read "reconstructed values in cells joining entities of different communities are carried by memberships".
+
+**Your rule on values.** "Relation does not have any values. Values belong to relational matrices" is now SESSION_PROTOCOL §L item 5. I applied it in the places I touched: "a relational matrix X_r (representing relation r) is reconstructed as …", and "relational matrix's tie weight" in three other places (FINDINGS, triangulation record, design doc).
+
+**Not swept.** Phrases like "relation r's data", "the reconstruction of relation r" and "under-reconstructed in r" remain throughout the records as short ways of saying "X_r" or "X̂_r". Changing them is a larger rewrite.
+
+## 0b3. What a coarser measure is, and what it could tell us
+
+**What "coarser" means.** A coarser measure sums the same membership weights over several community pairs at once. It therefore says less about where an offset sits. There are two forms.
+
+**(a) Per relational matrix: the soft closure ratio** (GLOSSARY E10; it already exists and was computed in RL-503/504). Each cell is weighted by
+
+$$1 - C_{ij} = 1 - \sum_k p_{ik} q_{jk}$$
+
+which equals the sum of w_ij{k, l} over all pairs with k ≠ l. The ratio compares the reconstructed and observed shares of the matrix's values on those weighted cells. It is the closure ratio pooled over all pairs.
+
+- *Model:* does the fit, overall, reproduce the ties joining different communities in this relational matrix?
+  - A ratio below 1 means the fit presents the communities as more closed than the data.
+  - When two relational matrices share a facet, one ratio below its no-link reference and the other above it is the relation-level form of the seesaw (RL-503).
+- *Research:* the question "is the description with diagonal core matrices adequate for this relational matrix, anywhere?" It is a model check of the whole matrix. Its yes or no can decide whether a pair-level search is worthwhile at all.
+- *What it misses, on our data:* in the article×article approach the soft closure ratio of article×article is 1.060 ± 0.007, slightly over-reconstructed overall. Yet pair {1, 2} has β 0.81, with other pairs up to 1.41. The pooled measure hides the one candidate pair because the other pairs cancel it. So for our question, the coarse measure would have missed the signal rather than found it with more power.
+
+**(b) Per community: one community k against all others.** This would mean summing w over {k, l} for every l ≠ k. It would answer "are community k's ties to other communities under-reconstructed?", that is, which community the fit presents as more closed than the data. It would not say towards whom. This measure does not exist yet; using it would need your approval.
+
+**What the extra power is worth.**
+- The power gain from a coarse measure is real only when the offset is spread over many pairs in the same direction. A link involves one pair, so it is better served by the pair measure.
+- Coarse and pair measures can be combined. Closed testing (Marcus, Peritz & Gabriel 1976, *Biometrika* 63: 655–660) tests the coarse hypothesis together with the pair hypotheses. It keeps the family-wise error rate at its nominal level, and can reject a pair with less loss of power than correcting all 84 cells one by one.
+- It does not remove the floor set by the number of worlds. With 10 no-link worlds the smallest attainable p is 0.091, at any level of coarseness.
+
+## Proposed concepts
+
+None.

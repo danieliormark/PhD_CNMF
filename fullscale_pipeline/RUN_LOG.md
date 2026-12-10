@@ -3508,9 +3508,9 @@ author×affiliation 0.85 → 0.04, author×article 0.44 → 0.08, article×affil
 → 0.26–0.29; squared error 0.88–0.99 → 0.59–0.65 (social), child×article 0.42–0.43 → 0.24–0.26. Core-cell form beside
 it (decided): same pattern. **Correction (supersedes RL-253/255 wording "single-relation facets" and the statement to the
 owner that renumbering articles would change the loss):** with free link matrices, renumbering ANY one facet's
-communities, with every link matrix touching it rearranged on that side, leaves every rebuilt value unchanged — checked
+communities, with every link matrix touching it rearranged on that side, leaves every reconstructed value unchanged — checked
 on a KL approach-1 K = 13 fit (authors alone, authors + organisations, children + parents, journals: max relative change
-of rebuilt values at visible ties and hidden cells 5e-17–2e-16). So "community k is the same number across facets"
+of reconstructed values at visible ties and hidden cells 5e-17–2e-16). So "community k is the same number across facets"
 (R-A) is not fixed by the loss for any facet; it is fixed only by the start (NNDSVD aligns children, parents and
 articles; propagation aligns authors, organisations and journals to articles) and kept or lost along the optimisation
 path. Measured drift as fitted: semantic facets stay aligned (child×article, child×parent); social facets drift (KL
@@ -3774,7 +3774,7 @@ largest weighted membership. Per relation: share of observed (visible) tie weigh
 → The parts table's 1.00 (all reconstructed tie weight on same-numbered community pairs) does not mean ties stay
 inside communities: entities keep mixed memberships, so the reconstruction still carries 25–60 % of the tie weight
 across main-community boundaries, close to the data's own share (ratio 0.9–1.3) in every relation except
-**article×article** (articles linked through shared authors, approach 2), where the diagonal arm rebuilds 0.17 against
+**article×article** (articles linked through shared authors, approach 2), where the diagonal arm reconstructs 0.17 against
 the data's 0.40 (over-closure; reference 0.84). The diagonal arm's partition itself puts more of the data within
 communities (data share falls, e.g. author×article 0.41 → 0.24) — both well below chance (≈ 0.9). Limit: the partition
 is the model's own.
@@ -3856,7 +3856,7 @@ gradient in any fit, either start — raising any single floor cell would raise 
 genuine constrained local optimum, not the optimiser stuck at the clamp (and the diagonal start's training loss is
 lower, RL-269). Consequences: under KL (i) the child×article requirement and, under the diagonal start, the diagonal
 rule are met by construction (no off-diagonal weight exists), so they cannot fail as tests; (ii) under the diagonal
-start a tie between communities can be rebuilt only through the two entities' mixed memberships, never through a
+start a tie between communities can be reconstructed only through the two entities' mixed memberships, never through a
 community-to-community link — the mechanism behind the article×article closure ratio 0.41 (RL-270).
 
 ### RL-276 — 2026-11-19 — Start trade-off per relation (saved start-test fits, KL, K 13, group 1, 10 paired seeds; no fits)
@@ -3868,7 +3868,7 @@ article×journal −4.75 (0.53; −2.4 %); weighted total −5.96 (0.59). Approa
 child×article −4.33 (0.81; −0.3 %), article×affiliation −14.8 (1.6; −4.4 %), **article×article −2.63 (1.35; −1.3 %)**,
 article×journal −9.66 (0.50; −4.8 %); weighted total −4.89 (0.33). Interpretation: by training loss the diagonal start does
 not worsen article×article (slightly better, ≈ 2 SE); only child×parent worsens, by < 0.1 %. Yet article×article's
-closure ratio is 0.41 (RL-270): the loss over all cells and the share of cross-community tie weight rebuilt disagree
+closure ratio is 0.41 (RL-270): the loss over all cells and the share of cross-community tie weight reconstructed disagree
 for this relation. article×article has no hidden cells, so no held-out measurement. Limit: compares random vs fully
 diagonal starts only; a start with room for off-diagonal links is not yet fitted.
 
@@ -3881,7 +3881,7 @@ vs diagonal social start (start test), aligned numbering. Main communities by la
 entropy authors 0.72 → 0.45 bits, journals 0.87 → 0.78 / 1.00 → 0.80, organisations (approach 2) 0.63 → 0.46, articles
 (approach 2) 0.36 → 0.31; (2) the partition follows the social ties more: crossing share of tie weight author×affiliation
 0.81 → 0.22, author×article 0.50 → 0.24, article×affiliation 0.76 → 0.37, article×article 0.66 → 0.40, article×journal
-0.82 → 0.66 / 0.82 → 0.66; semantic relations unchanged; (3) the remaining crossing ties are rebuilt through shared
+0.82 → 0.66 / 0.82 → 0.66; semantic relations unchanged; (3) the remaining crossing ties are reconstructed through shared
 membership: co-membership on crossing ties author×affiliation 0.05 → 0.34, author×article 0.17 → 0.35, article×affiliation
 0.07 → 0.22, article×article 0.14 → 0.24, article×journal 0.08 → 0.14 (random start: at or below chance), and the
 row-end entities of crossing ties are more spread than the facet average (authors at crossing author×article ties 0.95
@@ -3892,7 +3892,7 @@ under the random start (authors at crossing author×article ties 0.95 → 0.95 b
 articles at crossing article×article ties 0.57 → 0.53); what changes is that their memberships now overlap the other
 end's (co-membership up). "Crossing share" is a share of the OBSERVED tie weight under each fit's own partition, so its
 fall reflects re-assignment of main communities, not different data.] Whether that mixing is real dual belonging or compensation for missing links cannot
-be told here: the random start (which has off-diagonal links) rebuilds crossing ties poorly (co-membership at chance,
+be told here: the random start (which has off-diagonal links) reconstructs crossing ties poorly (co-membership at chance,
 higher loss), so it is no counterfactual; a start with room for off-diagonal links (proposed S2/S3) is. Limit: crossing
 ties are defined by each fit's own main communities, so the two arms' crossing sets differ.
 
@@ -6312,11 +6312,11 @@ interpretations: off-diagonal share, co-membership on crossing / within ties. Va
   0.89 → 0.81 (approach 2); article×journal 0.83–0.91; article×article 0.92 → 0.81; parent×child 1.13–1.27; social
   affiliation 1.10–1.18. Ties with an end near a tie: 0.95–1.09 (child×article 1.01).
 * Approach 2 − approach 1 (shared relations, soft): ≤ 0.012 in size.
-Interpretation: under the soft measurement the model rebuilds as much tie weight between communities as the data have, within
+Interpretation: under the soft measurement the model reconstructs as much tie weight between communities as the data have, within
 ±10 % in every relation at every candidate K (largest: author×affiliation +9 %, less closed than the data; known
 single-affiliation effect, RL-322); no relation is over-closed by more than 2.2 %. The hard measurement is further from 1 in
-both directions and more variable. The split by margin shows where crossing weight is rebuilt: ties between two sharply
-placed entities in different main communities are under-rebuilt (78–91 % in child×article, article×journal,
+both directions and more variable. The split by margin shows where crossing weight is reconstructed: ties between two sharply
+placed entities in different main communities are under-reconstructed (78–91 % in child×article, article×journal,
 article×article, falling with K), ties at near-tie entities at ≈ 1 — the mixed-membership mechanism of RL-275/277 (the
 margin is the model's own, so this split describes the mechanism, not an independent defect). K 6 vs K 4: changes ≤ 0.03
 in size except article×article (soft −0.07, from slightly less closed than the data to balanced).
@@ -6325,7 +6325,7 @@ in size except article×article (soft −0.07, from slightly less closed than th
 Owner: "you can record selecting K=4 as the main value to proceed and 6 as the reserve value" → design doc entry 2026-12-04
 (both approaches; basis RL-464, 466, 469, 470, 478, 481; K 5 not the reserve because it adds nothing detectable beyond K 4,
 while K 6 does in both approaches). Stage 3 comparisons and the planted off-diagonal test (K_true) at K 4. Owner's question
-on a penalty for under-rebuilt crossing ties between sharply placed entities recorded as raised, not decided, with the
+on a penalty for under-reconstructed crossing ties between sharply placed entities recorded as raised, not decided, with the
 assistant's assessment and proposed cheap measurements (held-out existence by tie class; residual between-community weight).
 
 ### RL-483 — 2026-12-04 — Crossing ties between sharply placed entities: (a) held-out existence by tie class, (b) residual weight per community pair (owner: "Please run a and b"); saved fits only
@@ -6346,9 +6346,9 @@ degree-only rule) identical to `measures.heldout_two_part`; between-community sh
   rule: child×article 0.964 / 0.966 (K 4), 0.958 (K 6); parent×child 0.949–0.952 / 0.935; author×affiliation 0.84–0.85 /
   0.82; article×affiliation 0.74 / 0.80. Soft classes (co-membership < 0.2 / 0.2–0.5 / ≥ 0.5) give the same pattern.
 * (b) K × K data and reconstruction shares of tie weight per community pair (soft main, hard beside); per fit, label-free:
-  soft pair rebuild ratios (reconstruction share ÷ data share) off the diagonal 0.92–1.04 (child×article K 4; 0.87–1.10 at
+  soft community pair reconstruction ratios (reconstruction share ÷ data share) off the diagonal 0.92–1.04 (child×article K 4; 0.87–1.10 at
   K 6), 0.95–1.15 parent×child, 0.89–1.11 article×journal, 0.81–1.56 affiliation relations; share of the data's
-  between-community weight in pairs rebuilt below 0.8: 0.00 in every semantic relation and article×journal, ≤ 0.014
+  between-community weight in pairs reconstructed below 0.8: 0.00 in every semantic relation and article×journal, ≤ 0.014
   affiliation, author×article 0.40 (K 4) / 0.24 (K 6), article×article 0.14 / 0.30. Hard: below-0.8 share ≤ 0.07 except
   author×article 0.33–0.52, article×article 0.33–0.55. Matched across fits (Hungarian on article membership columns) the
   mean pair matrices agree (matched cosine 0.76 at K 4, 0.66 at K 6 — the averaged matrices are blurred by imperfect matching;
@@ -6356,10 +6356,10 @@ degree-only rule) identical to `measures.heldout_two_part`; between-community sh
 Interpretation: the model ranks hidden crossing ties between sharply placed entities lower than the degree-only rule does
 (a real, class-specific cost: AUC −0.03 to −0.07 semantic, −0.16 to −0.21 affiliation) and within-community ties higher by
 more; net held-out ranking is unchanged (semantic) or mixed (affiliation). Across community pairs nothing is lost in the
-semantic relations, article×journal and the affiliation relations (every pair rebuilt within about ±10–15 %): the deficit
+semantic relations, article×journal and the affiliation relations (every pair reconstructed within about ±10–15 %): the deficit
 is a relocation of crossing weight from sharply placed pairs to entities with mixed membership within the same community
 pairs, not missing links between communities. Exceptions: author×article and article×article, where some community pairs
-are under-rebuilt (< 0.8) and others over-rebuilt (up to 1.4–2.7).
+are under-reconstructed (< 0.8) and others over-reconstructed (up to 1.4–2.7).
 
 ### RL-484 — 2026-12-04 — Measurement (a) of RL-483 re-run with the decided existence measure (AP within tie-count classes) and the degree-only reference (tie weights)
 Owner: "why did you use AUC instead of average percision as a measure?" RL-483 (a) used AUC against all hidden empty
@@ -6403,7 +6403,7 @@ largest cell over 4,000 draws; symmetric version 1.2 %); world tie counts match 
 Test fits (stage `planted_offdiag_test`, fitted truth, world seed 1, ρ 0.3 on child×article — planted share 0.230 of its
 expected tie weight — density × 1; incline, one thread): production start converged in 1,620 epochs, 392 s; truth start
 1,240 epochs, 306 s (≈ 30 CPU-hours for 280 fits). Plumbing measurement only (one world, not evidence): child×article
-off-diagonal share of rebuilt weight 0.086 (production start; 0.046 on the planted pairs, 0.040 elsewhere) and 0.082
+off-diagonal share of reconstructed weight 0.086 (production start; 0.046 on the planted pairs, 0.040 elsewhere) and 0.082
 (truth start, all on the planted pairs); off-diagonal share 0.000 in the four relations without a link; matched cosines
 to the planted communities 0.13–0.77 (production) and 0.75–0.82 (truth start).
 
@@ -6663,11 +6663,12 @@ Owner: "I agree with the proposed agenda" (design doc 2026-12-05, agenda DECIDED
 link, the reader should understand which link do you mean at that moment: between communities in core tensor Z, between
 entities, the link in data or the link we reconstruct". Terms (GLOSSARY "Ties, community links and mixed memberships",
 terms 1–12): **community link** = an off-diagonal cell Z^(r)_kl (k ≠ l) of relation r's core matrix; **tie** = a non-zero
-cell of a data matrix X_r (never called a link); **reconstructed tie weight** = x̂_ij; **between-community tie weight**
-= the share of a relation's tie weight between different communities, read with the fitted weighted memberships of the
-two ends (data D̃_r[k, l], reconstruction R̃_r[k, l]); **pair rebuild ratio** β_r{k, l} = (R̃[k,l] + R̃[l,k]) ÷ (D̃[k,l] +
-D̃[l,k]); **seesaw score** s = min(1 − β_r, β_r′ − 1) for relations r, r′ sharing a facet (positive = pair under-rebuilt
-in r and over-rebuilt in r′); **single-relation facet** = parents, organisations, journals (one relation each).
+cell of a data matrix X_r (never called a link); **reconstructed tie weight** = x̂_ij; **membership-weighted sum for community pair (k, l)**
+(formerly "between-community tie weight"; renamed RL-541) = the share of the cell values of relational matrix X_r
+(observed, D̃_r[k, l]) or X̂_r (reconstructed, R̃_r[k, l]), each cell weighted by the product of its two ends' fitted
+weighted memberships on k and l; **community pair reconstruction ratio** β_r{k, l} = (R̃[k,l] + R̃[l,k]) ÷ (D̃[k,l] +
+D̃[l,k]); **seesaw score** s = min(1 − β_r, β_r′ − 1) for relations r, r′ sharing a facet (positive = pair under-reconstructed
+in r and over-reconstructed in r′); **single-relation facet** = parents, organisations, journals (one relation each).
 Code `fit/community_link_readings.py` (new). Inputs: 100 saved stage-2 K-4 fits (approach 1 and 2; 10 hold-out groups ×
 5 seeds; aligned numbering) → `fit/results/stage2/community_link_readings.json`; 160 planted fits of RL-503 (fitted and
 synthetic truth; production start; trial density; 5 world seeds; ρ 0, 0.1, 0.3, 0.6; carriers parent×child,
@@ -6705,10 +6706,10 @@ tables from scratch scripts (not committed).
   (largest 0.027 approach 2, 0.035 approach 1; mean at pair {0, 1} 0.019–0.023, seed SD 0.004–0.005). Approach 2
   article×article → article×affiliation: 18 % of (fit, pair) scores, concentrated on pair {1, 2}: score 0.060 ± 0.007
   (seed SD 0.038), 78 % of fits and 9 of 10 group means above 0.037; β article×article 0.835, β article×affiliation 1.076;
-  under-rebuilt share of article×article tie weight (1 − β) × data pair share = 0.016. The no-link worlds built from the
-  real fits (same aligned numbering) under-rebuild the same pair {1, 2} in 4 of 5 worlds (β 0.79–0.90; score −0.020 to
+  under-reconstructed share of article×article tie weight (1 − β) × data pair share = 0.016. The no-link worlds built from the
+  real fits (same aligned numbering) under-reconstruct the same pair {1, 2} in 4 of 5 worlds (β 0.79–0.90; score −0.020 to
   +0.045; deficit up to 0.015); a planted ρ-0.1 community link leaves a deficit of 0.027–0.054 per planted pair; and real
-  article×affiliation over-rebuilds pairs {0,1}, {0,2}, {0,3}, {1,2} alike (β 1.08–1.15; no-link worlds 1.01–1.07).
+  article×affiliation over-reconstructs pairs {0,1}, {0,2}, {0,3}, {1,2} alike (β 1.08–1.15; no-link worlds 1.01–1.07).
   Approach 1: author×article → author×affiliation 7 % of scores above (pair {0, 2}: 0.015 ± 0.008, seed SD 0.039, 2 of
   10 groups); other relation pairs ≤ 3 %.
 * **Single-relation facets, planted calibration** (tie-weighted over communities; mean ± SE over 5 worlds; n_min 2 / 10).
@@ -6740,7 +6741,7 @@ ratio is a relative measurement only.
 ### RL-505 — 2026-12-05 — Seesaw mechanism explained (GLOSSARY E14) and precision of the no-link yardstick (no fits)
 Owner: "please explain this claim in a bit more details … Also please explain what does the yardstick substantively
 means and how did we get it". GLOSSARY E14 added: why a community link (off-diagonal core cell) absorbed into the
-memberships of a facet shared by two relations leaves the community pair under-rebuilt in one relation and over-rebuilt in
+memberships of a facet shared by two relations leaves the community pair under-reconstructed in one relation and over-reconstructed in
 the other, with a toy (scratch script; hand-set memberships, least-squares diagonal cores, squared error, equal relation
 weights): community link A → B in r carried by A-children's membership m in B; r alone wants m = 0.20, r′ wants 0; joint
 minimum m = 0.168 with β_r 0.93, β_r′ 1.69, seesaw score 0.07, loss 0.65 vs 0 for the core-link solution. Yardstick
@@ -6794,7 +6795,7 @@ in W).
 Owner: "Have we triangulated this multirout interpretation? If no, could you please write on git a summary of your idea
 for triangulation?" Not triangulated before. Brief for an independent reviewer (no project access), same format as
 `two_component_reading_triangulation.md`: `plans/ticket107_layer2/community_link_absorption_triangulation.md` — setting,
-question, interpretation (two ways to rebuild crossing ties with a diagonal core, side-effects in each facet's other
+question, interpretation (two ways to reconstruct crossing ties with a diagonal core, side-effects in each facet's other
 relations, balance of the gradient, seesaw, free absorption in single-relation facets), toy (RL-505/506), diagnostic
 and yardstick, literature vs adaptation (Singh & Gordon 2008, KDD 650–658, web-checked 2026-12-06; Mao, Sarkar &
 Chakrabarti 2021; Huang & Fu 2019; Airoldi et al. 2008; Ball, Karrer & Newman 2011; Yang & Leskovec 2013), planted and
@@ -6831,7 +6832,7 @@ yardstick 0.037; measurements not rerun, so "no conclusion changes" is expected,
 `fit/stage2_closure.recon_kk`); pairs with zero data weight already give no score; no small-denominator rule yet.
 Derived, not yet checked on fits: per entity i of facet f, Σ_{r∋f} w_r (Σ_j x̂ − Σ_j x over i's cells in Ω_r) = 0 at a
 stationary point (rescaling one row; λ_child term drops out because shares are unchanged by rescaling a row) — for
-children (two relations) an entity under-rebuilt in one relation is over-rebuilt in the other by the weight ratio, with or
+children (two relations) an entity under-reconstructed in one relation is over-reconstructed in the other by the weight ratio, with or
 without a community link; the seesaw score reads whether that offset concentrates on one community pair beyond no-link
 worlds. Corrects brief caveat 1. Narrow valid form of (ii): with all other parameters fixed each relation's loss is convex
 in one loading, so if the other relations' loss rises at the carrier-only best value, the joint best value is lower.
@@ -6973,7 +6974,7 @@ article×affiliation 0.480 vs 0.610 [0.575], 0 of 50 at or below; ρ 0.1 0.477; 
 0 / 50; ρ 0.1 0.406; article×journal 0.214 vs 0.298 [0.223], 0 / 50; ρ 0.1 0.235, ρ 0.3 0.163; child×article 0.164 vs
 0.223 [0.182], 1 / 50; ρ 0.1 0.050; parent×child 0.455 vs 0.439 [0.427] (no-link level). (b) identity unchanged on 445
 planted fits (|E|/S median over entities ≤ 0.0023 fitted truth, ≤ 0.017 synthetic (organisations), median over fits).
-Interpretation: diagonal cores at K 4 come from the loss landscape, not the 10 % start; between-community tie weight is carried
+Interpretation: diagonal cores at K 4 come from the loss landscape, not the 10 % start; reconstructed values in cells joining entities of different communities are carried
 by memberships; the real article×article {1,2} pattern exceeds model-generated no-link worlds; weak community link vs
 structure outside the K-4 model not separable with worlds drawn from the model. Proposed (not decided): K-6 read on saved
 stage-2 fits; content inspection of communities 1 and 2; misspecified no-link worlds; brief version 3 for a second review.
@@ -7080,7 +7081,7 @@ withdrawn; articles clean under 2 (not 3) carriers; child measurements from 21+ 
 separations too.
 
 ### RL-522 — 2026-12-08 — Explanation file: source of the tie formula, s_r removed (glossary correction), "mixing" defined
-Owner's questions on `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: (1) why a rebuilt tie uses both
+Owner's questions on `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: (1) why a reconstructed tie uses both
 entities' loadings and the source — cells are ties between pairs; code `fit/loss.py` `cell_values`, `fit/model.py`;
 form inherited from chunk13; literature Ding, Li, Peng & Park (2006, KDD), Long, Zhang et al. (2006, ICML) (existence
 web-checked). (2) s_r: not part of the fitted model; planted-world generator only (`fit/planted_offdiag.py`, Poisson mean
@@ -7246,10 +7247,10 @@ undefined). **Decided (owner's words):** "block of a person" / "block author" �
 "the set of all article pairs written by an author with more than two articles" (GLOSSARY term 18 retired; RL-528/529 and
 the design doc use the old words with exactly this meaning); new concepts only via a "Proposed concepts" section.
 **Done (offered option taken):** SESSION_PROTOCOL §L "Language". **Thesis line corrected:** the RL-529 line also misstated
-the quantity — the measured excess is a rebuild ratio β, not a count of shared authors. Corrected line: "In the
-Psychology data set at K 4, the fitted model rebuilds 81 % of the shared-author tie weight attributed to dimensions 1 and 2
+the quantity — the measured excess is a community pair reconstruction ratio β, not a count of shared authors. Corrected line: "In the
+Psychology data set at K 4, the fitted model reconstructs 81 % of the shared-author tie weight attributed to dimensions 1 and 2
 (median over 50 fits), while refits of data simulated from the same fits with no community links (dimensions related only
-through articles' loadings on several dimensions) rebuild a median 102 % (5th percentile 85 %). Exploratory: not
+through articles' loadings on several dimensions) reconstruct a median 102 % (5th percentile 85 %). Exploratory: not
 significant after correcting for the 84 cells read. Of the tie weight between dimensions 1 and 2, 58 % comes from authors
 with more than two articles (36 % over all shared-author tie weight), and half of it from 14 authors, against 27–29 for
 dimension pairs with a similar amount of tie weight." Proposed (not decided): keep or drop "shared-author tie" (term 17)
@@ -7347,7 +7348,7 @@ author-facet approach's K-4 fits to the Psychology data set.
 the line with a positive score in 10 / 10 worlds (medians 0.088 and 0.148; no-link medians −0.124 / −0.221, lines −0.073 /
 −0.177). Other pairs in link worlds: 20 of 400 cell-worlds above the line (16 positive), expected ≈ 36. Author bridges: the
 author×article cells exceed their lines in 7 / 10 (m 0.25) and 10 / 10 (m 0.5) worlds but never with a positive score
-(author×article β on planted pairs 1.135 / 1.103, no relation over-rebuilt). Organisation bridges: weak opposite seesaw
+(author×article β on planted pairs 1.135 / 1.103, no relation over-reconstructed). Organisation bridges: weak opposite seesaw
 author×affiliation → author×article in 1–3 / 10 worlds (author×affiliation β 0.958 / 0.962 vs 0.977).
 (3) **Bridge detection** (AP within tie-count bands, chance 0.10; median [range] over 10 worlds): authors 0.250 [0.169,
 0.262] / 0.443 [0.274, 0.484]; organisations 0.204 [0.124, 0.229] / 0.375 [0.215, 0.472] (m 0.25 / 0.5). Approach 2 for
@@ -7370,8 +7371,8 @@ no-link worlds = the 10 of stage `planted_bridges_a1` (β recomputed with `commu
 (smallest attainable 0.091; Bonferroni over 60 cells unreachable with 10 worlds). Data sources: real fits vs planted
 worlds; the finding concerns our data (author-facet approach, K 4, these dimensions) and the adequacy of these worlds.
 (1) 17 of 60 cells have T above all 10 worlds (p 0.091). Most have a negative real score (no seesaw shape): they reflect a
-relation-wide mismatch — the worlds' refits over-rebuild author×article between every dimension pair (β medians 1.12–1.22)
-while the real fits rebuild it at 0.96–1.11 ({0,1} 1.100, {0,2} 0.964, {0,3} 0.993, {1,2} 1.107, {1,3} 1.050, {2,3}
+relation-wide mismatch — the worlds' refits over-reconstruct author×article between every dimension pair (β medians 1.12–1.22)
+while the real fits reconstruct it at 0.96–1.11 ({0,1} 1.100, {0,2} 0.964, {0,3} 0.993, {1,2} 1.107, {1,3} 1.050, {2,3}
 0.997). The no-link description fails as the whole truth for author×article as a relation, not at one pair.
 (2) Seesaw shape (positive score) in the real fits: author×article → author×affiliation {0,2} median +0.033 (positive in
 72 % of fits; β 0.964 / 1.058 vs worlds 1.129 / 0.987; worlds' median −0.129, max −0.100); {0,3} +0.007 (56 %; β 0.993 /
@@ -7381,7 +7382,7 @@ while the real fits rebuild it at 0.96–1.11 ({0,1} 1.100, {0,2} 0.964, {0,3} 0
 median 0.063, max 0.102) → no family-wise signal on raw scores. Scaled per cell by the other worlds' upper spread: {0,2}
 5.75, exceeded by 2 of 10 world maxima (resolution too coarse to read).
 Interpretation (assistant; no decision): no clear sign of an absorbed community link in the author-facet fits; a weak
-seesaw shape between dimensions 0 and 2 (author×article under-, author×affiliation over-rebuilt), on a yardstick that
+seesaw shape between dimensions 0 and 2 (author×article under-, author×affiliation over-reconstructed), on a yardstick that
 does not reproduce the real author×article relation. Candidate cause, untested: planted ties are drawn independently,
 whereas real authors' ties cluster (co-author groups, authors with more than two articles). Options for the owner (not
 started): check that cause on saved fits (fitted partner shares of authors, real vs worlds, by tie count); a comparison
@@ -7449,3 +7450,18 @@ of drawing {k, l} from the two ends' profiles independently, cf. MMSB (Airoldi, 
 r's values on community pair {k, l}". Why pairs: a community link is one off-diagonal core cell (no higher-order terms in
 a matrix tri-factorisation); relation-level and per-community measures dilute or cancel; cost = multiple comparisons;
 r vs r′ because memberships are shared across relations.
+
+### RL-541 — 2026-12-10 — Part 0 follow-up 2: GLOSSARY term 6 renamed; "rebuild" rewritten in older records; values belong to relational matrices; w_ij and coarser measures explained (no computation)
+Owner: "I approve the renaming and rewriting. But I'd me more careful. Relation does not have any values. values belong to
+relational matrices whcih we use to represent relations." **Done:** GLOSSARY term 6 → "membership-weighted sum for
+community pair (k, l)" (formerly "between-community tie weight"; definition rewritten: values of X_r / X̂_r, weight w,
+weights of a cell sum to 1, no core matrix or data in the weight); terms 8 and 10 reworded; historical definitions
+(RL-504, design doc) renamed with a "formerly" note. "Rebuild" in the reconstruction sense → "reconstruct" (scoped
+line lists; data/file rebuilds untouched; owner quotes and RL-539/540 kept): RUN_LOG 33 lines, design doc 17, explained
+13, GLOSSARY 9, triangulation 8, ROLLING_NOTES 5, start tests 4, protocol 1. SESSION_PROTOCOL §L item 5: values belong to
+relational matrices (owner's words). Not swept (offered): "relation r's data / reconstruction of relation r" shorthands.
+Explained (ROLLING_NOTES "Latest output (4)"): w_ij{k, l} at model level (post-fit, from factor matrices and column
+weights; selects the cells where a link term U_ik Z_kl V_jl would put reconstructed values) and research level; coarser
+measures = soft closure ratio (weight 1 − C_ij = Σ_{k≠l} w) and a per-community form (not existing; needs approval);
+on our data article×article soft closure 1.060 hides {1, 2} at β 0.81 (RL-504); closed testing (Marcus, Peritz & Gabriel
+1976, Biometrika 63: 655–660, checked) combines coarse and pair hypotheses; world-count floor p 0.091 unchanged.

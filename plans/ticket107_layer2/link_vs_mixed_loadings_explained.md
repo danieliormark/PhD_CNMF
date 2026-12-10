@@ -56,7 +56,7 @@ dimensions A and B, an entity's loadings are written as a row (u_A, u_B).
 ## Summary
 
 - **Within a relation between two different facets** (for example child×article), a community link (a non-zero
-  off-diagonal cell of the relation's core matrix) and mixed loadings of one facet's entities rebuild exactly the same
+  off-diagonal cell of the relation's core matrix) and mixed loadings of one facet's entities reconstruct exactly the same
   ties (Part 2).
 - **An entity's loading row is shared by all its relations.** So the mixed loadings also predict ties in the entity's
   other relations, ties the data do not have. Removing them would need a negative number, which the model does not
@@ -90,19 +90,19 @@ dimension of the entity at the column end; cells: how strongly the two loadings 
 | **row end on A** | Z_AA = 1 | Z_AB = 0.3 |
 | **row end on B** | Z_BA = 0 | Z_BB = 1 |
 
-**3. How one tie is rebuilt.** Take an entity i at the row end with loadings (u_A, u_B), and an entity j at the column end with loadings (v_A, v_B). The rebuilt tie weight is a sum of four products, one per cell of the core matrix:
+**3. How one tie is reconstructed.** Take an entity i at the row end with loadings (u_A, u_B), and an entity j at the column end with loadings (v_A, v_B). The reconstructed tie weight is a sum of four products, one per cell of the core matrix:
 
 $$\hat x_{ij} = u_A\,Z_{AA}\,v_A + u_A\,Z_{AB}\,v_B + u_B\,Z_{BA}\,v_A + u_B\,Z_{BB}\,v_B$$
 
-Here x̂_ij is the rebuilt (reconstructed) tie weight between i and j in relation r. u_A and u_B are i's loadings, v_A and v_B are j's loadings, and the Z's are the four cells of relation r's core matrix. There is no further factor. (An earlier version of this file mentioned a "relation scale" s_r. The fitted model has none; s_r exists only in the generator of the planted worlds. Correction 2026-12-08, RL-522.)
+Here x̂_ij is the reconstructed tie weight between i and j in relation r. u_A and u_B are i's loadings, v_A and v_B are j's loadings, and the Z's are the four cells of relation r's core matrix. There is no further factor. (An earlier version of this file mentioned a "relation scale" s_r. The fitted model has none; s_r exists only in the generator of the planted worlds. Correction 2026-12-08, RL-522.)
 
-Why both entities' loadings: what the model rebuilds is a cell of a relation's data matrix, and a cell is a tie between two entities (article i appears in journal j). The rebuilt value must differ from pair to pair. If it used only i's loadings, article i would get the same predicted tie with every journal. Each product is zero when either end has zero loading on its dimension, so a pair of dimensions contributes to a tie only if both ends load on it.
+Why both entities' loadings: what the model reconstructs is a cell of a relation's data matrix, and a cell is a tie between two entities (article i appears in journal j). The reconstructed value must differ from pair to pair. If it used only i's loadings, article i would get the same predicted tie with every journal. Each product is zero when either end has zero loading on its dimension, so a pair of dimensions contributes to a tie only if both ends load on it.
 
-Source: this is how the fitting code rebuilds every cell of every relation (`fullscale_pipeline/m1/fit/loss.py`, function `cell_values`, lines 38–42). The code multiplies the row-end entity's loading row by the core matrix (recipe in point 5) and sums the result against the column-end entity's loading row, which gives exactly these four products. The loss then compares each rebuilt value with the observed tie value. The model form (one factor matrix per facet, shared by all its relations, and one core matrix per relation; `fit/model.py`) was inherited from the earlier chunk13 pipeline. In the literature it is the non-negative matrix tri-factorisation (Ding, Li, Peng & Park 2006, KDD), extended to several related matrices that share factor matrices (collective factorisation of related matrices, Long, Zhang et al. 2006, ICML).
+Source: this is how the fitting code reconstructs every cell of every relation (`fullscale_pipeline/m1/fit/loss.py`, function `cell_values`, lines 38–42). The code multiplies the row-end entity's loading row by the core matrix (recipe in point 5) and sums the result against the column-end entity's loading row, which gives exactly these four products. The loss then compares each reconstructed value with the observed tie value. The model form (one factor matrix per facet, shared by all its relations, and one core matrix per relation; `fit/model.py`) was inherited from the earlier chunk13 pipeline. In the literature it is the non-negative matrix tri-factorisation (Ding, Li, Peng & Park 2006, KDD), extended to several related matrices that share factor matrices (collective factorisation of related matrices, Long, Zhang et al. 2006, ICML).
 
 Example: article a1 = (1, 0), child c2 = (0, 1), and the core matrix Z from Table 1. Only the second product is non-zero: 1 × 0.3 × 1 = 0.3. So a1 (an A-article) and c2 (a B-child) get a tie weight of 0.3 only because of the community link Z_AB.
 
-**General form for any number of dimensions K** (added 2026-12-08, owner's question, RL-523). This file uses K = 2 dimensions (A and B) to keep the arithmetic short. A fit has K dimensions, numbered 1 to K (K = 4 in the trial). The rebuilt tie weight is then a sum of K × K products:
+**General form for any number of dimensions K** (added 2026-12-08, owner's question, RL-523). This file uses K = 2 dimensions (A and B) to keep the arithmetic short. A fit has K dimensions, numbered 1 to K (K = 4 in the trial). The reconstructed tie weight is then a sum of K × K products:
 
 $$\hat x^{(r)}_{ij} = \sum_{k=1}^{K}\sum_{l=1}^{K} U^{(a)}_{ik}\, Z^{(r)}_{kl}\, U^{(b)}_{jl}$$
 
@@ -125,7 +125,7 @@ Then add all K × K products.
 - With K = 2 and A = 1, B = 2, this is exactly the four-product formula above (u_A = U^(a)_i1, v_B = U^(b)_j2, Z_AB = Z^(r)_12, and so on).
 
 Two special cases:
-- **No community links** (every off-diagonal cell 0): only the K pairs with k = l remain, x̂_ij = Σ_k U^(a)_ik Z^(r)_kk U^(b)_jk. The trial's fitted core matrices are of this kind in practice (off-diagonal share of the rebuilt tie weight 0.000, RL-481).
+- **No community links** (every off-diagonal cell 0): only the K pairs with k = l remain, x̂_ij = Σ_k U^(a)_ik Z^(r)_kk U^(b)_jk. The trial's fitted core matrices are of this kind in practice (off-diagonal share of the reconstructed tie weight 0.000, RL-481).
 - **Article × article:** both ends are articles, so both loadings come from the same factor matrix (a = b = article).
 
 The code computes the same sum in two steps (`cell_values`):
@@ -137,7 +137,7 @@ Example with K = 3: article i = (0.6, 0.3, 0.1), journal j = (0.5, 0.2, 0.3), co
 - k = 2: 0.3 × 0 × 0.5 = 0; 0.3 × 1 × 0.2 = 0.06; 0.3 × 0 × 0.3 = 0;
 - k = 3: 0.1 × 0 × 0.5 = 0; 0.1 × 0.1 × 0.2 = 0.002; 0.1 × 1 × 0.3 = 0.03.
 
-Rebuilt tie weight: 0.416. Of this, 0.39 comes from the diagonal cells and 0.026 (6 %) from the two community links Z_12 and Z_32. The code's two steps give the same number:
+Reconstructed tie weight: 0.416. Of this, 0.39 comes from the diagonal cells and 0.026 (6 %) from the two community links Z_12 and Z_32. The code's two steps give the same number:
 1. (0.6, 0.3, 0.1) × Z = (0.6·1 + 0.3·0 + 0.1·0, 0.6·0.2 + 0.3·1 + 0.1·0.1, 0.6·0 + 0.3·0 + 0.1·1) = (0.6, 0.43, 0.1);
 2. 0.6 × 0.5 + 0.43 × 0.2 + 0.1 × 0.3 = 0.30 + 0.086 + 0.03 = 0.416.
 
@@ -175,7 +175,7 @@ There are two descriptions of the same ties:
   - a1 becomes (1, 0) × Z = (1, 0.3). It now has loading 0.3 on B, so a1 is a mixed entity.
   - a2 becomes (0, 1) × Z = (0·1 + 1·0, 0·0.3 + 1·1) = (0, 1). It is unchanged.
 
-*Table 2. Rebuilt child×article tie weights under the two descriptions. Description 1 uses the four-product formula
+*Table 2. Reconstructed child×article tie weights under the two descriptions. Description 1 uses the four-product formula
 (point 3) with core matrix Z. Description 2 uses the short formula u_A v_A + u_B v_B (core matrix I) with the new
 article rows.*
 
@@ -190,7 +190,7 @@ Both descriptions give the same four numbers. In words:
 - In description 1, the A-article reaches the B-child through the off-diagonal cell Z_AB.
 - In description 2, the A-article itself carries 0.3 on B, and reaches the B-child through the ordinary within-B cell.
 
-This works for any core matrix and any number of entities. A tie is rebuilt as "row × core matrix, then combined with the other row". The result is the same whether or not the core matrix is first merged into the row.
+This works for any core matrix and any number of entities. A tie is reconstructed as "row × core matrix, then combined with the other row". The result is the same whether or not the core matrix is first merged into the row.
 
 (In matrix notation: U^(art) Z U^(child)ᵀ = (U^(art) Z) I U^(child)ᵀ. Here ᵀ turns the children's loading rows into columns so they can be combined. You do not need this line to follow the argument.)
 
@@ -204,7 +204,7 @@ An article's loading row is shared by all its relations. So if we adopt descript
 - In the data, a1 is published in j1 and a2 in j2.
 - Before the change, the core matrix of article×journal was I (no community link there).
 
-*Table 3. Rebuilt article×journal tie weights. Column 2: the original article rows, which load on one dimension only,
+*Table 3. Reconstructed article×journal tie weights. Column 2: the original article rows, which load on one dimension only,
 with core matrix I; this matches the data. Column 3: the mixed article rows of description 2, with core matrix I.
 Column 4: the mixed article rows, with core matrix D′ = [[1, −0.3], [0, 1]].*
 
@@ -240,7 +240,7 @@ The setting:
 - The article×article core matrix has a symmetric community link, Z = [[1, 0.3], [0.3, 1]]. Co-authorship ties have no direction, so Z_AB = Z_BA.
 - A tie of an article with itself is not used (the code leaves the diagonal of article×article out of the loss), so I only look at pairs of different articles.
 
-Rebuilt ties with the community link (four-product formula):
+Reconstructed ties with the community link (four-product formula):
 - two A-articles (a1–a3): 1;
 - an A-article and a B-article (a1–a2): 0.3;
 - two B-articles (a2–a4): 1.
@@ -252,7 +252,7 @@ The first version of this example (RL-517) said that a mixing with mixing matrix
 
 The ties between two A-articles come out wrong, because the 0.3 now sits at both ends of the tie and gets multiplied by itself. So that claim was wrong for article×article.
 
-What does work is a mixing matrix chosen so that, applied at both ends and combined through core matrix I, it rebuilds the same ties as Z. Here it is M = [[0.988, 0.152], [0.152, 0.988]]: A-articles (1, 0) become (0.988, 0.152), and B-articles (0, 1) become (0.152, 0.988). With core matrix I:
+What does work is a mixing matrix chosen so that, applied at both ends and combined through core matrix I, it reconstructs the same ties as Z. Here it is M = [[0.988, 0.152], [0.152, 0.988]]: A-articles (1, 0) become (0.988, 0.152), and B-articles (0, 1) become (0.152, 0.988). With core matrix I:
 - a1–a3: 0.988·0.988 + 0.152·0.152 = 0.977 + 0.023 = 1.000;
 - a1–a2: 0.988·0.152 + 0.152·0.988 = 0.150 + 0.150 = 0.300;
 - a2–a4: 1.000.

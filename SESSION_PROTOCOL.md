@@ -373,13 +373,18 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    data (data only / real fits / planted worlds, GLOSSARY term 19), against which reference. Do not compress a comparison
    into a verb whose subject cannot do it (precedent, RL-530: "dimensions 1 and 2 share more authors than four
    overlapping dimensions generate" — "overlapping" was undefined, dimensions do not "generate" authors, and the measured
-   quantity was a rebuild ratio, not a count of shared authors).
+   quantity was a community pair reconstruction ratio, not a count of shared authors).
 5. **Use the agreed terms** in GLOSSARY ("Ties, community links and mixed memberships — terminology", terms 1–19,
    retired terms marked) and the word rules in MEMORY: no "hub", "neighbour", "events" (say "scenarios"); "community
    link" = off-diagonal cell of a core matrix Z^(r), written out in full; "mixed membership" = an entity's loadings on
    several dimensions; communities are latent dimensions, not sets.
    *(Owner, 2026-12-09, RL-539:)* "instead of rebuild, underrebuild, overrebuild we can use underreconstructed or
    overreconstructed" → write "under-reconstructed" / "over-reconstructed" (β < 1 / β > 1); "rebuild" is not used in new text.
+   *(Owner, 2026-12-10, RL-541:)* "Relation does not have any values. values belong to relational matrices which we use
+   to represent relations" → values, sums and reconstructions are those of the relational matrix X_r (observed) or X̂_r
+   (reconstructed), never "of relation r"; β_r is the "community pair reconstruction ratio" (RL-540); GLOSSARY term 6 is
+   the "membership-weighted sum for community pair (k, l)" (RL-541). Data cells are ties between entities: say which
+   cells a weight selects ("cells joining entities whose profiles combine k and l"), not "tie weight between communities".
 6. **Full names, not letter or number labels (owner, 2026-12-09, RL-531):** "we better not use provenance labels. Each of
    them stands for 2 words, so we can use the full 2 words names instead. We too frequently use letter labels for
    approaches or other agenda points." Write "data only / real fits / planted worlds", not (A)/(B)/(C); write what an

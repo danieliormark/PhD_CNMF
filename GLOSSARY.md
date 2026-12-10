@@ -363,12 +363,17 @@ k" below means entities in proportion to their loadings on dimension k.*
 5. **Mixed (multi-community) membership** — an entity's weighted membership row p_i (its row of U^(f) times the column
    weights, normalised to sum 1; "Column weights …" section) with more than one community holding a non-negligible
    share. A property of one entity; the same row is used in every relation its facet takes part in.
-6. **Between-community tie weight** — the part of a relation's tie weight that falls between different communities,
-   read with the fitted weighted memberships p (row facet) and q (column facet) of the two ends. Per community pair:
-   data D_r[k, l] = Σ over visible ties x_ij p_ik q_jl; reconstruction R_r[k, l] = Σ over the cells the loss sees
-   x̂_ij p_ik q_jl; D̃_r, R̃_r = each divided by its own total (RL-483 (b), `fit/stage2_crossing_ties.pair_matrices`). Under a
-   diagonal core, reconstructed between-community tie weight comes only from mixed memberships of the two ends; with
-   community links it can come from both. Between-community tie weight in the data does not by itself say which.
+6. **Membership-weighted sum for community pair (k, l)** *(owner, 2026-12-10, RL-541; formerly "between-community tie
+   weight". Values belong to the relational matrices X_r (observed) and X̂_r (reconstructed) that represent relation r,
+   not to the relation itself)* — the sum of a relational matrix's cell values, each cell (i, j) weighted by p_ik q_jl,
+   the product of the fitted weighted memberships of its row entity (p, row facet) on k and its column entity (q, column
+   facet) on l. A post-fit measure; the weight comes from the factor matrices and column weights only (not from the core
+   matrix, not from the data). Observed: D_r[k, l] = Σ over visible ties x_ij p_ik q_jl; reconstructed: R_r[k, l] = Σ
+   over the cells the loss sees x̂_ij p_ik q_jl; D̃_r, R̃_r = each divided by its own total (RL-483 (b),
+   `fit/stage2_crossing_ties.pair_matrices`). For an unordered pair {k, l}: weight w_ij{k, l} = p_ik q_jl + p_il q_jk;
+   over all unordered pairs, diagonal ones (w = p_ik q_jk) included, each cell's weights sum to 1. Under a diagonal core,
+   reconstructed values in cells with a large weight for a pair k ≠ l come only from mixed memberships of the two ends;
+   with community links they can come from both. The observed sum does not by itself say which.
    *(2026-12-06, external review, RL-510/512:)* this is a **membership-weighted pair attribution**, not an exact
    decomposition of x̂_ij into core cells: a cell is attributed to (k, l) through p_ik q_jl even when the core has no
    cell Z_kl, and the shares p, q come from the same fit (they are not independent of what they attribute). Both sums run
@@ -380,7 +385,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    "leaf facet" in RL-503. In its relation any core matrix can be moved into this facet's factor matrix without changing
    a single reconstructed tie weight, U^(a) Z U^(b)ᵀ = U^(a) I (U^(b) Zᵀ)ᵀ, so a community link there and mixed memberships
    of the facet's entities are the same fit (E13).
-8. **Absorption (of a community link)** — the fit carries between-community tie weight that a community link generated
+8. **Absorption (of a community link)** — the fit reconstructs the observed values that a community link generated
    (planted worlds) or could have generated (real data) through mixed memberships instead of an off-diagonal core cell.
    Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
    other relations (term 10).
@@ -398,8 +403,8 @@ k" below means entities in proportion to their loadings on dimension k.*
    decision rule. For one fit, one unordered pair {k, l}, a relation r and another relation r′ sharing a facet f with r:
    seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-reconstructed in r AND over-reconstructed
    in r′. Interpretation: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
-   entities; since memberships are shared across relations, r′ then receives reconstructed between-community tie weight on
-   {k, l} that its data do not have. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
+   entities; since memberships are shared across relations, the reconstructed membership-weighted sum for {k, l} in X̂_r′ then
+   exceeds the observed one in X_r′. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
    and above it in r′ (RL-503). Reference: the same measurement in planted worlds without a planted community link. Not proof
    of a community link (other causes of under- and over-reconstruction: relation weighting, sparsity, regularisers); blind to
    absorption into a single-relation facet (no other relation receives it). *(2026-12-06, RL-510–512:)* a possible, not a
@@ -681,7 +686,7 @@ design doc 2026-11-16).
 between band and semantic community. One-band swap: all articles in one band, which removes that link. Swap at a
 larger K: tests whether a fixed K leaves no spare communities to separate the domains.
 **What presence can and cannot show.** A community is present in both domains when its reconstructed tie weight lies in
-both (E4). If each article's social ties are rebuilt through the article's own communities, whichever people it
+both (E4). If each article's social ties are reconstructed through the article's own communities, whichever people it
 received, a community is present in both domains whether or not people and ideas are linked, so an unchanged presence
 measure does not show that heterogeneity is manufactured. What the link should change is *which* people's articles are
 grouped with which ideas: the measurements of E7.
@@ -836,7 +841,7 @@ p_i = (0.2, 0.5, 0.3), max = 0.5 and argmax = community 2. In machine learning a
 probabilities and argmax turns them into one predicted label; here it turns a soft membership into one label, the entity's
 main community. It discards the rest of the vector: (0.51, 0.49) and (1, 0) both give community 1.
 **Question.** Ties in the data run both inside and between communities. Under diagonal core matrices a tie between
-communities can be rebuilt only through the mixed memberships of its two ends. If the model rebuilds less weight between
+communities can be reconstructed only through the mixed memberships of its two ends. If the model reconstructs less weight between
 communities than the data have, it presents the communities as more closed (more separated) than the evidence — e.g.
 two groups that do share authors would look as if they did not. The overall loss can be good while this minority of
 ties is systematically under-reconstructed; the closure ratio targets that failure.
@@ -894,7 +899,7 @@ higher score from both, whatever their communities.
 
 **How held-out existence is scored (AP within tie-count classes).** In each hold-out group some ties are hidden (hidden
 ties) and a sample of empty cells is hidden too (hidden empty cells; each sampled empty cell stands for the group's real
-number of empty cells ÷ the sample size). A scorer (the model's rebuilt value $\hat x_{ij}$, or $s_i s_j$) sorts these
+number of empty cells ÷ the sample size). A scorer (the model's reconstructed value $\hat x_{ij}$, or $s_i s_j$) sorts these
 hidden cells from highest to lowest score. **Average precision (AP)** walks down this list and, at each hidden tie,
 takes the share of ties among the cells scored at or above it; AP is the mean of these shares over the hidden ties:
 
@@ -1024,7 +1029,7 @@ absolute amounts (term 9); results of the checks are in RL-512, not here.*
 X^(child,article). Two communities k ≠ l. Suppose the data of r contain a community link from k to l: k-children have,
 besides their ties to k-articles, some ties to l-articles; no other relation has a community link between k and l.
 
-**Two ways to rebuild the crossing ties.** The reconstructed tie weight of cell (i, j) of r (child i = row, article j =
+**Two ways to reconstruct the crossing ties.** The reconstructed tie weight of cell (i, j) of r (child i = row, article j =
 column; `fit/loss.cell_values`) is a sum over all K × K community pairs:
 
 $$\hat x_{ij} = \sum_{c=1}^{K}\sum_{d=1}^{K} U^{(\text{child})}_{ic}\,Z^{(r)}_{cd}\,U^{(\text{article})}_{jd}$$
@@ -1045,7 +1050,7 @@ U^(child)_il, is raised — a change in the children's factor matrix (**absorpti
 "child route"). The labels name the factor matrix that must change, not the matrices that appear in the term. The
 remaining K − 2 terms (K = 4: two) involve both entities' loadings on communities that are main for neither, usually
 small. If U^(article)_jk and U^(child)_il were both at the floor (1e-7), x̂_ij would be near 0 although the data have ties
-there. Option (a), an off-diagonal core cell Z^(r)_kl > 0, rebuilds these ties through the term U^(child)_ik Z^(r)_kl
+there. Option (a), an off-diagonal core cell Z^(r)_kl > 0, reconstructs these ties through the term U^(child)_ik Z^(r)_kl
 U^(article)_jl, which needs neither loading (all entities keep a single sizeable share). In membership shares,
 absorption in the children's factor matrix raises p_il of k-children and absorption in the article factor matrix raises
 p_jk of l-articles; for each such entity the sum of its other K − 1 shares falls by the same amount (term 14).
@@ -1098,7 +1103,7 @@ loss at c = 1 is the reconstructed minus the data tie weight over its loss cells
 
 $$\sum_{(i,j)\in\Omega_r}\hat x^{(r)}_{ij}=\sum_{(i,j)\in\Omega_r}x^{(r)}_{ij}$$
 
-(each relation's total is rebuilt). (2) Multiply entity i's row of its factor matrix by a constant: the derivative is
+(each relation's total is reconstructed). (2) Multiply entity i's row of its factor matrix by a constant: the derivative is
 the w_r-weighted sum of the entity's residual tie totals in its relations, and the λ_child term adds nothing because the
 entity's membership shares do not change when its row is rescaled. So, for every entity i of facet f,
 
@@ -1146,14 +1151,14 @@ smallest summed loss is what a fit restricted to diagonal cores would choose.
 
 | η_child | β_child×article{k,l} | β_parent×child{k,l} | Seesaw score | Loss child×article | Loss parent×child | Sum |
 |---|---|---|---|---|---|---|
-| 0 | 0.00 | n/a (no between-community tie weight in parent×child, data or reconstruction) | n/a | 4.00 | 0.00 | 4.00 |
+| 0 | 0.00 | n/a (membership-weighted sums for k ≠ l are zero in parent×child, observed and reconstructed) | n/a | 4.00 | 0.00 | 4.00 |
 | 0.10 | 0.69 | 1.81 | 0.31 | 0.99 | 0.20 | 1.19 |
 | 0.168 (smallest sum) | 0.93 | 1.69 | 0.07 | 0.10 | 0.55 | 0.65 |
 | 0.20 (child×article's own best) | 1.00 | 1.64 | 0.00 | 0.00 | 0.77 | 0.77 |
 | core cell instead (Z^(r)_kl = 0.2, η = 0) | 1 | 1 | 0 | 0 | 0 | 0 |
 
-*Table E14.1. β = pair rebuild ratio of {k, l} in the RL-504 share form (reconstructed share ÷ data share of the relation's
-tie weight on the pair, both attributed with the same membership shares; squared error does not rebuild each relation's
+*Table E14.1. β = community pair reconstruction ratio of {k, l} in the RL-504 share form (reconstructed share ÷ data share of the relation's
+tie weight on the pair, both attributed with the same membership shares; squared error does not reconstruct each relation's
 total, so the toy keeps the share form); seesaw score = min(1 − β_child×article, β_parent×child − 1);
 losses = summed squared error over the relation's cells.* At η_child = 0.168 a k-child's reconstructed tie weight is
 0.163 to each l-parent (data 0) and 0.169 to each l-article (data 0.2). Parent×child's data have a between-community
@@ -1182,7 +1187,7 @@ community pair (6): 84 scores per fit; 5 fitted-truth worlds → 420 scores; the
 in RL-504). What it means: every seesaw score in these worlds is produced by something other than a community link —
 sampling of ties, the hold-out, regularisers, relation weights, an imperfect or local-optimum fit, and re-estimation of the
 truth's own mixed memberships. The yardstick is the size of seesaw the method produces on its own; a real score above it
-is larger than 95 % of those (a 5 % false-alarm level per score). A score s means the pair is rebuilt at most (1 − s) of
+is larger than 95 % of those (a 5 % false-alarm level per score). A score s means the pair is reconstructed at most (1 − s) of
 its data share in r and at least (1 + s) in r′. Limits: (1) pooled over relation pairs whose noise differs (article×article
 is noisier), so a relation-pair-specific no-link percentile is the sharper yardstick where enough scores exist; (2) few
 worlds (5 per truth), and scores within one fit share β values, so the percentile is uncertain (bootstrap over worlds:

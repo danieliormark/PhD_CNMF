@@ -20,7 +20,7 @@ is that a heterogeneous community is the same community number across facets. Th
 |---|---|---|
 | Memberships (U) at the start | hybrid start: subsample NNDSVD of the semantic relations, other facets propagated | **identical, bit for bit** for the same seed (tested) |
 | Semantic link matrices (child×article, child×parent) at the start | diagonal (singular values) + 1e-4 | identical |
-| Social link matrices at the start (author×article, author×affiliation, article×journal; approach 2: article×affiliation, article×article, article×journal) | random uniform (0, 1) + 1e-4: about 1/K of each matrix on the diagonal (measured: 0.04–0.09), so the diagonal gets no preference | **c·I + 1e-4**: diagonal, with c set so that the starting rebuilt values have the same overall size (Frobenius norm over observed rows) as the random matrix they replace (tested: equal to 1e-16) |
+| Social link matrices at the start (author×article, author×affiliation, article×journal; approach 2: article×affiliation, article×article, article×journal) | random uniform (0, 1) + 1e-4: about 1/K of each matrix on the diagonal (measured: 0.04–0.09), so the diagonal gets no preference | **c·I + 1e-4**: diagonal, with c set so that the starting reconstructed values have the same overall size (Frobenius norm over observed rows) as the random matrix they replace (tested: equal to 1e-16) |
 | Everything else | squared error K = 20, KL K = 13; both approaches; hold-out group 1; seeds 1–10; no terms; fraction 0.03; float32 | identical; ceiling 8,000 epochs (a ceiling only) |
 
 That is 40 new fits, read against the 40 matching pass-1 fits. Entries off the diagonal start small, but they are free to
@@ -33,7 +33,7 @@ does not lock anything in.
 §4 point 2 is. The list below is kept as first written.]*
 
 - **Effective number of partner communities**, per social relation. For each row community: exp of the entropy of
-  how its rebuilt tie weight divides over the column communities. These values are averaged, weighted by each
+  how its reconstructed tie weight divides over the column communities. These values are averaged, weighted by each
   community's tie weight. 1 = one partner; 4 = spread evenly over four. It does not depend on community numbers, so it
   is the **primary** measure. Reported beside it:
   - within share as fitted;

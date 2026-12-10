@@ -4474,7 +4474,7 @@ the degree-only reference (semantic = mean of child×article and parent×child).
 | 1 | author×affiliation gain | 0.0021 | +5 % (0.8 SE) | +11 % (1.1 SE) | +17 % (1.8 SE) |
 | 1 | Track A (chance-adjusted) | 0.595 | −0.010 (4.7 SE) | −0.018 (8.0 SE) | −0.026 (10.8 SE) |
 
-Table 33.3 — Social ties. Crossing: share of the relation's tie weight between entities with different main
+Table 33.3 — Social ties. Crossing: share of the relational matrix's tie weight between entities with different main
 communities; closure ratio: tie weight inside communities relative to what community sizes give; lower domain presence:
 per community the smaller of its social and semantic presence, median over communities.
 

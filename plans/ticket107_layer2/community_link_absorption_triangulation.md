@@ -75,7 +75,7 @@ question is where the tie pattern goes otherwise, and whether that leaves a trac
 
 ## 3. Proposed interpretation ("absorption at either end", "seesaw")
 
-**Two ways to rebuild crossing ties with a diagonal core.** Suppose relation r = child×article has a community link
+**Two ways to reconstruct crossing ties with a diagonal core.** Suppose relation r = child×article has a community link
 from k to l in the data: k-children also tie to l-articles; no other relation has a community link between k and l.
 With a diagonal core, the reconstructed tie weight of the cell (k-child i, l-article j) is
 
@@ -100,7 +100,7 @@ child's shares towards those of its word-similar children and can favour or oppo
 **Two exact properties of a stationary point.** (1) Multiplying Z^(r) by a constant changes only relation r; the
 derivative of its generalised KL loss at factor 1 is Σ_Ω x̂ − Σ_Ω x, so at a stationary point
 
-    Σ_{(i,j)∈Ω_r} x̂^(r)_ij  =  Σ_{(i,j)∈Ω_r} x^(r)_ij          (each relation's total is rebuilt)
+    Σ_{(i,j)∈Ω_r} x̂^(r)_ij  =  Σ_{(i,j)∈Ω_r} x^(r)_ij          (each relation's total is reconstructed)
 
 (2) Multiplying entity i's row of U^(f) by a constant changes the loss by the w_r-weighted sum of i's residual tie totals;
 the regulariser adds nothing (shares are unchanged when a row is rescaled; v_c is computed without gradient). So
@@ -142,8 +142,8 @@ of its own group; every article to both journals of its own group. η_child = ea
 | same, articles only (best η_article) | 0 | 0.167 | 0.97 | — | — | — |
 | full core instead (Z_kl = 0.2) | 0 | 0 | 0 | 1 | 1 | 1 |
 
-*Table 1. Toy. β = pair rebuild ratio of {k, l} in version 1's share form (squared error does not rebuild each relation's
-total). "n/a": no between-community tie weight in that relation, data or reconstruction; "—": not computed. The toy shows
+*Table 1. Toy. β = community pair reconstruction ratio of {k, l} in version 1's share form (squared error does not reconstruct each relation's
+total). "n/a": membership-weighted sums for k ≠ l are zero in that relational matrix, observed and reconstructed; "—": not computed. The toy shows
 that the pattern can occur, not that it must.*
 
 ## 4. Diagnostic: the seesaw measurement
@@ -157,11 +157,11 @@ that the pattern can occur, not that it must.*
 This is a fuzzy allocation, not an exact decomposition of x̂_ij into core cells: a cell is attributed to (k, l) even when
 Z_kl = 0, and p, q come from the same fit. Sensitivity measurement: row-normalised loadings U_ic ÷ Σ_d U_id instead of p, q.
 
-    β_r{k,l} = (R_r[k,l] + R_r[l,k]) ÷ (D_r[k,l] + D_r[l,k])     (pair rebuild ratio; 1 = as much as in the data)
+    β_r{k,l} = (R_r[k,l] + R_r[l,k]) ÷ (D_r[k,l] + D_r[l,k])     (community pair reconstruction ratio; 1 = as much as in the data)
     s = min(1 − β_r{k,l}, β_r′{k,l} − 1)                          (seesaw score, for relations r, r′ sharing a facet)
 
 No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25. s is positive only when the pair is
-under-rebuilt in r and over-rebuilt in r′; it is computed for every ordered pair of relations sharing a facet (14) and
+under-reconstructed in r and over-reconstructed in r′; it is computed for every ordered pair of relations sharing a facet (14) and
 every community pair (6): 84 scores per fit. Version 1 used shares of each total (β_share = β × T_X ÷ T_X̂); by property
 (1) the two agree at a stationary point.
 
@@ -174,7 +174,7 @@ reference, not a calibrated threshold; 50 worlds are being fitted.
 **Community numbering.** Real fits: within each fit, every facet's numbering is aligned to the articles' by a
 one-to-one (Hungarian) assignment maximising the tie weight on matching numbers along a chain of relations (children via
 child×article, parents via parent×child, the social facets via their relations to articles); match strength = share of
-each relation's tie weight on matching numbers after alignment. Planted fits: each facet's fitted communities are matched
+each relational matrix's tie weight on matching numbers after alignment. Planted fits: each facet's fitted communities are matched
 to the planted ones by a Hungarian assignment on the cosine between fitted and planted membership columns.
 
 ## 5. What comes from the literature and what is adaptation
@@ -296,12 +296,12 @@ toward parent×child (0.023) and toward article×article (0.025) is below the co
 of the 50 no-link worlds. Article×article → article×organisation: 56 of 300 scores above the pooled reference,
 47 above this relation pair's own reference, 24 above the family-wise reference; 21 of 50 fits have their largest score
 above the family-wise reference (2.5 expected without a link). 42 of the 56 are on one community pair {1, 2}, high in all
-10 data splits. On that pair article×article rebuilds 0.81 of the attributed tie weight (no-link worlds median 1.02,
+10 data splits. On that pair article×article reconstructs 0.81 of the attributed tie weight (no-link worlds median 1.02,
 5th percentile 0.85) and article×organisation 1.08 (worlds 95th percentile 1.055); its score (median 0.071) is above the
 same pair's score in all 50 no-link worlds, and the real median of each fit's largest score in this relation pair (0.078)
 is reached by 1 of 50 worlds. **This revises version 2**, which called the pattern matched by no-link worlds on the
 evidence of 5 worlds. Size: between the planted-pair scores of a ρ-0.1 and a ρ-0.3 article×article link (medians 0.051
-and 0.073); the article×article under-rebuild (0.81) and γ (Table 5) are weaker than at ρ 0.1. In a second variant
+and 0.073); the article×article under-reconstruction (0.81) and γ (Table 5) are weaker than at ρ 0.1. In a second variant
 (authors as a facet; no planted calibration) author×article → author×organisation: 35 of 300 above with membership
 shares but 6 with row-normalised loadings, none above the family-wise reference — the attribution changes the measurement.
 Alignment match strength ≥ 0.99999 in every relation and fit.
@@ -333,7 +333,7 @@ that relation (median over 20).*
 5. A seesaw can arise without any community link; the references come from worlds generated by the model's own form
    (no misspecification), so exceeding them shows structure the K = 4 model with diagonal cores does not produce, which
    may be a community link or something the model does not represent.
-6. The over-rebuilding is uneven across the other relations: an article×article community link left no seesaw toward
+6. The over-reconstruction is uneven across the other relations: an article×article community link left no seesaw toward
    child×article in any planted world. Unexplained.
 7. For relations with a single-relation facet the seesaw cannot work; the gradient measure γ separates planted from other
    cells there and is now read against 50 no-link worlds and weak-link worlds, but it is also lowered by

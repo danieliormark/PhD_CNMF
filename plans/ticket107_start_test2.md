@@ -2,13 +2,13 @@
 
 ## 1. Why
 Under KL every core matrix ends exactly diagonal when the social cores start diagonal, and the semantic ones with
-either start (RL-275): a tie between communities can then be rebuilt only through the two ends' shared memberships.
+either start (RL-275): a tie between communities can then be reconstructed only through the two ends' shared memberships.
 The owner decided that the model class must allow links between different communities (option ii, 2026-11-19: "A
 person mostly attributed to community k can coauthor with an author mostly attribtued to community l"). The diagonal
 cores are a first-order optimum (no floor cell has a negative gradient), but their off-diagonal cells start at 1e-4,
 three orders above the floor. Question: do links between communities survive when the start gives them a real chance,
 and what does that cost or gain in fit? Plus the owner's two checks: (1b1) whether relations other than article×article
-under-rebuild cross-community ties (closure ratio; RL-270, RL-277) and (1b2) whether a start that helps some relations
+under-reconstruct cross-community ties (closure ratio; RL-270, RL-277) and (1b2) whether a start that helps some relations
 costs article×article more than it gains them (RL-276).
 
 ## 2. Design (fit/plan.py start_test2; 130 fits)

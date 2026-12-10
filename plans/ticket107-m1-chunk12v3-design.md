@@ -2627,7 +2627,7 @@ Any in-loop response goes through step 2's O3 (low stage-0 alignment counts as e
 *[2026-11-16, **DECIDED (owner: "I agree with proposal 1")**: no lowest-grid-value rule for squared error in stage-0 pass 2. If r = 0.003 (the lowest squared-error grid value) is chosen, r = 0.001 is not fitted. Reasons: (1) λ = 0 (pass 1) is in the comparison, so the range is closed from below; (2) the λ rule takes the largest λ in the band, so a smaller value changes the choice only if its existence score beats 0.003's by more than one SE; (3) A/B test (RL-237, form B, approach 1, group 1, 3 seeds): r = 0.001 vs λ = 0 existence −0.0001, value +0.0011; r = 0.003 +0.0009, +0.0015; largest share of tied child hyperedges 0.63 / 0.59 vs 0.61 at λ = 0, so below 0.003 the term barely changes the fit. Limit: one hold-out group, 3 seeds. If λ = 0 is chosen, that is a result (the term does not help squared error), not a grid problem. **Terminology (owner):** "edge" is not used for the ends of a grid (it can be read as a tie); the KL rule decided 2026-11-14 (fit r = 1 if r = 0.3 is chosen) is the **highest-grid-value rule**. Owner asked why the λ rule takes the largest rather than the smallest λ in the band: answered 2026-11-16 (record 2026-10-29: one-SE rule as glmnet lambda.1se; held-out ties cannot test child hyperedges with one article tie, which the term is for), no change requested so far.]*
 *[2026-11-16, **bare graded cross-domain swap — DECIDED (owner: "I approve running now alongside the phpase 2 so once we are on the same page about the details you can construct the code")**: the bare swap (decided 2026-11-09: p ∈ {0.25, 0.5, 0.75, 1}, p = 0 = pass 1, each loss at K*, both approaches, hold-out group 1, 10 seeds, own swap per seed, ≈ 160 fits) runs alongside pass 2; code is written once the open details are settled. **DECIDED (owner: "I approve your psoposal for counting per fit")**: under the swap, mono-domain communities are counted per fit and averaged over the 10 seeds (each seed fits differently swapped data, so communities cannot be matched across seeds and the "majority of seeds" step does not apply); p = 0 (pass-1 fits, group 1, same 10 seeds) is counted the same way. **Open:** the threshold for "present in both domains" (proposed P_k ≥ 0.1 in both), adding the median presence in the weaker domain, and the interpretation rule including the intermediate p. Pass-1 basis: RL-242.]*
 *[2026-11-16, **swap interpretation rule — DECIDED (owner: "I accept the 3-stage interpretation process. But please check your reasoning once more")**: (1) effect = p = 1 vs p = 0 beyond the noise margin; (2) consistency = the measure moves in one direction over p = 0, 0.25, 0.5, 0.75, 1 with no step reversing beyond the margin; (3) shape reported, not used to decide. The re-check found four points (presented 2026-11-16, pending): the margin must include the swap's own variation (RMS of the half-split margins at p and at p = 0); step 2 is a consistency check, not the evidence of cause (the swap is the only difference between p and p = 0, so step 1 already carries the cause); which measures give the verdict; "no change" has explanations other than the loss producing heterogeneity (link kept through social-degree bands; fixed K). **Auto-accepted reporting (owner: "you can add median presence in the weaker domain")**: per fit, median over communities of min(P_k(social), P_k(semantic)).]*
-*[2026-11-16, **swap details — DECIDED (owner: "I approve your proposal with the threshold for presence" / "I approve your corrections a-d" / "You can run the csf code")**: (1) a community is present in both domains if P_k ≥ 0.1 in both (the "nearly absent" line of the mono-domain rule); mixed share = sum of the tie-weight shares (half credit, mean over relation matrices) of those communities; the 0.5 version reported. Auto-accepted reporting: median ratio of weaker to stronger domain presence (size-free). (2) Corrections: (a) margin for comparing two p = √((δ_p² + δ_q²)/2), δ from 199 seed halvings; (b) the verdict comes from step 1, a reversal is flagged and makes the curve ambiguous only if the effect is below 2δ; (c) verdict measures: mono-domain count, mixed share at 0.1, weaker-domain median (only if the ratio also falls), ratio; an effect if one moves beyond δ in the expected direction and passes step 2, none beyond δ the other way; (d) "no change" is read as "presence cannot show that heterogeneity follows the data", not as proof that the loss produces it; follow-ups (single band at p = 1; larger K) only with owner permission. Diagnostics for explanation 1 (link kept through the degree bands) vs 2 (fixed K), auto-accepted: article overlap of the communities rebuilding an article's social and semantic ties; band link (Cramér's V of social-degree band vs main semantic community above shuffle). Code and job: RL-243.]*
+*[2026-11-16, **swap details — DECIDED (owner: "I approve your proposal with the threshold for presence" / "I approve your corrections a-d" / "You can run the csf code")**: (1) a community is present in both domains if P_k ≥ 0.1 in both (the "nearly absent" line of the mono-domain rule); mixed share = sum of the tie-weight shares (half credit, mean over relation matrices) of those communities; the 0.5 version reported. Auto-accepted reporting: median ratio of weaker to stronger domain presence (size-free). (2) Corrections: (a) margin for comparing two p = √((δ_p² + δ_q²)/2), δ from 199 seed halvings; (b) the verdict comes from step 1, a reversal is flagged and makes the curve ambiguous only if the effect is below 2δ; (c) verdict measures: mono-domain count, mixed share at 0.1, weaker-domain median (only if the ratio also falls), ratio; an effect if one moves beyond δ in the expected direction and passes step 2, none beyond δ the other way; (d) "no change" is read as "presence cannot show that heterogeneity follows the data", not as proof that the loss produces it; follow-ups (single band at p = 1; larger K) only with owner permission. Diagnostics for explanation 1 (link kept through the degree bands) vs 2 (fixed K), auto-accepted: article overlap of the communities reconstructing an article's social and semantic ties; band link (Cramér's V of social-degree band vs main semantic community above shuffle). Code and job: RL-243.]*
 *[2026-11-16, **pass-2 follow-ups — DECIDED**: (1) owner: "I agree to keep the largest λ rule" — the λ rule keeps taking the largest remaining λ (not the smallest). (2) Owner: "I approve the KL r = 1 extension; prepare the job" — the highest-grid-value rule fired for KL (r = 0.3 chosen, RL-244); r = 1 fitted (RL-245, submitted by the owner). (3) Owner: "I approve your proposal b for the values of r" — squared error also chose its highest grid value (r = 0.03) though no rule was decided for it; r = 0.1 is fitted for squared error (100 fits, RL-246); if r = 0.1 qualifies the rule chooses it (flattening reported only). **Raised by the owner, answered 2026-11-16, pending:** is 0.03 → 0.1 too large a step (0.05 and other values in between are not fitted)? Answer given: the grid is log-spaced (each step × ≈ 3.2; 0.055 is the geometric midpoint), as regularisation grids usually are (e.g. scikit-learn LogisticRegressionCV: "a grid of Cs values are chosen in a logarithmic scale"); in pass 2, adjacent squared-error grid values differ by about one SE in value and well within one SE in existence, so a midpoint would differ from each by about half an SE; λ_child is recalibrated per K for the chosen loss in the λ-calibration stage, which can use finer steps; proposal (pending): no midpoint in stage 0, finer steps around the stage-0 choice in λ calibration. Open: what happens if r = 0.1 (squared error) or r = 1 (KL) is chosen again at the highest grid value.]*
 *[2026-11-17, **DECIDED (owner: "I agree with option a: 0.1 only, no in-between value in stage 0; finer steps in λ calibration")**: no r between grid values is fitted in stage 0 (squared error: only r = 0.1 is added); the λ-calibration grid uses finer steps around the stage-0 choice. **Clarified (owner asked what "relative to the data loss at the start" means):** r is defined on the fitted λ = 0 solution (pass 1, K*, hold-out group 1, mean of 10 seeds): λ_child = r × data loss ÷ (R ÷ S), both measured there, so the term evaluated on that solution equals r × the data loss; data loss = Σ_r w_r × loss over the cells used for fitting (visible ties and empty cells, hidden cells excluded). With the term on, R ÷ S falls, so at convergence the term is far smaller (squared error r = 0.03: 0.07% of the data loss; KL r = 1: 2.9%). **Presented 2026-11-17, pending:** (Q2) what happens when the highest grid value is chosen again — KL r = 1 is chosen in both approaches (RL-247); options: stop and carry the open limit to λ calibration (proposed), continue the highest-grid-value rule, add a cost criterion; (Q3) interpretation of "stability not worse than at λ = 0" — options: any drop, one SE of λ = 0 (proposed; as C1 2026-11-06 and the band/value guard), paired per group, practical margin; Track A and B both (proposed) or B only.]*
 *[2026-11-17, **DECIDED (owner: "I agree with the proposal ii")**: in the λ rule, "stability not worse than at λ = 0" = the stability gate does not start failing where λ = 0 passes it, and Track A / Track B (chance-adjusted, mean over hold-out groups) are not below λ = 0's by more than one SE of λ = 0 (reference SE, the convention of the band, the value guard and C1); the proposal applied it to both tracks, as the gate does (owner's words name (ii) only). Reported, not used: paired per-group differences and the number of groups lower (auto-accepted). Rejected interpretations: any drop; paired; fixed practical margin. **Owner's principle (2026-11-17, recorded as stated):** "The data we input reflect both the reality (what is related to what) and our assumptions (weighting and regularisation). Whereas the model should aim to reproduce the reality, the reproduction of our assumptions ideally should depend on whether they are correct." Owner asked what "carrying the open limit to λ calibration" means and which λ — answered 2026-11-17; Q2 (highest grid value chosen again) still pending.]*
@@ -3064,7 +3064,7 @@ K 6 focal plain 3.0 SE). Seed-to-seed article-membership differences are about t
 make a record to plan and run planted world test for the offdiagonal values while stage 3 will be fitting"). The design
 below is the assistant's **proposal**; its details are not decided. Nothing is built or run yet.
 **Question.** The fitted core matrices are diagonal (off-diagonal cells at the positivity floor, a genuine constrained
-optimum, RL-275), and ties between communities are rebuilt through mixed memberships (RL-275, RL-277). Is that a property
+optimum, RL-275), and ties between communities are reconstructed through mixed memberships (RL-275, RL-277). Is that a property
 of the data (no links between communities strong enough to detect) or of the method on data this sparse (links that exist
 are turned into mixed memberships)? **Hypothesis (assistant's, untested):** under KL an off-diagonal cell Z_r[k,l]
 predicts ties for every member of k with every member of l; in sparse matrices most of that block is empty cells, which KL
@@ -3111,7 +3111,7 @@ the argmax form beside it for comparability with earlier stages.]*
 *[2026-12-04, **option (b1) run — closure measurements at the candidate K, soft form main, hard beside** (owner: "run b1 with
 the soft version as main and hard beside"). RL-481: off-diagonal share 0 everywhere; soft closure ratios 0.98–1.09 in every
 relation and candidate cell (no over-closure beyond 2 %); the hard form departs more (0.86–1.20) and the margin split
-locates the under-rebuilt crossing weight on ties between sharply placed entities (mixed-membership mechanism). K 6 vs
+locates the under-reconstructed crossing weight on ties between sharply placed entities (mixed-membership mechanism). K 6 vs
 K 4 changes ≤ 0.03 except article×article (soft −0.07). No decision taken.]*
 
 *[2026-12-04, **K₁ = K₂ = 4 DECIDED; K 6 the reserve value** (owner: "you can record selecting K=4 as the main value to
@@ -3129,7 +3129,7 @@ a later stage; whether stage 3 also fits and reports K 6 as a second resolution 
 comparisons at K 4; the planted off-diagonal test's K_true = 4; re-checks "at the final K₁, K₂" (loss verdict item 6, D1
 re-check) at K 4. RL-482.]*
 
-*[2026-12-04, **owner's question raised (not decided): a penalty for under-rebuilt ties between sharply placed entities in
+*[2026-12-04, **owner's question raised (not decided): a penalty for under-reconstructed ties between sharply placed entities in
 different communities** (owner: "shall we consider making a special penalty term which scales the penalty for
 underprecicting ties between entities with high scores in different communities? So the higher is the weighted cosine
 dissimilarity between community loadings and tie strength, the higher is the penalty for failing to reconstruct its
@@ -3142,7 +3142,7 @@ crossing ties, a weighting assumption the evidence does not yet support, and mov
 not imposed; 2026-11-19); (4) the closure ratio would become a fitting target and stop being an independent check;
 (5) λ, recalibration of r* and refits of the K choice. Proposed first, on saved fits (minutes, no fits): (a) held-out
 existence of hidden ties by class (both ends sharp and crossing / both sharp and within / an end near a tie) against the
-degree-only reference — does the under-rebuilding cost prediction?; (b) residual between-community tie weight per pair of
+degree-only reference — does the under-reconstruction cost prediction?; (b) residual membership-weighted sum per pair of
 communities (data minus reconstruction) — which community pairs are linked more in the data than in the model; plus the
 planted off-diagonal test (above). A term only if (a) shows a cost and the planted test shows hidden links; then as a test
 arm (frozen weights, judged by held-out existence over all ties and stability, closure ratio reported, not targeted).
@@ -3152,7 +3152,7 @@ RL-482.]*
 ill-contemplated and an alternative test is a better option. Please run a and b"). RL-483: hidden crossing ties between
 sharply placed entities are ranked below the degree-only rule (AUC −0.03 to −0.07 semantic, −0.16 to −0.21 affiliation),
 within-community ties above it by more; per community pair, no pair loses tie weight in the semantic relations,
-article×journal or the affiliation relations (soft pair rebuild ratios about 0.8–1.15 or above, none below 0.8 beyond 1.4 %
+article×journal or the affiliation relations (soft community pair reconstruction ratios about 0.8–1.15 or above, none below 0.8 beyond 1.4 %
 of between weight); author×article and article×article redistribute weight across pairs. The penalty question stays
 raised, not decided; the planted off-diagonal test remains the next evidence.]*
 
@@ -3349,7 +3349,7 @@ links in the non-leaf relations of the real fits.]*
 
 *[2026-12-05, **community links vs mixed memberships — agenda DECIDED** (owner: "I agree with the proposed agenda"), after
 the owner's question whether CNMF can tell a tie between communities from an entity with memberships in both (GLOSSARY
-E13). Agenda: (1) **seesaw measurement** on the saved stage-2 fits, per community pair and relation — is a pair rebuilt below
+E13). Agenda: (1) **seesaw measurement** on the saved stage-2 fits, per community pair and relation — is a pair reconstructed below
 its data share in one relation and above it in another relation of the same facet (a community link absorbed into mixed
 memberships of a facet that takes part in several relations)? Calibrated on the planted worlds (RL-503 fits). (2) For the
 **single-relation facets** (parents, organisations, journals), where a community link and mixed memberships are the same
@@ -3364,19 +3364,19 @@ decision rule. RL-504.]*
 
 *[2026-12-05, **community links vs mixed memberships — agenda point 1, results** (RL-504; measurements only, no fits;
 descriptive, no decision). Terms as GLOSSARY "Ties, community links and mixed memberships": community link = off-diagonal
-cell of a relation's core matrix Z^(r); tie = non-zero data cell; between-community tie weight = the share of a
-relation's tie weight (data: D; reconstruction: R) that falls between different communities, read with the fitted
-memberships of the two ends. (1) **Seesaw measurement** (pair rebuild ratio β, seesaw score; GLOSSARY terms 9–10).
+cell of a relation's core matrix Z^(r); tie = non-zero data cell; membership-weighted sum for community pair (k, l)
+(formerly "between-community tie weight"; RL-541) = the sum of the cell values of relational matrix X_r (observed: D) or
+X̂_r (reconstructed: R), each cell weighted by the product of its two ends' fitted memberships on k and l. (1) **Seesaw measurement** (community pair reconstruction ratio β, seesaw score; GLOSSARY terms 9–10).
 Calibration on 160 planted fits: it detects a child×article community link absorbed into mixed memberships at ρ 0.1–0.3
 (fitted truth: the planted pairs' score above the no-link 95th percentile in 90–100 % of cases toward parent×child, other
 pairs 0–5 %), and an article×article one at ρ 0.1–0.3 (80–100 % toward article×affiliation, but other pairs 15–20 %); it
 cannot see a community link absorbed into a single-relation facet (organisations, journals: 0–20 %). Real stage-2 K-4
 fits: no child×article score above the no-link 95th percentile (approach 2: 0 of 300 (fit, pair) scores; approach 1:
 0 of 300); article×article → article×affiliation (approach 2) is concentrated on community pair {1, 2} (78 % of fits,
-9 of 10 groups above the no-link 95th percentile), but the no-link worlds built from the real fits under-rebuild the same
+9 of 10 groups above the no-link 95th percentile), but the no-link worlds built from the real fits under-reconstruct the same
 pair in 4 of 5 worlds (β 0.79–0.90), the real deficit (0.016 of article×article tie weight) equals the largest no-link
 deficit (0.015) and is half a planted ρ-0.1 community link's (0.027–0.054 per pair), and article×affiliation
-over-rebuilds almost every pair in the real fits (β 1.08–1.15). Interpretation: no sign of an absorbed community link beyond
+over-reconstructs almost every pair in the real fits (β 1.08–1.15). Interpretation: no sign of an absorbed community link beyond
 what the model does without one. (2) **Single-relation facets** (GLOSSARY term 12). λ_max (largest admissible
 community link) is an upper bound that holds for planted community links of ρ 0.1–0.3 (excludes the true link in 0–2 of
 20 (fit, community) cases) but fails at ρ 0.6 (fitted truth, n_min 2: 25–30 % for parent×child and article×affiliation,
@@ -3427,7 +3427,7 @@ the training data loss by +0.4 (seed-pair median 1.0) and leaves memberships unc
 with off-diagonal cells at 50 % they close again (loss +0.7 / +2.0, never lower in approach 1); random starts end with
 some links open at a clearly worse loss (+25 / +35, about 10 × the seed-pair 95th percentile) and lower held-out
 existence (−0.013 / −0.015, 4–5 seed SDs). So the diagonal cores are a property of the loss landscape at K 4, not of the
-10 % start; all between-community tie weight in the fits is carried by memberships. Planted, cores held diagonal: the
+10 % start; in the fits all reconstructed values in cells joining entities of different communities are carried by memberships. Planted, cores held diagonal: the
 loss barely separates a community link from mixed memberships in article×article (+0.7 at ρ 0.6, 0 at ρ 0.3), while in
 child×article a truth-started fit is about 13 lower than production beyond the no-link difference (ρ 0.6), so the
 production start can miss a better full-core solution there; the real-data starts tried are not truth-like, so this
@@ -3437,7 +3437,7 @@ reference 0.032, family-wise 0.083; planted detection (20 worlds) repeats the RL
 non-planted pairs in link worlds also exceed at up to 20 % (vs 5 %): the measurement locates the relation pair better than
 the community pair. *[2026-12-09 correction, RL-527: wrong baseline. The pooled line is 5 % only on average over cells; per (relation pair, dimension pair) cell its no-link rate is 0–80 %. Against the same cells in no-link worlds, non-planted pairs exceed at their own no-link rates (observed 7, 11, 16, 14, 9, 14 vs expected 6.0, 6.0, 16, 16, 8.9, 9.7); statement withdrawn.]* **Revision of RL-504/RL-512:** the real article×article → article×affiliation signal at pair {1,2}
 is NOT matched by no-link worlds once there are 50 of them (real median fit maximum 0.078 reached by 1 of 50 worlds;
-pair-{1,2} score above all 50 *[2026-12-09, RL-527: per-cell result only. Family-wise over the 84 cells (real cell median vs no-link world maxima): p 0.16 raw, 0.77 with each cell scaled by its no-link spread — not significant; {1,2} is exploratory.]*; article×article rebuilds 0.81 of the pair's attributed tie weight vs 1.02 in the worlds,
+pair-{1,2} score above all 50 *[2026-12-09, RL-527: per-cell result only. Family-wise over the 84 cells (real cell median vs no-link world maxima): p 0.16 raw, 0.77 with each cell scaled by its no-link spread — not significant; {1,2} is exploratory.]*; article×article reconstructs 0.81 of the pair's attributed tie weight vs 1.02 in the worlds,
 5th percentile 0.85); γ in article×article, article×affiliation and article×journal is lower than in all 50 worlds.
 Size comparable to a weak planted link (ρ 0.1–0.3 by the score, weaker than ρ 0.1 by β and γ). Two explanations remain
 and are not separable with worlds drawn from the model itself: a weak community link carried in memberships, or
@@ -3615,7 +3615,7 @@ Tables 3 and 6 (no AUC). Script header states the measure.]*
 "1. ... Why does reconstructing an entity value require to account for loadings of the related values? And more
 importantly what is the source of the information on which this claim is based? 2. What is the function/purpose of
 relation scale sr? How did we get this? 3. what did you mean by mixing ... define this term in the beginning of the file
-or edit the text"; RL-522). (1) The model rebuilds cells (ties between a row and a column entity), not entity values;
+or edit the text"; RL-522). (1) The model reconstructs cells (ties between a row and a column entity), not entity values;
 source: `fit/loss.py` `cell_values` (row × core matrix, summed against the other row) and `fit/model.py`; form inherited
 from chunk13 (collective NMTF); literature: tri-factorisation Ding, Li, Peng & Park (2006, KDD), collective
 factorisation of related matrices Long, Zhang et al. (2006, ICML) — existence, titles, venues web-checked; Long et al.'s
@@ -3689,7 +3689,7 @@ R3 = proposal 2 design, method-note wording, {1,2} as one stage-3/4 line; RL-514
 do you mean by It finds the right relation pair better than the right pair of dimensions. 2. what do you mean by or
 structure the K-4 model doesn't represent;"; RL-526; scratch measurements of saved results, no fits). (1) A positive seesaw
 score claims a relation pair (link in r, absorbed by the facet r shares with r′) and a dimension pair {k, l}. Fitted-truth
-link worlds (20 per cell, planted pairs {0,1}, {2,3}): when the under-rebuilt relation is not the carrier, 2–6 % of scores
+link worlds (20 per cell, planted pairs {0,1}, {2,3}): when the under-reconstructed relation is not the carrier, 2–6 % of scores
 exceed the no-link line (0.032; 5 % by construction) — the relation pair is reliable; non-planted dimension pairs exceed
 in 9–21 % (RL-513), but 70 of these 71 hits (ρ 0.1–0.3) occur in worlds where a planted pair also exceeds (a side-effect
 of the link, not independent false alarms); the highest-scoring pair is a planted one in 20 / 20 (child × article →
@@ -3753,7 +3753,7 @@ Author blocks (`fit/author_blocks.py`, saved build + 50 approach-2 K-4 fits; cou
 authors have ≥ 3 trial articles (max 17); their blocks touch 840 of 1,107 tie cells and carry 36 % of co-authorship tie
 weight (6+ articles: 10 %). {1,2}: 58 % [47–66] of its attributed tie weight from block authors (overall 36 %, other
 pairs and within dimensions 30–39 %, {0,2} 53 %); half from 14 [10–18] authors vs 27–29 for same-size pairs {0,3},
-{1,3}; effective number 32 [25–45] vs 71–75 [56–89]. Concentrated pairs {1,2}, {2,3} under-rebuilt (0.81, 0.88), {0,2}
+{1,3}; effective number 32 [25–45] vs 71–75 [56–89]. Concentrated pairs {1,2}, {2,3} under-reconstructed (0.81, 0.88), {0,2}
 concentrated but 1.05 — no relation established with six pairs. Side result: the reconstruction puts 0.1–0.4 % of each
 pair's data weight back on the tie cells themselves — β compares dimension-level totals; blocks act only through
 loadings; planted worlds draw co-authorship cell by cell (no blocks), so every article × article calibration assumes
@@ -3774,7 +3774,7 @@ in a block" = the two articles share a person with ≥ 3 articles), data provena
 worlds; method vs our data). Provenance of RL-527/528: block counts and block share (A); {1,2} reliance on block authors,
 concentration, tie-cell part of the reconstruction (A + B, no planted worlds); {1,2} excess and its p-values (B against
 C); per-cell baselines, planted vs other pairs, top-pair chance (C). Method-level: per-cell p is a model check; pooled
-lines mislead when worlds inherit the fits' per-pair pattern; a rank-K reconstruction of a sparse relation rebuilds
+lines mislead when worlds inherit the fits' per-pair pattern; a rank-K reconstruction of a sparse relation reconstructs
 between-dimension amounts, not which pairs are tied; planted worlds without person blocks understate the clustering of
 any shared-author relation; Bonferroni / Holm need thousands of worlds. Data-level (Psychology data set, approach 2, K 4,
 these dimensions): block numbers, the {1,2} excess and its concentration, the four child × article cells, the planted
@@ -3785,7 +3785,7 @@ conceptual entities … we can use authors with >2 papers instead of block autho
 "block author" / "block of a person" retired → "authors with more than two articles" / "the set of all article pairs
 written by an author with more than two articles" (above and in RL-528/529 the old words mean exactly these); new
 concepts only through a "Proposed concepts" section at the end of a response; SESSION_PROTOCOL §L. The RL-529 thesis line
-("share more authors than four overlapping dimensions generate") is replaced: the fitted model rebuilds 81 % of the
+("share more authors than four overlapping dimensions generate") is replaced: the fitted model reconstructs 81 % of the
 shared-author tie weight attributed to dimensions 1 and 2, refits of no-link worlds a median 102 % (q05 85 %);
 exploratory, not significant over 84 cells; 58 % of that weight from authors with more than two articles (36 % overall),
 half of it from 14 authors vs 27–29 for pairs with similar tie weight. Proposed, not decided: keep or drop "shared-author
@@ -3817,7 +3817,7 @@ Homogeneity measurement: organisations respond to the link, not to bridges. No d
 
 *[2026-12-09, **real author-facet K-4 fits vs the arm's no-link worlds** (owner: "yes, compare the real fits against these
 no-link worlds"; RL-536; no fits). 17 of 60 cells beyond all 10 worlds, mostly from a relation-wide mismatch: the worlds'
-refits over-rebuild author×article (β 1.12–1.22) where the real fits do not (0.96–1.11), so these worlds are not an
+refits over-reconstruct author×article (β 1.12–1.22) where the real fits do not (0.96–1.11), so these worlds are not an
 adequate yardstick for author×article cells. Seesaw shape only weakly: author×article → author×affiliation {0,2} +0.033
 (planted link at ρ 0.3: +0.088 / +0.148); no family-wise signal. No decision; options listed in RL-536.]*
 
