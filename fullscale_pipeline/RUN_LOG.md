@@ -7597,3 +7597,35 @@ absorption formula, not from the fit (fit: 0.089 / 0.042), and this cell's main 
 seesaw and weights need no knowledge of links; interpreting a score as a link in a pair, and calling a score spillover,
 do — via planted worlds (limited external validity, cf. RL-537) or model-level results; a truth-free description of how
 pairs share cells' attribution on real fits offered as a possible new measure (not proposed formally yet).
+
+### RL-549 — 2026-12-10 — Owner's questions A1–A4 (two-facet design, how links are imposed, the non-negativity claim, attribution) and B (can planted worlds be judged?) (no fits)
+Owner: "A. 1. what do you mean by a 2-facet design? 2. how is the link between communities imposed? … 3. … have you
+mathematically checked your claim that in cases with non-leaf facets we can identify the seesaw effect/absorption becuae
+otherwise some of values would have violate the non-negativity requirement … 4. … what do you mean by attribution, how do
+we estimate it and what do you mean by within k and within m? B. … It is important to distinguish what we need for
+toncinuing this article from an independent research on the seesaw, leakage, etc. mechanisms. A more inmportant question
+is whether we or the literature has any tools for estimating the quality of the planted worlds. If we cannot reliably say
+how good are our planted worlds, we can say very little about the measures based on them".
+* A1: same-facet design X1 = A×A + X2 = A×C; two-facet design X1 = A×B + X2 = A×C + X3 = B×D (RL-546; K 3, 20 pure per
+  community per facet, mixed truth +5 per pair at 0.5/0.5, noise-free).
+* A2: links imposed through data construction (true core with Z_km = Z_mk = ρ), never by seeding the fitted core; RL-546
+  fits forced diagonal cores (results = what absorption does to β/seesaw, not whether a free-core fit absorbs). Production
+  planted worlds: true core cell with block weight ρ√(block kk · block ll), Poisson counts, free fitted cores.
+  Correction: model_level_joint_links.py header said exp1 also fits a free core; it does not (comment fixed).
+* A3: E15's claim had been checked only on a K-2 example (RL-519) and the common-mixing exception (1e-16). Proof now
+  (GLOSSARY E15 note): pure entities in every community of A and C + diagonal positive core of X_r′ ⇒ S monomial
+  (Berman & Plemmons 1994 p. 2; Plemmons & Cline 1972, Proc. AMS). Checks: 147,425 random non-negative invertible
+  matrices K 2–5, inverse ≥ 0 ⇔ monomial, 0 disagreements; SymPy K 2 inverse; model level: two-facet k–m ρ 0.3 loss
+  0.0179 > 0. Script fit/model_level_checks_rl549.py. Not covered: no pure entities; X_r′ with own links; size of the
+  cost; choice / detectability. Lean offered, not recommended.
+* A4: attribution = membership-weighted weights w{k,l} = p_ik q_jl + p_il q_jk, w{k,k} = p_ik q_jk (sum 1 per cell);
+  computed, not estimated; not the model's own split (GLOSSARY 6). Worked arithmetic for the RL-548 cell.
+* B: literature checked (years verified): Gelman, Meng & Stern 1996 (posterior predictive checks); Hunter, Goodreau &
+  Handcock 2008 (network GOF by simulation); Vaughan et al. 2009 / Franklin et al. 2014 (plasmode); Snoke et al. 2018
+  (general vs specific utility); Morris, White & Crowther 2019 (ADEMP); Peel, Larremore & Clauset 2017 (planted vs
+  real ground truth). None certifies a world; they refute in stated respects or show robustness across mechanisms.
+  Own record: RL-537 refuted a world feature; RL-503 article×article ρ 0.3 recovery fitted 0.15 ± 0.09 vs synthetic
+  0.84 ± 0.07 (difference 0.69, SE 0.11). Proposed (NOT decided): (1) observable checks of fitted-truth worlds vs real
+  data (ties per entity per matrix, single-matrix share, density); (2) real β/seesaw against the no-link worlds' range;
+  (3) reporting rule: link claims only where fitted- and synthetic-truth worlds agree and check 1 passes, stated
+  conditionally.

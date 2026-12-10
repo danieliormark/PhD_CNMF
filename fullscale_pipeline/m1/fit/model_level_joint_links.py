@@ -5,7 +5,7 @@
 # Note: the mixed-truth two-facet closed configuration at rho 0.6 in joint_links_mixed.json is a poor local solution
 # (loss 0.297); refitted with 3 x 8 starts: loss 0.150, seesaw 0.184 for all three pairs (RL-546).
 # Exp 1: one matrix with the same factor matrix on both sides (like article x article; diagonal masked):
-#        X = U Z U^T. Fit with a diagonal core vs a free core; report relative residual.
+#        X = U Z U^T. Fit with a diagonal core only (RL-549 correction: no free-core fit is run); report the residual.
 # Exp 2: leakage. Design S: X1 = A x A (same factor matrix both sides, diagonal masked; link configuration planted),
 #        X2 = A x C (diagonal). Design B: X1 = A x B (links), X2 = A x C, X3 = B x D (diagonal).
 #        Fit with diagonal cores (= links absorbed). Per pair {k,l}: beta_r = (R[k,l]+R[l,k]) / (D[k,l]+D[l,k]), with

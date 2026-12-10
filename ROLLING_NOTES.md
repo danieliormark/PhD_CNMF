@@ -1120,3 +1120,173 @@ So your concern applies to the two interpretation steps, and it is serious. Our 
 3. **Attribution spillover and the spillover ratio:** not approved. I'll elaborate them in a separate reply, as you suggested, together with the truth-free description in point 2. The reply will cover what each one would show at the research level, and whether at the theory level.
 
 Recorded as RL-548, in a design-doc note and in ROLLING_NOTES "Latest output (12)"; committed and pushed.
+
+## Latest output (13) (2026-12-10, reply to the owner's questions A1–A4 and B; RL-549)
+
+## A1. "Two-facet design"
+
+Two kinds of relational matrix (as in GLOSSARY 22):
+- A **same-facet matrix** has the same facet in rows and columns, e.g. article×article. Its reconstruction uses one factor matrix on both sides: $\hat X = U Z U^\top$.
+- A **two-facet matrix** has different facets in rows and columns, e.g. child×article: $\hat X = U^{(a)} Z V^{(b)\top}$.
+
+The "two-facet design" and "same-facet design" are the two constructed worlds of RL-546. They are named after the kind of matrix that carries the link.
+
+**Table 1.** The two constructed worlds of RL-546.
+- Facets A, B, C and D are abstract entity types, not our real facets.
+- *Link in*: the matrix whose true core has the off-diagonal cell(s).
+- *Facets also in another matrix*: facets of the linked matrix that enter a second matrix.
+
+| Design | Matrices | Link in | Facets also in another matrix |
+|---|---|---|---|
+| Same-facet | X1 = A×A (diagonal masked); X2 = A×C | X1 | A (in X2) |
+| Two-facet | X1 = A×B; X2 = A×C; X3 = B×D | X1 | A (in X2), B (in X3) |
+
+Both worlds have K = 3 communities k, l, m and 20 pure entities per community in each facet. The "mixed truth" adds 5 entities split 0.5 / 0.5 per community pair, so 75 entities per facet. The data have no noise.
+
+## A2. How the link is imposed
+
+**Through data construction.** I build the observed matrix from a true model and fit it afterwards. I do not add off-diagonal values to the fitted core at the start.
+- In RL-546, $X_1 = U_\text{true} Z_\text{true} V_\text{true}^\top$. Here $Z_\text{true}$ has 1 on the diagonal and $Z_{km} = Z_{mk} = \rho$ for each planted link. X2 and X3 use an identity core.
+- Every matrix is scaled to Frobenius norm 1.
+
+**The fit in RL-546 is forced to have diagonal cores.** This was deliberate: I wanted to see what β and the seesaw do *when* the link is absorbed.
+- So those results say what absorption does to our measures.
+- They do not say whether a fit with a free core would absorb.
+
+(The comment at the top of the script said that experiment 1 also fits a free core. It does not; I corrected the comment.)
+
+**In the production planted worlds** (RL-503, `fit/planted_offdiag.py`) the link is also imposed through the data:
+- One relational matrix gets a true core cell sized so that the expected tie weight of block (k, l) is $\rho\sqrt{\text{block}(k,k)\cdot\text{block}(l,l)}$.
+- Counts are then drawn from the true model (Poisson).
+- The fit starts from the production start with **free** cores. There, the fit decides between a core cell and mixed memberships.
+
+## A3. The non-negativity claim: was it checked?
+
+**The claim** is in GLOSSARY E15 (RL-517). Suppose a link in matrix $X_r$ is moved into the loadings of a facet that also enters a second matrix $X_{r'}$. Then $X_{r'}$ stays unchanged only if its core gets a **negative** cell, which the model forbids. So the move costs fit elsewhere, and that cost is the seesaw.
+
+**What had been checked before today:**
+- a K = 2 example, cell by cell (RL-519);
+- the exception "the same mixing in every facet", numerically to 1e-16.
+
+The general claim had **not** been proven. I did that now.
+
+**Precise statement.**
+- *Setting:* facet A enters $X_r$ (A×B) and $X_{r'}$ (A×C). The core of $X_{r'}$ is diagonal and positive, $D$.
+- *Condition:* every community has at least one pure entity in each facet.
+- *Rewrite:* new loadings $U_A' = U_A S$ and $U_C' = U_C T$, and a new core $Z'$ for $X_{r'}$, such that every reconstructed value of $X_{r'}$ stays the same.
+
+**Proof in three steps.**
+
+1. **Pure entities force S and T to be non-negative.** A pure entity's row is $e_k$ (scaled), so its new row is row k of S. Non-negative loadings therefore need $S \ge 0$, and likewise $T \ge 0$. Pure rows also make $U_A$ and $U_C$ full column rank.
+
+2. **Unchanged values give a matrix equation.** $U_A S Z' T^\top U_C^\top = U_A D U_C^\top$, and full column rank cancels the factor matrices:
+$$S\,Z'\,T^\top = D \quad\Longrightarrow\quad S^{-1} = Z'\,T^\top D^{-1} \;\ge\; 0 .$$
+
+3. **Only relabelling survives.** A non-negative matrix has a non-negative inverse only if it is *monomial*: each row and each column has exactly one non-zero cell, so it only relabels and rescales communities. This is a known result: Berman & Plemmons (1994), *Nonnegative Matrices in the Mathematical Sciences*, p. 2; earlier Plemmons & Cline (1972), *Proc. AMS*.
+
+So S cannot mix A's memberships. The link of $X_r$ can only move into B. If B also enters a matrix with a diagonal core (X3 in Table 1), the same argument rules B out too.
+
+**Conclusion.** When both facets of the linked matrix also enter matrices with diagonal cores, exact absorption is impossible, so the fit must compromise.
+
+**Checks run today** (scratch script, seconds):
+- *Numerical:* 147,425 random non-negative invertible matrices, K = 2–5. "Inverse non-negative" and "monomial" agree in all of them.
+- *SymPy, K = 2:*
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+  If the determinant is positive, the inverse is non-negative only if b = c = 0. If it is negative, only if a = d = 0, which is a swap.
+- *Model level:* the two-facet design (link k–m, ρ 0.3, diagonal cores) does not reach zero loss (0.0179). Single-relation facets in RL-503 absorb at no cost.
+
+**What the claim does not cover.**
+1. **Without pure entities** in some community, $U S \ge 0$ is possible with negative cells in S. Then exact absorption can exist (E15 failure 1).
+2. **If $X_{r'}$ has links of its own**, S need not be monomial (E15 failure 1: the same mixing M in every facet).
+3. **It is about exact rewriting only.** It says absorption *costs*, not how much. A small cost can hide in noise; for entities with few ties it is small (E15 failure 2).
+4. **It settles only the first of our three questions:** whether an absorbed description exists. It does not say whether the fit chooses it or whether we can detect it.
+
+I've added these conditions to GLOSSARY E15 as a dated note.
+
+**Further checking.** Lean is not needed for the lemma, which is published. Our corollary is the three steps above. I can formalise it in the Lean pilot if you want it machine-checked; I don't think its length calls for that.
+
+## A4. Attribution, and "within k"
+
+**Attribution** is how β assigns each cell of a relational matrix to community pairs. It is computed from the fit, not estimated statistically. For cell (i, j) of $X_r$:
+- $p_i$ is the row entity's weighted membership shares (GLOSSARY 14).
+- $q_j$ is the column entity's shares.
+- The weight of an unordered pair $\{k,l\}$ with $k \ne l$ is
+$$w_{ij}\{k,l\} = p_{ik}\,q_{jl} + p_{il}\,q_{jk}.$$
+- The weight of a **within pair** $\{k,k\}$ ("within k": both ends taken as in community k) is
+$$w_{ij}\{k,k\} = p_{ik}\,q_{jk}.$$
+- Over all pairs, within pairs included, a cell's weights sum to 1.
+
+The ratio for pair {k, l} is then
+$$\beta_r\{k,l\} = \frac{\sum_{ij} w_{ij}\{k,l\}\,\hat x_{ij}}{\sum_{ij} w_{ij}\{k,l\}\,x_{ij}} .$$
+
+**Table 2.** The weights of the X1 cell (i, j) from my last reply.
+- Shares are (k, l, m): $p_i$ = (0.478, 0.475, 0.047), $q_j$ = (0.089, 0, 0.911).
+- *Observed / reconstructed part*: the weight times the cell's observed value (0.0036) or reconstructed value (0.0024).
+
+| Pair | Arithmetic | Weight | Observed part | Reconstructed part |
+|---|---|---|---|---|
+| {k,m} | 0.478·0.911 + 0.047·0.089 | 0.440 | 0.00158 | 0.00106 |
+| {l,m} | 0.475·0.911 + 0.047·0 | 0.433 | 0.00156 | 0.00104 |
+| {k,l} | 0.478·0 + 0.475·0.089 | 0.042 | 0.00015 | 0.00010 |
+| {k,k} | 0.478·0.089 | 0.043 | 0.00015 | 0.00010 |
+| {m,m} | 0.047·0.911 | 0.043 | 0.00015 | 0.00010 |
+| {l,l} | 0.475·0 | 0 | 0 | 0 |
+
+**What this is and is not** (already recorded in GLOSSARY 6 after the external review, RL-510/512): a membership-weighted attribution, **not** the model's own split of the value.
+- The model splits $\hat x_{ij}$ as $\sum_{kl} u_{ik} Z_{kl} v_{jl}$. With a diagonal core, all of it sits in within blocks.
+- The attribution instead says which community pairs the cell's two ends combine.
+- That is why it can give 43 % of this cell to {l, m}, a pair with no link and no core cell.
+- p and q also come from the same fit that they are used to judge.
+
+## B. Planted worlds: can we judge how good they are?
+
+I agree with the distinction. The two lines of work need planted worlds differently:
+
+**Table 3.** What each line of work needs from planted worlds.
+
+| Line of work | Needs | Depends on how realistic the planted worlds are? |
+|---|---|---|
+| This article: describing the fit | β and seesaw as descriptions of under-/over-reconstruction | no |
+| This article: a noise yardstick (are departures larger than in a world without links?) | no-link worlds | **yes**: the world must reproduce the real data in the respects that drive β |
+| This article: "this is a community link" | link worlds | **yes**, more strongly |
+| Separate research on the mechanism (seesaw, spillover) | model-level results | no: they hold for the model, for any data |
+
+**What the literature offers.** No tool certifies that a planted world is good. The tools can **refute** a world in a stated respect, or show that a conclusion **survives** across several worlds. I checked these sources today.
+
+**Table 4.** Literature tools for judging simulated or planted data.
+
+| Tool | Source | What it does | Fit to our case |
+|---|---|---|---|
+| Posterior predictive check | Gelman, Meng & Stern (1996), *Statistica Sinica* | Draw replicate data from the fitted model; compare chosen statistics of the replicates with the observed data | Direct: our fitted-truth worlds are replicates drawn from a fitted model |
+| Goodness of fit for network models | Hunter, Goodreau & Handcock (2008), *JASA* | Simulate networks from the fitted model; compare degree distributions, shared partners and path lengths with the observed network | Their lesson: a model can match what it was fitted to and fail elsewhere (several common models fitted poorly on shared partners) |
+| Plasmode simulation | Vaughan et al. (2009) coined the term; Franklin et al. (2014), *CSDA* | Data built from real data, with a known truth inserted by the investigator | Our fitted-truth worlds with planted links are plasmodes. Weakness: the inserted truth is the investigator's choice |
+| General vs specific utility | Snoke et al. (2018), *JRSS A* | General: can a classifier tell synthetic from real data? Specific: does a given analysis give the same result? | Ours is specific utility: does β behave in the world as in the real data? They found specific and general utility can disagree |
+| Simulation-study design (ADEMP) | Morris, White & Crowther (2019), *Stat. Med.* | State the data-generating mechanisms explicitly and vary them | The standard defence is robustness across several mechanisms |
+| Planted truth vs real data | Peel, Larremore & Clauset (2017), *Sci. Adv.* | Planted communities are ground truth only in synthetic networks; no method is best for every task | Limits what any benchmark result transfers to real data |
+
+**Where this leaves us.**
+- The features that decide β and the seesaw are unobserved: how many entities are mixed, how mixed, and whether links exist. Checks can only use their observable consequences.
+- So "the world passed our checks" means "not refuted on these statistics". It does not mean "realistic".
+- Our record already shows both failure and dependence on the world:
+  - **RL-537** refuted a feature: authors with few ties came out far more mixed in the worlds than in the real fits.
+  - **RL-503:** recovery at article×article ρ 0.3 was 0.15 ± 0.09 with fitted truth and 0.84 ± 0.07 with synthetic truth. That is a difference of 0.69 in recovery ratio, about 6 times its standard error (0.11). This is close to the effect of doubling the link strength in the fitted-truth worlds (ρ 0.3 → 0.6: 0.15 → 0.93).
+
+So I agree with your conclusion for the **interpretive** claims ("a link", "spillover"): without a way to judge the worlds, they stay conditional. It does not apply to β and the seesaw as descriptions, or to the model-level results.
+
+**What I'd propose for the article.** These are not decided and need your approval; none needs a fit.
+1. **Observable checks of the fitted-truth worlds**, in the spirit of posterior predictive checks. Compare world data with the real data on statistics we can see:
+   - tie counts per entity in each matrix;
+   - the share of entities with ties in only one matrix;
+   - density per matrix.
+
+   These can be computed from the saved world data in a quick scratch analysis.
+2. **Truth-free comparison of fits.** Place the real fit's β and seesaw values inside the range from its no-link worlds' fits. A value outside that range means "a link, or a world that is wrong in some respect". Check 1 narrows the second possibility; it never removes it.
+3. **Reporting rule.** Make link claims only where fitted-truth and synthetic-truth worlds agree and the world passes check 1. State them conditionally. Otherwise write "link evidence not established", which is where {1, 2} is now.
+
+## Proposed concepts
+
+None. I use the literature terms "posterior predictive check", "plasmode" and "specific utility" with the meanings in Table 4, but they are not adopted as our terms. If you want a name for the fitted-truth worlds, "plasmode" is the established one.
+
+Recorded as RL-549 in the RUN_LOG, the design doc, GLOSSARY E15 and ROLLING_NOTES "Latest output (13)"; committed and pushed.
+
+Should I next design proposals 1–2 of part B in detail, or first elaborate attribution spillover (still pending from RL-548)?

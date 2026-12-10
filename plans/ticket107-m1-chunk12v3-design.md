@@ -3863,3 +3863,8 @@ geometric mean √(Z_kl Z_lk/(Z_kk Z_ll))). "Leak", "open/closed configuration" 
 (GLOSSARY 23). Attribution spillover / spillover ratio not approved, to be elaborated. RL-547's worked example corrected
 with fitted values (an X1 cell's under-reconstruction goes 44 % to the linked pair {k,m}, 43 % to {l,m}, 4 % to {k,l}).
 Owner's concern recorded: attributing a score to a link needs calibration whose external validity is limited.]*
+*[2026-12-10, **RL-549**: E15's "negative cell" claim proven under stated conditions (pure entities in every community of
+the facets involved; the other matrix's core diagonal) via the monomial-inverse lemma; checks numerical + SymPy. Owner
+separated the article's needs from mechanism research and asked whether planted worlds can be judged: literature tools
+(posterior predictive checks, network GOF, plasmode, specific utility, ADEMP) refute or show robustness, never certify.
+Proposals 1–3 (observable checks, no-link range, conditional reporting rule) not decided.]*

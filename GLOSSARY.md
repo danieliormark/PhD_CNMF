@@ -1235,6 +1235,8 @@ sits in the other off-diagonal cell. Worked through cell by cell in
 `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`, RL-519.) Without it, the mixed description over-predicts
 ties in r′ wherever the entity's ties there stay within one dimension (the seesaw, term 10; E14).
 
+*[2026-12-10, RL-549: proof and conditions of "needs a negative cell". If every community has a pure entity in facets A and C and the other matrix X_r′ (A×C) has a diagonal positive core D, any exact rewrite U_A′ = U_A S, U_C′ = U_C T, core Z′ needs S, T ≥ 0 (pure rows) and S Z′ Tᵀ = D (full column rank), so S⁻¹ = Z′ Tᵀ D⁻¹ ≥ 0; a non-negative matrix with a non-negative inverse is monomial (Berman & Plemmons 1994, p. 2; Plemmons & Cline 1972), i.e. a relabelling/rescaling: A's memberships cannot be mixed. Checked: 147,425 random matrices K 2–5, SymPy K 2. Does not cover: communities without pure entities; X_r′ with links of its own (failure 1); approximate fits (how large the cost is, failure 2); whether the fit chooses or we detect the absorbed description.]*
+
 **Why triangulation through other facets does not, in general, bring the single-relation problem back.** The evidence in
 r′ is not a measure of individual partners' loadings: an added loading on l predicts ties to all of dimension l, so giving
 the entity's own partners in r′ a loading on l does not remove its over-prediction to the other entities of l, and it
