@@ -96,7 +96,7 @@ $$\hat x_{ij} = u_A\,Z_{AA}\,v_A + u_A\,Z_{AB}\,v_B + u_B\,Z_{BA}\,v_A + u_B\,Z_
 
 Here x̂_ij is the reconstructed tie weight between i and j in relation r. u_A and u_B are i's loadings, v_A and v_B are j's loadings, and the Z's are the four cells of relation r's core matrix. There is no further factor. (An earlier version of this file mentioned a "relation scale" s_r. The fitted model has none; s_r exists only in the generator of the planted worlds. Correction 2026-12-08, RL-522.)
 
-Why both entities' loadings: what the model reconstructs is a cell of a relation's data matrix, and a cell is a tie between two entities (article i appears in journal j). The reconstructed value must differ from pair to pair. If it used only i's loadings, article i would get the same predicted tie with every journal. Each product is zero when either end has zero loading on its dimension, so a pair of dimensions contributes to a tie only if both ends load on it.
+Why both entities' loadings: what the model reconstructs is a cell of a relational matrix, and a cell is a tie between two entities (article i appears in journal j). The reconstructed value must differ from pair to pair. If it used only i's loadings, article i would get the same predicted tie with every journal. Each product is zero when either end has zero loading on its dimension, so a pair of dimensions contributes to a tie only if both ends load on it.
 
 Source: this is how the fitting code reconstructs every cell of every relation (`fullscale_pipeline/m1/fit/loss.py`, function `cell_values`, lines 38–42). The code multiplies the row-end entity's loading row by the core matrix (recipe in point 5) and sums the result against the column-end entity's loading row, which gives exactly these four products. The loss then compares each reconstructed value with the observed tie value. The model form (one factor matrix per facet, shared by all its relations, and one core matrix per relation; `fit/model.py`) was inherited from the earlier chunk13 pipeline. In the literature it is the non-negative matrix tri-factorisation (Ding, Li, Peng & Park 2006, KDD), extended to several related matrices that share factor matrices (collective factorisation of related matrices, Long, Zhang et al. 2006, ICML).
 
@@ -107,7 +107,7 @@ Example: article a1 = (1, 0), child c2 = (0, 1), and the core matrix Z from Tabl
 $$\hat x^{(r)}_{ij} = \sum_{k=1}^{K}\sum_{l=1}^{K} U^{(a)}_{ik}\, Z^{(r)}_{kl}\, U^{(b)}_{jl}$$
 
 - r: the relation (for example article × journal); a: the facet at its row end (articles); b: the facet at its column end (journals).
-- i: an entity of facet a (a row of relation r's data matrix); j: an entity of facet b (a column).
+- i: an entity of facet a (a row of relational matrix X_r); j: an entity of facet b (a column).
 - K: the number of dimensions; k numbers the row end's dimension and l the column end's, each from 1 to K.
 - U^(a)_ik: entity i's loading on dimension k (row i, column k of facet a's factor matrix U^(a)); U^(b)_jl: entity j's loading on dimension l.
 - Z^(r)_kl: the cell in row k, column l of relation r's core matrix Z^(r), which has K rows and K columns.

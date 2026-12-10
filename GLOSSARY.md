@@ -267,11 +267,11 @@ in the fit, in K, and possibly alive in other facets); it removes it from that f
 weighted mass falls below 1e-3 × the live median are **unengaged** and are left out of membership-based measures (not
 reassigned). Squared size (these weights) leans towards the squared-error loss; summed size towards generalised KL.
 
-**Reconstructed tie weight** — the sum of the cells of a relation's reconstruction. It splits exactly into non-negative
+**Reconstructed tie weight** — the sum of the cells of a reconstructed relational matrix X̂_r. It splits exactly into non-negative
 parts per community pair (k, l): part(k,l) = Z[k,l] × Σ_i U_f[i,k] × Σ_j U_g[j,l] (same value from raw or normalised
 matrices; unchanged by the scale freedom of ticket 79). **Wording:** "community k carries x% of the reconstructed tie
 weight of relation r" — a share of the model's reconstruction, not of the data, and not "explained variance" (no
-orthogonal split, no reference model). Report it with the relation's fit (held-out score). Under generalised KL,
+orthogonal split, no reference model). Report it with the fit to X_r (held-out score). Under generalised KL,
 stationary points of two-factor NMF preserve the data's row and column sums (Ho & Van Dooren 2008, statement checked;
 for our collective tri-factorisation at most approximately).
 
@@ -346,7 +346,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    summed against the row of U^(b)). *Correction 2026-12-08 (owner: "What is the function/purpose of relation scale sr?
    How did we get this?"; RL-522): this entry and the "Community (latent dimension) k" entry had carried a factor s_r ("the
    relation's scale") since RL-504. The fitted model has no such factor. s_r exists only in the planted-world generator
-   (`fit/planted_offdiag.py`): the Poisson mean of a synthetic relation's cells is s × (U_row Z U_colᵀ), with s set by
+   (`fit/planted_offdiag.py`): the Poisson mean of the cells of a synthetic relational matrix is s × (U_row Z U_colᵀ), with s set by
    bisection so that the synthetic relation has as many tied cells as the real one; the stored truth folds it into the
    core matrix (Z_true = Z × s / fro [2026-12-08, RL-523: on the data's scale for 3 of 5 relations only; article × article is half the data's scale, article × journal is z / fro]). A common factor of a relation is always absorbable into its core matrix, because
    every product in the sum contains exactly one core cell.*
@@ -401,8 +401,8 @@ k" below means entities in proportion to their loadings on dimension k.*
    one fit. (β is unrelated to the planted link strength ρ.)
 10. **Seesaw measurement** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive measurement, not a
    decision rule. For one fit, one unordered pair {k, l}, a relation r and another relation r′ sharing a facet f with r:
-   seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-reconstructed in r AND over-reconstructed
-   in r′. Interpretation: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
+   seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-reconstructed in X_r AND over-reconstructed
+   in X_r′. Interpretation: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
    entities; since memberships are shared across relations, the reconstructed membership-weighted sum for {k, l} in X̂_r′ then
    exceeds the observed one in X_r′. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
    and above it in r′ (RL-503). Reference: the same measurement in planted worlds without a planted community link. Not proof
@@ -1122,14 +1122,14 @@ earlier wording claimed it; corrected after the review): (i) that the absorption
 by what each costs in its facet's other relations — a plausible influence, but the split also depends on those relations'
 data, the cores, the other ends' loadings, the λ_child term and the optimisation path; (ii) that each loading stops short
 of what r alone would need. Only a narrow form of (ii) holds: with every other parameter held fixed, x̂ is linear in one
-loading and generalised KL is convex in x̂, so each relation's loss is convex in that loading, and if the other relations'
+loading and generalised KL is convex in x̂, so the loss on each relational matrix is convex in that loading, and if the other relations'
 loss rises with it at the value r alone would choose, the best value for the whole loss is lower. With all parameters free
 the cores and other loadings can offset or redistribute the side-effects. So the seesaw — the pair {k, l} under-reconstructed in
-r (β_r{k, l} < 1) and over-reconstructed in another relation of an absorbing facet (β_r′{k, l} > 1) — is a possible outcome, the
+X_r (β_r{k, l} < 1) and over-reconstructed in another relation of an absorbing facet (β_r′{k, l} > 1) — is a possible outcome, the
 pattern expected when (ii) holds and the side-effects are not offset, not a necessary one. The toy (below) and the planted
 worlds show that it occurs, not that it must (an article×article community link never left one toward child×article). The score
 min(1 − β_r, β_r′ − 1) is computed for every relation r′ that shares a facet with r, so it covers absorption in either factor matrix. A pair
-under-reconstructed in r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
+under-reconstructed in X_r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
 **Single-relation facet:** if one facet of r takes part in no other relation, absorption in its factor matrix has no side-effect, absorbing
 there is exact and free (U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, E13), and the fit can put all of it there, leaving no seesaw. Option
 (a) is the better fit; the absorbing solution is where the production fit can end (RL-503).
@@ -1158,9 +1158,9 @@ smallest summed loss is what a fit restricted to diagonal cores would choose.
 | core cell instead (Z^(r)_kl = 0.2, η = 0) | 1 | 1 | 0 | 0 | 0 | 0 |
 
 *Table E14.1. β = community pair reconstruction ratio of {k, l} in the RL-504 share form (reconstructed share ÷ data share of the relation's
-tie weight on the pair, both attributed with the same membership shares; squared error does not reconstruct each relation's
+tie weight on the pair, both attributed with the same membership shares; squared error does not reconstruct each relational matrix's
 total, so the toy keeps the share form); seesaw score = min(1 − β_child×article, β_parent×child − 1);
-losses = summed squared error over the relation's cells.* At η_child = 0.168 a k-child's reconstructed tie weight is
+losses = summed squared error over the cells of the relational matrix.* At η_child = 0.168 a k-child's reconstructed tie weight is
 0.163 to each l-parent (data 0) and 0.169 to each l-article (data 0.2). Parent×child's data have a between-community
 share (0.084) because the measure attributes every tie through the membership shares of its two entities: a k-child
 with share 0.17 in l tying to a k-parent counts 0.17 of that tie toward {k, l}. Data and reconstruction are attributed

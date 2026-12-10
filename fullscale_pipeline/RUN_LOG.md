@@ -6668,7 +6668,7 @@ cell of a data matrix X_r (never called a link); **reconstructed tie weight** = 
 (observed, D̃_r[k, l]) or X̂_r (reconstructed, R̃_r[k, l]), each cell weighted by the product of its two ends' fitted
 weighted memberships on k and l; **community pair reconstruction ratio** β_r{k, l} = (R̃[k,l] + R̃[l,k]) ÷ (D̃[k,l] +
 D̃[l,k]); **seesaw score** s = min(1 − β_r, β_r′ − 1) for relations r, r′ sharing a facet (positive = pair under-reconstructed
-in r and over-reconstructed in r′); **single-relation facet** = parents, organisations, journals (one relation each).
+in X_r and over-reconstructed in X_r′); **single-relation facet** = parents, organisations, journals (one relation each).
 Code `fit/community_link_readings.py` (new). Inputs: 100 saved stage-2 K-4 fits (approach 1 and 2; 10 hold-out groups ×
 5 seeds; aligned numbering) → `fit/results/stage2/community_link_readings.json`; 160 planted fits of RL-503 (fitted and
 synthetic truth; production start; trial density; 5 world seeds; ρ 0, 0.1, 0.3, 0.6; carriers parent×child,
@@ -6834,7 +6834,7 @@ Derived, not yet checked on fits: per entity i of facet f, Σ_{r∋f} w_r (Σ_j 
 stationary point (rescaling one row; λ_child term drops out because shares are unchanged by rescaling a row) — for
 children (two relations) an entity under-reconstructed in one relation is over-reconstructed in the other by the weight ratio, with or
 without a community link; the seesaw score reads whether that offset concentrates on one community pair beyond no-link
-worlds. Corrects brief caveat 1. Narrow valid form of (ii): with all other parameters fixed each relation's loss is convex
+worlds. Corrects brief caveat 1. Narrow valid form of (ii): with all other parameters fixed the loss on each relational matrix is convex
 in one loading, so if the other relations' loss rises at the carrier-only best value, the joint best value is lower.
 Expected for point 6: off-diagonal core cells at the clamp under Adam imply non-negative gradients (local optimum), so
 the gradient check cannot show whether a better full-core solution exists; refits can.
@@ -6898,7 +6898,7 @@ and 0.42 at ρ 0.6; the ρ-0.6 drop comes from planted communities lost (min mat
 (b) Per-entity identity (derived RL-510): |E_i| ÷ S_i median over entities 0.0005–0.0037 on real fits (median over
 fits; children 0.0012–0.0016, approach-2 articles 0.0007, authors 0.0037), while per-relation |residual| ÷ data is
 0.12–0.62 (approach-2 articles: child×article 0.22, article×affiliation 0.57, article×article 0.62, article×journal
-0.56). Single-relation facets (one relation, so E_i is that relation's residual): median 0.0005–0.007, q90 up to
+0.56). Single-relation facets (one relation, so E_i is the residual of that relational matrix): median 0.0005–0.007, q90 up to
 0.15–0.46 for journals / organisations (low-degree rows slow to converge — not examined). Synthetic planted worlds slower
 (organisations 0.018).
 (e1) Off-diagonal core gradient γ_kl = 1 − H_kl ÷ G_kl (derivative of w_r loss_r = w_r (G − H)): real fits — every
@@ -7465,3 +7465,20 @@ weights; selects the cells where a link term U_ik Z_kl V_jl would put reconstruc
 measures = soft closure ratio (weight 1 − C_ij = Σ_{k≠l} w) and a per-community form (not existing; needs approval);
 on our data article×article soft closure 1.060 hides {1, 2} at β 0.81 (RL-504); closed testing (Marcus, Peritz & Gabriel
 1976, Biometrika 63: 655–660, checked) combines coarse and pair hypotheses; world-count floor p 0.091 unchanged.
+
+### RL-542 — 2026-12-10 — "Relation r" shorthand rewritten; main community in term 12 questioned; soft alternatives proposed (no computation)
+Owner: "yes, rewrite the shorthand too" → done (~30 places: "under-/over-reconstructed in X_r / X_r′", "reconstructed
+relational matrix X̂_r", "the loss on each relational matrix", "loss cells Ω_r of relational matrix X_r", etc., in GLOSSARY,
+RUN_LOG, design doc, FINDINGS, triangulation record, explanation file; "relation r's data matrix X_r", "relation weight
+w_r", a quoted review claim and the wording discussions kept). Owner on 0c: sceptical of term 12's use of the main
+community instead of the weighted profiles; "if there are strong reasons … you are free to justify it". Reply (ROLLING_NOTES
+"Latest output (5)"): the soft closure ratio uses full profiles (its weakness was pooling pairs); E10's example shows the
+argmax fragility (hard 0.60 → 0.90 vs soft 0.79 → 0.83); term 12 uses argmax on the partners (partner community, main
+partner community), not the facet's own profile (deliberately: that profile is the unidentified part); no strong reasons —
+convenience only (exact Poisson-binomial reference); it discards partner profiles and breaks the "argmax only as a label
+beside a soft measure" rule. **Proposed (not decided; new measurements need owner approval):** option A, soft homogeneity
+(partner profile m_j, spread vs redraw within the block); option B, held-out comparison of two descriptions of one
+relational matrix with partners' profiles fixed — journals in K blocks (stochastic blockmodel form, Holland, Laskey &
+Leinhardt 1983, Social Networks 5: 109–137, checked) vs individual journal distributions; side-fit hold-outs (article×
+journal has no hidden cells since 2026-10-29). Recommended: B as instrument, A beside it, λ_max for comparison; first step
+on saved K-4 fits (scratch) if approved. Identification limit unchanged.

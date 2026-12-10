@@ -482,3 +482,91 @@ which equals the sum of w_ij{k, l} over all pairs with k ≠ l. The ratio compar
 ## Proposed concepts
 
 None.
+
+## Latest output (5) (2026-12-10, reply to "yes, rewrite the shorthand too" and the 0c question on main communities; RL-542)
+
+## 1. Shorthand rewrite: done
+
+Rewritten so that values, cells, losses and reconstructions belong to the relational matrix:
+
+| Before | After |
+|---|---|
+| "under-reconstructed in r … over-reconstructed in r′" | "… in X_r … in X_r′" |
+| "a relation's reconstruction" | "a reconstructed relational matrix X̂_r" |
+| "the relation's fit" | "the fit to X_r" |
+| "each relation's loss" | "the loss on each relational matrix" |
+| "the relation's loss cells Ω_r" | "the loss cells Ω_r of relational matrix X_r" |
+| "one relation's cells" | "one relational matrix's cells" |
+| "that relation's residual" | "the residual of that relational matrix" |
+
+- Changed: about 30 places, in the GLOSSARY, RUN_LOG, the design doc, FINDINGS, the triangulation record and the explanation file.
+- Kept as they are:
+  - "relation r's data matrix X_r", which already names the matrix;
+  - "relation weight w_r", which is a model parameter attached to relation r;
+  - a quoted external-review claim in RUN_LOG;
+  - earlier replies in ROLLING_NOTES that discuss the wording itself.
+
+## 2. 0c: the main community in λ_max
+
+**First, a correction about what the soft closure ratio shows.**
+- The soft closure ratio does not use main communities. It weights every cell by the full profiles of its two ends:
+
+$$1 - C_{ij} = 1 - \sum_k p_{ik} q_{jk}$$
+
+- Its poor result on our data came from pooling all community pairs, not from labels. So it does not speak to your concern.
+- The measure that does use main communities is λ_max and the link-compatible share (and the φ ratio) of GLOSSARY term 12.
+- The closure analysis does contain evidence for your concern (GLOSSARY E10, worked example). A small change in one entity's membership, from (0.6, 0.4) to (0.45, 0.55), moves the hard closure ratio, which uses main communities, from 0.60 to 0.90. The soft one moves only from 0.79 to 0.83.
+
+**Where the main community enters term 12.**
+1. Each tie cell of a journal gets a partner community: the main community (largest share) of the article at the other end.
+2. Each journal gets a main partner community: the community holding most of its tie cells.
+
+The journal's own fitted profile is deliberately not used. For a facet in a single relation, that profile is exactly what changes between "community link" and "mixed journal" (the identification limit). Only the partners' profiles can carry evidence. But they can carry it softly.
+
+**Are there strong reasons for the main-community form? No.**
+- The reasons were convenience:
+  - Counting pure journals gives an exact reference distribution (Poisson-binomial).
+  - "Pure" is an easy signature to explain.
+- Against it:
+  - **It discards the partners' profiles.** Journal A has 4 articles, each (0.55, 0.45). It counts as pure, with cross count 0, which is evidence *against* a link. Softly, 45 % of its partners' profile mass is on community 2. Journal B has articles (1, 0), (1, 0), (1, 0), (0, 1). It counts as 25 % crossing; softly it is also 25 %. So the main-community form calls A the "purer" journal, although A is the more mixed one.
+  - **The direction of the resulting bias in λ_max is unknown.**
+  - **It breaks your rule** that a main community is used only as a label, beside a soft measure. Term 12 has no soft companion.
+
+**Alternatives.** Both are proposals, so they need your approval. Both use only the partners' full weighted profiles.
+
+*Option A — soft version of the homogeneity measurement* (saved fits, seconds).
+- For each journal j, compute its partners' profile:
+
+$$m_j = \frac{\sum_i x_{ij}\, p_i}{\sum_i x_{ij}}$$
+
+  This is the tie-value-weighted mean of its articles' weighted memberships.
+- If only a community link were at work, journals of the same block would have the same expected m_j. They would differ only by which articles they happen to have.
+- The measure compares the observed spread of the m_j with the spread obtained by redrawing each journal's articles from its block's pooled partner distribution. This is a soft φ ratio.
+- Limit 1: it still needs a grouping of journals into blocks, either by the largest share of m_j (a label used only for grouping) or by a mixture model.
+- Limit 2: it shows heterogeneity, but gives no range.
+
+*Option B — compare two descriptions of one relational matrix by held-out prediction* (small side fits on saved results, minutes on incline, no CSF).
+- Hold the articles' fitted profiles fixed and describe X_r (article×journal) in two ways:
+  - **(i) Blocks:** each journal belongs to one of K blocks, and each block has its own distribution of ties over the articles' communities. This is the stochastic blockmodel form (Holland, Laskey & Leinhardt 1983) and equals "pure journals + community links".
+  - **(ii) Individual:** each journal has its own distribution. This equals "mixed journals, diagonal core matrix".
+- (ii) always reproduces the visible cells at least as well as (i). On hidden cells it wins only if journals really differ beyond K blocks.
+- Hidden cells must come from the side fits themselves: in the main fits article×journal has had no hidden cells since 2026-10-29.
+- Measure: the difference in held-out log-likelihood between (ii) and (i), with its spread over hold-out folds as the noise yardstick, reported by tie-count band.
+- Strengths:
+  - no main communities anywhere;
+  - the blocks are a hypothesis the model estimates, not labels read off a profile;
+  - it asks the homogeneity question directly.
+- Limits:
+  - Journals with 1–2 tie cells carry almost no held-out information, so the answer comes mainly from larger journals.
+  - It says which description predicts better, not how large a link could be.
+
+**Both options keep the identification limit.** They still rest on the assumption that a community link reaches all members of a community alike. They can make the evidence about homogeneity sharper and soft, but they cannot turn the range into a single value.
+
+**Recommendation.**
+- Use option B as the instrument for single-relation facets, with option A beside it as a cheap soft description.
+- Keep λ_max only for comparison during the transition, and drop it if B and A agree with each other and it disagrees.
+- First step, if you approve: run both on the saved K-4 fits of both approaches, for journals and organisations, as a quick scratch analysis.
+
+## Proposed concepts
+
+None. "Block" is the stochastic-blockmodel term (Holland, Laskey & Leinhardt 1983, *Social Networks* 5: 109–137).

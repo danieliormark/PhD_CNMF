@@ -40,7 +40,7 @@ check the argument without access to the project. Please check the reasoning, no
   sets ("facets"). Each facet f has one factor matrix U^(f) (rows = entities of f, columns = K communities, K = 4); it is
   shared by every relation the facet takes part in, as in collective matrix factorisation (Singh & Gordon 2008). Each
   relation r between facets a and b has its own full K × K core matrix Z^(r), and its data matrix X^(r) is reconstructed
-  as X̂^(r) = U^(a) Z^(r) U^(b)ᵀ. Loss: generalised Kullback–Leibler per relation over the relation's loss cells Ω_r
+  as X̂^(r) = U^(a) Z^(r) U^(b)ᵀ. Loss: generalised Kullback–Leibler per relation over the loss cells Ω_r of relational matrix X_r
   (observed rows × all columns, minus held-out cells and, for article×article, the diagonal); training loss
   𝓛 = Σ_r w_r loss_r + λ × R_child, with fixed relation weights w_r and R_child a regulariser on one facet (below).
   Optimiser: Adam on all factor and core matrices at once, every step using the gradient of the whole 𝓛; after each
@@ -93,7 +93,7 @@ article×organisation and article×article, putting reconstructed tie weight on 
 k-organisations and k-articles. In none of these cells do the data have ties.
 
 **Balance.** The gradient with respect to a loading is the w_r-weighted sum over the facet's relations of
-(1 − x/x̂) × (the other end's loadings times the core) over the relation's loss cells — cells below the data push the
+(1 − x/x̂) × (the other end's loadings times the core) over the loss cells of the relational matrix — cells below the data push the
 loading up, cells above push it down — plus, for a child loading, λ times the regulariser's gradient, which pulls the
 child's shares towards those of its word-similar children and can favour or oppose a rise of U^(child)_il.
 
@@ -117,7 +117,7 @@ factor matrix changes the reconstruction of the facet's other relations. It does
 plausible influence, but the split also depends on those relations' data, the cores, the other ends' loadings, the
 regulariser and the optimisation path — or that (ii) each loading stops short of what r alone would need. Only a narrow
 form of (ii) holds: with all other parameters fixed, x̂ is linear in one loading and generalised KL is convex in x̂, so
-each relation's loss is convex in that loading; if the other relations' loss rises with the loading at the value r alone
+the loss on each relational matrix is convex in that loading; if the other relations' loss rises with the loading at the value r alone
 would choose, the best value for the whole loss is lower.
 
 **The seesaw — a possible outcome.** If (ii) holds and the side-effects are not offset elsewhere, r gives the community
@@ -142,7 +142,7 @@ of its own group; every article to both journals of its own group. η_child = ea
 | same, articles only (best η_article) | 0 | 0.167 | 0.97 | — | — | — |
 | full core instead (Z_kl = 0.2) | 0 | 0 | 0 | 1 | 1 | 1 |
 
-*Table 1. Toy. β = community pair reconstruction ratio of {k, l} in version 1's share form (squared error does not reconstruct each relation's
+*Table 1. Toy. β = community pair reconstruction ratio of {k, l} in version 1's share form (squared error does not reconstruct each relational matrix's
 total). "n/a": membership-weighted sums for k ≠ l are zero in that relational matrix, observed and reconstructed; "—": not computed. The toy shows
 that the pattern can occur, not that it must.*
 
@@ -161,7 +161,7 @@ Z_kl = 0, and p, q come from the same fit. Sensitivity measurement: row-normalis
     s = min(1 − β_r{k,l}, β_r′{k,l} − 1)                          (seesaw score, for relations r, r′ sharing a facet)
 
 No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25. s is positive only when the pair is
-under-reconstructed in r and over-reconstructed in r′; it is computed for every ordered pair of relations sharing a facet (14) and
+under-reconstructed in X_r and over-reconstructed in X_r′; it is computed for every ordered pair of relations sharing a facet (14) and
 every community pair (6): 84 scores per fit. Version 1 used shares of each total (β_share = β × T_X ÷ T_X̂); by property
 (1) the two agree at a stationary point.
 

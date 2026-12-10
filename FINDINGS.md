@@ -4577,7 +4577,7 @@ core matrix), keep the gain with less spreading?
 similar per hyperedge, 312,582 pairs; Frobenius-scaled; diagonal masked; no hidden cells), with its own weight on top of
 the decided weights; regulariser off. Arms: **full** relation (every pair fitted; pairs with zero similarity count as 0)
 and **ties-only** relation (only the W-tie cells fitted), each at weights matched to the regulariser's r 0.3 and r 1
-(weight = r × data loss of the λ = 0 solution ÷ the relation's loss on it, its core fitted with memberships held fixed;
+(weight = r × data loss of the λ = 0 solution ÷ the loss on that relational matrix at it, its core fitted with memberships held fixed;
 full 0.082 / 0.275 at K 5, 0.074 / 0.246 at K 13; ties-only 0.44 / 1.46, 0.40 / 1.32); and a **combined** arm (full at
 r-0.3 weight + regulariser r 0.3). References: the regulariser at r 0 / 0.3 / 1 (pass 3). Decision rule fixed before the
 results: an arm replaces the regulariser if (i) its child×article gain is not below the regulariser's (r 0.3) by more than
