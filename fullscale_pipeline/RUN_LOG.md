@@ -7482,3 +7482,22 @@ relational matrix with partners' profiles fixed — journals in K blocks (stocha
 Leinhardt 1983, Social Networks 5: 109–137, checked) vs individual journal distributions; side-fit hold-outs (article×
 journal has no hidden cells since 2026-10-29). Recommended: B as instrument, A beside it, λ_max for comparison; first step
 on saved K-4 fits (scratch) if approved. Identification limit unchanged.
+
+### RL-543 — 2026-12-10 — Soft measurements for single-relation facets (options A and B of RL-542) on the saved K-4 fits
+Owner: "yes, run options A and B on the saved fits". New `fit/soft_single_relation.py` → `fit/results/stage2/
+soft_single_relation.json` (100 stage-2 K-4 fits, 2 approaches × 10 groups × 5 seeds; 30 s, incline33; counts only).
+Partners' weighted profiles only (no argmax partner labels; the facet's own profile unused); tie cells counted.
+(A) soft spread ratio = spread of entities' partner profiles m_j ÷ mean over 100 redraws from the block's pooled tie
+cells (re-grouped by largest share of m_j). (B) 5-fold held-out log-likelihood per hidden tie cell of three descriptions
+with partners' profiles fixed: pooled, K blocks (stochastic blockmodel form), individual (Dirichlet pseudo-count α 0.5 /
+1 / 5). Results (mean ± SE over groups; seed SD in ROLLING_NOTES "Latest output (6)", Tables 1–3): A — journals 1.71 /
+2.10 / 2.42 (n_min 2 / 5 / 10; article×article approach), 1.66 / 2.05 / 2.38 (author-facet approach); organisations
+1.25 / 1.37 / 1.58 (article×affiliation), 2.25 / 3.10 / 4.26 (author×affiliation); p < 0.01 in every fit; close to the
+term-12 φ ratios. B — individual − blocks: journals +0.059 ± 0.001 / +0.052 ± 0.002 at α 1 (positive at every α; 55–65 %
+of blocks − pooled 0.103 / 0.082; mainly journals with ≥ 10 tie cells); organisations article×affiliation −0.046 to +0.009
+(α-dependent, ≈ 0); organisations author×affiliation +0.095 / +0.054 / −0.136 (α 0.5 / 1 / 5): ≥ 10 tie cells +0.167
+(α 1), 2–4 tie cells −0.137. Interpretation (data source: real fits; method uncalibrated): journals and large organisations
+(author-facet approach) are not described by "pure entities + community links" alone — mixed memberships are needed; a
+link in addition is not excluded; small organisations undecided; identification limit unchanged. Caveats: no planted
+calibration; leakage (partners' profiles from main fits that saw these tie cells and describe the facets as mixed); tie
+cells counted. Offered next: calibration on saved planted worlds (RL-503 off-diagonal, planted bridges both approaches).

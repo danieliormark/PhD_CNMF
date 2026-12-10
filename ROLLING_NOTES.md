@@ -570,3 +570,96 @@ $$m_j = \frac{\sum_i x_{ij}\, p_i}{\sum_i x_{ij}}$$
 ## Proposed concepts
 
 None. "Block" is the stochastic-blockmodel term (Holland, Laskey & Leinhardt 1983, *Social Networks* 5: 109–137).
+
+## Latest output (6) (2026-12-10, reply to "yes, run options A and B on the saved fits"; RL-543)
+
+## Options A and B on the saved K-4 fits: results
+
+**What was run.**
+- Script: `fit/soft_single_relation.py`, as specified in RL-542. Results: `fit/results/stage2/soft_single_relation.json` (counts and summaries only, no entity identifiers).
+- Inputs: 100 saved stage-2 K-4 fits = 2 approaches × 10 hold-out groups × 5 seeds. No new main fits. Run time 30 s on incline.
+- **Data source: real fits.** No planted-world calibration yet (see the end).
+- Facets:
+  - journals, in article×journal (both approaches);
+  - organisations, in article×affiliation (article×article approach) and author×affiliation (author-facet approach).
+- Summary: mean ± SE over the 10 hold-out groups (each group = mean over its 5 seeds); seed SD = mean within-group SD.
+
+### Option A: soft homogeneity
+
+**Table 1.** Soft spread ratio, beside the main-community φ ratio of GLOSSARY term 12 (RL-504).
+- *Soft spread ratio* = observed spread of the entities' partner profiles m_j ÷ its mean over 100 redraws in which each entity's tie cells come from its block's pooled tie cells.
+- About 1 means entities differ no more than one partner distribution per block allows. Above 1 means they differ individually.
+- *p*: share of redraws at least as spread as observed. It was 0 of 100 in every one of the 50 fits per approach, so p < 0.01 in all fits.
+- *n_min*: entities with at least this many tie cells.
+
+| Facet (matrix, approach) | n_min 2 | n_min 5 | n_min 10 | φ ratio, term 12 (n_min 2 / 5 / 10) |
+|---|---|---|---|---|
+| journals (article×journal, article×article approach) | 1.71 ± 0.01 (sd 0.07) | 2.10 ± 0.03 (sd 0.13) | 2.42 ± 0.04 (sd 0.21) | 1.77 / 1.88 / 1.99 |
+| journals (article×journal, author-facet approach) | 1.66 ± 0.02 (sd 0.07) | 2.05 ± 0.03 (sd 0.14) | 2.38 ± 0.04 (sd 0.22) | 1.63–1.77 |
+| organisations (article×affiliation, article×article approach) | 1.25 ± 0.003 (sd 0.02) | 1.37 ± 0.01 (sd 0.04) | 1.58 ± 0.01 (sd 0.08) | 1.26 / 1.36 / 1.64 |
+| organisations (author×affiliation, author-facet approach) | 2.25 ± 0.01 (sd 0.05) | 3.10 ± 0.02 (sd 0.07) | 4.26 ± 0.03 (sd 0.11) | 2.08 / 2.79 / 3.85 |
+
+**Interpretation.**
+- In all four cases, entities differ from each other in their partners' profiles more than a single partner distribution per block allows.
+- The soft ratios are close to the main-community φ ratios. So, for the dispersion, using main communities did not distort the result much.
+- The weak part of term 12 was λ_max, the count of pure entities. Its link-compatible shares of 0.81–1.00 for journals said "almost any split", while both dispersion measures show clear heterogeneity.
+
+### Option B: held-out comparison of two descriptions
+
+**Table 2.** Mean log-likelihood per hidden tie cell, in nats; the difference between descriptions is shown.
+- 5 folds over the tie cells; partners' profiles held fixed.
+- *Blocks − pooled*: what K blocks add over one distribution for all entities. This is the scale yardstick.
+- *Individual − blocks*: what one distribution per entity adds over K blocks, at Dirichlet pseudo-count α (0.5 / 1 / 5).
+  - Above 0: individual distributions predict hidden ties better, which means heterogeneity beyond K blocks.
+  - Below 0: blocks predict better.
+
+| Facet (matrix, approach) | Blocks − pooled | Individual − blocks, α 0.5 | α 1 | α 5 |
+|---|---|---|---|---|
+| journals (article×article approach) | 0.103 ± 0.002 | +0.049 ± 0.002 | +0.059 ± 0.001 | +0.047 ± 0.001 |
+| journals (author-facet approach) | 0.082 ± 0.001 | +0.037 ± 0.002 | +0.052 ± 0.002 | +0.048 ± 0.001 |
+| organisations (article×article approach) | 0.061 ± 0.002 | −0.046 ± 0.001 | −0.006 ± 0.001 | +0.009 ± 0.001 |
+| organisations (author-facet approach) | 0.689 ± 0.005 | +0.095 ± 0.003 | +0.054 ± 0.003 | −0.136 ± 0.004 |
+
+Seed SD is 0.003–0.013 throughout.
+
+**Table 3.** Individual − blocks at α 1, by the entity's number of tie cells; blocks − pooled in brackets; mean ± SE over groups. The cells column gives the mean number of tie cells in the band (journals / organisations, article×article approach / organisations, author-facet approach).
+
+| Tie cells per entity (cells) | journals, article×article appr. | journals, author-facet appr. | organisations, article×article appr. | organisations, author-facet appr. |
+|---|---|---|---|---|
+| 1 (215 / 1,564 / 967) | +0.001 (−0.001) | 0.000 (0.000) | −0.001 (0.001) | −0.005 (0.005) |
+| 2–4 (285 / 1,824 / 2,266) | +0.077 ± 0.004 (0.154) | +0.045 ± 0.005 (0.111) | +0.004 ± 0.001 (0.101) | −0.137 ± 0.002 (0.826) |
+| 5–9 (157 / 1,001 / 2,692) | +0.046 ± 0.006 (0.158) | +0.012 ± 0.005 (0.104) | −0.046 ± 0.003 (0.081) | −0.020 ± 0.003 (0.945) |
+| ≥ 10 (1,475 / 1,256 / 6,113) | +0.066 ± 0.002 (0.102) | +0.065 ± 0.002 (0.086) | +0.006 ± 0.004 (0.060) | +0.167 ± 0.004 (0.633) |
+
+**Interpretation, by facet.**
+- **Journals, both approaches: data finding, method uncalibrated.**
+  - Individual distributions predict hidden article×journal ties better than K blocks, at every α. The gain is about 0.05–0.06 nats per hidden tie cell, which is 55–65 % of what the block structure itself adds over no structure.
+  - Most of it comes from journals with ≥ 10 tie cells, which hold 1,475 of 2,132 cells.
+  - So "pure journals + community links" alone does not describe the journals. Journals differ individually in which communities their articles load on, which is the mixed-membership description.
+  - This does not exclude a community link *in addition*. The lower end of the range stays 0, and these measures give no upper end.
+- **Organisations, article×article approach: inconclusive.** Option A shows heterogeneity (1.25–1.58), but option B finds no predictive gain: −0.046 to +0.009 depending on α. Most organisations have 1–4 tie cells, too few for their individual distribution to predict anything.
+- **Organisations, author-facet approach: depends on size.**
+  - Organisations with ≥ 10 tie cells (6,113 of 11,071 cells) are clearly individual: +0.17 at α 1, +0.05 at α 5.
+  - For those with 2–4 tie cells, blocks predict better (−0.14).
+  - The overall sign depends on α (+0.095 / +0.054 / −0.136), so the overall number should not be quoted. Only the band results should be reported.
+
+### What this means for the single-relation facets
+
+- The soft measures are more informative than λ_max. For journals they move the result from "almost any split between link and mixedness" to "mixed memberships are needed".
+- Large organisations in the author-facet approach get the same result.
+- Small organisations remain undecided.
+- The identification limit is unchanged. The conclusion rests on the assumption that a community link reaches all members of a community alike.
+
+### Caveats
+
+1. **No calibration yet.** We do not know what A and B give in worlds where the truth is known. The question that matters: does B prefer blocks when entities are truly pure and a link is planted?
+2. **Leakage.** The partners' profiles come from main fits that saw these tie cells (article×journal has no hidden cells). Those fits describe journals and organisations as mixed, with a diagonal core matrix. This could favour the individual description.
+3. **Tie cells are counted**, not weighted by their values, as in term 12.
+
+### Next step (offered, not run)
+
+Calibrate A and B on the saved planted worlds (RL-503 off-diagonal worlds; planted-bridges worlds of both approaches). This is minutes of computation on saved fits. The aim is to see whether B prefers blocks when journals or organisations are planted as pure with a link (in the worlds where such entities exist), and prefers individual distributions when they are planted as bridging entities.
+
+## Proposed concepts
+
+None.
