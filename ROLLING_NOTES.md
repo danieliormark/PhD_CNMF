@@ -663,3 +663,102 @@ Calibrate A and B on the saved planted worlds (RL-503 off-diagonal worlds; plant
 ## Proposed concepts
 
 None.
+
+## Latest output (7) (2026-12-10, reply to "yes, calibrate A and B on the planted worlds"; RL-544)
+
+## Calibration of options A and B: results
+
+**What was run** (saved fits only; about 10 min on incline; `fit/soft_single_relation_calibration.py` → `fit/results/planted_offdiag/soft_single_relation_calibration.json`):
+- **Planted worlds.** 320 saved fits, all converged. Each world was regenerated exactly from its spec, so its tie cells and true memberships are known.
+  - Article×article approach: fitted and synthetic truth, with no link or with a link planted in article×journal or article×affiliation at ρ 0.1 / 0.3 / 0.6; journal and organisation bridges.
+  - Author-facet approach: no-link worlds, organisation and author bridges, and an author×article link as a control.
+  - A and B were computed twice per world: with the partners' **fitted** profiles (as on real data) and with their **true** profiles.
+- **Blocks null on the real fits.** For one fit per hold-out group, I fitted the "blocks" description, redrew every entity's tie cells from its block (20 redraws), and re-ran B. This gives B's value when the truth *is* "pure entities + community links", at our real sparsity. The same null was run inside every planted world (5 redraws).
+
+### 1. B must be read against the blocks null, not against 0
+
+When the truth is blocks, "individual − blocks" is **negative** and depends on α: individual distributions overfit, and the pseudo-count α pulls them towards the pooled distribution. So comparing with 0, as I did in RL-543, was wrong. The quantity to report is the **excess over the null** = observed − null mean at the same α.
+
+**Table 1.** Real fits: B's "individual − blocks" (nats per hidden tie cell) against the blocks null.
+- *Real*: mean ± SE over 10 hold-out groups (RL-543).
+- *Null*: mean, with maximum, over 200 redraws (20 per hold-out group × 10 groups).
+- *Excess* = real − null mean.
+
+| Facet (matrix, approach) | α 0.5: real / null (max) / excess | α 1 | α 5 |
+|---|---|---|---|
+| journals, article×article approach | +0.049 / −0.080 (−0.035) / **+0.130** | +0.059 / −0.049 (−0.016) / **+0.108** | +0.047 / −0.015 (−0.001) / **+0.062** |
+| journals, author-facet approach | +0.037 / −0.087 (−0.056) / **+0.124** | +0.052 / −0.053 (−0.031) / **+0.105** | +0.048 / −0.015 (+0.003) / **+0.064** |
+| organisations, article×affiliation | −0.046 / −0.115 (−0.089) / **+0.069** | −0.006 / −0.056 (−0.038) / **+0.050** | +0.009 / −0.011 (−0.000) / **+0.019** |
+| organisations, author×affiliation | +0.095 / −0.045 (−0.035) / **+0.139** | +0.054 / −0.057 (−0.046) / **+0.111** | −0.136 / −0.185 (−0.162) / **+0.049** |
+
+**What changes from RL-543.**
+- In all four cases, at every α, the real value lies above every null redraw. So all four facets show entity-level heterogeneity beyond K blocks.
+- This corrects two statements in RL-543:
+  - organisations in the article×article approach were called "inconclusive"; they are not;
+  - for organisations in the author-facet approach, "the sign depends on α" disappears once the null is used.
+- By tie-count band (α 1), the excess is +0.08 to +0.18 for every band with 2 or more tie cells, with one exception. Organisations with 2–4 tie cells in author×affiliation lie *below* the null (−0.050; null maximum −0.043). Their ties are more concentrated than the blocks description predicts. I have no explanation for this yet.
+
+### 2. Leakage is small
+
+**Table 2.** No-link worlds (fitted truth): A (n_min 2) and B's excess (α 1), computed with fitted vs true partner profiles. Mean ± SE over worlds.
+
+| Matrix (worlds) | A, fitted / true | B excess, fitted / true |
+|---|---|---|
+| article×journal (article×article approach, 50) | 2.17 / 2.10 | 0.171 / 0.152 |
+| article×affiliation (article×article approach, 50) | 1.43 / 1.43 | 0.114 / 0.108 |
+| article×journal (author-facet approach, 10) | 2.19 / 2.08 | 0.178 / 0.159 |
+| author×affiliation (author-facet approach, 10) | 1.83 / 1.69 | 0.083 / 0.117 |
+
+- Fitted profiles raise the journal values a little (+0.02 in B) and lower the author×affiliation value (−0.03). SEs are 0.002–0.004.
+- The partners' profiles coming from a fit that saw these ties does not create the result.
+
+### 3. What the measures respond to
+
+**Table 3.** Response to a planted link in the measured matrix: fitted truth, fitted profiles, α 1; mean over 20 worlds (50 for ρ 0). Real fits beside.
+
+| Link ρ in the matrix | journals: A / B excess | organisations (article×affiliation): A / B excess |
+|---|---|---|
+| 0 | 2.17 / 0.171 | 1.43 / 0.114 |
+| 0.1 | 1.95 / 0.140 | 1.34 / 0.090 |
+| 0.3 | 1.64 / 0.103 | 1.20 / 0.066 |
+| 0.6 | 1.48 / 0.055 | 1.13 / 0.036 |
+| **real fits (article×article approach)** | **1.71 / 0.108** | **1.25 / 0.050** |
+
+Synthetic truth (5–20 worlds per cell) shows the same pattern:
+- journals: B excess 0.129 / 0.106 / 0.076 / 0.067;
+- organisations: 0.033 / 0.022 / 0.012 / 0.035, small throughout.
+
+**Findings.**
+- **A link lowers both measures.** It adds cross-community ties spread evenly over a block's members, which the blocks description captures.
+- **Mixing raises them.**
+  - The excess stays above 0 in every world, including ρ 0.6. That fits, because the true journals and organisations are partly mixed in every world: 19–52 % are mixed in the truth.
+  - So a positive excess means "mixed entities are present". It does **not** mean "no community link".
+- **Controls behave.** A link in the *other* matrix leaves the measures unchanged (for example, journals stay at 2.15 / 0.17 when the link is in article×affiliation). So does the author×article link in the author-facet approach.
+- **Planted bridges are not detected.** Making 10 % of the nearly single-dimension entities mixed (m 0.25 or 0.5) changes nothing beyond the noise; for example, journal bridges give 0.160 vs 0.171. The truth's existing mixing is much larger than this dose. A and B describe a whole facet; they do not find individual bridges.
+
+### 4. What this means for our data
+
+**Data findings** (real fits, calibrated against the null and the worlds):
+1. Journals in both approaches, and organisations in both, need mixed memberships: "pure entities + community links" alone is rejected (Table 1).
+2. For journals and for organisations in article×affiliation, the real values are **lower than in no-link worlds built from the fits' own description**. They lie near the worlds with a ρ 0.3 link: journals 1.71 / 0.108 vs 1.64 / 0.103; organisations 1.25 / 0.050 vs 1.20 / 0.066. This repeats, with soft measures, what the main-community φ ratio showed in RL-504.
+   - It is **consistent with** a community link in these matrices on top of mixed memberships.
+   - It is **not evidence for** one. The measures' level depends on both the amount of mixing and the link, and the worlds take their mixing from the same fits, which would have absorbed any link (the identification limit again).
+   - The worlds also draw ties independently. RL-537 showed that this misses real clustering for authors; the effect on journals is unknown.
+3. Organisations in author×affiliation are *more* heterogeneous than their no-link worlds (A 2.25 vs 1.83; B excess 0.111 vs 0.083). Mixed memberships alone are enough to describe them. No author×affiliation link worlds were run, so there is no link comparison for this facet.
+
+**Method findings** (planted worlds):
+- B is valid against the blocks null, with little leakage.
+- A and B fall with link strength and rise with mixing.
+- They do not detect individual bridges.
+
+**Consequences for stage 3** (proposed, not decided):
+- For single-relation facets, report:
+  - B's excess over the blocks null, with A beside it;
+  - their position relative to the planted worlds at ρ 0 / 0.1 / 0.3 / 0.6;
+  - the statement that the link share remains unidentified.
+- For journals and organisations in article×affiliation: "consistent with a link of the size of the ρ 0.3 worlds; not established".
+- λ_max adds nothing beyond this and can be dropped.
+
+## Proposed concepts
+
+None.

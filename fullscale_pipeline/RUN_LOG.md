@@ -7501,3 +7501,26 @@ of blocks − pooled 0.103 / 0.082; mainly journals with ≥ 10 tie cells); orga
 link in addition is not excluded; small organisations undecided; identification limit unchanged. Caveats: no planted
 calibration; leakage (partners' profiles from main fits that saw these tie cells and describe the facets as mixed); tie
 cells counted. Offered next: calibration on saved planted worlds (RL-503 off-diagonal, planted bridges both approaches).
+
+### RL-544 — 2026-12-10 — Calibration of the soft measurements (options A and B) on planted worlds and a blocks null
+Owner: "yes, calibrate A and B on the planted worlds". New `fit/soft_single_relation_calibration.py` → `fit/results/
+planted_offdiag/soft_single_relation_calibration.json` (≈10 min, incline33, 16 workers; saved fits only). (1) 320 planted
+fits (all converged), regenerated exactly (make_world): approach 2 fitted / synthetic truth × no link / article×journal /
+article×affiliation link ρ 0.1 / 0.3 / 0.6 (production start, density × 1), journal and organisation bridges m 0.25 / 0.5;
+approach 1 no-link, author and organisation bridges, author×article link ρ 0.3 (control). A and B with fitted and with
+true partner profiles; true mixing and link share beside. (2) Blocks null: per real fit (one per hold-out group) the
+blocks description fitted, entities' tie cells redrawn from their most probable block (20 redraws; 5 inside every
+planted world), B re-run. Results (ROLLING_NOTES "Latest output (7)", Tables 1–3): under the blocks null "individual −
+blocks" is negative and α-dependent (α 1: −0.049 to −0.057), so B is read as excess over the null; real excess (α 1)
+journals +0.108 / +0.105, organisations +0.050 (article×affiliation) / +0.111 (author×affiliation), above every null redraw
+at every α → **RL-543 corrected**: organisations (article×article approach) not inconclusive; author×affiliation sign no
+longer α-dependent; exception: author×affiliation organisations with 2–4 tie cells below the null (−0.050). Leakage small
+(fitted vs true profiles: B excess 0.171 / 0.152 journals, 0.114 / 0.108 organisations, 0.083 / 0.117 author×affiliation).
+Both measures fall with link strength (journals B excess 0.171 / 0.140 / 0.103 / 0.055 at ρ 0 / 0.1 / 0.3 / 0.6; A 2.17 →
+1.48) and stay > 0 while mixed entities exist (19–52 % mixed in every truth); other-matrix links and the author×article
+link leave them unchanged; 10 % planted bridges not detected. Real journals (1.71 / 0.108) and article×affiliation
+organisations (1.25 / 0.050) lie below the fits' own no-link worlds, near ρ 0.3 (as the φ ratio in RL-504): consistent
+with a community link in addition to mixed memberships, not evidence for one (level depends on mixing and link; worlds
+take mixing from the same fits; independent tie draws). author×affiliation organisations more heterogeneous than their
+no-link worlds (2.25 / 0.111 vs 1.83 / 0.083). Proposed (not decided): stage-3 reporting for single-relation facets = B
+excess over the blocks null + A + position against ρ worlds; λ_max dropped.

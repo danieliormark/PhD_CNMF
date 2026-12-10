@@ -35,7 +35,7 @@
 # Summaries: per approach and relation, mean over seeds per hold-out group, mean +- SE over the 10 groups, seed SD.
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.soft_single_relation --out fit/results/stage2/soft_single_relation.json
 import os, sys
-os.environ["M1_ALIGNED"] = "1"
+os.environ.setdefault("M1_ALIGNED", "1")
 import argparse, json
 from collections import defaultdict
 from multiprocessing import Pool

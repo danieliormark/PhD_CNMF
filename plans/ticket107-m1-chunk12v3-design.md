@@ -3837,3 +3837,8 @@ and organisations with ≥ 10 tie cells (author-facet approach) are better descr
 hidden tie cell for journals, 55–65 % of the block gain; A 1.7–2.4); small organisations undecided; uncalibrated (no
 planted check; leakage caveat). Proposed, not decided: replace λ_max by B with A beside it (RL-542); calibration on saved
 planted worlds offered.]*
+*[2026-12-10, **RL-544 calibration of options A and B** (owner: "yes, calibrate A and B on the planted worlds"). B is read as
+excess over a blocks null (null "individual − blocks" < 0); real excess > 0 for journals and organisations in both
+approaches (RL-543's "inconclusive" / "α-dependent" corrected); leakage small; both measures fall with link strength and
+stay > 0 while mixed entities exist; bridges not detected. Real journals and article×affiliation organisations sit near the
+ρ 0.3 worlds — consistent with, not evidence for, a link. Proposed (not decided): stage-3 reporting as above; λ_max dropped.]*
