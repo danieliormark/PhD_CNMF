@@ -762,3 +762,34 @@ Synthetic truth (5–20 worlds per cell) shows the same pattern:
 ## Proposed concepts
 
 None.
+
+## Latest output (8) (2026-12-10, reply to the owner's section-2 points of RL-538: proposed order + 2.general1 "cells")
+
+Points classified: clarifications (2.general1 cells; 2.general2 how seesaw detection works / why planted worlds),
+evaluations (2.3 "a positive seesaw points to a community link, not to genuinely mixed entities" and its yardstick;
+2.6 the correction for 84 comparisons and use of significance), fundamental (2.1 pairs vs all communities at once;
+theory: meaning of a community link, factor-analysis analogy, drop "entity carrying a relation"). Order proposed:
+general1 → general2 (+ yardstick part of 2.3/2.6) → 2.3 + 2.6 → 2.1 → theory → back to RL-544 stage-3 proposal.
+Flagged: the 2.3 interpretation is stronger than the evidence (one kind of bridge world, independent ties).
+"Cell" had three meanings in section 2: (a) cell of X_r (x_ij; tie cell = non-zero); (b) core-matrix cell Z^(r)_kl;
+(c) one combination of an ordered pair (X_r, X_r′) × unordered community pair {k, l}, scored once per fit by
+s = min(1 − β_r{k,l}, β_r′{k,l} − 1); 84 = 14 × 6 (article×article approach), 60 = 10 × 6 (author-facet approach).
+Proposed wording → approved (RL-545): "seesaw comparison (X_r → X_r′, {k, l})", "84 comparisons".
+
+## Latest output (9) (2026-12-10, reply to "whether the results of 2.1 may be contingent on our measures ... and whether these measures and procedures may be dependent on the results of 2.1?"; RL-545)
+
+Short answer: partly yes in both directions, but not a vicious circle once 2.1 is split.
+- 2.1 model level (from U Z^(r) V^T alone: does the form tie Z_kl to Z_km, Z_lm; what joint configurations look like;
+  which are identifiable; factor-analysis analogy) uses no data and no measure → depends on nothing below.
+- 2.1 empirical (are k–m, l–m linked and k–l not, in our data?) needs the measures and a valid yardstick → after 2.3/2.6.
+- Measures depend on 2.1 model level: (a) leakage — absorbed links k–m and l–m give entities on m spurious k and l
+  loadings, so their tie cells carry weight on {k, l}. Example K 3, Z_km = Z_lm = 0.3, Z_kl = 0, a journal pure on m
+  absorbs to (0.3, 0.3, 1), shares (0.19, 0.19, 0.62) (equal column weights assumed); its tie cell with an article pure
+  on k puts 0.19 of w on {k, l}. Whether this produces a {k, l} signal in β / seesaw is the model-level question.
+  (b) yardstick: planted worlds so far plant one link at a time; step 1 says which joint configurations they must contain.
+  (c) 2.6 mostly unaffected: the max-statistic family-wise test is calibrated under no-link worlds, valid whatever the
+  dependence between comparisons; leakage affects "which pair", not "any link at all".
+- Circle broken by planted worlds with known truth; residual circularity where worlds take memberships from real fits
+  (which may have absorbed real links; RL-544) → belongs to 2.general2 / 2.3.
+Revised order proposed (not decided): 2.1 model level → theory → 2.general2 + yardstick → 2.3 + 2.6 → 2.1 empirical
+(multi-link planted worlds would need fits: owner's permission) → RL-544 stage-3 proposal.

@@ -385,6 +385,12 @@ the full-scale pipeline only. The pipeline is expected to change, so the record 
    (reconstructed), never "of relation r"; β_r is the "community pair reconstruction ratio" (RL-540); GLOSSARY term 6 is
    the "membership-weighted sum for community pair (k, l)" (RL-541). Data cells are ties between entities: say which
    cells a weight selects ("cells joining entities whose profiles combine k and l"), not "tie weight between communities".
+   *(Owner, 2026-12-10, RL-545: "I approve the proposed concepts")* "cell" only for a matrix entry, with the matrix named:
+   "cell of X_r" (entry x_ij; a tie cell is a non-zero one) or "core-matrix cell Z^(r)_kl". One combination of an ordered
+   pair of relational matrices and an unordered community pair, scored once per fit, is a "seesaw comparison (X_r → X_r′,
+   {k, l})"; write "84 comparisons" (article×article approach: 14 ordered matrix pairs × 6 community pairs at K 4) and
+   "60 comparisons" (author-facet approach: 10 × 6), not "84 cells" / "60 cells". Applies to new text; older records keep
+   their wording.
 6. **Full names, not letter or number labels (owner, 2026-12-09, RL-531):** "we better not use provenance labels. Each of
    them stands for 2 words, so we can use the full 2 words names instead. We too frequently use letter labels for
    approaches or other agenda points." Write "data only / real fits / planted worlds", not (A)/(B)/(C); write what an

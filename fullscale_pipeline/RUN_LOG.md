@@ -7524,3 +7524,16 @@ with a community link in addition to mixed memberships, not evidence for one (le
 take mixing from the same fits; independent tie draws). author×affiliation organisations more heterogeneous than their
 no-link worlds (2.25 / 0.111 vs 1.83 / 0.083). Proposed (not decided): stage-3 reporting for single-relation facets = B
 excess over the blocks null + A + position against ρ worlds; λ_max dropped.
+
+### RL-545 — 2026-12-10 — Wording rule "cell" vs "seesaw comparison" approved (owner); circularity question on the order of the section-2 review (no computation)
+Owner, on the reply proposing an order for the section-2 points of RL-538 and clarifying "cells" (three meanings: cell
+of a relational matrix X_r; core-matrix cell Z^(r)_kl; one combination of an ordered pair of relational matrices × an
+unordered community pair, i.e. the 84 / 60 tested combinations in the article×article / author-facet approach): "2.general 1 I approve the proposed
+concepts." → **Decided:** "cell" only for matrix entries with the matrix named; the third meaning is a "seesaw comparison
+(X_r → X_r′, {k, l})"; "84 comparisons" / "60 comparisons" (SESSION_PROTOCOL §L item 5). New text only; older records
+unchanged. Owner then asked whether the order is circular: can the answer to 2.1 (pairs vs all communities at once) depend
+on the measures and their yardstick (2.general2, 2.3, 2.6), and can those depend on the answer to 2.1? Reply (ROLLING_NOTES
+"Latest output (9)"): split 2.1 into a model-level part (from U Z^(r) V^T alone, no data, no measures) and an empirical
+part (needs validated measures); the measures depend on the model-level part (whether absorbed links k–m and l–m leak
+weight into the comparisons for {k, l}; which link configurations the planted worlds must contain); the circle is broken
+by planted worlds with known truth, except where worlds take their truth from real fits. Proposed new order (not decided).
