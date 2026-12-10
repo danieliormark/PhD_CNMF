@@ -384,7 +384,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    (planted worlds) or could have generated (real data) through mixed memberships instead of an off-diagonal core cell.
    Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
    other relations (term 10).
-9. **Pair rebuild ratio β_r{k, l}** *(name under review, RL-539: proposed "pair reconstruction ratio"; "under-/over-reconstructed" decided)* — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
+9. **Community pair reconstruction ratio β_r{k, l}** *(owner, 2026-12-10, RL-540; formerly "pair rebuild ratio". Equivalent form without attribution: β = Σ x̂_ij w_ij ÷ Σ x_ij w_ij with w_ij{k, l} = p_ik q_jl + p_il q_jk, a membership-weighted ratio of reconstructed to observed values — RL-540)* — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
    (external review point 4, RL-512):* β_r{k, l} = (R_r[k, l] + R_r[l, k]) ÷ (D_r[k, l] + D_r[l, k]), the absolute
    amounts of term 6. 1 = the reconstruction puts as much tie weight on the pair as the data; < 1 under-reconstructed; > 1
    over-reconstructed. No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25 (relative Poisson

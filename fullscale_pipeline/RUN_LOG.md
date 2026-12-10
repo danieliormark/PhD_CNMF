@@ -7436,3 +7436,16 @@ at model and research level (worked example: 20 journals × 8 tie cells, 16 pure
 exact binomial, scratch). **Correction to RL-538 reply:** the leaf-facet range is "0 to the link-compatible share of the
 cross-dimension tie cells", not "0 to λ_max of the between-community tie weight". Owner endorsed the identification vs
 estimation distinction (0d); GLOSSARY entry offered, citation check first.
+
+### RL-540 — 2026-12-10 — Part 0 follow-up: "community pair reconstruction ratio" decided; β restated as a membership-weighted ratio; why community pairs (no computation)
+Owner: "I'd use community pair reconstruction ratio" → **decided** (GLOSSARY term 9 renamed). Owner challenged "the model
+putting tie weight between communities" (data cells are entity ties; community links live in Z). Reply (ROLLING_NOTES
+"Latest output (3)"): agreed that the data hold no community split; the reconstruction has an exact model split
+x̂_ij = Σ_kl U_ik Z_kl V_jl, empty for k ≠ l under a diagonal core and not used by β; β restated without attribution as
+Σ x̂ w ÷ Σ x w with w_ij{k, l} = p_ik q_jl + p_il q_jk (worked example β 1.04 unchanged); the product weight = probability
+of drawing {k, l} from the two ends' profiles independently, cf. MMSB (Airoldi, Blei, Fienberg & Xing 2008, JMLR 9:
+1981–2014, checked on jmlr.org), which also multiplies by the block-pair probability; ours omits the core matrix by design.
+**Proposed (owner decides):** rename GLOSSARY term 6 "between-community tie weight" → "membership-weighted sum of relation
+r's values on community pair {k, l}". Why pairs: a community link is one off-diagonal core cell (no higher-order terms in
+a matrix tri-factorisation); relation-level and per-community measures dilute or cancel; cost = multiple comparisons;
+r vs r′ because memberships are shared across relations.

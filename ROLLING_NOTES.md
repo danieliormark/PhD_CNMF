@@ -335,3 +335,69 @@ $$0 \;\le\; \text{link share} \;\le\; \text{link-compatible share}$$
 ## 0d. Identification limit vs estimation uncertainty
 
 Thank you. Both are literature terms; the identification problem goes back to econometrics. If you want them in the GLOSSARY, I will check the original sources and years before recording them, as with other citations.
+
+## Latest output (3) (2026-12-10, reply to the owner's follow-up on part 0: 0a name, 0b1 p_ik, 0b2 attribution of ties to community pairs, 0b3 why pairs; RL-540)
+
+## 0a. Name
+
+Recorded as your decision: β_r{k, l} is the **community pair reconstruction ratio** (GLOSSARY term 9).
+
+## 0b1. Is p_ik a single number?
+
+Yes. p_ik is one number between 0 and 1: entity i's share on **community k**. Its K shares sum to 1.
+
+Two precisions:
+1. **Index.** In the formula, l belongs to the other end of the tie: q_jl is entity j's share on community l. You wrote "community l" for p_ik; it is community k.
+2. **Source.** p_ik is not the raw factor-matrix cell U_ik. It is derived from it in three steps:
+   - divide U_ik by the length of column k;
+   - multiply by the column weight w_k;
+   - rescale entity i's row so that it sums to 1.
+
+## 0b2. Can tie weight be attributed to community pairs?
+
+You are right on the main point. My sentence "the fit puts 81 % as much tie weight between dimensions 1 and 2 as the data" was imprecise. I disagree only on one detail, which in the end supports your point.
+
+**What contains what:**
+- **Data.** A cell x_ij is a tie between two entities. It contains no community information. Assigning it to communities is something we impose.
+- **Reconstruction.** Here the model does give a split by community pair. Each reconstructed value is a sum of terms:
+
+$$\hat x_{ij} = \sum_k \sum_l U_{ik}\, Z^{(r)}_{kl}\, V_{jl}$$
+
+  Each term is the row entity's loading on k × the core matrix cell (k, l) × the column entity's loading on l. So "the part of $\hat x_{ij}$ that passes through community pair (k, l)" is a model quantity. This is the detail where I disagree.
+- **Why it does not matter for β.** Under a diagonal core matrix, as in our real K-4 fits, every term with k ≠ l is zero. This split can therefore never show anything between communities in our fits. β does not use it.
+
+**What β actually computes, stated without attribution.** Give each cell (i, j) of relation r a weight built only from the membership profiles of its two entities:
+
+$$w_{ij}\{k,l\} = p_{ik}\,q_{jl} + p_{il}\,q_{jk}$$
+
+The weight is large when one end's profile is strong on k and the other end's is strong on l. Then
+
+$$\beta_r\{k,l\} = \frac{\sum_{(i,j)} \hat x_{ij}\, w_{ij}\{k,l\}}{\sum_{(i,j)} x_{ij}\, w_{ij}\{k,l\}}, \qquad \beta_r\{k,l\} - 1 = \frac{\sum_{(i,j)} (\hat x_{ij} - x_{ij})\, w_{ij}\{k,l\}}{\sum_{(i,j)} x_{ij}\, w_{ij}\{k,l\}}$$
+
+So β is a **membership-weighted ratio** of reconstructed to observed values, or equivalently a membership-weighted residual.
+
+**Last reply's example, recomputed this way** (child i = (0.8, 0.2), article j = (0.5, 0.5), article j′ = (0, 1); pair {1, 2}):
+- Cell (i, j): w = 0.8 × 0.5 + 0.2 × 0.5 = 0.5.
+- Cell (i, j′): w = 0.8 × 1 + 0.2 × 0 = 0.8.
+- β = (1.6 × 0.5 + 0.3 × 0.8) ÷ (2 × 0.5) = 1.04 ÷ 1.00 = 1.04. This is the same value as before.
+
+**Why the weight is a product of shares.** For each end, pick one community at random, with probabilities given by its membership profile, independently of the other end. Then w is the probability of getting the pair {k, l}.
+
+The mixed membership stochastic blockmodel works in a similar way (Airoldi, Blei, Fienberg & Xing 2008, *JMLR* 9). There, each entity draws a community for each interaction from its membership vector. The probability that a tie involved communities (k, l) also includes the tie probability of that block pair, which is the counterpart of our core matrix cell.
+
+Our weight deliberately leaves the core matrix out. It is a measurement convention that looks at memberships only, because that is where an absorbed link would sit. It is not the model's account of how the tie arose.
+
+**Research level, worded precisely.** "In article×article, take the cells joining articles whose membership profiles combine communities 1 and 2. Weight each cell by how strongly one end loads on 1 and the other on 2. On these cells the reconstructed values sum to 81 % of the observed values (median over 50 fits)."
+
+β < 1 therefore says only that the residuals (observed − reconstructed) are positive on those cells. That a community link was absorbed is a further inference: the seesaw measurement adds the comparison with a second relation, and the no-link worlds give the reference.
+
+**Proposal (wording of an existing term; your decision).** Rename GLOSSARY term 6, "between-community tie weight", to **"membership-weighted sum of relation r's values on community pair {k, l}"**. It would cover observed values for the data and reconstructed values for the reconstruction. Phrases such as "tie weight attributed to the pair" would then be dropped from new text.
+
+## 0b3. Why a measure built on pairs of communities?
+
+1. **The object we look for is a pair.** In a matrix tri-factorisation, relation r's core matrix Z^(r) has one cell per ordered pair of communities. A community link is one off-diagonal cell Z^(r)_kl. No term involves three communities at once. Every possible community link therefore leaves its trace on one specific pair, and the K(K − 1)/2 = 6 unordered pairs at K 4 cover them all. A link of community 1 with both 2 and 3 shows up as two pairs.
+2. **Coarser measures dilute or cancel.**
+   - At the relation level (the soft closure ratio, RL-503), all pairs are summed. An under-reconstructed {1, 2} and an over-reconstructed {3, 4} in the same relation can cancel each other.
+   - At the level of one community k, {1, 2} is mixed with {1, 3} and {1, 4}.
+3. **The cost of pairs is the number of comparisons.** The article×article approach has 84 cells, so each cell must survive a correction for 84 comparisons. In the author-facet approach, with 10 no-link worlds, the smallest attainable p is 0.091. A coarser measure would have more power but could not say which pair is involved.
+4. **The second pairwise element: two relations r and r′.** One relation's β alone can be below 1 for other reasons, such as relation weighting, sparsity or regularisers. Absorption specifically shows as an offset between two relations that share a facet, because the facet's mixed memberships are the same in both relations. That is why the seesaw score combines β_r and β_r′ for the same community pair.
