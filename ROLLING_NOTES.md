@@ -1565,3 +1565,54 @@ Both need your approval. They replace "defeater", "defeated" and "established", 
 Recorded as RL-552 in RUN_LOG, the design doc and ROLLING_NOTES "Latest output (16)"; committed and pushed.
 
 Do you approve the two proposed concepts, and which threshold should "reach" use (e.g. at least 5 % of no-link fits at or above the real median score)?
+
+## Latest output (17) (2026-12-10, literature at theorem level; A3.3.3 revisited; RL-553)
+
+## 1. The literature, read at the level of the theorems
+
+This time I read the theorem statements and proofs in the full texts of three papers:
+- Fu, Huang, Sidiropoulos & Ma (2019), the review that states the Huang et al. (2014) theorem;
+- Saha, Barbarino & Gillis (2025, arXiv 2505.12713);
+- Mao, Sarkar & Chakrabarti (2021, arXiv version 1709.00407).
+
+I also searched for work on coupled or collective tri-factorisation.
+
+**Result: nothing contradicts our chain, and every step is either in the literature or a short consequence of it.** One distinction runs through all of it: what an identifiability theorem assumes about the *alternative* description.
+
+**Table 1.** Our claims against the theorems.
+- *Assumes about the alternative*: whether the theorem considers every alternative non-negative description, or only alternatives that themselves have pure entities or other constraints.
+
+| Our claim | Closest theorem | Assumes about the alternative | Agreement |
+|---|---|---|---|
+| E13: in a single two-facet matrix, a link and mixed memberships give the same fit | Saha et al. (2025), §4: tri-factorisation "can never be identifiable", via the same identity $U_1 G U_2^\top = U_1 I (U_2 G^\top)^\top$ | — | **identical** |
+| Pure entities alone do not rule out absorption within a single matrix | Saha et al. Theorem 4.1: with pure entities in both factors, the tri-factorisation is unique *among alternatives that also have pure entities*. Theorem 4.2: unique among alternatives with minimal core volume (smallest $\lvert\det G\rvert$, factor columns summing to 1) | **constrained**: purity or minimal volume is required of the alternative | **agrees.** The absorbed description has no pure entities and is excluded only by assumption. Our fits impose no such constraint, so the absorbed description remains available, as RL-503 found for single-relation facets |
+| Same-facet analogue (article×article) | Mao et al. Theorem 2.1 (mixed-membership blockmodel): identifiable with a pure node per community and a full-rank core | **constrained**: the proof assumes the alternative also has pure nodes and memberships summing to 1 | **agrees**, for the same reason |
+| E15 core step: a matrix with a diagonal core pins its facets' loadings | Huang et al. (2014), as stated in Fu et al. (2019): if both factors are "sufficiently scattered", *any* exact non-negative factorisation of the same size equals the truth up to relabelling and rescaling. Pure entities in every community imply sufficient scattering (Saha et al. 2025, §2) | **none**: every alternative is covered | **agrees**, and it is stronger than our Lean theorem: it pins the whole factor matrix, not just the pure rows |
+| E15 last step: a linked matrix sharing two pinned facets cannot have a diagonal core | the two lines of my last reply | — | follows directly |
+| E15 as a whole: in a *collective* tri-factorisation, links in one matrix cannot be absorbed exactly when its facets are pinned by matrices with diagonal cores | **none found.** Saha et al. (2025) write that no identifiability results for tri-factorisation existed before theirs. A July 2026 preprint on sparsity-based identifiability (arXiv 2607.27507) treats single real-valued matrices. A coupled tensor literature exists, but for a different model | — | apparently not in the literature, but it is a two-step consequence of Huang et al. (2014) |
+
+**What this means for us.**
+1. **We can cite.** For single matrices, cite Saha et al. (2025). For the pinning step, cite Huang et al. (2014) via the statement in Fu et al. (2019). Our collective corollary can then be stated with its two-line proof, with the Lean file as an independent check of the step it uses.
+2. **The literature separates two kinds of uniqueness,** and our record should too:
+   - (a) "unique once we *require* the description to have pure entities", which the single-matrix theorems give;
+   - (b) "unique among *all* non-negative descriptions", which the coupled step gives.
+
+   Our fits impose no requirement, so only (b) bears on whether a fit can absorb a link.
+3. **All these results are for exact fits.** Saha et al. state that robustness to noise is left for further research. So claim (a) of my last Table 1, the *size* of the seesaw in an approximate fit, is not covered anywhere. It remains the main open mathematical question.
+4. **Citation reading:** I have not read Huang et al. (2014) itself, only its statement in the review, two of whose authors (Huang, Sidiropoulos) wrote the original. I read Laurberg et al. (2008) only through the review's summary.
+
+**On the effort level.** It was not needed for this reading. If we take on claim (a), deriving a bound on the size of the seesaw, I would suggest switching to a higher effort for that step, because it is new mathematics and errors there would be costly.
+
+## 2. Revisiting A3.3.3 in the light of point 1
+
+The literature changes one thing and confirms the rest:
+- **New: single-relation facets.** For pairs whose absorption runs through a single-relation facet, "the score does not discriminate between a link and no link" now holds **in principle**, not only empirically under some world type: link and mixing are the same fit, by Saha et al.'s identity, which is our E13. The article can state this as a theorem-backed limit, with no planted world needed.
+- **Confirmed: coupled matrices.** For pairs whose facets are pinned through matrices with diagonal cores, discrimination is possible in principle for exact fits (Huang et al. plus the two lines). Whether it happens in our noisy, approximate fits is exactly what the world-type wording handles. So the proposals of RL-552 stand ("reproducible without a link (under world type T)"; "discriminates / does not discriminate"), as does the open threshold.
+
+## Proposed concepts
+
+None new. "Separable" (pure entities in every community) and "sufficiently scattered" are used as defined in the literature and are not adopted as our terms. The two RL-552 proposals are still awaiting your decision.
+
+Recorded as RL-553 in RUN_LOG, GLOSSARY E15, the design doc and ROLLING_NOTES "Latest output (17)"; committed and pushed.
+
+Do you approve the two RL-552 concepts with the single-relation-facet addition above, and which threshold should "reach" use?

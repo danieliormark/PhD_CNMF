@@ -3880,3 +3880,7 @@ link claims; kinds of link claim and the 3-step rule proposed, not decided.]*
 literature: size of the absorption cost (approximate fits), near-pure entities, same-facet PSD condition, measure
 properties. Link-claim wording recast as discrimination between link and no link per world type (proposed, threshold
 undecided); "defeater" withdrawn.]*
+*[2026-12-10, **RL-553**: literature read at theorem level — no contradiction. Cite Saha et al. 2025 (single-matrix
+non-identifiability; uniqueness only among constrained alternatives) and Huang et al. 2014 via Fu et al. 2019 (pinning);
+collective corollary not found, short. Single-relation-facet pairs: non-discrimination in principle; open maths = size of
+the seesaw in approximate fits.]*

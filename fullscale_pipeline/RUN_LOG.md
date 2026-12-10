@@ -7692,3 +7692,20 @@ fit does not contain a link. Also the term defeated seems to be inaccurate."
   link (under world type T)" (threshold to decide, e.g. ≥ 5 % of no-link fits at or above the real median) and
   "discriminates / does not discriminate between a link and no link"; outcomes per T: reproducible without a link /
   evidence for a link (conditional on T) / not explained; absence only as a detection limit.
+
+### RL-553 — 2026-12-10 — Literature at theorem level: no contradiction; collective corollary not found in the literature (no fits)
+Owner: "1. please proceed with the literature. If you think you need me to switch from opus 5.5 high to higher effort let
+me know. 2. I suspect A3.3.3. can somewhat depend on whether your claims and chain of thoughts does not contradict the
+literature. so we can revisit it once point 1 above is settled."
+* Full texts read (arXiv HTML, scratch only): Fu, Huang, Sidiropoulos & Ma 2019 (Defs 1–3; Huang et al. 2014 theorem: both
+  factors sufficiently scattered ⇒ any optimal / feasible exact NMF = truth·ΠD); Saha, Barbarino & Gillis 2025 (arXiv
+  2505.12713: §4 order-2 nTD never identifiable, identity U1 G U2ᵀ = U1 I (U2 Gᵀ)ᵀ; Thm 4.1 unique among separable
+  alternatives; Thm 4.2 min-|det G| with column sums 1; §2 separability ⇒ SSC; exact only, noise future work); Mao, Sarkar &
+  Chakrabarti 2021 (arXiv 1709.00407, Thm 2.1, proof assumes alternative with pure nodes, rows summing to 1); arXiv
+  2607.27507 (2026, sparsity, single real-valued matrices). No coupled / collective tri-factorisation identifiability found.
+* Agreement: E13 = Saha §4; single-matrix uniqueness only for constrained alternatives (fits impose none → RL-503
+  consistent); E15 pinning = Huang et al. 2014; last step two lines; collective corollary apparently new, short.
+* Caveats: Huang et al. 2014 read via the review; Laurberg 2008 via summary; exact results only — size of the seesaw in
+  approximate fits uncovered (open). Higher effort suggested only if that bound is attempted.
+* A3.3.3 revisited: single-relation-facet pairs — non-discrimination holds in principle (theorem-backed); coupled pairs —
+  discrimination possible in principle for exact fits; RL-552 proposals stand (not decided; threshold open).
