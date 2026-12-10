@@ -793,3 +793,147 @@ Short answer: partly yes in both directions, but not a vicious circle once 2.1 i
   (which may have absorbed real links; RL-544) → belongs to 2.general2 / 2.3.
 Revised order proposed (not decided): 2.1 model level → theory → 2.general2 + yardstick → 2.3 + 2.6 → 2.1 empirical
 (multi-link planted worlds would need fits: owner's permission) → RL-544 stage-3 proposal.
+
+## Latest output (10) (2026-12-10, reply to "yes, go ahead with 2.1 at the model level"; RL-546)
+
+### Short answer
+
+1. **The model itself is not pairwise. Only our measures are.**
+   - All K communities live in one K-dimensional space.
+   - Each core matrix Z^(r) holds all K × K cells, and the fit estimates them together.
+   - The community pair reconstruction ratio β and the seesaw score look at one pair at a time.
+   - The model has no terms beyond pairs. Each reconstructed cell is a sum of pairwise terms:
+
+   $$\hat x_{ij} = \sum_{k,l} u_{ik}\, Z^{(r)}_{kl}\, v_{jl}.$$
+
+   So "k–m and l–m linked, k–l not" is three core-matrix cells and nothing more.
+2. **Looking at all pairs at once still matters, for two reasons** (constructed checks below):
+   - Whether links can be absorbed into mixed memberships depends on the **whole** core matrix, not on each pair separately (section 3).
+   - Our pairwise measures **leak**: a link k–m raises the seesaw score of pairs that share one community with it (section 4).
+3. **"k–m and l–m linked, k–l not" is a free statement in our model.** Nothing in $U Z^{(r)} V^\top$ ties $Z_{kl}$ to $Z_{km}$ and $Z_{lm}$. In factor analysis the corresponding statement is restricted.
+4. **Your factor-analysis intuition holds in form** for relational matrices that have the same facet at both ends (article×article). There are four differences (section 2).
+
+### 1. Two places where dimensions can fail to be orthogonal
+
+In your note, "orthogonal" means a diagonal core matrix. Our model has a second kind of non-orthogonality:
+- **In a core matrix:** an off-diagonal cell $Z^{(r)}_{kl} > 0$ is a community link.
+- **In a factor matrix:** two columns of a non-negative factor matrix are orthogonal exactly when no entity loads on both. So mixed memberships make columns non-orthogonal.
+
+Absorption moves non-orthogonality from the core matrix into the factor matrices. The RL-538 example showed this: the journal's loadings became v′ = Zv. The reconstruction fixes **how much** cross-dimension structure there is. It does not fix **where** it sits. That is the identification problem in one sentence.
+
+### 2. The factor-analysis analogy
+
+**Oblique factor analysis** models the covariance matrix of the observed variables as
+
+$$\Sigma = \Lambda\,\Phi\,\Lambda^\top + \Psi.$$
+
+- Λ holds the loadings (variables × factors).
+- Φ is the factors' correlation matrix.
+- Ψ is diagonal (unique variances).
+- Orthogonal factors means Φ = I.
+
+**Our same-facet case** is $\hat X = U Z U^\top$ (article×article), which has the same form: U corresponds to Λ, and Z to Φ.
+
+**The trade is the same as ours.** A standard result in factor analysis: if Φ = S Sᵀ, then $\Lambda\Phi\Lambda^\top = (\Lambda S)(\Lambda S)^\top$. So correlated factors can always be rewritten as uncorrelated factors whose loadings overlap more (cross-loadings). Whether to report the oblique or the orthogonal version is a rotation choice that the data cannot make. This is the same identification limit as for our single-relation facets.
+
+**Table 1.** Where the analogy holds and where it does not.
+
+| | Factor analysis | Our model |
+|---|---|---|
+| Form | $\Lambda\Phi\Lambda^\top$ | $U Z U^\top$ (same-facet matrices only) |
+| Allowed rewriting | any S with S Sᵀ = Φ | S must be non-negative. A link can be moved into the loadings, but mixed loadings cannot always be moved back into the core. Pure entities limit this, which is why GLOSSARY term 12 is built on them. |
+| Restriction on the off-diagonal | Φ is a correlation matrix, so it must be positive semidefinite | Z is only non-negative (consequence in section 3) |
+| Number of matrices | one covariance matrix | the same factor matrix enters several relational matrices. This is what makes the seesaw possible. |
+| Matrices joining two facets (article×journal) | — | $Z_{kl} \ne Z_{lk}$ in general, and rows and columns refer to different facets' communities. The analogy is weak here, and a link can always be absorbed: V′ = V Zᵀ ≥ 0. |
+
+**For the theory step:** "a community link = dimensions that are not orthogonal" is accurate at the model level. But the same non-orthogonality can always also be written as overlapping loadings, except where section 3 shows otherwise. I'll take this up in the theory step.
+
+### 3. What "k–m and l–m linked, k–l not" means, and when the data can show it
+
+**In the reconstruction of X_r:**
+- An entity loading only on k and an entity loading only on l get $\hat x = Z_{kl} = 0$.
+- Entities loading on m have reconstructed ties to both.
+- So within X_r, m is the only route between k and l.
+
+**The model does not imply a k–l link.** $Z_{kl}$ is a free parameter.
+
+In factor analysis it is not free. A correlation matrix requires
+
+$$\rho_{kl} \ge \rho_{km}\rho_{lm} - \sqrt{(1-\rho_{km}^2)(1-\rho_{lm}^2)}.$$
+
+With $\rho_{km} = \rho_{lm} = 0.8$, this gives $\rho_{kl} \ge 0.64 - 0.36 = 0.28$. Our model can represent this configuration with no k–l link; factor analysis cannot.
+
+**When the data can show it (same-facet matrices).** Absorption replaces U by a non-negative U′ and uses a diagonal core D. Then U′ D U′ᵀ is always positive semidefinite. So absorption is possible only if Z is positive semidefinite. With three communities and $Z_{kl} = 0$, the determinant of the core gives the condition
+
+$$\frac{Z_{km}^2}{Z_{kk}Z_{mm}} + \frac{Z_{lm}^2}{Z_{ll}Z_{mm}} \;\le\; 1.$$
+
+- Each fraction compares a link with the two within-community cells it joins. It does not change when columns are rescaled.
+- A single link can be absorbed whenever its fraction is ≤ 1.
+- So **two links that could each be absorbed alone cannot be absorbed together when the third link is absent.** Adding the k–l link makes absorption possible again.
+
+**Table 2.** Constructed check: one same-facet matrix $X = U Z U^\top$. Setup and columns:
+- Setup: three communities k, l, m; 20 pure entities each; diagonal masked as in production; noise-free.
+- *Condition*: left-hand side of the inequality above (unit within-community cells).
+- *Smallest eigenvalue of Z*: negative means not positive semidefinite.
+- *Residual*: the best fit with a diagonal core (links absorbed), as a share of the matrix's squared norm, best of 6 starts. The yardstick is 0, because the truth itself is reproduced exactly with links in the core.
+
+| Links planted | Condition | Smallest eigenvalue of Z | Residual with links absorbed |
+|---|---|---|---|
+| k–m 0.8 only | 0.64 (single link) | 0.20 | 9 × 10⁻¹⁴ |
+| k–m, l–m 0.3 | 0.18 | 0.58 | 5 × 10⁻²² |
+| k–m, l–m 0.6 | 0.72 | 0.15 | 1 × 10⁻¹¹ |
+| k–m, l–m 0.8 | **1.28** | **−0.13** | **0.0031** |
+| k–m, l–m, k–l 0.8 (closed triangle) | — | 0.20 | 3 × 10⁻⁹ |
+
+**What Table 2 shows:**
+- In same-facet matrices, an open configuration is identified only when it is strong. It is the **absence** of the k–l link that makes it visible.
+- Weak links can all be absorbed. Our planted ρ 0.3 worlds give a condition of 0.18.
+- Even when identified, the effect is small: 0.3 % of the squared norm, noise-free. Whether it shows in sparse data is a question for our data, not for the model.
+- Matrices joining two facets can always absorb links. There, the only route to a link is the seesaw, across several matrices.
+
+### 4. Leakage between community pairs
+
+**Setup.**
+- Two designs, both with noise-free constructed worlds and diagonal cores (links absorbed):
+  - **Same-facet design:** X1 joins facet A to itself and carries the links; X2 joins A to C.
+  - **Two-facet design:** X1 joins A to B and carries the links; X2 joins A to C; X3 joins B to D.
+- Truth: 20 pure entities per community, plus 5 entities with loadings 0.5 / 0.5 on each community pair.
+- β and the seesaw score are computed as in production: membership-weighted, columns matched to the truth, at least 10 attributed ties per pair.
+
+**Table 3.** Seesaw score $s = \min(1-\beta_{X1}, \beta_{X2}-1)$ per community pair.
+- Each cell gives {k, m} / {l, m} / {k, l}.
+- **Bold** = a pair without a link.
+- Yardstick: with no link all scores are ≤ 10⁻¹⁵.
+- Magnitudes are not comparable with real fits (size, density, no noise). The comparison that matters is the leaked score against the linked score.
+
+| Links planted (ρ) | Same-facet design | Two-facet design |
+|---|---|---|
+| none | 0 / 0 / 0 | 0 / 0 / 0 |
+| k–m (0.3) | 0.085 / **0.016** / **0.016** | 0.153 / **0.029** / **0.029** |
+| k–m (0.6) | 0.091 / **0.023** / **0.023** | 0.167 / **0.043** / **0.043** |
+| k–m, l–m (0.3) | 0.086 / 0.086 / **0.015** | 0.157 / 0.157 / **0.069** |
+| k–m, l–m (0.6) | 0.090 / 0.090 / **−0.012** | 0.172 / 0.172 / **0.082** |
+| k–m, l–m, k–l (0.3) | 0.089 / 0.089 / 0.089 | 0.160 / 0.160 / 0.160 |
+| k–m, l–m, k–l (0.6) | 0.101 / 0.101 / 0.101 | 0.184 / 0.184 / 0.184 * |
+
+\* The first fit of this case stopped at a poor local solution (loss 0.297, {k, l} score 0). Refitted with 3 × 8 starts: loss 0.150, all three pairs 0.184.
+
+**What Table 3 shows:**
+- **A link spreads to the pairs that share one of its communities.** A single link k–m gives {k, l} and {l, m} 19–26 % of the linked pair's score.
+- **The open configuration gives {k, l} part of the score:** 17 % in the same-facet design at ρ 0.3 (none at 0.6), and 44–48 % in the two-facet design. The closed configuration gives 100 %. In noise-free data, the linked pairs always score highest, and the open and closed configurations can be told apart by the {k, l} score.
+- **With pure entities only, nothing leaks.** In X2, {k, l} then has fewer than 10 attributed ties, so it gets no score. Leakage needs truly mixed entities, which our planted worlds and real fits have (19–52 % mixed).
+- **At production size the effect may be smaller.** In the existing link worlds the planted pairs are {0,1} and {2,3}, so every other pair shares one community with a link. There, the other pairs exceeded the no-link 95th percentile about as often as in no-link worlds (RL-527: 7 / 11 vs 6.0; 16 / 14 vs 16.0; 9 / 14 vs 8.9 / 9.7). Those worlds contain no open configuration, though.
+
+### 5. What this changes
+
+1. **A positive seesaw score for one pair can come from a link in a pair that shares one of its communities.** So a pair should be read together with the pairs that share a community with it. This applies to the {1, 2} result of the article×article approach. I'll check it in step 4 (2.3 and 2.6) on the saved scores, which needs no fits.
+2. **The yardstick needs more configurations.** Planted worlds should contain single links, open configurations (two links sharing a community) and closed ones, all with mixed entities. That belongs to step 3. Making these worlds would need new fits.
+3. **2.6 is unaffected.** The family-wise test asks whether there is any link at all; leakage changes only which pair a link is attributed to.
+4. **The theory step will start from section 1:** a link and a mixed membership are two ways of writing the same non-orthogonality, separable only under the conditions in sections 3 and 4.
+
+Code and results: `fit/model_level_joint_links.py`, `fit/results/model_level/` (RL-546).
+
+## Proposed concepts
+
+1. **Relative link strength** $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$. It compares a core-matrix cell with the two within-community cells it joins, and does not change when columns are rescaled. It would let us state the absorbability condition as "squared relative link strengths of k–m and l–m sum to at most 1".
+2. **Rule for interpreting seesaw scores (a new measurement rule, so it needs your approval):** compare each pair's score with the scores of the pairs that share one of its communities, and attribute a link to a pair only if it clearly exceeds them. I'd calibrate the margin in the planted worlds of point 2 above before proposing a value.

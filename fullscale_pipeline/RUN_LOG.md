@@ -7537,3 +7537,23 @@ on the measures and their yardstick (2.general2, 2.3, 2.6), and can those depend
 part (needs validated measures); the measures depend on the model-level part (whether absorbed links k–m and l–m leak
 weight into the comparisons for {k, l}; which link configurations the planted worlds must contain); the circle is broken
 by planted worlds with known truth, except where worlds take their truth from real fits. Proposed new order (not decided).
+
+### RL-546 — 2026-12-10 — Model level of point 2.1: joint core, absorbability of link configurations, leakage between community pairs (constructed worlds, no real data)
+Owner: "yes, go ahead with 2.1 at the model level" (order approved: 2.1 model level → theory → 2.general2 + yardstick →
+2.3 + 2.6 → 2.1 in our data → RL-544 proposal). `fit/model_level_joint_links.py` (≈6 min, incline, noise-free constructed
+worlds, K 3, communities k, l, m, 20 pure entities per community per facet, optionally 5 entities 0.5/0.5 per community
+pair; Adam with clamping, diagonal cores, 6 starts; columns matched to the truth by Hungarian assignment; β and seesaw as in
+`community_link_readings.py`, attributed tie count ≥ 10, diagonal of same-facet matrices masked) →
+`fit/results/model_level/joint_links_{pure,mixed}.json`. (1) Same-facet matrix X = U Z U^T, diagonal-core fit residual
+(share of squared norm): one link k–m 0.8 (condition 0.64) 9e-14; k–m + l–m 0.3 (0.18) 5e-22; 0.6 (0.72) 1e-11; 0.8 (1.28;
+smallest eigenvalue of Z −0.131) **0.0031**; closed triangle 0.8 (eigenvalue 0.2) 3e-9. Condition with Z_kl = 0:
+Z_km²/(Z_kk Z_mm) + Z_lm²/(Z_ll Z_mm) ≤ 1 (determinant of the 3 × 3 core). (2) Seesaw (X1 under, X2 over) with mixed
+entities, scores {k,m} / {l,m} / {k,l}: same-facet design (X1 = A×A with links, X2 = A×C): none 0 / 0 / 0; k–m 0.3 0.085 /
+0.016 / 0.016, 0.6 0.091 / 0.023 / 0.023; k–m + l–m 0.3 0.086 / 0.086 / 0.015, 0.6 0.090 / 0.090 / −0.012; closed 0.3 0.089
+all, 0.6 0.101 all. Two-facet design (X1 = A×B with links, X2 = A×C, X3 = B×D): k–m 0.3 0.153 / 0.029 / 0.029, 0.6 0.167 /
+0.043 / 0.043; k–m + l–m 0.3 0.157 / 0.157 / 0.069, 0.6 0.172 / 0.172 / 0.082; closed 0.3 0.160 all, 0.6 0.184 all (first
+fit a poor local solution, loss 0.297 → 0.150 with 3 × 8 starts). Pure entities only: {k,l} has < 10 attributed ties in
+X2 → no score (no visible leakage). No-link scores ≤ 1e-15. Magnitudes not comparable to real fits (size, density,
+noise-free); ratios: leaked / linked 0.19–0.26 (single link), 0.17 / ≤ 0 (open, same-facet), 0.44–0.48 (open, two-facet).
+Reply: ROLLING_NOTES "Latest output (10)". Proposed (not decided): name "relative link strength" Z_kl/√(Z_kk Z_ll); compare
+each pair's seesaw score with the pairs sharing one of its communities; planted worlds with open and closed configurations.

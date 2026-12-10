@@ -3842,3 +3842,15 @@ excess over a blocks null (null "individual − blocks" < 0); real excess > 0 fo
 approaches (RL-543's "inconclusive" / "α-dependent" corrected); leakage small; both measures fall with link strength and
 stay > 0 while mixed entities exist; bridges not detected. Real journals and article×affiliation organisations sit near the
 ρ 0.3 worlds — consistent with, not evidence for, a link. Proposed (not decided): stage-3 reporting as above; λ_max dropped.]*
+*[2026-12-10, **RL-546 model level of the owner's point 2.1** (pairs of communities vs all at once; "k–m and l–m linked,
+k–l not"). Model facts: the core matrix is estimated jointly and has no higher-order terms; only the measures are pairwise.
+In a same-facet relational matrix (article×article, U Z U^T) absorbing links into mixed memberships needs Z positive
+semidefinite; with Z_kl = 0 that is Z_km²/(Z_kk Z_mm) + Z_lm²/(Z_ll Z_mm) ≤ 1, so an open configuration is identified when
+strong (constructed check: absorbed exactly up to 0.72, residual 0.3 % of the squared norm at 1.28; closed triangle at 0.8
+absorbed). Two-facet matrices: always absorbable. Factor-analysis analogy (ΛΦΛ^T) holds in form for same-facet matrices;
+differences: non-negativity, Φ semidefinite vs Z unconstrained, several matrices share U, two-facet matrices. Leakage
+(constructed, noise-free, mixed entities present): a link k–m raises seesaw scores of pairs sharing one community with it
+by 19–26 % of the linked pair's score; open configuration gives {k,l} 17 % (same-facet design, ρ 0.3; ≤ 0 at 0.6) or
+44–48 % (two-facet design); no leakage with pure entities only. Consequences: planted worlds need open and closed
+configurations with mixed entities; a pair's score is to be compared with the pairs sharing a community (proposed, not
+decided). `fit/model_level_joint_links.py`, `fit/results/model_level/`.]*
