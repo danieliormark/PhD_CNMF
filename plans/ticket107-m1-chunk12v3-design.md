@@ -3827,3 +3827,13 @@ more mixed than in the real fits the worlds were generated from (main share < 0.
 two), and 25–35 % change main dimension; articles do not. Consistent with independent redrawing of authors' ties losing
 the real clustering (not proven). These worlds are not an adequate reference for author×article seesaw cells; the RL-536
 cells are not read as evidence about our data. No decision.]*
+*[2026-12-09/10, **RL-538–543 (owner's section-by-section review of the RL-538 research-level summary).** Decided (owner's
+words): "under-/over-reconstructed" (RL-539); β_r{k, l} = "community pair reconstruction ratio" (RL-540); GLOSSARY term 6
+= "membership-weighted sum for community pair (k, l)" and values belong to relational matrices X_r / X̂_r, not to
+relations (RL-541/542; older records rewritten). Approved and run (RL-543): soft measurements for single-relation facets —
+(A) soft spread ratio of entities' partner profiles, (B) held-out comparison of "K blocks" (pure entities + community
+links) vs "individual distributions" (mixed entities), partners' profiles fixed. Real fits: journals (both approaches)
+and organisations with ≥ 10 tie cells (author-facet approach) are better described individually (B +0.05–0.06 nats per
+hidden tie cell for journals, 55–65 % of the block gain; A 1.7–2.4); small organisations undecided; uncalibrated (no
+planted check; leakage caveat). Proposed, not decided: replace λ_max by B with A beside it (RL-542); calibration on saved
+planted worlds offered.]*
