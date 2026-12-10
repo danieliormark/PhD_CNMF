@@ -3872,3 +3872,7 @@ Proposals 1–3 (observable checks, no-link range, conditional reporting rule) n
 corollary not independently checked (gap U_A′ = U_A S filled by a rank argument); Lean offered. Research-level role of
 planted worlds proposed: failure demonstrations and effect directions (no realism needed) vs power / null /
 interpretation (realism needed); resampling yardstick and world-family reporting proposed, not decided.]*
+*[2026-12-10, **RL-551**: E15 core step Lean-checked (anchors stay pure; fit/lean/AnchorsStayPure.lean); known in stronger
+form as NMF uniqueness with separable / sufficiently scattered factors (cite in the method note). Real-data yardstick =
+existing 50 stage-2 fits per approach (+100 stage-4 seeds); no resampling (owner). No-link worlds re-roled as defeaters of
+link claims; kinds of link claim and the 3-step rule proposed, not decided.]*

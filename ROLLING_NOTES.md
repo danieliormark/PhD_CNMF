@@ -1375,3 +1375,123 @@ Recorded as RL-550 in RUN_LOG, SESSION_PROTOCOL §L, GLOSSARY, the design doc an
 Is this research-level framing of planted worlds (uses 2–3 kept, uses 4–6 conditional, proposals 1–2) the direction you want, before I design anything in detail?
 
 Should I try to formalise the E15 corollary in the Lean pilot? First I would check whether Mathlib already has the lemma; it may take a few hours of work and compile time on the login node.
+
+## Latest output (15) (2026-12-10, reply to A3.2 Lean, literature, A3.3.1–A3.3.3; RL-551)
+
+## A3.2: The Lean proof
+
+**Mathlib does not contain the lemma.** Its "monomial" results are about polynomials.
+
+**Proven in Lean** (file `fullscale_pipeline/m1/fit/lean/AnchorsStayPure.lean`). The proof uses no `sorry` and only Lean's three standard axioms. It compiles in about 12 s once Mathlib's files are cached.
+
+**Table 1.** Theorems proven.
+
+| Theorem | Statement |
+|---|---|
+| `row_at_most_one` | If $SM = 1$ for square non-negative real matrices S and M, each row of S has at most one non-zero cell |
+| `rows_distinct_columns` | Two different rows of such an S cannot have their single non-zero cell in the same column |
+| `anchors_stay_pure` | The main step, stated below |
+
+**The main step.** Take a relational matrix $X_{r_2} = U_A\,\mathrm{diag}(d)\,U_C^\top$ with every $d_k > 0$, where every community has a pure entity in facet A and in facet C. Then *any* exact non-negative alternative $U_A' Z' U_C'^\top$ of the same reconstruction keeps each pure A-entity pure: its new row has at most one non-zero cell.
+
+**This form needs no rank argument,** so the gap I reported last time no longer arises.
+- The proof reads the equation only at the cells joining pure A-entities to pure C-entities. There it becomes $SM = \mathrm{diag}(e)$, where S holds the new rows of the pure A-entities.
+- The lemma then applies.
+- It also makes no assumption about the alternative: purity is forced, not imposed.
+
+**Not formalised: the last, combinatorial step.**
+- Pure A-entities and pure B-entities each stay on a single column, and different communities stay on different columns, by `rows_distinct_columns`.
+- So a cell of $X_{r_1}$ between a pure-k A-entity and a pure-m B-entity would be zero under any diagonal core. With a link it is positive, which is a contradiction.
+- I can formalise this too, at an estimated 30–60 minutes.
+
+## A3.2: The literature
+
+Yes: the mathematical core is known, and in a stronger form. I checked these sources at the level of abstracts and secondary summaries, not full theorem statements.
+
+**Table 2.** Literature results related to the claim.
+
+| Result | Source | What it says | Relation to our claim |
+|---|---|---|---|
+| Monomial-inverse lemma | Berman & Plemmons (1994); Plemmons & Cline (1972) | a non-negative matrix with a non-negative inverse only relabels and rescales | our lemma; published |
+| NMF uniqueness when both factors are "separable" or "sufficiently scattered" | Donoho & Stodden (2003, NIPS); Laurberg et al. (2008, *Comput. Intell. Neurosci.*); Huang, Sidiropoulos & Swami (2014, *IEEE TSP*); review: Fu, Huang, Sidiropoulos & Ma (2019, *IEEE SPM*) | $X = WH$ is unique up to relabelling and rescaling if both factors satisfy the condition. Separable means the factor contains a scaled identity among its rows, i.e. pure entities. Sufficiently scattered is weaker | $X_{r_2} = U_A(DU_C^\top)$ is an NMF, and pure entities in every community of A and C make both factors separable. So **the whole** $U_A$ is pinned up to relabelling, not only its pure rows. `anchors_stay_pure` is a weaker special case |
+| Identifiability of tri-factorisation | Saha, Barbarino & Gillis (2025, arXiv preprint; I found no peer-reviewed version) | $U_1 G U_2^\top$ with a non-identity core is never identifiable without conditions; with separability or sufficient scattering it can be | confirms E13 (in a single matrix, a link and mixing are interchangeable). Identifiability returns only if purity is *imposed on the estimate*, which our fits do not do |
+| Mixed-membership blockmodel | Mao, Sarkar & Chakrabarti (2021, *JASA*) | with at least one pure node per community, $\Theta B \Theta^\top$ is identifiable | the same-facet analogue. It holds within descriptions *with* pure nodes; the absorbed description, with all entities mixed, lies outside that class |
+
+**What is left as ours.**
+- The application, as a short corollary: in a *collective* tri-factorisation with one core matrix per relational matrix, a relational matrix with a diagonal core pins the loadings of its two facets. So a link in another relational matrix that shares those facets cannot be absorbed exactly.
+- I found no source that states this for collective tri-factorisation. My search was limited, so I would not claim it as new.
+
+**Consequences.**
+1. In the method note we can **cite the NMF uniqueness theorem** for the main step, and keep our proof and the Lean file as a check.
+2. The **sufficiently scattered** condition is weaker than "a pure entity in every community". It may describe our fits better than near-pure counts (A3.3). I'd read up on how to check it before proposing anything.
+3. These are **exact** results. Laurberg et al. (2008) also address noise, which I have not yet read.
+4. The theorem needs the *other* matrix to have a **diagonal core in the truth**. For real data that is an assumption, not something we know.
+
+## A3.3.1: Refits on real data are not needed
+
+You are right, and my proposal was redundant. We already have the fits:
+- **Stage 2, K 4:** 10 hold-out groups × 5 seeds = 50 fits per approach. The seesaw scores are already computed for all of them. For example, RL-536 reports one seesaw comparison as "positive in 72 % of fits".
+- **Stage 4:** 100 seeds per approach, as decided.
+
+What these fits measure:
+- **Seeds** measure how much β and the seesaw vary with the starting point of the fit.
+- **Hold-out groups** add a mild change to the data itself: a different set of cells is hidden in each group.
+
+The spread across these fits is the noise yardstick. I withdraw "refits".
+
+## A3.3.2: No resampling
+
+Agreed; I withdraw it. Drawing articles with replacement duplicates articles together with all their ties. That changes entity degrees and the overlap of ties across matrices, which are exactly the things β depends on.
+
+**What follows.** We have no yardstick for variation that comes from sampling the data, only for variation over seeds and hidden cells. There are two ways to state this in the article:
+- **(a)** as a limitation; or
+- **(b)** by treating the Psychology data set as the whole population studied, not as a sample. Then the remaining uncertainty is the model's and the optimiser's, and seeds plus hold-out groups measure exactly that.
+
+This is your choice.
+
+## A3.3.3: What "link claims" means
+
+**First, a correction of my last reply.** I said the no-link worlds should no longer serve as the null for real scores. That still stands. But they keep a role that does not need realism, which I can now state precisely.
+
+**A no-link world can act as a *defeater*.** Suppose there is a world that our data cannot rule out, that has no link, and whose fits reproduce the real score. Then the real score does not require a link. This is the same logic as showing that the method can fail (use 2 in my last reply), and it needs only that the world is *possible*.
+- A defeater can only **block** a claim. No number of worlds can **confirm** one.
+- So "established" can only mean "not explained without a link by any world type we tried".
+
+**Table 3.** Kinds of link claim the article could make.
+- *Example*: how the claim would read in the article.
+- *Defeated by*: the kind of world whose fits, if they reproduce the real observation, block the claim.
+- *Can it be made?*: given what the model-level proof and the planted worlds already show.
+
+| Kind of claim | Example | Defeated by | Can it be made? |
+|---|---|---|---|
+| 1. A link exists behind one seesaw comparison | "a community link between 1 and 2 underlies (article×article → article×affiliation, {1, 2})" | any no-link world of a type not ruled out | yes, through the three steps below |
+| 2. There are no links | "the communities of our data are not linked" | — | **never.** Links can be absorbed (RL-503, E15), so a diagonal fitted core is no evidence. The most we can say is a detection limit: "a link of strength ≥ ρ* in matrix X would show as a seesaw in every world type tried" |
+| 3. A pattern of links | "links join social with semantic matrices"; "an open triad 1–3, 2–3" | worlds with fewer links: e.g. one link whose spillover reproduces the scores of the other pairs | only if each link in it passes claim 1, and worlds with a single link cannot reproduce the rest |
+| 4. How strong a link is | "relative link strength 0.3" | — | not from our fits. The real cores are diagonal, so there is no core cell to read. Inferring a size from the seesaw would need realistic worlds |
+| 5. A score is spillover, not a link of its own | "{2, 3} is positive only because of the link in {1, 3}" | — | not as a positive claim. It can appear only as a defeater of claim 1 for {2, 3} |
+
+**The three steps for a claim of kind 1, for one seesaw comparison:**
+1. **Stable.** The real score is positive across the 50 fits, with its median above the seed and hold-out spread. The effect size and the yardstick are both reported.
+2. **Not defeated.** In every world type that passes the observable checks (RL-549, proposal 1), the fits of the no-link worlds stay below the real score. Spillover worlds count too: worlds whose link sits in a pair sharing a community with this one.
+3. **Reproducible with a link.** At least one link-world type gives scores of the real size. If none does, the score is reported as "unexplained", neither link nor no-link.
+
+**Wording in the article:**
+- If all three steps pass: "the seesaw (…) is not explained without a community link by any world type we tried".
+- If step 1 or step 2 fails: "link evidence not established".
+- The family of world types and the observable checks are reported alongside, so readers can judge the "possible" part themselves.
+
+**Where {1, 2} stands.** The real score of article×article → article×affiliation {1, 2} lies above all 50 no-link worlds of the fitted-truth type (RL-513), but only just: the real median is 0.071 against a world maximum of 0.065 and a world median of −0.021. It is also high in all 10 hold-out groups (group medians 0.042–0.105). Counted over all 84 seesaw comparisons, the result is not significant (p 0.16 raw, 0.77 scaled; RL-527). Still open:
+- step 1 with the yardstick stated;
+- the synthetic-truth type and spillover worlds (step 2);
+- the observable checks that decide which world types count;
+- the question of 84 seesaw comparisons (your point 2.6), still pending.
+
+So today {1, 2} is a candidate, not an established claim.
+
+## Proposed concepts
+
+None. "Separable" and "sufficiently scattered" are literature terms, used with the meanings in Table 2 and not adopted as ours.
+
+Recorded as RL-551 in RUN_LOG, GLOSSARY E15, the design doc and ROLLING_NOTES "Latest output (15)"; the Lean file is in the repository. Committed and pushed.
+
+Should I formalise the last combinatorial step in Lean (estimated 30–60 minutes)?

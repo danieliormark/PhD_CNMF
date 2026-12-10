@@ -7652,3 +7652,26 @@ on assumptions that our planted workds are sufficiently good, which we apparentl
   Proposed (NOT decided): (1) noise yardstick from real-data refits (starts + article resampling, needs fits); (2) claims
   about our data only if they hold across the family of world types not ruled out; article framing: β / seesaw as
   descriptions, planted worlds for failure demonstration and direction, no-link worlds no longer the null.
+
+### RL-551 — 2026-12-10 — Lean proof of the E15 core step; literature (NMF uniqueness); refits and resampling withdrawn; kinds of link claim (no fits)
+Owner: "A3.2 check Mathlib first and try the Lean proof … A3.3.1 Why do we need refits on real data, given we have multiple
+seeds and may have even more for stage 3? A3.3.2 I also advise against sampling because in relational data it will greatly
+distort what we have. A3.3.3 Please elaborate on this line: Link claims are made only if they hold across the family of
+worlds … what kind of link claims do you bear in mind?"; then "please check the literature. Maybe someone already made such
+claims/prooven them".
+* Mathlib: no monomial-inverse lemma. Proven (fit/lean/AnchorsStayPure.lean; Lean v4.37.0-rc2, Mathlib per lean_pilot;
+  minimal imports, LEAN_PATH direct — `import Mathlib` via lake timed out at 25 min on NFS): row_at_most_one,
+  rows_distinct_columns, anchors_stay_pure (rank-free: equation read at pure-entity cells, S M = diag(e)). #print axioms:
+  propext, Classical.choice, Quot.sound only; no sorry. Final combinatorial step not formalised (offered).
+* Literature (abstract/secondary level): monomial lemma Berman & Plemmons 1994 / Plemmons & Cline 1972; NMF uniqueness with
+  both factors separable / sufficiently scattered — Donoho & Stodden 2003, Laurberg et al. 2008, Huang, Sidiropoulos & Swami
+  2014, Fu, Huang, Sidiropoulos & Ma 2019 (review) — pins the whole U_A (stronger than our anchors result); tri-factorisation
+  identifiability Saha, Barbarino & Gillis 2025 (arXiv); MMSB pure nodes Mao, Sarkar & Chakrabarti 2021 (JASA 116).
+  Ours: only the collective-NMTF application; not claimed as new.
+* Refits withdrawn: stage-2 K-4 already 10 hold-out groups × 5 seeds = 50 fits per approach with seesaw scores; stage 4 100
+  seeds. Resampling withdrawn on the owner's advice. Framing (a) limitation vs (b) data set as population: owner's choice.
+* Link claims: no-link worlds as defeaters (need possibility, not realism); kinds: existence per comparison (3 steps:
+  stable over the 50 fits; not defeated by any world type passing observable checks, incl. spillover worlds; reproducible
+  with a link, else "unexplained"); absence never (detection limit only); pattern; strength (not from diagonal cores);
+  spillover only as defeater. {1,2}: real median 0.071 vs fitted-truth no-link max 0.065 (RL-513), family-wise p 0.16 /
+  0.77 (RL-527) — candidate. Proposals, not decided.
