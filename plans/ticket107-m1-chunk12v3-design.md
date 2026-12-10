@@ -3859,3 +3859,7 @@ configuration (explicit S), Gram-matrix argument and factor-analysis bound confi
 required; links always movable into loadings only in two-facet matrices; exploratory vs confirmatory factor analysis;
 closed-triangle absorbability shown only at 0.8; relative link strength scale-free only in same-facet matrices (two-facet:
 geometric mean √(Z_kl Z_lk/(Z_kk Z_ll))). "Leak", "open/closed configuration" withdrawn pending owner approval.]*
+*[2026-12-10, **RL-548**: owner approved relative link strength (GLOSSARY 22) and named open / closed community triads
+(GLOSSARY 23). Attribution spillover / spillover ratio not approved, to be elaborated. RL-547's worked example corrected
+with fitted values (an X1 cell's under-reconstruction goes 44 % to the linked pair {k,m}, 43 % to {l,m}, 4 % to {k,l}).
+Owner's concern recorded: attributing a score to a link needs calibration whose external validity is limited.]*

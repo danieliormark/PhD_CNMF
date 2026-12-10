@@ -7577,3 +7577,23 @@ there the geometric mean √(Z_kl Z_lk / (Z_kk Z_ll)) is invariant (SymPy ✓). 
 proven: masked diagonal (numerical support only, RL-546 Table 2); closed triangle in general. Lean / triangulation not
 proposed (standard linear algebra). "Leak/leakage", "open/closed configuration" were used without definition →
 withdrawn pending approval; proposed definitions in ROLLING_NOTES "Latest output (11)".
+
+### RL-548 — 2026-12-10 — Relative link strength approved; "open / closed community triad" (owner's wording); the spillover cell made concrete; ex-ante knowledge and external validity (no fits)
+Owner: "1. in explaining the leakage, which cell in which matrix did you mean … 2. … [w_ij{k,l}] is useful only if we know
+ex-ante whether there is a link between 2 communities. However, we do not have a guarantee that fits will have such data
+while planted worlds results … have limited external validity. Proposed concepts … 1. relative link strength: approve.
+2. I would use network science language and use open/closed community triads. It does not imply that what applies for
+triads applies for communities. Just is shorter to say than configuration. 3. the (miss)atribution spillover should be
+elaborated more … The spillover ratio also requires elaboration." → **Decided:** GLOSSARY 22 relative link strength
+(same-facet and two-facet forms of RL-547), GLOSSARY 23 open / closed community triad. Attribution spillover and spillover
+ratio NOT approved; elaboration deferred until points 1–2 agreed (owner: "You can address them in separate reply after
+we are on the same page about points 1 and 2"). Point 1, constructed two-facet design (RL-546), k–m link ρ 0.3, mixed
+truth, diagonal cores (loss 0.0179): fitted profiles — pure-k and pure-m entities of A and B get 0.089 of the other
+community; cell of X1 between an A entity truly 0.5 k / 0.5 l (fitted 0.478 / 0.475 / 0.047) and a B entity truly pure m
+(fitted 0.089 / 0 / 0.911): observed 0.0036 (0 without the link), reconstructed 0.0024 (0.66); X3 cell of that B entity
+with a pure-k D entity: observed 0, reconstructed 0.0025. Weights of the X1 cell: {k,m} 0.440, {l,m} 0.433, {k,l} 0.042,
+{k,k} 0.043, {m,m} 0.043. **Correction of RL-547's worked example:** 0.23 / 0.115 came from the exact one-matrix
+absorption formula, not from the fit (fit: 0.089 / 0.042), and this cell's main spillover goes to {l,m}. Point 2: β,
+seesaw and weights need no knowledge of links; interpreting a score as a link in a pair, and calling a score spillover,
+do — via planted worlds (limited external validity, cf. RL-537) or model-level results; a truth-free description of how
+pairs share cells' attribution on real fits offered as a possible new measure (not proposed formally yet).

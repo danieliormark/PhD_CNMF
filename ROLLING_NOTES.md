@@ -1042,3 +1042,81 @@ Corrections are recorded at RL-546, the checks as RL-547 (`fit/model_level_check
 3. **Attribution spillover.** A departure of β from 1, and so a seesaw score, in a community pair without a link, caused by a link in another pair through the membership-weighted attribution of term 6. It can be identified only where the truth is known (planted worlds).
    - **Spillover ratio (a new measure):** the seesaw score of an unlinked pair divided by the score of the linked pair that shares a community with it, in planted worlds.
    - The rule I proposed last time (compare each pair with the pairs sharing a community) would be calibrated on this ratio. It waits on this concept.
+
+## Latest output (12) (2026-12-10, reply to the owner's points 1–2 on spillover and the proposed concepts; RL-548)
+
+## 1. Which cell, in which matrix
+
+**Setting.** I use the two-facet design of RL-546 (Table 3) with a single k–m link, ρ 0.3:
+- X1 joins facet A to facet B and carries the link.
+- X2 joins A to C; X3 joins B to D.
+- Truth: pure entities, plus truly mixed ones.
+- The fit uses diagonal cores, so the link is absorbed.
+
+I took the numbers below from that fit, not from a formula.
+
+**The cell** is cell (i, j) of **X1**:
+- i is an entity of facet A that is truly mixed: 0.5 on k, 0.5 on l.
+- j is an entity of facet B that is truly pure on m.
+
+**Table 1.** The cell and its partner cell in X3.
+- *Observed / reconstructed*: values in the normalised relational matrices.
+- *Without the link*: the same cell in the world without a link.
+
+| Cell | Observed | Without the link | Reconstructed | Reconstructed ÷ observed |
+|---|---|---|---|---|
+| X1 (i, j): A truly 0.5 k / 0.5 l, B truly pure m | 0.0036 | 0 | 0.0024 | 0.66 (under-reconstructed) |
+| X3 (j, h): the same B entity j, with a D entity h truly pure on k | 0 | 0 | 0.0025 | over-reconstructed |
+
+**Why X1 (i, j) is under-reconstructed.**
+- The whole observed value comes from the link: i's k half is tied to m through $Z_{km}$.
+- The fit absorbs the link only partly. Pure-m entities of A and B got a k share of 0.089, and pure-k entities got an m share of 0.089.
+- These loadings also enter X2 and X3, where they create values the data do not have (second row of Table 1).
+- So the fit compromises: X1 is under-reconstructed and X3 over-reconstructed. That is the seesaw.
+
+**How β attributes this cell.**
+- Fitted profiles (k, l, m): i = (0.478, 0.475, 0.047); j = (0.089, 0, 0.911).
+- Weights of the cell:
+  - {k, m}: 0.440
+  - {l, m}: 0.433
+  - {k, l}: 0.042
+  - within k: 0.043
+  - within m: 0.043
+
+  Together they sum to 1.
+- So 44 % of the under-reconstruction goes to the linked pair {k, m}, and **43 % to {l, m}, which has no link.** The reason: i is truly mixed on k and l, and the attribution cannot tell which part of i's profile produced the value.
+
+**Correction of my last reply.** Its worked example (j's k share 0.23, weight on {k, l} 0.115) used the exact formula for absorption within one matrix, not the fit's compromise. The fit gives 0.089 and 0.042. And in this cell, most of the misattributed share goes to {l, m}, not {k, l}.
+
+## 2. Does this need knowing in advance whether a link exists?
+
+I agree with the core of your concern. It helps to separate what we compute from what we conclude.
+
+**Table 2.** Steps from a fit to a conclusion.
+- *Needs to know whether a link exists?*: whether the step can be done on real fits without such knowledge.
+
+| Step | Needs to know whether a link exists? | Based on |
+|---|---|---|
+| Compute weights w, β, seesaw scores | no | fitted profiles, observed and reconstructed values |
+| Describe the fit: "the reconstruction under-represents cells whose ends' profiles combine k and l" | no | the same |
+| Interpret: "there is a community link between k and l" | **yes**: how the measure behaves with and without links | planted worlds, or model-level results |
+| Interpret: "this pair's score comes from a link in another pair" | **yes**: the truth | planted worlds only |
+
+So your concern applies to the two interpretation steps, and it is serious. Our own record shows planted worlds failing as a yardstick: in the author-facet approach, authors with few ties came out far more mixed in the worlds than in the real fits (RL-537).
+
+**Three ways to depend less on planted worlds:**
+1. **Model-level results.** These hold for any data, given the model's form. Example: the spillover in Table 1 needs an entity whose fitted profile combines two communities. Such results say what *can* happen, not what *did* happen in our data.
+2. **A description of the attribution on real fits that needs no truth.** From the weights alone, we can measure how much of a pair's attributed values comes from cells that also carry weight on pairs sharing one of its communities. In the cell above the split is 0.44 / 0.43 / 0.04. This limits how far two pairs' scores can be confused, whatever the truth is. It would be a new measure, so I'll define it properly together with the spillover concept, for your approval.
+3. **Planted worlds checked against features of the real data** (step 3 of our order). This narrows the external-validity gap but does not close it. Results that rest on such worlds should be stated conditionally: "if our data were generated as in these worlds, then …".
+
+**For the {1, 2} result:**
+- It stays exploratory.
+- Spillover adds a second limit. Even a clearly positive score would locate a link only up to the pairs that share a community with {1, 2}, unless point 2 above shows that their attributions hardly overlap.
+
+## Proposed concepts
+
+1. **Relative link strength:** approved. It is now GLOSSARY term 22, in the two forms of RL-547 (same-facet and two-facet).
+2. **Open / closed community triad:** your wording. It is now GLOSSARY term 23, with your note that it is borrowed for brevity and implies nothing from triads of entities.
+3. **Attribution spillover and the spillover ratio:** not approved. I'll elaborate them in a separate reply, as you suggested, together with the truth-free description in point 2. The reply will cover what each one would show at the research level, and whether at the theory level.
+
+Recorded as RL-548, in a design-doc note and in ROLLING_NOTES "Latest output (12)"; committed and pushed.

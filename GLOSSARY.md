@@ -503,6 +503,22 @@ k" below means entities in proportion to their loadings on dimension k.*
    tie-weight formula) and post-fit measurements. Older records use "reading" for any of the three; file and job names
    (`readings.json`, re-readings job) keep the old word.
 
+22. **Relative link strength** *(owner 2026-12-10, RL-548: "relative link strength: approve"; proposed RL-546, scale
+   check RL-547)* — a core-matrix cell compared with the two within-community cells it joins. Same-facet relational
+   matrices (same factor matrix at both ends, e.g. article×article): $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ on the symmetric part
+   (Z + Zᵀ)/2. Relational matrices joining two facets: $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$ (geometric mean over both
+   directions). Both forms are unchanged when columns are rescaled; the single-direction form is not for two-facet
+   matrices (SymPy, RL-547). Defined only for cores that contain community links (planted truth, or a hypothetical core
+   with links put back); real fits have diagonal cores, where it is 0. Use: state when a link can be absorbed in a
+   same-facet matrix (open community triad, term 23: squared relative link strengths of k–m and l–m sum to at most 1),
+   and describe planted link strengths without scale.
+23. **Open / closed community triad** *(owner 2026-12-10, RL-548: "I would use network science language and use
+   open/closed community triads. It does not imply that what applies for triads applies for communities. Just is shorter
+   to say than configuration"; replaces "open / closed configuration" of RL-546)* — three communities k, l, m of one core
+   matrix. **Open community triad:** two community links share one community (k–m and l–m) and the third pair (k–l) has
+   none. **Closed community triad:** all three pairs are linked. The name is borrowed from network science for brevity
+   only; results about triads of entities are not implied for communities.
+
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 
 Fuller answers to questions that come up repeatedly. Before explaining one of these again, the assistant points to the
