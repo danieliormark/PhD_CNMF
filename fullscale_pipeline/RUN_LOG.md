@@ -7675,3 +7675,20 @@ claims/prooven them".
   with a link, else "unexplained"); absence never (detection limit only); pattern; strength (not from diagonal cores);
   spillover only as defeater. {1,2}: real median 0.071 vs fitted-truth no-link max 0.065 (RL-513), family-wise p 0.16 /
   0.77 (RL-527) — candidate. Proposals, not decided.
+
+### RL-552 — 2026-12-10 — No further Lean for the final step; claims not covered by the literature; "defeater" wording withdrawn, discrimination wording proposed (no fits)
+Owner: "1. do we need to formalize the remaining steps in lean, given the literature apparently already has it proven? Or
+there remains some claims which should be proven as they are not covered by the ltierature? A3.3.3. The way you formulated
+defeaters contains 'then the real score does not require a link' However, it does not state that it means that the real
+fit does not contain a link. Also the term defeated seems to be inaccurate."
+* Final step = two lines given pinned loadings: Z1′ = Λ_A⁻¹ Π_Aᵀ Z1 Π_B Λ_B⁻¹ (full column rank), a row of Z1 with Z_kk, Z_km > 0
+  keeps two non-zero cells → no diagonal Z1′. No further Lean recommended; better: read the exact NMF-uniqueness theorem
+  (Fu et al. 2019 review); our Lean anchors theorem already makes the chain independent of that reading.
+* Not covered by the literature: (a) size of the absorption cost in approximate fits (what the seesaw measures);
+  (b) near-pure entities (sufficiently scattered condition to be read); (c) same-facet PSD condition (standard algebra,
+  checked RL-547); (d) properties of our own measures.
+* Owner correct: a no-link world reproducing the score shows the score does not discriminate under that world type — not
+  that the data lack a link; "defeater/defeated/established" withdrawn. Proposed (NOT approved): "reproducible without a
+  link (under world type T)" (threshold to decide, e.g. ≥ 5 % of no-link fits at or above the real median) and
+  "discriminates / does not discriminate between a link and no link"; outcomes per T: reproducible without a link /
+  evidence for a link (conditional on T) / not explained; absence only as a detection limit.

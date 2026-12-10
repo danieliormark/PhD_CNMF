@@ -3876,3 +3876,7 @@ interpretation (realism needed); resampling yardstick and world-family reporting
 form as NMF uniqueness with separable / sufficiently scattered factors (cite in the method note). Real-data yardstick =
 existing 50 stage-2 fits per approach (+100 stage-4 seeds); no resampling (owner). No-link worlds re-roled as defeaters of
 link claims; kinds of link claim and the 3-step rule proposed, not decided.]*
+*[2026-12-10, **RL-552**: final E15 step follows in two lines from pinned loadings; no further Lean. Open claims not in the
+literature: size of the absorption cost (approximate fits), near-pure entities, same-facet PSD condition, measure
+properties. Link-claim wording recast as discrimination between link and no link per world type (proposed, threshold
+undecided); "defeater" withdrawn.]*

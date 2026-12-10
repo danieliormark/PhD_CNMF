@@ -1495,3 +1495,73 @@ None. "Separable" and "sufficiently scattered" are literature terms, used with t
 Recorded as RL-551 in RUN_LOG, GLOSSARY E15, the design doc and ROLLING_NOTES "Latest output (15)"; the Lean file is in the repository. Committed and pushed.
 
 Should I formalise the last combinatorial step in Lean (estimated 30–60 minutes)?
+
+## Latest output (16) (2026-12-10, reply on further Lean and the defeater wording; RL-552)
+
+## 1. Is more Lean needed?
+
+**No, not for the remaining step.** It is two lines of linear algebra once either of these is available:
+- the literature theorem (NMF uniqueness with separable factors on both sides), or
+- our own Lean theorem (pure entities stay pure).
+
+Using the literature theorem, it goes like this. Suppose:
+- the two matrices sharing facets with $X_{r_1}$ pin their loadings: $U_A' = U_A \Pi_A \Lambda_A$ and $U_B' = U_B \Pi_B \Lambda_B$, where Π is a relabelling of communities and Λ a positive diagonal rescaling;
+- an alternative core $Z_1'$ reproduces $X_{r_1}$ exactly.
+
+Then
+
+$$U_A \Pi_A \Lambda_A Z_1' \Lambda_B \Pi_B^\top U_B^\top = U_A Z_1 U_B^\top \;\Longrightarrow\; Z_1' = \Lambda_A^{-1}\Pi_A^\top\, Z_1\, \Pi_B \Lambda_B^{-1} .$$
+
+The second step holds because pure entities give $U_A$ and $U_B$ full column rank, so they can be cancelled.
+
+So $Z_1'$ is the true core with its communities relabelled and rescaled. A link puts two non-zero cells in one row of $Z_1$ ($Z_{kk}$ and $Z_{km}$). Relabelling and rescaling keep two non-zero cells in that row, so $Z_1'$ cannot be diagonal. An exact absorbed description does not exist.
+
+**What does need checking is my reading of the literature theorem.** I know its conditions (rank, the exact meaning of "separable", "essentially unique") only from abstracts and summaries. Reading the theorem in the review by Fu, Huang, Sidiropoulos & Ma (2019) is a better use of effort than more Lean. Our Lean theorem already makes the chain independent of that reading: the pure-entity rows are all the last step uses.
+
+**Claims that are *not* covered by the literature, and matter more:**
+
+**Table 1.** Open claims and how they could be checked.
+
+| Claim | Why it matters | Covered by the literature? | How it could be checked |
+|---|---|---|---|
+| a. How large the cost of absorption is in an approximate fit (the size of the seesaw) | it is what we actually measure; the exact theorems say only "not zero" | no; robustness results exist for separable NMF, but not for this cost | derive a bound first; then numerical checks; Lean only if the bound is central |
+| b. Entities that are nearly but not exactly pure (fits clamp at 1e-7; real entities are rarely pure) | the theorem's condition holds only approximately in our fits | partly (the "sufficiently scattered" condition relaxes purity) | read that condition and whether it can be checked on a fit |
+| c. Same-facet matrices: absorption needs the symmetric part of Z to be positive semidefinite (RL-546/547) | covers article×article | the algebra is standard (congruence); I found no source for this application | SymPy and numerical checks done (RL-547); Lean possible, but low priority |
+| d. Properties of our measures (β, attribution weights, seesaw) | the article's measurements | no: they are our own construction | partly done: e.g. the weights sum to 1 by construction; how they behave under absorption is model-level work (RL-546) |
+
+## A3.3.3: Better wording than "defeater"
+
+You are right on both points.
+
+1. **"The real score does not require a link" says nothing about whether our data contain one.** A no-link world that reproduces the score shows that the score *cannot distinguish* link from no link under that world type. It is not evidence for a link, and not evidence against one.
+2. **"Defeated" suggests the claim was shown false.** It was not; the evidence was only shown to be *uninformative*.
+
+**Proposed wording** (not decided). The central notion is whether a real score **discriminates** between link and no link under a given world type.
+
+**Table 2.** Proposed outcome wordings for one seesaw comparison, per world type T.
+- *Condition*: what the fits of planted worlds of type T show.
+- The threshold "reach" (e.g. at least 5 % of no-link fits reach or exceed the real median score) is a choice for you to make.
+
+| Condition | Proposed wording | What it says about our data |
+|---|---|---|
+| no-link fits of type T reach the real score | "under T, the score is **reproducible without a link**" | nothing either way: the score does not discriminate under T |
+| no-link fits of type T stay below it; link fits of type T reach it | "under T, the score is **evidence for a link**" | conditional on T being right |
+| neither no-link nor link fits of type T reach it | "under T, the score is **not explained**" | T misses something about the data |
+
+**Across world types:**
+- "Evidence for a link under every world type tried" replaces "established".
+- If the score is reproducible without a link under at least one world type that our data cannot rule out, the article says: **"the score does not discriminate between a link and no link"**. This replaces "link evidence not established".
+- Neither wording ever reads as "there is no link". As before, absence can only be stated as a detection limit: "a link of strength ≥ ρ* would have produced a score not reproducible without a link under every world type tried".
+
+The column "Defeated by" in my last Table 3 becomes "**Not discriminating when reproduced by**".
+
+## Proposed concepts
+
+1. **Reproducible without a link (under world type T):** the fits of no-link worlds of type T reach the real score. The threshold is to be decided.
+2. **Discriminates / does not discriminate between a link and no link:** whether a real score is reproducible without a link under any world type that our data cannot rule out.
+
+Both need your approval. They replace "defeater", "defeated" and "established", which I withdraw.
+
+Recorded as RL-552 in RUN_LOG, the design doc and ROLLING_NOTES "Latest output (16)"; committed and pushed.
+
+Do you approve the two proposed concepts, and which threshold should "reach" use (e.g. at least 5 % of no-link fits at or above the real median score)?
