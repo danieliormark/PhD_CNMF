@@ -229,7 +229,98 @@ theorem no_exact_absorption_same_facet
 
 end Corollary
 
+
+/-! RL-555: the reverse direction (mixed memberships turned into a community link). Truth: X = U_A diag(d) U_Cᵀ with
+d > 0 (no link) and a pure entity for every community in A and C. Then in every exact non-negative alternative
+U_A' Z' U_C'ᵀ, each row and each column of Z' has at most one non-zero cell: Z' is a diagonal matrix up to a relabelling
+of communities, so no exact alternative carries a community link. -/
+
+section Reverse
+variable {m p K : Type*} [Fintype m] [Fintype p] [Fintype K] [DecidableEq K]
+
+theorem no_exact_spurious_link (UA : Matrix m K ℝ) (UC : Matrix p K ℝ) (d : K → ℝ) (hd : ∀ k, 0 < d k)
+    (a : K → m) (c : K → p) (cA cC : K → ℝ) (hcA : ∀ k, 0 < cA k) (hcC : ∀ k, 0 < cC k)
+    (hUA : ∀ k j, UA (a k) j = if j = k then cA k else 0)
+    (hUC : ∀ k j, UC (c k) j = if j = k then cC k else 0)
+    (UA' : Matrix m K ℝ) (Z' : Matrix K K ℝ) (UC' : Matrix p K ℝ)
+    (h0A : ∀ i j, 0 ≤ UA' i j) (h0Z : ∀ i j, 0 ≤ Z' i j) (h0C : ∀ i j, 0 ≤ UC' i j)
+    (heq : UA' * Z' * UC'ᵀ = UA * diagonal d * UCᵀ) :
+    (∀ x y y', Z' x y ≠ 0 → Z' x y' ≠ 0 → y = y') ∧ (∀ x x' y, Z' x y ≠ 0 → Z' x' y ≠ 0 → x = x') := by
+  have pA := anchors_stay_pure UA UC d hd a c cA cC hcA hcC hUA hUC UA' Z' UC' h0A h0Z h0C heq
+  have heqT : UC' * Z'ᵀ * UA'ᵀ = UC * diagonal d * UAᵀ := by
+    have h := congrArg Matrix.transpose heq
+    simpa [Matrix.transpose_mul, Matrix.mul_assoc] using h
+  have pC := anchors_stay_pure UC UA d hd c a cC cA hcC hcA hUC hUA UC' Z'ᵀ UA' h0C
+    (fun i j => h0Z j i) h0A heqT
+  -- truth at the pure-entity cells
+  have truth : ∀ k l, (UA' * Z' * UC'ᵀ) (a k) (c l) = cA k * diagonal d k l * cC l := by
+    intro k l; rw [heq]; exact anchor_cell UA UC (diagonal d) a c cA cC hUA hUC k l
+  have tpos : ∀ k, (UA' * Z' * UC'ᵀ) (a k) (c k) ≠ 0 := by
+    intro k; rw [truth, Matrix.diagonal_apply_eq]; exact (mul_pos (mul_pos (hcA k) (hd k)) (hcC k)).ne'
+  have tzero : ∀ k l, k ≠ l → (UA' * Z' * UC'ᵀ) (a k) (c l) = 0 := by
+    intro k l hkl; rw [truth, Matrix.diagonal_apply_ne _ hkl]; ring
+  -- each pure entity's new row has a non-zero cell
+  have exA : ∀ k, ∃ j, UA' (a k) j ≠ 0 := by
+    intro k; by_contra h; push_neg at h
+    apply tpos k
+    rw [Matrix.mul_apply]; apply Finset.sum_eq_zero; intro y _
+    rw [Matrix.mul_apply]; simp [h]
+  have exC : ∀ l, ∃ i, UC' (c l) i ≠ 0 := by
+    intro l; by_contra h; push_neg at h
+    apply tpos l
+    rw [Matrix.mul_apply]; apply Finset.sum_eq_zero; intro y _
+    simp [Matrix.transpose_apply, h]
+  choose jA hjA using exA
+  choose iC hiC using exC
+  have sA : ∀ k x, x ≠ jA k → UA' (a k) x = 0 := fun k x hx => by
+    by_contra h; exact hx (pA k (jA k) x (hjA k) h).symm
+  have sC : ∀ l y, y ≠ iC l → UC' (c l) y = 0 := fun l y hy => by
+    by_contra h; exact hy (pC l (iC l) y (hiC l) h).symm
+  -- the alternative at the pure-entity cells is a single product
+  have alt : ∀ k l, (UA' * Z' * UC'ᵀ) (a k) (c l) = UA' (a k) (jA k) * Z' (jA k) (iC l) * UC' (c l) (iC l) := by
+    intro k l
+    rw [Matrix.mul_apply, Finset.sum_eq_single (iC l)]
+    · rw [single_support_row _ _ _ (jA k) (sA k), Matrix.transpose_apply]
+    · intro y _ hy; rw [Matrix.transpose_apply, sC l y hy, mul_zero]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  have zoff : ∀ k l, k ≠ l → Z' (jA k) (iC l) = 0 := by
+    intro k l hkl
+    have e := tzero k l hkl; rw [alt] at e
+    rcases mul_eq_zero.mp e with h | h
+    · rcases mul_eq_zero.mp h with h' | h'
+      · exact absurd h' (hjA k)
+      · exact h'
+    · exact absurd h (hiC l)
+  have zon : ∀ k, Z' (jA k) (iC k) ≠ 0 := by
+    intro k h; apply tpos k; rw [alt, h]; ring
+  have injA : Function.Injective jA := by
+    intro k1 k2 h; by_contra hne
+    exact zon k1 (by rw [h]; exact zoff k2 k1 (Ne.symm hne))
+  have injC : Function.Injective iC := by
+    intro l1 l2 h; by_contra hne
+    exact zon l1 (by rw [h]; exact zoff l1 l2 hne)
+  have surjA := Finite.surjective_of_injective injA
+  have surjC := Finite.surjective_of_injective injC
+  constructor
+  · intro x y y' h1 h2
+    obtain ⟨k, rfl⟩ := surjA x
+    obtain ⟨l1, rfl⟩ := surjC y
+    obtain ⟨l2, rfl⟩ := surjC y'
+    have e1 : k = l1 := by by_contra hne; exact h1 (zoff k l1 hne)
+    have e2 : k = l2 := by by_contra hne; exact h2 (zoff k l2 hne)
+    rw [← e1, ← e2]
+  · intro x x' y h1 h2
+    obtain ⟨l, rfl⟩ := surjC y
+    obtain ⟨k1, rfl⟩ := surjA x
+    obtain ⟨k2, rfl⟩ := surjA x'
+    have e1 : k1 = l := by by_contra hne; exact h1 (zoff k1 l hne)
+    have e2 : k2 = l := by by_contra hne; exact h2 (zoff k2 l hne)
+    rw [e1, e2]
+
+end Reverse
+
 #print axioms row_at_most_one
 #print axioms anchors_stay_pure
 #print axioms no_exact_absorption
 #print axioms no_exact_absorption_same_facet
+#print axioms no_exact_spurious_link

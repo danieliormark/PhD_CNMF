@@ -1701,3 +1701,120 @@ All four need your approval.
 Recorded as RL-554 in RUN_LOG, the reference file, GLOSSARY 24/25, the design doc and ROLLING_NOTES "Latest output (18)". The Lean file has been updated. Committed and pushed.
 
 Do you approve proposals 2–4, and shall we take the threshold α together with point 2.6 next?
+
+## Latest output (19) (2026-12-10, proof status; seesaw vs absorption; reverse direction R10; RL-555)
+
+## 1. Proofs
+
+### 1.1 Are R4–R8 proven?
+
+Yes, all of them are proven. They differ in how the proof was checked.
+
+**Table 1.** How each derived result is proven and checked.
+- *Check*: "Lean" = machine-checked, no `sorry`, standard axioms only. "SymPy" = symbolic algebra over general symbols. "Numerical" = random instances, which support a claim but do not prove it.
+
+| # | Claim (short) | Proof | Check |
+|---|---|---|---|
+| R4 | pure entities stay pure | written proof (reference file §4.1) | Lean |
+| R5 | collective, two-facet: a link cannot be absorbed exactly | written proof (§4.2) | Lean |
+| R6 | collective, same-facet | written proof (§4.3) | Lean |
+| R7 | single same-facet matrix, unmasked diagonal: absorption needs a positive semidefinite core; K = 3 open triad: iff condition | written proof (§4.4); the K = 3 iff by SymPy (determinant + an explicit non-negative factor) | SymPy; numerical (200,000 cores; 3,000 cases for the semidefinite step) |
+| R8 | relative link strength unchanged by rescaling | symbolic identity | SymPy |
+
+R7 and R8 are standard linear algebra. I don't propose Lean for them: under SESSION_PROTOCOL §L 7a, Lean is for central, unpublished claims, and R7 covers a situation we don't have (see 1.2).
+
+### 1.2 Do we need R7′ and the size of the seesaw in approximate fits?
+
+**R7′ (masked diagonal): not needed.** Our only same-facet matrix, article×article, is in approach 2. There, articles also enter child×article, article×affiliation and article×journal. So the result that applies is R6, which is proven in Lean, not R7′. R7′ would matter only for a same-facet matrix whose facet enters no other relational matrix, and we have none.
+
+**Size of the seesaw in approximate fits: I recommend not starting this proof now.** There are three reasons.
+1. **A bound on the seesaw score cannot exist without extra assumptions.** Take the planted worlds with a synthetic truth and a child×article link at ρ 0.6. The link was not kept in the core (RL-503). It also left no seesaw toward parent×child: 0 of 10 planted-pair scores were above the no-link 95th percentile (RL-504). Instead, the planted communities were lost (smallest matched cosine 0.24, against 0.76 at ρ 0). So a lower bound on the score cannot hold unless we also assume, for example, that communities are kept.
+2. **What could be proven is narrower.** It is a lower bound on the extra loss of any description that carries no link: a quantitative R5. It would hold only under R5's assumptions about the truth: pure entities in every facet involved, and diagonal true cores elsewhere. We can no more check those assumptions on real data than we can check the realism of the planted worlds. So the bound would swap one untestable assumption for another.
+3. **Its use is unclear.** The exact proof works only through the cells between pure entities. A quantitative version would probably get its size from those few cells. I expect, but haven't shown, that it would be small next to the Poisson noise of 2,136 articles.
+
+The article doesn't need the bound as long as it makes no claim of the form "a link of strength ≥ ρ would have shown". The decided reading of the seesaw (RL-528) is a model check, and it makes no such claim. If you want a claim of that form, we need either this bound or planted-world power, and we should decide which before starting.
+
+## 2. Seesaw and absorption
+
+### 2.1 How are they related?
+
+In our current definitions they are different kinds of things.
+- **Absorption** (GLOSSARY 8) is an **interpretation**. It is a statement about the fit relative to the truth: values that a community link generated are carried by mixed memberships instead of an off-diagonal core cell. It has one direction: link → memberships.
+- **The seesaw** (GLOSSARY 10) is a **measure** (the seesaw score) and a **measurement**. Its two ends are **two relational matrices**, not the core and the factor matrices. For a pair {k, l}, the score is positive when X_{r1} is under-reconstructed and X_{r2} is over-reconstructed for that pair (one end down, the other up):
+
+$$s = \min\big(1 - \beta_{r_1}\{k,l\},\; \beta_{r_2}\{k,l\} - 1\big)$$
+
+So absorption is not one of the seesaw's scenarios. The seesaw is one *possible trace* of absorption, and neither implies the other:
+- **Absorption without a seesaw.** Absorption into a single-relation facet is exact and free, so nothing is left to see (R1). Absorption can also go unseen when communities are lost (RL-503, child×article).
+- **A seesaw without absorption.** At every stationary point, offsets between relations exist at the level of entities (E14). No-link worlds give scores up to a pooled 95th percentile of 0.032 (RL-513).
+
+The movement you describe, between the core and the factor matrices, is a separate thing. I'd call it an **exchange between core and memberships**. It has two directions:
+- (i) **link → memberships:** absorption;
+- (ii) **memberships → link:** the fit carries, through an off-diagonal core cell, values that the truth generated through mixed memberships. This has no name in the record yet. The planted-world measurement of it is called "false detection" (RL-503, ρ = 0). I propose a name at the end.
+
+The word "seesaw" invites your reading, that something swings back and forth between core and memberships. If you prefer, we can rename the measurement (see the proposals at the end).
+
+### 2.2 Have we inspected the opposite direction (memberships → link)?
+
+Partly in the fits, and now also mathematically.
+
+**Mathematics.** The two directions are not symmetric, and the asymmetry comes from non-negativity. This is the element you remembered.
+- **Link → memberships** multiplies a factor matrix by the core, which is non-negative. It is always allowed in a single matrix:
+  $$U\,Z\,V^\top = U\,I\,(VZ^\top)^\top \qquad (R1)$$
+  Only the other relational matrices of the facet can stop it (R5, R6).
+- **Memberships → link** needs the *inverse* of a mixing matrix. By the monomial lemma (R9), that inverse has a negative cell unless the mixing matrix is a mere relabelling. So it is possible only when the memberships can be "un-mixed" while staying non-negative.
+- **New result, R10, proven in Lean** (`no_exact_spurious_link`): suppose a relational matrix's true core is diagonal and positive (no link), and both its facets have a pure entity for every community. Then every exact non-negative alternative has a core with at most one non-zero cell per row and per column. That is a diagonal core up to relabelling, so no exact alternative carries a link. It follows from R4 applied to both facets. It also follows from the literature (R3 together with R9).
+
+**Worked example (K = 2, exact arithmetic).**
+- Truth: two pure A-entities ($U_A = I$), a diagonal core $D = I$, and two mixed B-entities with rows (3/4, 1/4) and (1/4, 3/4).
+- The data X therefore has rows (3/4, 1/4) and (1/4, 3/4).
+- The alternative makes B pure ($U_B' = I$) and puts the mixing into the core:
+  $$Z' = \begin{pmatrix}3/4 & 1/4\\ 1/4 & 3/4\end{pmatrix}$$
+  It gives exactly the same X and carries a link of relative link strength 1/3.
+- **Add pure B-entities (1, 0) and (0, 1):** no link is possible any more (R10). In this alternative the entity (1, 0) would need the row (3/2, −1/2), which has a negative cell.
+- **Add only (1, 0):** a smaller, one-directional link is still possible. The core becomes rows (1, 1/4) and (0, 3/4), and the B-rows become (1, 0), (0, 1), (2/3, 1/3). I checked this numerically. So the condition needs a pure entity for every community.
+
+**Collective model (identity).** Un-mixing a facet A, written $U_A = U_{A0}M$, changes the core of *every* relational matrix of A at once. Each core $Z^{(r)}$ becomes $MZ^{(r)}$. So an exact re-description in the reverse direction puts the same link pattern into all of A's relational matrices together, not into one. The exception is where the other facet of a matrix is a single-relation facet, which can take $M$ back into its memberships.
+
+**Fits: what has been measured.**
+
+**Table 2.** Evidence on the memberships → link direction in our fits.
+- *Off-diagonal share*: share of a relational matrix's reconstructed tie weight that is carried by off-diagonal core cells.
+- *Yardstick*: the noise reference used in the source.
+
+| Setting (record) | What was measured | Result | Yardstick |
+|---|---|---|---|
+| Planted no-link worlds, fitted truth, so diagonal true cores and real mixed memberships (RL-503) | off-diagonal share of every relational matrix, all arms | 0.000 everywhere, with two exceptions: (i) single-relation relational matrices of fits started at the synthetic truth keep ≤ 0.04 (start residue; R1 gives no gradient to remove it); (ii) one dense world, child×article 0.34, with a planted community lost | in (ii), training loss 34–48 above the other worlds (1.4–2.0 %) |
+| Real fits, K 4, full free cores (RL-513) | off-diagonal share | 0.0000 in every relational matrix | — |
+| Real fits, started with off-diagonal cells at 50 % (RL-513) | where the cells end | they close again; loss +0.7 / +2.0 | seed-pair median 1.0 |
+| Real fits, random starts (RL-513) | links left open | some, at loss +25 / +35 and lower held-out existence (−0.013 / −0.015) | ≈ 10× the seed-pair 95th percentile; 4–5 seed SDs |
+| Real fits (RL-512) | derivative of the loss with respect to each off-diagonal core cell | positive in every fit | — |
+
+**Interpretation.**
+- The fit *can* reach descriptions that carry links (random starts, one dense planted world). Those descriptions had clearly higher loss, and the optimiser travels from link to memberships.
+- In the real fits the cores are diagonal, so no fitted link exists that could be spurious. For the real data, the seesaw measurement therefore only has to be read in the absorption direction.
+
+**Not inspected:**
+- **Whether our real memberships could be un-mixed at equal loss.** That depends on whether our facets have (near-)pure entities. This is the near-pure entity count you have not yet approved (A3.3).
+- **Single-relation facets.** There, both directions are exact whenever the facet's memberships are mixed. The diagonal cores there reflect the optimiser's choice, not the data (RL-503).
+
+**Tension with proposals 2–4: none found.**
+- Proposal 3 (discriminates / does not discriminate) fits R10: in single-relation facets neither direction is discriminated.
+- Proposal 4 (constrained vs unconstrained alternative) is what R10 is about: it covers every non-negative alternative, so it applies to our fits.
+
+The only tension is the word "seesaw" itself.
+
+## Proposed concepts
+
+1. **Exchange between core and memberships:** the fact that the same reconstructed values can be carried by off-diagonal core cells or by mixed memberships. It has two directions: absorption (link → memberships, GLOSSARY 8) and proposal 2.
+2. **Spurious community link:** the fit carries, through an off-diagonal core cell, values that the truth generated through mixed memberships. Its planted-world measurement keeps the name "false detection".
+3. **Optional rename** of "seesaw measurement / seesaw score" to **"opposite-offset measurement / score"** (X_{r1} under, X_{r2} over for the same pair). This avoids the reading "core ↔ memberships". Keep "seesaw" if you're happy with it as defined.
+
+Recorded as RL-555:
+- the reference file: R10 and its proof (§4.5), the worked example, and notes on R7′ and the size of the seesaw;
+- the Lean file (5 theorems, standard axioms only);
+- RUN_LOG, the design doc and ROLLING_NOTES "Latest output (19)".
+
+Committed and pushed.
+
+Do you approve proposals 1–3, and do you agree not to attempt the approximate-fit bound now?

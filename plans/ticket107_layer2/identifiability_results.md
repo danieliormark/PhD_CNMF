@@ -3,7 +3,7 @@
 *Ticket 107, M1. Started 2026-12-10 (RL-554) at the owner's request: "the new way to formulate the claims/theorems relying
 on the existing literature should be well documented on git, including terms like separable or sufficiently scattered";
 "some of propositions we use can be derived from what is known in the literature but are not there. If so … we should
-have a proof … checked via lean, sympy or somehow else". Records: RUN_LOG RL-546–RL-554; GLOSSARY E13, E15, terms 7, 8,
+have a proof … checked via lean, sympy or somehow else". Records: RUN_LOG RL-546–RL-555; GLOSSARY E13, E15, terms 7, 8,
 22–25.*
 
 This file is the reference for every mathematical claim about whether a community link can be told apart from mixed
@@ -61,6 +61,7 @@ Our fits impose no such requirement. So only results about unconstrained alterna
 | R7 | **One same-facet matrix, diagonal not masked.** If $U$ has full column rank and $U Z U^\top = U' D U'^\top$ with $D \ge 0$ diagonal, then Z is symmetric positive semidefinite. For K = 3 with one zero cell ($Z_{kl} = 0$, open triad) absorption exists iff $Z_{km}^2/(Z_{kk}Z_{mm}) + Z_{lm}^2/(Z_{ll}Z_{mm}) \le 1$. | derived (standard algebra) | §4.4 | SymPy + numerical, RL-547 C1–C3 (`fit/model_level_checks_rl547.py`) |
 | R7′ | The same with the diagonal **masked** (our article×article matrix) | **open** | — | numerical only (RL-546 exp 1) |
 | R8 | **Relative link strength** (GLOSSARY 22): $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ (same-facet, symmetric part) is unchanged by rescaling communities; for two-facet matrices only the geometric mean $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$ is. | derived | rescaling algebra | SymPy, RL-547 C5–C6 |
+| R10 | **No exact spurious link (reverse direction).** If $X_{r} = U_A\,\mathrm{diag}(d)\,U_C^\top$ with $d > 0$ (no link) and pure entities for every community in A and C, then in every exact non-negative alternative $U_A' Z' U_C'^\top$ each row and each column of $Z'$ has at most one non-zero cell: $Z'$ is diagonal up to a relabelling of communities, so mixed memberships cannot be re-described exactly as a community link. Without pure entities in a facet the reverse re-description can exist (§4.5, example). | derived (RL-555); also follows from R3 + R9 | §4.5 | **Lean** `no_exact_spurious_link` |
 | R9 | **Monomial lemma.** If $SM = I$ with S, M square and non-negative, S is monomial. | literature | Berman & Plemmons (1994); Plemmons & Cline (1972) | **Lean** `row_at_most_one`, `rows_distinct_columns`; numerical 147,425 matrices, SymPy K = 2 (RL-549, `fit/model_level_checks_rl549.py`) |
 
 ## 4. Proofs of the derived results
@@ -95,6 +96,29 @@ $U'DU'^\top$ is symmetric and positive semidefinite. If $UZU^\top = U'DU'^\top$,
 $Z = Z^\top$ (full column rank). With a left inverse L ($LU = I$), $Z = L\,U'DU'^\top L^\top$ is positive semidefinite.
 For K = 3 the determinant condition and an explicit non-negative S with $SS^\top = Z$ give the iff (RL-547 C1, C2).
 
+### 4.5 R10 (no exact spurious link) and when the reverse direction exists
+1. By R4 applied to $X_r$, each pure A-entity's new row has at most one non-zero cell; by R4 applied to $X_r^\top$, the same
+   holds for each pure C-entity. Each such row has one, because the cell (pure-k A, pure-k C) is positive. Call the columns
+   $j(k)$ and $i(l)$.
+2. The cell (pure-k A, pure-l C) of the alternative is the single product $U'_{A,a(k)j(k)}\,Z'_{j(k)i(l)}\,U'_{C,c(l)i(l)}$.
+   In the truth it is 0 for $k \ne l$ and positive for $k = l$. So $Z'_{j(k)i(l)} = 0$ for $k \ne l$ and $\ne 0$ for $k = l$.
+3. Hence $j$ and $i$ are one-to-one, so (K finite) they reach every community, and every cell of $Z'$ is one of the cells in
+   step 2. Each row and column of $Z'$ has at most one non-zero cell.
+
+**When the reverse direction exists (example, exact arithmetic).** K = 2, $U_A = I$ (two pure A-entities), $D = I$, and two
+B-entities with rows $(3/4, 1/4)$ and $(1/4, 3/4)$ (no pure B-entity). $X = U_A D U_B^\top$ has rows $(3/4, 1/4)$ and
+$(1/4, 3/4)$. The alternative $U_B' = I$, $Z' = \begin{pmatrix}3/4 & 1/4\\ 1/4 & 3/4\end{pmatrix}$ gives the same X exactly and
+carries a link of relative link strength $1/3$. Adding pure B-entities $(1, 0)$ and $(0, 1)$ makes every link impossible
+(R10); this particular alternative would give $(1, 0)$ the row $(1,0)\,M^{-1} = (3/2, -1/2)$, with $M$ the core above, a
+negative cell (R9: the inverse of a non-monomial non-negative matrix has a negative cell). With only $(1, 0)$ added, a
+smaller one-directional link remains possible: $Z' = \begin{pmatrix}1 & 1/4\\ 0 & 3/4\end{pmatrix}$ with new B-rows $(1,0)$,
+$(0,1)$, $(2/3,1/3)$ (checked numerically, RL-555). Pure entities are needed for every community.
+
+**Collective form (identity).** If $U_A = U_{A0} M$ with $U_{A0} \ge 0$ and $M \ge 0$ not monomial, every relational matrix
+of facet A can be rewritten with $U_{A0}$ and core $M Z^{(r)}$ (A as row facet) or $Z^{(r)} M^\top$ (A as column facet).
+An exact un-mixing of a facet therefore puts the same link pattern into *every* relational matrix of that facet at once,
+unless the other facet of such a matrix is a single-relation facet that takes $M$ back into its memberships (R1).
+
 ## 5. What is not covered
 
 1. **Approximate fits.** Every result above is about exact equality. How large the cost of a forced absorption is in a
@@ -105,7 +129,8 @@ For K = 3 the determinant condition and an explicit non-negative S with $SS^\top
 3. **Assumptions about the truth.** R5 and R6 need the *other* relational matrices to have diagonal true cores and every
    community to have a pure entity in every facet involved. For real data these are assumptions.
 4. **Same number of communities.** The alternative uses the same K as the truth, as our fits do.
-5. **R7′** (masked diagonal): numerical only.
+5. **R7′** (masked diagonal): numerical only. *Not needed for our data (RL-555):* article×article exists only in approach 2, where articles also enter child×article, article×affiliation and article×journal, so R6 (not R7′) is the relevant result. R7′ would matter only for a same-facet matrix whose facet enters no other relational matrix.
+6. **Size of the seesaw.** No lower bound on the seesaw score can hold without further assumptions: with a synthetic truth and a child×article link at ρ 0.6 the link was not kept in the core (RL-503), no planted-pair score toward parent×child exceeded the no-link 95th percentile (0 of 10, RL-504), and the planted communities were lost (smallest matched cosine 0.24 vs 0.76 at ρ 0). What could be bounded is the extra loss of a description without the link (a quantitative R5). Not attempted; the assistant recommends not attempting it now (RL-555, owner to decide): it would rest on the same untestable assumptions about the truth as R5, and its usefulness for our data is not known.
 
 ## 6. Files and how to re-run the checks
 
@@ -113,6 +138,6 @@ For K = 3 the determinant condition and an explicit non-negative S with $SS^\top
   Compile with minimal imports and a direct `LEAN_PATH` (`import Mathlib` through lake timed out on NFS): from
   `~/lean_pilot`, `LP=$(ls -d .lake/packages/*/.lake/build/lib/lean | tr '\n' ':'); TC=$(dirname $(dirname $(elan which
   lean))); LEAN_PATH="$LP$TC/lib/lean" lean LeanPilot/AnchorsStayPure.lean`. Ends with `#print axioms`: every theorem
-  depends only on `propext`, `Classical.choice`, `Quot.sound` (no `sorry`).
+  depends only on `propext`, `Classical.choice`, `Quot.sound` (no `sorry`). Theorems: `row_at_most_one`, `rows_distinct_columns`, `anchors_stay_pure` (R4), `no_exact_absorption` (R5), `no_exact_absorption_same_facet` (R6), `no_exact_spurious_link` (R10, RL-555).
 - SymPy / numerical: `fullscale_pipeline/m1/fit/model_level_checks_rl547.py` (R7, R8), `model_level_checks_rl549.py` (R9).
 - Model level: `fullscale_pipeline/m1/fit/model_level_joint_links.py` (RL-546).

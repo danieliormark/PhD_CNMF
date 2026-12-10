@@ -7730,3 +7730,34 @@ incuding the model and research levels".
   reproducible without a link under T. Threshold α tied to point 2.6 (84 comparisons; RL-527 family-wise p 0.16 / 0.77).
   Proposed (NOT approved): "reach" withdrawn; reproducible without a link under T := p_T(c) ≥ α; discriminates /
   does not; constrained vs unconstrained alternative (wording).
+
+### RL-555 — 2026-12-10 — Proof status of R4–R8; R7′ and the approximate bound not needed now (recommendation); seesaw vs absorption; reverse direction (memberships → link) proven impossible with pure entities (R10, Lean) (no fits)
+Owner: "1.1 are R4-R8 alreade proven? 1.2 Do we need to prove R7 and The size of the seesaw in approximate fits? … If we
+need it, then I think we should start with the proof. 2. … The seesaw imho presumes that the movement can be in both
+directions … 2.1 how the concepts of seesaw and absorption are related? … 2.2 have we inspected whether we have in our
+data/can have it/can mathemttically have the opposite "direction" (from factor matrices to the core tensor). So far I see
+no harm in proposed concepts 2-4, but if you see a contradiction … we can revisit these concepts."
+* **1.1:** R4–R6 written proofs + Lean; R7 written proof + SymPy (K 3 iff) + numerical; R8 SymPy identity. No Lean
+  proposed for R7/R8 (standard algebra; R7 not our setting).
+* **1.2 (recommendation, owner to decide):** R7′ not needed — article×article exists only in approach 2, where articles
+  enter three other relational matrices, so R6 applies. Approximate-fit bound not started: no lower bound on the seesaw
+  score can hold without extra assumptions (synthetic truth, child×article ρ 0.6: link not kept in the core, 0 of 10
+  planted-pair scores toward parent×child above the no-link q95 (RL-504), communities lost, min matched cosine 0.24 vs
+  0.76); a loss bound (quantitative R5) would rest on the same untestable truth assumptions as R5.
+* **2.1:** absorption = interpretation (link → memberships); seesaw = measure/measurement whose two ends are two
+  relational matrices; seesaw is a possible trace of absorption, neither implies the other.
+* **2.2:** new **R10** (derived; Lean `no_exact_spurious_link`, axioms propext / Classical.choice / Quot.sound, no sorry;
+  compiled 2 min): diagonal positive true core + pure entities in both facets ⇒ every exact non-negative alternative core
+  has ≤ 1 non-zero cell per row and column (diagonal up to relabelling). Asymmetry from non-negativity: link → memberships
+  multiplies by Z ≥ 0 (always allowed in one matrix); memberships → link needs an inverse with a negative cell (R9) unless
+  memberships can be un-mixed. Worked K-2 example checked numerically (two mixed B-entities: link of relative strength 1/3
+  exact; one pure B-entity added: one-directional link Z' = [[1, 1/4], [0, 3/4]] still exact; pure entities for both
+  communities: none). Collective identity: un-mixing facet A (U_A = U_A0 M) puts M into every core of A at once. Fit
+  evidence already in the record: RL-503 false detection 0.000 except start residue ≤ 0.04 in single-relation matrices and
+  one dense world (child×article 0.34, community lost, loss +1.4–2.0 %); RL-513 real cores diagonal, 50 % starts close,
+  random starts keep links at +25 / +35 loss; RL-512 off-diagonal gradients positive. Not inspected: whether real
+  memberships could be un-mixed at equal loss (needs the near-pure entity count, A3.3, not approved).
+* No tension with proposals 2–4 (RL-554). Proposed concepts (not approved): exchange between core and memberships;
+  spurious community link; optional rename "seesaw" → "opposite-offset".
+* Files: `plans/ticket107_layer2/identifiability_results.md` (R10, §4.5, §5 items 5–6), `fit/lean/AnchorsStayPure.lean`
+  (copy of ~/lean_pilot/LeanPilot/AnchorsStayPure.lean), reply in ROLLING_NOTES "Latest output (19)".

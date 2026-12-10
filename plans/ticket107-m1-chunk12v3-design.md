@@ -3888,3 +3888,8 @@ the seesaw in approximate fits.]*
 literature vs derived vs open). Collective corollaries R5 (two-facet) and R6 (same-facet) Lean-checked. "Reach" withdrawn:
 reproducibility without a link is read through the decided empirical p (RL-528); α to be decided with point 2.6; like-for-
 like comparison (real median of 50 fits vs single world fits) flagged.]*
+*[2026-12-10, **RL-555**: R4–R8 all proven (R4–R6 Lean; R7 written + SymPy; R8 SymPy). Recommendation (not decided):
+no proof of R7′ (R6 covers article×article) and no approximate-fit bound now. Reverse direction (memberships → link)
+proven impossible exactly when both facets have pure entities (R10, Lean `no_exact_spurious_link`); real fits show no
+fitted links (RL-513), so the seesaw is read in the absorption direction only. Seesaw (measurement on two relational
+matrices) vs absorption (interpretation) clarified; names for the reverse direction proposed.]*
