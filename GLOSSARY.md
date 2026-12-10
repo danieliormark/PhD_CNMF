@@ -519,6 +519,17 @@ k" below means entities in proportion to their loadings on dimension k.*
    none. **Closed community triad:** all three pairs are linked. The name is borrowed from network science for brevity
    only; results about triads of entities are not implied for communities.
 
+24. **Separable factor matrix** *(literature term, documented at the owner's request, RL-554)* — a factor matrix with a pure
+   entity for every community (a row c·e_kᵀ, c > 0); equivalently the cone of its rows is the whole non-negative orthant.
+   Saha, Barbarino & Gillis (2025) Def. 2.5; Fu, Huang, Sidiropoulos & Ma (2019) Def. 2. Used in
+   `plans/ticket107_layer2/identifiability_results.md` (results R2–R6).
+25. **Sufficiently scattered factor matrix (SSC)** *(literature term, RL-554)* — the cone of its rows contains the
+   second-order cone {x ≥ 0 : eᵀx ≥ √(K−1)‖x‖₂} (touching every facet of the orthant), plus a regularity condition; rows
+   spread enough, no pure entity needed. Separable ⇒ sufficiently scattered ⇒ full column rank. Huang, Sidiropoulos &
+   Swami (2014); Fu et al. (2019) Def. 3; Saha et al. (2025) Def. 2.7. If both factors of an NMF are sufficiently
+   scattered, every exact non-negative factorisation of the same size equals the truth up to relabelling and rescaling
+   (identifiability_results.md R3).
+
 **Notation note (owner, 2026-12-10, RL-550)** — "relational matrix" means a matrix joining two different facets unless
 stated otherwise; one facet on both sides (article×article) = "same-facet relational matrix". Different relational matrices
 are written X_{r1}, X_{r2}, …; the prime ′ marks only a changed version of the same object (U′ = U S). Older entries using

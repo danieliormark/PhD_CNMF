@@ -3884,3 +3884,7 @@ undecided); "defeater" withdrawn.]*
 non-identifiability; uniqueness only among constrained alternatives) and Huang et al. 2014 via Fu et al. 2019 (pinning);
 collective corollary not found, short. Single-relation-facet pairs: non-discrimination in principle; open maths = size of
 the seesaw in approximate fits.]*
+*[2026-12-10, **RL-554**: identifiability reference file `plans/ticket107_layer2/identifiability_results.md` (R1–R9;
+literature vs derived vs open). Collective corollaries R5 (two-facet) and R6 (same-facet) Lean-checked. "Reach" withdrawn:
+reproducibility without a link is read through the decided empirical p (RL-528); α to be decided with point 2.6; like-for-
+like comparison (real median of 50 fits vs single world fits) flagged.]*

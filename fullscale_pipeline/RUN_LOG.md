@@ -7709,3 +7709,24 @@ literature. so we can revisit it once point 1 above is settled."
   approximate fits uncovered (open). Higher effort suggested only if that bound is attempted.
 * A3.3.3 revisited: single-relation-facet pairs — non-discrimination holds in principle (theorem-backed); coupled pairs —
   discrimination possible in principle for exact fits; RL-552 proposals stand (not decided; threshold open).
+
+### RL-554 — 2026-12-10 — Reference file for identifiability results; collective corollaries proven in Lean; "reach" withdrawn (= RL-528 empirical p) (no fits)
+Owner: "1. … the new way to formulate the claims/theorems relying on the existing literature should be well documented on
+git, including terms like separable or sufficiently scattered. 2. … some of propositions we use can be derived from what
+is known in the ltierature but are not there. If so, I suppose we should have a proof. I also think that it should be
+checked via lean, sympy or somehow else. 3. the reach is the new concept you have not introduced please elaborate on it
+incuding the model and research levels".
+* New `plans/ticket107_layer2/identifiability_results.md`: setting, literature terms, results R1–R9 with status
+  (literature / derived / open), sources (theorem numbers, how read), proofs, checks, uncovered points; README pointer;
+  GLOSSARY 24 (separable) and 25 (sufficiently scattered) as literature terms.
+* Lean (fit/lean/AnchorsStayPure.lean): new `no_exact_absorption` (R5, two-facet collective corollary) and
+  `no_exact_absorption_same_facet` (R6; off-diagonal cells only, masked diagonal irrelevant); with `anchors_stay_pure`,
+  `row_at_most_one`, `rows_distinct_columns`: no sorry, axioms propext / Classical.choice / Quot.sound only. R7 (single
+  same-facet, unmasked) SymPy + numerical (RL-547); R7′ (masked) open; size of the seesaw in approximate fits open.
+* "Reach" = counting step of the decided per-comparison empirical p (RL-528), p_T(c) = (1 + #{w: s_w ≥ s_real})/(N + 1);
+  model level: property of world type T + pipeline; resolution 1/(N+1); real median of 50 fits vs single world fits not
+  like-for-like (likely conservative, not shown); single-relation facets non-discriminating by R1. Research level:
+  small p = no-link T does not account for the score (RL-528 model-check reading), not evidence of a link; large p =
+  reproducible without a link under T. Threshold α tied to point 2.6 (84 comparisons; RL-527 family-wise p 0.16 / 0.77).
+  Proposed (NOT approved): "reach" withdrawn; reproducible without a link under T := p_T(c) ≥ α; discriminates /
+  does not; constrained vs unconstrained alternative (wording).

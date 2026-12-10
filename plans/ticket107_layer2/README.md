@@ -67,3 +67,9 @@ Each script's output is saved beside it as `<script>.txt`.
 The single-matrix NMF check at K = 4 (captured share ≈ the SVD bound: child×parent 0.0122 vs 0.0123, child×article
 0.0303 vs 0.0310, article×journal 0.2298) and the Lanczos timing on article×affiliation (7 min) were one-off checks in
 the session of 2026-11-02/03; their numbers are recorded in the design doc.
+
+## Mathematical reference
+
+`identifiability_results.md` — community links vs mixed memberships: every identifiability claim with its status
+(literature / derived / open), source, proof and checks (Lean, SymPy, numerical); literature terms separable and
+sufficiently scattered (RL-554).

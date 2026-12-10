@@ -1616,3 +1616,88 @@ None new. "Separable" (pure entities in every community) and "sufficiently scatt
 Recorded as RL-553 in RUN_LOG, GLOSSARY E15, the design doc and ROLLING_NOTES "Latest output (17)"; committed and pushed.
 
 Do you approve the two RL-552 concepts with the single-relation-facet addition above, and which threshold should "reach" use?
+
+## Latest output (18) (2026-12-10, reference file, derived claims proven, "reach" explained; RL-554)
+
+## 1. Documentation on git
+
+There is a new reference file, `plans/ticket107_layer2/identifiability_results.md`. It holds every mathematical claim about telling a community link apart from mixed memberships. For each claim it gives:
+- the statement in the wording we now use;
+- its status: **literature**, **derived** (our proof) or **open**;
+- the source, with theorem numbers and how I read it (full text, or via a review);
+- the proof, for derived claims;
+- the checks run (Lean, SymPy, numerical) and the RUN_LOG records.
+
+It also defines the literature terms (separable, sufficiently scattered, essentially unique, monomial) and states what is not covered. Separable and sufficiently scattered are now also GLOSSARY terms 24 and 25, marked as literature terms. The layer-2 README points to the file.
+
+## 2. Derived claims: proofs and checks
+
+The file separates what the literature proves from what we derive from it. Each derived claim now has a proof and a check:
+
+**Table 1.** Derived claims.
+- *Check*: Lean = machine-checked proof (no `sorry`; only Lean's three standard axioms).
+
+| # | Claim | Check |
+|---|---|---|
+| R4 | A relational matrix with a positive diagonal core keeps every pure entity of its two facets pure, in *every* exact alternative description | **Lean** `anchors_stay_pure` (done earlier, RL-551) |
+| R5 | **Collective, two-facet:** a link in $X_{r_1}$ (A×B) cannot be absorbed exactly if A and B are pinned by $X_{r_2}$ (A×C) and $X_{r_3}$ (B×D) with diagonal cores and there is a pure entity for every community in all four facets | **Lean** `no_exact_absorption` (**new today**) |
+| R6 | **Collective, same-facet:** the same for a linked same-facet matrix (article×article) whose facet also enters a matrix with a diagonal core. It uses only off-diagonal cells, so the masked diagonal does not matter | **Lean** `no_exact_absorption_same_facet` (**new today**) |
+| R7 | A single same-facet matrix with an unmasked diagonal: exact absorption requires the core to be symmetric positive semidefinite. For K = 3 open triads the condition is necessary and sufficient | SymPy + numerical (RL-547) |
+| R8 | Invariances of relative link strength | SymPy (RL-547) |
+
+**Still open:**
+- **R7′:** the single same-facet matrix *with a masked diagonal*. Only numerical results so far.
+- **Approximate fits:** the *size* of the seesaw when the fit is not exact. Neither the literature nor our proofs cover it.
+
+R6 is new as a stated result. At the model level it agrees with RL-546, where the same-facet design with a second matrix never reached zero loss.
+
+## 3. What "reach" stands for, and why it is not a new concept
+
+I used "reach" without defining it, which broke our rule. On checking the record, it is not needed: it is the counting step of a measure you already decided in **RL-528**, the per-comparison **empirical p**.
+
+**Definition.** For a seesaw comparison $c = (X_{r_1} \to X_{r_2}, \{k,l\})$ and a world type T with N no-link worlds:
+
+$$p_T(c) = \frac{1 + \#\{\text{no-link worlds } w \text{ of type } T : s_w(c) \ge s_\text{real}(c)\}}{N + 1}.$$
+
+Here:
+- $s_\text{real}(c)$ is the real score: the median over the 50 real fits.
+- $s_w(c)$ is the score in the fit of world w.
+
+"A no-link fit reaches the real score" just means $s_w(c) \ge s_\text{real}(c)$.
+
+**At the model level: what generates the comparison distribution.**
+- A world type T is a full generating procedure:
+  - true factor matrices, taken from a real fit (fitted truth) or synthetic;
+  - diagonal true cores (no link);
+  - Poisson tie counts calibrated to the real tie counts;
+  - then the whole production fit and the seesaw measurement.
+- So $p_T(c)$ estimates how often T *together with our fitting pipeline* produces a seesaw at least as large as the real one.
+- It is a property of world type T and the pipeline, not of the real data's truth.
+
+Three properties matter:
+1. **Resolution.** The smallest attainable value is $1/(N+1)$: 0.020 with 50 worlds, 0.091 with 10. With 10 worlds, a threshold of 0.05 can never be met (RL-536).
+2. **Like with like.** At present the two sides are not computed the same way. The real score is a median over 50 fits (10 hold-out groups × 5 seeds); each world contributes a single fit. A median varies less than a single fit, so extreme real values become rarer than the world distribution implies. This probably makes p too large (conservative), but I have not shown that. A like-for-like version would give each world the same 50-fit design and take its median, which means about 50 times more world fits.
+3. **Single-relation facets.** For comparisons where absorption runs through a single-relation facet, R1 already says the score cannot discriminate between a link and no link, whatever p is.
+
+**At the research level: what p answers.**
+- **Question:** "If our data had been generated like world type T, with no link, how often would our fit show a seesaw at least this large?"
+- **Small $p_T(c)$:** the no-link version of T does not account for the score. That is the model-check interpretation you decided in RL-528. It is not evidence that a link exists, because T can be wrong in other ways. Hence the second and third steps (several world types; link worlds that reproduce the score).
+- **Large $p_T(c)$:** the score is *reproducible without a link under T*, so it does not discriminate under T. That is not evidence that there is no link.
+- **What p is not:** the probability that a link exists.
+
+**The threshold $\alpha$** ("reproducible without a link under T" means $p_T(c) \ge \alpha$) cannot sensibly be chosen alone. With 84 comparisons per approach it is the multiple-comparison question of your point 2.6. RL-527 already ran a family-wise version, comparing the real scores with the maxima across worlds, and got p 0.16 raw and 0.77 scaled for {1, 2}.
+
+I'd therefore take the threshold together with 2.6, which is next in our agreed order.
+
+## Proposed concepts
+
+1. **"Reach":** withdrawn. Use the decided empirical p (RL-528).
+2. **Reproducible without a link (under world type T)** (revised from RL-552): $p_T(c) \ge \alpha$, with α to be decided with point 2.6.
+3. **Discriminates / does not discriminate between a link and no link** (RL-552): unchanged. For single-relation facets, non-discrimination holds in principle (R1).
+4. **Constrained vs unconstrained alternative** (wording, in the reference file): whether an identifiability theorem compares the truth only with alternatives that are themselves required to have pure entities (or minimal core volume), or with every non-negative alternative.
+
+All four need your approval.
+
+Recorded as RL-554 in RUN_LOG, the reference file, GLOSSARY 24/25, the design doc and ROLLING_NOTES "Latest output (18)". The Lean file has been updated. Committed and pushed.
+
+Do you approve proposals 2–4, and shall we take the threshold α together with point 2.6 next?
