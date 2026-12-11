@@ -384,7 +384,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    organisations (article×affiliation in approach 2, author×affiliation in approach 1), journals (article×journal). Called
    "leaf facet" in RL-503. In its relation any core matrix can be moved into this facet's factor matrix without changing
    a single reconstructed tie weight, U^(a) Z U^(b)ᵀ = U^(a) I (U^(b) Zᵀ)ᵀ, so a community link there and mixed memberships
-   of the facet's entities are the same fit (E13).
+   of the facet's entities are the same fit (E13; proof and literature: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1)).
 8. **Absorption (of a community link)** *(restructured 2026-12-11, RL-560; earlier text: git history before RL-560)*
    - **Status.** Defined 2026-12-05 in this terminology section (RL-503/504, owner's request for precise link terms);
      place within rotational ambiguity decided 2026-12-11 (term 26, RL-557).
@@ -397,15 +397,15 @@ k" below means entities in proportion to their loadings on dimension k.*
      of X_r whose memberships carry the link.
    - **What it is not.** Not the seesaw (term 10): the seesaw is one possible trace of absorption, and absorption can
      leave none. Not a false between-community link (term 27), which is the opposite direction. Not a fitting failure as
-     such: in a single relational matrix the absorbed description fits exactly as well as the linked one (R1).
+     such: in a single relational matrix the absorbed description fits exactly as well as the linked one ([R1](plans/ticket107_layer2/proofs_and_checks.md#r1)).
    - **Model level.** For a relational matrix with a link,
      $$\hat X_r = U^{(a)}\,Z\,U^{(b)\top} = U^{(a)}\,I\,\big(U^{(b)}Z^\top\big)^\top ,$$
-     so the core can always be moved into one facet's memberships (R1); the new rows $U^{(b)}Z^\top$ are non-negative
+     so the core can always be moved into one facet's memberships ([R1](plans/ticket107_layer2/proofs_and_checks.md#r1)); the new rows $U^{(b)}Z^\top$ are non-negative
      because Z is. *Single-relation facet* (term 7): nothing else changes, absorption is exact and free. *Facet in several
      relational matrices:* its memberships also enter the other matrices, so absorption changes their reconstruction; if
      the facets are pinned (pure entities for every community, diagonal true cores in the other matrices) exact
-     absorption is impossible (R5 two-facet, R6 same-facet, Lean-checked). How large the cost is in approximate fits is
-     open.
+     absorption is impossible ([R5](plans/ticket107_layer2/proofs_and_checks.md#r5) two-facet, [R6](plans/ticket107_layer2/proofs_and_checks.md#r6) same-facet, Lean-checked). How large the cost is in
+     approximate fits is open ([open item](plans/ticket107_layer2/proofs_and_checks.md#open-approx)).
    - **Worked example (made up).** K = 2. Facet B has two pure entities, rows (1, 0) and (0, 1); the core of X_r has rows
      (3/4, 1/4) and (1/4, 3/4), so a link. Absorbing it into B gives B the rows (3/4, 1/4) and (1/4, 3/4) and a diagonal
      core I; X_r is unchanged. If B also enters X_{r2} with a diagonal core, B's new mixed rows raise the reconstructed
@@ -420,7 +420,8 @@ k" below means entities in proportion to their loadings on dimension k.*
      cores are interpreted. *Stage 4:* none specific.
    - **Limits.** The exact results need assumptions about the truth (pure entities, diagonal cores elsewhere) that cannot
      be checked on real data; approximate fits are not covered.
-   - **Related.** Terms 7, 10, 26, 27; E13, E14, E15; `plans/ticket107_layer2/identifiability_results.md` R1, R4–R6, R10.
+   - **Related.** Terms 7, 10, 26, 27; E13, E14, E15. Proofs and checks: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1), [R4](plans/ticket107_layer2/proofs_and_checks.md#r4)–[R6](plans/ticket107_layer2/proofs_and_checks.md#r6), [R10](plans/ticket107_layer2/proofs_and_checks.md#r10)
+     (`plans/ticket107_layer2/proofs_and_checks.md`); statements and literature: `plans/ticket107_layer2/identifiability_results.md`.
    - **Records.** RUN_LOG RL-503, RL-504, RL-546–RL-557.
 9. **Community pair reconstruction ratio β_r{k, l}** *(name: owner 2026-12-10, RL-540, formerly "pair rebuild ratio";
    restructured 2026-12-11, RL-560; earlier text: git history before RL-560)*
@@ -443,8 +444,9 @@ k" below means entities in proportion to their loadings on dimension k.*
      puts as much membership-weighted tie weight on the pair as the data; β < 1 under-reconstructed; β > 1
      over-reconstructed. Not computed when the pair's attributed tie count Σ_ties w_ij is below 25 (relative Poisson
      error of the denominator above 0.2). The earlier share form ("β_share", RL-504) equals β × T_X ÷ T_X̂, with T the
-     relational matrix's total data / reconstructed tie weight over Ω_r; at a stationary point of generalised KL with a
-     per-matrix core the two totals are equal, so the forms agree.
+     relational matrix's total data / reconstructed tie weight over Ω_r. At an interior stationary point of generalised KL
+     with a per-matrix core the two totals are equal ([S1](plans/ticket107_layer2/proofs_and_checks.md#s1)), so the forms agree; with core cells at the floor
+     1e-7 and with the stopping rule they agree only approximately (measured T_X̂ ÷ T_X 0.987–1.007, RL-510; RL-562).
    - **Worked example (made up).** In article×article, the observed ties weighted by w{1, 2} sum to 40 and the
      reconstructed values weighted the same way sum to 32: β = 32 ÷ 40 = 0.80, under-reconstructed by 20 %.
    - **Interpretation rule and yardstick.** β alone is not interpreted as evidence of a link: values away from 1 also
@@ -455,7 +457,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    - **Limits.** Depends on the attribution through soft memberships (sensitivity measurement with row-normalised
      loadings, RL-512); the memberships that weight the cells come from the same fit as the reconstruction.
    - **Related.** Terms 5, 6, 10; E1 (attribution of tie weight to community pairs).
-   - **Records.** RUN_LOG RL-504, RL-510, RL-512, RL-540.
+   - **Records.** RUN_LOG RL-504, RL-510, RL-512, RL-540, RL-562.
 10. **Seesaw** *(restructured 2026-12-11 as the pilot of the entry structure, owner RL-559: "you can apply your proposed
    structure my corrections to the seesaw entry in the glossary so it would be a pilot of restructuring the entries";
    earlier text: git history before RL-559; name under review, candidate "cross-relation local misfit", RL-557)*
@@ -481,9 +483,10 @@ k" below means entities in proportion to their loadings on dimension k.*
      positive only if the pair is under-reconstructed in X_{r1} and over-reconstructed in X_{r2}. *Why it can arise:* the
      shared facet's memberships enter both matrices; if the fit carries a link of X_{r1} by mixing those memberships, the
      mixing also raises the reconstructed k–l values in X_{r2}, where the data may have no such link (E14). With pinned
-     facets (pure entities, diagonal true cores elsewhere) exact absorption is impossible (R5, R6), so some misfit must
-     appear; that it takes the form of a seesaw is possible, not necessary (E14). *When it cannot arise:* if the absorbing
-     facet takes part in only one relational matrix (term 7), absorption is exact and free (R1).
+     facets (pure entities, diagonal true cores elsewhere) exact absorption is impossible ([R5](plans/ticket107_layer2/proofs_and_checks.md#r5), [R6](plans/ticket107_layer2/proofs_and_checks.md#r6)), so some
+     misfit must appear; that it takes the form of a seesaw is possible, not necessary (E14; size not covered, [open item](plans/ticket107_layer2/proofs_and_checks.md#open-approx)).
+     *When it cannot arise:* if the absorbing facet takes part in only one relational matrix (term 7), absorption is exact
+     and free ([R1](plans/ticket107_layer2/proofs_and_checks.md#r1)).
    - **Worked example (made up).** One fit, pair {1, 2}, X_{r1} = article×article with β = 0.80, X_{r2} =
      article×affiliation with β = 1.05: s = min(0.20, 0.05) = 0.05. The smaller side limits the score. A deficit with no
      excess elsewhere (β_{r2} ≈ 1) gives s ≈ 0: a link the fit missed, not one it absorbed.
@@ -504,15 +507,16 @@ k" below means entities in proportion to their loadings on dimension k.*
      present (RL-537). *Stage 4 (100 seeds per approach):* open whether the real score is taken over the stage-4 seeds and
      whether it differs between modes.
    - **Limits.** Blind to single-relation facets; depends on the attribution through soft memberships (sensitivity
-     measurement RL-512); causes other than links (relation weighting, sparsity, regularisers); at every stationary point
-     each entity's relation-weighted residual tie totals across its relational matrices sum to zero (E14), so offsets
-     between relational matrices exist with or without community links — the score measures whether they concentrate on
+     measurement RL-512); causes other than links (relation weighting, sparsity, regularisers); at an interior stationary
+     point each entity's relation-weighted residual tie totals across its relational matrices sum to zero, up to a floor
+     term and, for children, a small λ_child term ([S2](plans/ticket107_layer2/proofs_and_checks.md#s2); E14), so offsets between relational matrices exist with or
+     without community links — the score measures whether they concentrate on
      one community pair beyond the no-link worlds; the real median over many fits is compared with single world fits (not
      like-for-like, RL-554).
    - **Related.** Relation-level counterpart: the soft closure ratio (E10) below its no-link reference in X_{r1} and above
      it in X_{r2} (RL-503).
    - **Records.** E14; RUN_LOG RL-503, RL-504, RL-510–513, RL-527, RL-528; RL-557, RL-558;
-     `plans/ticket107_layer2/identifiability_results.md` R1, R5, R6.
+     RL-562. Proofs and checks: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1), [R5](plans/ticket107_layer2/proofs_and_checks.md#r5), [R6](plans/ticket107_layer2/proofs_and_checks.md#r6), [S2](plans/ticket107_layer2/proofs_and_checks.md#s2) (`plans/ticket107_layer2/proofs_and_checks.md`).
 11. **Bridging entity vs community link** — an interpretive pair. A community link raises the cross-community share of
    all members of k (diffuse); bridging entities carry cross-community ties concentrated on themselves (entity-level).
    For single-relation facets the data separate the two only through how cross-community tie cells are spread over the
@@ -625,10 +629,12 @@ k" below means entities in proportion to their loadings on dimension k.*
    matrices (same factor matrix at both ends, e.g. article×article): $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ on the symmetric part
    (Z + Zᵀ)/2. Relational matrices joining two facets: $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$ (geometric mean over both
    directions). Both forms are unchanged when columns are rescaled; the single-direction form is not for two-facet
-   matrices (SymPy, RL-547). Defined only for cores that contain community links (planted truth, or a hypothetical core
+   matrices (SymPy, RL-547; [R8](plans/ticket107_layer2/proofs_and_checks.md#r8)). Defined only for cores that contain community links (planted truth, or a hypothetical core
    with links put back); real fits have diagonal cores, where it is 0. Use: state when a link can be absorbed in a
    same-facet matrix (open community triad, term 23: squared relative link strengths of k–m and l–m sum to at most 1),
-   and describe planted link strengths without scale.
+   and describe planted link strengths without scale. *[2026-12-11, RL-562: the triad condition assumes the diagonal is
+   observed ([R7](plans/ticket107_layer2/proofs_and_checks.md#r7)); our article×article diagonal is masked, where no single-matrix condition is established
+   ([R7′](plans/ticket107_layer2/proofs_and_checks.md#r7p)); for our data the relevant result is [R6](plans/ticket107_layer2/proofs_and_checks.md#r6) (articles also enter other relational matrices).]*
 23. **Open / closed community triad** *(owner 2026-12-10, RL-548: "I would use network science language and use
    open/closed community triads. It does not imply that what applies for triads applies for communities. Just is shorter
    to say than configuration"; replaces "open / closed configuration" of RL-546)* — three communities k, l, m of one core
@@ -645,18 +651,21 @@ k" below means entities in proportion to their loadings on dimension k.*
    spread enough, no pure entity needed. Separable ⇒ sufficiently scattered ⇒ full column rank. Huang, Sidiropoulos &
    Swami (2014); Fu et al. (2019) Def. 3; Saha et al. (2025) Def. 2.7. If both factors of an NMF are sufficiently
    scattered, every exact non-negative factorisation of the same size equals the truth up to relabelling and rescaling
-   (identifiability_results.md R3).
+   ([R3](plans/ticket107_layer2/proofs_and_checks.md#r3); statement: identifiability_results.md).
 26. **Rotational ambiguity between the core and the factor matrices** *(owner 2026-12-11, RL-557: "I approve your
    Withdraw proposal 1. proposal"; literature term replacing the proposed "exchange between core and memberships",
    RL-555/556)* — the same reconstructed values can be described with a transformed core and the inverse transformation
    in the factor matrices (Kolda & Bader 2009, SIAM Review 51(3), §4.3, Tucker models; "rotational ambiguity" in NMF:
    "rotation" = any invertible transformation; non-negativity limits it). *[RL-558: "rotational" is the literature's word (factor analysis, Thurstone 1935, 1947: rotating the factor axes) for any invertible change of community axes; absorbing a link is an oblique change (axes tilt towards each other), not a rigid rotation.]* Two directions: link → memberships
    (absorption, term 8) and memberships → link (term 27). Factor-analysis counterpart: fixing non-zero cross-loadings at 0
-   "usually lead[s] to overestimated factor correlations" (Asparouhov & Muthén 2009, SEM 16(3), p. 398).
+   "usually lead[s] to overestimated factor correlations" (Asparouhov & Muthén 2009, SEM 16(3), p. 398). Proofs and checks:
+   the identity [R1](plans/ticket107_layer2/proofs_and_checks.md#r1); with a pure entity for every community, the only rigid rotations that keep memberships
+   non-negative are relabellings ([R11](plans/ticket107_layer2/proofs_and_checks.md#r11)), and non-negative transformations with non-negative inverses are
+   relabellings and rescalings ([R9](plans/ticket107_layer2/proofs_and_checks.md#r9)).
 27. **False between-community link** *(owner 2026-12-11, RL-557: "for planted worlds, I think we better use false
    between-community link"; replaces "false detection" of RL-503 for planted worlds)* — an off-diagonal core cell in a fit
    of a planted world whose true core has no link there (the memberships → link direction of term 26, measured where the
-   truth is known). Exact version impossible when both facets have a pure entity for every community (R10).
+   truth is known). Exact version impossible when both facets have a pure entity for every community ([R10](plans/ticket107_layer2/proofs_and_checks.md#r10)).
 
 **Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21) have the fields: status;
 definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to
@@ -1146,7 +1155,7 @@ and U^(a)Z, U^(b)Zᵀ are non-negative factor matrices. Every reconstructed tie 
 prediction of that relation are unchanged: community links (off-diagonal cells of Z) can always be rewritten as mixed
 memberships of either facet. Worked example, K = 2: articles a1 (pure community 1) and a2 (pure 2), journal J. Interpretation A:
 J pure in 1, community link Z_12 = 0.5 → reconstructed J–a1 : J–a2 = 1 : 0.5. Interpretation B: J mixed (2/3, 1/3), Z diagonal →
-the same 1 : 0.5. The data of this relation hold only that ratio.
+the same 1 : 0.5. The data of this relation hold only that ratio. Proof and literature: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1).
 *[Correction 2026-12-07 (RL-519): "never" holds for relations between two different facets. In a relation of a facet
 with itself (article×article) both ends of a tie use the same loading rows, so a mixing M of the loadings enters at both
 ends and can imitate only a core matrix of the form M D Mᵀ (M non-negative, D diagonal): symmetric, and with every cross
@@ -1154,16 +1163,26 @@ cell at most the geometric mean of the two within cells, Z_kl ≤ √(Z_kk Z_ll)
 (b, a): within a² + b² ≥ cross 2ab because (a − b)² ≥ 0). A stronger article×article community link can be told apart
 from mixed loadings within the relation itself. Planted article×article links (Z_kl = ρ √(Z_kk Z_ll), ρ ≤ 0.6) were all
 below this limit.]*
+*[2026-12-11, RL-562: the correction above assumes the diagonal is observed; it is [R7](plans/ticket107_layer2/proofs_and_checks.md#r7) (unmasked diagonal).
+Our article×article matrix has its diagonal masked; for that case the single-matrix statement is open ([R7′](plans/ticket107_layer2/proofs_and_checks.md#r7p)), so
+"can be told apart within the relation itself" is not established for our data. It is not needed there: articles also
+enter other relational matrices, where [R6](plans/ticket107_layer2/proofs_and_checks.md#r6) applies.]*
 
 **Across relations: sometimes.** A facet's factor matrix is shared by all its relations. Moving a community link of
 relation r into facet f's memberships changes f's rows for every relation of f; the other relations' cores would need
-compensating cells that would have to be negative, so the rewrite is no longer free. What can separate the two interpretations:
+compensating cells that would have to be negative, so the rewrite is no longer free (proven for exact fits when every
+community has a pure entity in the facets involved and the other relational matrices have diagonal true cores:
+[R5](plans/ticket107_layer2/proofs_and_checks.md#r5), [R6](plans/ticket107_layer2/proofs_and_checks.md#r6); E15). What can separate the two interpretations:
 (i) across relations — a community link shows cross-community ties in one relation only, mixed memberships in every
 relation of the entity; (ii) across entities — a community link spreads cross-community ties over all members in
 proportion to their ties, mixed memberships concentrate them on particular entities; (iii) pure entities — if a
 community's purest members carry no cross-community ties, a community-wide link is ruled out (the "pure node" condition
 of mixed-membership blockmodel identifiability: Mao, Sarkar & Chakrabarti 2021, JASA 116:1928; without pure nodes,
-"sufficiently scattered" memberships: Huang & Fu 2019, ICML). Where none holds, only an assumption decides (a preference
+"sufficiently scattered" memberships: Huang & Fu 2019, ICML). *[RL-562: within one relational matrix these results give
+uniqueness only among alternatives that are themselves constrained, e.g. also have pure nodes ([R2](plans/ticket107_layer2/proofs_and_checks.md#r2)); across
+relational matrices pure entities pin the memberships without that assumption ([R4](plans/ticket107_layer2/proofs_and_checks.md#r4)–[R6](plans/ticket107_layer2/proofs_and_checks.md#r6)); the reverse
+re-description, mixed memberships as a link, is excluded exactly by pure entities in both facets ([R10](plans/ticket107_layer2/proofs_and_checks.md#r10), term 27).]*
+Where none holds, only an assumption decides (a preference
 for pure memberships puts between-community structure into the core; a preference for diagonal cores into memberships).
 
 **Model families.** Hard memberships with a full core (stochastic blockmodel; orthogonal NMTF, Ding et al. 2006, KDD) can
@@ -1178,7 +1197,10 @@ Admissible-link range and homogeneity measurement (term 12): use (ii) and (iii),
 unavailable; they give a range and a parsimony indication, not a verdict, because within one relation the two interpretations
 are the same fit.
 
-### E14. Why does a community link absorbed into shared memberships leave a seesaw, and what is the no-link yardstick?
+Related terms: 7 (single-relation facet), 8 (absorption), 26 (rotational ambiguity between the core and the factor
+matrices), 27 (false between-community link).
+
+### E14. How can a community link absorbed into shared memberships leave a seesaw, and what is the no-link yardstick?
 *(2026-12-05, owner's question after RL-504: "please explain this claim in a bit more details … Also please explain what
 does the yardstick substantively means and how did we get it".)* Terms: terminology section, terms 1–10.
 *Follow-ups the same day: absorption at both ends of a relation (RL-506) and the owner's precision request ("You should
@@ -1189,8 +1211,12 @@ communities; K = 4 in the trial.
 RL-510–512): the child gradient includes the λ_child term; two exact properties of a stationary point added; the split
 between the two factor matrices, "each loading stops short" and the seesaw are possible outcomes, not consequences; β uses
 absolute amounts (term 9); results of the checks are in RL-512, not here.*
+*Revised 2026-12-11 (RL-562): title "Why does … leave" → "How can … leave" (a seesaw is possible, not necessary); the
+stationary-point section rewritten (the two properties are exact only at an interior stationary point; proofs and checks
+in `plans/ticket107_layer2/proofs_and_checks.md`); the single-relation-facet sentence corrected (equal fits, not a better fit); the yardstick section
+restructured with the decided rule first; approach numbers replaced by names (term 20).*
 
-**Setting.** Approach 2. Relation r = child×article: row facet children, column facet articles, data matrix
+**Setting.** Article×article approach. Relation r = child×article: row facet children, column facet articles, data matrix
 X^(child,article). Two communities k ≠ l. Suppose the data of r contain a community link from k to l: k-children have,
 besides their ties to k-articles, some ties to l-articles; no other relation has a community link between k and l.
 
@@ -1254,31 +1280,45 @@ A cell where the reconstruction is below the data (x > x̂) pushes the loading u
 For an l-article j and c = k: child×article pushes U^(article)_jk up (ties from k-children that the reconstruction
 misses); article×journal, article×affiliation and article×article push it down (reconstructed tie weight on cells with
 k-journals, k-organisations, k-articles where the data have none). The step follows the weighted sum, so the loading
-settles where the pushes balance. The child word-similarity term reads children's membership shares with the column
+settles where the pushes balance. The child word-similarity term uses children's membership shares with the column
 weights computed without gradient, so its gradient reaches only the children's factor matrix — and there it is part of
 the balance: for a child loading the gradient is the w_r-weighted sum over parent×child and child×article **plus**
 λ_child times the gradient of the word-similarity term, which pulls the child's shares toward those of the children it is
-W-tied to and so can favour or oppose a rise of U^(child)_il (it favours it if those children are l-children). Approach 1:
-articles take part in child×article, author×article, article×journal.
+W-tied to and so can favour or oppose a rise of U^(child)_il (it favours it if those children are l-children). Author-facet
+approach: articles take part in child×article, author×article, article×journal.
 
-**What a stationary point fixes exactly.** Two directions of change leave everything else as it is, so the loss must be
-flat along them at a stationary point (Adam with clamping ends near one; the clamp does not block these directions). *[2026-12-11, RL-561 correction: the clamp does block scaling down for cells at the floor 1e-7 (off-diagonal core cells, small loadings), so (1) and (2) hold exactly only at an interior stationary point; with the floor they hold up to Σ over floor cells of 1e-7 × their (non-negative) gradient, and the fits stop on a relative loss change < 1e-4 over 20 epochs, not at exact stationarity (`fit/solver.py`). Whether the λ_child term is unchanged by a row rescaling depends on whether its memberships use column weights that the row affects — to be checked in the written proof. Measured agreement: RL-510, RL-512.]*
-(1) Multiply relation r's core matrix by a constant c: only relation r changes, and the derivative of its generalised KL
-loss at c = 1 is the reconstructed minus the data tie weight over its loss cells Ω_r, so
+**What a stationary point fixes** *(rewritten 2026-12-11, RL-562; the earlier text called both properties exact, said
+the clamp does not block them and that the λ_child term adds nothing — corrected; RL-561)*. Two directions of change leave
+everything else as it is: (1) multiplying relational matrix r's core matrix by a constant c changes only X̂_r; (2)
+multiplying entity i's row of its factor matrix by c changes only that entity's reconstructed values. Where the loss is
+flat along them they give (proofs and checks: [S1](plans/ticket107_layer2/proofs_and_checks.md#s1), [S2](plans/ticket107_layer2/proofs_and_checks.md#s2)):
 
-$$\sum_{(i,j)\in\Omega_r}\hat x^{(r)}_{ij}=\sum_{(i,j)\in\Omega_r}x^{(r)}_{ij}$$
+(1) each relational matrix's total is reconstructed,
 
-(each relation's total is reconstructed). (2) Multiply entity i's row of its factor matrix by a constant: the derivative is
-the w_r-weighted sum of the entity's residual tie totals in its relations, and the λ_child term adds nothing because the
-entity's membership shares do not change when its row is rescaled. So, for every entity i of facet f,
+$$\sum_{(i,j)\in\Omega_r}\hat x^{(r)}_{ij}=\sum_{(i,j)\in\Omega_r}x^{(r)}_{ij};$$
+
+(2) for every entity i of facet f, its relation-weighted residual tie totals sum to zero,
 
 $$\sum_{r\ni f}w_r\Big(\sum_{j}\hat x^{(r)}_{ij}-\sum_{j}x^{(r)}_{ij}\Big)=0$$
 
-(sums over i's cells in Ω_r: its row, or its column where f is r's column facet, both for article×article). Generalised
-KL preserves row and column sums within one matrix in two-factor NMF (Ho & Van Dooren 2008); with shared factor
-matrices only these two weaker statements hold. Consequence: for an entity in two relations (children) a deficit in one
-relation is an excess in the other, in the ratio of the relation weights, at every stationary point and with or without
-a community link. Offsets between relations are therefore always present at the level of entities' tie totals; a
+(sums over i's cells in Ω_r: its row, or its column where f is r's column facet, both for article×article).
+
+When they hold:
+- *Exactly only at an interior stationary point.* Cells at the floor 1e-7 cannot move down, so scaling down is blocked for
+  them. With such cells the reconstructed total in (1) exceeds the data total by a small non-negative amount (1e-7 × the
+  floor cells' gradients ÷ w_r), and (2) is off by a term of the same kind.
+- *The fits stop before exact stationarity:* when the relative loss change over 20 epochs falls below 1e-4
+  (`fit/solver.py`). Measured agreement: reconstructed ÷ data total per relational matrix 0.987–1.007 (RL-510); per-entity
+  weighted residual across relational matrices 0.1–0.4 % (RL-512). Values below 1 in (1) cannot come from the floor.
+- *Children have an extra term in (2).* The child word-similarity term uses children's loadings divided by their column L2
+  norms (differentiable); rescaling one child's row changes those norms and so every child's normalised values a little.
+  Toy check: about 0.5 % of a typical gradient row; zero when the norms are detached (RL-562). For other facets, and for
+  (1), the child term has no gradient along these directions (its column weights are computed without gradient).
+
+Generalised KL preserves row and column sums within one matrix in two-factor NMF (Ho & Van Dooren 2008); with shared factor
+matrices only these two weaker statements hold. Consequence: for an entity in two relational matrices (children) a deficit
+in one is, up to the terms above, an excess in the other, in the ratio of the relation weights, with or without a
+community link. Offsets between relational matrices are therefore always present at the level of entities' tie totals; a
 community link absorbed into shared loadings can only show as such offsets concentrating on one community pair.
 
 **The split and the seesaw — what follows and what does not.** What follows from the model: moving a relation-specific
@@ -1292,12 +1332,17 @@ loss rises with it at the value r alone would choose, the best value for the who
 the cores and other loadings can offset or redistribute the side-effects. So the seesaw — the pair {k, l} under-reconstructed in
 X_r (β_r{k, l} < 1) and over-reconstructed in another relation of an absorbing facet (β_r′{k, l} > 1) — is a possible outcome, the
 pattern expected when (ii) holds and the side-effects are not offset, not a necessary one. The toy (below) and the planted
-worlds show that it occurs, not that it must (an article×article community link never left one toward child×article). The score
+worlds show that it occurs, not that it must (an article×article community link never left one toward child×article).
+Under the pinning assumptions (a pure entity for every community, diagonal true cores in the other relational matrices)
+exact absorption is impossible ([R5](plans/ticket107_layer2/proofs_and_checks.md#r5), [R6](plans/ticket107_layer2/proofs_and_checks.md#r6)), so some misfit must remain; how large, and whether it takes
+the form of a seesaw, is not covered ([open item](plans/ticket107_layer2/proofs_and_checks.md#open-approx)). The score
 min(1 − β_r, β_r′ − 1) is computed for every relation r′ that shares a facet with r, so it covers absorption in either factor matrix. A pair
 under-reconstructed in X_r with r′ at β_r′ ≈ 1 is a community link the fit missed, not one absorbed into shared loadings.
 **Single-relation facet:** if one facet of r takes part in no other relation, absorption in its factor matrix has no side-effect, absorbing
-there is exact and free (U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, E13), and the fit can put all of it there, leaving no seesaw. Option
-(a) is the better fit; the absorbing solution is where the production fit can end (RL-503).
+there is exact and free (U_a Z U_bᵀ = U_a (U_b Zᵀ)ᵀ, E13, [R1](plans/ticket107_layer2/proofs_and_checks.md#r1)), and the fit can put all of it there, leaving no
+seesaw. Option (a) and full absorption there are then the same fit; which one a fit ends in is decided by the optimisation
+path (initialisation, steps), not by the loss; in planted worlds the production fits ended in the absorbing one (RL-503).
+*[Corrected 2026-12-11, RL-562: earlier "Option (a) is the better fit".]*
 
 **Worked example (toy; scratch scripts, not fits; K = 2).** Communities k, l; groups fixed by construction (the truth):
 10 k-children and 10 l-children, 10 k-articles and 10 l-articles, 2 k-parents and 2 l-parents (step 2 also 2 k-journals
@@ -1337,34 +1382,49 @@ seesaw. (ii) Articles also in article×journal: smallest sum at η_child = 0.110
 only, η_child 0.168: 0.65; article factor matrix only, η_article 0.167: 0.97); β_child×article 0.96, β_parent×child 1.79,
 β_article×journal 1.84; seesaw score 0.04 toward each.
 
-*Where a seesaw can show, approach 2* (other relations of each facet of the relation carrying the community link; "free"
+*Where a seesaw can show, article×article approach* (other relations of each facet of the relation carrying the community link; "free"
 = a facet in no other relation). parent×child: parents free; children → child×article. child×article: children →
 parent×child; articles → article×affiliation, article×article, article×journal; no free facet. article×article: both
 facets articles → child×article, article×affiliation, article×journal; no free facet. article×affiliation: organisations
 free. article×journal: journals free. A free facet is not always used alone: in planted parent×child worlds children also
 absorbed part (RL-503, RL-504).
 
-**The no-link yardstick.** How obtained: the planted worlds with ρ = 0 (RL-485–488, RL-503) have no community link in any
-relation (diagonal true cores); their ties are Poisson draws from the true memberships and cores, at the trial's sizes,
-missing rows and hold-out rules, fitted with production settings. In each such fit, β is computed for every relation and
-community pair and the seesaw score for every ordered pair of relations sharing a facet (14 in approach 2) and every
-community pair (6): 84 scores per fit; 5 fitted-truth worlds → 420 scores; their 95th percentile is the yardstick (values
-in RL-504). What it means: every seesaw score in these worlds is produced by something other than a community link —
-sampling of ties, the hold-out, regularisers, relation weights, an imperfect or local-optimum fit, and re-estimation of the
-truth's own mixed memberships. The yardstick is the size of seesaw the method produces on its own; a real score above it
-is larger than 95 % of those (a 5 % false-alarm level per score). A score s means the pair is reconstructed at most (1 − s) of
-its data share in r and at least (1 + s) in r′. Limits: (1) pooled over relation pairs whose noise differs (article×article
-is noisier), so a relation-pair-specific no-link percentile is the sharper yardstick where enough scores exist; (2) few
-worlds (5 per truth), and scores within one fit share β values, so the percentile is uncertain (bootstrap over worlds:
-RL-505); (3) the worlds are as realistic as the model (Poisson ties from the model's own form), and synthetic
-worlds give a different value; (4) over many real scores about 5 % exceed it by chance, so the count and the consistency
-of a flagged pair across seeds and hold-out groups matter more than any single exceedance; where possible compare with
-no-link worlds built from the same real fits (same communities, same numbering). *(2026-12-06, review point 7:)* with 5
-worlds it is an **exploratory pooled no-link reference**, not a calibrated significance threshold; the bootstrap was over
-worlds (whole worlds resampled), which with 5 worlds still understates the uncertainty. Sharper versions need more worlds
-(RL-511 (g): 50 no-link worlds): a per-relation-pair 95th percentile, and a family-wise one — the 95th percentile over
-worlds of each world's largest score, which controls the chance of any false flag among a fit's 84 scores rather than per
-score. *(2026-12-09, RL-527:)* the pooled 95th percentile is 5 % only on average over the 84 cells (cell = relation pair × dimension pair); per cell its no-link rate is 0–80 % (the worlds inherit the real fits' pattern per dimension pair), 0–27 % per relation pair. Read each score against the same cell in the no-link worlds (empirical p-value, smallest 1/51 with 50 worlds), and claims about real data against the family-wise reference; Bonferroni / Holm need p-values below 0.05/84 and so ≈ 1,700 worlds. The 99th percentile (0.054) shrinks but does not remove the per-cell spread (0–5.5 % per relation pair) and loses weak article×article links (31 → 17 of 40 at ρ 0.1). *(2026-12-09, owner DECIDED, RL-528:)* seesaw scores are read per cell: p_c = (1 + number of no-link worlds with a score ≥ the real median over fits) ÷ (1 + number of worlds). Meaning: a model check of "the fitted K-4 description without community links is the whole truth" (the fitted model generates the reference), not a test of a link; a small p admits a link, structure outside the model (e.g. blocks of co-authorship ties from authors with several articles), or differences between how the worlds and the real data are generated. One-sided (a seesaw needs s > 0 and a small p); conservative (median of fits vs single-fit worlds); steps of 1/51 with 50 worlds; conditional on the fitted dimensions.
+**The no-link yardstick** *(restructured 2026-12-11, RL-562: decided rule first, history after it, numbers in the
+records)*.
+
+*Decided rule (owner, 2026-12-09, RL-528).* Each seesaw comparison (X_{r1} → X_{r2}, {k, l}; term 10) is compared with the
+same comparison in N no-link worlds generated from the fitted model with diagonal cores. The real score s_real is the
+median over the real fits, and
+
+$$p = \frac{1 + \#\{\text{worlds with } s_w \ge s_\text{real}\}}{N+1}.$$
+
+A score s means β ≤ 1 − s in X_{r1} and β ≥ 1 + s in X_{r2}. The rule is a model check of "the fitted K-4 description
+without community links is the whole truth" (the fitted model generates the reference), not a test of a link: a small p
+admits a link, structure outside the model (e.g. blocks of co-authorship ties from authors with several articles), or
+differences between how the worlds and the real data are generated; a large p means reproducible without a link under
+that world type, not evidence of no link. One-sided (a seesaw needs s > 0 and a small p). Probably conservative, not
+shown: the real score is a median over fits, each world score comes from a single fit (not like-for-like, RL-554). The
+smallest possible p is 1/(N + 1) (1/51 with 50 worlds). Conditional on the fitted communities. Threshold and multiplicity
+(84 seesaw comparisons in the article×article approach, 60 in the author-facet approach) are open (point 2.6 of the RL-538
+review). Consistency of a comparison across seeds and hold-out groups matters more than a single small p.
+
+*What the worlds are.* The no-link worlds have no community link in any relational matrix (diagonal true cores); their
+ties are Poisson draws from the memberships and cores, at the data set's sizes, missing rows and hold-out rules, fitted
+with production settings. Every seesaw score in them is produced by something other than a community link: sampling of
+ties, the hold-out, regularisers, relation weights, an imperfect or local-optimum fit, and re-estimation of the truth's
+own mixed memberships. The reference is the size of seesaw the method produces on its own, comparison by comparison. The
+worlds are only as realistic as the model (Poisson ties from the model's own form).
+
+*Why per comparison, not pooled (history).* The first yardstick (RL-504) was the 95th percentile of all 84 scores per fit
+pooled over 5 planted worlds with ρ = 0 (RL-485–488, RL-503). Its limits: comparisons with different noise pooled
+together (article×article is noisier); few worlds, and scores within one fit share β values, so the percentile is
+uncertain (a bootstrap over worlds, RL-505, still understates it); an exploratory reference, not a calibrated threshold
+(review point 7, 2026-12-06). With 50 worlds (RL-511 (g)) the pooled percentile turned out to have false-alarm rates far
+from 5 % for individual comparisons and relation pairs, because the worlds inherit the real fits' pattern per community
+pair; a higher pooled percentile narrows but does not remove this spread and loses weak article×article links (numbers:
+RL-527). Hence the per-comparison rule. A family-wise reference (the 95th percentile over worlds of each world's largest
+score) would control the chance of any false flag among all comparisons; Bonferroni / Holm on per-comparison p-values need
+p below 0.05/84, i.e. about 1,700 worlds.
 
 ### E15. Outside single-relation facets, what lets the fit tell a community link from mixed loadings, and when does that fail?
 *(2026-12-07, owner: "We agreed that for leaf facets and their entities we cannot distinguish ... But what allows us to
@@ -1386,9 +1446,14 @@ ties in r′ wherever the entity's ties there stay within one dimension (the see
 
 *[2026-12-10, RL-549: proof and conditions of "needs a negative cell". If every community has a pure entity in facets A and C and the other matrix X_r′ (A×C) has a diagonal positive core D, any exact rewrite U_A′ = U_A S, U_C′ = U_C T, core Z′ needs S, T ≥ 0 (pure rows) and S Z′ Tᵀ = D (full column rank), so S⁻¹ = Z′ Tᵀ D⁻¹ ≥ 0; a non-negative matrix with a non-negative inverse is monomial (Berman & Plemmons 1994, p. 2; Plemmons & Cline 1972), i.e. a relabelling/rescaling: A's memberships cannot be mixed. Checked: 147,425 random matrices K 2–5, SymPy K 2. Does not cover: communities without pure entities; X_r′ with links of its own (failure 1); approximate fits (how large the cost is, failure 2); whether the fit chooses or we detect the absorbed description.]*
 
-*[2026-12-10, RL-551: Lean-checked (fit/lean/AnchorsStayPure.lean, standard axioms only): any exact non-negative alternative of X_{r2} = U_A diag(d) U_Cᵀ (d > 0, a pure entity per community in A and C) keeps every pure A-entity pure (rank-free). Final combinatorial step (no diagonal-core description of a linked X_{r1}) not formalised. Literature: the core is a special case of NMF uniqueness when both factors are separable / sufficiently scattered (Donoho & Stodden 2003; Laurberg et al. 2008; Huang, Sidiropoulos & Swami 2014; review Fu et al. 2019), which pins the whole U_A up to relabelling and rescaling; single-matrix tri-factorisation non-identifiable without such conditions (Saha, Barbarino & Gillis 2025 preprint); MMSB analogue Mao, Sarkar & Chakrabarti 2021. Exact results; noise not covered.]*
+*[2026-12-10, RL-551: Lean-checked (fit/lean/AnchorsStayPure.lean, standard axioms only): any exact non-negative alternative of X_{r2} = U_A diag(d) U_Cᵀ (d > 0, a pure entity per community in A and C) keeps every pure A-entity pure (rank-free). Final combinatorial step (no diagonal-core description of a linked X_{r1}) not formalised *(superseded: formalised RL-554, note below)*. Literature: the core is a special case of NMF uniqueness when both factors are separable / sufficiently scattered (Donoho & Stodden 2003; Laurberg et al. 2008; Huang, Sidiropoulos & Swami 2014; review Fu et al. 2019), which pins the whole U_A up to relabelling and rescaling; single-matrix tri-factorisation non-identifiable without such conditions (Saha, Barbarino & Gillis 2025 preprint); MMSB analogue Mao, Sarkar & Chakrabarti 2021. Exact results; noise not covered.]*
 
 *[2026-12-10, RL-553: literature read at theorem level (full texts of Fu et al. 2019, Saha et al. 2025, Mao et al. 2021). Single-matrix non-identifiability = Saha, Barbarino & Gillis 2025 §4 (same identity as E13); their Thm 4.1 / 4.2 and Mao et al. Thm 2.1 give uniqueness only among alternatives that are themselves constrained (pure entities / minimal core volume / memberships summing to 1). Pinning step = Huang, Sidiropoulos & Swami 2014 (both factors sufficiently scattered ⇒ any exact NMF of the same size equal up to relabelling and rescaling; statement read in Fu et al. 2019; pure entities ⇒ sufficiently scattered, Saha et al. §2). Collective corollary not found in the literature; two-line consequence. Exact results only.]*
+
+*[2026-12-11, RL-562: current status. The final step is formalised (Lean, RL-554): [R5](plans/ticket107_layer2/proofs_and_checks.md#r5) (two-facet) and [R6](plans/ticket107_layer2/proofs_and_checks.md#r6)
+(same-facet), resting on [R4](plans/ticket107_layer2/proofs_and_checks.md#r4) (pure entities stay pure) and [R9](plans/ticket107_layer2/proofs_and_checks.md#r9) (monomial lemma). Within one relational matrix,
+uniqueness only among constrained alternatives ([R2](plans/ticket107_layer2/proofs_and_checks.md#r2)). Reverse direction, mixed memberships re-described as a
+link: excluded exactly by pure entities in both facets ([R10](plans/ticket107_layer2/proofs_and_checks.md#r10)). Approximate fits: not covered ([open item](plans/ticket107_layer2/proofs_and_checks.md#open-approx)).]*
 
 **Why triangulation through other facets does not, in general, bring the single-relation problem back.** The evidence in
 r′ is not a measure of individual partners' loadings: an added loading on l predicts ties to all of dimension l, so giving
@@ -1404,17 +1469,23 @@ l (E13 (iii)).
    Example: M = [[1, 0.2], [0.2, 1]] in every facet gives M Mᵀ = [[1.04, 0.4], [0.4, 1.04]], a community link of 0.4 in
    every relation. "Between-community ties in every relation" and "every entity partly on both dimensions" (overlapping
    dimensions) are then one fit; no entity is pure, so nothing anchors the distinction. A single-relation facet is the
-   special case: with one relation, any core factors this way (M_b = Zᵀ, the other matrices identity).
+   special case: with one relation, any core factors this way (M_b = Zᵀ, the other matrices identity). *[RL-562: if the
+   diagonal-core description has a pure entity for every community in both facets of a relational matrix, no exact
+   description with a link exists for that matrix ([R10](plans/ticket107_layer2/proofs_and_checks.md#r10)); so both descriptions can be exact only if the mixed
+   description lacks pure entities in a facet.]*
 2. *Few ties.* What the mixed description costs in r′ grows with the entity's ties in r′. An entity with ties in one
    relation only behaves like an entity of a single-relation facet, whatever its facet.
-3. *The search.* Identifiable in principle is not found in practice: when the fit keeps cores diagonal, the evidence shows
-   only as misfit (seesaw measurement), not as a community link in the core.
+3. *The search.* Identifiable in principle is not found in practice: when the fit keeps cores diagonal, the evidence can
+   show only as misfit, not as a community link in the core; that the misfit is a seesaw is possible, not necessary (E14;
+   a planted counterexample: [open item](plans/ticket107_layer2/proofs_and_checks.md#open-approx)).
 
 **Relations of a facet with itself (article×article).** Both ends use the same loading rows, so the imitating mixing M
 must satisfy M D Mᵀ = Z (E13 correction): Z = [[1, 0.3], [0.3, 1]] is imitated by A-articles (0.988, 0.152) and
 B-articles (0.152, 0.988) with an identity core matrix; multiplying every article row by Z itself would give within-A
 ties of 1.09 instead of 1. Undoing this mixing in the articles' other relations needs M⁻¹ = [[1.036, −0.159], [−0.159,
-1.036]], again negative cells. A community link with a cross cell above √(Z_kk Z_ll) cannot be imitated at all.
+1.036]], again negative cells. A community link with a cross cell above √(Z_kk Z_ll) cannot be imitated at all when the
+diagonal is observed ([R7](plans/ticket107_layer2/proofs_and_checks.md#r7)); with our masked diagonal this single-matrix statement is open ([R7′](plans/ticket107_layer2/proofs_and_checks.md#r7p)), and
+[R6](plans/ticket107_layer2/proofs_and_checks.md#r6) covers article×article through the articles' other relational matrices.
 
 **Within a single-relation facet**, the rewrite U^(b)Zᵀ applies one matrix to every entity of the facet: a community link
 is the same fit as one common re-mixing of all its entities (E13). Mixing concentrated on particular entities (bridges)

@@ -3899,3 +3899,7 @@ considered, recommended "cross-relation local misfit" (SEM local fit); not adopt
 *[2026-12-11, **RL-559**: glossary entry structure approved for the backstage GLOSSARY (owner); term 10 (seesaw)
 restructured as the pilot. **Future task (owner):** a smaller glossary for the article submission with essential
 definitions only.]*
+*[2026-12-11, **RL-562**: proofs and checks moved to `plans/ticket107_layer2/proofs_and_checks.md` (anchors per claim;
+GLOSSARY links to them). New: R11 (no rigid rotation except relabelling with pure entities), S1/S2 (per-matrix totals and
+per-entity residual balance: exact only at an interior stationary point; children have a small λ_child term through the
+column norms). GLOSSARY E13–E15 and terms 7–10, 22, 25–27 brought in line.]*

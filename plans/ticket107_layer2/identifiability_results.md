@@ -1,4 +1,4 @@
-# Community links vs mixed memberships: identifiability results, sources, proofs and checks
+# Community links vs mixed memberships: identifiability results and sources
 
 *Ticket 107, M1. Started 2026-12-10 (RL-554) at the owner's request: "the new way to formulate the claims/theorems relying
 on the existing literature should be well documented on git, including terms like separable or sufficiently scattered";
@@ -7,8 +7,8 @@ have a proof … checked via lean, sympy or somehow else". Records: RUN_LOG RL-5
 22–25.*
 
 This file is the reference for every mathematical claim about whether a community link can be told apart from mixed
-memberships. Each result says whether it is **literature** (cited, with theorem number and how it was read), **derived**
-(our proof, with the checks run), or **open**.
+memberships. Each result says whether it is **literature** (cited, with theorem number and how we interpreted it), **derived**
+(our proof, with the checks run), or **open**. Proofs and checks: [`proofs_and_checks.md`](proofs_and_checks.md) (since RL-562).
 
 ## 1. Setting and notation
 
@@ -65,69 +65,20 @@ Our fits impose no such requirement. So only results about unconstrained alterna
 | R1 | **One two-facet matrix: link ≡ mixing.** For any non-negative core, $U Z V^\top = U\,I\,(VZ^\top)^\top = (UZ)\,I\,V^\top$, so a link can always be moved into either facet's memberships without changing any reconstructed value. Hence in a single-relation facet a link and mixed memberships are the same fit. | literature | Saha et al. (2025), §4 ("order-2 nTD can never be identifiable"); our E13, GLOSSARY 7 | identity (one line); planted worlds RL-503 (single-relation facets: recovery 0.000 at every ρ) |
 | R2 | **One matrix with pure entities: uniqueness only among constrained alternatives.** If both factors are separable and $r = \mathrm{rank}(X)$, the tri-factorisation is essentially unique *among alternatives whose factors are also separable* (Thm 4.1); with sufficiently scattered factors, unique *among alternatives of minimal $\lvert\det G\rvert$ with column sums 1* (Thm 4.2). Same-facet analogue: mixed-membership blockmodel identifiable with a pure node per community and full-rank core (Mao et al. Thm 2.1); the proof assumes the alternative also has pure nodes and memberships summing to 1. | literature | Saha et al. (2025) Thms 4.1, 4.2 (full text read); Mao, Sarkar & Chakrabarti (2021) Thm 2.1 and proof (arXiv 1709.00407, read) | — (cited). Consequence: the absorbed description (no pure entities) is excluded only by assumption |
 | R3 | **NMF uniqueness, unconstrained alternative.** If both factors of $X = WH^\top$ are sufficiently scattered, every exact non-negative factorisation of the same size equals $(W\Pi D, H\Pi D^{-1})$. | literature | Huang, Sidiropoulos & Swami (2014), *IEEE TSP* 62(1); statement read in Fu et al. (2019) §IV (two of its authors wrote the original). Original not read. | — (cited) |
-| R4 | **Pure entities stay pure.** If $X_{r_2} = U_A\,\mathrm{diag}(d)\,U_C^\top$ with $d > 0$ and pure entities for every community in A and C, then in *every* exact non-negative alternative $U_A' Z' U_C'^\top$ each pure A-entity's new row has at most one non-zero cell. (Special case of R3, but proven independently and without rank arguments.) | derived | §4.1 | **Lean** `anchors_stay_pure` (with `row_at_most_one`) |
-| R5 | **Collective corollary, two-facet.** Truth: $X_{r_1} = U_A Z_1 U_B^\top$ with $Z_{1,kk} > 0$ and a link $Z_{1,kl} > 0$ ($k \ne l$); $X_{r_2} = U_A\,\mathrm{diag}(d_2)\,U_C^\top$, $X_{r_3} = U_B\,\mathrm{diag}(d_3)\,U_D^\top$, $d_2, d_3 > 0$; pure entities for every community in A, B, C, D. Then **no exact non-negative alternative with a diagonal core for $X_{r_1}$ exists** (any non-negative cores for $X_{r_2}$, $X_{r_3}$; all four factor matrices replaced): the link cannot be absorbed exactly. | derived (not found in the literature, RL-553) | §4.2 | **Lean** `no_exact_absorption`; model level RL-546 (two-facet design: loss 0.0179 > 0) |
-| R6 | **Collective corollary, same-facet.** Truth: $X_{r_1} = U_A Z_1 U_A^\top$ observed off the diagonal only, with a link $Z_{1,kl} > 0$; A also enters $X_{r_2} = U_A\,\mathrm{diag}(d_2)\,U_C^\top$, $d_2 > 0$; pure entities in A and C. Then no exact non-negative alternative with a diagonal core for $X_{r_1}$ (equal on all off-diagonal cells) exists. | derived | §4.3 | **Lean** `no_exact_absorption_same_facet`; model level RL-546 (same-facet design) |
-| R7 | **One same-facet matrix, diagonal not masked.** If $U$ has full column rank and $U Z U^\top = U' D U'^\top$ with $D \ge 0$ diagonal, then Z is symmetric positive semidefinite. For K = 3 with one zero cell ($Z_{kl} = 0$, open triad) absorption exists iff $Z_{km}^2/(Z_{kk}Z_{mm}) + Z_{lm}^2/(Z_{ll}Z_{mm}) \le 1$. | derived (standard algebra) | §4.4 | SymPy + numerical, RL-547 C1–C3 (`fit/model_level_checks_rl547.py`) |
+| R4 | **Pure entities stay pure.** If $X_{r_2} = U_A\,\mathrm{diag}(d)\,U_C^\top$ with $d > 0$ and pure entities for every community in A and C, then in *every* exact non-negative alternative $U_A' Z' U_C'^\top$ each pure A-entity's new row has at most one non-zero cell. (Special case of R3, but proven independently and without rank arguments.) | derived | [proofs_and_checks.md#r4](proofs_and_checks.md#r4) | **Lean** `anchors_stay_pure` (with `row_at_most_one`) |
+| R5 | **Collective corollary, two-facet.** Truth: $X_{r_1} = U_A Z_1 U_B^\top$ with $Z_{1,kk} > 0$ and a link $Z_{1,kl} > 0$ ($k \ne l$); $X_{r_2} = U_A\,\mathrm{diag}(d_2)\,U_C^\top$, $X_{r_3} = U_B\,\mathrm{diag}(d_3)\,U_D^\top$, $d_2, d_3 > 0$; pure entities for every community in A, B, C, D. Then **no exact non-negative alternative with a diagonal core for $X_{r_1}$ exists** (any non-negative cores for $X_{r_2}$, $X_{r_3}$; all four factor matrices replaced): the link cannot be absorbed exactly. | derived (not found in the literature, RL-553) | [proofs_and_checks.md#r5](proofs_and_checks.md#r5) | **Lean** `no_exact_absorption`; model level RL-546 (two-facet design: loss 0.0179 > 0) |
+| R6 | **Collective corollary, same-facet.** Truth: $X_{r_1} = U_A Z_1 U_A^\top$ observed off the diagonal only, with a link $Z_{1,kl} > 0$; A also enters $X_{r_2} = U_A\,\mathrm{diag}(d_2)\,U_C^\top$, $d_2 > 0$; pure entities in A and C. Then no exact non-negative alternative with a diagonal core for $X_{r_1}$ (equal on all off-diagonal cells) exists. | derived | [proofs_and_checks.md#r6](proofs_and_checks.md#r6) | **Lean** `no_exact_absorption_same_facet`; model level RL-546 (same-facet design) |
+| R7 | **One same-facet matrix, diagonal not masked.** If $U$ has full column rank and $U Z U^\top = U' D U'^\top$ with $D \ge 0$ diagonal, then Z is symmetric positive semidefinite. For K = 3 with one zero cell ($Z_{kl} = 0$, open triad) absorption exists iff $Z_{km}^2/(Z_{kk}Z_{mm}) + Z_{lm}^2/(Z_{ll}Z_{mm}) \le 1$. | derived (standard algebra) | [proofs_and_checks.md#r7](proofs_and_checks.md#r7) | SymPy + numerical, RL-547 C1–C3 (`fit/model_level_checks_rl547.py`) |
 | R7′ | The same with the diagonal **masked** (our article×article matrix) | **open** | — | numerical only (RL-546 exp 1) |
-| R8 | **Relative link strength** (GLOSSARY 22): $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ (same-facet, symmetric part) is unchanged by rescaling communities; for two-facet matrices only the geometric mean $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$ is. | derived | rescaling algebra | SymPy, RL-547 C5–C6 |
-| R10 | **No exact spurious link (reverse direction).** If $X_{r} = U_A\,\mathrm{diag}(d)\,U_C^\top$ with $d > 0$ (no link) and pure entities for every community in A and C, then in every exact non-negative alternative $U_A' Z' U_C'^\top$ each row and each column of $Z'$ has at most one non-zero cell: $Z'$ is diagonal up to a relabelling of communities, so mixed memberships cannot be re-described exactly as a community link (no exact false between-community link). Without pure entities in a facet the reverse re-description can exist (§4.5, example). | derived (RL-555); also follows from R3 + R9 | §4.5 | **Lean** `no_exact_spurious_link` |
+| R8 | **Relative link strength** (GLOSSARY 22): $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ (same-facet, symmetric part) is unchanged by rescaling communities; for two-facet matrices only the geometric mean $\sqrt{Z_{kl}Z_{lk}/(Z_{kk}Z_{ll})}$ is. | derived | [proofs_and_checks.md#r8](proofs_and_checks.md#r8) | SymPy, RL-547 C5–C6 |
+| R10 | **No exact spurious link (reverse direction).** If $X_{r} = U_A\,\mathrm{diag}(d)\,U_C^\top$ with $d > 0$ (no link) and pure entities for every community in A and C, then in every exact non-negative alternative $U_A' Z' U_C'^\top$ each row and each column of $Z'$ has at most one non-zero cell: $Z'$ is diagonal up to a relabelling of communities, so mixed memberships cannot be re-described exactly as a community link (no exact false between-community link). Without pure entities in a facet the reverse re-description can exist ([example](proofs_and_checks.md#r10)). | derived (RL-555); also follows from R3 + R9 | [proofs_and_checks.md#r10](proofs_and_checks.md#r10) | **Lean** `no_exact_spurious_link` |
 | R9 | **Monomial lemma.** If $SM = I$ with S, M square and non-negative, S is monomial. | literature | Berman & Plemmons (1994); Plemmons & Cline (1972) | **Lean** `row_at_most_one`, `rows_distinct_columns`; numerical 147,425 matrices, SymPy K = 2 (RL-549, `fit/model_level_checks_rl549.py`) |
+| R11 | **No rigid rotation with pure entities.** If facet f has a pure entity for every community and $U^{(f)}T \ge 0$ for an orthogonal T, then T is a permutation matrix: the only rigid rotations that keep memberships non-negative are relabellings, so absorbing a link is an oblique change of axes (GLOSSARY 26). | derived (RL-562) | [proofs_and_checks.md#r11](proofs_and_checks.md#r11) | SymPy K = 2; numerical K = 3, 4 (`fit/model_level_checks_rl562.py`) |
 
 ## 4. Proofs of the derived results
 
-### 4.1 R4 (pure entities stay pure)
-Let $a(k)$ be a pure A-entity and $c(l)$ a pure C-entity, with rows $c_{A,k} e_k^\top$ and $c_{C,l} e_l^\top$. Read the
-equality $U_A' Z' U_C'^\top = U_A\,\mathrm{diag}(d)\,U_C^\top$ only at the cells $(a(k), c(l))$. With
-$S_{kj} = U'_{A,a(k)j}$ and $M_{jl} = (Z'U_C'^\top)_{j,c(l)} / e_l$, where $e_l = c_{A,l}\,d_l\,c_{C,l} > 0$, this gives
-$$SM = I,\qquad S \ge 0,\; M \ge 0 .$$
-By R9, each row of S has at most one non-zero cell. No rank argument is used, and nothing is assumed about the alternative
-beyond non-negativity.
-
-### 4.2 R5 (collective corollary, two-facet)
-1. By R4 applied to $X_{r_2}$, each pure A-entity loads in the alternative on at most one community. By R4 applied to
-   $X_{r_3}$, the same holds for each pure B-entity.
-2. With a diagonal core $\mathrm{diag}(g)$ for $X_{r_1}$, the cell between the pure-k A-entity and the pure-k B-entity is
-   $\sum_j U'_{A,a(k)j}\, g_j\, U'_{B,b(k)j}$. It equals $c_{A,k} Z_{1,kk} c_{B,k} > 0$, so some community j carries both.
-   The link cell (pure-k A, pure-l B) is $> 0$, so some community j′ carries both of those. The pure-k A-entity has a
-   single community, so $j = j'$: the pure-k and the pure-l B-entities both load only on j.
-3. Read $X_{r_3}$ at the cells (pure-k B, pure-l D) and (pure-l B, pure-l D). In the truth these are
-   $0$ (diagonal core, $k \ne l$) and $c_{B,l} d_{3,l} c_{D,l} > 0$. In the alternative both equal
-   (B-entity's loading on j) × $(Z_3' U_D'^\top)_{j, d(l)}$. The first forces the second factor to 0; then the second cell
-   is 0, a contradiction.
-
-### 4.3 R6 (same-facet)
-As §4.2, with one facet. Two pure A-entities are different entities, so their cell is off the diagonal and observed. The
-link cell (pure-k A, pure-l A) $> 0$ forces both onto one community j. Reading $X_{r_2}$ at (pure-k A, pure-l C) and
-(pure-l A, pure-l C) gives the same contradiction. The masked diagonal is never used.
-
-### 4.4 R7 (single same-facet matrix, unmasked)
-$U'DU'^\top$ is symmetric and positive semidefinite. If $UZU^\top = U'DU'^\top$, then $U(Z - Z^\top)U^\top = 0$, so
-$Z = Z^\top$ (full column rank). With a left inverse L ($LU = I$), $Z = L\,U'DU'^\top L^\top$ is positive semidefinite.
-For K = 3 the determinant condition and an explicit non-negative S with $SS^\top = Z$ give the iff (RL-547 C1, C2).
-
-### 4.5 R10 (no exact spurious link) and when the reverse direction exists
-1. By R4 applied to $X_r$, each pure A-entity's new row has at most one non-zero cell; by R4 applied to $X_r^\top$, the same
-   holds for each pure C-entity. Each such row has one, because the cell (pure-k A, pure-k C) is positive. Call the columns
-   $j(k)$ and $i(l)$.
-2. The cell (pure-k A, pure-l C) of the alternative is the single product $U'_{A,a(k)j(k)}\,Z'_{j(k)i(l)}\,U'_{C,c(l)i(l)}$.
-   In the truth it is 0 for $k \ne l$ and positive for $k = l$. So $Z'_{j(k)i(l)} = 0$ for $k \ne l$ and $\ne 0$ for $k = l$.
-3. Hence $j$ and $i$ are one-to-one, so (K finite) they reach every community, and every cell of $Z'$ is one of the cells in
-   step 2. Each row and column of $Z'$ has at most one non-zero cell.
-
-**When the reverse direction exists (example, exact arithmetic).** K = 2, $U_A = I$ (two pure A-entities), $D = I$, and two
-B-entities with rows $(3/4, 1/4)$ and $(1/4, 3/4)$ (no pure B-entity). $X = U_A D U_B^\top$ has rows $(3/4, 1/4)$ and
-$(1/4, 3/4)$. The alternative $U_B' = I$, $Z' = \begin{pmatrix}3/4 & 1/4\\ 1/4 & 3/4\end{pmatrix}$ gives the same X exactly and
-carries a link of relative link strength $1/3$. Adding pure B-entities $(1, 0)$ and $(0, 1)$ makes every link impossible
-(R10); this particular alternative would give $(1, 0)$ the row $(1,0)\,M^{-1} = (3/2, -1/2)$, with $M$ the core above, a
-negative cell (R9: the inverse of a non-monomial non-negative matrix has a negative cell). With only $(1, 0)$ added, a
-smaller one-directional link remains possible: $Z' = \begin{pmatrix}1 & 1/4\\ 0 & 3/4\end{pmatrix}$ with new B-rows $(1,0)$,
-$(0,1)$, $(2/3,1/3)$ (checked numerically, RL-555). Pure entities are needed for every community.
-
-**Collective form (identity).** If $U_A = U_{A0} M$ with $U_{A0} \ge 0$ and $M \ge 0$ not monomial, every relational matrix
-of facet A can be rewritten with $U_{A0}$ and core $M Z^{(r)}$ (A as row facet) or $Z^{(r)} M^\top$ (A as column facet).
-An exact un-mixing of a facet therefore puts the same link pattern into *every* relational matrix of that facet at once,
-unless the other facet of such a matrix is a single-relation facet that takes $M$ back into its memberships (R1).
+*Moved 2026-12-11 (RL-562) to [`proofs_and_checks.md`](proofs_and_checks.md), one section per claim with an anchor (`#r4` … `#r11`), together with the
+checks and the stationary-point properties S1, S2 used in GLOSSARY E14. The proofs are unchanged.*
 
 ## 5. What is not covered
 
@@ -144,10 +95,4 @@ unless the other facet of such a matrix is a single-relation facet that takes $M
 
 ## 6. Files and how to re-run the checks
 
-- Lean: `fullscale_pipeline/m1/fit/lean/AnchorsStayPure.lean` (copy of `~/lean_pilot/LeanPilot/AnchorsStayPure.lean`).
-  Compile with minimal imports and a direct `LEAN_PATH` (`import Mathlib` through lake timed out on NFS): from
-  `~/lean_pilot`, `LP=$(ls -d .lake/packages/*/.lake/build/lib/lean | tr '\n' ':'); TC=$(dirname $(dirname $(elan which
-  lean))); LEAN_PATH="$LP$TC/lib/lean" lean LeanPilot/AnchorsStayPure.lean`. Ends with `#print axioms`: every theorem
-  depends only on `propext`, `Classical.choice`, `Quot.sound` (no `sorry`). Theorems: `row_at_most_one`, `rows_distinct_columns`, `anchors_stay_pure` (R4), `no_exact_absorption` (R5), `no_exact_absorption_same_facet` (R6), `no_exact_spurious_link` (R10, RL-555).
-- SymPy / numerical: `fullscale_pipeline/m1/fit/model_level_checks_rl547.py` (R7, R8), `model_level_checks_rl549.py` (R9).
-- Model level: `fullscale_pipeline/m1/fit/model_level_joint_links.py` (RL-546).
+Moved 2026-12-11 (RL-562) to [`proofs_and_checks.md`](proofs_and_checks.md#files-and-how-to-re-run-the-checks).

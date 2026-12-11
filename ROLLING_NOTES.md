@@ -2062,3 +2062,7 @@ Next in the agreed order: 2.general2 with the yardstick (including the circulari
 ## Latest output (25) (2026-12-11, claims behind the restructured entries; RL-561)
 
 See RUN_LOG RL-561: mapping of terms 8/9/10/21/26/27 to R1–R10 and the E14 stationarity claims; E14 (1),(2) exact only at an interior stationary point (clamp 1e-7, stopping rule); proposal: write them up as derived results with proofs in identifiability_results.md.
+
+## Latest output (26) (2026-12-11, proofs file and glossary actualisation; RL-562)
+
+See RUN_LOG RL-562. New `plans/ticket107_layer2/proofs_and_checks.md` (R1–R11, S1, S2, open item; anchors); identifiability_results.md now points to it; GLOSSARY E13–E15 and terms 7–10, 22, 25–27 updated and linked (E14 retitled "How can …"; stationarity exact only at an interior stationary point; child λ term ≈ 0.5 % via column norms; yardstick section: decided rule first). Check script `fit/model_level_checks_rl562.py`. Next in the agreed order: 2.general2 with the yardstick (incl. circularity question).

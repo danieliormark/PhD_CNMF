@@ -7843,3 +7843,32 @@ qualified with a dated note; λ_child invariance under row rescaling to be check
 0.987–1.007) and RL-512 (per-entity 0.1–0.4 %). PROPOSED (not decided): add these three claims to
 identifiability_results.md as derived results with written proofs (KKT form with the floor) and the existing numerical
 checks; no Lean (not central).
+
+### RL-562 — 2026-12-11 — Proofs moved to a separate file; S1/S2 and R11 written up; glossary E13–E15 and related terms brought in line with the identifiability results (scratch checks only)
+Owner: "Please actualize the glossary information on e14 and other related points, so they would not contradict our most
+recent findings. For prooves I think we can make a separate md. If possible, the gloassary can mention prooves/checks and
+make a hyperlink to the relevant section in the proofs and checks.md".
+**New file** `plans/ticket107_layer2/proofs_and_checks.md`: one section per claim with an anchor (`#r1`–`#r11`, `#r7p`,
+`#s1`, `#s2`, `#open-approx`), index table (claim, status, checks, glossary entries that use it). R4–R7 and R10 proofs moved
+unchanged from identifiability_results.md §4 (two wording fixes; the R9 proof gained the missing step "M invertible, so
+M_ji > 0" and a cleaner distinct-columns argument). New write-ups: R1, R8, R9 short proofs; **R11** (derived): with a pure
+entity for every community, an orthogonal T with U T ≥ 0 is a permutation; **S1** (per-matrix totals) and **S2** (per-entity
+relation-weighted residuals) as KKT statements with the floor term (≥ 0 for S1) and the stopping-rule caveat.
+**Checks run** (`fullscale_pipeline/m1/fit/model_level_checks_rl562.py`, seconds): (1) child term along "rescale one
+child's row" (300 children, K 4, random W): with differentiable column norms |derivative| median 2.63e-05, max 1.78e-04,
+i.e. about 0.5 % of the median gradient-row size 5.30e-03; with norms detached median 1.08e-19 → the E14 statement "the
+λ_child term adds nothing" is wrong for children (small, not zero); for non-child facets and for S1 the child term has no
+gradient (column weights computed without gradient). (2) R11: SymPy K = 2 (only identity and swap); K = 3, 4: 200,000
+random orthogonal matrices each, largest smallest cell −0.036 / −0.175.
+**identifiability_results.md**: §4 and §6 replaced by pointers, table rows link to the anchors, R11 row added.
+**GLOSSARY**: E14 retitled "How can … leave a seesaw" (possible, not necessary); stationary-point section rewritten (exact
+only at an interior stationary point; floor; stopping rule; child column-norm term; links S1/S2); "Option (a) is the better
+fit" for single-relation facets corrected to "the same fit, the optimisation path decides"; pinning sentence with R5/R6
+and the open approximate-fit item; yardstick section restructured (decided RL-528 rule first; "seesaw comparison" instead
+of "cell"; "probably conservative, not shown"; result numbers left to RL-527); approach numbers → names. E13: RL-519
+same-facet correction qualified (R7 unmasked; masked diagonal open, R7′; R6 applies), R5/R6 conditions for "would have to
+be negative", R2/R4–R6/R10 note on pure entities, related terms 7/8/26/27. E15: RL-551 "not formalised" marked superseded;
+status note (R4, R5, R6, R9, R2, R10, open item); failure 1 with R10; failure 3 "possible, not necessary"; same-facet
+sentence qualified (R7 / R7′ / R6). Terms 7, 8, 9 (totals agree only approximately, 0.987–1.007), 10 (S2 with floor and
+λ_child term), 22 (triad condition assumes an observed diagonal), 25, 26 (R11, R9), 27 linked. 39 links, all anchors exist.
+Earlier glossary text in git history.
