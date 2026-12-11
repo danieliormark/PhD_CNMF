@@ -8205,3 +8205,18 @@ floor; M fits per world must equal the real recipe (like-for-like) and narrows t
 PROPOSED (not decided): W2 worlds, each fitted M = 10 times (10 hold-out draws, one start each), real statistic from a
 pre-specified matching set of 10 real fits; N = 50 first (≈ 500 fits, ≈ 90 CPU-h, approach 2), more worlds only if p
 lands near the threshold; the 80-fit W1/W2 job (RL-569 §7) kept as a smaller first stage to choose the arm.
+
+### RL-578 — 2026-12-11 — Staged yardstick plan approved; glossary updated with RL-571–RL-577 (no computation)
+Owner: "I approve your staged reccomendation. First please update the git (at least [terms 8, 9, 10, E14, new terms,
+swap chain]) once updated you can start constructing the job(s)". **Decided (owner):** the staged plan of RL-577 —
+stage 1 the 80-fit W1/W2 job (RL-569 §7) to choose the world type; stage 2 50 worlds of the chosen type × 10 fits each
+(10 hold-out draws, one start each), real statistic from a set of 10 real fits fixed in advance (one start in each
+hold-out group); more worlds only if p lands near the threshold. Glossary (permission given): term 8 extended to sets of
+links (R5/R6 for any number of links; R7 whole-core condition; R12); term 9 (β of different pairs not independent;
+no-link worlds not at β = 1); term 10 (existence before location; largest pair score raw + scaled, S > 0; H0/H1 of
+RL-576; recipe); E14 note; new terms 31 existence claim, 32 location claim, 33 largest pair score (full entry structure;
+scale symbols μ_kl, q_kl because m is taken), 34 set of between-community links in core tensor Z, 35 swap chain;
+notation table rows β, s, S/S̃, μ/q, N. `plans/ticket107_layer2/proofs_and_checks.md`: R12 added (links identical across a
+facet's matrices absorbed exactly, RL-573 algebra + numerical check); dated note on R5 (holds for any number of links,
+finding T4). Still open: W2 article×article tie values ((a) / (b) / (c), RL-570); threshold α (point 2.6). Next: jobs for
+stage 1 (and stage 2 code path), smoke test; the owner submits.

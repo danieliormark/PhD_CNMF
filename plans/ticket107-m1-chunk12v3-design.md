@@ -3933,3 +3933,8 @@ approach 1 at its floor 0.091 where the world author×article side binds. No rel
 *[2026-12-11, **RL-575**: decided — existence step uses the largest pair score, raw primary with the scaled form beside it,
 and requires a positive real statistic. Strongest candidate in both forms: article×article → article×affiliation {1,2}
 (raw p 0.078, scaled 0.039); other relation pairs disagree between forms or fail S > 0.]*
+*[2026-12-11, **RL-576–RL-578**: S, p, H0/H1 restated (H0 = fitted model with diagonal cores everywhere, generated and
+refitted as the worlds; H1 one-sided). Like-for-like checked on saved fits: the maximum of noisy single-fit scores sits
+≈ 0.007 above the 50-fit median at the candidate; seed noise dominates hold-out noise (sd 0.042 vs 0.013). No-link worlds
+show a β baseline away from 1 (2–5 %). Decided (owner): staged yardstick — stage 1 80-fit W1/W2 job, stage 2 50 worlds ×
+10 fits with a matching 10-fit real recipe. Glossary terms 8–10, E14 updated; terms 31–35 added; proofs R12.]*

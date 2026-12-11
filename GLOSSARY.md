@@ -49,6 +49,11 @@ Words not to use (owner, 2026-09-30 to 2026-10-29): "hub" (say "an entity with N
 | T_r | total reconstructed tie weight of relation r (Σ_kl part(k,l)) | Reconstructed tie weight |
 | h_k(r), p_k(r), P_k(D), P_k(f) | half-credit share, relative presence, presence in domain D, facet presence | Presence |
 | π_f | renumbering (permutation) of facet f's communities | Numbering freedom; Alignment |
+| β_r{k,l} | community pair reconstruction ratio of relational matrix X_r, pair {k,l} | Term 9 |
+| s{k,l} | seesaw score of one comparison (X_{r1} → X_{r2}, {k,l}) | Term 10 |
+| S, S̃ | largest pair score of an ordered relation pair, raw and scaled form | Term 33 |
+| μ_kl, q_kl | median and 95th percentile of a comparison's seesaw scores over the no-link worlds | Term 33 |
+| N (worlds) | number of no-link worlds in a yardstick | Term 10 |
 
 **Resolved clash (2026-10-29):** "d" had been used both for the distance between membership shares and for an entity's
 total similarity. Now: the distance is written out, ‖p_i − p_j‖², and the total similarity is D_i. Core matrices are
@@ -387,14 +392,16 @@ k" below means entities in proportion to their loadings on dimension k.*
    of the facet's entities are the same fit (E13; proof and literature: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1)).
 8. **Absorption (of a community link)** *(restructured 2026-12-11, RL-560; earlier text: git history before RL-560)*
    - **Status.** Defined 2026-12-05 in this terminology section (RL-503/504, owner's request for precise link terms);
-     place within rotational ambiguity decided 2026-12-11 (term 26, RL-557).
-   - **Definition.** A fit carries, through mixed memberships, values that a community link generated (planted worlds) or
-     could have generated (real data), instead of carrying them through an off-diagonal core cell.
+     place within rotational ambiguity decided 2026-12-11 (term 26, RL-557); extended to sets of links 2026-12-11
+     (RL-571–RL-574; entry updated with the owner's permission, RL-578).
+   - **Definition.** A fit carries, through mixed memberships, values that a community link or a set of links (term 34)
+     generated (planted worlds) or could have generated (real data), instead of carrying them through off-diagonal core
+     cells.
    - **Class.** A relation between a fit's description and the truth. In planted worlds, where the truth is known, it is
      an *observed* outcome; for real data it is a *hypothesis* (an interpretation, term 21), never observed directly. As a
      process it is the link → memberships direction of rotational ambiguity (term 26).
-   - **Property of what.** One fit, one community link (relational matrix X_r, community pair k ≠ l), and the facet(s)
-     of X_r whose memberships carry the link.
+   - **Property of what.** One fit, one community link (relational matrix X_r, community pair k ≠ l) or a set of links,
+     and the facet(s) whose entities' memberships carry them.
    - **What it is not.** Not the seesaw (term 10): the seesaw is one possible trace of absorption, and absorption can
      leave none. Not a false between-community link (term 27), which is the opposite direction. Not a fitting failure as
      such: in a single relational matrix the absorbed description fits exactly as well as the linked one ([R1](plans/ticket107_layer2/proofs_and_checks.md#r1)).
@@ -406,6 +413,16 @@ k" below means entities in proportion to their loadings on dimension k.*
      the facets are pinned (pure entities for every community, diagonal true cores in the other matrices) exact
      absorption is impossible ([R5](plans/ticket107_layer2/proofs_and_checks.md#r5) two-facet, [R6](plans/ticket107_layer2/proofs_and_checks.md#r6) same-facet, Lean-checked). How large the cost is in
      approximate fits is open ([open item](plans/ticket107_layer2/proofs_and_checks.md#open-approx)).
+     *Sets of links (RL-571–RL-574).* (i) [R5](plans/ticket107_layer2/proofs_and_checks.md#r5) and [R6](plans/ticket107_layer2/proofs_and_checks.md#r6) use one positive link cell of the linked
+     matrix and no condition on its other off-diagonal cells, so they hold for any number of links in that matrix,
+     provided the facets' other relational matrices have diagonal true cores. (ii) In one same-facet matrix with an
+     observed diagonal, whether a set of links can be absorbed depends on the whole core, not on each community pair
+     alone: the core must be positive semidefinite ([R7](plans/ticket107_layer2/proofs_and_checks.md#r7)); for K = 3 an open community triad k–m, l–m (term 23)
+     can be absorbed iff $Z_{km}^2/(Z_{kk}Z_{mm}) + Z_{lm}^2/(Z_{ll}Z_{mm}) \le 1$. (iii) Across relational matrices
+     ([R12](plans/ticket107_layer2/proofs_and_checks.md#r12)): links that are identical in every relational matrix a facet enters ($Z^{(r_2)} = Z^{(r_1)}E$, E
+     diagonal, positive) are absorbed exactly into the memberships of that facet's entities ($U' = U S$, $S = Z^{(r_1)}D^{-1}$),
+     every core becoming diagonal and no reconstructed value changing; different links cannot be (a negative cell would
+     be needed). Only differences between the matrices' links can leave traces such as the seesaw.
    - **Worked example (made up).** K = 2. Facet B has two pure entities, rows (1, 0) and (0, 1); the core of X_r has rows
      (3/4, 1/4) and (1/4, 3/4), so a link. Absorbing it into B gives B the rows (3/4, 1/4) and (1/4, 3/4) and a diagonal
      core I; X_r is unchanged. If B also enters X_{r2} with a diagonal core, B's new mixed rows raise the reconstructed
@@ -419,10 +436,11 @@ k" below means entities in proportion to their loadings on dimension k.*
      the hypothesis the seesaw measurement and the single-relation measurements test when the reported model's diagonal
      cores are interpreted. *Stage 4:* none specific.
    - **Limits.** The exact results need assumptions about the truth (pure entities, diagonal cores elsewhere) that cannot
-     be checked on real data; approximate fits are not covered.
-   - **Related.** Terms 7, 10, 26, 27; E13, E14, E15. Proofs and checks: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1), [R4](plans/ticket107_layer2/proofs_and_checks.md#r4)–[R6](plans/ticket107_layer2/proofs_and_checks.md#r6), [R10](plans/ticket107_layer2/proofs_and_checks.md#r10)
-     (`plans/ticket107_layer2/proofs_and_checks.md`); statements and literature: `plans/ticket107_layer2/identifiability_results.md`.
-   - **Records.** RUN_LOG RL-503, RL-504, RL-546–RL-557.
+     be checked on real data; approximate fits are not covered. R12 covers two-facet matrices with the facet on the same
+     side; same-facet matrices and links shared by only some of a facet's matrices are not checked.
+   - **Related.** Terms 7, 10, 23, 26, 27, 34; E13, E14, E15. Proofs and checks: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1), [R4](plans/ticket107_layer2/proofs_and_checks.md#r4)–[R6](plans/ticket107_layer2/proofs_and_checks.md#r6), [R10](plans/ticket107_layer2/proofs_and_checks.md#r10)
+     (`plans/ticket107_layer2/proofs_and_checks.md`; sets of links: [R7](plans/ticket107_layer2/proofs_and_checks.md#r7), [R12](plans/ticket107_layer2/proofs_and_checks.md#r12)); statements and literature: `plans/ticket107_layer2/identifiability_results.md`.
+   - **Records.** RUN_LOG RL-503, RL-504, RL-546–RL-557, RL-571–RL-574, RL-578.
 9. **Community pair reconstruction ratio β_r{k, l}** *(name: owner 2026-12-10, RL-540, formerly "pair rebuild ratio";
    restructured 2026-12-11, RL-560; earlier text: git history before RL-560)*
    - **Status.** Absolute form adopted after the external review (2026-12-06, RL-512; review checks approved by the owner,
@@ -451,18 +469,27 @@ k" below means entities in proportion to their loadings on dimension k.*
      reconstructed values weighted the same way sum to 32: β = 32 ÷ 40 = 0.80, under-reconstructed by 20 %.
    - **Interpretation rule and yardstick.** β alone is not interpreted as evidence of a link: values away from 1 also
      arise without links (relation weighting, sparsity, entity-level offsets, E14). It enters the seesaw score (term 10),
-     whose yardstick is the no-link worlds.
+     whose yardstick is the no-link worlds. No-link worlds are themselves not at β = 1 (e.g. article×affiliation
+     1.005–1.038, child×article {2,3} 0.950 in the article×article approach, RL-576).
+     *Pairs are not independent (RL-546, RL-571; recorded RL-578).* The memberships that weight the cells are shared by
+     all community pairs, so a link at k–m also moves β at the pairs sharing k or m. In noise-free constructed worlds the
+     seesaw score at those pairs was 19–26 % of the linked pair's for a single link; for an open community triad the
+     unlinked third pair got 17 % or ≤ 0 (same-facet design) and 44–48 % (two-facet design). Disjoint planted links
+     ({0,1} and {2,3}) left the other pairs at no-link rates (RL-513, RL-527). Hence a claim is made for a relation pair
+     first (existence, term 31) and about community pairs only afterwards (location, term 32).
    - **Role by research stage.** *Stages 0–2:* none. *Stage 3:* the building block of the seesaw measurement. *Stage 4:*
      as term 10.
    - **Limits.** Depends on the attribution through soft memberships (sensitivity measurement with row-normalised
      loadings, RL-512); the memberships that weight the cells come from the same fit as the reconstruction.
-   - **Related.** Terms 5, 6, 10; E1 (attribution of tie weight to community pairs).
-   - **Records.** RUN_LOG RL-504, RL-510, RL-512, RL-540, RL-562.
+   - **Related.** Terms 5, 6, 10, 31–33; E1 (attribution of tie weight to community pairs).
+   - **Records.** RUN_LOG RL-504, RL-510, RL-512, RL-540, RL-546, RL-562, RL-571, RL-576, RL-578.
 10. **Seesaw** *(restructured 2026-12-11 as the pilot of the entry structure, owner RL-559: "you can apply your proposed
    structure my corrections to the seesaw entry in the glossary so it would be a pilot of restructuring the entries";
    earlier text: git history before RL-559; name under review, candidate "cross-relation local misfit", RL-557)*
    - **Status.** Measure and measurement decided 2026-12-05 (owner: "I agree with the proposed agenda"); interpretation
-     rule decided 2026-12-09 (RL-528); name under review (RL-557).
+     rule decided 2026-12-09 (RL-528); name under review (RL-557); existence / location split decided 2026-12-11
+     (RL-572); largest pair score as the existence statistic (RL-573), raw form primary with the scaled form beside it and
+     S > 0 required (RL-575); staged no-link yardstick with matching recipes approved (RL-578).
    - **Definition.** In a fitted model, for one pair of communities k and l: the model reconstructs too little tie weight
      between k and l in one relational matrix and too much in another relational matrix that shares a facet with the first.
    - **Class.** An *observed pattern of misfit*: a property of the fit's reconstruction compared with the data. The
@@ -497,6 +524,23 @@ k" below means entities in proportion to their loadings on dimension k.*
      structure outside the model, or differences in how the worlds were generated; a large p means reproducible without a
      link under that world type, not evidence of no link. Threshold and multiplicity (84 / 60 comparisons) open (point
      2.6 of the RL-538 review).
+     *Existence before location (decided 2026-12-11, RL-572–RL-575).* Scores at community pairs sharing a community move
+     together (term 9), so the rule is applied in two steps. **Existence** (term 31): for each ordered relation pair the
+     statistic is the largest pair score S (term 33) — raw form primary, scaled form reported beside it — compared with
+     the same statistic in each no-link world by the p above; a claim requires S > 0 (scaled form: a positive real score
+     at the community pair supplying the maximum), because a negative S with a small p only says the real data are less
+     negative than the worlds. **Location** (term 32): which community pairs carry the link; needs planted worlds with
+     sets of links (single links, open and closed community triads), to be designed. The community pair supplying S is a
+     candidate location, not a location claim.
+     *Hypotheses (RL-576).* H0: the real data come from the fitted model with diagonal cores in every relational matrix,
+     generated and refitted as the worlds are; under H0 the real statistic is one more draw from the worlds' distribution,
+     so P(p ≤ α) ≤ α. H1 (one-sided, not a single model): the real statistic is larger than no-link worlds produce — from
+     an absorbed link, structure outside the model, or differences between how the worlds and the real data arise.
+     *Recipe (approved 2026-12-11, RL-577/RL-578; applies from stage 2).* The real and world statistics must be computed
+     from the same number and kind of fits. Stage 1 (80 fits) compares world types W1 and W2; stage 2 fits each of 50
+     worlds of the chosen type 10 times (10 hold-out draws, one start each) and computes the real statistic from a set
+     of 10 real fits fixed in advance (one start in each hold-out group); more worlds only if p lands near the
+     threshold. Number of worlds N sets the simulation error of p, $\sqrt{p(1-p)/N}$ (0.031 at p 0.05 with N 50).
    - **Role by research stage.** *Stages 0–2:* none; the measurement was introduced after K₁ = K₂ = 4 was chosen and uses
      the stage-2 K-4 fits as its real fits; earlier decisions (diagonal cores accepted, no off-diagonal penalty, the K
      choice) would need revisiting only if a link were established, since an absorbed link also changes the memberships of
@@ -512,11 +556,12 @@ k" below means entities in proportion to their loadings on dimension k.*
      term and, for children, a small λ_child term ([S2](plans/ticket107_layer2/proofs_and_checks.md#s2); E14), so offsets between relational matrices exist with or
      without community links — the score measures whether they concentrate on
      one community pair beyond the no-link worlds; the real median over many fits is compared with single world fits (not
-     like-for-like, RL-554).
-   - **Related.** Relation-level counterpart: the soft closure ratio (E10) below its no-link reference in X_{r1} and above
+     like-for-like, RL-554; size measured RL-576: the median single real fit's S 0.078 vs 0.071 for the median over 50
+     fits at article×article → article×affiliation; removed in stage 2, RL-577/RL-578).
+   - **Related.** Terms 31–35. Relation-level counterpart: the soft closure ratio (E10) below its no-link reference in X_{r1} and above
      it in X_{r2} (RL-503).
    - **Records.** E14; RUN_LOG RL-503, RL-504, RL-510–513, RL-527, RL-528; RL-557, RL-558;
-     RL-562. Proofs and checks: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1), [R5](plans/ticket107_layer2/proofs_and_checks.md#r5), [R6](plans/ticket107_layer2/proofs_and_checks.md#r6), [S2](plans/ticket107_layer2/proofs_and_checks.md#s2) (`plans/ticket107_layer2/proofs_and_checks.md`).
+     RL-562; RL-571–RL-578. Proofs and checks: [R1](plans/ticket107_layer2/proofs_and_checks.md#r1), [R5](plans/ticket107_layer2/proofs_and_checks.md#r5), [R6](plans/ticket107_layer2/proofs_and_checks.md#r6), [R12](plans/ticket107_layer2/proofs_and_checks.md#r12), [S2](plans/ticket107_layer2/proofs_and_checks.md#s2) (`plans/ticket107_layer2/proofs_and_checks.md`).
 11. **Bridging entity vs community link** — an interpretive pair. A community link raises the cross-community share of
    all members of k (diffuse); bridging entities carry cross-community ties concentrated on themselves (entity-level).
    For single-relation facets the data separate the two only through how cross-community tie cells are spread over the
@@ -689,7 +734,73 @@ $$
    paired at random gives about Σ_k p̄_k q̄_k (p̄, q̄: mean profiles of the two facets), 0.25 at K = 4 when the communities
    are of equal size (check C3's randomised start: 0.25–0.30).
 
-**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21) have the fields: status;
+31. **Existence claim** *(owner 2026-12-11, RL-572: "I approve the split into existence and location"; entry RL-578)* — the
+   claim that the no-link description fails somewhere in the core matrices of one ordered relation pair (X_{r1} → X_{r2},
+   sharing a facet): its largest pair score S (term 33) is positive and its p against the no-link worlds is below the
+   threshold α (open, point 2.6 of the RL-538 review). Class: an interpretation (term 21) of the existence measurement.
+   Property of an ordered relation pair in one approach. It says that a set of links (term 34) — or another departure
+   from H0 (term 10) — is needed somewhere for this relation pair; it does not say which community pairs carry it
+   (location claim, term 32), and a large p is not a claim of no link. Also defined for the whole model (largest score
+   over all relation pairs, "a link somewhere in the model"). Records: RL-572, RL-575, RL-576.
+32. **Location claim** *(owner 2026-12-11, RL-572; entry RL-578)* — the claim that a link sits at particular community
+   pairs of a relational matrix. Class: an interpretation (term 21). Made only after an existence claim (term 31) for
+   that relation pair, and only with a measurement calibrated on planted worlds containing sets of links (single links,
+   open and closed community triads; to be designed after the W2 fits), because scores at community pairs sharing a
+   community move together (term 9). The community pair supplying the largest pair score is a candidate location, not a
+   location claim. Records: RL-571, RL-572.
+33. **Largest pair score** S of an ordered relation pair *(approved by the owner 2026-12-11, RL-573: "I approve largest pair
+   score"; forms decided RL-575: "yes, raw primary with scaled beside, require S > 0"; recipe approved RL-578)*
+   - **Definition.** The largest seesaw score (term 10) over the community pairs of one ordered relation pair.
+   - **Class.** A *measure* (term 21); its comparison with no-link worlds is the existence measurement (term 31).
+   - **Property of what.** One ordered relation pair (X_{r1} → X_{r2}, sharing a facet) and one set of fits: the real
+     fits of the recipe, or one world's fits.
+   - **What it is not.** Not a location (term 32). Not min-p (each pair's own p, then the smallest; Westfall & Young
+     1993): not adopted now, because with 50 worlds and 6 community pairs its smallest attainable value is about
+     0.04–0.14 (RL-574).
+   - **Model level.** With s{k,l} the seesaw score of community pair {k,l}, summarised over the recipe's fits by the
+     median (one fit: the value itself):
+     $$S = \max_{k<l}\ \operatorname{median}\ s\{k,l\}, \qquad
+       \tilde S = \max_{k<l}\ \frac{\operatorname{median}\ s\{k,l\} - \mu_{kl}}{q_{kl} - \mu_{kl}}$$
+     raw form S (primary) and scaled form S̃ (beside it), with μ_kl and q_kl the median and 95th percentile of the
+     comparison's scores over all no-link worlds, so each community pair is measured on its own no-link scale. A
+     community pair enters only where β is computed in both matrices (attributed tie count ≥ 25, term 9). Taking the
+     maximum needs no matching of community numbers between real and world fits.
+   - **Worked example (made up).** K = 4, six community pairs with real median scores {0,1} −0.10, {0,2} 0.01,
+     {0,3} −0.05, {1,2} 0.06, {1,3} 0.00, {2,3} −0.02: S = 0.06 at {1,2}. If 4 of 50 worlds have S_w ≥ 0.06,
+     p = (1 + 4)/51 = 0.098. Scaled: with μ_12 = 0.03 and q_12 = 0.07 at {1,2}, s̃ = (0.06 − 0.03)/0.04 = 0.75.
+   - **Interpretation rule and yardstick.** As term 10: p = (1 + #{worlds with S_w ≥ S})/(N + 1); a claim only if
+     S > 0 (scaled form: a positive real score at the community pair supplying S̃). Raw and scaled forms pointing to the
+     same community pair strengthen a candidate; where they disagree, the result depends on which community pairs are
+     noisy. Threshold α open.
+   - **Role by research stage.** *Stages 0–2:* none. *Stage 3:* the existence statistic of the seesaw measurement.
+     *Stage 4:* open, as term 10.
+   - **Limits.** The real and world statistics must use the same recipe (number and kind of fits): the maximum of noisy
+     values is pushed up by noise (RL-576: 0.078 for one real fit vs 0.071 for the median over 50 fits); until stage 2
+     the real statistic is a median over 50 fits and each world's a single fit (RL-577/RL-578). Each world's own scores
+     enter the scale it is measured on (small with 50 worlds).
+   - **Related.** Terms 9, 10, 31, 32; E14.
+   - **Records.** RL-572–RL-578; `fullscale_pipeline/m1/fit/existence_step_rl572.py`.
+34. **Set of between-community links in core tensor Z** *(owner's name 2026-12-11, RL-572: "I'd use set of between
+   community links in core tensor Z. Otherwise it can be confused woth core-periphery models"; scope across relations,
+   RL-573; "core tensor Z" kept, RL-574)* — core tensor Z is the collection of all relations' cores Z^(r); each is a
+   slice whose order (number of modes) equals the number of facets the relation joins — 2 for every current relation, a
+   K × K core matrix (Kolda & Bader 2009, SIAM Review 51(3): 455–500; there "rank" means CP rank). The set is all
+   community links (term 3) in all slices. Property of a model (a planted truth or a fit); for real data a hypothesis
+   about the truth; empty in our real fits (diagonal cores). Defined across relations because only differences between
+   slices are identifiable: links identical in every slice a facet enters are the same model as mixed memberships of
+   that facet's entities ([R12](plans/ticket107_layer2/proofs_and_checks.md#r12); term 8). Not a core–periphery structure.
+35. **Swap chain** *(documented 2026-12-11 in the world-generation design, RL-571; entry RL-578)* — the sampler of the
+   degree-preserving no-link worlds W1/W2: a chain (a sequence of tie arrangements, each step depending only on the
+   current one) whose step proposes to swap the ends of two ties — interchanges in two-facet relational matrices,
+   double-edge swaps in article×article, exchange of two articles' journals in article×journal — and accepts the swap by
+   the Metropolis rule (Metropolis, Rosenbluth, Rosenbluth, Teller & Teller 1953, J. Chem. Phys. 21: 1087; Hastings 1970,
+   Biometrika 57: 97–109). Every swap keeps every entity's tie count; the chain's stationary distribution is the W0
+   distribution conditioned on the real tie counts, P(ties) ∝ Π over ties of (e^λ_ij − 1). Connectivity of 0/1 matrices
+   with fixed row and column sums under interchanges: Ryser (1957), Can. J. Math. 9: 371–377. Property of a world
+   generator. Length: 50 sweeps (one sweep = as many proposals as the relation has ties). Checks C1 (small-case
+   exactness), C3 (same level from two starts): [design §3.0 and §6](plans/ticket107_layer2/degree_preserving_worlds.md). Records: RL-569–RL-571.
+
+**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21, 33) have the fields: status;
 definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to
 the records); interpretation rule and yardstick; role by research stage; limits; related; records. Fields that do not
 apply say so. A smaller glossary for the article submission is a future task.
@@ -1447,6 +1558,13 @@ pair; a higher pooled percentile narrows but does not remove this spread and los
 RL-527). Hence the per-comparison rule. A family-wise reference (the 95th percentile over worlds of each world's largest
 score) would control the chance of any false flag among all comparisons; Bonferroni / Holm on per-comparison p-values need
 p below 0.05/84, i.e. about 1,700 worlds.
+
+*Existence step (decided 2026-12-11, RL-572–RL-575; added RL-578).* The family-wise idea above is now applied per ordered
+relation pair: the largest pair score (term 33) over the community pairs, raw form primary and scaled form beside it,
+compared with the same statistic in each world; an existence claim (term 31) needs S > 0. Where the link sits is a
+separate location claim (term 32), because scores at community pairs sharing a community move together (term 9). The
+"probably conservative" remark above was measured in RL-576 and is removed in stage 2 by matching recipes (term 10,
+RL-577/RL-578). H0/H1: term 10.
 
 ### E15. Outside single-relation facets, what lets the fit tell a community link from mixed loadings, and when does that fail?
 *(2026-12-07, owner: "We agreed that for leaf facets and their entities we cannot distinguish ... But what allows us to

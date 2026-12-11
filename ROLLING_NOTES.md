@@ -2316,3 +2316,8 @@ Decided: "set of between-community links in core tensor Z" (core tensor = all re
 ## Latest output (39) (2026-12-11, existence step raw + scaled, S > 0; RL-575)
 
 Decided: raw primary, scaled beside, S > 0. Article×article → article×affiliation {1,2}: raw p 0.078, scaled 0.039 (agree); child×article → article×affiliation raw 0.529 vs scaled 0.059 (disagree); small scaled p at child×article relation pairs excluded by S > 0 (world-vs-real differences). Awaiting owner: permission to update glossary entries (8, 9, 10, E14, new terms) with the decisions RL-571–575; W2 article×article values a/b/c; 80-fit job.
+
+## Latest output (40) (2026-12-11, orientation, like-for-like, staged plan approved, glossary updated; RL-576–RL-578)
+
+RL-576: orientation map (model level done; seesaw defined; W0 yardstick biased; W1/W2 built, unfitted; existence step done on W0; location step not designed). H0 = fitted model with diagonal cores everywhere, generated/refitted as the worlds; H1 one-sided. Single real fit vs single world fit at article×article → article×affiliation: median 0.078 vs worlds q95 0.070. β baseline in no-link worlds 2–5 % off 1. RL-577: seed noise > hold-out noise (0.042 vs 0.013 at {1,2}); S sd 0.031 (1 fit) → 0.008 (10 fits). RL-578: owner approved staged plan (stage 1 80-fit W1/W2; stage 2 50 worlds × 10 fits, matching 10 real fits). Glossary 8, 9, 10, E14 updated; new 31–35; proofs R12. Open: W2 article×article values (a/b/c), α. Next: build stage-1 jobs + smoke test.
+

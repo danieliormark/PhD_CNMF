@@ -2,7 +2,7 @@
 
 *Ticket 107, M1. Started 2026-12-11 (RL-562) at the owner's request: "For prooves I think we can make a separate md. If
 possible, the gloassary can mention prooves/checks and make a hyperlink to the relevant section in the proofs and
-checks.md". One section per claim, each with an anchor (`#r1` … `#r11`, `#s1`, `#s2`) that GLOSSARY entries link to.
+checks.md". One section per claim, each with an anchor (`#r1` … `#r12`, `#s1`, `#s2`) that GLOSSARY entries link to.
 Statements of the identifiability results, the literature terms (separable, sufficiently scattered) and the list of what
 is not covered stay in [`identifiability_results.md`](identifiability_results.md); this file holds the proofs and the
 checks. Checking order: numerical → SymPy → Lean for central, unpublished, purely mathematical claims (SESSION_PROTOCOL
@@ -29,6 +29,7 @@ claim but do not prove it.
 | [R9](#r9) | monomial lemma: S M = I with S, M ≥ 0 ⇒ S monomial | literature | Lean; numerical; SymPy | 26; E15 |
 | [R10](#r10) | no exact false between-community link with pure entities | derived | Lean; numerical example | 8, 27 |
 | [R11](#r11) | with pure entities, no rigid rotation except a relabelling keeps non-negativity | derived | SymPy (K 2); numerical (K 3, 4) | 26 |
+| [R12](#r12) | links identical in every relational matrix a facet enters are absorbed exactly into the memberships of that facet's entities; different links are not | derived (short algebra) | numerical | 8, 34 |
 | [S1](#s1) | each relational matrix's total is reconstructed at a stationary point (KL) | derived; exact only at an interior stationary point | numerical (real fits) | 9; E14 |
 | [S2](#s2) | per-entity relation-weighted residual totals sum to zero at a stationary point (KL) | derived; exact only at an interior stationary point and, for children, up to a λ_child term | numerical (real fits; toy autograd) | 10; E14 |
 | [open-approx](#open-approx) | size of the cost of a forced absorption (and of a seesaw) in approximate fits | **open** | — | 8, 10 |
@@ -88,6 +89,10 @@ Statement: `identifiability_results.md` Table 1, R5.
    is 0, a contradiction.
 
 **Checks:** Lean `no_exact_absorption` (RL-554); model level: in the two-facet design, the best fit with a diagonal core for the linked matrix keeps a positive loss (0.0179, RL-546).
+
+*[2026-12-11, RL-571 (finding T4), recorded RL-578: the proof uses one positive link cell of $Z_1$ and places no condition on
+its other off-diagonal cells, so R5 holds for any number of links in $X_{r_1}$ (a set of links), provided $X_{r_2}$ and
+$X_{r_3}$ have diagonal true cores. The same applies to [R6](#r6).]*
 
 <a id="r6"></a>
 ### R6 — collective corollary, same-facet (derived)
@@ -170,6 +175,22 @@ with pure entities the "rotational ambiguity" (GLOSSARY 26) is never a rigid rot
 change of axes. **Checks:** SymPy K = 2 (all 2 × 2 orthogonal matrices with non-negative cells: the identity and the
 swap); numerical K = 3, 4 (no non-negative matrix among 200,000 random orthogonal ones each), RL-562,
 `fit/model_level_checks_rl562.py`.
+
+<a id="r12"></a>
+### R12 — links identical across a facet's relational matrices are absorbed exactly; different links are not (derived)
+Setting: facet A enters two two-facet relational matrices on the row side, $X_{r_1} = U_A Z_1 U_B^\top$ and
+$X_{r_2} = U_A Z_2 U_C^\top$; $Z_1$ invertible; only the memberships of A's entities change, $U_A' = U_A S$ with S
+invertible, $Z_1' = S^{-1}Z_1$, $Z_2' = S^{-1}Z_2$ (so $X_{r_1}$, $X_{r_2}$ are unchanged). Statement: both new cores are
+diagonal with $U_A' \ge 0$ if $Z_2 = Z_1 E$ for a diagonal $E > 0$ (the same links, columns rescaled); if $Z_2$ is not of
+this form, no such S exists. Proof: $Z_1'$ diagonal, $S^{-1}Z_1 = D_1$, forces $S = Z_1 D_1^{-1}$; then
+$U_A S = U_A Z_1 D_1^{-1} \ge 0$ because all three are non-negative. $Z_2' = D_1 Z_1^{-1} Z_2$ is diagonal iff
+$Z_1^{-1}Z_2$ is diagonal, i.e. $Z_2 = Z_1 E$. Meaning: a set of links that is the same in every relational matrix a
+facet enters is the same model as mixed memberships of that facet's entities; only differences between the matrices'
+links leave traces such as the seesaw (GLOSSARY 8, 34). Not covered: same-facet matrices (S acts on both sides), links
+shared by only some of a facet's matrices, changes in several facets at once.
+**Checks:** numerical (K 3, facet A with pure and mixed entities, link {0,1} at 0.3 in $Z_1$): same links → off-diagonal
+max 0.0 in both new cores, $U_A S \ge 0$, $X_{r_1}$, $X_{r_2}$ unchanged (max |diff| 0.0); $Z_2$ diagonal → $Z_2'$ needs a
+cell of −0.465 (RL-573, `fit/model_level_checks_rl573.py`). SymPy not run (short linear-algebra step).
 
 <a id="open-approx"></a>
 ### Open — size of the cost in approximate fits
