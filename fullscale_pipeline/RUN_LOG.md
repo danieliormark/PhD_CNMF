@@ -8258,3 +8258,11 @@ total: carry median 0.60, within ×/÷ 2 39.5 % (1-tie articles 0.29, 6+ ties 2.
 (pulled towards the tie-count prediction). Scratch test (not committed; proposal): symmetric balancing of the rank values
 to the real per-article totals gives 99 % within ×/÷ 2 but only 23 % within ×/÷ 1.1 (exact totals infeasible), leaves the
 tie-count trend (1 tie 0.81, 6+ 1.25) and pushes some tie values near 0 (q10 per-tie 0.00 vs real 0.19).
+
+### RL-581 — 2026-12-11 — W2 article×article values: option (b) decided; stage-1 job file written (not submitted)
+Owner: "b, write the stage-1 job file". **Decided (owner):** W2 article×article tie values by option (b), "rank" (real
+values reassigned to world ties by rank of the two ends' tie-count product); known limit (RL-580): atypical articles are
+pulled towards their tie-count prediction. `python -m fit.degree_worlds_jobs stage1 --aa-values rank` →
+`fit/slurm/jobs_degree_worlds_s1.jsonl`: 80 jobs (article×article approach W1 20, W2 rank 20; author-facet approach W1
+20, W2 20; worlds 1–10; seeds = original and + 100; stage degree_worlds_s1), identical to the smoke-tested list (RL-579);
+ids new. Submission: `bash fit/slurm/degree_worlds_s1.sh` (10 tasks × 8, ≈ 15 CPU-hours); owner submits.

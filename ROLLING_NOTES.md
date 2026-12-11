@@ -2325,3 +2325,7 @@ RL-576: orientation map (model level done; seesaw defined; W0 yardstick biased; 
 
 Built, checked (defaults bit-identical; hold-out groups disjoint), smoke-tested (4/4): `fit/degree_worlds_jobs.py`, `fit/slurm/degree_worlds_s1.sh` (80 fits, ≈ 15 CPU-h). W2 article×article values: carry 0.61 vs rank 0.95 per-article total world/real (median). Waiting: owner's choice (a)/(b)/(c), then write `fit/slurm/jobs_degree_worlds_s1.jsonl`; owner submits. Next while fits run: stage-1 readings script.
 
+## Latest output (42) (2026-12-11, option (b) decided; stage-1 job file written; RL-580/581)
+
+RL-580: author-facet approach in stage 1 (40/80) and now in stage 2 (worlds 11–50 from world 1's spec; 1,000 stage-2 fits ≈ 180 CPU-h for both approaches). Article×article values: real atypicality sd 0.43, 12 % >2× off; (b) rank 0.91 median world/real total, atypical articles pulled to their tie-count prediction (1.52× / 0.66× for lowest / highest 10 %). RL-581: owner chose (b); `fit/slurm/jobs_degree_worlds_s1.jsonl` written (80 jobs); owner submits `bash fit/slurm/degree_worlds_s1.sh`. Next: stage-1 readings script while fits run.
+
