@@ -3906,3 +3906,7 @@ column norms). GLOSSARY E13–E15 and terms 7–10, 22, 25–27 brought in line.
 *[2026-12-11, **RL-563**: review point 2.general2 answered (procedure, three jobs of planted worlds, yardstick quality,
 circularity: channels act toward missed links). PROPOSED, awaiting owner: P1 (truth mixing vs world score, scratch), P2
 (two-generation calibration, ≈ 200 CSF fits), P3 (re-estimation check, article×article approach, scratch).]*
+*[2026-12-11, **RL-564**: P1 and P3 run on saved fits. P1: no detectable relation between a world's truth mixing on
+{k, l} and its seesaw score (median per-comparison Spearman 0.002, null 90 % range ±0.035); implied reference shift from an
+absorbed link ≤ 0.009 vs reference spread 0.021. P3: articles and children re-estimated like their source fits; low-tie
+organisations, journals and parents more mixed after refit. P2 recommended not now (owner to decide).]*

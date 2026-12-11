@@ -1,0 +1,58 @@
+comparisons 84 worlds 50
+P1 per-comparison Spearman: median 0.002, IQR [-0.141, 0.105], share > 0 0.51; permutation null of the median: q05 -0.033, q50 -0.000, q95 0.036; p (null >= obs) 0.450
+   shared facet child: 12 comparisons, median rho -0.057, null q05/q95 -0.103/0.097
+   shared facet article: 72 comparisons, median rho 0.011, null q05/q95 -0.034/0.038
+P1 within-comparison slope (child): -0.222 score per unit co-membership, boot90 [-0.638, 0.215]; median within-comparison SD of co-membership 0.00124 (range of truth co-membership over comparisons 0.0195-0.0543)
+P1 within-comparison slope (article): -0.507 score per unit co-membership, boot90 [-1.477, 0.458]; median within-comparison SD of co-membership 0.00117 (range of truth co-membership over comparisons 0.0039-0.0263)
+P1 within-comparison slope (all): -0.465 score per unit co-membership, boot90 [-1.342, 0.330]; median within-comparison SD of co-membership 0.00117 (range of truth co-membership over comparisons 0.0039-0.0543)
+reference spread (q95 - median over worlds), median over comparisons 0.021 [min 0.006, max 0.169]
+
+Absorbed-link mixing: co-membership at the planted pairs, link-world fit minus no-link fit (same world seed)
+  child_article rho 0.1, facet child: delta median 0.0050 [q10 0.0044, q90 0.0059] (no-link fit level 0.0310, n 40); implied reference shift = slope x delta -0.0011 [boot90 -0.0032, +0.0011]
+  child_article rho 0.1, facet article: delta median 0.0016 [q10 0.0009, q90 0.0027] (no-link fit level 0.0067, n 40); implied reference shift = slope x delta -0.0008 [boot90 -0.0024, +0.0007]
+  child_article rho 0.3, facet child: delta median 0.0085 [q10 0.0057, q90 0.0105] (no-link fit level 0.0310, n 40); implied reference shift = slope x delta -0.0019 [boot90 -0.0054, +0.0018]
+  child_article rho 0.3, facet article: delta median 0.0058 [q10 0.0034, q90 0.0074] (no-link fit level 0.0067, n 40); implied reference shift = slope x delta -0.0029 [boot90 -0.0085, +0.0026]
+  article_article rho 0.1, facet child: delta median -0.0001 [q10 -0.0003, q90 0.0001] (no-link fit level 0.0310, n 40); implied reference shift = slope x delta +0.0000 [boot90 +0.0001, -0.0000]
+  article_article rho 0.1, facet article: delta median 0.0024 [q10 0.0015, q90 0.0038] (no-link fit level 0.0067, n 40); implied reference shift = slope x delta -0.0012 [boot90 -0.0036, +0.0011]
+  article_article rho 0.3, facet child: delta median -0.0001 [q10 -0.0005, q90 0.0001] (no-link fit level 0.0310, n 40); implied reference shift = slope x delta +0.0000 [boot90 +0.0001, -0.0000]
+  article_article rho 0.3, facet article: delta median 0.0045 [q10 0.0010, q90 0.0082] (no-link fit level 0.0067, n 40); implied reference shift = slope x delta -0.0023 [boot90 -0.0066, +0.0020]
+
+Planted-pair seesaw scores in link worlds (median over worlds x planted pairs), for scale:
+  ('article_article', 0.1, 'article_affiliation'): median 0.051, n 40
+  ('article_article', 0.1, 'article_journal'): median -0.000, n 40
+  ('article_article', 0.1, 'child_article'): median -0.012, n 40
+  ('article_article', 0.3, 'article_affiliation'): median 0.073, n 40
+  ('article_article', 0.3, 'article_journal'): median 0.005, n 40
+  ('article_article', 0.3, 'child_article'): median 0.003, n 40
+  ('child_article', 0.1, 'article_affiliation'): median 0.038, n 40
+  ('child_article', 0.1, 'article_article'): median 0.110, n 40
+  ('child_article', 0.1, 'article_journal'): median -0.023, n 40
+  ('child_article', 0.1, 'parent_child'): median 0.089, n 40
+  ('child_article', 0.3, 'article_affiliation'): median 0.061, n 40
+  ('child_article', 0.3, 'article_article'): median 0.100, n 40
+  ('child_article', 0.3, 'article_journal'): median -0.036, n 40
+  ('child_article', 0.3, 'parent_child'): median 0.100, n 40
+
+P3: source real fit vs world refit, by real tie count; median [min, max] over 50 worlds
+  article       ties 3-5       n     26  mixed source 0.231 [0.077, 0.462]  refit 0.385 [0.154, 0.615]  same main 0.885 [0.731, 1.000]
+  article       ties 6-20      n    760  mixed source 0.226 [0.175, 0.258]  refit 0.230 [0.200, 0.270]  same main 0.936 [0.918, 0.953]
+  article       ties 21-1000000000 n   1350  mixed source 0.285 [0.244, 0.319]  refit 0.211 [0.187, 0.233]  same main 0.962 [0.952, 0.973]
+  child         ties 2-2       n  82431  mixed source 0.504 [0.491, 0.513]  refit 0.511 [0.497, 0.526]  same main 0.856 [0.849, 0.865]
+  child         ties 3-5       n   9812  mixed source 0.660 [0.645, 0.672]  refit 0.635 [0.615, 0.650]  same main 0.861 [0.849, 0.869]
+  child         ties 6-20      n   4162  mixed source 0.847 [0.835, 0.860]  refit 0.780 [0.770, 0.799]  same main 0.849 [0.833, 0.858]
+  child         ties 21-1000000000 n   1445  mixed source 0.947 [0.940, 0.964]  refit 0.921 [0.911, 0.931]  same main 0.852 [0.833, 0.869]
+  journal       ties 1-1       n    215  mixed source 0.167 [0.112, 0.242]  refit 0.477 [0.377, 0.535]  same main 0.614 [0.507, 0.688]
+  journal       ties 2-2       n     51  mixed source 0.451 [0.294, 0.608]  refit 0.373 [0.235, 0.549]  same main 0.706 [0.529, 0.843]
+  journal       ties 3-5       n     64  mixed source 0.609 [0.516, 0.703]  refit 0.422 [0.297, 0.516]  same main 0.766 [0.688, 0.828]
+  journal       ties 6-20      n     33  mixed source 0.848 [0.758, 0.939]  refit 0.727 [0.606, 0.848]  same main 0.727 [0.576, 0.879]
+  journal       ties 21-1000000000 n     21  mixed source 0.905 [0.810, 1.000]  refit 0.905 [0.762, 0.952]  same main 0.857 [0.714, 1.000]
+  organisation  ties 1-1       n   1484  mixed source 0.156 [0.112, 0.191]  refit 0.480 [0.433, 0.499]  same main 0.595 [0.569, 0.646]
+  organisation  ties 2-2       n    443  mixed source 0.363 [0.321, 0.409]  refit 0.377 [0.332, 0.409]  same main 0.696 [0.650, 0.749]
+  organisation  ties 3-5       n    373  mixed source 0.592 [0.542, 0.641]  refit 0.422 [0.370, 0.469]  same main 0.759 [0.718, 0.802]
+  organisation  ties 6-20      n    194  mixed source 0.825 [0.763, 0.871]  refit 0.722 [0.649, 0.794]  same main 0.768 [0.701, 0.814]
+  organisation  ties 21-1000000000 n     17  mixed source 0.941 [0.941, 1.000]  refit 0.941 [0.882, 1.000]  same main 0.765 [0.412, 0.882]
+  parent        ties 2-2       n   1260  mixed source 0.099 [0.087, 0.116]  refit 0.230 [0.202, 0.256]  same main 0.744 [0.708, 0.771]
+  parent        ties 3-5       n  17625  mixed source 0.201 [0.185, 0.223]  refit 0.262 [0.255, 0.272]  same main 0.817 [0.805, 0.829]
+  parent        ties 6-20      n  16734  mixed source 0.302 [0.279, 0.327]  refit 0.312 [0.295, 0.326]  same main 0.858 [0.844, 0.869]
+  parent        ties 21-1000000000 n    364  mixed source 0.391 [0.341, 0.434]  refit 0.348 [0.294, 0.420]  same main 0.918 [0.885, 0.937]
+plot /tmp/claude-766719/-mnt-hum01-home01-p91688di/c37b6c8f-0a98-41fc-8ef0-f898a4724f86/scratchpad/p564_plot.png

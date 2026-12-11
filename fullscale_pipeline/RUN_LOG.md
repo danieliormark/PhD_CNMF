@@ -7891,3 +7891,36 @@ the reference there, (3) planted power figures compared link worlds with worlds 
 world's own fit → overstate power of the procedure as applied. PROPOSED (not decided; new measurements): P1 truth mixing
 vs world score per comparison (scratch); P2 two-generation calibration (≈ 200 fits, CSF); P3 RL-537 re-estimation check
 for the article×article approach (scratch).
+
+### RL-564 — 2026-12-11 — P1 (inherited mixing vs no-link reference) and P3 (re-estimation, article×article approach) on saved fits (no new fits)
+Owner: "yes, run P1 and P3 on the saved fits". New `fit/yardstick_checks_rl564.py` (+ `_summary.py`) → `fit/results/
+planted_offdiag/yardstick_checks_rl564.{json,log}` (≈ 5 min, incline33, 12 workers; counts and shares only). Inputs: 50
+fitted-truth no-link worlds and 80 link worlds (child×article, article×article, ρ 0.1 / 0.3, worlds 1–20; production
+start, density 1) from `community_link_readings.json`; their saved fits; source real fits (`planted_offdiag.fitted_truth`,
+aligned numbering); entity tie counts from the trial data (all relational matrices, visible + hidden). Measures (approved
+as P1 / P3, RL-563): tie-weighted co-membership of the comparison's shared facet on {k, l}, c = Σ d_i p_ik p_il ÷ Σ d_i
+(weighted membership shares); RL-537 measures (main share < 0.9 = mixed; same main community).
+**P1.** Per comparison (84), Spearman between the world's truth co-membership and its seesaw score over 50 worlds: median
+0.002 (IQR −0.141 to 0.105; 51 % > 0); null (worlds' truths shuffled jointly across comparisons, 1,000×) median 90 %
+range −0.033 to 0.036, p 0.45; shared facet child (12) −0.057 [null −0.103, 0.097], article (72) 0.011 [−0.034, 0.038].
+Within-comparison slope −0.465 score per unit co-membership (boot90 over worlds −1.342 to 0.330; child −0.222 [−0.638,
+0.215], article −0.507 [−1.477, 0.458]); within-comparison SD of truth co-membership 0.0012. Absorbed-link mixing,
+link-world fit − no-link fit of the same world seed, at the planted pairs: child×article ρ 0.1 / 0.3 children +0.0050 /
++0.0085 (level 0.031), articles +0.0016 / +0.0058 (level 0.0067); article×article ρ 0.1 / 0.3 articles +0.0024 / +0.0045,
+children ≈ 0. Implied reference shift (slope × Δ): −0.0008 to −0.0029, boot90 bounds −0.0085 to +0.0026 — vs reference
+spread (q95 − median over worlds) median 0.021 [0.006, 0.169] and planted-pair scores 0.038–0.110. Δ extrapolates beyond
+the observed within-comparison spread (±0.004).
+**P3.** Source real fit vs world refit (median [min, max] over 50 worlds), share mixed / same main: articles 6–20 ties
+(760) 0.226 vs 0.230, 0.936; 21+ (1,350) 0.285 vs 0.211, 0.962; 3–5 (26) 0.231 vs 0.385, 0.885; children 2 ties (82,431)
+0.504 vs 0.511, 0.856; 3–5 0.660 vs 0.635; 6–20 0.847 vs 0.780; 21+ 0.947 vs 0.921 (same main 0.85–0.86); organisations 1
+tie (1,484) 0.156 [0.112, 0.191] vs 0.480 [0.433, 0.499], same main 0.595; 2 ties 0.363 vs 0.377; 3–5 0.592 vs 0.422;
+journals 1 tie (215) 0.167 vs 0.477, same main 0.614; parents 2 ties (1,260) 0.099 vs 0.230, same main 0.744; parents 3+
+within 0.06.
+Interpretation (assistant; no decision): circularity channel 2 (inherited mixing raising the reference at the same
+comparison) not detectable and, by the rough translation, at most a few thousandths — small against the reference spread
+and planted signals; correlational and extrapolated, not a proof. Channels 1 and 3 unmeasured (P2). Re-estimation in the
+article×article approach: the facets shared in all 84 comparisons (articles, children) are re-estimated like their
+source fits — the RL-537 author problem has no counterpart there; low-tie organisations, journals (1 tie) and parents (2
+ties) come out of refits markedly more mixed, as authors and organisations in RL-537; their effect on β of article×
+affiliation, article×journal and parent×child in the worlds is not measured. Recommendation: P2 not now (lower expected
+value after P1); revisit if stage-3 claims need a power statement. Plot (provisional, not committed): scratch p564_plot.png.

@@ -2182,3 +2182,93 @@ Next in the agreed order: 2.3 (how far the bridging result supports "a positive 
 None. "Parametric bootstrap test" and "posterior predictive check" are literature terms used only to name what the procedure is.
 
 Shall I run P1 and P3 on the saved fits (scratch, minutes, no new fits), and prepare P2 for CSF only if their results warrant it?
+
+## Latest output (28) (2026-12-11, P1 and P3 on saved fits; RL-564)
+
+## P1 and P3 on the saved fits (RL-564)
+
+Both ran on saved fits only, in about 5 minutes, with no new fits. Scripts: `fit/yardstick_checks_rl564.py` and `fit/yardstick_checks_rl564_summary.py`. Output: `fit/results/planted_offdiag/yardstick_checks_rl564.{json,log}`.
+
+### Short answer
+- **P1 (does absorbed mixing raise the reference?) No detectable effect.** A world whose truth is more mixed on a community pair does not get a higher seesaw score at that pair. Translated into the size of an absorbed link, the reference would move by at most about 0.009. That is small next to the reference's own spread (median 0.021) and next to the scores planted links produce (0.04–0.11). This is the second circularity channel of RL-563. Channels 1 and 3 remain unmeasured.
+- **P3 (does the article×article approach's yardstick have the RL-537 problem?) Not for the facets that matter most.** Articles and children come out of the world refits about as mixed as in the real fits they were generated from, and keep their main community in 85–96 % of cases. Every one of the 84 seesaw comparisons shares one of these two facets. Entities with one tie (organisations, journals) and parents with two ties do show the RL-537 pattern: about three times as many are mixed after the refit.
+
+### P1: inherited mixing vs the no-link reference
+
+**Measure (approved as P1).** Take a seesaw comparison (X_{r1} → X_{r2}, {k, l}) whose two relational matrices share facet f. Its **tie-weighted co-membership** of f on {k, l} is
+$$c_f\{k,l\} = \frac{\sum_i d_i\,p_{ik}\,p_{il}}{\sum_i d_i},$$
+where:
+- $d_i$ is entity i's tie count in the data, over all relational matrices;
+- $p_{ik}$ is its weighted membership share on community k in the world's truth, i.e. the source real fit.
+
+Example: an article with shares (0.9, 0.1, 0, 0) contributes $0.9 \times 0.1 = 0.09$ to $c\{0,1\}$, weighted by its ties. An absorbed link at {k, l} raises $c_f\{k,l\}$.
+
+**Table 1.** P1, the relation between a world's truth co-membership and its seesaw score, within each comparison.
+- *Quantity*: what is summarised.
+- *Value*: the effect.
+- *Yardstick*: the reference it is compared with.
+
+| Quantity | Value | Yardstick |
+|---|---|---|
+| Spearman correlation over the 50 worlds, per comparison; median of the 84 | 0.002 (interquartile range −0.14 to 0.11; 51 % positive) | null: truths shuffled across worlds, 1,000 times; 90 % range of the median −0.033 to 0.036; p 0.45 |
+| same, shared facet articles (72 comparisons) | 0.011 | null −0.034 to 0.038 |
+| same, shared facet children (12 comparisons) | −0.057 | null −0.103 to 0.097 |
+| Slope: change in score per unit of co-membership, within comparisons | −0.47 | bootstrap over worlds, 90 % −1.34 to +0.33 (includes 0) |
+
+The plot is provisional and not committed: `/tmp/claude-766719/-mnt-hum01-home01-p91688di/c37b6c8f-0a98-41fc-8ef0-f898a4724f86/scratchpad/p564_plot.png`. On the left, the centred scores show no slope. On the right, the 84 correlations spread evenly around 0.
+
+**How big would the effect of an absorbed link be?** In the link worlds, I compared the fit's co-membership at the planted pairs with the no-link fit of the same world seed. The difference Δ is the extra mixing an absorbed link leaves. Multiplying it by the slope estimates how far the reference would move.
+
+**Table 2.** Extra mixing left by an absorbed link, and the implied shift of the reference.
+- *Link*: the relational matrix carrying the planted link, and its strength ρ.
+- *Δ (facet)*: median Δ over 20 worlds × 2 planted pairs, with the no-link level in brackets.
+- *Implied shift*: slope × Δ, with its bootstrap 90 % range.
+
+| Link | Δ children (level 0.031) | Δ articles (level 0.0067) | Implied shift, largest of the two |
+|---|---|---|---|
+| child×article ρ 0.1 | +0.0050 | +0.0016 | −0.001 [−0.003, +0.001] |
+| child×article ρ 0.3 | +0.0085 | +0.0058 | −0.003 [−0.009, +0.003] |
+| article×article ρ 0.1 | ≈ 0 | +0.0024 | −0.001 [−0.004, +0.001] |
+| article×article ρ 0.3 | ≈ 0 | +0.0045 | −0.002 [−0.007, +0.002] |
+
+For scale:
+- the reference's spread (95th percentile minus median over worlds) is 0.021 at the median comparison (range 0.006–0.169);
+- the planted-pair scores these links produce are 0.038–0.110.
+
+So even the edge of the bootstrap range moves the reference by less than half its median spread, and by less than a quarter of the smallest planted signal (0.009 vs 0.038).
+
+**Limits.** The relation is correlational: the 50 truths are different real fits, which differ in more than mixing. The Δ of articles at ρ 0.3 (0.0058) is larger than the spread of truth co-membership seen within one comparison (about ±0.004), so Table 2 extrapolates. The check does not cover channel 1 (double use of the data) or channel 3 (the planted power figures skip the second generation). Only P2 would measure those.
+
+### P3: re-estimation in the article×article approach
+
+Same measures as RL-537. "Mixed" means the main share is below 0.9; "same main" means the main community is the same in the source real fit and in the world refit. Tie counts come from the real data.
+
+**Table 3.** P3, source real fit vs world refit.
+- *Entities*: facet, tie-count band, number of entities.
+- *Mixed*: share mixed, source fit → refit, median [min, max] over 50 worlds.
+- *Same main*: share keeping its main community, median.
+
+| Entities | Mixed: source → refit | Same main |
+|---|---|---|
+| articles 3–5 ties (26) | 0.23 → 0.39 | 0.89 |
+| articles 6–20 ties (760) | 0.226 [0.175, 0.258] → 0.230 [0.200, 0.270] | 0.94 |
+| articles 21+ ties (1,350) | 0.285 → 0.211 | 0.96 |
+| children 2 ties (82,431) | 0.504 → 0.511 | 0.86 |
+| children 3–5 / 6–20 / 21+ | 0.66 / 0.85 / 0.95 → 0.64 / 0.78 / 0.92 | 0.85–0.86 |
+| organisations 1 tie (1,484) | 0.156 [0.112, 0.191] → 0.480 [0.433, 0.499] | 0.60 |
+| organisations 2 / 3–5 ties | 0.36 / 0.59 → 0.38 / 0.42 | 0.70 / 0.76 |
+| journals 1 tie (215) | 0.167 → 0.477 | 0.61 |
+| parents 2 ties (1,260) | 0.099 → 0.230 | 0.74 |
+| parents 3+ ties | within ±0.06 | 0.82–0.92 |
+
+For organisations and journals with one tie, the source and refit ranges do not overlap. For articles with 6–20 ties they overlap almost entirely.
+
+**What this changes in the RL-563 assessment.**
+- *Re-estimation row (Table 3 of RL-563).* For the article×article approach, articles and children are re-estimated faithfully, so the RL-537 author problem has no counterpart in the facets the seesaw comparisons share. Low-tie organisations, journals and parents do have it. They enter article×affiliation, article×journal and parent×child, which act as X_{r2} or X_{r1} in many comparisons, including the exploratory article×article → article×affiliation {1, 2}. Whether their extra mixing moves the β of those matrices in the worlds is **not measured**.
+- *Circularity.* Channel 2 is small. Channels 1 and 3 remain open.
+- *P2 (about 200 CSF fits).* I now recommend not running it. P1 suggests the reference hardly moves with inherited mixing, so P2's expected value is lower. It would become worth running if a stage-3 claim needs a power statement of the form "a link of size ρ would have been detected".
+
+### Proposed concepts
+None. The tie-weighted co-membership is the P1 measure approved in RL-563; it is defined above, not added to the glossary.
+
+Shall I set P2 aside and move on to 2.3 and 2.6?
