@@ -1818,3 +1818,33 @@ Recorded as RL-555:
 Committed and pushed.
 
 Do you approve proposals 1–3, and do you agree not to attempt the approximate-fit bound now?
+
+## Latest output (20) (2026-12-11, literature names for RL-555 concepts; RL-556)
+
+Yes for two of the three proposals; for the seesaw I found no literature name.
+
+**Table 1.** Literature names for the concepts proposed in RL-555.
+- *Read*: "full text" means I read the passage in the original. "Search only" means I saw the term in search results but did not read a source.
+- *Fit*: how closely the literature's concept matches ours.
+
+| Proposed concept (RL-555) | Literature name | Source | Read | Fit |
+|---|---|---|---|---|
+| 1. Exchange between core and memberships | **Lack of uniqueness of Tucker models**: "we can modify the core G without affecting the fit so long as we apply the inverse modification to the factor matrices". Off-diagonal core elements are called "interactions between … components". | Kolda & Bader (2009), *SIAM Review* 51(3), §4.3 | full text | exact. Our model is a matrix (two-way) Tucker model. |
+| | **Rotational ambiguity**: the same freedom, under non-negativity | NMF / multivariate curve resolution literature | search only | exact. "Rotation" there means any invertible transformation, not only orthogonal ones. |
+| 2. Spurious community link (memberships → link) | **Overestimated factor correlations**: "When nonzero cross-loadings are specified as zero, the correlation between factor indicators representing different factors is forced to go through their main factors only, usually leading to overestimated factor correlations" | Asparouhov & Muthén (2009), *Structural Equation Modeling* 16(3), p. 398 | full text | close. In factor analysis, $\Sigma = \Lambda\Phi\Lambda^\top + \Psi$ is the same-facet form of our model: cross-loadings correspond to mixed memberships, and factor correlations to community links. There the direction is *forced by a constraint* (cross-loadings fixed at 0). Ours is an unconstrained re-description (R10). |
+| 3. Seesaw measurement | none found. The closest is **negative transfer** in collective matrix factorization: shared factors hurt the fit when the matrices do not share structure. | Lan, Wang & Huan (2016), UAI | search only (abstract) | weak. Negative transfer is an outcome (worse prediction). It is not our paired pattern of one relational matrix under-reconstructed and another over-reconstructed for the same community pair. |
+
+**Recommendation.**
+1. **Withdraw proposal 1.** Use "rotational ambiguity between the core and the factor matrices", citing Kolda & Bader (2009) for the identity. The ambiguity has two directions: link → memberships (absorption, GLOSSARY 8) and memberships → link.
+2. **Withdraw proposal 2.**
+   - At the model level, say "the memberships → link direction".
+   - In the planted worlds, keep the existing "false detection".
+   - Cite overestimated factor correlations as the factor-analysis counterpart, noting that there the direction is caused by a constraint.
+   - A useful consequence of the analogy: which direction a description takes depends on which side is constrained. Our cores and memberships are both free, and the fits still end with diagonal cores (RL-513).
+3. **Seesaw.** There is no literature name to adopt, so I'd keep "seesaw" as defined (GLOSSARY 10: its two ends are two relational matrices). The rename to "opposite-offset" would be a new coinage just the same, so I withdraw it unless you prefer it.
+
+**A side finding, not checked yet.** Asparouhov & Muthén mention "modification indices". In structural equation modelling these are, as I understand it, based on the derivative of the fit with respect to a parameter fixed at zero. Our uncalibrated off-diagonal core gradient γ (RL-512) is of that kind. If you want, I'll verify the source and the definition before we use the name.
+
+Recorded as RL-556: RUN_LOG, the reference file §2 (the two terms read in full text) and ROLLING_NOTES "Latest output (20)". Committed and pushed.
+
+Do you agree to withdraw proposals 1–3 of RL-555 and use these wordings instead?

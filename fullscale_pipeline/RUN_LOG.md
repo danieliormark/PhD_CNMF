@@ -7761,3 +7761,18 @@ no harm in proposed concepts 2-4, but if you see a contradiction … we can revi
   spurious community link; optional rename "seesaw" → "opposite-offset".
 * Files: `plans/ticket107_layer2/identifiability_results.md` (R10, §4.5, §5 items 5–6), `fit/lean/AnchorsStayPure.lean`
   (copy of ~/lean_pilot/LeanPilot/AnchorsStayPure.lean), reply in ROLLING_NOTES "Latest output (19)".
+
+### RL-556 — 2026-12-11 — Literature names for the RL-555 proposed concepts (no fits)
+Owner: "as regards terminology question, does the literature already have any suitable names, so we wouldn't introduce
+entities without necessity?" Read in full text (scratchpad, not committed): Kolda & Bader (2009), SIAM Review 51(3)
+455–500, §4.3: Tucker models are not unique — "we can modify the core G without affecting the fit so long as we apply the
+inverse modification to the factor matrices"; off-diagonal core elements = "interactions between … components".
+Asparouhov & Muthén (2009), Structural Equation Modeling 16(3) 397–438, p. 398: "When nonzero cross-loadings are specified
+as zero, the correlation between factor indicators representing different factors is forced to go through their main
+factors only, usually leading to overestimated factor correlations" (factor model Σ = ΛΦΛᵀ + Ψ = same-facet form of ours:
+cross-loadings ↔ mixed memberships, factor correlations ↔ community links). Seen in search results only (not read):
+"rotational ambiguity" in multivariate curve resolution / NMF; "negative transfer" in collective matrix factorization
+(Lan, Wang & Huan 2016, UAI). Recommendation (owner to decide): withdraw proposals 1–2 of RL-555 — use "rotational
+ambiguity between the core and the factor matrices" (any invertible transformation, limited by non-negativity) and
+"false detection" / "the memberships → link direction"; no literature name found for the seesaw measurement (closest:
+negative transfer = an outcome, not the paired under/over pattern) → keep "seesaw" as defined; rename optional.

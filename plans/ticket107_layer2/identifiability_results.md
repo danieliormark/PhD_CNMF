@@ -37,6 +37,16 @@ memberships. Each result says whether it is **literature** (cited, with theorem 
 | **Essentially unique / identifiable** | Every exact alternative equals the truth up to a relabelling of communities (permutation Π) and a positive rescaling of each community (diagonal D). | Fu et al. (2019), Definition 1; Saha et al. (2025), Definition 2.1 |
 | **Monomial matrix** | Exactly one non-zero cell in each row and each column (a relabelling combined with a rescaling). | Berman & Plemmons (1994), p. 2 (via secondary source); Plemmons & Cline (1972) |
 
+**Literature names for moving weight between core and factor matrices** (RL-556, full texts read):
+- Tucker models are not unique: the core can be modified "without affecting the fit so long as we apply the inverse
+  modification to the factor matrices"; off-diagonal core elements are "interactions between … components" (Kolda &
+  Bader 2009, *SIAM Review* 51(3), §4.3). In NMF and chemometrics the same freedom is called *rotational ambiguity*
+  ("rotation" = any invertible transformation; non-negativity limits it).
+- Factor analysis, $\Sigma = \Lambda\Phi\Lambda^\top + \Psi$, is the same-facet form of our model: cross-loadings ↔ mixed
+  memberships, factor correlations ↔ community links. Fixing non-zero cross-loadings at zero "usually lead[s] to
+  overestimated factor correlations" (Asparouhov & Muthén 2009, *Structural Equation Modeling* 16(3), p. 398): the
+  memberships → link direction, there forced by a constraint.
+
 **A distinction the literature draws, worded here for our use** (proposed wording, RL-554, not approved):
 - An identifiability theorem is about a **constrained alternative** when it compares the truth only with alternatives that are themselves required to have some property, such as pure entities or minimal core volume.
 - It is about an **unconstrained alternative** when every exact non-negative alternative is covered.
