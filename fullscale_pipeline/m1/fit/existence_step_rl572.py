@@ -16,6 +16,11 @@
 # No-link worlds: approach 2 = planted_offdiag, fitted truth, rho 0, production start, density 1 (50 worlds, saved
 # scores in fit/results/planted_offdiag/community_link_readings.json); approach 1 = planted_bridges_a1, rho 0, no bridges
 # (10 worlds; scores computed here from the saved fits with community_link_readings.unit_planted).
+# RL-575 (owner 2026-12-11: "yes, raw primary with scaled beside, require S > 0"): beside the raw statistic, the scaled
+# one — each community pair's scores divided onto its own no-link scale, (s - m_kl) / (q95_kl - m_kl), m_kl and q95_kl =
+# median and 95th percentile of that comparison's scores over all no-link worlds (the same scale for real and worlds) —
+# then the largest over the community pairs, p as above. Existence claim only if the real raw statistic S > 0; for the
+# scaled form, the community pair supplying the scaled maximum must have a positive real score.
 # Output: fit/results/stage2/existence_step_rl572.{json,log}.
 import ast, glob, json, os
 import numpy as np
@@ -103,13 +108,30 @@ def analyse(approach, real_rows, worlds):
                 wmax.append(max(v)); world_all[i] += v
         wmax = np.array(wmax)
         real_all += [m for m, _ in med.values()]
+        sc = {}                                           # scaled form (RL-575)
+        for cp in med:
+            v = np.array([c[rp][cp] for c in W if cp in c.get(rp, {})])
+            if len(v) >= 10:
+                m, q = float(np.median(v)), float(np.quantile(v, 0.95))
+                if q > m:
+                    sc[cp] = (m, q)
+        sreal = {cp: (med[cp][0] - m) / (q - m) for cp, (m, q) in sc.items()}
+        stop = max(sreal, key=sreal.get)
+        wsc = np.array([max((c[rp][cp] - m) / (q - m) for cp, (m, q) in sc.items() if cp in c.get(rp, {}))
+                        for c in W if any(cp in c.get(rp, {}) for cp in sc)])
+        scaled = {"largest_pair": f"{stop[0]},{stop[1]}", "statistic_real": float(sreal[stop]),
+                  "real_raw_score_at_that_pair": med[stop][0],
+                  "world_statistic_median": float(np.median(wsc)), "world_statistic_q95": float(np.quantile(wsc, 0.95)),
+                  "worlds_ge": int((wsc >= sreal[stop]).sum()), "p": float((1 + (wsc >= sreal[stop]).sum()) / (len(wsc) + 1)),
+                  "claim_allowed": bool(med[stop][0] > 0)}
         res["relation_pairs"][f"{rp[0]} -> {rp[1]}"] = {
             "pairs_scored_real": len(med), "real_medians": {f"{k},{l}": m for (k, l), (m, n) in med.items()},
             "real_fits_per_pair": {f"{k},{l}": n for (k, l), (m, n) in med.items()},
             "largest_pair": f"{top[0]},{top[1]}", "statistic_real": s_real,
             "worlds_with_scores": int(len(wmax)), "world_statistic_median": float(np.median(wmax)),
             "world_statistic_q95": float(np.quantile(wmax, 0.95)), "world_statistic_max": float(wmax.max()),
-            "worlds_ge": int((wmax >= s_real).sum()), "p": float((1 + (wmax >= s_real).sum()) / (len(wmax) + 1))}
+            "worlds_ge": int((wmax >= s_real).sum()), "p": float((1 + (wmax >= s_real).sum()) / (len(wmax) + 1)),
+            "claim_allowed": bool(s_real > 0), "scaled": scaled}
     gm = np.array([max(v) for v in world_all if v])
     sr = max(real_all)
     res["whole_model"] = {"statistic_real": float(sr), "world_statistic_median": float(np.median(gm)),
@@ -128,7 +150,10 @@ def main():
         for rp, x in r["relation_pairs"].items():
             lines.append(f"  {rp:44s} pairs {x['pairs_scored_real']}  largest {x['largest_pair']} real {x['statistic_real']:+.4f}"
                          f"  worlds median {x['world_statistic_median']:+.4f} q95 {x['world_statistic_q95']:+.4f} max {x['world_statistic_max']:+.4f}"
-                         f"  >= {x['worlds_ge']}/{x['worlds_with_scores']}  p {x['p']:.3f}")
+                         f"  >= {x['worlds_ge']}/{x['worlds_with_scores']}  p {x['p']:.3f}  S>0 {x['claim_allowed']}")
+            y = x["scaled"]
+            lines.append(f"  {'':44s} scaled: largest {y['largest_pair']} real {y['statistic_real']:+.2f} (raw {y['real_raw_score_at_that_pair']:+.4f})"
+                         f"  worlds median {y['world_statistic_median']:+.2f} q95 {y['world_statistic_q95']:+.2f}  >= {y['worlds_ge']}  p {y['p']:.3f}  claim allowed {y['claim_allowed']}")
         w = r["whole_model"]
         lines.append(f"  WHOLE MODEL real {w['statistic_real']:+.4f} worlds median {w['world_statistic_median']:+.4f} "
                      f"q95 {w['world_statistic_q95']:+.4f} >= {w['worlds_ge']}/{w['worlds']} p {w['p']:.3f}")

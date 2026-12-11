@@ -8149,3 +8149,21 @@ per-relation K × K cores generalise it. Largest pair score forms explained (pro
 community pair's no-link median and 95th percentile; min-p (Westfall & Young 1993) — with 50 worlds and 6 community
 pairs min-p cannot reach below ≈ (1 + up to 6) / 51 ≈ 0.04–0.14, so it needs a much larger reference. Recommendation:
 raw primary, scaled beside it once approved, a positive real statistic required for an existence claim; min-p deferred.
+
+### RL-575 — 2026-12-11 — Existence step: raw primary, scaled beside, S > 0 (decided); scaled form computed (no fits)
+Owner: "yes, raw primary with scaled beside, require S > 0". **Decided:** largest pair score in raw form is the primary
+existence statistic; the scaled form (each comparison divided onto its own no-link scale (s − m)/(q95 − m), then the
+largest over community pairs) is reported beside it; an existence claim requires a positive real statistic (raw S > 0;
+for the scaled form, a positive real score at the community pair supplying the scaled maximum). Min-p not adopted now
+(recommended deferral; needs a much larger reference). `fit/existence_step_rl572.py` extended → same outputs. Approach 2,
+claims allowed: article×article → article×affiliation raw p 0.078 / scaled p 0.039, both at {1,2} (scaled real 1.27,
+worlds median 0.83, q95 1.19, 1 / 50 ≥); child×article → article×affiliation raw 0.529 / scaled 0.059 ({0,3}, raw 0.022);
+child×article → article×journal raw 0.098 / scaled 0.412; child×article → article×article 1.000 / 0.137; child×article →
+parent×child 0.941 / 0.510; article×article → article×journal raw 0.843 (scaled maximum at a negative pair, not allowed).
+Not allowed (S ≤ 0 at the supplying pair) despite small scaled p: article×affiliation → child×article and
+article×journal → child×article (0.020; real −0.006 vs worlds about −0.05, the RL-527 child×article β difference),
+article×article → child×article (0.039, real −0.007), parent×child → child×article (raw 0.059, scaled 0.098). Approach 1
+(10 worlds): only claims at the floor 0.091 (author×article → author×affiliation {0,2}; child×article → author×article and
+→ parent×child {0,1} scaled). Interpretation (assistant): raw and scaled agree on article×article → article×affiliation
+{1,2} as the strongest candidate; elsewhere they disagree, so those results depend on which community pairs are noisy;
+threshold α open (point 2.6); scales come from all 50 worlds (each world inside its own scale).

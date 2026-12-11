@@ -29,7 +29,18 @@
     "world_statistic_q95": 0.020703134376279093,
     "world_statistic_max": 0.026580888617537157,
     "worlds_ge": 38,
-    "p": 0.7647058823529411
+    "p": 0.7647058823529411,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "1,3",
+     "statistic_real": -0.06486303512020195,
+     "real_raw_score_at_that_pair": -0.009967615230171756,
+     "world_statistic_median": 0.8400527969764897,
+     "world_statistic_q95": 1.3429269603409366,
+     "worlds_ge": 50,
+     "p": 1.0,
+     "claim_allowed": false
+    }
    },
    "article_affiliation -> article_journal": {
     "pairs_scored_real": 6,
@@ -56,7 +67,18 @@
     "world_statistic_q95": 0.005086757338049268,
     "world_statistic_max": 0.014521213763532548,
     "worlds_ge": 33,
-    "p": 0.6666666666666666
+    "p": 0.6666666666666666,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 0.5321341784861734,
+     "real_raw_score_at_that_pair": -0.02566332987549791,
+     "world_statistic_median": 0.7952915255264094,
+     "world_statistic_q95": 1.5502872399610272,
+     "worlds_ge": 35,
+     "p": 0.7058823529411765,
+     "claim_allowed": false
+    }
    },
    "article_affiliation -> child_article": {
     "pairs_scored_real": 6,
@@ -83,7 +105,18 @@
     "world_statistic_q95": 0.00020389568313691861,
     "world_statistic_max": 0.002400199573733941,
     "worlds_ge": 6,
-    "p": 0.13725490196078433
+    "p": 0.13725490196078433,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 5.028781760227638,
+     "real_raw_score_at_that_pair": -0.00622406983537116,
+     "world_statistic_median": 0.8986895278392328,
+     "world_statistic_q95": 1.2355930998111868,
+     "worlds_ge": 0,
+     "p": 0.0196078431372549,
+     "claim_allowed": false
+    }
    },
    "article_article -> article_affiliation": {
     "pairs_scored_real": 6,
@@ -110,7 +143,18 @@
     "world_statistic_q95": 0.0695565069144486,
     "world_statistic_max": 0.08588691044902497,
     "worlds_ge": 3,
-    "p": 0.0784313725490196
+    "p": 0.0784313725490196,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "1,2",
+     "statistic_real": 1.2663130201145787,
+     "real_raw_score_at_that_pair": 0.07079989931701491,
+     "world_statistic_median": 0.8340700772194851,
+     "world_statistic_q95": 1.1937147120229097,
+     "worlds_ge": 1,
+     "p": 0.0392156862745098,
+     "claim_allowed": true
+    }
    },
    "article_article -> article_journal": {
     "pairs_scored_real": 6,
@@ -137,7 +181,18 @@
     "world_statistic_q95": 0.05773629324334855,
     "world_statistic_max": 0.10663616781864627,
     "worlds_ge": 42,
-    "p": 0.8431372549019608
+    "p": 0.8431372549019608,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 1.004779891761561,
+     "real_raw_score_at_that_pair": -0.027867131236072595,
+     "world_statistic_median": 0.9056304543839653,
+     "world_statistic_q95": 1.2885675805607817,
+     "worlds_ge": 16,
+     "p": 0.3333333333333333,
+     "claim_allowed": false
+    }
    },
    "article_article -> child_article": {
     "pairs_scored_real": 6,
@@ -164,7 +219,18 @@
     "world_statistic_q95": 0.01083556825349352,
     "world_statistic_max": 0.01245553418737222,
     "worlds_ge": 27,
-    "p": 0.5490196078431373
+    "p": 0.5490196078431373,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 1.4051697431435617,
+     "real_raw_score_at_that_pair": -0.007315096255865072,
+     "world_statistic_median": 0.8830999624564054,
+     "world_statistic_q95": 1.1212631738346253,
+     "worlds_ge": 1,
+     "p": 0.0392156862745098,
+     "claim_allowed": false
+    }
    },
    "article_journal -> article_affiliation": {
     "pairs_scored_real": 6,
@@ -191,7 +257,18 @@
     "world_statistic_q95": 0.04178024416310874,
     "world_statistic_max": 0.0587329504185683,
     "worlds_ge": 50,
-    "p": 1.0
+    "p": 1.0,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "0,3",
+     "statistic_real": 0.07417924403188729,
+     "real_raw_score_at_that_pair": -0.009987243693379111,
+     "world_statistic_median": 0.7832675367697128,
+     "world_statistic_q95": 1.4505937198739718,
+     "worlds_ge": 49,
+     "p": 0.9803921568627451,
+     "claim_allowed": false
+    }
    },
    "article_journal -> article_article": {
     "pairs_scored_real": 6,
@@ -218,7 +295,18 @@
     "world_statistic_q95": 0.06291242169745752,
     "world_statistic_max": 0.08973222953061555,
     "worlds_ge": 50,
-    "p": 1.0
+    "p": 1.0,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "0,3",
+     "statistic_real": 0.24549258581438227,
+     "real_raw_score_at_that_pair": -0.009987243693379111,
+     "world_statistic_median": 0.71748168857229,
+     "world_statistic_q95": 1.5228862606500446,
+     "worlds_ge": 44,
+     "p": 0.8823529411764706,
+     "claim_allowed": false
+    }
    },
    "article_journal -> child_article": {
     "pairs_scored_real": 6,
@@ -245,7 +333,18 @@
     "world_statistic_q95": 0.012279238854478769,
     "world_statistic_max": 0.017772230778137832,
     "worlds_ge": 37,
-    "p": 0.7450980392156863
+    "p": 0.7450980392156863,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 4.555678996893817,
+     "real_raw_score_at_that_pair": -0.00622406983537116,
+     "world_statistic_median": 0.8619952998665816,
+     "world_statistic_q95": 1.6515061019223745,
+     "worlds_ge": 0,
+     "p": 0.0196078431372549,
+     "claim_allowed": false
+    }
    },
    "child_article -> article_affiliation": {
     "pairs_scored_real": 6,
@@ -272,7 +371,18 @@
     "world_statistic_q95": 0.04472027406009376,
     "world_statistic_max": 0.053910369683377146,
     "worlds_ge": 26,
-    "p": 0.5294117647058824
+    "p": 0.5294117647058824,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,3",
+     "statistic_real": 1.528952999733657,
+     "real_raw_score_at_that_pair": 0.02229107842249456,
+     "world_statistic_median": 0.8014510581089007,
+     "world_statistic_q95": 1.4360122818452752,
+     "worlds_ge": 2,
+     "p": 0.058823529411764705,
+     "claim_allowed": true
+    }
    },
    "child_article -> article_article": {
     "pairs_scored_real": 6,
@@ -299,7 +409,18 @@
     "world_statistic_q95": 0.06431928751418103,
     "world_statistic_max": 0.07157031186778995,
     "worlds_ge": 50,
-    "p": 1.0
+    "p": 1.0,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,3",
+     "statistic_real": 1.1730265495494805,
+     "real_raw_score_at_that_pair": 0.02229107842249456,
+     "world_statistic_median": 0.8246252559986544,
+     "world_statistic_q95": 1.533678824383006,
+     "worlds_ge": 6,
+     "p": 0.13725490196078433,
+     "claim_allowed": true
+    }
    },
    "child_article -> article_journal": {
     "pairs_scored_real": 6,
@@ -326,7 +447,18 @@
     "world_statistic_q95": 0.02395889971437132,
     "world_statistic_max": 0.025997922268994333,
     "worlds_ge": 4,
-    "p": 0.09803921568627451
+    "p": 0.09803921568627451,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,1",
+     "statistic_real": 0.8382096266265667,
+     "real_raw_score_at_that_pair": 0.022310706920308843,
+     "world_statistic_median": 0.6620562595514151,
+     "world_statistic_q95": 1.4428350451226175,
+     "worlds_ge": 20,
+     "p": 0.4117647058823529,
+     "claim_allowed": true
+    }
    },
    "child_article -> parent_child": {
     "pairs_scored_real": 6,
@@ -353,7 +485,18 @@
     "world_statistic_q95": 0.039916345519789335,
     "world_statistic_max": 0.046655245922922584,
     "worlds_ge": 47,
-    "p": 0.9411764705882353
+    "p": 0.9411764705882353,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,1",
+     "statistic_real": 0.7543964952741482,
+     "real_raw_score_at_that_pair": 0.022607330031235273,
+     "world_statistic_median": 0.7596789450708232,
+     "world_statistic_q95": 1.5867908495230498,
+     "worlds_ge": 25,
+     "p": 0.5098039215686274,
+     "claim_allowed": true
+    }
    },
    "parent_child -> child_article": {
     "pairs_scored_real": 6,
@@ -380,7 +523,18 @@
     "world_statistic_q95": -0.0237198400946412,
     "world_statistic_max": -0.016868535258088624,
     "worlds_ge": 2,
-    "p": 0.058823529411764705
+    "p": 0.058823529411764705,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "0,3",
+     "statistic_real": 1.2026419200509462,
+     "real_raw_score_at_that_pair": -0.02229107842249456,
+     "world_statistic_median": 0.8267730060036351,
+     "world_statistic_q95": 1.4522984779237889,
+     "worlds_ge": 4,
+     "p": 0.09803921568627451,
+     "claim_allowed": false
+    }
    }
   },
   "whole_model": {
@@ -422,7 +576,18 @@
     "world_statistic_q95": 0.07402237485546102,
     "world_statistic_max": 0.07814311705099908,
     "worlds_ge": 10,
-    "p": 1.0
+    "p": 1.0,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "1,2",
+     "statistic_real": -0.027608257661594235,
+     "real_raw_score_at_that_pair": 0.008768896851229668,
+     "world_statistic_median": 1.042582995527888,
+     "world_statistic_q95": 1.580719341178688,
+     "worlds_ge": 10,
+     "p": 1.0,
+     "claim_allowed": true
+    }
    },
    "article_journal -> child_article": {
     "pairs_scored_real": 6,
@@ -449,7 +614,18 @@
     "world_statistic_q95": 0.009342923233008197,
     "world_statistic_max": 0.009854009862606095,
     "worlds_ge": 7,
-    "p": 0.7272727272727273
+    "p": 0.7272727272727273,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 9.276401166392368,
+     "real_raw_score_at_that_pair": -0.005227271417262536,
+     "world_statistic_median": 0.938121605104672,
+     "world_statistic_q95": 1.5220623576401486,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": false
+    }
    },
    "author_affiliation -> author_article": {
     "pairs_scored_real": 6,
@@ -476,7 +652,18 @@
     "world_statistic_q95": 0.08810664247970235,
     "world_statistic_max": 0.10212875687414757,
     "worlds_ge": 10,
-    "p": 1.0
+    "p": 1.0,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": -0.9568362821630969,
+     "real_raw_score_at_that_pair": -0.002940706469320764,
+     "world_statistic_median": 1.0991825674445854,
+     "world_statistic_q95": 1.2427551496287812,
+     "worlds_ge": 10,
+     "p": 1.0,
+     "claim_allowed": false
+    }
    },
    "author_article -> article_journal": {
     "pairs_scored_real": 6,
@@ -503,7 +690,18 @@
     "world_statistic_q95": -0.06922155450763998,
     "world_statistic_max": -0.06594995258379766,
     "worlds_ge": 0,
-    "p": 0.09090909090909091
+    "p": 0.09090909090909091,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 5.228323014113014,
+     "real_raw_score_at_that_pair": -0.030679168420224334,
+     "world_statistic_median": 0.8388602030028672,
+     "world_statistic_q95": 1.3980010876473845,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": false
+    }
    },
    "author_article -> author_affiliation": {
     "pairs_scored_real": 6,
@@ -530,7 +728,18 @@
     "world_statistic_q95": -0.06922155450763998,
     "world_statistic_max": -0.06594995258379766,
     "worlds_ge": 0,
-    "p": 0.09090909090909091
+    "p": 0.09090909090909091,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,2",
+     "statistic_real": 7.274550985193548,
+     "real_raw_score_at_that_pair": 0.03342264602997336,
+     "world_statistic_median": 0.8388602030028672,
+     "world_statistic_q95": 1.3980010876473845,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": true
+    }
    },
    "author_article -> child_article": {
     "pairs_scored_real": 6,
@@ -557,7 +766,18 @@
     "world_statistic_q95": -0.06922155450763998,
     "world_statistic_max": -0.06594995258379766,
     "worlds_ge": 0,
-    "p": 0.09090909090909091
+    "p": 0.09090909090909091,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "2,3",
+     "statistic_real": 5.794276008316222,
+     "real_raw_score_at_that_pair": -0.010081616915079028,
+     "world_statistic_median": 0.8388602030028672,
+     "world_statistic_q95": 1.3980010876473845,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": false
+    }
    },
    "child_article -> article_journal": {
     "pairs_scored_real": 6,
@@ -584,7 +804,18 @@
     "world_statistic_q95": 0.020964680064276923,
     "world_statistic_max": 0.021445229274421385,
     "worlds_ge": 4,
-    "p": 0.45454545454545453
+    "p": 0.45454545454545453,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,2",
+     "statistic_real": 0.4314271586069631,
+     "real_raw_score_at_that_pair": -0.008841924440624316,
+     "world_statistic_median": 0.8808249705265974,
+     "world_statistic_q95": 1.3875121284233642,
+     "worlds_ge": 10,
+     "p": 1.0,
+     "claim_allowed": false
+    }
    },
    "child_article -> author_article": {
     "pairs_scored_real": 6,
@@ -611,7 +842,18 @@
     "world_statistic_q95": 0.06672254618356396,
     "world_statistic_max": 0.06873340613878243,
     "worlds_ge": 10,
-    "p": 1.0
+    "p": 1.0,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,1",
+     "statistic_real": 1.6642725012092472,
+     "real_raw_score_at_that_pair": 0.02441991031310764,
+     "world_statistic_median": 0.9825782598900912,
+     "world_statistic_q95": 1.2156369936745812,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": true
+    }
    },
    "child_article -> parent_child": {
     "pairs_scored_real": 6,
@@ -638,7 +880,18 @@
     "world_statistic_q95": 0.03172221295835344,
     "world_statistic_max": 0.0318575225300437,
     "worlds_ge": 7,
-    "p": 0.7272727272727273
+    "p": 0.7272727272727273,
+    "claim_allowed": true,
+    "scaled": {
+     "largest_pair": "0,1",
+     "statistic_real": 1.6642725012092472,
+     "real_raw_score_at_that_pair": 0.02441991031310764,
+     "world_statistic_median": 0.9851652645149187,
+     "world_statistic_q95": 1.0634285290733452,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": true
+    }
    },
    "parent_child -> child_article": {
     "pairs_scored_real": 6,
@@ -665,7 +918,18 @@
     "world_statistic_q95": -0.02438482675362418,
     "world_statistic_max": -0.02437422302522574,
     "worlds_ge": 0,
-    "p": 0.09090909090909091
+    "p": 0.09090909090909091,
+    "claim_allowed": false,
+    "scaled": {
+     "largest_pair": "0,3",
+     "statistic_real": 1.6491178486468092,
+     "real_raw_score_at_that_pair": -0.020023147907656136,
+     "world_statistic_median": 1.0035087830677298,
+     "world_statistic_q95": 1.1971331379134806,
+     "worlds_ge": 0,
+     "p": 0.09090909090909091,
+     "claim_allowed": false
+    }
    }
   },
   "whole_model": {

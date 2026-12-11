@@ -3930,3 +3930,6 @@ article×article values in W2; the 80-fit job.]*
 between-community links in core tensor Z". Existence step (largest pair score per ordered relation pair vs no-link
 worlds, saved fits): approach 2 smallest p 0.059–0.098 (article×article → article×affiliation 0.078), whole model 0.157;
 approach 1 at its floor 0.091 where the world author×article side binds. No relation pair below 0.05.]*
+*[2026-12-11, **RL-575**: decided — existence step uses the largest pair score, raw primary with the scaled form beside it,
+and requires a positive real statistic. Strongest candidate in both forms: article×article → article×affiliation {1,2}
+(raw p 0.078, scaled 0.039); other relation pairs disagree between forms or fail S > 0.]*

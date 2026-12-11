@@ -2312,3 +2312,7 @@ Largest pair score approved (raw vs scaled open). Check `fit/model_level_checks_
 ## Latest output (38) (2026-12-11, core tensor Z kept; largest pair score forms; RL-574)
 
 Decided: "set of between-community links in core tensor Z" (core tensor = all relations' cores; order = number of facets joined). Correction: RL-573 "A's memberships" = memberships of facet A's entities (rows of U^(A)). Largest pair score forms: raw (computed), scaled (per community pair's no-link median / q95), min-p (needs far more than 50 worlds). Recommended: raw primary, scaled beside, require S_real > 0. Awaiting owner on these; glossary entries after decisions; W2 values a/b/c; 80-fit job.
+
+## Latest output (39) (2026-12-11, existence step raw + scaled, S > 0; RL-575)
+
+Decided: raw primary, scaled beside, S > 0. Article×article → article×affiliation {1,2}: raw p 0.078, scaled 0.039 (agree); child×article → article×affiliation raw 0.529 vs scaled 0.059 (disagree); small scaled p at child×article relation pairs excluded by S > 0 (world-vs-real differences). Awaiting owner: permission to update glossary entries (8, 9, 10, E14, new terms) with the decisions RL-571–575; W2 article×article values a/b/c; 80-fit job.
