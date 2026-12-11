@@ -2022,3 +2022,22 @@ Recorded as RL-558: RUN_LOG, the GLOSSARY 26 sentence and ROLLING_NOTES "Latest 
 Do you approve the entry structure and this draft for term 10? If so, which entries should I restructure next? I'd start with 8 (absorption), 9 (β) and 21 (measure / measurement / interpretation), which the seesaw entry relies on.
 
 Sources: [Thurstone, The Vectors of Mind (secondary)](https://www.Wikipedia.org/wiki/The_Vectors_of_Mind); [Thurstone 1947 rotation to simple structure (Springer abstract)](https://link.springer.com/doi/10.1007/BF02289182).
+
+## Latest output (23) (2026-12-11, term 10 restructured as pilot; RL-559)
+
+Done. Term 10 in GLOSSARY.md is rewritten in the structure, as the pilot. Recorded as RL-559; committed and pushed.
+
+**"Reading" again.** You're right. The rule was decided at RL-533, and I broke it in field 8 and in the stage-3 line. The field is now **"Interpretation rule and yardstick"**, matching GLOSSARY 21 (measure / measurement / interpretation), and the stage-3 line says "the instrument for interpreting the reported model's diagonal cores".
+
+The rule was in my notes, but not in the one-line summary I check before writing. I've added it there, which I expect was the reason I missed it.
+
+**Changes to the draft I showed you:**
+- **Two conceptual points from the old text are kept.** The draft had dropped them.
+  - Limits: at every stationary point, offsets between relational matrices exist with or without links (E14), so the score measures whether they *concentrate* on one community pair beyond the no-link worlds.
+  - A new "Related" field: the relation-level counterpart, the soft closure ratio (E10).
+- **The dated history is no longer in the entry.** It is in the RUN_LOG entries listed under "Records", and the previous text remains in git history.
+- **"What it is not"** now also says that the seesaw is not the link/mixing ambiguity itself (term 26), which also exists where no seesaw can occur.
+
+**The smaller glossary for the article submission** is recorded as a future task in the design doc. The structured backstage entries should make it easier: the article version can keep mainly the definition, class and model-level fields.
+
+Next, unless you prefer otherwise: restructure terms 8 (absorption), 9 (β) and 21 (measure / measurement / interpretation) the same way, then return to the agreed order (2.general2 with the yardstick).

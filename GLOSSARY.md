@@ -402,18 +402,63 @@ k" below means entities in proportion to their loadings on dimension k.*
    worlds. Read in the fit's aligned
    numbering (within-fit alignment, decided 2026-11-17), so that {k, l} names the same communities in every relation of
    one fit. (β is unrelated to the planted link strength ρ.)
-10. **Seesaw measurement** — agenda decided 2026-12-05 (owner: "I agree with the proposed agenda"); a descriptive measurement, not a
-   decision rule. For one fit, one unordered pair {k, l}, a relation r and another relation r′ sharing a facet f with r:
-   seesaw score s = min(1 − β_r{k, l}, β_r′{k, l} − 1), positive only when the pair is under-reconstructed in X_r AND over-reconstructed
-   in X_r′. Interpretation: a community link between k and l in r may have been absorbed into mixed memberships of facet f's
-   entities; since memberships are shared across relations, the reconstructed membership-weighted sum for {k, l} in X̂_r′ then
-   exceeds the observed one in X_r′. Relation-level form: the soft closure ratio (E10) below its no-link reference in r
-   and above it in r′ (RL-503). Reference: the same measurement in planted worlds without a planted community link. Not proof
-   of a community link (other causes of under- and over-reconstruction: relation weighting, sparsity, regularisers); blind to
-   absorption into a single-relation facet (no other relation receives it). *(2026-12-06, RL-510–512:)* a possible, not a
-   necessary, consequence of absorption (E14); at a stationary point every entity's relation-weighted residual tie total
-   across its relations is zero, so offsets between relations exist at entity level with or without community links — the
-   seesaw score reads whether they concentrate on one community pair beyond the no-link worlds.
+10. **Seesaw** *(restructured 2026-12-11 as the pilot of the entry structure, owner RL-559: "you can apply your proposed
+   structure my corrections to the seesaw entry in the glossary so it would be a pilot of restructuring the entries";
+   earlier text: git history before RL-559; name under review, candidate "cross-relation local misfit", RL-557)*
+   - **Status.** Measure and measurement decided 2026-12-05 (owner: "I agree with the proposed agenda"); interpretation
+     rule decided 2026-12-09 (RL-528); name under review (RL-557).
+   - **Definition.** In a fitted model, for one pair of communities k and l: the model reconstructs too little tie weight
+     between k and l in one relational matrix and too much in another relational matrix that shares a facet with the first.
+   - **Class.** An *observed pattern of misfit*: a property of the fit's reconstruction compared with the data. The
+     **seesaw score** is its measure; the **seesaw measurement** is the procedure that computes the score in the real fits
+     and compares it with no-link worlds (term 21). "A community link was absorbed" is a *hypothesis* about its cause, one
+     of several; the process it would point to is absorption (term 8), the link → memberships direction of rotational
+     ambiguity (term 26).
+   - **Property of what.** One fit and one **seesaw comparison** (X_{r1} → X_{r2}, {k, l}): an ordered pair of relational
+     matrices sharing a facet and an unordered community pair, in the fit's aligned numbering.
+   - **What it is not.** Not a property of a single community, entity or relational matrix; not a theorem; not a process;
+     not uncertainty (variation across seeds or worlds is the yardstick, not the seesaw); not the link/mixing ambiguity
+     itself (term 26), which also exists where no seesaw can occur.
+   - **Model level.** Community pair reconstruction ratio (term 9), with p, q the membership shares of the row and column
+     entities and the sums over the loss cells of X_r:
+     $$\beta_r\{k,l\} = \frac{\sum_{ij} w_{ij}\,\hat x_{ij}}{\sum_{ij} w_{ij}\,x_{ij}}, \qquad w_{ij} = p_{ik}q_{jl} + p_{il}q_{jk}$$
+     Seesaw score:
+     $$s = \min\big(1-\beta_{r_1}\{k,l\},\;\beta_{r_2}\{k,l\}-1\big)$$
+     positive only if the pair is under-reconstructed in X_{r1} and over-reconstructed in X_{r2}. *Why it can arise:* the
+     shared facet's memberships enter both matrices; if the fit carries a link of X_{r1} by mixing those memberships, the
+     mixing also raises the reconstructed k–l values in X_{r2}, where the data may have no such link (E14). With pinned
+     facets (pure entities, diagonal true cores elsewhere) exact absorption is impossible (R5, R6), so some misfit must
+     appear; that it takes the form of a seesaw is possible, not necessary (E14). *When it cannot arise:* if the absorbing
+     facet takes part in only one relational matrix (term 7), absorption is exact and free (R1).
+   - **Worked example (made up).** One fit, pair {1, 2}, X_{r1} = article×article with β = 0.80, X_{r2} =
+     article×affiliation with β = 1.05: s = min(0.20, 0.05) = 0.05. The smaller side limits the score. A deficit with no
+     excess elsewhere (β_{r2} ≈ 1) gives s ≈ 0: a link the fit missed, not one it absorbed.
+   - **Interpretation rule and yardstick** (decided, RL-528). The real score of a comparison is the median over the real
+     fits; it is compared with the same comparison in N no-link worlds generated from the fitted model with diagonal cores:
+     $$p = \frac{1 + \#\{\text{worlds with } s_w \ge s_\text{real}\}}{N+1}$$
+     A model check of "the fitted description without community links is the whole truth": a small p admits a link,
+     structure outside the model, or differences in how the worlds were generated; a large p means reproducible without a
+     link under that world type, not evidence of no link. Threshold and multiplicity (84 / 60 comparisons) open (point
+     2.6 of the RL-538 review).
+   - **Role by research stage.** *Stages 0–2:* none; the measurement was introduced after K₁ = K₂ = 4 was chosen and uses
+     the stage-2 K-4 fits as its real fits; earlier decisions (diagonal cores accepted, no off-diagonal penalty, the K
+     choice) would need revisiting only if a link were established, since an absorbed link also changes the memberships of
+     the entities at its ends. *Stage 3 (approach comparison, final refit on all data):* the instrument for interpreting
+     the reported model's diagonal cores for facets that enter several relational matrices — the article can say "the
+     model needs no between-community link here" or "a link is not excluded", never "there is no link"; single-relation
+     facets need other measurements (RL-544 options A/B, proposed); author-facet approach comparisons not interpretable at
+     present (RL-537). *Stage 4 (100 seeds per approach):* open whether the real score is taken over the stage-4 seeds and
+     whether it differs between modes.
+   - **Limits.** Blind to single-relation facets; depends on the attribution through soft memberships (sensitivity
+     measurement RL-512); causes other than links (relation weighting, sparsity, regularisers); at every stationary point
+     each entity's relation-weighted residual tie totals across its relational matrices sum to zero (E14), so offsets
+     between relational matrices exist with or without community links — the score measures whether they concentrate on
+     one community pair beyond the no-link worlds; the real median over many fits is compared with single world fits (not
+     like-for-like, RL-554).
+   - **Related.** Relation-level counterpart: the soft closure ratio (E10) below its no-link reference in X_{r1} and above
+     it in X_{r2} (RL-503).
+   - **Records.** E14; RUN_LOG RL-503, RL-504, RL-510–513, RL-527, RL-528; RL-557, RL-558;
+     `plans/ticket107_layer2/identifiability_results.md` R1, R5, R6.
 11. **Bridging entity vs community link** — an interpretive pair. A community link raises the cross-community share of
    all members of k (diffuse); bridging entities carry cross-community ties concentrated on themselves (entity-level).
    For single-relation facets the data separate the two only through how cross-community tie cells are spread over the

@@ -3896,3 +3896,6 @@ matrices) vs absorption (interpretation) clarified; names for the reverse direct
 *[2026-12-11, **RL-556/557**: literature names checked; owner decided "rotational ambiguity between the core and the factor
 matrices" (GLOSSARY 26) and "false between-community link" for planted worlds (GLOSSARY 27). Seesaw name: candidates
 considered, recommended "cross-relation local misfit" (SEM local fit); not adopted yet.]*
+*[2026-12-11, **RL-559**: glossary entry structure approved for the backstage GLOSSARY (owner); term 10 (seesaw)
+restructured as the pilot. **Future task (owner):** a smaller glossary for the article submission with essential
+definitions only.]*

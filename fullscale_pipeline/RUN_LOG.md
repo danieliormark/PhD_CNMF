@@ -7806,3 +7806,16 @@ is not, model level, made-up example, reading rule, role by stage, limits, recor
 observed misfit pattern measured by the seesaw score; property of one fit × one seesaw comparison; stages 0–2 no role;
 stage 3 instrument for reading diagonal cores; stage 4 open). Draft in ROLLING_NOTES "Latest output (22)"; GLOSSARY
 term 10 unchanged until approved.
+
+### RL-559 — 2026-12-11 — Entry structure approved for the backstage glossary; term 10 (seesaw) restructured as the pilot; "reading" corrected (no computation)
+Owner: "1. for the backstage glossary the structure is more or less ok. For later when we will work on article submission
+we will need to make smaller glossary so reader could have essential definitions without too much information … in point
+8 you again used "reading" however I remember you previously agreed to adjust guidelines to remove the word reading as
+misleading. 2. you can apply your proposed structure my corrections to the seesaw entry in the glossary so it would be a
+pilot of restructuring the entries". **DECIDED:** the RL-558 entry structure for the backstage GLOSSARY, with field 8
+renamed **"Interpretation rule and yardstick"** (correction of RL-558's "reading rule"; GLOSSARY 21, RL-533 rule). GLOSSARY
+term 10 rewritten in that structure (pilot): status, definition, class, property of what, what it is not, model level,
+made-up example, interpretation rule, role by stage, limits, related, records; "reading" removed throughout; two
+conceptual points of the old text kept (stationary-point offsets, E14; relation-level counterpart, E10); dated history
+left to the records (earlier text in git history). **Future task:** a smaller glossary for the article submission
+(essential definitions only). Memory index updated so the "no reading" rule is visible.
