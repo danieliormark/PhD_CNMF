@@ -12,7 +12,9 @@
 #   seed and seed + 100, as W0's original fit and its RL-567 second refit). Stage "degree_worlds_s1".
 # Stage 2 (the yardstick; after stage 1 has chosen the type): the chosen type x worlds 1..N of one approach x hold-out
 #   groups 0-9 (world key "holdout_group": the trial's ten disjoint groups drawn inside the world, group h hidden) with
-#   one start each (seed 10_000 + 10 x world seed + h). Stage "degree_worlds_s2". The matching real statistic (RL-578):
+#   one start each (seed 10_000 + 10 x world seed + h). Stage "degree_worlds_s2". Both approaches (owner 2026-12-11,
+#   RL-580: "we should add the arm" for the author-facet approach); author-facet worlds 11-50 have no original W0 fit, so
+#   their spec is world 1's with the world seed changed (template()). The matching real statistic (RL-578):
 #   one real stage-2 K-4 fit per hold-out group, the lowest seed of each group, fixed in advance.
 #
 # W2 article×article values: world key "aa_values" — "carry" (option (a), RL-570) or "rank" (option (b)); owner to
@@ -66,11 +68,22 @@ def stage1(aa_values):
     return js
 
 
+def template(orig, ws):
+    """(fit dir, job) for world seed ws: the original fit's spec where one exists; otherwise (author-facet worlds 11-50,
+    RL-580) world 1's spec with world_seed and seed set to ws — the original specs of one approach differ only in these
+    two keys (checked RL-580), and planted_offdiag.truth_fit_dir supplies truths for world seeds 1-50 of both approaches."""
+    if ws in orig:
+        return orig[ws]
+    d, job = orig[1]
+    j = json.loads(json.dumps(job)); j["world"]["world_seed"] = int(ws); j["seed"] = int(ws)
+    return d, j
+
+
 def stage2(wtype, approach, n_worlds, aa_values):
     orig = originals(approach)
     js = []
     for ws in range(1, n_worlds + 1):
-        d, job = orig[ws]
+        d, job = template(orig, ws)
         for h in range(10):
             js.append(world_job(job, d, wtype, "degree_worlds_s2", 10_000 + 10 * ws + h, aa_values, h))
     return js

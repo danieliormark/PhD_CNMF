@@ -8240,3 +8240,21 @@ per-article value total world / real: carry median 0.61 [q10 0.07, q90 2.40], ra
 finished, every relation's world tie count equal to the real one; first run failed in the two rank jobs (assertion for
 non-undirected relations), fixed and rerun. Not built: the stage-1 job file, which waits for the owner's choice of
 W2 article×article values ((a) carry / (b) rank / (c) counts); stage-1 readings script (to be written while the fits run).
+
+### RL-580 — 2026-12-11 — Author-facet arm of the staged yardstick; typicality of article×article values and what option (b) does to atypical articles (no fits)
+Owner: "1. does the code also fit worlds under the approach involving the author facet? If no, we should add the arm for
+it. 2. under b you mentioned that a tupical article is nbrought back. How huge is variance of thypicality in the sourse
+data and what happens to the non-typical articles?". (1) Stage 1 already includes the author-facet approach (40 of 80
+fits). Stage 2 now also: `fit/degree_worlds_jobs.py` template() builds author-facet worlds 11–50 from world 1's saved spec
+with the world seed changed (the original specs of one approach differ only in seed and world_seed, checked for both
+approaches); test: 500 author-facet stage-2 jobs, world 37 / group 9 built (all tie counts real, truth from
+`truth_fit_dir`, 112 s). Stage 2 for both approaches = 1,000 fits ≈ 180 CPU-hours. (2)
+`fit/aa_value_typicality_rl580.py` → `fit/results/degree_worlds/aa_value_typicality_rl580.log` (W2 worlds 1–5,
+article×article only, options on the same tie arrangement): real 1,107 edges, 739 articles; tie count median 1 [q10 1,
+q90 9]; value total per article q90 / q10 = 3.7; log value per tie vs log(n_i n_j) slope −0.48, R² 0.59; tie counts
+explain R² 0.29 of the log totals; atypicality log(T / T_pred) sd 0.43, 12 % of articles more than 2× off. World / real
+total: carry median 0.60, within ×/÷ 2 39.5 % (1-tie articles 0.29, 6+ ties 2.44); rank 0.91, within ×/÷ 2 61 % (1 tie
+0.78, 6+ 1.41); under rank the lowest-10 % atypicality articles get 1.52×, the highest-10 % 0.66× their real total
+(pulled towards the tie-count prediction). Scratch test (not committed; proposal): symmetric balancing of the rank values
+to the real per-article totals gives 99 % within ×/÷ 2 but only 23 % within ×/÷ 1.1 (exact totals infeasible), leaves the
+tie-count trend (1 tie 0.81, 6+ 1.25) and pushes some tie values near 0 (q10 per-tie 0.00 vs real 0.19).
