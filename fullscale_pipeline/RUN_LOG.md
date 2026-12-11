@@ -8118,3 +8118,17 @@ approach-1 world the author×article side binds (world statistics identical acro
 p 1.000. Interpretation (assistant): no relation pair reaches p < 0.05 (threshold α open, point 2.6); a small p with a
 negative largest score is a real-vs-world difference, not a seesaw; the real median over 50 fits vs single world fits
 makes the comparison conservative; approach 1 limited by 10 worlds and by the author×article world/real difference.
+
+### RL-573 — 2026-12-11 — Largest pair score approved; scope of "set of between-community links in core tensor Z" (numerical check, no fits)
+Owner: "1. I approve largest pair score 2. I have not thought about the distinction you raised in point 3. Which of these
+is more accurate/correct for our case?". **Decided:** largest pair score (GLOSSARY entry pending) as the existence
+statistic; raw vs scaled form still open (raw used in RL-572). Scope question answered with a check
+(`fit/model_level_checks_rl573.py` → `fit/results/model_level/checks_rl573.log`; K 3, facet A with pure and mixed
+entities, two-facet matrices X1 = U_A Z1 U_B^T, X2 = U_A Z2 U_C^T, link {0,1} at 0.3 in Z1): changing only A's memberships
+(U_A' = U_A S, S = Z1) makes Z1' diagonal; if Z2 = Z1 E (same links, columns rescaled) Z2' is diagonal too (off-diagonal
+max 0.0; U_A S ≥ 0; X1, X2 unchanged, max |diff| 0.0); if Z2 is diagonal, Z2' needs a negative cell (−0.465). Algebra:
+S^-1 Z1 = D1 fixes S = Z1 D1^-1 (Z1 invertible), then S^-1 Z2 is diagonal iff Z2 = Z1 E. Assessment (assistant): a link
+set that is the same in every matrix a facet enters is the same model as mixed memberships of that facet; only
+differences between matrices' link sets leave traces such as the seesaw; so the set is defined across relations, with
+one slice per relational matrix. Not yet: same-facet matrices (S acts on both sides) and links shared by only some of
+a facet's matrices; SymPy not run (short linear-algebra step).

@@ -1,0 +1,2 @@
+same links (Z2 = Z1 E) {"Z1' off-diagonal max": 0.0, "Z2' off-diagonal max": 0.0, 'U_A S min': 0.0, "Z2' min": 0.0, 'X1 max |diff|': 0.0, 'X2 max |diff|': 0.0}
+different links (Z2 diagonal) {"Z1' off-diagonal max": 0.0, "Z2' off-diagonal max": 0.464788732394, 'U_A S min': 0.0, "Z2' min": -0.464788732394, 'X1 max |diff|': 0.0, 'X2 max |diff|': 0.0}

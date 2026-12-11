@@ -2304,3 +2304,7 @@ Swap chain documented in `plans/ticket107_layer2/degree_preserving_worlds.md` §
 ## Latest output (36) (2026-12-11, existence step; RL-572)
 
 Decided: existence / location split; name "set of between-community links in core tensor Z" (scope to confirm). Existence step (`fit/existence_step_rl572.py`): approach 2 article×article → article×affiliation p 0.078 (largest pair {1,2}, 0.071 vs worlds q95 0.070), child×article → article×journal 0.098, whole model 0.157; approach 1 floor 0.091 (10 worlds). Pending: approval of "largest pair score" (raw vs scaled by each pair's world spread is an open choice); entry updates after decisions; W2 values a/b/c; 80-fit job.
+
+## Latest output (37) (2026-12-11, scope of the link set; RL-573)
+
+Largest pair score approved (raw vs scaled open). Check `fit/model_level_checks_rl573.py`: links that are the same in every two-facet matrix a facet enters can be moved into that facet's memberships exactly (both cores diagonal); different links cannot. Recommendation: define the set of between-community links across relations (one slice per relational matrix). Awaiting owner: scope wording; raw vs scaled; glossary entries after decisions; W2 values a/b/c; 80-fit job.
