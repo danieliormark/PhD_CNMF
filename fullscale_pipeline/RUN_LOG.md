@@ -7819,3 +7819,13 @@ made-up example, interpretation rule, role by stage, limits, related, records; "
 conceptual points of the old text kept (stationary-point offsets, E14; relation-level counterpart, E10); dated history
 left to the records (earlier text in git history). **Future task:** a smaller glossary for the article submission
 (essential definitions only). Memory index updated so the "no reading" rule is visible.
+
+### RL-560 — 2026-12-11 — GLOSSARY terms 8, 9 and 21 restructured (no computation)
+Owner: "yes, restructure terms 8, 9 and 21". Rewritten in the RL-559 entry structure (fields that do not apply say so):
+term 8 absorption (class: relation between a fit's description and the truth — observed outcome in planted worlds,
+hypothesis for real data; process = link → memberships direction of term 26; "how it is established" field instead of an
+interpretation rule); term 9 β (class: measure; property of one fit × relational matrix × community pair; made-up example
+40 → 32, β 0.80; measured values of the review left to the records); term 21 (class vocabulary for the entry field:
+observed pattern, hypothesis, theorem, process added as the field's categories, as approved with the structure in
+RL-559). New note "Entry structure" before the notation note. Content checked against the old text: no conceptual point
+dropped; results (e.g. totals 0.987–1.007) moved out to the records they came from (RL-510). Earlier text in git history.

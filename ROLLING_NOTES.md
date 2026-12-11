@@ -2041,3 +2041,20 @@ The rule was in my notes, but not in the one-line summary I check before writing
 **The smaller glossary for the article submission** is recorded as a future task in the design doc. The structured backstage entries should make it easier: the article version can keep mainly the definition, class and model-level fields.
 
 Next, unless you prefer otherwise: restructure terms 8 (absorption), 9 (β) and 21 (measure / measurement / interpretation) the same way, then return to the agreed order (2.general2 with the yardstick).
+
+## Latest output (24) (2026-12-11, terms 8, 9, 21 restructured; RL-560)
+
+Terms 8, 9 and 21 are restructured in GLOSSARY.md. A short "Entry structure" note before the notation note lists the fields and says which terms follow them so far (8, 9, 10, 21). Recorded as RL-560; committed and pushed.
+
+**Choices worth checking:**
+- **Term 8 (absorption): one field is adapted.** For real data, absorption is an interpretation, not a measure, so it has no interpretation rule of its own. I replaced that field with **"How it is established"**:
+  - in planted worlds, measured: the planted link is not kept in the fitted core, and the entities at its ends are more mixed than in the truth;
+  - in real data, only suggested: by a seesaw, or for single-relation facets by the measurements still proposed in RL-544.
+
+  Its class is "a relation between a fit's description and the truth": an observed outcome in planted worlds, a hypothesis for real data.
+- **Term 9 (β): measured values moved out.** The old text contained measured values: per-matrix totals of 0.987–1.007 on the real fits and up to 1.058 in planted worlds. Under your concepts-only rule these now live only in RL-510. The entry keeps the concept: the two forms of β agree at a stationary point of generalised KL.
+- **Term 21: class vocabulary added.** It now also defines the class categories the entry structure uses: **observed pattern**, **hypothesis**, **theorem** and **process**, each with one example. These are the categories shown with the structure you approved, so I added them to term 21 instead of leaving them undefined. Say if you'd rather have them elsewhere.
+
+I checked each new entry against its old text, and no conceptual point was dropped.
+
+Next in the agreed order: 2.general2 with the yardstick (including the circularity question).

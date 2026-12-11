@@ -385,23 +385,77 @@ k" below means entities in proportion to their loadings on dimension k.*
    "leaf facet" in RL-503. In its relation any core matrix can be moved into this facet's factor matrix without changing
    a single reconstructed tie weight, U^(a) Z U^(b)ᵀ = U^(a) I (U^(b) Zᵀ)ᵀ, so a community link there and mixed memberships
    of the facet's entities are the same fit (E13).
-8. **Absorption (of a community link)** — the fit reconstructs the observed values that a community link generated
-   (planted worlds) or could have generated (real data) through mixed memberships instead of an off-diagonal core cell.
-   Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
-   other relations (term 10). *[2026-12-10, RL-555: the reverse direction — the fit carrying through an off-diagonal core
-   cell values the truth generated through mixed memberships — is impossible exactly when both facets have a pure entity
-   for every community (R10, `plans/ticket107_layer2/identifiability_results.md`); a name for it is proposed, not approved. RL-557: owner chose terms 26 (rotational ambiguity between the core and the factor matrices) and 27 (false between-community link, planted worlds).
-   The seesaw (term 10) is a possible trace of absorption, not a scenario of it.]*
-9. **Community pair reconstruction ratio β_r{k, l}** *(owner, 2026-12-10, RL-540; formerly "pair rebuild ratio". Equivalent form without attribution: β = Σ x̂_ij w_ij ÷ Σ x_ij w_ij with w_ij{k, l} = p_ik q_jl + p_il q_jk, a membership-weighted ratio of reconstructed to observed values — RL-540)* — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
-   (external review point 4, RL-512):* β_r{k, l} = (R_r[k, l] + R_r[l, k]) ÷ (D_r[k, l] + D_r[l, k]), the absolute
-   amounts of term 6. 1 = the reconstruction puts as much tie weight on the pair as the data; < 1 under-reconstructed; > 1
-   over-reconstructed. No β when the pair's attributed tie count Σ_ties (p_ik q_jl + p_il q_jk) is below 25 (relative Poisson
-   error of the denominator > 0.2). The RL-504 form with the shares D̃, R̃ ("β_share") equals β × T_X ÷ T_X̂ (T = the
-   relation's total data / reconstructed tie weight over Ω_r); at a stationary point of generalised KL with a
-   per-relation core T_X̂ = T_X, measured 0.987–1.007 on the real K-4 fits (RL-510), up to 1.058 in synthetic planted
-   worlds. Read in the fit's aligned
-   numbering (within-fit alignment, decided 2026-11-17), so that {k, l} names the same communities in every relation of
-   one fit. (β is unrelated to the planted link strength ρ.)
+8. **Absorption (of a community link)** *(restructured 2026-12-11, RL-560; earlier text: git history before RL-560)*
+   - **Status.** Defined 2026-12-05 in this terminology section (RL-503/504, owner's request for precise link terms);
+     place within rotational ambiguity decided 2026-12-11 (term 26, RL-557).
+   - **Definition.** A fit carries, through mixed memberships, values that a community link generated (planted worlds) or
+     could have generated (real data), instead of carrying them through an off-diagonal core cell.
+   - **Class.** A relation between a fit's description and the truth. In planted worlds, where the truth is known, it is
+     an *observed* outcome; for real data it is a *hypothesis* (an interpretation, term 21), never observed directly. As a
+     process it is the link → memberships direction of rotational ambiguity (term 26).
+   - **Property of what.** One fit, one community link (relational matrix X_r, community pair k ≠ l), and the facet(s)
+     of X_r whose memberships carry the link.
+   - **What it is not.** Not the seesaw (term 10): the seesaw is one possible trace of absorption, and absorption can
+     leave none. Not a false between-community link (term 27), which is the opposite direction. Not a fitting failure as
+     such: in a single relational matrix the absorbed description fits exactly as well as the linked one (R1).
+   - **Model level.** For a relational matrix with a link,
+     $$\hat X_r = U^{(a)}\,Z\,U^{(b)\top} = U^{(a)}\,I\,\big(U^{(b)}Z^\top\big)^\top ,$$
+     so the core can always be moved into one facet's memberships (R1); the new rows $U^{(b)}Z^\top$ are non-negative
+     because Z is. *Single-relation facet* (term 7): nothing else changes, absorption is exact and free. *Facet in several
+     relational matrices:* its memberships also enter the other matrices, so absorption changes their reconstruction; if
+     the facets are pinned (pure entities for every community, diagonal true cores in the other matrices) exact
+     absorption is impossible (R5 two-facet, R6 same-facet, Lean-checked). How large the cost is in approximate fits is
+     open.
+   - **Worked example (made up).** K = 2. Facet B has two pure entities, rows (1, 0) and (0, 1); the core of X_r has rows
+     (3/4, 1/4) and (1/4, 3/4), so a link. Absorbing it into B gives B the rows (3/4, 1/4) and (1/4, 3/4) and a diagonal
+     core I; X_r is unchanged. If B also enters X_{r2} with a diagonal core, B's new mixed rows raise the reconstructed
+     values between communities 1 and 2 in X_{r2}.
+   - **How it is established.** *Planted worlds:* the planted link is not kept in the fitted core (recovery ratio of the
+     off-diagonal share) and the entities at its ends have more mixed memberships than in the truth. *Real data:* only
+     suggested — by a seesaw (term 10) for facets in several relational matrices; single-relation facets need other
+     measurements (RL-544 options A/B, proposed).
+   - **Role by research stage.** *Stages 0–2:* the reason a diagonal core does not mean "no link"; the decision to accept
+     diagonal cores with links allowed, not imposed (O1, 2026-11-19), stands unless a link is established. *Stage 3:*
+     the hypothesis the seesaw measurement and the single-relation measurements test when the reported model's diagonal
+     cores are interpreted. *Stage 4:* none specific.
+   - **Limits.** The exact results need assumptions about the truth (pure entities, diagonal cores elsewhere) that cannot
+     be checked on real data; approximate fits are not covered.
+   - **Related.** Terms 7, 10, 26, 27; E13, E14, E15; `plans/ticket107_layer2/identifiability_results.md` R1, R4–R6, R10.
+   - **Records.** RUN_LOG RL-503, RL-504, RL-546–RL-557.
+9. **Community pair reconstruction ratio β_r{k, l}** *(name: owner 2026-12-10, RL-540, formerly "pair rebuild ratio";
+   restructured 2026-12-11, RL-560; earlier text: git history before RL-560)*
+   - **Status.** Absolute form adopted after the external review (2026-12-06, RL-512; review checks approved by the owner,
+     RL-511); name decided by the owner (RL-540).
+   - **Definition.** For one relational matrix and one pair of communities: how much tie weight the model reconstructs
+     between the two communities, relative to how much the data have, with each cell credited to the pair in proportion
+     to the memberships of its row and column entities.
+   - **Class.** A *measure* (term 21), computed after the fit.
+   - **Property of what.** One fit, one relational matrix X_r and one unordered community pair {k, l}, k ≠ l, in the
+     fit's aligned numbering (within-fit alignment, decided 2026-11-17), so that {k, l} names the same communities in
+     every relational matrix of the fit.
+   - **What it is not.** Not a core-matrix quantity: it is computed from memberships, data and reconstruction, and is
+     defined under a diagonal core too. Not an exact decomposition of x̂_ij into core cells (term 6: a membership-weighted
+     attribution). Unrelated to the planted link strength ρ (term 4).
+   - **Model level.** With p, q the weighted membership shares of the row and column entities (term 5) and the sums over
+     the loss cells Ω_r of X_r (observed rows × all columns, minus hidden cells and the article×article diagonal):
+     $$\beta_r\{k,l\} = \frac{\sum_{ij} w_{ij}\,\hat x_{ij}}{\sum_{ij} w_{ij}\,x_{ij}}, \qquad w_{ij} = p_{ik}q_{jl} + p_{il}q_{jk},$$
+     equivalently (R_r[k, l] + R_r[l, k]) ÷ (D_r[k, l] + D_r[l, k]) with the sums of term 6. β = 1: the reconstruction
+     puts as much membership-weighted tie weight on the pair as the data; β < 1 under-reconstructed; β > 1
+     over-reconstructed. Not computed when the pair's attributed tie count Σ_ties w_ij is below 25 (relative Poisson
+     error of the denominator above 0.2). The earlier share form ("β_share", RL-504) equals β × T_X ÷ T_X̂, with T the
+     relational matrix's total data / reconstructed tie weight over Ω_r; at a stationary point of generalised KL with a
+     per-matrix core the two totals are equal, so the forms agree.
+   - **Worked example (made up).** In article×article, the observed ties weighted by w{1, 2} sum to 40 and the
+     reconstructed values weighted the same way sum to 32: β = 32 ÷ 40 = 0.80, under-reconstructed by 20 %.
+   - **Interpretation rule and yardstick.** β alone is not interpreted as evidence of a link: values away from 1 also
+     arise without links (relation weighting, sparsity, entity-level offsets, E14). It enters the seesaw score (term 10),
+     whose yardstick is the no-link worlds.
+   - **Role by research stage.** *Stages 0–2:* none. *Stage 3:* the building block of the seesaw measurement. *Stage 4:*
+     as term 10.
+   - **Limits.** Depends on the attribution through soft memberships (sensitivity measurement with row-normalised
+     loadings, RL-512); the memberships that weight the cells come from the same fit as the reconstruction.
+   - **Related.** Terms 5, 6, 10; E1 (attribution of tie weight to community pairs).
+   - **Records.** RUN_LOG RL-504, RL-510, RL-512, RL-540.
 10. **Seesaw** *(restructured 2026-12-11 as the pilot of the entry structure, owner RL-559: "you can apply your proposed
    structure my corrections to the seesaw entry in the glossary so it would be a pilot of restructuring the entries";
    earlier text: git history before RL-559; name under review, candidate "cross-relation local misfit", RL-557)*
@@ -541,16 +595,31 @@ k" below means entities in proportion to their loadings on dimension k.*
    approach** (approach 2): no author facet; authors enter only through article×article ties (term 17); social relations
    article×article, article×affiliation, article×journal. Records before RL-532 use the numbers.
 21. **Measure; measurement; interpretation** *(owner 2026-12-09, RL-533: "Measures are instruments like AP which have
-   their values. Measurements are procedures we do after fit in which we apply the measures"; replaces the assistant's
-   word "reading", which had been used in all three senses)* — a **measure** is an instrument with a stated formula and a
-   value (AP, β, the seesaw score, a membership share, an empirical p-value). A **measurement** is a procedure that
-   applies measures, after the fit or to the data (the seesaw measurement: compute the seesaw score per cell in the real
-   fits and compare it with the same cell in no-link worlds). An **interpretation** is what we conclude from measured
-   values (e.g. "a community link may have been absorbed into mixed memberships"). The research level's "measurement"
-   part (SESSION_PROTOCOL §L item 7) covers both the measurement of the data (e.g. building article×article ties with the
-   tie-weight formula) and post-fit measurements. Older records use "reading" for any of the three; file and job names
-   (`readings.json`, re-readings job) keep the old word.
-
+   their values. Measurements are procedures we do after fit in which we apply the measures"; restructured 2026-12-11,
+   RL-560)*
+   - **Status.** Decided 2026-12-09 (RL-533). Replaces the word "reading", which had been used in all three senses and is
+     not used in new text (owner's correction 2026-12-11, RL-559).
+   - **Definition.** A **measure** is an instrument with a stated formula and a value (AP, β, the seesaw score, a
+     membership share, an empirical p-value). A **measurement** is a procedure that applies measures, after the fit or to
+     the data. An **interpretation** is what we conclude from measured values.
+   - **Class.** Terms about the research process, used to classify every quantity, procedure and conclusion in the
+     records. The *class* field of glossary entries (entry structure, RL-559) also uses: **observed pattern** (a property
+     of data or of a fit that a measure detects, e.g. the seesaw), **hypothesis** (a proposed cause or state of the truth,
+     not observed directly, e.g. absorption in real data), **theorem** (a proven statement, e.g. R5), **process** (a change
+     in the model or the optimisation, e.g. absorption in a planted world's fit).
+   - **Property of what.** Not a property; a classification.
+   - **What it is not.** A measure is not its interpretation: β < 1 is a measured value; "a community link was absorbed"
+     is an interpretation of it, one of several.
+   - **Model level.** Not applicable.
+   - **Worked example (made up).** Measure: the seesaw score s. Measurement: compute s for every seesaw comparison in the
+     real fits and in no-link worlds, and the empirical p per comparison. Interpretation: "a small p admits a community
+     link, structure outside the model, or differences in how the worlds were generated".
+   - **Role by research stage.** All stages. The research level's "measurement" part (SESSION_PROTOCOL §L item 7) covers
+     the measurement of the data (e.g. building article×article ties with the tie-weight formula) and post-fit
+     measurements.
+   - **Limits.** Older records use "reading" for any of the three; file and job names (`readings.json`, re-readings job)
+     keep the old word.
+   - **Related.** Terms 9, 10; SESSION_PROTOCOL §L.
 22. **Relative link strength** *(owner 2026-12-10, RL-548: "relative link strength: approve"; proposed RL-546, scale
    check RL-547)* — a core-matrix cell compared with the two within-community cells it joins. Same-facet relational
    matrices (same factor matrix at both ends, e.g. article×article): $Z_{kl}/\sqrt{Z_{kk}Z_{ll}}$ on the symmetric part
@@ -588,6 +657,11 @@ k" below means entities in proportion to their loadings on dimension k.*
    between-community link"; replaces "false detection" of RL-503 for planted worlds)* — an off-diagonal core cell in a fit
    of a planted world whose true core has no link there (the memberships → link direction of term 26, measured where the
    truth is known). Exact version impossible when both facets have a pure entity for every community (R10).
+
+**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21) have the fields: status;
+definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to
+the records); interpretation rule and yardstick; role by research stage; limits; related; records. Fields that do not
+apply say so. A smaller glossary for the article submission is a future task.
 
 **Notation note (owner, 2026-12-10, RL-550)** — "relational matrix" means a matrix joining two different facets unless
 stated otherwise; one facet on both sides (article×article) = "same-facet relational matrix". Different relational matrices
