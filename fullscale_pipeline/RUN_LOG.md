@@ -7872,3 +7872,22 @@ status note (R4, R5, R6, R9, R2, R10, open item); failure 1 with R10; failure 3 
 sentence qualified (R7 / R7′ / R6). Terms 7, 8, 9 (totals agree only approximately, 0.987–1.007), 10 (S2 with floor and
 λ_child term), 22 (triad condition assumes an observed diagonal), 25, 26 (R11, R9), 27 linked. 39 links, all anchors exist.
 Earlier glossary text in git history.
+
+### RL-563 — 2026-12-11 — Review point 2.general2: how the seesaw measurement works, why planted worlds, quality of the no-link yardstick, circularity (no computation)
+Owner: "let's move to 2.general2 with the yardstick" (owner's point: "How does our method of identifying the seesaw/the
+absorbed link between communities work? It appears it involves planted worlds. Why?"; plus the circularity question of
+RL-545: worlds take memberships from real fits that may have absorbed real links). Reply (ROLLING_NOTES "Latest output
+(27)", Tables 1–4): procedure as decided (RL-528) step by step with the {1,2} example (real median 0.071, worlds median
+−0.021, max 0.065, p 0.020; family-wise 0.16 / 0.77); three jobs of planted worlds — reference (RL-505, RL-527),
+sensitivity (RL-513/527: 40 / 39 / 18 of 40 vs 3.2 expected), specificity (bridge worlds, RL-538 row 3); named as a
+parametric bootstrap test (Davison & Hinkley 1997, ch. 4) / posterior predictive check (Gelman, Meng & Stern 1996,
+Statistica Sinica 6: 733–807); yardstick quality: reliable for exploratory per-comparison p, synthetic vs fitted pooled
+q95 0.0326 vs 0.0321 (boot90 0.0306–0.0342), validity limited by tie realism (author blocks), re-estimation (RL-537;
+article×article approach unchecked), median-vs-single-fit comparison. Circularity: the signal survives (worlds encode the
+fitted no-link description; real data contradict it where a link was absorbed; made-up illustration); remaining channels
+all toward missed links: (1) double use of data → conservative p (Robins, van der Vaart & Ventura 2000, JASA 95(452):
+1143–1156; Bayarri & Berger 2000, JASA 95(452): 1127–1142; web-checked), (2) inherited mixing at the same pair may raise
+the reference there, (3) planted power figures compared link worlds with worlds from the real fits, not from the link
+world's own fit → overstate power of the procedure as applied. PROPOSED (not decided; new measurements): P1 truth mixing
+vs world score per comparison (scratch); P2 two-generation calibration (≈ 200 fits, CSF); P3 RL-537 re-estimation check
+for the article×article approach (scratch).

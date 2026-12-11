@@ -3903,3 +3903,6 @@ definitions only.]*
 GLOSSARY links to them). New: R11 (no rigid rotation except relabelling with pure entities), S1/S2 (per-matrix totals and
 per-entity residual balance: exact only at an interior stationary point; children have a small λ_child term through the
 column norms). GLOSSARY E13–E15 and terms 7–10, 22, 25–27 brought in line.]*
+*[2026-12-11, **RL-563**: review point 2.general2 answered (procedure, three jobs of planted worlds, yardstick quality,
+circularity: channels act toward missed links). PROPOSED, awaiting owner: P1 (truth mixing vs world score, scratch), P2
+(two-generation calibration, ≈ 200 CSF fits), P3 (re-estimation check, article×article approach, scratch).]*

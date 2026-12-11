@@ -2066,3 +2066,119 @@ See RUN_LOG RL-561: mapping of terms 8/9/10/21/26/27 to R1–R10 and the E14 sta
 ## Latest output (26) (2026-12-11, proofs file and glossary actualisation; RL-562)
 
 See RUN_LOG RL-562. New `plans/ticket107_layer2/proofs_and_checks.md` (R1–R11, S1, S2, open item; anchors); identifiability_results.md now points to it; GLOSSARY E13–E15 and terms 7–10, 22, 25–27 updated and linked (E14 retitled "How can …"; stationarity exact only at an interior stationary point; child λ term ≈ 0.5 % via column norms; yardstick section: decided rule first). Check script `fit/model_level_checks_rl562.py`. Next in the agreed order: 2.general2 with the yardstick (incl. circularity question).
+
+## Latest output (27) (2026-12-11, review point 2.general2 with the yardstick; RL-563)
+
+## 2.general2 — how the seesaw measurement works, why it needs planted worlds, and how good its yardstick is
+
+### Short answer
+- **What we look for.** We cannot observe an absorbed link (GLOSSARY 8) in real data, because it is a hypothesis about the data. What we can observe is a possible trace of it: the **seesaw** (GLOSSARY 10). A seesaw means one community pair is under-reconstructed in one relational matrix and over-reconstructed in another matrix that shares a facet with the first.
+- **Why planted worlds.** In real data we do not know whether a link exists, and the seesaw score is not zero without links. So we need worlds where we built the truth ourselves. These worlds do three jobs:
+  1. they give the score's no-link reference (the yardstick);
+  2. they show that a planted link does raise the score (sensitivity);
+  3. they show that some other cause, such as bridging entities, does not raise it (specificity).
+- **The yardstick is an exploratory model check, not a calibrated test.** It is fairly precise: 50 worlds, smallest possible p = 1/51. Its validity, however, is limited in three ways:
+  - the worlds lack real structure such as clusters of shared-author ties;
+  - they re-estimate low-tie entities differently from the real fits (shown for the author-facet approach, unchecked for the article×article approach);
+  - they are built from the real fits themselves.
+- **Circularity.** Building the worlds from the real fits does not cancel the signal. The procedure tests exactly the hypothesis "the fitted description without community links is the whole truth". Every channel of circularity I can identify works in one direction: towards missing links, not towards false alarms. Its size is not measured. Three checks are proposed at the end; they need your approval as new measurements.
+
+### 1. The procedure, step by step
+
+**Table 1.** The seesaw measurement as decided (RL-528).
+- *Step*: what is done.
+- *Object*: the thing the quantity belongs to.
+- *Formula or rule*: how it is computed.
+
+| Step | Object | Formula or rule |
+|---|---|---|
+| 1. Fit the real data | 50 K-4 fits of the article×article approach (10 hold-out groups × 5 seeds), aligned numbering | production settings; all cores come out diagonal (RL-513) |
+| 2. Community pair reconstruction ratio | one fit × one relational matrix X_r × one community pair {k, l} | $\beta_r\{k,l\}=\sum_{ij}w_{ij}\hat x_{ij}\big/\sum_{ij}w_{ij}x_{ij}$, with $w_{ij}=p_{ik}q_{jl}+p_{il}q_{jk}$ (GLOSSARY 9) |
+| 3. Seesaw score | one fit × one seesaw comparison (X_{r1} → X_{r2}, {k, l}) | $s=\min(1-\beta_{r_1},\ \beta_{r_2}-1)$; positive only if under-reconstructed in X_{r1} and over-reconstructed in X_{r2} |
+| 4. Real statistic | one seesaw comparison | median of s over the 50 real fits |
+| 5. Reference | the same seesaw comparison in 50 no-link worlds | each world: one real fit's memberships and diagonal cores taken as the truth → Poisson ties at the data set's sizes, missing rows and hold-out → refit with production settings → steps 2–3 |
+| 6. Model check | one seesaw comparison | $p=\dfrac{1+\#\{\text{worlds with } s_w\ge s_\text{real}\}}{51}$ |
+
+There are 84 seesaw comparisons: 14 ordered pairs of relational matrices that share a facet, times 6 community pairs.
+
+**Example from our data** (RL-513, RL-527). Seesaw comparison article×article → article×affiliation, pair {1, 2}:
+- real median score 0.071;
+- the 50 worlds' scores at the same comparison: median −0.021, maximum 0.065, SD 0.093;
+- no world reaches 0.071, so $p = (1+0)/51 = 0.020$, the smallest value 50 worlds allow.
+
+This is the exploratory signal of 2.3/2.6. It is not significant after correction for the 84 comparisons (family-wise p 0.16 raw, 0.77 scaled).
+
+### 2. Why planted worlds: their three jobs
+
+The proofs settle only the exact case. With pure entities and diagonal true cores elsewhere, exact absorption is impossible (R5, R6), so some misfit must remain. The proofs do not say how large that misfit is in a noisy, sparse fit, or whether it takes the form of a seesaw (open item, `proofs_and_checks.md#open-approx`). No formula gives the score's distribution either, because the score depends on tie sampling, the hold-out, the optimiser, attribution through soft memberships and relation weights. The only way to learn what a score means is to compute it where the truth is known. In statistics this is a **parametric bootstrap test**: data are generated from a model fitted under the null hypothesis, refitted, and the statistic is compared (Davison & Hinkley 1997, *Bootstrap Methods and their Application*, ch. 4). It is also the logic of a **posterior predictive check**, which compares a realised discrepancy with the same discrepancy in data replicated from the fitted model (Gelman, Meng & Stern 1996, *Statistica Sinica* 6, 733–807).
+
+**Table 2.** The three jobs of planted worlds.
+- *Job*: the question the worlds answer.
+- *Worlds*: which planted worlds.
+- *Result*: effect, then its reference.
+- *Record*: where the result is recorded.
+
+| Job | Worlds | Result | Record |
+|---|---|---|---|
+| (a) Reference: how large is s without any link? | 50 no-link worlds, truth = real fits | not 0: 30 % of no-link scores are positive; share above the pooled 95th percentile varies 0–80 % across comparisons | RL-505, RL-527 |
+| (b) Sensitivity: does a known absorbed link raise s? | fitted truth + link ρ 0.1 / 0.3 / 0.6 in one matrix, 20 worlds each | child×article → parent×child: planted comparisons above the reference in 40 / 39 / 18 of 40; expected without a link 3.2. Drops at ρ 0.6 because the link stays in the core or communities are lost | RL-513, RL-527 |
+| (c) Specificity: do mixed entities without a link raise s? | bridge worlds (10 % of entities re-split onto a partner community, no link) | author-facet approach: authors 0 worlds positive; organisations weak opposite sign in 1–3 of 10 | RL-538 Table 1 row 3 |
+
+The proofs and the planted worlds play different parts. The proofs say a misfit must exist (exact case). Job (b) says how often it is large enough to see. Job (c) says what else could produce it. How far (c) can be trusted is question 2.3.
+
+### 3. How good the yardstick is
+
+**Table 3.** Reliability, robustness and validity of the no-link reference.
+- *Property*: the question asked of the reference.
+- *Evidence*: effect and its noise yardstick.
+- *Status*: what follows.
+
+| Property | Evidence | Status |
+|---|---|---|
+| Reliability: resolution | 50 worlds: p moves in steps of 1/51, smallest 0.020. Bonferroni / Holm across 84 comparisons needs p < 0.0006, i.e. ≥ 1,679 worlds | enough for exploratory p per comparison; not enough for corrected per-comparison claims |
+| Reliability: pooled level | pooled 95th percentile 0.0321, bootstrap-over-worlds 90 % range 0.0306–0.0342 | stable |
+| Robustness: truth source | synthetic truth (independent of the real fits) 0.0326 vs fitted truth 0.0321; difference 0.0005, inside the 0.0036-wide bootstrap range | the pooled level does not depend on building worlds from real fits; per comparison this cannot be checked, because synthetic communities do not correspond to real ones |
+| Robustness: number of worlds | with 5 worlds, {1, 2} was "matched by no-link worlds"; with 50 it exceeds all of them (RL-504 → RL-513) | verdicts near the edge depend on the number of worlds |
+| Validity: realism of ties | worlds draw each tie independently from memberships and cores; 36 % of real article×article tie weight comes from authors with ≥ 3 articles, whose ties cluster; {1, 2} relies on such authors for 58 % (RL-528) | the worlds lack this structure; a small p can come from it rather than from a link |
+| Validity: re-estimation | author-facet approach: authors with 1 tie are mixed in 45 % of refits vs 8 % in the fit the world came from; a quarter to a third change their main community (RL-537) | author-facet cells cannot be interpreted; for the article×article approach this is **unchecked** (in the author-facet worlds articles kept their main community in 95–97 %) |
+| Validity: like-for-like | real statistic = median of 50 fits; each world score = one fit | a median varies less than a single score, so large real medians are harder to reach; probably conservative, not shown |
+| Validity: circularity | §4 | direction identifiable, size unknown |
+
+### 4. The circularity question
+
+**What it is.** Each no-link world takes as its truth a real fit, meaning its memberships and diagonal cores. If the real data contain a link that the fit absorbed, the world's truth contains that absorbed mixing. The question is whether the reference then hides the very link it should reveal.
+
+**Why the signal survives. Made-up illustration, not computed:**
+- *Real data and fit.* Articles enter child×article (X_{r1}) and article×journal (X_{r2}). The real data have a link from k-children to l-articles in X_{r1} only. Suppose X_{r1} alone would want l-articles to load 0.2 on k, and X_{r2} would want 0. The fit settles on a compromise, 0.1.
+- *Real scores.* X_{r1} is under-reconstructed on {k, l}, because its data need more than 0.1. X_{r2} is over-reconstructed, because the 0.1 predicts k–l ties with journals that the data do not have. The seesaw is positive.
+- *World built from this fit.* Its truth has l-articles at 0.1 on k in *every* relational matrix. So its X_{r2} data do contain the k–l ties that 0.1 predicts. The refit finds 0.1 consistent with both matrices: β near 1 in both, and the score is noise around 0.
+- *Conclusion.* The worlds encode "the fitted description is the whole truth". The real data contradict that description exactly where the link was absorbed. This is the RL-528 interpretation (a model check of the fitted no-link description), and the reason the procedure is not circular in the vicious sense.
+
+**Where circularity can still bite.** Three channels:
+1. **Double use of the data.** The null model is fitted to the same data that are then tested. It therefore sits closer to those data than the true null would, and p-values become conservative: concentrated around 1/2 rather than uniform. Robins, van der Vaart & Ventura (2000, *JASA* 95(452), 1143–1156) show this for plug-in and posterior predictive p-values when the statistic's mean depends on the estimated parameters; see also Bayarri & Berger (2000, *JASA* 95(452), 1127–1142). Direction: links missed, not false alarms. Size for us: unknown.
+2. **Inherited mixing at the same pair.** Re-estimating a world's own mixed memberships is one of the sources of no-link seesaw (RL-503/504). If more mixing at {k, l} in a world's truth raises its score at {k, l}, then an absorbed real link raises the reference exactly at the comparison where it should show. Direction: lower power at that comparison. Not measured.
+3. **The power figures in Table 2 (b) skip this step.** Link worlds were compared with no-link worlds built from the *real* fits, not with worlds built from the link world's own fit. The real data are tested the second way, so the 40 / 39 of 40 detection rates are probably higher than the procedure achieves on real data. By how much is unknown.
+
+**What this means.** Circularity makes a missed link more likely, not a false one, as far as these channels go. A small p therefore keeps the RL-528 interpretation: a link, structure outside the model, or a world/data difference. A large p is even weaker evidence of "no link" than the planted detection rates suggest. The empirical part of 2.1 (are k–m and l–m linked while k–l is not?) inherits the same limits.
+
+### 5. Checks that would measure what is open
+
+**Table 4.** Proposed checks, none run. Each is a new measurement and needs your approval.
+- *Check*: what is computed.
+- *Measures*: which open point it addresses.
+- *Cost*: computation needed.
+
+| Check | Measures | Cost |
+|---|---|---|
+| P1 Mixing vs reference | across the 50 no-link worlds: relation between the truth's mixing on {k, l} (from the source real fit) and the world's score at the same comparison | scratch, saved fits, minutes |
+| P2 Two-generation calibration | for planted link worlds (e.g. child×article and article×article, ρ 0.1 / 0.3, 5 worlds each): build 10 no-link worlds from each link world's own fit and apply the decided rule; share of planted comparisons with p ≤ 0.05 vs Table 2 (b) | ≈ 200 fits, ≈ 20–30 CPU-hours on CSF, you submit |
+| P3 Re-estimation, article×article approach | the RL-537 check (source fit vs world refit, by tie count) on the article×article approach's existing no-link worlds | scratch, saved fits, minutes |
+
+P1 and P3 are cheap and would show whether P2 is worth its cost. The clustering-preserving no-link worlds (RL-538) address the realism row of Table 3 and remain a separate proposal.
+
+Next in the agreed order: 2.3 (how far the bridging result supports "a positive seesaw points to a link") and 2.6 (the correction for 84 comparisons and the threshold α).
+
+### Proposed concepts
+None. "Parametric bootstrap test" and "posterior predictive check" are literature terms used only to name what the procedure is.
+
+Shall I run P1 and P3 on the saved fits (scratch, minutes, no new fits), and prepare P2 for CSF only if their results warrant it?
