@@ -8266,3 +8266,16 @@ pulled towards their tie-count prediction. `python -m fit.degree_worlds_jobs sta
 `fit/slurm/jobs_degree_worlds_s1.jsonl`: 80 jobs (article×article approach W1 20, W2 rank 20; author-facet approach W1
 20, W2 20; worlds 1–10; seeds = original and + 100; stage degree_worlds_s1), identical to the smoke-tested list (RL-579);
 ids new. Submission: `bash fit/slurm/degree_worlds_s1.sh` (10 tasks × 8, ≈ 15 CPU-hours); owner submits.
+
+### RL-582 — 2026-12-11 — Stage-1 job submitted (owner); stage-1 readings script written and tested on the smoke fits
+Owner: "fit array job 26342147 submitted (80 fits, 10 tasks). now you can write the script. how long do you estimate
+will the job be running on csf?". Tasks 0 and 1 started 21:50 / 21:52. `fit/degree_worlds_s1_readings.py OUT.json`
+(incline; saved fits, worlds regenerated for β): M1 seed agreement fit A (original seed) vs fit B (seed + 100) per world
+and type (overlap primary, chance, JS bits, concentration, truth → estimate) against W0 (original fit + RL-567 second
+refit) and the real seed-to-seed yardstick (RL-566); M2 β baseline per relational matrix and community pair, world
+median vs the median over the 50 real stage-2 fits (mean |difference| over pairs); M3 seesaw: largest pair score of
+single fits by type vs the real single-fit median and max of medians, share of world fits ≥ real (descriptive), paired
+|s(type) − s(W0)| per comparison vs the W0 spread. Plumbing test on the 4 smoke fits (40 epochs) + their W0 counterparts
+(scratch output): all three parts run; M2 empty there by design (needs ≥ 5 world fits per type). Expected cost of the
+real run: ≈ 120 world regenerations (W1/W2 ≈ 2 min each) ≈ 20–25 min on incline with 10 processes; to be run with the
+owner's permission after the fits finish. Choice of world type for stage 2: proposed criterion to the owner (not decided).
