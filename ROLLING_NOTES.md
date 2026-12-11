@@ -2280,3 +2280,7 @@ Not more justifiable. RL-564 copied RL-537's measures (main community; "mixed" =
 ## Latest output (30) (2026-12-11, RL-537 with soft measures + seed yardstick; RL-566)
 
 RL-537 redone with soft measures (RL-566), plus a real seed-to-seed noise yardstick for both approaches. Low-tie entities (1–2 ties) lose concentration in world refits (authors 1 tie 0.961 → 0.681; organisations / journals 1 tie −0.22 to −0.26; parents 2 ties −0.07), which real seeds do not show (≤ 0.04): this is the systematic part of RL-537. Authors' profile shifts are at real seed-to-seed level (overlap world 0.64–0.79 vs seeds 0.66–0.75). New: articles are recovered in worlds (0.92–0.96) more faithfully than real seeds agree (0.70–0.82), so the worlds may be easier than the real data. Caveat: truth → estimate vs estimate → estimate is not like-for-like. Offered: second refit of the 20 no-link worlds (CSF).
+
+## Latest output (31) (2026-12-11, second-refit job built; RL-567)
+
+20-fit second refit of no-link worlds 1–10 (both approaches) built and checked (original jobs reproduce their saved loss history exactly with the current code; second refits differ only by seed). Owner submits: `bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/world_second_refit.sh`. Readings afterwards: `fit/world_second_refit_readings.py`.

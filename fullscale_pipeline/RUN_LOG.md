@@ -7977,3 +7977,21 @@ data; not shown. Possible consequence for the yardstick: a no-link reference bui
 fit-to-fit variability of real scores (a direction opposite to the circularity channels of RL-563); for the median-of-50
 real statistic the effect is unclear. Like-for-like check offered: a second refit (other seed) of the 10 + 10 no-link
 worlds of both approaches (20 fits, ≈ 2–4 CPU-hours, CSF; needs owner approval).
+
+### RL-567 — 2026-12-11 — Second refit of no-link worlds built and checked, not submitted
+Owner: "yes, prepare the 20-fit second-refit job" (proposed RL-566: like-for-like comparison of re-estimation — two refits
+of the same world vs two real fits with different seeds). New `fit/world_second_refit_jobs.py` → `fit/slurm/
+jobs_world_second_refit.jsonl` (20 jobs, 20 distinct new ids, none existing): the saved spec.json of the original fit of
+no-link worlds 1–10 of the article×article approach (stage planted_offdiag, fitted truth, production start, density 1) and
+of the author-facet approach (stage planted_bridges_a1, no bridges), unchanged except seed + 100 (101–110) and stage
+world_second_refit (key second_refit_of = original job id). Checks (scratch output, 40 epochs): (1) the ORIGINAL jobs
+rerun with the current code reproduce their saved data-loss history exactly (max |diff| 0.0 over 40 epochs, both
+approaches; code changed since in planted_offdiag.py, run_fit.py, solver.py — RL-511 / RL-523 — without effect on these
+fits); (2) the second-refit jobs build the same worlds (tie, visible and hidden counts identical per relational matrix)
+and differ from the originals only through the seed (loss at epoch 40: 1,792.8 vs 1,767.8 approach 2; 2,002.8 vs 2,028.8
+approach 1). Saved truth_Z differs for article×journal / article×article only in representation (truth on the data's
+scale since RL-523), not in the sampled data. Submission `fit/slurm/world_second_refit.sh` (3 array tasks × 8, 24 h,
+≈ 2–4 CPU-hours); owner submits. Readings `fit/world_second_refit_readings.py OUT.json` (incline, after the fits): per
+world, original refit A vs second refit B per entity (overlap primary, chance, JS bits, concentration), truth → estimate
+beside, against the RL-566 real seed-to-seed yardstick; plumbing tested on the 40-epoch smoke fits (source → A
+organisations 1 tie 0.611, consistent with RL-565's 0.616).
