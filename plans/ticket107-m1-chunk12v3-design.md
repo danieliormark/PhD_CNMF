@@ -3910,3 +3910,7 @@ circularity: channels act toward missed links). PROPOSED, awaiting owner: P1 (tr
 {k, l} and its seesaw score (median per-comparison Spearman 0.002, null 90 % range ±0.035); implied reference shift from an
 absorbed link ≤ 0.009 vs reference spread 0.021. P3: articles and children re-estimated like their source fits; low-tie
 organisations, journals and parents more mixed after refit. P2 recommended not now (owner to decide).]*
+*[2026-12-11, **RL-565/566**: re-estimation checks redone with soft measures (overlap, JS, concentration) plus a real
+seed-to-seed yardstick. Low-tie entities lose concentration in world refits (systematic, absent between real seeds);
+articles are recovered in worlds (overlap 0.92–0.96) more faithfully than real seeds agree (0.70–0.82): the worlds may be
+easier than the real data. Offered: second refit of the no-link worlds (20 CSF fits) for a like-for-like comparison.]*

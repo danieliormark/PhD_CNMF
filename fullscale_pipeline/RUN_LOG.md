@@ -7946,3 +7946,34 @@ Conclusions of RL-564 unchanged and sharpened: articles and children re-estimate
 about 0.62 of their profile (a tenth keep less than 0.2). Offered: RL-537 (author-facet approach) redone with the same
 soft measures. Concentration Σp² flagged to the owner as an application of the co-membership measure (alternative:
 normalised entropy).
+
+### RL-566 — 2026-12-11 — RL-537 redone with soft measures, plus a seed-to-seed noise yardstick for both approaches (saved fits, no new fits)
+Owner: "yes, redo RL-537 with soft measures". New `fit/yardstick_checks_rl566.py` → `fit/results/planted_bridges/
+yardstick_checks_rl566.{json,log}`: the 10 no-link worlds of stage planted_bridges_a1 (author-facet approach), source real
+fit (fitted_truth, aligned) vs world refit (refit columns matched per facet by Hungarian assignment on cosine of weighted
+membership columns); measures of RL-565 (overlap primary, JS bits, chance, concentration Σp²) with RL-537's argmax measures
+beside — these reproduce RL-537 exactly (authors 1 tie mixed 0.078 → 0.453, same main 0.650), confirming the matching.
+Noise yardstick added (not in RL-537/565): `fit/yardstick_checks_rl566_seed.py` → `fit/results/stage2/
+yardstick_checks_rl566_seed.{json,log}`: the same entity in two REAL stage-2 K-4 fits of one hold-out group with
+different seeds (source fit of world seed ws vs ws + 10; 10 groups; both approaches); same matching and measures.
+Overlap, world refit vs source (median over 10 worlds) / real seed vs seed (median over 10 groups) / chance; concentration
+world source → refit vs seed a / seed b. Author-facet approach: authors 1 tie (561) 0.643 / 0.745 / 0.27, concentration
+0.961 → 0.681 vs 0.961 / 0.962; 2 ties (6,905) 0.735 / 0.694, 0.857 → 0.781 vs 0.857 / 0.836; 3–5 (2,444) 0.763 / 0.693,
+0.818 → 0.796 vs 0.818 / 0.796; 6–20 (142) 0.793 / 0.661; articles 6–20 (754) 0.941 / 0.695 / 0.28; 21+ (1,374) 0.960 /
+0.817; children 2 ties 0.879 / 0.860; organisations 1 tie (936) 0.514 / 0.681, 0.904 → 0.674 vs 0.904 / 0.888; 6–20 (496)
+0.872 / 0.658; journals 1 tie 0.635 / 0.719, 0.917 → 0.697 vs 0.917 / 0.958; parents 2 ties 0.727 / 0.810, 0.958 → 0.885
+vs 0.958 / 0.960. Article×article approach (world values RL-565): articles 6–20 0.919 / 0.723; 21+ 0.950 / 0.819;
+children 2 ties 0.873 / 0.854; organisations 1 tie 0.616 / 0.722, 0.920 → 0.658 vs 0.918 / 0.937; journals 1 tie 0.630 /
+0.715; parents 2 ties 0.730 / 0.819.
+Interpretation (assistant; no decision). Caveat: truth → estimate vs estimate → estimate is not like-for-like (two
+independent errors roughly √2 × one in distance; no world has two refits). (1) RL-537 refined: the systematic part is the
+loss of concentration of entities with 1–2 ties in the world refits (authors 1 tie −0.28, 2 ties −0.08; organisations,
+journals 1 tie −0.22 to −0.26; parents 2 ties −0.07), absent between real seeds (≤ 0.04) — consistent with the relation-
+wide β mismatch of RL-536; the profile shifts (main-community changes) of authors are at the level of real seed-to-seed
+variation, not a world artefact. (2) New: articles' profiles are recovered in the worlds (overlap 0.92–0.96) much more
+faithfully than two real fits with different seeds agree (0.70–0.82; loss 3–4× vs √2 expected): the worlds appear easier
+than the real data for articles — consistent with structure outside the K-4 model or more competing solutions in the real
+data; not shown. Possible consequence for the yardstick: a no-link reference built from such worlds may understate the
+fit-to-fit variability of real scores (a direction opposite to the circularity channels of RL-563); for the median-of-50
+real statistic the effect is unclear. Like-for-like check offered: a second refit (other seed) of the 10 + 10 no-link
+worlds of both approaches (20 fits, ≈ 2–4 CPU-hours, CSF; needs owner approval).
