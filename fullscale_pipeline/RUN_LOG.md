@@ -8094,3 +8094,27 @@ proofs use one positive link cell, so they hold for any number of links — not 
 seesaw and absorption entries, E14 and the interpretation rule treat pairs one at a time; the no-link yardstick tests
 "no links anywhere" while p is read per pair; planted links never formed triads. Adaptation under discussion with the
 owner.
+
+### RL-572 — 2026-12-11 — Existence / location split decided; existence step computed on saved fits (no fits)
+Owner: "1. I approve the split into existence and location; compute the existence step 2. please elaborate on your second
+proposed oncept 3. I'd use set of between community links in core tensor Z. Otherwise it can be confused woth
+core-periphery models". **Decided:** link claims are split into an existence claim (the no-link description fails
+somewhere in the core matrices of an ordered relation pair) and a location claim (which community pairs carry the link).
+**Decided (name):** "set of between-community links in core tensor Z" replaces the proposed "link set of a core" (scope:
+per relation's core matrix Z^(r) or across relations — to confirm with the owner). Concept "largest pair score of a
+relation pair": elaborated, approval pending; used here as the existence statistic as approved ("compute the existence
+step"). Script `fit/existence_step_rl572.py` → `fit/results/stage2/existence_step_rl572.{json,log}` (+ approach-1 world
+scores cache `existence_step_rl572_a1_worlds.json`; incline36). Real statistic = largest over the 6 community pairs of
+the per-comparison medians over 50 stage-2 K-4 fits; world statistic = largest single-fit score of each no-link world;
+p = (1 + #≥)/(N + 1); label-free (no community matching). Approach 2 (50 worlds; floor p 0.020): article×article →
+article×affiliation real 0.0708 ({1,2}), worlds median 0.0368, q95 0.0696, max 0.0859, 3 / 50 ≥, p 0.078 (per-cell p of
+{1,2} was 0.020); child×article → article×journal 0.0223 ({0,1}), worlds median 0.0142, q95 0.0240, p 0.098;
+parent×child → child×article −0.0223 (worlds median −0.0306), p 0.059; article×affiliation → child×article −0.0060
+(worlds −0.0137), p 0.137; the other 10 relation pairs p 0.53–1.00. Whole model (largest of all 84): real 0.0708, worlds
+median 0.0558, q95 0.0828, 7 / 50, p 0.157 (= RL-527 raw family-wise, reproduced). Approach 1 (10 worlds; floor p 0.091):
+author×article → author×affiliation real 0.0334 ({0,2}) vs worlds max −0.0659, p 0.091 (floor); author×article →
+article×journal / child×article and parent×child → child×article also at the floor with negative real statistics; in every
+approach-1 world the author×article side binds (world statistics identical across its three relation pairs); whole model
+p 1.000. Interpretation (assistant): no relation pair reaches p < 0.05 (threshold α open, point 2.6); a small p with a
+negative largest score is a real-vs-world difference, not a seesaw; the real median over 50 fits vs single world fits
+makes the comparison conservative; approach 1 limited by 10 worlds and by the author×article world/real difference.

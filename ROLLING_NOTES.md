@@ -2300,3 +2300,7 @@ Design (proposal, not decided): `plans/ticket107_layer2/degree_preserving_worlds
 ## Latest output (35) (2026-12-11, chain explained; triads vs entries; RL-571)
 
 Swap chain documented in `plans/ticket107_layer2/degree_preserving_worlds.md` §3.0. Discussion (no entries changed, owner's instruction): triad findings T1–T4 not reflected in seesaw/absorption entries, E14, interpretation rule, planted worlds; the no-link yardstick tests "no links anywhere" while p is read per pair. Open with the owner: whether and how to adapt attribution, interpretation rule, yardstick, planted worlds to the K-dimensional model (existence vs location claims). Still open: article×article W2 values (a/b/c); 80-fit job.
+
+## Latest output (36) (2026-12-11, existence step; RL-572)
+
+Decided: existence / location split; name "set of between-community links in core tensor Z" (scope to confirm). Existence step (`fit/existence_step_rl572.py`): approach 2 article×article → article×affiliation p 0.078 (largest pair {1,2}, 0.071 vs worlds q95 0.070), child×article → article×journal 0.098, whole model 0.157; approach 1 floor 0.091 (10 worlds). Pending: approval of "largest pair score" (raw vs scaled by each pair's world spread is an open choice); entry updates after decisions; W2 values a/b/c; 80-fit job.

@@ -3926,3 +3926,7 @@ conditioned on every entity's real tie count (swap chain), arms W1 / W2, checks 
 small cases, tie counts exact, chains mix within 25 sweeps). W0 worlds carry more within-community ties than the real data
 under the same memberships (+0.04 to +0.11); W2 close to the real data. GLOSSARY terms 28–30 approved. Open:
 article×article values in W2; the 80-fit job.]*
+*[2026-12-11, **RL-572**: owner decided the split of link claims into existence and location, and the name "set of
+between-community links in core tensor Z". Existence step (largest pair score per ordered relation pair vs no-link
+worlds, saved fits): approach 2 smallest p 0.059–0.098 (article×article → article×affiliation 0.078), whole model 0.157;
+approach 1 at its floor 0.091 where the world author×article side binds. No relation pair below 0.05.]*
