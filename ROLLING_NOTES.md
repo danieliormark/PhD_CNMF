@@ -2321,3 +2321,7 @@ Decided: raw primary, scaled beside, S > 0. Article×article → article×affili
 
 RL-576: orientation map (model level done; seesaw defined; W0 yardstick biased; W1/W2 built, unfitted; existence step done on W0; location step not designed). H0 = fitted model with diagonal cores everywhere, generated/refitted as the worlds; H1 one-sided. Single real fit vs single world fit at article×article → article×affiliation: median 0.078 vs worlds q95 0.070. β baseline in no-link worlds 2–5 % off 1. RL-577: seed noise > hold-out noise (0.042 vs 0.013 at {1,2}); S sd 0.031 (1 fit) → 0.008 (10 fits). RL-578: owner approved staged plan (stage 1 80-fit W1/W2; stage 2 50 worlds × 10 fits, matching 10 real fits). Glossary 8, 9, 10, E14 updated; new 31–35; proofs R12. Open: W2 article×article values (a/b/c), α. Next: build stage-1 jobs + smoke test.
 
+## Latest output (41) (2026-12-11, stage-1 jobs and stage-2 path built; RL-579)
+
+Built, checked (defaults bit-identical; hold-out groups disjoint), smoke-tested (4/4): `fit/degree_worlds_jobs.py`, `fit/slurm/degree_worlds_s1.sh` (80 fits, ≈ 15 CPU-h). W2 article×article values: carry 0.61 vs rank 0.95 per-article total world/real (median). Waiting: owner's choice (a)/(b)/(c), then write `fit/slurm/jobs_degree_worlds_s1.jsonl`; owner submits. Next while fits run: stage-1 readings script.
+

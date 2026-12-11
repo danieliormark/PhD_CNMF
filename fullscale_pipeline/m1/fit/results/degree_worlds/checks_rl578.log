@@ -1,0 +1,9 @@
+R1 W0: new code without new keys == code before RL-578: True  (18 s)
+R1 W2: new code without new keys == code before RL-578: True  (214 s)
+R2 parent_child         same ties across groups True; hidden ties per group [19961, 20055, 20037] (default 19961), disjoint True; hidden empty [1000000, 1000000, 1000000] (default 1000000), disjoint True
+R2 child_article        same ties across groups True; hidden ties per group [14197, 14193, 14167] (default 14128), disjoint True; hidden empty [1000000, 1000000, 1000000] (default 1000000), disjoint True
+R2 article_affiliation  same ties across groups True; hidden ties per group [487, 500, 499] (default 516), disjoint True; hidden empty [527459, 527459, 527459] (default 527459), disjoint True
+R2 article_article      same ties across groups True; hidden ties per group [0, 0, 0] (default 0), disjoint True; hidden empty [0, 0, 0] (default 0), disjoint True
+R2 article_journal      same ties across groups True; hidden ties per group [0, 0, 0] (default 0), disjoint True; hidden empty [0, 0, 0] (default 0), disjoint True
+R3 article×article W2 values carry: per-article value total world / real median 0.61 [q10 0.07, q90 2.40]
+R3 article×article W2 values rank: per-article value total world / real median 0.95 [q10 0.27, q90 2.15]

@@ -363,3 +363,15 @@ both approaches). Checks: `fit/degree_worlds_checks.py` → `fit/results/degree_
 `checks_summary.log`. Results in RUN_LOG RL-570. In short: C1–C3 pass; C4 shows W0 carries more within-community
 structure than the real data, W2 less excess. Open: article×article values in W2 (§4 approximation) do not keep each
 article's value total (median world / real 0.60, 10–90 % 0.07–2.37); options in RL-570.
+
+## Update 2026-12-11 (RL-577–RL-579) — staged yardstick; jobs built
+
+- Owner approved the staged plan (RL-578): stage 1 = the 80 fits of §7, to choose between W1 and W2; stage 2 = 50 worlds of
+  the chosen type × 10 fits each (the trial's ten hold-out groups drawn inside each world, one start per group), compared
+  with 10 real fits fixed in advance (the lowest seed of each hold-out group), so real and world statistics use the same
+  recipe (RL-577).
+- Built (RL-579): world keys `holdout_group` and `aa_values` in `fit/planted_offdiag.py` / `fit/degree_worlds.py`
+  (defaults unchanged, checked bit-identical), job builder `fit/degree_worlds_jobs.py`, `fit/slurm/degree_worlds_s1.sh`.
+- Article×article values in W2 (open since RL-570): option (b) "rank" brings the per-article value total world / real from
+  median 0.61 [q10 0.07, q90 2.40] (carry) to 0.95 [0.27, 2.15]; the owner chooses before the stage-1 job file is written.
+

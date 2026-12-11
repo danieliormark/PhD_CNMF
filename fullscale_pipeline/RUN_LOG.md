@@ -8220,3 +8220,23 @@ notation table rows β, s, S/S̃, μ/q, N. `plans/ticket107_layer2/proofs_and_ch
 facet's matrices absorbed exactly, RL-573 algebra + numerical check); dated note on R5 (holds for any number of links,
 finding T4). Still open: W2 article×article tie values ((a) / (b) / (c), RL-570); threshold α (point 2.6). Next: jobs for
 stage 1 (and stage 2 code path), smoke test; the owner submits.
+
+### RL-579 — 2026-12-11 — Staged yardstick: stage-1 jobs and the stage-2 code path built, checked and smoke-tested; not submitted
+Owner (RL-578): "once updated you can start constructing the job(s)"; then "what is the statis of the tasks currintly
+running?". Code (defaults unchanged): `fit/planted_offdiag.py` world keys "holdout_group" (0–9: the trial's ten disjoint
+tie groups and empty-cell groups drawn inside the world with the same random numbers for every group value, group h
+hidden; absent = unchanged) and "aa_values" (passed to `fit/degree_worlds.draw_relation`: "carry" = option (a), the
+unchanged default; "rank" = option (b), real article×article values reassigned to world ties by rank of the two ends'
+tie-count product, ties broken at random). Job builder `fit/degree_worlds_jobs.py` (stage1: 80 jobs = W1 / W2 × both
+approaches × worlds 1–10 × seeds original and + 100, each the saved spec of the original W0 world fit with world type,
+stage degree_worlds_s1 and seed changed; stage2: chosen type × worlds 1..N × hold-out groups 0–9, seed 10,000 + 10 × world
+seed + h, stage degree_worlds_s2; ids distinct and new); submission `fit/slurm/degree_worlds_s1.sh` (10 tasks × 8,
+≈ 15 CPU-hours). Checks `fit/stage_jobs_checks_rl578.py` → `fit/results/degree_worlds/checks_rl578.log` (incline, no
+fits): R1 new code without the new keys = code before RL-578 for W0 and W2 (world 2, article×article approach; ties,
+values, hidden cells, truth identical); R2 hold-out groups 0–2 of one world: same ties, hidden tie sets and hidden-empty
+sets pairwise disjoint, sizes as the default (e.g. parent×child 19,961 / 20,055 / 20,037); R3 W2 article×article
+per-article value total world / real: carry median 0.61 [q10 0.07, q90 2.40], rank 0.95 [0.27, 2.15]. Smoke test (4 jobs,
+40 epochs, scratch): W1 and W2 (rank) article×article approach, W2 author-facet approach, one stage-2 job (group 3) — all
+finished, every relation's world tie count equal to the real one; first run failed in the two rank jobs (assertion for
+non-undirected relations), fixed and rerun. Not built: the stage-1 job file, which waits for the owner's choice of
+W2 article×article values ((a) carry / (b) rank / (c) counts); stage-1 readings script (to be written while the fits run).

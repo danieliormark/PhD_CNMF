@@ -246,8 +246,11 @@ def journal_obs_rows(approach=APPROACH):
 
 
 # --------------------------------------------------------------------------------------------- relation data
-def relation_data(name, shape, r, c, v, missing_rows, weight, rng, diag):
-    """RelationData by the trial's rules: missing rows removed, one hold-out group (group 0) of ties and empty cells."""
+def relation_data(name, shape, r, c, v, missing_rows, weight, rng, diag, group=None):
+    """RelationData by the trial's rules: missing rows removed, one hold-out group (group 0) of ties and empty cells.
+    group (RL-578, stage-2 recipe): None = unchanged (tie group 0 and one group of empty cells); 0..G-1 = the trial's full
+    procedure — G tie groups and G disjoint groups of empty cells drawn with the same random numbers for every group
+    value, so the G hold-outs of one world are disjoint, as the real data's ten groups — and group `group` hidden."""
     hidden = D.RELATIONS[name][4]
     keep = ~np.isin(r, missing_rows); r, c, v = r[keep], c[keep], v[keep]
     hid = np.zeros(len(r), bool); er = ec = np.zeros(0, np.int64)
@@ -255,14 +258,17 @@ def relation_data(name, shape, r, c, v, missing_rows, weight, rng, diag):
         nr = np.bincount(r, minlength=shape[0]); nc = np.bincount(c, minlength=shape[1])
         elig = (nr[r] >= 2) & (nc[c] >= 2)
         g = np.full(len(r), -1); g[elig] = D._draw_tie_groups(r[elig], c[elig], nr, nc, rng)
-        hid = g == 0
+        hid = g == (0 if group is None else int(group))
         n, m = shape
         obs_rows = np.setdiff1d(np.arange(n), missing_rows)
         pos = np.full(n, -1, np.int64); pos[obs_rows] = np.arange(len(obs_rows))
         t = np.sort(pos[r] * m + c)
         n_empty = len(obs_rows) * m - len(t)
         per = int(min(D.EMPTY_CAP, math.floor(D.EMPTY_SHARE * n_empty)))
-        ranks = rng.choice(n_empty, per, replace=False)          # group 0 only (the trial draws G groups of this size)
+        if group is None:
+            ranks = rng.choice(n_empty, per, replace=False)      # group 0 only (the trial draws G groups of this size)
+        else:                                                    # G disjoint groups as the trial; keep group `group`
+            ranks = rng.choice(n_empty, D.G * per, replace=False)[int(group) * per:(int(group) + 1) * per]
         q = ranks + np.searchsorted(t - np.arange(len(t)), ranks, side="right")
         er, ec = obs_rows[q // m], q % m
     obs = np.ones(shape[0], bool); obs[missing_rows] = False
@@ -276,7 +282,8 @@ def make_world(spec, build=None):
     """spec: {"truth": "fitted"|"synthetic", "world_seed": int, "link_relation": str, "rho": float, "density": float, "K": 4}
     (+ optional "approach": 1 | 2, default 2 — approach-1 bridges arm, RL-518; absent = worlds unchanged; + optional
     "bridges", RL-516; + optional "degrees": "real" with "values": "real" | "count" and "sweeps" — degree-preserving
-    worlds W2 / W1, RL-569, fit/degree_worlds.py; absent = W0). Returns (rds, U_true, Z_true on the data's scale, info)."""
+    worlds W2 / W1, RL-569, fit/degree_worlds.py; absent = W0; + optional "aa_values": "carry" | "rank" — W2 article×article
+    values, RL-570 options (a) / (b); + optional "holdout_group": 0..9 — stage-2 recipe, RL-578). Returns (rds, U_true, Z_true on the data's scale, info)."""
     build = build or D.Build()
     K = spec.get("K", 4); ws = int(spec["world_seed"])
     ap = int(spec.get("approach", APPROACH))
@@ -325,10 +332,10 @@ def make_world(spec, build=None):
             assert deg == "real" and float(spec.get("density", 1.0)) == 1.0, (deg, spec.get("density"))
             from .degree_worlds import draw_relation
             r, c, v, dinfo = draw_relation(td, ua, z, U[b], s, int(spec.get("sweeps", 50)), spec.get("values", "real"),
-                                           40_000 + rs)
+                                           40_000 + rs, aa_values=spec.get("aa_values", "carry"))
             dinfo.pop("trace", None)
             info.setdefault("degree_chain", {})[name] = dinfo
-        rd = relation_data(name, td.shape, r, c, v, missing, td.weight, rng, td.diag_masked)
+        rd = relation_data(name, td.shape, r, c, v, missing, td.weight, rng, td.diag_masked, spec.get("holdout_group"))
         rds.append(rd)
         if s is not None:
             Zt[name] = z * s / rd.fro
@@ -353,6 +360,10 @@ def make_world(spec, build=None):
     info["truth_scale"] = "data"
     if spec.get("degrees") is not None:                 # truth cores are W0's expectations: approximate here (design §5)
         info["degrees"] = spec["degrees"]; info["values"] = spec.get("values", "real")
+        if "aa_values" in spec:
+            info["aa_values"] = spec["aa_values"]
+    if "holdout_group" in spec:
+        info["holdout_group"] = int(spec["holdout_group"])
     Zt = {r: np.maximum(z, TRUTH_FLOOR) for r, z in Zt.items()}
     return rds, Ut, Zt, info
 

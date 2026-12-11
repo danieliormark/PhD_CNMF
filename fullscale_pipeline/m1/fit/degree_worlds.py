@@ -116,10 +116,15 @@ def real_ties(td):
     return r, c, v
 
 
-def draw_relation(td, ua, z, ub, s, sweeps, values, seed, track=None, every=None, start=None, uniform_sweeps=0):
+def draw_relation(td, ua, z, ub, s, sweeps, values, seed, track=None, every=None, start=None, uniform_sweeps=0,
+                  aa_values="carry"):
     """World ties of one relation with the real tie counts. Returns (rows, cols, values) in W0's layout (article×article
     both directions), and info. start: optional (rows, cols, vals) to start from instead of the real ties;
-    uniform_sweeps: sweeps with all weights 1 first (a randomised start, check C3)."""
+    uniform_sweeps: sweeps with all weights 1 first (a randomised start, check C3).
+    aa_values (W2, undirected relation only; RL-570 options): "carry" = (a) each value stays with one of its tie's
+    original ends (unchanged default); "rank" = (b) the real values are reassigned to the world ties by rank of the two
+    ends' tie-count product (largest real value to the world tie with the smallest product, as in the real data, where
+    values fall with both ends' tie counts; ties in the product broken at random)."""
     name = td.name
     r0, c0, v0 = real_ties(td)
     und = bool(td.diag_masked)
@@ -145,6 +150,15 @@ def draw_relation(td, ua, z, ub, s, sweeps, values, seed, track=None, every=None
     else:
         assert values == "real", values
         val = v
+        if und and aa_values == "rank":                   # option (b): values by rank of the ends' tie-count product
+            n = np.bincount(np.concatenate([r0, c0]), minlength=M)
+            rr = np.random.default_rng(seed + 11)
+            o0 = np.lexsort((rr.random(len(r0)), n[r0] * n[c0]))          # real ties, product ascending
+            o1 = np.lexsort((rr.random(len(r)), n[r] * n[c]))              # world ties, product ascending
+            val = np.empty(len(r)); val[o1] = v0[o0]
+            info["aa_values"] = "rank"
+        else:                                             # "rank" applies to the undirected relation only
+            assert aa_values in ("carry", "rank"), aa_values
     if und:
         r, c, val = np.concatenate([r, c]), np.concatenate([c, r]), np.concatenate([val, val])
     return r, c, val, info
