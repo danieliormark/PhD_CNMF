@@ -1,0 +1,347 @@
+{
+ "approach_1": {
+  "bands": {
+   "parent 2-2": {
+    "n": 1260,
+    "ratio_median": 1.5,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.550000000000068,
+    "share_zero_world_ties": 0.05238095238095238
+   },
+   "parent 3-5": {
+    "n": 17625,
+    "ratio_median": 1.25,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.010382978723404256
+   },
+   "parent 6-20": {
+    "n": 16734,
+    "ratio_median": 0.8888888888888888,
+    "ratio_q10": 0.5,
+    "ratio_q90": 1.4285714285714286,
+    "share_zero_world_ties": 0.0005378271782000717
+   },
+   "parent 21-+": {
+    "n": 364,
+    "ratio_median": 0.625,
+    "ratio_q10": 0.43478260869565216,
+    "ratio_q90": 0.8636363636363636,
+    "share_zero_world_ties": 0.0
+   },
+   "child 2-2": {
+    "n": 82431,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.5,
+    "share_zero_world_ties": 0.08232339775084616
+   },
+   "child 3-5": {
+    "n": 9812,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.3333333333333333,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.033632286995515695
+   },
+   "child 6-20": {
+    "n": 4162,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.5714285714285714,
+    "ratio_q90": 1.5714285714285714,
+    "share_zero_world_ties": 0.001201345506967804
+   },
+   "child 21-+": {
+    "n": 1445,
+    "ratio_median": 0.8125,
+    "ratio_q10": 0.6126254051551165,
+    "ratio_q90": 1.110502283105023,
+    "share_zero_world_ties": 0.0
+   },
+   "article 6-20": {
+    "n": 754,
+    "ratio_median": 2.4,
+    "ratio_q10": 1.80375,
+    "ratio_q90": 3.3110576923076924,
+    "share_zero_world_ties": 0.0
+   },
+   "article 21-+": {
+    "n": 1374,
+    "ratio_median": 1.1797161732321997,
+    "ratio_q10": 0.7654166666666666,
+    "ratio_q90": 1.8034146341463417,
+    "share_zero_world_ties": 0.0
+   },
+   "author 1-1": {
+    "n": 561,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.43672014260249553
+   },
+   "author 2-2": {
+    "n": 6905,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.12353367125271543
+   },
+   "author 3-5": {
+    "n": 2444,
+    "ratio_median": 0.75,
+    "ratio_q10": 0.3333333333333333,
+    "ratio_q90": 1.6666666666666667,
+    "share_zero_world_ties": 0.06178396072013093
+   },
+   "author 6-20": {
+    "n": 142,
+    "ratio_median": 0.5,
+    "ratio_q10": 0.16666666666666666,
+    "ratio_q90": 1.1410714285714285,
+    "share_zero_world_ties": 0.014084507042253521
+   },
+   "organisation 1-1": {
+    "n": 936,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 3.0,
+    "share_zero_world_ties": 0.29594017094017094
+   },
+   "organisation 2-2": {
+    "n": 380,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.15789473684210525
+   },
+   "organisation 3-5": {
+    "n": 597,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.3333333333333333,
+    "ratio_q90": 1.75,
+    "share_zero_world_ties": 0.03685092127303183
+   },
+   "organisation 6-20": {
+    "n": 496,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.5,
+    "ratio_q90": 1.4444444444444444,
+    "share_zero_world_ties": 0.0
+   },
+   "organisation 21-+": {
+    "n": 102,
+    "ratio_median": 0.8745082612116444,
+    "ratio_q10": 0.6120689655172414,
+    "ratio_q90": 1.241991341991342,
+    "share_zero_world_ties": 0.0
+   },
+   "journal 1-1": {
+    "n": 215,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 3.0,
+    "share_zero_world_ties": 0.34418604651162793
+   },
+   "journal 2-2": {
+    "n": 51,
+    "ratio_median": 0.5,
+    "ratio_q10": 0.0,
+    "ratio_q90": 1.5,
+    "share_zero_world_ties": 0.23529411764705882
+   },
+   "journal 3-5": {
+    "n": 64,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.3333333333333333,
+    "ratio_q90": 1.6666666666666667,
+    "share_zero_world_ties": 0.078125
+   },
+   "journal 6-20": {
+    "n": 33,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.6325358851674641,
+    "ratio_q90": 1.5150326797385623,
+    "share_zero_world_ties": 0.0
+   },
+   "journal 21-+": {
+    "n": 21,
+    "ratio_median": 0.9411764705882353,
+    "ratio_q10": 0.75,
+    "ratio_q90": 1.2222222222222223,
+    "share_zero_world_ties": 0.0
+   }
+  },
+  "weight_per_tie_vs_ties": {
+   "parent_child row": -0.9052768526510323,
+   "parent_child col": -0.2625125816245543,
+   "child_article row": -0.9875719144935347,
+   "child_article col": -0.09293523863718975,
+   "author_article row": 0.0205786075397729,
+   "author_article col": -0.9999999999999994,
+   "author_affiliation row": -0.9212849727746021,
+   "author_affiliation col": 0.06601640280635675,
+   "article_journal col": 0.14703379466422287
+  }
+ },
+ "approach_2": {
+  "bands": {
+   "parent 2-2": {
+    "n": 1260,
+    "ratio_median": 1.5,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.5,
+    "share_zero_world_ties": 0.07063492063492063
+   },
+   "parent 3-5": {
+    "n": 17625,
+    "ratio_median": 1.25,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.009588652482269503
+   },
+   "parent 6-20": {
+    "n": 16734,
+    "ratio_median": 0.8888888888888888,
+    "ratio_q10": 0.5,
+    "ratio_q90": 1.4285714285714286,
+    "share_zero_world_ties": 0.0007768614796223258
+   },
+   "parent 21-+": {
+    "n": 364,
+    "ratio_median": 0.6538461538461539,
+    "ratio_q10": 0.4173809523809524,
+    "ratio_q90": 0.8785,
+    "share_zero_world_ties": 0.0
+   },
+   "child 2-2": {
+    "n": 82431,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.5,
+    "share_zero_world_ties": 0.08163191032499909
+   },
+   "child 3-5": {
+    "n": 9812,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.3333333333333333,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.034855279249898084
+   },
+   "child 6-20": {
+    "n": 4162,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.5454545454545454,
+    "ratio_q90": 1.5781954887218053,
+    "share_zero_world_ties": 0.0014416146083613647
+   },
+   "child 21-+": {
+    "n": 1445,
+    "ratio_median": 0.8059701492537313,
+    "ratio_q10": 0.5939746835443038,
+    "ratio_q90": 1.1123689727463315,
+    "share_zero_world_ties": 0.0
+   },
+   "article 3-5": {
+    "n": 26,
+    "ratio_median": 4.2,
+    "ratio_q10": 2.9000000000000004,
+    "ratio_q90": 8.8,
+    "share_zero_world_ties": 0.0
+   },
+   "article 6-20": {
+    "n": 760,
+    "ratio_median": 2.4,
+    "ratio_q10": 1.6492857142857142,
+    "ratio_q90": 3.752777777777778,
+    "share_zero_world_ties": 0.0
+   },
+   "article 21-+": {
+    "n": 1350,
+    "ratio_median": 1.1504716981132075,
+    "ratio_q10": 0.7465554893785984,
+    "ratio_q90": 1.896551724137931,
+    "share_zero_world_ties": 0.0
+   },
+   "organisation 1-1": {
+    "n": 1484,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 3.0,
+    "share_zero_world_ties": 0.4299191374663073
+   },
+   "organisation 2-2": {
+    "n": 443,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.24153498871331827
+   },
+   "organisation 3-5": {
+    "n": 373,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.25,
+    "ratio_q90": 2.0,
+    "share_zero_world_ties": 0.08847184986595175
+   },
+   "organisation 6-20": {
+    "n": 194,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.4035294117647059,
+    "ratio_q90": 1.6666666666666667,
+    "share_zero_world_ties": 0.015463917525773196
+   },
+   "organisation 21-+": {
+    "n": 17,
+    "ratio_median": 0.9666666666666667,
+    "ratio_q10": 0.6277777777777778,
+    "ratio_q90": 1.4035714285714285,
+    "share_zero_world_ties": 0.0
+   },
+   "journal 1-1": {
+    "n": 215,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.0,
+    "ratio_q90": 3.0,
+    "share_zero_world_ties": 0.39069767441860465
+   },
+   "journal 2-2": {
+    "n": 51,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.5,
+    "ratio_q90": 2.5,
+    "share_zero_world_ties": 0.058823529411764705
+   },
+   "journal 3-5": {
+    "n": 64,
+    "ratio_median": 1.0,
+    "ratio_q10": 0.3533333333333334,
+    "ratio_q90": 1.5,
+    "share_zero_world_ties": 0.078125
+   },
+   "journal 6-20": {
+    "n": 33,
+    "ratio_median": 0.95,
+    "ratio_q10": 0.5142857142857143,
+    "ratio_q90": 1.4412698412698413,
+    "share_zero_world_ties": 0.0
+   },
+   "journal 21-+": {
+    "n": 21,
+    "ratio_median": 0.9794520547945206,
+    "ratio_q10": 0.8529411764705882,
+    "ratio_q90": 1.180327868852459,
+    "share_zero_world_ties": 0.0
+   }
+  },
+  "weight_per_tie_vs_ties": {
+   "parent_child row": -0.9052768526510323,
+   "parent_child col": -0.2625125816245543,
+   "child_article row": -0.9875719144935347,
+   "child_article col": -0.09293523863718975,
+   "article_affiliation row": -0.8654710253821377,
+   "article_affiliation col": 0.1827920324920726,
+   "article_article row": -0.7922513703414696,
+   "article_article col": -0.7922513703414696,
+   "article_journal col": 0.14703379466422287
+  }
+ }
+}

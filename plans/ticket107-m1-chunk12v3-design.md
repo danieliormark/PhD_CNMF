@@ -3918,3 +3918,7 @@ easier than the real data. Offered: second refit of the no-link worlds (20 CSF f
 fits with different seeds (articles 0.97–0.99 vs 0.70–0.82): the worlds are easier than the real data, and real K-4
 solutions depend on the seed. Low-tie spreading in worlds = entities left without ties by the tie redraw (≈ 40 % of
 one-tie entities). PROPOSED (not decided): degree-preserving world generation.]*
+*[2026-12-11, **RL-569**: degree-preserving no-link worlds designed (PROPOSAL, `plans/ticket107_layer2/degree_preserving_worlds.md`).
+Found while designing: current worlds compress tie counts — real per-tie weights fall with tie count, the world turns
+weight totals into tie counts, so articles with 6–20 real ties get 2.4× more ties in the world. Proposed: worlds
+conditioned on every entity's real tie count (swap chain), arms W1 / W2, checks C1–C4, then 80 fits.]*

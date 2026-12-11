@@ -8025,3 +8025,24 @@ optimistic); world-based calibrations for low-tie entities should exclude entiti
 reference takes its 50 truths from 50 real fits, so real fit-to-fit variation enters it through the truths — whether its
 spread suits the median-of-50 real statistic is not shown. Possible fix (proposal, not decided): world generation that
 keeps each entity's tie count (degree-preserving draws).
+
+### RL-569 — 2026-12-11 — Degree-preserving no-link worlds: design (PROPOSAL); finding: current worlds compress tie counts (no fits)
+Owner: "yes, design degree-preserving worlds". Design: `plans/ticket107_layer2/degree_preserving_worlds.md`. No fits; not
+decided. Scratch-level check while designing (`fit/world_degree_drift_rl569.py`, world 1 per approach regenerated with
+make_world, no fit → `fit/results/stage2/world_degree_drift_rl569.json`): per entity, world tie count (all relations,
+visible + hidden) ÷ real tie count, median [10th, 90th percentile] by real band. Articles 6–20 ties 2.40 [1.65, 3.75]
+(article×article approach) / 2.40 [1.80, 3.31] (author-facet); articles 3–5 4.20; articles 21+ 1.15–1.18; parents 2 ties
+1.50, 21+ 0.62–0.65; authors 6–20 0.50; children 21+ 0.81; one-tie entities median 1.00 with 34–44 % at 0. Cause: real
+per-tie weights fall with the entity's tie count on one side of each relation (Pearson correlation of log tie count with
+log mean weight per tie: child×article rows −0.99, parent×child rows −0.91, author×affiliation rows −0.92,
+article×affiliation rows −0.87, author×article article side −1.00, article×article −0.79; other sides −0.26 to +0.18);
+the fit reproduces weight totals, and the world turns weight totals into tie counts, so tie counts are compressed (few
+real ties → more world ties). Articles with 6–20 ties, where RL-568 found the largest world-vs-real gap, carry 2.4× their
+real tie count in the worlds. Interpretation (assistant): a second difference between worlds and real data besides the
+redraw noise of RL-568, and a candidate cause of "worlds are easier". Design (proposal): world = W0's Poisson model
+conditioned on every entity's real tie count in every relation, P(B | tie counts) ∝ Π_{ties} (e^λ − 1), sampled by a
+Metropolis swap chain started from the real ties (bipartite interchanges, Ryser 1957 connectivity; double-edge swaps for
+article×article; journal exchange for article×journal); arms W1 (zero-truncated Poisson count values) and W2 (real values
+carried with the damped-side entity). Pre-fit checks C1–C4 (exact enumeration on small cases; tie counts exact; two-chain
+mixing; comparison with W0). Fits proposed: W1 + W2 × 2 approaches × worlds 1–10 × 2 seeds = 80 (≈ 15 CPU-h). Proposed
+concepts (owner approval pending): world / real tie-count ratio; retained real-tie share; within-dimension tie share.
