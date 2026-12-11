@@ -2296,3 +2296,7 @@ Design (proposal, not decided): `plans/ticket107_layer2/degree_preserving_worlds
 ## Latest output (34) (2026-12-11, degree-preserving worlds implemented, checks C1–C4; RL-570)
 
 `fit/degree_worlds.py` + `make_world` keys "degrees"/"values" (W0 unchanged, verified). Checks (`fit/degree_worlds_checks.py`, `fit/results/degree_worlds/`): C1 exact on small cases; C2 tie counts exact; C3 chains mix within 25 sweeps; C4 W0 has more within-community ties than the real data (+0.04 to +0.11), W2 close (−0.02 to +0.04). Concepts approved (GLOSSARY 28–30: world / real tie-count ratio, retained real-tie share, within-community tie share). Awaiting owner: article×article W2 value option (a/b/c); approval of the 80-fit job (W1+W2 × 2 approaches × worlds 1–10 × 2 seeds).
+
+## Latest output (35) (2026-12-11, chain explained; triads vs entries; RL-571)
+
+Swap chain documented in `plans/ticket107_layer2/degree_preserving_worlds.md` §3.0. Discussion (no entries changed, owner's instruction): triad findings T1–T4 not reflected in seesaw/absorption entries, E14, interpretation rule, planted worlds; the no-link yardstick tests "no links anywhere" while p is read per pair. Open with the owner: whether and how to adapt attribution, interpretation rule, yardstick, planted worlds to the K-dimensional model (existence vs location claims). Still open: article×article W2 values (a/b/c); 80-fit job.

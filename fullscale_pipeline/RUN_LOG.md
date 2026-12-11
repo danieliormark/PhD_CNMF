@@ -8079,3 +8079,18 @@ communities more than the real data do under the same memberships (another sign 
 the real data in the semantic relations and closer in the social ones. Open (owner): article×article values in W2 —
 (a) accept (1,107 edges), (b) reassign values by rank of the two ends' tie-count product (real tie values depend on both
 ends' tie counts, correlation −0.79), (c) counts as W1. Next (owner approval): the 80-fit job (RL-569 §7).
+
+### RL-571 — 2026-12-11 — Swap chain explained in the world-generation design; triad findings vs current entries (discussion, no computation)
+Owner: "1. in your reply you use the term chain but it is not properly defined … 2. … 1 task active … 3. … triads of
+communities. Are the new findings on it reflected on git and in entries on absorbtion, seesaw, etc? … K-dimentional space
+rather than pairs … Please do not edit entries in git so far"; then "you can document point 1 on the method for
+generating the planted worlds". Documented: `plans/ticket107_layer2/degree_preserving_worlds.md` §3.0 (chain, step,
+Metropolis rule — Metropolis et al. 1953, J. Chem. Phys. 21: 1087; Hastings 1970, Biometrika 57: 97–109, checked by web
+search — stationary distribution, worked 2 × 2 example, sweep, burn-in, mixing). Active task = the assistant's waiting
+loop for checks C2–C4 (self-matching process search, never ended; stopped; no information). Triads (reply only, no
+entries changed): findings T1 (R7 whole-core condition), T2 (RL-546: scores at pairs sharing a community with a link,
+19–26 %; open triad 17 % / 44–48 %), T3 (RL-513/527: disjoint planted links, other pairs at no-link rates), T4 (R5/R6
+proofs use one positive link cell, so they hold for any number of links — not yet recorded elsewhere). Assessment: the
+seesaw and absorption entries, E14 and the interpretation rule treat pairs one at a time; the no-link yardstick tests
+"no links anywhere" while p is read per pair; planted links never formed triads. Adaptation under discussion with the
+owner.

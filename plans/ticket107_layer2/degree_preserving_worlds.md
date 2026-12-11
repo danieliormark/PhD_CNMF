@@ -120,6 +120,67 @@ else comes from the same truth model.
 
 ## 3. Sampler: a Metropolis swap chain
 
+### 3.0 What a chain is and why it is needed (added 2026-12-11, RL-571; owner: "you can document point 1 on the method for generating the planted worlds")
+
+**The problem.** A degree-preserving world is one arrangement B of a relation's ties in which every entity keeps its
+real tie count. The arrangement's probability under the truth model is
+
+$$
+P(B) \propto \prod_{(i,j)\in B} w_{ij}, \qquad w_{ij} = e^{\lambda_{ij}} - 1 .
+$$
+
+To draw B exactly, one would list every allowed arrangement and pick one in proportion to P(B). For parent×child
+(231,223 ties) the number of arrangements is astronomically large, so this is impossible.
+
+**Chain.** A sequence of arrangements $B_0, B_1, B_2, \dots$ in which each one is made from the one before it by a small
+random change. Each arrangement depends only on the one before it, as each link of a chain is joined only to the
+previous link. In the literature this is a **Markov chain**; drawing samples with one is **Markov chain Monte Carlo
+(MCMC)**.
+
+One **step** of our chain is a **swap**:
+1. Pick two ties at random, $(a, b)$ and $(c, d)$.
+2. Propose the swapped arrangement: $(a, d)$ and $(c, b)$ instead. No entity's tie count changes.
+3. Accept the proposal with probability
+
+$$
+\min\Bigl(1,\ \frac{w_{ad}\,w_{cb}}{w_{ab}\,w_{cd}}\Bigr).
+$$
+
+   Otherwise keep the old arrangement. A rejected step still counts as a step.
+
+This acceptance rule is the **Metropolis rule**: Metropolis, Rosenbluth, Rosenbluth, Teller & Teller (1953),
+*Journal of Chemical Physics* 21: 1087; generalised to non-symmetric proposals by Hastings (1970), *Biometrika* 57:
+97–109. Both references were checked by web search.
+
+With this rule, the chain spends time in each arrangement in proportion to P(B). That long-run share is the chain's
+**stationary distribution**. So after enough steps, the arrangement the chain is in is a draw from P(B).
+
+**Worked example.** Two rows and two columns, each with one tie, and weights
+
+$$
+w = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}.
+$$
+
+Two arrangements are allowed:
+- A = {(1,1), (2,2)}, weight 3 × 3 = 9;
+- B = {(1,2), (2,1)}, weight 1 × 1 = 1.
+
+From A, the swap to B is accepted with probability 1/9. From B, the swap to A has ratio 9 and is always accepted. In the
+long run the flow from A to B equals the flow from B to A:
+
+$$
+\pi_A \cdot \tfrac{1}{9} = \pi_B \cdot 1 \;\Rightarrow\; \pi_A = 9\,\pi_B \;\Rightarrow\; \pi_A = 0.9,\ \pi_B = 0.1,
+$$
+
+which equals 9 / (9 + 1) and 1 / (9 + 1). Check C1 (§6) confirms this on three larger cases.
+
+**Terms used below.**
+- **Sweep**: as many steps as the relation has ties.
+- **Burn-in**: the steps run before the arrangement is taken as the world. They are needed because the chain starts from
+  the real ties; until it has moved away from that start, the world would still resemble the real data.
+- **Mixing**: how fast the chain forgets its start. Check C3 runs two chains from different starts. Once both show the
+  same retained real-tie share and the same within-community tie share, the chain has mixed.
+
 **State.** A tie set with the right tie counts. The chain starts from the real tie set, which has them by definition.
 
 **Move (bipartite relations).**
