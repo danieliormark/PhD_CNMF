@@ -1848,3 +1848,54 @@ Yes for two of the three proposals; for the seesaw I found no literature name.
 Recorded as RL-556: RUN_LOG, the reference file §2 (the two terms read in full text) and ROLLING_NOTES "Latest output (20)". Committed and pushed.
 
 Do you agree to withdraw proposals 1–3 of RL-555 and use these wordings instead?
+
+## Latest output (21) (2026-12-11, terms 26–27 decided; seesaw name candidates; RL-557)
+
+**Decisions recorded** (GLOSSARY 26 and 27):
+1. **Rotational ambiguity between the core and the factor matrices** replaces my proposal "exchange between core and memberships". It has two directions: link → memberships (absorption) and memberships → link.
+2. **False between-community link** is the planted-world name for the memberships → link direction. It replaces "false detection" (RL-503).
+
+## 3. The seesaw: what it measures
+
+**A correction first.** The seesaw is about one community pair {k, l}, but its two sides are **two relational matrices**, not two communities.
+- The pair is under-reconstructed in one relational matrix X_{r1} and over-reconstructed in another, X_{r2}.
+- The two matrices share a facet.
+
+**Example.** Take article×article as X_{r1} and article×affiliation as X_{r2}, with β = 0.84 and 1.08 for the pair {1, 2}. These are rounded from the real fits' means (RL-504: 0.835 and 1.076); the recorded mean score of 0.060 is the mean of per-fit scores:
+
+$$s = \min(1 - 0.84,\; 1.08 - 1) = \min(0.16,\; 0.08) = 0.08$$
+
+The score is computed pair by pair. At K = 4 there are 6 pairs, and approach 2 has 14 ordered pairs of relational matrices sharing a facet, so there are 84 comparisons.
+
+**On "more communities".** The work with three communities was the open and closed community triads (GLOSSARY 23, RL-546–548). Those addressed a different question: whether a link can be absorbed *exactly* in a single article×article matrix (R7). They were not about the seesaw.
+
+## Which known problem is the seesaw a case of?
+
+**Under-identifiability is the wrong anchor.** It names the situation where the seesaw *cannot* appear.
+- Where a link and mixed memberships are not distinguishable (single-relation facets, R1), absorption is free and leaves no seesaw.
+- A seesaw can appear only where the other relational matrices of a facet make the link identifiable (R5, R6). It is the misfit the fit pays when it takes the link → memberships description anyway.
+
+So the seesaw is a **misfit (residual) pattern**. Its interpretation is the link → memberships direction of rotational ambiguity (GLOSSARY 26).
+
+**"Uncertainty" would also mislead.** The seesaw is a systematic misfit within one fit. In our records, uncertainty means variation across seeds or worlds, which is what the yardstick measures.
+
+**Table 1.** Candidate names for the seesaw measurement.
+- *Known problem*: the established problem the name would point to.
+- *Source*: where the term is used, with year. I checked the bibliographic details and abstracts by web search; I did not read the full texts.
+
+| Candidate | Known problem | Source | For | Against |
+|---|---|---|---|---|
+| **Cross-relation local misfit** (score: cross-relation local misfit score) | local fit / local misspecification in structural equation models: misfit pinpointed to one part of the model, not only global fit | Saris, Satorra & van der Veld (2009), *Structural Equation Modeling* 16(4), 561–582; Thoemmes, Rosseel & Textor (2018), *Psychological Methods* 23(1), 27–41 | standard name; says what is measured; presumes no cause, which fits the decided reading as a model check (RL-528) | in SEM, "local" means one parameter or one implied covariance; here it means one community pair in two relational matrices, so it needs one defining sentence |
+| Opposite pair residuals | residuals (observed − reconstructed) | general | precise | generic; points to no specific known problem |
+| Partial-identification trace | partial identification: a set of parameter values is consistent with the data | Manski (2003), *Partial Identification of Probability Distributions*, Springer | — | names the case where no seesaw occurs (see above); "partial identification" in econometrics is a different, set-valued notion |
+| Negative transfer | shared factors make the fit worse when the matrices do not share structure | Lan, Wang & Huan (2016), UAI | from the collective-factorisation literature | names an outcome (worse prediction), not the paired pattern |
+
+**My recommendation: "cross-relation local misfit".** Its interpretation sentence would read: "a possible trace of the link → memberships direction of rotational ambiguity".
+
+**A side note from the same literature.** Saris et al. (2009) pinpoint local misspecification with modification indices together with the "expected parameter change". That is the counterpart of our off-diagonal core gradient γ (RL-512). It may matter if γ is ever calibrated.
+
+## Proposed concepts
+
+1. **Cross-relation local misfit** (candidate replacement for "seesaw"; not adopted, as you asked).
+
+Recorded as RL-557: GLOSSARY 26–27, the reference file, RUN_LOG, the design doc and ROLLING_NOTES "Latest output (21)". Committed and pushed.

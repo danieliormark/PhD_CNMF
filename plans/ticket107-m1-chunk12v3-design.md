@@ -3893,3 +3893,6 @@ no proof of R7′ (R6 covers article×article) and no approximate-fit bound now.
 proven impossible exactly when both facets have pure entities (R10, Lean `no_exact_spurious_link`); real fits show no
 fitted links (RL-513), so the seesaw is read in the absorption direction only. Seesaw (measurement on two relational
 matrices) vs absorption (interpretation) clarified; names for the reverse direction proposed.]*
+*[2026-12-11, **RL-556/557**: literature names checked; owner decided "rotational ambiguity between the core and the factor
+matrices" (GLOSSARY 26) and "false between-community link" for planted worlds (GLOSSARY 27). Seesaw name: candidates
+considered, recommended "cross-relation local misfit" (SEM local fit); not adopted yet.]*

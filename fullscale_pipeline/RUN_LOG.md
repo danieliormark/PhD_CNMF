@@ -7776,3 +7776,17 @@ cross-loadings ↔ mixed memberships, factor correlations ↔ community links). 
 ambiguity between the core and the factor matrices" (any invertible transformation, limited by non-negativity) and
 "false detection" / "the memberships → link direction"; no literature name found for the seesaw measurement (closest:
 negative transfer = an outcome, not the paired under/over pattern) → keep "seesaw" as defined; rename optional.
+
+### RL-557 — 2026-12-11 — Terms decided: rotational ambiguity between the core and the factor matrices; false between-community link; seesaw name candidates (no fits)
+Owner: "1. I approve your Withdraw proposal 1. proposal 2. for planted worlds, I think we better use false between-community
+link 3. As regards the seesaw … I would consider a more standart naming involving uncertainty, or underidentifyability … You
+do not need to replace the seesaw yet, you can just consider the best candidate(s)". **DECIDED:** GLOSSARY 26 (rotational
+ambiguity between the core and the factor matrices; two directions) and 27 (false between-community link, planted worlds;
+replaces "false detection" of RL-503). Clarified: the seesaw's two sides are two relational matrices for one community
+pair (not two communities); community triads (GLOSSARY 23) concern R7, not the seesaw. Assessment: under-identifiability
+is the wrong anchor (no seesaw where link and mixing are not identified, R1; a seesaw needs the coupled matrices that
+identify the link, R5/R6); "uncertainty" collides with the seed/world yardstick. Candidates (bibliographic details and
+abstracts checked by web search): cross-relation local misfit (SEM local fit / local misspecification: Saris, Satorra & van
+der Veld 2009, SEM 16(4) 561–582; Thoemmes, Rosseel & Textor 2018, Psychological Methods 23(1) 27–41) — recommended;
+opposite pair residuals; partial-identification trace (Manski 2003) — not recommended; negative transfer (Lan, Wang &
+Huan 2016) — weak. Not adopted (owner: consider only). Reply: ROLLING_NOTES "Latest output (21)".

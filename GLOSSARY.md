@@ -390,7 +390,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    Exact and free for single-relation facets; for other facets it can worsen the reconstruction of the absorbing facet's
    other relations (term 10). *[2026-12-10, RL-555: the reverse direction — the fit carrying through an off-diagonal core
    cell values the truth generated through mixed memberships — is impossible exactly when both facets have a pure entity
-   for every community (R10, `plans/ticket107_layer2/identifiability_results.md`); a name for it is proposed, not approved.
+   for every community (R10, `plans/ticket107_layer2/identifiability_results.md`); a name for it is proposed, not approved. RL-557: owner chose terms 26 (rotational ambiguity between the core and the factor matrices) and 27 (false between-community link, planted worlds).
    The seesaw (term 10) is a possible trace of absorption, not a scenario of it.]*
 9. **Community pair reconstruction ratio β_r{k, l}** *(owner, 2026-12-10, RL-540; formerly "pair rebuild ratio". Equivalent form without attribution: β = Σ x̂_ij w_ij ÷ Σ x_ij w_ij with w_ij{k, l} = p_ik q_jl + p_il q_jk, a membership-weighted ratio of reconstructed to observed values — RL-540)* — relation r, unordered community pair {k, l}, k ≠ l. *Revised 2026-12-06
    (external review point 4, RL-512):* β_r{k, l} = (R_r[k, l] + R_r[l, k]) ÷ (D_r[k, l] + D_r[l, k]), the absolute
@@ -532,6 +532,17 @@ k" below means entities in proportion to their loadings on dimension k.*
    Swami (2014); Fu et al. (2019) Def. 3; Saha et al. (2025) Def. 2.7. If both factors of an NMF are sufficiently
    scattered, every exact non-negative factorisation of the same size equals the truth up to relabelling and rescaling
    (identifiability_results.md R3).
+26. **Rotational ambiguity between the core and the factor matrices** *(owner 2026-12-11, RL-557: "I approve your
+   Withdraw proposal 1. proposal"; literature term replacing the proposed "exchange between core and memberships",
+   RL-555/556)* — the same reconstructed values can be described with a transformed core and the inverse transformation
+   in the factor matrices (Kolda & Bader 2009, SIAM Review 51(3), §4.3, Tucker models; "rotational ambiguity" in NMF:
+   "rotation" = any invertible transformation; non-negativity limits it). Two directions: link → memberships
+   (absorption, term 8) and memberships → link (term 27). Factor-analysis counterpart: fixing non-zero cross-loadings at 0
+   "usually lead[s] to overestimated factor correlations" (Asparouhov & Muthén 2009, SEM 16(3), p. 398).
+27. **False between-community link** *(owner 2026-12-11, RL-557: "for planted worlds, I think we better use false
+   between-community link"; replaces "false detection" of RL-503 for planted worlds)* — an off-diagonal core cell in a fit
+   of a planted world whose true core has no link there (the memberships → link direction of term 26, measured where the
+   truth is known). Exact version impossible when both facets have a pure entity for every community (R10).
 
 **Notation note (owner, 2026-12-10, RL-550)** — "relational matrix" means a matrix joining two different facets unless
 stated otherwise; one facet on both sides (article×article) = "same-facet relational matrix". Different relational matrices
