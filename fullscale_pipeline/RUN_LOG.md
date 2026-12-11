@@ -8167,3 +8167,27 @@ article×article → child×article (0.039, real −0.007), parent×child → ch
 → parent×child {0,1} scaled). Interpretation (assistant): raw and scaled agree on article×article → article×affiliation
 {1,2} as the strongest candidate; elsewhere they disagree, so those results depend on which community pairs are noisy;
 threshold α open (point 2.6); scales come from all 50 worlds (each world inside its own scale).
+
+### RL-576 — 2026-12-11 — Orientation on the diagonal-core investigation; S, p, H0/H1 explained; like-for-like and baseline questions (saved fits, no new fits)
+Owner: "I think I am not a bit lost on where we are in investigating the problem with diagonality of the core matrices
+… please remind me that do S and p values in this context mean … what is the H0 and the alternative hypothesis?";
+then "1. what do you mean by like for like comparisent? 2. does the analysis of the seasaw presense account that some
+under and overreconstruction can be explained by factors external to the model … Is it what we measure in the no-link
+worlds?". Reply (assistant): five-step map (model level done; seesaw defined; W0 yardstick biased, W1/W2 built but not
+fitted; existence step done on W0, location step not designed; conclusions open). p = simulation (Monte Carlo) p-value;
+H0 = the real data come from the fitted model with diagonal cores everywhere, generated and refitted as the worlds are;
+H1 one-sided, real S larger than no-link worlds produce (absorbed link, structure outside the model, or world/real
+generation differences). Glossary update deferred by the assistant until the owner confirms this wording.
+`fit/seesaw_baseline_rl576.py` → `fit/results/stage2/seesaw_baseline_rl576.log` (approach 2, 50 real fits = 10
+hold-out groups × 5 seeds, 50 W0 worlds). Part 1, like-for-like form (single real fit vs single world fit,
+descriptive): article×article → article×affiliation single real fits median 0.078 [q10 0.037, q90 0.106] vs world
+median 0.037, q95 0.070; max of medians 0.071 (noise lift of the maximum ≈ 0.007); median per-fit p 0.039. Elsewhere the
+single real fits sit below the worlds in child×article → article×article (q90 0.029 vs world median 0.049) and
+article×journal → article×article / article×affiliation (world/real differences). Part 2, per-pair β baseline: no-link
+worlds are not at 1 — article×affiliation 1.005–1.038, parent×child 1.024–1.046, child×article {1,3} 0.959, {2,3} 0.950,
+article×article medians 0.948–1.153 with q10–q90 ranges up to 0.36 wide; real β differs from the world baseline in many
+pairs (e.g. article×article {0,1} 1.306 vs 0.948, {1,2} 0.813 vs 1.021; article×affiliation {0,1} 1.158 vs 1.030).
+Interpretation (assistant): the worlds measure the baseline that the pipeline itself produces (fitting, weighting of
+relations, hold-outs, normalisation, starts and seeds, Poisson sampling, inherited mixed memberships); W0 does not
+reproduce the real tie-count pattern or the degree-damped tie values (RL-569), nor structure outside the model; W2 targets
+the first two.

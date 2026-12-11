@@ -1,0 +1,49 @@
+ article_affiliation -> article_article      max-of-medians -0.0100 | single real fits: median -0.0064 q10 -0.0648 q90 +0.0312 | worlds median -0.0026 q95 +0.0207 | median per-fit p 0.657 | P(real fit > world) 0.39
+ article_affiliation -> article_journal      max-of-medians -0.0173 | single real fits: median -0.0145 q10 -0.0235 q90 -0.0073 | worlds median -0.0111 q95 +0.0051 | median per-fit p 0.549 | P(real fit > world) 0.40
+ article_affiliation -> child_article        max-of-medians -0.0060 | single real fits: median -0.0013 q10 -0.0076 q90 +0.0059 | worlds median -0.0137 q95 +0.0002 | median per-fit p 0.108 | P(real fit > world) 0.90
+     article_article -> article_affiliation  max-of-medians +0.0708 | single real fits: median +0.0782 q10 +0.0371 q90 +0.1062 | worlds median +0.0368 q95 +0.0696 | median per-fit p 0.039 | P(real fit > world) 0.85
+     article_article -> article_journal      max-of-medians +0.0039 | single real fits: median +0.0110 q10 -0.0121 q90 +0.0398 | worlds median +0.0197 q95 +0.0577 | median per-fit p 0.676 | P(real fit > world) 0.37
+     article_article -> child_article        max-of-medians +0.0009 | single real fits: median +0.0043 q10 -0.0024 q90 +0.0119 | worlds median +0.0012 q95 +0.0108 | median per-fit p 0.284 | P(real fit > world) 0.68
+     article_journal -> article_affiliation  max-of-medians -0.0010 | single real fits: median +0.0066 q10 -0.0053 q90 +0.0222 | worlds median +0.0215 q95 +0.0418 | median per-fit p 0.951 | P(real fit > world) 0.17
+     article_journal -> article_article      max-of-medians -0.0007 | single real fits: median +0.0113 q10 -0.0087 q90 +0.0241 | worlds median +0.0324 q95 +0.0629 | median per-fit p 0.980 | P(real fit > world) 0.10
+     article_journal -> child_article        max-of-medians -0.0017 | single real fits: median +0.0019 q10 -0.0035 q90 +0.0089 | worlds median +0.0023 q95 +0.0123 | median per-fit p 0.549 | P(real fit > world) 0.51
+       child_article -> article_affiliation  max-of-medians +0.0226 | single real fits: median +0.0250 q10 +0.0201 q90 +0.0290 | worlds median +0.0239 q95 +0.0447 | median per-fit p 0.451 | P(real fit > world) 0.53
+       child_article -> article_article      max-of-medians +0.0226 | single real fits: median +0.0250 q10 +0.0201 q90 +0.0290 | worlds median +0.0485 q95 +0.0643 | median per-fit p 1.000 | P(real fit > world) 0.00
+       child_article -> article_journal      max-of-medians +0.0223 | single real fits: median +0.0228 q10 +0.0154 q90 +0.0266 | worlds median +0.0142 q95 +0.0240 | median per-fit p 0.098 | P(real fit > world) 0.84
+       child_article -> parent_child         max-of-medians +0.0226 | single real fits: median +0.0226 q10 +0.0174 q90 +0.0266 | worlds median +0.0293 q95 +0.0399 | median per-fit p 0.941 | P(real fit > world) 0.13
+        parent_child -> child_article        max-of-medians -0.0223 | single real fits: median -0.0223 q10 -0.0262 q90 -0.0168 | worlds median -0.0306 q95 -0.0237 | median per-fit p 0.059 | P(real fit > world) 0.90
+article_affiliation
+    01: real 1.158 [1.121,1.192] world 1.030 [1.010,1.055]
+    02: real 1.075 [1.047,1.118] world 1.038 [1.017,1.061]
+    03: real 1.084 [1.065,1.103] world 1.030 [1.006,1.049]
+    12: real 1.080 [1.058,1.106] world 1.020 [1.001,1.049]
+    13: real 0.999 [0.982,1.011] world 1.005 [0.989,1.033]
+    23: real 0.950 [0.935,0.971] world 1.018 [0.999,1.043]
+article_article
+    01: real 1.306 [1.171,1.544] world 0.948 [0.858,1.018]
+    02: real 1.051 [0.834,1.289] world 0.990 [0.812,1.190]
+    03: real 1.296 [1.189,1.432] world 1.021 [0.936,1.115]
+    12: real 0.813 [0.718,0.978] world 1.021 [0.877,1.147]
+    13: real 1.002 [0.909,1.125] world 1.153 [0.976,1.294]
+    23: real 0.881 [0.782,1.031] world 1.125 [0.968,1.285]
+article_journal
+    01: real 1.047 [1.006,1.075] world 1.028 [0.996,1.055]
+    02: real 1.027 [1.006,1.056] world 0.995 [0.970,1.023]
+    03: real 1.010 [0.997,1.022] world 1.012 [0.987,1.025]
+    12: real 1.004 [0.978,1.025] world 1.002 [0.968,1.028]
+    13: real 0.983 [0.975,0.993] world 0.983 [0.966,0.998]
+    23: real 0.974 [0.956,0.988] world 0.968 [0.944,0.990]
+child_article
+    01: real 0.977 [0.973,0.983] world 0.983 [0.976,0.990]
+    02: real 1.005 [0.998,1.012] world 1.002 [0.995,1.012]
+    03: real 0.978 [0.974,0.983] world 0.991 [0.984,0.996]
+    12: real 1.001 [0.992,1.007] world 1.001 [0.994,1.007]
+    13: real 0.999 [0.989,1.007] world 0.959 [0.948,0.969]
+    23: real 0.994 [0.985,1.004] world 0.950 [0.939,0.959]
+parent_child
+    01: real 1.046 [1.038,1.054] world 1.038 [1.033,1.042]
+    02: real 1.046 [1.042,1.049] world 1.041 [1.035,1.052]
+    03: real 1.010 [1.004,1.015] world 1.031 [1.025,1.038]
+    12: real 1.074 [1.068,1.078] world 1.046 [1.041,1.052]
+    13: real 1.069 [1.062,1.076] world 1.029 [1.023,1.038]
+    23: real 1.061 [1.052,1.068] world 1.024 [1.017,1.033]
