@@ -1,0 +1,1634 @@
+[
+ {
+  "approach": 1,
+  "world": 1,
+  "arm": "W0",
+  "seconds": 13.787452459335327,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231216,
+    "ties_real": 231223,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.006958860978478998,
+    "wc_share_world": 0.5531013135470392,
+    "wc_share_real": 0.5140997929974719,
+    "loc_hash": 827190070789955296
+   },
+   "child_article": {
+    "ties_world": 175060,
+    "ties_real": 175086,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.04398491945618645,
+    "wc_share_world": 0.5531633600306964,
+    "wc_share_real": 0.5041534484087924,
+    "loc_hash": 290180612116550132
+   },
+   "author_article": {
+    "ties_world": 11130,
+    "ties_real": 11131,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.001976639712488769,
+    "wc_share_world": 0.7636281806988885,
+    "wc_share_real": 0.7664829158758305,
+    "loc_hash": 234147507291415244
+   },
+   "author_affiliation": {
+    "ties_world": 12504,
+    "ties_real": 12512,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.0031190019193857964,
+    "wc_share_world": 0.7400552165645948,
+    "wc_share_real": 0.7423194101600431,
+    "loc_hash": 221205786324454987
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.03095684803001876,
+    "wc_share_world": 0.47264535529151636,
+    "wc_share_real": 0.4619941601663698,
+    "loc_hash": 190659452468240
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 1,
+  "arm": "W1",
+  "seconds": 130.44638991355896,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.020638085311582326,
+    "wc_share_world": 0.4921760259333252,
+    "wc_share_real": 0.5140997929974719,
+    "loc_hash": 543208067385425066,
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4643781,
+     "rejected_structural": 371488,
+     "rejected_weight": 6545881,
+     "retained_real_tie_share": 0.020638085311582326
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0754143677963972,
+    "wc_share_world": 0.511295956387954,
+    "wc_share_real": 0.5041534484087924,
+    "loc_hash": 556309410576450339,
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2896652,
+     "rejected_structural": 1239126,
+     "rejected_weight": 4618522,
+     "retained_real_tie_share": 0.0754143677963972
+    }
+   },
+   "author_article": {
+    "ties_world": 11131,
+    "ties_real": 11131,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0029646931991734794,
+    "wc_share_world": 0.7571906920629736,
+    "wc_share_real": 0.7664829158758305,
+    "loc_hash": 149345949990534007,
+    "chain": {
+     "proposals": 556550,
+     "accepted": 149470,
+     "rejected_structural": 665,
+     "rejected_weight": 406415,
+     "retained_real_tie_share": 0.0029646931991734794
+    }
+   },
+   "author_affiliation": {
+    "ties_world": 12512,
+    "ties_real": 12512,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.006234015345268542,
+    "wc_share_world": 0.7355295509103914,
+    "wc_share_real": 0.7423194101600431,
+    "loc_hash": 91193407170365308,
+    "chain": {
+     "proposals": 625600,
+     "accepted": 176622,
+     "rejected_structural": 2097,
+     "rejected_weight": 446881,
+     "retained_real_tie_share": 0.006234015345268542
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.03048780487804878,
+    "wc_share_world": 0.47098362563130075,
+    "wc_share_real": 0.4619941601663698,
+    "loc_hash": 544795503000176,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 44930,
+     "rejected_structural": 2538,
+     "rejected_weight": 59132,
+     "retained_real_tie_share": 0.03048780487804878
+    }
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 1,
+  "arm": "W2",
+  "seconds": 131.09721040725708,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.020638085311582326,
+    "wc_share_world": 0.4921760259333252,
+    "wc_share_real": 0.5140997929974719,
+    "loc_hash": 543208067385425066,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0,
+     "q10": 0.9999999999999998,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 3.552713678800501e-15
+    },
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4643781,
+     "rejected_structural": 371488,
+     "rejected_weight": 6545881,
+     "retained_real_tie_share": 0.020638085311582326
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0754143677963972,
+    "wc_share_world": 0.511295956387954,
+    "wc_share_real": 0.5041534484087924,
+    "loc_hash": 556309410576450339,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999993,
+     "q90": 1.0000000000000009,
+     "max_abs_dev": 2.731148640577885e-14
+    },
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2896652,
+     "rejected_structural": 1239126,
+     "rejected_weight": 4618522,
+     "retained_real_tie_share": 0.0754143677963972
+    }
+   },
+   "author_article": {
+    "ties_world": 11131,
+    "ties_real": 11131,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0029646931991734794,
+    "wc_share_world": 0.7571906920629736,
+    "wc_share_real": 0.7664829158758305,
+    "loc_hash": 149345949990534007,
+    "damped_side_value_total_ratio": {
+     "side": "col",
+     "median": 1.0000000000000002,
+     "q10": 1.0,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 6.661338147750939e-16
+    },
+    "chain": {
+     "proposals": 556550,
+     "accepted": 149470,
+     "rejected_structural": 665,
+     "rejected_weight": 406415,
+     "retained_real_tie_share": 0.0029646931991734794
+    }
+   },
+   "author_affiliation": {
+    "ties_world": 12512,
+    "ties_real": 12512,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.006234015345268542,
+    "wc_share_world": 0.7355295509103914,
+    "wc_share_real": 0.7423194101600431,
+    "loc_hash": 91193407170365308,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999998,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 5.551115123125783e-16
+    },
+    "chain": {
+     "proposals": 625600,
+     "accepted": 176622,
+     "rejected_structural": 2097,
+     "rejected_weight": 446881,
+     "retained_real_tie_share": 0.006234015345268542
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.03048780487804878,
+    "wc_share_world": 0.47098362563130075,
+    "wc_share_real": 0.4619941601663698,
+    "loc_hash": 544795503000176,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 44930,
+     "rejected_structural": 2538,
+     "rejected_weight": 59132,
+     "retained_real_tie_share": 0.03048780487804878
+    }
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 2,
+  "arm": "W0",
+  "seconds": 13.982331037521362,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231228,
+    "ties_real": 231223,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.0069066030065563,
+    "wc_share_world": 0.5537691306155368,
+    "wc_share_real": 0.5163529261646954,
+    "loc_hash": 598852350983559331
+   },
+   "child_article": {
+    "ties_world": 175159,
+    "ties_real": 175086,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.043828749878681655,
+    "wc_share_world": 0.5554365018848796,
+    "wc_share_real": 0.5076986618077822,
+    "loc_hash": 399787182878486456
+   },
+   "author_article": {
+    "ties_world": 11133,
+    "ties_real": 11131,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.002065930117668194,
+    "wc_share_world": 0.7609176169787597,
+    "wc_share_real": 0.7604985976996543,
+    "loc_hash": 260789529889707756
+   },
+   "author_affiliation": {
+    "ties_world": 12507,
+    "ties_real": 12512,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.004957223954585433,
+    "wc_share_world": 0.7355046087895237,
+    "wc_share_real": 0.7382521627501661,
+    "loc_hash": 120728289532665066
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.03799249530956848,
+    "wc_share_world": 0.48238274791068286,
+    "wc_share_real": 0.46892939713351006,
+    "loc_hash": 741126762063114
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 2,
+  "arm": "W1",
+  "seconds": 127.47727465629578,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.021048944092931933,
+    "wc_share_world": 0.4951336241140463,
+    "wc_share_real": 0.5163529261646954,
+    "loc_hash": 493491038778786496,
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4603619,
+     "rejected_structural": 370817,
+     "rejected_weight": 6586714,
+     "retained_real_tie_share": 0.021048944092931933
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07531727265458117,
+    "wc_share_world": 0.5154834472356041,
+    "wc_share_real": 0.5076986618077822,
+    "loc_hash": 455616344556862247,
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2884689,
+     "rejected_structural": 1242236,
+     "rejected_weight": 4627375,
+     "retained_real_tie_share": 0.07531727265458117
+    }
+   },
+   "author_article": {
+    "ties_world": 11131,
+    "ties_real": 11131,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0029646931991734794,
+    "wc_share_world": 0.7501374477106179,
+    "wc_share_real": 0.7604985976996543,
+    "loc_hash": 211965481726195647,
+    "chain": {
+     "proposals": 556550,
+     "accepted": 151125,
+     "rejected_structural": 623,
+     "rejected_weight": 404802,
+     "retained_real_tie_share": 0.0029646931991734794
+    }
+   },
+   "author_affiliation": {
+    "ties_world": 12512,
+    "ties_real": 12512,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.007352941176470588,
+    "wc_share_world": 0.7283961249591405,
+    "wc_share_real": 0.7382521627501661,
+    "loc_hash": 81671636338684188,
+    "chain": {
+     "proposals": 625600,
+     "accepted": 175973,
+     "rejected_structural": 2156,
+     "rejected_weight": 447471,
+     "retained_real_tie_share": 0.007352941176470588
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.038930581613508444,
+    "wc_share_world": 0.4763406279834301,
+    "wc_share_real": 0.46892939713351006,
+    "loc_hash": 985623455293172,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 44791,
+     "rejected_structural": 2525,
+     "rejected_weight": 59284,
+     "retained_real_tie_share": 0.038930581613508444
+    }
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 2,
+  "arm": "W2",
+  "seconds": 129.3772644996643,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.021048944092931933,
+    "wc_share_world": 0.4951336241140463,
+    "wc_share_real": 0.5163529261646954,
+    "loc_hash": 493491038778786496,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0,
+     "q10": 0.9999999999999998,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 6.994405055138486e-15
+    },
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4603619,
+     "rejected_structural": 370817,
+     "rejected_weight": 6586714,
+     "retained_real_tie_share": 0.021048944092931933
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07531727265458117,
+    "wc_share_world": 0.5154834472356041,
+    "wc_share_real": 0.5076986618077822,
+    "loc_hash": 455616344556862247,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999993,
+     "q90": 1.0000000000000009,
+     "max_abs_dev": 1.84297022087776e-14
+    },
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2884689,
+     "rejected_structural": 1242236,
+     "rejected_weight": 4627375,
+     "retained_real_tie_share": 0.07531727265458117
+    }
+   },
+   "author_article": {
+    "ties_world": 11131,
+    "ties_real": 11131,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0029646931991734794,
+    "wc_share_world": 0.7501374477106179,
+    "wc_share_real": 0.7604985976996543,
+    "loc_hash": 211965481726195647,
+    "damped_side_value_total_ratio": {
+     "side": "col",
+     "median": 1.0000000000000002,
+     "q10": 1.0,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 6.661338147750939e-16
+    },
+    "chain": {
+     "proposals": 556550,
+     "accepted": 151125,
+     "rejected_structural": 623,
+     "rejected_weight": 404802,
+     "retained_real_tie_share": 0.0029646931991734794
+    }
+   },
+   "author_affiliation": {
+    "ties_world": 12512,
+    "ties_real": 12512,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.007352941176470588,
+    "wc_share_world": 0.7283961249591405,
+    "wc_share_real": 0.7382521627501661,
+    "loc_hash": 81671636338684188,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0,
+     "q10": 1.0,
+     "q90": 1.0,
+     "max_abs_dev": 2.220446049250313e-16
+    },
+    "chain": {
+     "proposals": 625600,
+     "accepted": 175973,
+     "rejected_structural": 2156,
+     "rejected_weight": 447471,
+     "retained_real_tie_share": 0.007352941176470588
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.038930581613508444,
+    "wc_share_world": 0.4763406279834301,
+    "wc_share_real": 0.46892939713351006,
+    "loc_hash": 985623455293172,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 44791,
+     "rejected_structural": 2525,
+     "rejected_weight": 59284,
+     "retained_real_tie_share": 0.038930581613508444
+    }
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 3,
+  "arm": "W0",
+  "seconds": 13.629363059997559,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231232,
+    "ties_real": 231223,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.007031898699141987,
+    "wc_share_world": 0.5543441313612167,
+    "wc_share_real": 0.5158496649824634,
+    "loc_hash": 345332414724301230
+   },
+   "child_article": {
+    "ties_world": 175077,
+    "ties_real": 175086,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.043615095072453834,
+    "wc_share_world": 0.5534550316786317,
+    "wc_share_real": 0.5057441051311925,
+    "loc_hash": 45339587726813409
+   },
+   "author_article": {
+    "ties_world": 11135,
+    "ties_real": 11131,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.0024247867085765602,
+    "wc_share_world": 0.7689071789532167,
+    "wc_share_real": 0.7661744806579608,
+    "loc_hash": 281650277409431897
+   },
+   "author_affiliation": {
+    "ties_world": 12514,
+    "ties_real": 12512,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.0031165095093495286,
+    "wc_share_world": 0.7437990215881148,
+    "wc_share_real": 0.7475451483166552,
+    "loc_hash": 209013774677987737
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.03048780487804878,
+    "wc_share_world": 0.4705311083489254,
+    "wc_share_real": 0.46397358673310807,
+    "loc_hash": 1028312257916199
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 3,
+  "arm": "W1",
+  "seconds": 128.37249159812927,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.021061918580764026,
+    "wc_share_world": 0.49393588589138965,
+    "wc_share_real": 0.5158496649824634,
+    "loc_hash": 1861153913942106912,
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4602863,
+     "rejected_structural": 374127,
+     "rejected_weight": 6584160,
+     "retained_real_tie_share": 0.021061918580764026
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07544292519104898,
+    "wc_share_world": 0.5129686498826085,
+    "wc_share_real": 0.5057441051311925,
+    "loc_hash": 354876898436345457,
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2892601,
+     "rejected_structural": 1242428,
+     "rejected_weight": 4619271,
+     "retained_real_tie_share": 0.07544292519104898
+    }
+   },
+   "author_article": {
+    "ties_world": 11131,
+    "ties_real": 11131,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0024256580720510286,
+    "wc_share_world": 0.7552232954870937,
+    "wc_share_real": 0.7661744806579608,
+    "loc_hash": 172315132948173227,
+    "chain": {
+     "proposals": 556550,
+     "accepted": 150238,
+     "rejected_structural": 646,
+     "rejected_weight": 405666,
+     "retained_real_tie_share": 0.0024256580720510286
+    }
+   },
+   "author_affiliation": {
+    "ties_world": 12512,
+    "ties_real": 12512,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.007033248081841432,
+    "wc_share_world": 0.7427841481903369,
+    "wc_share_real": 0.7475451483166552,
+    "loc_hash": 95332465781760116,
+    "chain": {
+     "proposals": 625600,
+     "accepted": 175844,
+     "rejected_structural": 2210,
+     "rejected_weight": 447546,
+     "retained_real_tie_share": 0.007033248081841432
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.04127579737335835,
+    "wc_share_world": 0.4765764421123244,
+    "wc_share_real": 0.46397358673310807,
+    "loc_hash": 76268842165920,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 44566,
+     "rejected_structural": 2574,
+     "rejected_weight": 59460,
+     "retained_real_tie_share": 0.04127579737335835
+    }
+   }
+  }
+ },
+ {
+  "approach": 1,
+  "world": 3,
+  "arm": "W2",
+  "seconds": 130.3020474910736,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.021061918580764026,
+    "wc_share_world": 0.49393588589138965,
+    "wc_share_real": 0.5158496649824634,
+    "loc_hash": 1861153913942106912,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0,
+     "q10": 0.9999999999999998,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 4.107825191113079e-15
+    },
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4602863,
+     "rejected_structural": 374127,
+     "rejected_weight": 6584160,
+     "retained_real_tie_share": 0.021061918580764026
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07544292519104898,
+    "wc_share_world": 0.5129686498826085,
+    "wc_share_real": 0.5057441051311925,
+    "loc_hash": 354876898436345457,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999993,
+     "q90": 1.0000000000000009,
+     "max_abs_dev": 1.3766765505351941e-14
+    },
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2892601,
+     "rejected_structural": 1242428,
+     "rejected_weight": 4619271,
+     "retained_real_tie_share": 0.07544292519104898
+    }
+   },
+   "author_article": {
+    "ties_world": 11131,
+    "ties_real": 11131,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.0024256580720510286,
+    "wc_share_world": 0.7552232954870937,
+    "wc_share_real": 0.7661744806579608,
+    "loc_hash": 172315132948173227,
+    "damped_side_value_total_ratio": {
+     "side": "col",
+     "median": 1.0000000000000002,
+     "q10": 1.0,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 6.661338147750939e-16
+    },
+    "chain": {
+     "proposals": 556550,
+     "accepted": 150238,
+     "rejected_structural": 646,
+     "rejected_weight": 405666,
+     "retained_real_tie_share": 0.0024256580720510286
+    }
+   },
+   "author_affiliation": {
+    "ties_world": 12512,
+    "ties_real": 12512,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.007033248081841432,
+    "wc_share_world": 0.7427841481903369,
+    "wc_share_real": 0.7475451483166552,
+    "loc_hash": 95332465781760116,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999998,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 3.3306690738754696e-16
+    },
+    "chain": {
+     "proposals": 625600,
+     "accepted": 175844,
+     "rejected_structural": 2210,
+     "rejected_weight": 447546,
+     "retained_real_tie_share": 0.007033248081841432
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.04127579737335835,
+    "wc_share_world": 0.4765764421123244,
+    "wc_share_real": 0.46397358673310807,
+    "loc_hash": 76268842165920,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 44566,
+     "rejected_structural": 2574,
+     "rejected_weight": 59460,
+     "retained_real_tie_share": 0.04127579737335835
+    }
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 1,
+  "arm": "W0",
+  "seconds": 13.167373895645142,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231201,
+    "ties_real": 231223,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.007824360621277589,
+    "wc_share_world": 0.5468784822283621,
+    "wc_share_real": 0.5090744089273416,
+    "loc_hash": 1230674955207934805
+   },
+   "child_article": {
+    "ties_world": 175088,
+    "ties_real": 175086,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.043149730421273874,
+    "wc_share_world": 0.5403343416642272,
+    "wc_share_real": 0.4969324151295201,
+    "loc_hash": 376714501526138769
+   },
+   "article_affiliation": {
+    "ties_world": 6050,
+    "ties_real": 6051,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.007768595041322314,
+    "wc_share_world": 0.6428589812412384,
+    "wc_share_real": 0.5956720518291874,
+    "loc_hash": 508640267120788
+   },
+   "article_article": {
+    "ties_world": 2208,
+    "ties_real": 2214,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.002717391304347826,
+    "wc_share_world": 0.8000543338595095,
+    "wc_share_real": 0.6676522918403036,
+    "loc_hash": 13495105066309864
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.03142589118198874,
+    "wc_share_world": 0.48016564645655746,
+    "wc_share_real": 0.47648192375427606,
+    "loc_hash": 433048306496215
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 1,
+  "arm": "W1",
+  "seconds": 131.6478157043457,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.020992721312326195,
+    "wc_share_world": 0.49073086378300684,
+    "wc_share_real": 0.5090744089273416,
+    "loc_hash": 312567780244861272,
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4568367,
+     "rejected_structural": 367201,
+     "rejected_weight": 6625582,
+     "retained_real_tie_share": 0.020992721312326195
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07443770489930662,
+    "wc_share_world": 0.5042395528949353,
+    "wc_share_real": 0.4969324151295201,
+    "loc_hash": 394742442001542523,
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2920246,
+     "rejected_structural": 1229608,
+     "rejected_weight": 4604446,
+     "retained_real_tie_share": 0.07443770489930662
+    }
+   },
+   "article_affiliation": {
+    "ties_world": 6051,
+    "ties_real": 6051,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.01057676417121137,
+    "wc_share_world": 0.6267867001926141,
+    "wc_share_real": 0.5956720518291874,
+    "loc_hash": 8796266977197798,
+    "chain": {
+     "proposals": 302550,
+     "accepted": 98660,
+     "rejected_structural": 3220,
+     "rejected_weight": 200670,
+     "retained_real_tie_share": 0.01057676417121137
+    }
+   },
+   "article_article": {
+    "ties_world": 2214,
+    "ties_real": 2214,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.08672086720867209,
+    "wc_share_world": 0.7141958151628537,
+    "wc_share_real": 0.6676522918403036,
+    "loc_hash": 13311533862496832,
+    "chain": {
+     "proposals": 55350,
+     "accepted": 15004,
+     "rejected_structural": 3004,
+     "rejected_weight": 37342,
+     "retained_real_tie_share": 0.08672086720867209
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.03095684803001876,
+    "wc_share_world": 0.48013986911506285,
+    "wc_share_real": 0.47648192375427606,
+    "loc_hash": 411877347304302,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 45196,
+     "rejected_structural": 2570,
+     "rejected_weight": 58834,
+     "retained_real_tie_share": 0.03095684803001876
+    }
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 1,
+  "arm": "W2",
+  "seconds": 141.3706510066986,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.020992721312326195,
+    "wc_share_world": 0.49073086378300684,
+    "wc_share_real": 0.5090744089273416,
+    "loc_hash": 312567780244861272,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0,
+     "q10": 0.9999999999999998,
+     "q90": 1.0000000000000002,
+     "max_abs_dev": 1.0103029524088925e-14
+    },
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4568367,
+     "rejected_structural": 367201,
+     "rejected_weight": 6625582,
+     "retained_real_tie_share": 0.020992721312326195
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07443770489930662,
+    "wc_share_world": 0.5042395528949353,
+    "wc_share_real": 0.4969324151295201,
+    "loc_hash": 394742442001542523,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999994,
+     "q90": 1.0000000000000009,
+     "max_abs_dev": 1.4432899320127035e-14
+    },
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2920246,
+     "rejected_structural": 1229608,
+     "rejected_weight": 4604446,
+     "retained_real_tie_share": 0.07443770489930662
+    }
+   },
+   "article_affiliation": {
+    "ties_world": 6051,
+    "ties_real": 6051,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.01057676417121137,
+    "wc_share_world": 0.6267867001926141,
+    "wc_share_real": 0.5956720518291874,
+    "loc_hash": 8796266977197798,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 0.9999999999999999,
+     "q10": 0.9999999999999998,
+     "q90": 1.0,
+     "max_abs_dev": 8.881784197001252e-16
+    },
+    "chain": {
+     "proposals": 302550,
+     "accepted": 98660,
+     "rejected_structural": 3220,
+     "rejected_weight": 200670,
+     "retained_real_tie_share": 0.01057676417121137
+    }
+   },
+   "article_article": {
+    "ties_world": 2214,
+    "ties_real": 2214,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.08672086720867209,
+    "wc_share_world": 0.7141958151628537,
+    "wc_share_real": 0.6676522918403036,
+    "loc_hash": 13311533862496832,
+    "damped_side_value_total_ratio": {
+     "side": "endpoint",
+     "median": 0.5665405651717482,
+     "q10": 0.07095125304109963,
+     "q90": 2.4089321992866455,
+     "max_abs_dev": 6.249213269551947
+    },
+    "chain": {
+     "proposals": 55350,
+     "accepted": 15004,
+     "rejected_structural": 3004,
+     "rejected_weight": 37342,
+     "retained_real_tie_share": 0.08672086720867209
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.03095684803001876,
+    "wc_share_world": 0.48013986911506285,
+    "wc_share_real": 0.47648192375427606,
+    "loc_hash": 411877347304302,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 45196,
+     "rejected_structural": 2570,
+     "rejected_weight": 58834,
+     "retained_real_tie_share": 0.03095684803001876
+    }
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 2,
+  "arm": "W0",
+  "seconds": 13.136468172073364,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231183,
+    "ties_real": 231223,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.007431342269976599,
+    "wc_share_world": 0.5502917470351475,
+    "wc_share_real": 0.5119092929124074,
+    "loc_hash": 749280096300534646
+   },
+   "child_article": {
+    "ties_world": 175026,
+    "ties_real": 175086,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.04263937929221944,
+    "wc_share_world": 0.5376602838261099,
+    "wc_share_real": 0.49342899587034184,
+    "loc_hash": 120335283915158519
+   },
+   "article_affiliation": {
+    "ties_world": 6043,
+    "ties_real": 6051,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.004964421644878371,
+    "wc_share_world": 0.6374526566210916,
+    "wc_share_real": 0.6006256120279029,
+    "loc_hash": 1343427701213097
+   },
+   "article_article": {
+    "ties_world": 2210,
+    "ties_real": 2214,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.0009049773755656109,
+    "wc_share_world": 0.7648491863678583,
+    "wc_share_real": 0.6906600051466669,
+    "loc_hash": 15216486125531848
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.04221388367729831,
+    "wc_share_world": 0.4973549466000508,
+    "wc_share_real": 0.4914794629419453,
+    "loc_hash": 17565671203119
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 2,
+  "arm": "W1",
+  "seconds": 124.99720191955566,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.021113816532092395,
+    "wc_share_world": 0.4929182485293143,
+    "wc_share_real": 0.5119092929124074,
+    "loc_hash": 1629808550963570074,
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4526604,
+     "rejected_structural": 369134,
+     "rejected_weight": 6665412,
+     "retained_real_tie_share": 0.021113816532092395
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07436345567321202,
+    "wc_share_world": 0.49970117374290096,
+    "wc_share_real": 0.49342899587034184,
+    "loc_hash": 559117753900307229,
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2936715,
+     "rejected_structural": 1230759,
+     "rejected_weight": 4586826,
+     "retained_real_tie_share": 0.07436345567321202
+    }
+   },
+   "article_affiliation": {
+    "ties_world": 6051,
+    "ties_real": 6051,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.011072549991736904,
+    "wc_share_world": 0.6282648883913092,
+    "wc_share_real": 0.6006256120279029,
+    "loc_hash": 15187987131227686,
+    "chain": {
+     "proposals": 302550,
+     "accepted": 98416,
+     "rejected_structural": 3201,
+     "rejected_weight": 200933,
+     "retained_real_tie_share": 0.011072549991736904
+    }
+   },
+   "article_article": {
+    "ties_world": 2214,
+    "ties_real": 2214,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.08762420957542909,
+    "wc_share_world": 0.7421839778674001,
+    "wc_share_real": 0.6906600051466669,
+    "loc_hash": 12868038925038784,
+    "chain": {
+     "proposals": 55350,
+     "accepted": 14641,
+     "rejected_structural": 3126,
+     "rejected_weight": 37583,
+     "retained_real_tie_share": 0.08762420957542909
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.03564727954971857,
+    "wc_share_world": 0.5048515570758497,
+    "wc_share_real": 0.4914794629419453,
+    "loc_hash": 211180541425756,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 43251,
+     "rejected_structural": 2485,
+     "rejected_weight": 60864,
+     "retained_real_tie_share": 0.03564727954971857
+    }
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 2,
+  "arm": "W2",
+  "seconds": 124.43449282646179,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.021113816532092395,
+    "wc_share_world": 0.4929182485293143,
+    "wc_share_real": 0.5119092929124074,
+    "loc_hash": 1629808550963570074,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 1.0,
+     "q90": 1.0000000000000004,
+     "max_abs_dev": 3.552713678800501e-15
+    },
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4526604,
+     "rejected_structural": 369134,
+     "rejected_weight": 6665412,
+     "retained_real_tie_share": 0.021113816532092395
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07436345567321202,
+    "wc_share_world": 0.49970117374290096,
+    "wc_share_real": 0.49342899587034184,
+    "loc_hash": 559117753900307229,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999993,
+     "q90": 1.0000000000000009,
+     "max_abs_dev": 2.042810365310288e-14
+    },
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2936715,
+     "rejected_structural": 1230759,
+     "rejected_weight": 4586826,
+     "retained_real_tie_share": 0.07436345567321202
+    }
+   },
+   "article_affiliation": {
+    "ties_world": 6051,
+    "ties_real": 6051,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.011072549991736904,
+    "wc_share_world": 0.6282648883913092,
+    "wc_share_real": 0.6006256120279029,
+    "loc_hash": 15187987131227686,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 0.9999999999999999,
+     "q10": 0.9999999999999998,
+     "q90": 1.0,
+     "max_abs_dev": 6.661338147750939e-16
+    },
+    "chain": {
+     "proposals": 302550,
+     "accepted": 98416,
+     "rejected_structural": 3201,
+     "rejected_weight": 200933,
+     "retained_real_tie_share": 0.011072549991736904
+    }
+   },
+   "article_article": {
+    "ties_world": 2214,
+    "ties_real": 2214,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.08762420957542909,
+    "wc_share_world": 0.7421839778674001,
+    "wc_share_real": 0.6906600051466669,
+    "loc_hash": 12868038925038784,
+    "damped_side_value_total_ratio": {
+     "side": "endpoint",
+     "median": 0.6050077112169269,
+     "q10": 0.07312379854833868,
+     "q90": 2.3995129209243338,
+     "max_abs_dev": 7.215291594723876
+    },
+    "chain": {
+     "proposals": 55350,
+     "accepted": 14641,
+     "rejected_structural": 3126,
+     "rejected_weight": 37583,
+     "retained_real_tie_share": 0.08762420957542909
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.03564727954971857,
+    "wc_share_world": 0.5048515570758497,
+    "wc_share_real": 0.4914794629419453,
+    "loc_hash": 211180541425756,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 43251,
+     "rejected_structural": 2485,
+     "rejected_weight": 60864,
+     "retained_real_tie_share": 0.03564727954971857
+    }
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 3,
+  "arm": "W0",
+  "seconds": 12.995746374130249,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231189,
+    "ties_real": 231223,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.007102414042190588,
+    "wc_share_world": 0.5549842003341537,
+    "wc_share_real": 0.5152800702291499,
+    "loc_hash": 853176725035642239
+   },
+   "child_article": {
+    "ties_world": 174942,
+    "ties_real": 175086,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.04196247899303769,
+    "wc_share_world": 0.5431142642267153,
+    "wc_share_real": 0.4979573862291143,
+    "loc_hash": 147508879031288396
+   },
+   "article_affiliation": {
+    "ties_world": 6046,
+    "ties_real": 6051,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.005788951372808469,
+    "wc_share_world": 0.6395559467067667,
+    "wc_share_real": 0.599555616603283,
+    "loc_hash": 7709225113773256
+   },
+   "article_article": {
+    "ties_world": 2216,
+    "ties_real": 2214,
+    "row_counts_equal": false,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.005415162454873646,
+    "wc_share_world": 0.7722670118698499,
+    "wc_share_real": 0.6588211766736694,
+    "loc_hash": 13151047263548560
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": false,
+    "retained_real_tie_share": 0.0323639774859287,
+    "wc_share_world": 0.485876248837147,
+    "wc_share_real": 0.476889280986184,
+    "loc_hash": 95874441007432
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 3,
+  "arm": "W1",
+  "seconds": 130.49891638755798,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.020979746824494102,
+    "wc_share_world": 0.49633005985597983,
+    "wc_share_real": 0.5152800702291499,
+    "loc_hash": 1214612652025583580,
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4526362,
+     "rejected_structural": 370469,
+     "rejected_weight": 6664319,
+     "retained_real_tie_share": 0.020979746824494102
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07410643912134608,
+    "wc_share_world": 0.5043945401166263,
+    "wc_share_real": 0.4979573862291143,
+    "loc_hash": 178316083744353283,
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2894754,
+     "rejected_structural": 1236703,
+     "rejected_weight": 4622843,
+     "retained_real_tie_share": 0.07410643912134608
+    }
+   },
+   "article_affiliation": {
+    "ties_world": 6051,
+    "ties_real": 6051,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.00908940670963477,
+    "wc_share_world": 0.6294483409912741,
+    "wc_share_real": 0.599555616603283,
+    "loc_hash": 15635243811553286,
+    "chain": {
+     "proposals": 302550,
+     "accepted": 97683,
+     "rejected_structural": 3172,
+     "rejected_weight": 201695,
+     "retained_real_tie_share": 0.00908940670963477
+    }
+   },
+   "article_article": {
+    "ties_world": 2214,
+    "ties_real": 2214,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07226738934056007,
+    "wc_share_world": 0.6871196576324273,
+    "wc_share_real": 0.6588211766736694,
+    "loc_hash": 12649026123826656,
+    "chain": {
+     "proposals": 55350,
+     "accepted": 17808,
+     "rejected_structural": 3071,
+     "rejected_weight": 34471,
+     "retained_real_tie_share": 0.07226738934056007
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.038930581613508444,
+    "wc_share_world": 0.483554313444224,
+    "wc_share_real": 0.476889280986184,
+    "loc_hash": 1028611112265792,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 43062,
+     "rejected_structural": 2544,
+     "rejected_weight": 60994,
+     "retained_real_tie_share": 0.038930581613508444
+    }
+   }
+  }
+ },
+ {
+  "approach": 2,
+  "world": 3,
+  "arm": "W2",
+  "seconds": 136.04955983161926,
+  "relations": {
+   "parent_child": {
+    "ties_world": 231223,
+    "ties_real": 231223,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.020979746824494102,
+    "wc_share_world": 0.49633005985597983,
+    "wc_share_real": 0.5152800702291499,
+    "loc_hash": 1214612652025583580,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 0.9999999999999998,
+     "q10": 0.9999999999999997,
+     "q90": 1.0,
+     "max_abs_dev": 8.215650382226158e-15
+    },
+    "chain": {
+     "proposals": 11561150,
+     "accepted": 4526362,
+     "rejected_structural": 370469,
+     "rejected_weight": 6664319,
+     "retained_real_tie_share": 0.020979746824494102
+    }
+   },
+   "child_article": {
+    "ties_world": 175086,
+    "ties_real": 175086,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07410643912134608,
+    "wc_share_world": 0.5043945401166263,
+    "wc_share_real": 0.4979573862291143,
+    "loc_hash": 178316083744353283,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 1.0000000000000002,
+     "q10": 0.9999999999999994,
+     "q90": 1.000000000000001,
+     "max_abs_dev": 2.6756374893466273e-14
+    },
+    "chain": {
+     "proposals": 8754300,
+     "accepted": 2894754,
+     "rejected_structural": 1236703,
+     "rejected_weight": 4622843,
+     "retained_real_tie_share": 0.07410643912134608
+    }
+   },
+   "article_affiliation": {
+    "ties_world": 6051,
+    "ties_real": 6051,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.00908940670963477,
+    "wc_share_world": 0.6294483409912741,
+    "wc_share_real": 0.599555616603283,
+    "loc_hash": 15635243811553286,
+    "damped_side_value_total_ratio": {
+     "side": "row",
+     "median": 0.9999999999999998,
+     "q10": 0.9999999999999998,
+     "q90": 1.0,
+     "max_abs_dev": 7.771561172376096e-16
+    },
+    "chain": {
+     "proposals": 302550,
+     "accepted": 97683,
+     "rejected_structural": 3172,
+     "rejected_weight": 201695,
+     "retained_real_tie_share": 0.00908940670963477
+    }
+   },
+   "article_article": {
+    "ties_world": 2214,
+    "ties_real": 2214,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.07226738934056007,
+    "wc_share_world": 0.6871196576324273,
+    "wc_share_real": 0.6588211766736694,
+    "loc_hash": 12649026123826656,
+    "damped_side_value_total_ratio": {
+     "side": "endpoint",
+     "median": 0.6190512638459258,
+     "q10": 0.06842989670160976,
+     "q90": 2.2875498854090983,
+     "max_abs_dev": 8.148931057278569
+    },
+    "chain": {
+     "proposals": 55350,
+     "accepted": 17808,
+     "rejected_structural": 3071,
+     "rejected_weight": 34471,
+     "retained_real_tie_share": 0.07226738934056007
+    }
+   },
+   "article_journal": {
+    "ties_world": 2132,
+    "ties_real": 2132,
+    "row_counts_equal": true,
+    "col_counts_equal": true,
+    "retained_real_tie_share": 0.038930581613508444,
+    "wc_share_world": 0.483554313444224,
+    "wc_share_real": 0.476889280986184,
+    "loc_hash": 1028611112265792,
+    "chain": {
+     "proposals": 106600,
+     "accepted": 43062,
+     "rejected_structural": 2544,
+     "rejected_weight": 60994,
+     "retained_real_tie_share": 0.038930581613508444
+    }
+   }
+  }
+ }
+]

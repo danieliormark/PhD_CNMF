@@ -666,6 +666,28 @@ k" below means entities in proportion to their loadings on dimension k.*
    between-community link"; replaces "false detection" of RL-503 for planted worlds)* — an off-diagonal core cell in a fit
    of a planted world whose true core has no link there (the memberships → link direction of term 26, measured where the
    truth is known). Exact version impossible when both facets have a pure entity for every community ([R10](plans/ticket107_layer2/proofs_and_checks.md#r10)).
+28. **World / real tie-count ratio** of an entity *(owner approved 2026-12-11, RL-570; proposed RL-569)* — the entity's
+   tie count in a planted or no-link world divided by its tie count in the real data. Tie count = number of tied cells
+   (visible and hidden) in its rows or columns, per relation or summed over the relations it enters. Property of an
+   entity in one world. 1 = kept; 0 = left without ties. Used to describe how a world generator treats an entity's amount
+   of observation (design: [degree-preserving worlds](plans/ticket107_layer2/degree_preserving_worlds.md)).
+29. **Retained real-tie share** of a world relation *(owner approved 2026-12-11, RL-570)* — the share of the world's ties
+   in relation r that are also ties of the real data (same row entity, same column entity). Property of one generated
+   relation matrix. A generator diagnostic: its level under the generator's own target distribution is reached from any
+   start; a level above that marks a chain that still remembers the real ties (check C3).
+30. **Within-community tie share** *(owner approved 2026-12-11, RL-570; owner's name)* — for a relation r with tie set T
+   and memberships p (row facet) and q (column facet), each a share vector over the K communities summing to 1:
+
+$$
+\frac{1}{|T|}\sum_{(i,j)\in T}\;\sum_{k=1}^{K} p_{ik}\, q_{jk},
+$$
+
+   the mean over ties of the co-membership of the tie's two ends (the chance that both ends fall in the same community
+   if each draws one community from its own profile; "Measures on membership distributions" below). Property of a tie
+   set under a given set of memberships; unweighted by tie value. Comparable across tie sets only under the same
+   memberships (e.g. real data vs worlds generated from those memberships). Reference point: a tie set whose ends are
+   paired at random gives about Σ_k p̄_k q̄_k (p̄, q̄: mean profiles of the two facets), 0.25 at K = 4 when the communities
+   are of equal size (check C3's randomised start: 0.25–0.30).
 
 **Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21) have the fields: status;
 definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to

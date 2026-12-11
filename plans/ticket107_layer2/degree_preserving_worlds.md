@@ -292,3 +292,13 @@ $$
 $$
 
    where T is the tie set. This is the soft co-membership of a tie's two ends, averaged over ties (checks C3 and C4).
+
+## Update 2026-12-11 (RL-570) — implemented; checks C1–C4 run; concepts approved
+
+Owner: "yes, implement and run checks C1–C4"; concepts 1 and 2 approved; concept 3 approved under the owner's name
+**within-community tie share** (GLOSSARY terms 28–30). Code: `fit/degree_worlds.py`; `make_world` spec keys `"degrees":
+"real"`, `"values": "real" | "count"`, `"sweeps"` (absent: W0, verified identical to the committed version on world 2 of
+both approaches). Checks: `fit/degree_worlds_checks.py` → `fit/results/degree_worlds/checks_{c1,c2_c4,c3}.json`,
+`checks_summary.log`. Results in RUN_LOG RL-570. In short: C1–C3 pass; C4 shows W0 carries more within-community
+structure than the real data, W2 less excess. Open: article×article values in W2 (§4 approximation) do not keep each
+article's value total (median world / real 0.60, 10–90 % 0.07–2.37); options in RL-570.

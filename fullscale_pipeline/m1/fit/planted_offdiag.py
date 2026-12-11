@@ -275,7 +275,8 @@ def relation_data(name, shape, r, c, v, missing_rows, weight, rng, diag):
 def make_world(spec, build=None):
     """spec: {"truth": "fitted"|"synthetic", "world_seed": int, "link_relation": str, "rho": float, "density": float, "K": 4}
     (+ optional "approach": 1 | 2, default 2 — approach-1 bridges arm, RL-518; absent = worlds unchanged; + optional
-    "bridges", RL-516). Returns (rds, U_true, Z_true on the data's scale, info)."""
+    "bridges", RL-516; + optional "degrees": "real" with "values": "real" | "count" and "sweeps" — degree-preserving
+    worlds W2 / W1, RL-569, fit/degree_worlds.py; absent = W0). Returns (rds, U_true, Z_true on the data's scale, info)."""
     build = build or D.Build()
     K = spec.get("K", 4); ws = int(spec["world_seed"])
     ap = int(spec.get("approach", APPROACH))
@@ -309,14 +310,24 @@ def make_world(spec, build=None):
         ua = U[a].copy(); ua[missing] = 0.0                  # missing rows carry no ties (their mass is not sampled)
         target = len(td.tie_row) + len(td.hid_tie_row)
         rs = int(1_000 * ws + sum(map(ord, name)))
+        deg = spec.get("degrees")                           # degree-preserving worlds (RL-569); absent: W0, unchanged
         if name == "article_journal":                       # one journal per observed article (J2, binary); density n/a
             obs_rows = np.nonzero(td.obs_row_mask)[0]
-            r, c, v = sample_journal(U[a], z, U[b], obs_rows, np.random.default_rng(rs))
             s = None
+            if deg is None:
+                r, c, v = sample_journal(U[a], z, U[b], obs_rows, np.random.default_rng(rs))
         else:
             dens = float(spec.get("density", 1.0))
             s = calibrate_scale(ua, z, U[b], int(round(target * dens)), rs, same_facet=td.diag_masked)
-            r, c, v = sample_counts(ua, z, U[b], s, np.random.default_rng(rs), same_facet=td.diag_masked)   # = calibration draw
+            if deg is None:
+                r, c, v = sample_counts(ua, z, U[b], s, np.random.default_rng(rs), same_facet=td.diag_masked)   # = calibration draw
+        if deg is not None:                                 # real tie counts on both sides; partners from the truth
+            assert deg == "real" and float(spec.get("density", 1.0)) == 1.0, (deg, spec.get("density"))
+            from .degree_worlds import draw_relation
+            r, c, v, dinfo = draw_relation(td, ua, z, U[b], s, int(spec.get("sweeps", 50)), spec.get("values", "real"),
+                                           40_000 + rs)
+            dinfo.pop("trace", None)
+            info.setdefault("degree_chain", {})[name] = dinfo
         rd = relation_data(name, td.shape, r, c, v, missing, td.weight, rng, td.diag_masked)
         rds.append(rd)
         if s is not None:
@@ -340,6 +351,8 @@ def make_world(spec, build=None):
                              info["relations"]["article_journal"]["fro"] if tdj is not None else None,
                              np.nonzero(tdj.obs_row_mask)[0] if tdj is not None else None)
     info["truth_scale"] = "data"
+    if spec.get("degrees") is not None:                 # truth cores are W0's expectations: approximate here (design §5)
+        info["degrees"] = spec["degrees"]; info["values"] = spec.get("values", "real")
     Zt = {r: np.maximum(z, TRUTH_FLOOR) for r, z in Zt.items()}
     return rds, Ut, Zt, info
 

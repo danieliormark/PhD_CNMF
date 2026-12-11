@@ -3922,3 +3922,7 @@ one-tie entities). PROPOSED (not decided): degree-preserving world generation.]*
 Found while designing: current worlds compress tie counts — real per-tie weights fall with tie count, the world turns
 weight totals into tie counts, so articles with 6–20 real ties get 2.4× more ties in the world. Proposed: worlds
 conditioned on every entity's real tie count (swap chain), arms W1 / W2, checks C1–C4, then 80 fits.]*
+*[2026-12-11, **RL-570**: degree-preserving worlds implemented (`fit/degree_worlds.py`); checks C1–C4 pass (sampler exact on
+small cases, tie counts exact, chains mix within 25 sweeps). W0 worlds carry more within-community ties than the real data
+under the same memberships (+0.04 to +0.11); W2 close to the real data. GLOSSARY terms 28–30 approved. Open:
+article×article values in W2; the 80-fit job.]*

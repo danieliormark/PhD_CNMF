@@ -8046,3 +8046,36 @@ article×article; journal exchange for article×journal); arms W1 (zero-truncate
 carried with the damped-side entity). Pre-fit checks C1–C4 (exact enumeration on small cases; tie counts exact; two-chain
 mixing; comparison with W0). Fits proposed: W1 + W2 × 2 approaches × worlds 1–10 × 2 seeds = 80 (≈ 15 CPU-h). Proposed
 concepts (owner approval pending): world / real tie-count ratio; retained real-tie share; within-dimension tie share.
+
+### RL-570 — 2026-12-11 — Degree-preserving worlds implemented; checks C1–C4 (no fits)
+Owner: "yes, implement and run checks C1–C4"; concepts: world / real tie-count ratio and retained real-tie share approved;
+within-community tie share approved under that name (owner: "I'd name 'within-community tie share'"); GLOSSARY terms
+28–30. Code `fit/degree_worlds.py` (swap chains, value carrying), `make_world` keys "degrees" / "values" / "sweeps" (W0
+path unchanged: world 2 of both approaches identical to the committed version, ties, hidden cells and truth). Checks
+`fit/degree_worlds_checks.py` (incline35) → `fit/results/degree_worlds/`.
+C1 (exact enumeration, 20,000 thinned samples): total variation distance chain vs exact — bipartite 3×4 0.006 (exact
+samples of the same size: median 0.008, 95th percentile 0.011); journal-like 5×3 0.013 (0.012, 0.016); undirected 6
+nodes 0.015 (0.014, 0.018); all 12 / 30 / 31 allowed arrangements visited; value carrying keeps the row values ("row")
+and the column values ("col") exactly. A first C1 run showed TV 0.11–0.19: the tracker recorded states only after
+accepted moves (bug in the check's sampling, not in the chain); fixed, rerun as above.
+C2 (worlds 1–3, both approaches, W1 and W2): every entity's tie count equal to the real one in every relation; W1 and W2
+share tie locations. Generation ≈ 125–141 s per world (W0 13–14 s).
+C3 (world 1, every relation, 100 sweeps; chain A from the real ties, chain B after 20 sweeps with all weights 1): both
+chains reach the same levels within 10–25 sweeps, e.g. parent×child retained real-tie share 0.021 / 0.021 and
+within-community tie share 0.492 / 0.492; child×article 0.075 / 0.075, 0.512 / 0.512; author×article 0.002–0.003, 0.757 /
+0.758; article×article (1,107 edges) fluctuates 0.074–0.097, 0.709–0.721 in both. Default 50 sweeps is enough. The
+retained share is the target distribution's own level (reached from the randomised start), not memory of the real ties.
+C4 (worlds 1–3; within-community tie share under the source fit's memberships; mean [range over worlds]):
+parent×child real 0.515 / 0.512, W0 0.554 [0.553, 0.554] / 0.551, W2 0.494 / 0.493; child×article real 0.506 / 0.496,
+W0 0.554 / 0.540, W2 0.513 / 0.503; article×affiliation real 0.599, W0 0.640, W2 0.628; article×article real 0.672, W0
+0.779 [0.765, 0.800], W2 0.714 [0.687, 0.742]; author×article real 0.764, W0 0.764, W2 0.754; author×affiliation 0.743 /
+0.740 / 0.736; article×journal 0.465–0.482 / 0.475–0.488 / 0.475–0.490 (approach 1 / 2 where two values). Differences
+from the real data: W0 +0.039 to +0.107 in the semantic relations, article×affiliation and article×article; W2 −0.021 to
++0.042; world-to-world ranges ≤ 0.004 except article×article (0.035–0.055). Retained real-tie share W0 0.002–0.044, W2
+0.003–0.082. W2 damped-side value totals world / real: exactly 1.000 in the five carried relations; article×article
+median 0.60 [10–90 %: 0.07, 2.37] (values stay with one original endpoint, so an article's value total is not kept).
+Interpretation (assistant): the sampler is exact on small cases and mixes fast; W0 worlds tie entities within their
+communities more than the real data do under the same memberships (another sign that W0 is easier), W2 is close to
+the real data in the semantic relations and closer in the social ones. Open (owner): article×article values in W2 —
+(a) accept (1,107 edges), (b) reassign values by rank of the two ends' tie-count product (real tie values depend on both
+ends' tie counts, correlation −0.79), (c) counts as W1. Next (owner approval): the 80-fit job (RL-569 §7).

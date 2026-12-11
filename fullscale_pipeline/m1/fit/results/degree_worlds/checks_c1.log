@@ -1,0 +1,4 @@
+{"case": "bipartite 3x4, rows (2,2,1), cols (2,1,1,1)", "states": 12, "visited": 12, "samples": 20000, "tv_chain": 0.006447054340960854, "tv_exact_median": 0.007765261769384787, "tv_exact_q95": 0.011425344414318004, "accepted_share": 0.23038019801980197}
+{"case": "journal-like 5x3, rows all 1, cols (2,2,1)", "states": 30, "visited": 30, "samples": 20000, "tv_chain": 0.0128743289087239, "tv_exact_median": 0.012016672739412676, "tv_exact_q95": 0.01586038015804026, "accepted_share": 0.28312079207920793}
+{"case": "undirected 6 nodes, degrees (2,2,2,2,1,1)", "states": 31, "visited": 31, "samples": 20000, "tv_chain": 0.014976388978639333, "tv_exact_median": 0.014387573815018786, "tv_exact_q95": 0.018483186962629017, "accepted_share": 0.25095445544554457}
+{"row": {"values_kept_on_side": true, "tie_counts_kept": true, "retained_share": 0.35, "accepted": 31917}, "col": {"values_kept_on_side": true, "tie_counts_kept": true, "retained_share": 0.35, "accepted": 31917}}
