@@ -7910,7 +7910,7 @@ link-world fit − no-link fit of the same world seed, at the planted pairs: chi
 children ≈ 0. Implied reference shift (slope × Δ): −0.0008 to −0.0029, boot90 bounds −0.0085 to +0.0026 — vs reference
 spread (q95 − median over worlds) median 0.021 [0.006, 0.169] and planted-pair scores 0.038–0.110. Δ extrapolates beyond
 the observed within-comparison spread (±0.004).
-**P3.** Source real fit vs world refit (median [min, max] over 50 worlds), share mixed / same main: articles 6–20 ties
+**P3.** *[2026-12-11, RL-565: these P3 measures are argmax / threshold based (copied from RL-537), against the GLOSSARY convention for comparing the same entity across fits; soft version (overlap, JS distance, concentration) in RL-565, conclusions unchanged.]* Source real fit vs world refit (median [min, max] over 50 worlds), share mixed / same main: articles 6–20 ties
 (760) 0.226 vs 0.230, 0.936; 21+ (1,350) 0.285 vs 0.211, 0.962; 3–5 (26) 0.231 vs 0.385, 0.885; children 2 ties (82,431)
 0.504 vs 0.511, 0.856; 3–5 0.660 vs 0.635; 6–20 0.847 vs 0.780; 21+ 0.947 vs 0.921 (same main 0.85–0.86); organisations 1
 tie (1,484) 0.156 [0.112, 0.191] vs 0.480 [0.433, 0.499], same main 0.595; 2 ties 0.363 vs 0.377; 3–5 0.592 vs 0.422;
@@ -7924,3 +7924,25 @@ source fits — the RL-537 author problem has no counterpart there; low-tie orga
 ties) come out of refits markedly more mixed, as authors and organisations in RL-537; their effect on β of article×
 affiliation, article×journal and parent×child in the worlds is not measured. Recommendation: P2 not now (lower expected
 value after P1); revisit if stage-3 claims need a power statement. Plot (provisional, not committed): scratch p564_plot.png.
+
+### RL-565 — 2026-12-11 — P3 redone with soft membership measures (saved fits, no new fits)
+Owner: "In P3: re-estimation in the article×article approach you again used same main community. Haven;t we previously
+discussed using measures more suitable for mixed membership or here main community is a more justifiable thing?" Reply:
+not more justifiable — RL-564 copied RL-537's argmax measures (main community; "mixed" = main share < 0.9) for direct
+comparability, contrary to the GLOSSARY convention "Measures on membership distributions — preferred uses" (same entity
+across fits → overlap or Jensen–Shannon; main community only as a label beside a soft measure). New
+`fit/yardstick_checks_rl565.py` → `fit/results/planted_offdiag/yardstick_checks_rl565.{json,log}` (≈ 5 min, incline33).
+Per entity, source real fit profile p vs world refit profile q (weighted membership shares, refit columns mapped to the
+truth): overlap Σ_k min(p_k, q_k) (primary), JS distance in bits beside; chance = p vs the refit profile of a random other
+entity of the same facet and tie-count band; concentration Σ_k p_k² (co-membership of a profile with itself; 1 pure, 1/K
+even) source vs refit. Medians over 50 worlds: articles 6–20 ties (760) overlap 0.919 [0.904, 0.932] (chance 0.290), JS
+0.107 (chance 0.724), concentration 0.897 → 0.894; 21+ (1,350) 0.950 (0.277), 0.875 → 0.909; 3–5 (26) 0.847 (0.338);
+children 2 ties (82,431) 0.873 (0.323), 0.733 → 0.726; 3–5 / 6–20 / 21+ 0.886 / 0.887 / 0.911 (chance 0.374 / 0.436 /
+0.557), concentration within 0.04; organisations 1 tie (1,484) 0.616 [0.598, 0.646] (0.276), q10 0.194, concentration
+0.920 → 0.658; 2 ties 0.708, 0.841 → 0.763; 3–5 0.767, 0.738 → 0.787 (refit more concentrated); journals 1 tie (215) 0.630
+(0.278), q10 0.181, 0.909 → 0.675; parents 2 ties (1,260) 0.730 (0.259), q10 0.000, 0.957 → 0.884; parents 3+ 0.80–0.89.
+Conclusions of RL-564 unchanged and sharpened: articles and children re-estimated faithfully (overlap 0.87–0.95 vs chance
+0.28–0.56, concentration unchanged); low-tie single-relation entities lose about 0.26 of concentration and keep only
+about 0.62 of their profile (a tenth keep less than 0.2). Offered: RL-537 (author-facet approach) redone with the same
+soft measures. Concentration Σp² flagged to the owner as an application of the co-membership measure (alternative:
+normalised entropy).
