@@ -7829,3 +7829,17 @@ interpretation rule); term 9 β (class: measure; property of one fit × relation
 observed pattern, hypothesis, theorem, process added as the field's categories, as approved with the structure in
 RL-559). New note "Entry structure" before the notation note. Content checked against the old text: no conceptual point
 dropped; results (e.g. totals 0.987–1.007) moved out to the records they came from (RL-510). Earlier text in git history.
+
+### RL-561 — 2026-12-11 — Which proven / unproven claims the restructured glossary entries rest on; E14 "exact" stationarity claims qualified (no computation)
+Owner: "by the way were the theorems and claims whose proofs we were concerned about related to the sections whose content
+we adjusted?" Mapping: term 8 ← R1 (literature identity), R5/R6 (Lean), approximate cost open; term 10 ← R1, R5/R6,
+"possible, not necessary" (planted counterexample, RL-503/504), per-entity offset identity (E14 (2)); term 9 ← equal
+per-matrix totals at a stationary point (E14 (1)); term 26 ← identity (Kolda & Bader 2009 §4.3), R9, and RL-558's "no
+rigid rotation except relabelling keeps pure entities non-negative"; term 27 ← R10 (Lean); term 21 ← none. Finding: E14
+(1) and (2), used by terms 9 and 10, were called exact, but the clamp (1e-7, `fit/model.py`) blocks scaling down for
+floor cells and the stopping rule (relative change < 1e-4 over 20 epochs, `fit/solver.py`) does not reach exact
+stationarity → exact only at an interior stationary point; E14 sentence "the clamp does not block these directions"
+qualified with a dated note; λ_child invariance under row rescaling to be checked. Measured agreement in RL-510 (totals
+0.987–1.007) and RL-512 (per-entity 0.1–0.4 %). PROPOSED (not decided): add these three claims to
+identifiability_results.md as derived results with written proofs (KKT form with the floor) and the existing numerical
+checks; no Lean (not central).

@@ -1262,7 +1262,7 @@ W-tied to and so can favour or oppose a rise of U^(child)_il (it favours it if t
 articles take part in child×article, author×article, article×journal.
 
 **What a stationary point fixes exactly.** Two directions of change leave everything else as it is, so the loss must be
-flat along them at a stationary point (Adam with clamping ends near one; the clamp does not block these directions).
+flat along them at a stationary point (Adam with clamping ends near one; the clamp does not block these directions). *[2026-12-11, RL-561 correction: the clamp does block scaling down for cells at the floor 1e-7 (off-diagonal core cells, small loadings), so (1) and (2) hold exactly only at an interior stationary point; with the floor they hold up to Σ over floor cells of 1e-7 × their (non-negative) gradient, and the fits stop on a relative loss change < 1e-4 over 20 epochs, not at exact stationarity (`fit/solver.py`). Whether the λ_child term is unchanged by a row rescaling depends on whether its memberships use column weights that the row affects — to be checked in the written proof. Measured agreement: RL-510, RL-512.]*
 (1) Multiply relation r's core matrix by a constant c: only relation r changes, and the derivative of its generalised KL
 loss at c = 1 is the reconstructed minus the data tie weight over its loss cells Ω_r, so
 
