@@ -2058,3 +2058,7 @@ Terms 8, 9 and 21 are restructured in GLOSSARY.md. A short "Entry structure" not
 I checked each new entry against its old text, and no conceptual point was dropped.
 
 Next in the agreed order: 2.general2 with the yardstick (including the circularity question).
+
+## Latest output (25) (2026-12-11, claims behind the restructured entries; RL-561)
+
+See RUN_LOG RL-561: mapping of terms 8/9/10/21/26/27 to R1–R10 and the E14 stationarity claims; E14 (1),(2) exact only at an interior stationary point (clamp 1e-7, stopping rule); proposal: write them up as derived results with proofs in identifiability_results.md.
