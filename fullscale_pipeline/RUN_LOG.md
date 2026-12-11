@@ -7995,3 +7995,33 @@ scale since RL-523), not in the sampled data. Submission `fit/slurm/world_second
 world, original refit A vs second refit B per entity (overlap primary, chance, JS bits, concentration), truth → estimate
 beside, against the RL-566 real seed-to-seed yardstick; plumbing tested on the 40-epoch smoke fits (source → A
 organisations 1 tie 0.611, consistent with RL-565's 0.616).
+
+### RL-568 — 2026-12-11 — Second refit of no-link worlds: results; worlds are easier than the real data; low-tie spreading explained by tie redraw (no new fits beyond the 20)
+Owner: "the job is done. please report". CSF array 26300881 (`fit/slurm/world_second_refit.sh`): 20 / 20 fits with
+measures.json, all converged (1,260–1,776 epochs, 497–808 s), no errors. Readings `fit/world_second_refit_readings.py` →
+`fit/results/stage2/world_second_refit.{json,log}` (incline33). Per entity: original world refit A vs second refit B (other
+seed, same world data) — like-for-like with two real fits of one hold-out group with different seeds (RL-566). Overlap
+Σ min(p, q), medians over 10 worlds / 10 groups [world range], chance in brackets. Author-facet approach: articles 6–20
+ties A–B 0.983 [0.972, 0.986] vs real seeds 0.695 [0.644, 0.742]; 21+ 0.991 vs 0.817; authors 1 / 2 / 3–5 / 6–20 ties
+0.980 / 0.902 / 0.905 / 0.918 vs 0.745 / 0.694 / 0.693 / 0.661; children 0.973–0.987 vs 0.860–0.930; organisations
+0.823–0.941 vs 0.644–0.687; journals 0.939–0.987 vs 0.706–0.871; parents 0.954–0.981 vs 0.810–0.866. Article×article
+approach: articles 6–20 0.968 [0.951, 0.980] vs 0.723 [0.687, 0.752]; 21+ 0.992 vs 0.819; children 0.969–0.986 vs
+0.854–0.924; organisations 0.979–0.989 vs 0.722–0.840; journals 0.949–0.984 vs 0.715–0.861; parents 0.947–0.979 vs
+0.819–0.867. Truth → estimate: source–A ≈ source–B in every row (max difference 0.017), e.g. authors 1 tie 0.643 / 0.641.
+Tie-redraw check (`fit/world_tie_redraw_check_rl568.py`, worlds 1–3 per approach, regenerated with make_world; →
+`fit/results/stage2/world_tie_redraw_check_rl568.json`): real one-tie entities with 0 ties in the world (authors 237 of
+561, organisations 300 / 643, journals 69–83, ≈ 40 %; Poisson mean 1 gives e⁻¹ = 0.37) come out of the refit near-uniform
+(concentration 0.952 → 0.269, K = 4 even = 0.25; overlap with the source 0.27–0.30, at chance); with 1 world tie 0.958 →
+0.996 (authors), overlap 0.89; with 2+ 0.975 → 0.951, overlap 0.94. Same pattern for two-tie entities and parents.
+Interpretation (assistant; no decision): (1) like-for-like, two fits of a model-generated world agree far more than two
+fits of the real data (disagreement 1 − overlap: articles 0.01–0.03 vs 0.18–0.31, about 10×; children 3–5×; authors
+about 3×) — the worlds are easier than the real data; in the real data K-4 solutions depend on the seed (articles share
+70–82 % of their profile between two seeds), consistent with competing near-equal solutions or structure outside the
+model, not established which. (2) The world refits' loss against their truth is a systematic bias, not seed noise. (3)
+RL-537 / RL-566 low-tie "spreading" is an artefact of world generation: tie redraw leaves about 40 % of one-tie entities
+without ties, and an entity without ties gets a near-uniform profile; entities that keep ties are re-estimated faithfully.
+Consequences: planted-world power and bridge-detection figures come from easier worlds than the real data (probably
+optimistic); world-based calibrations for low-tie entities should exclude entities without world ties; the no-link
+reference takes its 50 truths from 50 real fits, so real fit-to-fit variation enters it through the truths — whether its
+spread suits the median-of-50 real statistic is not shown. Possible fix (proposal, not decided): world generation that
+keeps each entity's tie count (degree-preserving draws).

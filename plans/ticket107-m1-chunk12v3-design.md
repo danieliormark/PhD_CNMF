@@ -3914,3 +3914,7 @@ organisations, journals and parents more mixed after refit. P2 recommended not n
 seed-to-seed yardstick. Low-tie entities lose concentration in world refits (systematic, absent between real seeds);
 articles are recovered in worlds (overlap 0.92–0.96) more faithfully than real seeds agree (0.70–0.82): the worlds may be
 easier than the real data. Offered: second refit of the no-link worlds (20 CSF fits) for a like-for-like comparison.]*
+*[2026-12-11, **RL-568**: second refits (20 fits) show two fits of a model-generated world agree far more than two real
+fits with different seeds (articles 0.97–0.99 vs 0.70–0.82): the worlds are easier than the real data, and real K-4
+solutions depend on the seed. Low-tie spreading in worlds = entities left without ties by the tie redraw (≈ 40 % of
+one-tie entities). PROPOSED (not decided): degree-preserving world generation.]*

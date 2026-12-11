@@ -2284,3 +2284,7 @@ RL-537 redone with soft measures (RL-566), plus a real seed-to-seed noise yardst
 ## Latest output (31) (2026-12-11, second-refit job built; RL-567)
 
 20-fit second refit of no-link worlds 1–10 (both approaches) built and checked (original jobs reproduce their saved loss history exactly with the current code; second refits differ only by seed). Owner submits: `bash /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/world_second_refit.sh`. Readings afterwards: `fit/world_second_refit_readings.py`.
+
+## Latest output (32) (2026-12-11, second-refit results; RL-568)
+
+Second refit (20/20 converged, array 26300881). Two refits of the same model-generated world agree far more than two real fits with different seeds (articles 0.97–0.99 vs 0.70–0.82; children 0.97–0.99 vs 0.85–0.93; authors 0.90–0.98 vs 0.66–0.75): worlds are easier than the real data; real K-4 solutions depend on the seed. Truth → estimate losses in worlds are systematic (source–A ≈ source–B). Low-tie spreading explained: ≈ 40 % of one-tie entities get no tie when the world redraws ties and come out near-uniform (concentration 0.27, overlap at chance); entities keeping ties are re-estimated faithfully. Consequences: planted power and bridge-detection figures probably optimistic; low-tie world calibrations must exclude tie-less entities; proposal: degree-preserving worlds.
