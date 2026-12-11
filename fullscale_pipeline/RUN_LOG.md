@@ -8191,3 +8191,17 @@ Interpretation (assistant): the worlds measure the baseline that the pipeline it
 relations, hold-outs, normalisation, starts and seeds, Poisson sampling, inherited mixed memberships); W0 does not
 reproduce the real tie-count pattern or the degree-damped tie values (RL-569), nor structure outside the model; W2 targets
 the first two.
+
+### RL-577 — 2026-12-11 — Why one fit per world and the largest of 6 pair scores; like-for-like world fits proposed (saved real fits, no new fits)
+Owner: "why do we take only 1 fit of the planted world and take largest of 6 pairs scores? wouldn;t it be more
+principled to run more planted worlds fits if needed to receive more percise estimates?" Reply (assistant): one fit per
+world was inherited from the planted-link tests (cost), not a principled choice; the largest over 6 pairs is the decided
+existence statistic (RL-573/575) and is right as long as it is applied with the same recipe on both sides. Two kinds of
+precision separated: N worlds sets the Monte Carlo error of p (SE ≈ √(p(1−p)/N): 0.031 at p 0.05 with N 50) and its
+floor; M fits per world must equal the real recipe (like-for-like) and narrows the no-link distribution (power).
+`fit/recipe_noise_rl577.py` → `fit/results/stage2/recipe_noise_rl577.log`: at article×article → article×affiliation
+{1,2}, sd of s across seeds within a hold-out group 0.042 vs between groups 0.013 (seed noise dominates); S by recipe:
+1 fit median 0.078 (sd 0.031), 5 seeds × 1 group 0.081 (0.017), 1 start × 10 groups 0.074 (0.008), 50 fits 0.071.
+PROPOSED (not decided): W2 worlds, each fitted M = 10 times (10 hold-out draws, one start each), real statistic from a
+pre-specified matching set of 10 real fits; N = 50 first (≈ 500 fits, ≈ 90 CPU-h, approach 2), more worlds only if p
+lands near the threshold; the 80-fit W1/W2 job (RL-569 §7) kept as a smaller first stage to choose the arm.
