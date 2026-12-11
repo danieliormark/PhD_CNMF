@@ -2307,4 +2307,8 @@ Decided: existence / location split; name "set of between-community links in cor
 
 ## Latest output (37) (2026-12-11, scope of the link set; RL-573)
 
-Largest pair score approved (raw vs scaled open). Check `fit/model_level_checks_rl573.py`: links that are the same in every two-facet matrix a facet enters can be moved into that facet's memberships exactly (both cores diagonal); different links cannot. Recommendation: define the set of between-community links across relations (one slice per relational matrix). Awaiting owner: scope wording; raw vs scaled; glossary entries after decisions; W2 values a/b/c; 80-fit job.
+Largest pair score approved (raw vs scaled open). Check `fit/model_level_checks_rl573.py`: links that are the same in every two-facet matrix a facet enters can be moved into the memberships of that facet's entities exactly (both cores diagonal); different links cannot. Recommendation: define the set of between-community links across relations (one slice per relational matrix). Awaiting owner: scope wording; raw vs scaled; glossary entries after decisions; W2 values a/b/c; 80-fit job.
+
+## Latest output (38) (2026-12-11, core tensor Z kept; largest pair score forms; RL-574)
+
+Decided: "set of between-community links in core tensor Z" (core tensor = all relations' cores; order = number of facets joined). Correction: RL-573 "A's memberships" = memberships of facet A's entities (rows of U^(A)). Largest pair score forms: raw (computed), scaled (per community pair's no-link median / q95), min-p (needs far more than 50 worlds). Recommended: raw primary, scaled beside, require S_real > 0. Awaiting owner on these; glossary entries after decisions; W2 values a/b/c; 80-fit job.

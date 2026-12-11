@@ -8129,6 +8129,23 @@ entities, two-facet matrices X1 = U_A Z1 U_B^T, X2 = U_A Z2 U_C^T, link {0,1} at
 max 0.0; U_A S ≥ 0; X1, X2 unchanged, max |diff| 0.0); if Z2 is diagonal, Z2' needs a negative cell (−0.465). Algebra:
 S^-1 Z1 = D1 fixes S = Z1 D1^-1 (Z1 invertible), then S^-1 Z2 is diagonal iff Z2 = Z1 E. Assessment (assistant): a link
 set that is the same in every matrix a facet enters is the same model as mixed memberships of that facet; only
-differences between matrices' link sets leave traces such as the seesaw; so the set is defined across relations, with
+differences between matrices' link sets leave traces such as the seesaw; *[2026-12-11, RL-574: read "memberships of facet A's entities" for "A's memberships" / "mixed memberships of that facet".]* so the set is defined across relations, with
 one slice per relational matrix. Not yet: same-facet matrices (S acts on both sides) and links shared by only some of
 a facet's matrices; SymPy not run (short linear-algebra step).
+
+### RL-574 — 2026-12-11 — "Core tensor Z" kept (owner); wording "A's memberships" corrected; forms of the largest pair score explained (no computation)
+Owner: "1. … what did you mean by A's membershpis? facets per se have no memberships only eneitites belonging to facets
+have 2. … original article on emtafac used core tensor; additionally our early versions of chunk 13 also used tensors for
+some relations when they connected 3 - not 2 facets … matrix is a rank 2 tensor, so I would probably keep the original
+terminology 3. please elaborate on the largest pair score options …". **Decided:** the name stays "set of
+between-community links in core tensor Z"; core tensor Z = the collection of all relations' cores Z^(r), each of order
+equal to the number of facets the relation joins (2 for every current relation: a K × K matrix; "order" = number of modes,
+Kolda & Bader 2009, SIAM Review 51(3): 455–500, checked by web search — there "rank" means CP rank). Scope across
+relations (RL-573). **Correction of RL-573 wording:** "A's memberships" / "mixed memberships of that facet" → the
+memberships of facet A's entities (rows of the factor matrix U^(A)); U_A' = U_A S changes every A-entity's row with the
+same K × K matrix S. MetaFac note (from CLAUDE.md §4.25's summary of the TKDD 2011 version, PDF not re-read): its core
+is a vector z of community weights shared by the relations, i.e. links between communities are not modelled; our
+per-relation K × K cores generalise it. Largest pair score forms explained (proposals): raw (RL-572); scaled by each
+community pair's no-link median and 95th percentile; min-p (Westfall & Young 1993) — with 50 worlds and 6 community
+pairs min-p cannot reach below ≈ (1 + up to 6) / 51 ≈ 0.04–0.14, so it needs a much larger reference. Recommendation:
+raw primary, scaled beside it once approved, a positive real statistic required for an existence claim; min-p deferred.
