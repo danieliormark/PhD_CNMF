@@ -1899,3 +1899,126 @@ So the seesaw is a **misfit (residual) pattern**. Its interpretation is the link
 1. **Cross-relation local misfit** (candidate replacement for "seesaw"; not adopted, as you asked).
 
 Recorded as RL-557: GLOSSARY 26–27, the reference file, RUN_LOG, the design doc and ROLLING_NOTES "Latest output (21)". Committed and pushed.
+
+## Latest output (22) (2026-12-11, why rotational; structured seesaw entry draft; RL-558)
+
+## 1. Why "rotational"?
+
+The name is historical and comes from factor analysis. Read literally, it is inaccurate for us.
+
+- **Where it comes from.** In factor analysis each factor is a coordinate axis in a K-dimensional space, and each variable is a point with its loadings as coordinates. Replacing a solution by an equally good one means choosing new axes for the same points. Thurstone (1935, *The Vectors of Mind*; 1947, *Multiple-Factor Analysis*) did this by turning the axes towards "simple structure":
+  - an **orthogonal rotation** keeps the axes at right angles, so the factors stay uncorrelated;
+  - an **oblique rotation** lets the axes lean towards each other, so the factors become correlated, which corresponds to off-diagonal cells in the factor correlation matrix.
+
+  The word "rotation" was then kept for any invertible change of axes, including oblique ones. NMF and chemometrics inherited it ("rotational ambiguity").
+- **What it is in our model.** Take a K × K invertible matrix T. Then
+
+  $$U^{(a)}Z\,U^{(b)\top} = \big(U^{(a)}T\big)\big(T^{-1}Z\big)U^{(b)\top}$$
+
+  is the same reconstruction with new community axes for facet a. Absorbing a link is a T that tilts the community axes towards each other, so it is an oblique change of axes, not a rotation.
+- **Worked example** (the K = 2 example of R10). Facet B has two pure entities, with rows (1, 0) and (0, 1), and the core
+  $$Z = \begin{pmatrix}3/4 & 1/4\\ 1/4 & 3/4\end{pmatrix}$$
+  has a link. Absorbing the link replaces U_B by $U_B Z^\top$, so the two entities move to (3/4, 1/4) and (1/4, 3/4). The angle between them shrinks from 90° to 53° (cosine $\tfrac{3/16+3/16}{10/16} = 0.6$). The axes have been squeezed together, not turned rigidly.
+- **Non-negativity matters here too.** When every community has a pure entity, any rigid rotation other than a relabelling gives some pure entity a negative coordinate. So in non-negative models with pure entities the ambiguity is never a literal rotation.
+
+I recommend keeping the decided term and adding one sentence to GLOSSARY 26: "rotational" is the literature's word for any invertible change of community axes; for absorption the change is oblique. I've added that sentence, since it is a clarification and not a new concept.
+
+## 2. The seesaw entry
+
+You're right. Term 10 mixes definition, history, interpretation and dated corrections. It never says what *kind* of thing the seesaw is or what it is a property of.
+
+There is also a source of confusion in our own records: "seesaw" has been used in two senses.
+- **Measured misfit pattern.** In the glossary and in the measurements it means a measured misfit pattern between two relational matrices.
+- **The link/mixing ambiguity itself.** Your RL-538 question used it for the ambiguity between a link and mixed memberships ("the seesaw for the leaf facets"). In single-relation facets the measured pattern cannot occur at all.
+
+The draft below fixes the first sense. The second is now covered by GLOSSARY 26.
+
+**Proposed entry structure** (to be applied to other entries too, if you approve):
+1. **Status**: decided / proposed, by whom, when.
+2. **Definition in plain words.**
+3. **Class**: measure / measurement / observed pattern / interpretation / hypothesis / theorem / process.
+4. **Property of what**: a fit, a community, an entity, a relational matrix, a community pair, …
+5. **What it is not.**
+6. **Model level**: notation, formula, why it can or cannot arise.
+7. **Worked example**, made up (the glossary holds concepts only; results go to the records).
+8. **Reading rule and yardstick.**
+9. **Role by research stage.**
+10. **Limits.**
+11. **Records.**
+
+---
+
+**Draft — term 10, Seesaw** *(name under review; candidate "cross-relation local misfit", RL-557)*
+
+**Status.** The measure and the measurement were decided 2026-12-05 (owner: "I agree with the proposed agenda"); the reading rule was decided 2026-12-09 (RL-528). The name is under review (RL-557).
+
+**Definition.** In a fitted model, the seesaw is the following pattern for one pair of communities k and l:
+- the model reconstructs too little tie weight between k and l in one relational matrix;
+- it reconstructs too much in another relational matrix that shares a facet with the first.
+
+**Class.**
+- The seesaw is an **observed pattern of misfit**: a property of the fit's reconstruction compared with the data.
+- The **seesaw score** is the measure of it.
+- The **seesaw measurement** is the procedure that computes the score in the real fits and compares it with no-link worlds (term 21).
+- That a community link was absorbed is a **hypothesis** about the cause, one of several possible causes. The process it would point to is **absorption** (term 8), the link → memberships direction of rotational ambiguity (term 26).
+- The seesaw is not a theorem, not a process and not uncertainty. Uncertainty means variation across seeds or worlds, which is the yardstick, not the seesaw.
+
+**Property of what.** It belongs to one fit and one **seesaw comparison** (X_{r1} → X_{r2}, {k, l}):
+- an ordered pair of relational matrices that share a facet;
+- an unordered community pair, in the fit's aligned numbering.
+
+It is not a property of a single community, entity or relational matrix.
+
+**Model level.**
+- **Community pair reconstruction ratio** (term 9). Here p and q are the membership shares of the row and column entities, and the sums run over the loss cells of X_r:
+
+  $$\beta_r\{k,l\} = \frac{\sum_{ij} w_{ij}\,\hat x_{ij}}{\sum_{ij} w_{ij}\,x_{ij}}, \qquad w_{ij} = p_{ik}q_{jl} + p_{il}q_{jk}$$
+
+- **Seesaw score:**
+
+  $$s = \min\big(1-\beta_{r_1}\{k,l\},\;\beta_{r_2}\{k,l\}-1\big)$$
+
+  The score is positive only if the pair is under-reconstructed in X_{r1} and over-reconstructed in X_{r2}.
+- **Why a seesaw can arise.** The shared facet's memberships enter both relational matrices. Suppose the fit carries a link of X_{r1} by mixing those memberships. The mixing also raises the reconstructed values between k and l in X_{r2}, where the data may have no such link (E14).
+  - If the facets are pinned (pure entities, diagonal true cores elsewhere), exact absorption is impossible (R5, R6), so some misfit must appear.
+  - That this misfit takes the form of a seesaw is possible, not necessary (E14).
+- **When it cannot arise.** If the absorbing facet takes part in only one relational matrix, absorption is exact and free (R1), and nothing is left to see.
+
+**Worked example (made up).** In one fit, take the pair {1, 2}, with X_{r1} = article×article and X_{r2} = article×affiliation.
+- β_{r1} = 0.80: article×article reconstructs 80 % of the membership-weighted tie weight between communities 1 and 2.
+- β_{r2} = 1.05: article×affiliation reconstructs 105 %.
+- Then s = min(0.20, 0.05) = 0.05.
+
+The smaller side limits the score. A large deficit with no excess elsewhere (β_{r2} ≈ 1) gives s ≈ 0. That pattern is a link the fit missed, not one it absorbed.
+
+**Reading rule and yardstick** (decided, RL-528).
+- The real score for a comparison is the median over the real fits.
+- It is compared with the same comparison in no-link worlds generated from the fitted model with diagonal cores:
+  $$p = \frac{1 + \#\{\text{worlds with } s_w \ge s_\text{real}\}}{N+1}$$
+- Reading: this is a model check of "the fitted description without links is the whole truth".
+  - **Small p:** a link, or structure outside the model, or differences in how the worlds were generated.
+  - **Large p:** reproducible without a link under that world type. This is not evidence of no link.
+- The threshold and the multiplicity (84 / 60 comparisons) are open (point 2.6).
+
+**Role by research stage.**
+- **Stages 0–2: no role.** The measurement was introduced after K₁ = K₂ = 4 had been chosen. Stage-2 K-4 fits serve as its real fits. The earlier decisions (diagonal cores accepted, no off-diagonal penalty, the K choice) would need revisiting only if a link were established, because an absorbed link also changes the memberships of the entities at its ends.
+- **Stage 3 (approach comparison, final refit on all data):** the seesaw measurement is the instrument for reading the reported model's diagonal cores, for facets that enter several relational matrices. The article can say either "the model needs no between-community link here" or "a link is not excluded". It cannot say "there is no link".
+  - Single-relation facets need other measurements: options A/B of RL-544, proposed, not decided.
+  - In the author-facet approach the comparisons are not interpretable at present (RL-537).
+- **Stage 4 (100 seeds per approach):** open whether the real score should be taken over the stage-4 seeds, and whether it differs between modes if seeds split into modes.
+
+**Limits.**
+- Blind to single-relation facets.
+- Depends on attribution through soft memberships (sensitivity measurement RL-512).
+- Has causes other than links (relation weighting, sparsity, the regularisers).
+- The real median over many fits is compared with single world fits, so the comparison is not like-for-like (RL-554).
+
+**Records.** E14; RUN_LOG RL-503, RL-504, RL-510–513, RL-527, RL-528; identifiability results R1, R5, R6.
+
+---
+
+Recorded as RL-558: RUN_LOG, the GLOSSARY 26 sentence and ROLLING_NOTES "Latest output (22)". The draft is not yet in the glossary. Committed and pushed.
+
+Do you approve the entry structure and this draft for term 10? If so, which entries should I restructure next? I'd start with 8 (absorption), 9 (β) and 21 (measure / measurement / interpretation), which the seesaw entry relies on.
+
+Sources: [Thurstone, The Vectors of Mind (secondary)](https://www.Wikipedia.org/wiki/The_Vectors_of_Mind); [Thurstone 1947 rotation to simple structure (Springer abstract)](https://link.springer.com/doi/10.1007/BF02289182).

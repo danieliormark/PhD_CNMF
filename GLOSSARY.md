@@ -536,7 +536,7 @@ k" below means entities in proportion to their loadings on dimension k.*
    Withdraw proposal 1. proposal"; literature term replacing the proposed "exchange between core and memberships",
    RL-555/556)* — the same reconstructed values can be described with a transformed core and the inverse transformation
    in the factor matrices (Kolda & Bader 2009, SIAM Review 51(3), §4.3, Tucker models; "rotational ambiguity" in NMF:
-   "rotation" = any invertible transformation; non-negativity limits it). Two directions: link → memberships
+   "rotation" = any invertible transformation; non-negativity limits it). *[RL-558: "rotational" is the literature's word (factor analysis, Thurstone 1935, 1947: rotating the factor axes) for any invertible change of community axes; absorbing a link is an oblique change (axes tilt towards each other), not a rigid rotation.]* Two directions: link → memberships
    (absorption, term 8) and memberships → link (term 27). Factor-analysis counterpart: fixing non-zero cross-loadings at 0
    "usually lead[s] to overestimated factor correlations" (Asparouhov & Muthén 2009, SEM 16(3), p. 398).
 27. **False between-community link** *(owner 2026-12-11, RL-557: "for planted worlds, I think we better use false

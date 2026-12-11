@@ -7790,3 +7790,19 @@ abstracts checked by web search): cross-relation local misfit (SEM local fit / l
 der Veld 2009, SEM 16(4) 561–582; Thoemmes, Rosseel & Textor 2018, Psychological Methods 23(1) 27–41) — recommended;
 opposite pair residuals; partial-identification trace (Manski 2003) — not recommended; negative transfer (Lan, Wang &
 Huan 2016) — weak. Not adopted (owner: consider only). Reply: ROLLING_NOTES "Latest output (21)".
+
+### RL-558 — 2026-12-11 — Why "rotational"; glossary entries need structure; draft structured entry for the seesaw (no computation)
+Owner: "1. by the way why the ambiguity is rotational? 2. … glossary entries, including one on seesaw are often poorly
+written and not properly structured. For example, I still lacked there a definition of seesaw. For it we need not only
+mathematical notation but also an understanding of what is is on the model and research level. On the research level …
+a. what is its class: … a property of sometinng (if a property them of what …) … b. what it means for our research (stages
+3 and 4) and if needed stages before them (0-2)". (1) Historical name from factor analysis (Thurstone 1935, 1947: rotating
+factor axes; orthogonal vs oblique); kept for any invertible change of axes; absorption is oblique (K-2 example: pure rows
+→ (3/4, 1/4), (1/4, 3/4), angle 90° → 53°); with pure entities no rigid rotation other than relabelling keeps
+non-negativity. Clarifying sentence added to GLOSSARY 26. (2) Diagnosis: term 10 mixes definition, history and dated
+corrections; "seesaw" used in two senses (measured misfit pattern; the link/mixing ambiguity in the owner's RL-538
+question). PROPOSED (not decided): an 11-field entry structure (status, plain definition, class, property of what, what it
+is not, model level, made-up example, reading rule, role by stage, limits, records) and a draft term 10 in it (class:
+observed misfit pattern measured by the seesaw score; property of one fit × one seesaw comparison; stages 0–2 no role;
+stage 3 instrument for reading diagonal cores; stage 4 open). Draft in ROLLING_NOTES "Latest output (22)"; GLOSSARY
+term 10 unchanged until approved.
