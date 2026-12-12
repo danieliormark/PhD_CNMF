@@ -8559,3 +8559,11 @@ The same caveat as RL-597 applies to the author-facet existence test (its H0 inc
 co-authorship and shared organisation"), most directly for ordered pairs of relational matrices of author×article and
 author×affiliation. Not decided: whether to hold the approach-1 analysis; a joint author-level world generator that
 keeps the overlap could serve both approaches (approach 2's article×article and article×affiliation are projections of it).
+
+### RL-602 — 2026-12-12 — Existence analysis of BOTH approaches held (owner); byline-world (W3) design questions drafted
+Owner: "yes, hold both and draft the design questions". **Decided (owner):** the existence-test analysis
+(`fit/existence_test_rl600.py`) is not run for either approach until the replacement worlds exist (so their design is not
+chosen after seeing W2 p-values); the running author-facet W2 fits continue and serve as a labelled comparison. Design
+questions D1–D7 for byline worlds (W3) drafted in `plans/ticket107_layer2/degree_preserving_worlds.md` (nothing decided).
+Counts used: 11,131 bylines, 10,052 persons (793 with ≥ 2 articles, 582 without an organisation), 2,511 organisations,
+article×article 1,107 edges (1,397 articles without one).

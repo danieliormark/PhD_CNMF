@@ -383,3 +383,32 @@ job, "stage 1" above and in records up to RL-595; result W2, RL-583/584) and **s
 existence test** ("stage 2" above; W2 × both approaches × 50 worlds × M = 50 fits, 5,000 fits in two parts, RL-586).
 Short forms in running text: "the seesaw yardstick's world-type step / existence-test step". File and stage names of the
 jobs (`degree_worlds_s1`, `degree_worlds_s2`) are unchanged. They are unrelated to the M1 pipeline stages 0–4.
+
+## Byline worlds (W3) for the seesaw no-link yardstick — design questions (DRAFT 2026-12-12, RL-602; nothing decided)
+
+Why: W2 reshuffles each social matrix separately, which destroys article×article clustering (approach 2, RL-597:
+transitivity 0.045 vs 0.768) and the overlap between co-authorship and shared organisations (approach 1, RL-601: 0.004
+vs 0.437 of co-author pairs). Owner 2026-12-12: hold the existence analysis of both approaches; draft the design questions.
+
+Idea: all real social matrices come from one byline table (one row = one person on one article, with the organisations
+named for that person there; 11,131 bylines, 10,052 persons, 2,136 articles, 2,511 organisations): P1 author×article,
+P2 author×affiliation, P3 article×affiliation, P5 article×article (chunk12v3.build_social). A W3 world reshuffles the
+byline table and rebuilds P1–P5 with the same formulas; semantic matrices and journals as in W2.
+
+- D1 unit: byline world (recommended) vs per-matrix reshuffling plus cross-matrix constraints.
+- D2 moves: (1) person exchange between two slots (slot = article position + its organisation set): keeps every person's
+  byline count, team sizes, articles' organisation composition, and same-slot co-author/organisation overlap;
+  (2) organisation-block exchange: all slots of organisation X on article A ↔ all slots of organisation Y on article B,
+  equal block sizes: keeps every organisation's article and person counts, changes article×affiliation. Recommended:
+  both (move 1 alone freezes article×affiliation at its real ties, keeping any real links there).
+- D3 acceptance weights: approach 1 — truth (approach-1 fit) weights of the changed author×article and author×affiliation
+  ties; approach 2 — truth (approach-2 fit) weights of the changed article×affiliation ties and of the article×article
+  ties a move creates or removes (persons carry no loadings; recommended), vs person loadings derived from their articles.
+- D4 repeat co-authorship (2.9 % of co-author pairs, lost by move 1): check only (recommended first) vs a calibrated
+  reward term (ERGM-style, Hunter, Goodreau & Handcock 2008) vs moving co-author pairs together.
+- D5 person set: all 10,052 persons of the real byline table (recommended; the 9,259 single-article persons set team
+  sizes in P1 and P5's denominator; 582 without an organisation move with empty slots) vs only the 793 multi-article persons.
+- D6 checks before fits: exact tie counts; RL-597/601 structure measures within 0.05 of real (repeat co-authorship
+  reported); retained real-tie shares; chain convergence (traces, two starts); value distributions vs real (PNG).
+- D7 pilot: 40 fits (2 approaches × 10 worlds × 2 starts) read on the step-1 criteria (RL-583) before the full
+  2 × 2,500-fit job.

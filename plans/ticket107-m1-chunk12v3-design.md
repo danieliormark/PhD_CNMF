@@ -3976,3 +3976,8 @@ pending), to avoid confusion with the pipeline stages.]*
 approach 2's existence test needs worlds with article×article projected from authorship; part-2 approach-2 fits
 cancelled (owner). Decided (owner): co-primary statistics S and S_Σ, each at α/2, S_Σ tested only where ≥ 5 no-link
 worlds have S_Σ > 0; analysis script `fit/existence_test_rl600.py`.]*
+
+*[2026-12-12, **RL-601–RL-602**: Author-facet W2 worlds keep within-matrix clustering but lose repeat co-authorship and
+the co-author/organisation overlap (0.004 vs 0.437 of co-author pairs). Decided (owner): the existence analysis is held
+for both approaches until replacement worlds exist. Byline-world (W3) design questions D1–D7 drafted
+(`plans/ticket107_layer2/degree_preserving_worlds.md`), not decided.]*
