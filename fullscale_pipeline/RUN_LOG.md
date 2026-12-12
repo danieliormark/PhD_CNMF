@@ -8626,3 +8626,24 @@ empty error logs). Owner to confirm D1 = J2; then stage-3 analysis K 4 and K 6 (
 Owner submitted both jobs in reply to the D1 = J2 confirmation question (no explicit wording; read as proceeding with
 J2). Both started 16:11:40 (16 cores each). Estimate given: K 4 ≈ 10–20 min, K 6 ≈ 15–30 min (script estimate ≈ 10 min
 was not measured on the full fit set; K 6 has 450 fits vs 350); wall limit 4 h.
+
+### RL-608 — 2026-12-12 — Stage-3 analysis FINISHED (K 4 16:11–16:15, K 6 16:11–16:19, empty error logs) and read
+`fit/results/stage3/stage3_analysis_K{4,6}.{md,log,json}`. K 4 (verdicts; K 6 beside):
+3a approach 2 vs 1 at J2: S 0.1271 / 0.1258, Δ −0.0013 ± 0.0004 (−4.6 % of gain, δ 0.0028) → equivalent (inconclusive at
+the 5 % margin); memberships changed (drop 0.129, p 0.0001) → spec Table 2: report both; text check (deferred) and M3
+inform the owner's choice of which leads. M3: covered share 1.000 in every facet in both; placed share approach 1 / 2:
+articles 0.734 / 0.637, journals 0.822 / 0.750, organisations 0.980 / 0.688. M4 (793 persons with ≥ 2 articles):
+cross agreement 0.694 ± 0.003 vs seed pairs 0.755 ± 0.004 (diff −0.061 ± 0.003), chance 0.395, within approach 1 0.821.
+K 6: Δ −0.0018 ± 0.0009 → inconclusive (report both, no ranking).
+3b A1 vs A0: B1 c_cp +0.0054 ± 0.0001 (7 % of A0's 0.0763): reliable but below the 10 % margin → (a) fails, (b) holds,
+flagged; B2 c_ca −0.0242 ± 0.0005 (−27 % of A0's 0.0909) fails non-inferiority; B3, B4 hold. Approach 2 the same
+(B2 −0.0271). A1 does not meet the criteria under either B1 reading (B2); same at K 6 → A0 stays (A1 never automatic).
+3c approach 2 with vs without article×article: S Δ −0.0018 ± 0.0005 (margin 0.0029) redundant; memberships changed (drop
+0.096); team-shaped communities none; article×affiliation held-out gain +0.0020 ± 0.0004 (adds information, reported) →
+action: keep, reported as redundant (K 6 the same).
+3d semantic share 0.65 (flags): D-a 0.65 vs W1 misleads in both approaches (Δ −0.0037 / −0.0103), memberships changed,
+more journal-shaped communities (+0.94 / +0.70 per fit); D-b (no journals) misleads in both; D-c journal problem at 0.65
+but not at W1; D-d approach 1 better at 0.65 (differs from 3a). K 6: approach 1 D-a inconclusive, D-b redundant;
+approach 2 as K 4.
+Stability gate: no arm fails (0 seeds failing in every group); chance-adjusted Track A K 4 0.617–0.690, K 6 0.525–0.570.
+To the owner: which approach leads (3a), the B1 flag (moot because B2 fails), the 3d flags (W1 kept).
