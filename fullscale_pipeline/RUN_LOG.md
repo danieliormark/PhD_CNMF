@@ -8357,3 +8357,17 @@ Submit: `bash fit/slurm/degree_worlds_s2_part1.sh` (250 tasks × 8, ≈ 360 CPU-
 the null spread on worlds 1–20, `degree_worlds_s2_part2.sh` (375 tasks, ≈ 540 CPU-hours). Real statistic per ordered
 relation pair = max over community pairs of the median over the 50 real fits (fixed in advance; = the already reported
 max of medians, e.g. 0.071 for article×article → article×affiliation).
+
+### RL-587 — 2026-12-12 — Seesaw clarification: how reconstructed tie weight is obtained; pairs vs K communities (discussion, no computation)
+Owner: "1. how can we see the reconstructed relational matrices … 2. … defining the seesaw only for a pair of communities,
+while entities are expected to have loadings for K communities. Wouldn't it be more productive to reconsider the seesaw
+mechanism in terms of more communities?". Reply: (1) X̂_r = U^(a) Z^(r) U^(b)ᵀ is determined by the fit; the dense
+matrix is never formed (child×article ≈ 2 × 10⁸ cells); the membership-weighted sums are computed as K × K products,
+R_r = (Pᵀ U^(a)) Z^(r) (Qᵀ U^(b))ᵀ minus hidden and diagonal cells (`fit/stage2_closure.recon_kk`); worked 2 × 2 example.
+(2) Inputs are K-dimensional (each tie spread over all K × K community pairs by both ends' full membership rows; R_r, D_r
+full K × K); the existence statistic already scans the whole core-matrix pair and the existence claim concerns a set of
+links of any size (terms 31, 34; R5–R7); what remains pairwise is the score per community pair and the max over pairs,
+which loses power when one absorption is spread over several pairs (open triad, entity mixed over 3 communities; RL-546).
+Proposed (not decided, new measure): summed seesaw score of an ordered relation pair Σ_{k<l} max(0, s{k,l}), compared
+with the largest pair score on saved fits (planted worlds RL-503 for detection, stage-1 W2 worlds for the no-link spread).
+Stage-2 fits do not depend on the statistic; it must be fixed before stage-2 real-vs-world results are read.
