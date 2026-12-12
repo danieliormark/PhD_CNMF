@@ -8517,3 +8517,11 @@ tasks 0–187 approach 2 (worlds 21–50; task 187 holds 4 approach-2 and 4 appr
 clustering changes the no-link spread); cancel part-2 approach-2 tasks 0–186 (`scancel 26347006_[0-186]`, ≈ 1,496 fits,
 ≈ 270 CPU-hours) and use the budget for approach-2 worlds with article×article projected from a degree-preserving
 author×article world (RL-597).
+
+### RL-599 — 2026-12-12 — Approach-2 part-2 tasks cancelled (owner); next steps listed
+Owner: "I have cancelled the job. What is next?" (`scancel 26347006_[0-186]`; squeue: 26347003 tasks 197–238 running,
+239–249 pending (est. 06:36); 26347006 tasks 187–374 pending (est. 10:15)). Next steps proposed: (1) existence-test
+analysis script while fits run (needs the statistic decision: S and S_Σ co-primary at α/2 with the S_Σ guard, proposed
+RL-590, not decided; α open); (2) design of approach-2 worlds with article×article projected from a degree-preserving
+author×article world (design questions to the owner); (3) back to the pipeline: D1 re-check measurement, then the
+pipeline-stage-3 analysis (RL-544 proposal).
