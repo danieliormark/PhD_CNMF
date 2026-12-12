@@ -1,0 +1,12 @@
+(a) SymPy K 2, 2 x 3 entities: lhs - rhs simplifies to zero matrix: True
+(b) 300 random cases (K 2-5, hidden cells, masked diagonal, unobserved rows, row/column masks): largest relative difference 6.0e-16
+(c) approach 2 parent_child         35983 x 97850 (3,000-row subset): hidden cells 1015033, diagonal masked False; largest relative difference 3.2e-16
+(c) approach 2 child_article        2136 x 97850: hidden cells 1008665, diagonal masked False; largest relative difference 3.7e-16
+(c) approach 2 article_affiliation  2136 x 2511: hidden cells 527870, diagonal masked False; largest relative difference 4.7e-16
+(c) approach 2 article_article      2136 x 2136: hidden cells 0, diagonal masked True; largest relative difference 4.4e-16
+(c) approach 2 article_journal      2136 x 384: hidden cells 0, diagonal masked False; largest relative difference 6.9e-16
+(c) approach 1 parent_child         35983 x 97850 (3,000-row subset): hidden cells 1015033, diagonal masked False; largest relative difference 7.6e-16
+(c) approach 1 child_article        2136 x 97850: hidden cells 1008665, diagonal masked False; largest relative difference 2.5e-16
+(c) approach 1 author_article       10052 x 2136: hidden cells 0, diagonal masked False; largest relative difference 2.8e-16
+(c) approach 1 author_affiliation   10052 x 2511: hidden cells 1000483, diagonal masked False; largest relative difference 1.4e-16
+(c) approach 1 article_journal      2136 x 384: hidden cells 0, diagonal masked False; largest relative difference 7.5e-16

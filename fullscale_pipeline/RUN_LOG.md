@@ -8371,3 +8371,15 @@ which loses power when one absorption is spread over several pairs (open triad, 
 Proposed (not decided, new measure): summed seesaw score of an ordered relation pair Σ_{k<l} max(0, s{k,l}), compared
 with the largest pair score on saved fits (planted worlds RL-503 for detection, stage-1 W2 worlds for the no-link spread).
 Stage-2 fits do not depend on the statistic; it must be fixed before stage-2 real-vs-world results are read.
+
+### RL-588 — 2026-12-12 — Check of the reconstructed-side rearrangement (recon_kk): SymPy, random, real fits — PASS
+Owner: "0. how confident are you in the correctness of the mathematical transformation? 1. do I correctly understand
+that I still can submit the csf jobs you prepared before?". `fit/check_recon_kk_rl588.py` →
+`fit/results/stage2/check_recon_kk_rl588.log` (saved fits only, 18 s): (a) SymPy, K 2, 2 × 3 entities, general symbols:
+Σ_ij p_ik x̂_ij q_jl − [(Pᵀ U_a) Z (Qᵀ U_b)ᵀ]_kl simplifies to the zero matrix; (b) 300 random cases (K 2–5, hidden cells,
+masked diagonal of a same-facet relation, unobserved rows, row / column masks) vs a brute-force dense sum: largest
+relative difference 6.0e-16; (c) one real stage-2 K-4 fit per approach, every relational matrix, brute force over the
+dense loss cells (parent×child on a random 3,000-row subset): largest relative difference 1.4e-16 to 7.6e-16 (float64
+round-off). Scope: confirms the arithmetic of recon_kk for the cell set it uses (observed rows × all columns minus hidden
+cells and the article×article diagonal); that this set equals the cells the fit's loss sees is the documented definition
+(GLOSSARY term 9; RL-512), not re-checked here. Answer to 1: yes — stage-2 fits do not depend on the statistic.
