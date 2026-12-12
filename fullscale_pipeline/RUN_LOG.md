@@ -8545,3 +8545,17 @@ M1_ALIGNED=1), and the real β are in aligned numbering, so pair {k,l} means the
 and per-pair medians m1 < m2: μ = (m1+m2)/2, q95 = m1 + 0.95(m2−m1), so q95 − μ = 0.45(m2−m1) and the larger world scores
 (m2−μ)/(q95−μ) = 0.5/0.45 = 1.111 on every pair — the constant seen. The real S̃ values are large because q95 − μ is the
 tiny spread between two worlds. S̃ needs the full set of worlds; no change to the script.
+
+### RL-601 — 2026-12-12 — Author-facet approach: W2 worlds lose repeat co-authorship and the co-author/organisation overlap
+Owner: "yes, run the author-facet check". `fit/clustering_check_author_rl601.py` → `fit/results/degree_worlds/
+clustering_check_author_rl601.log` (10 min, saved data only; real = one approach-1 K-4 fit's ties, visible + hidden; worlds =
+W2 worlds 1–5 of step 1, regenerated; binary ties). Real vs W2 (mean over 5 worlds, sd): article×article projection of
+author×article transitivity 0.768 vs 0.594 (0.018); co-authorship (author×author projection) transitivity 0.943 vs 0.861
+(0.011); share of co-author pairs with ≥2 shared articles 0.029 vs 0.000; author×author projection of author×affiliation
+transitivity 0.845 vs 0.764 (0.005); share of co-author pairs who also share an organisation 0.437 vs 0.004. Clustering
+inside each matrix is mostly kept (an article's authors stay a clique), but repeat co-authorship and the entity-level
+dependency between author×article and author×affiliation are destroyed, because each matrix is reshuffled separately.
+The same caveat as RL-597 applies to the author-facet existence test (its H0 includes "no entity-level overlap between
+co-authorship and shared organisation"), most directly for ordered pairs of relational matrices of author×article and
+author×affiliation. Not decided: whether to hold the approach-1 analysis; a joint author-level world generator that
+keeps the overlap could serve both approaches (approach 2's article×article and article×affiliation are projections of it).
