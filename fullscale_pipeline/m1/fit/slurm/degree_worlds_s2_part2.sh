@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stage 2 of the staged no-link yardstick, part 2 (worlds 21-50): W2 worlds (owner 2026-12-12: "W2 is more rigorous so I agree to
+# Seesaw no-link yardstick, step 2: existence test (file/stage name degree_worlds_s2; "stage 2" before RL-596), part 2 (worlds 21-50): W2 worlds (owner 2026-12-12: "W2 is more rigorous so I agree to
 # use it"), both approaches, M 50 fits per world = 10 hold-out groups (drawn inside the world) x 5 starts, matching the
 # real side's 10 groups x seeds 1-5 (owner: "we can afford M50 if this expected to give an advantage"; RL-585/586).
 # Job list: fit/degree_worlds_jobs.py stage2 --type W2 --approaches 2,1 --seeds-per-group 5 --aa-values rank.

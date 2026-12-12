@@ -1,4 +1,4 @@
-# Measurements of stage 1 of the staged no-link yardstick (RL-578/581; jobs fit/degree_worlds_jobs.py stage1, array job
+# Measurements of the seesaw no-link yardstick, step 1: choice of world type ("stage 1" before RL-596) (RL-578/581; jobs fit/degree_worlds_jobs.py stage1, array job
 # 26342147; design plans/ticket107_layer2/degree_preserving_worlds.md §7). Saved fits only; the worlds are regenerated
 # from their specs to compute β (about 2 min per W1/W2 world, 15 s per W0 world). Purpose: choose the world type for stage
 # 2 by how closely the fits of each world type resemble the fits of the real data. Paired by world seed: W0 / W1 / W2 of

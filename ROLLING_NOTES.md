@@ -2362,3 +2362,13 @@ RL-580: author-facet approach in stage 1 (40/80) and now in stage 2 (worlds 11�
   approach 1; S_dim never best; point-mass-null artefact for S_Σ / S_dim where all no-link medians are negative.
 - Owner can submit stage-2 part 1 (`bash fit/slurm/degree_worlds_s2_part1.sh`); statistic choice open; location claims
   need planted link-set worlds (explained to the owner).
+
+## Latest output (47) (2026-12-12, location discussion, naming; RL-591–RL-596)
+- Wording: "ordered pair of relational matrices" (GLOSSARY notation note). GLOSSARY 38 (seesaw profile), 39 (compatible
+  set of link configurations) approved and written.
+- Location (B) discussed: conditional claim, literature analogues (SEM misspecification search), measured profile at
+  several resolutions, compatible set from planted link-set worlds (not designed).
+- Decided: no correction mechanism before pipeline stage 3; sensitivity refit only where existence is established.
+- Renamed: seesaw no-link yardstick, step 1: choice of world type (done) / step 2: existence test (5,000 fits ready).
+- Pipeline status: stage-3 fits exist, analysis not run; D1 re-check fits exist, not measured, D1 not decided.
+- Next: question C (seesaw vs absorption: absorption without seesaw, seesaw without absorption).

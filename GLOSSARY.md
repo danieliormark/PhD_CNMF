@@ -539,11 +539,14 @@ k" below means entities in proportion to their loadings on dimension k.*
      generated and refitted as the worlds are; under H0 the real statistic is one more draw from the worlds' distribution,
      so P(p ≤ α) ≤ α. H1 (one-sided, not a single model): the real statistic is larger than no-link worlds produce — from
      an absorbed link, structure outside the model, or differences between how the worlds and the real data arise.
-     *Recipe (approved 2026-12-11, RL-577/RL-578; applies from stage 2).* The real and world statistics must be computed
-     from the same number and kind of fits. Stage 1 (80 fits) compares world types W1 and W2; stage 2 fits each of 50
-     worlds of the chosen type 10 times (10 hold-out draws, one start each) and computes the real statistic from a set
-     of 10 real fits fixed in advance (one start in each hold-out group); more worlds only if p lands near the
-     threshold. Number of worlds N sets the simulation error of p, $\sqrt{p(1-p)/N}$ (0.031 at p 0.05 with N 50).
+     *Recipe (approved 2026-12-11, RL-577/RL-578; updated RL-583–RL-586; applies from the seesaw no-link yardstick,
+     step 2).* The real and world statistics must be computed from the same number and kind of fits. **Seesaw no-link
+     yardstick, step 1: choice of world type** (80 fits) compared W1 and W2; W2 chosen (owner, RL-584). **Seesaw no-link
+     yardstick, step 2: existence test** fits each of 50 W2 worlds M = 50 times (10 hold-out groups drawn inside the
+     world × 5 starts; owner, RL-586) and computes the real statistic from all 50 real pipeline-stage-2 K-4 fits (10
+     hold-out groups × seeds 1–5), fixed in advance; run in two parts (worlds 1–20, then 21–50). (Earlier records call
+     the two steps "stage 1" and "stage 2" of the staged yardstick; renamed RL-596 to avoid confusion with the M1
+     pipeline stages.) Number of worlds N sets the simulation error of p, $\sqrt{p(1-p)/N}$ (0.031 at p 0.05 with N 50).
    - **Role by research stage.** *Stages 0–2:* none; the measurement was introduced after K₁ = K₂ = 4 was chosen and uses
      the stage-2 K-4 fits as its real fits; earlier decisions (diagonal cores accepted, no off-diagonal penalty, the K
      choice) would need revisiting only if a link were established, since an absorbed link also changes the memberships of
@@ -560,7 +563,8 @@ k" below means entities in proportion to their loadings on dimension k.*
      without community links — the score measures whether they concentrate on
      one community pair beyond the no-link worlds; the real median over many fits is compared with single world fits (not
      like-for-like, RL-554; size measured RL-576: the median single real fit's S 0.078 vs 0.071 for the median over 50
-     fits at article×article → article×affiliation; removed in stage 2, RL-577/RL-578).
+     fits at article×article → article×affiliation; removed in the seesaw no-link yardstick, step 2: existence test,
+     RL-577/RL-578).
    - **Related.** Terms 31–35. Relation-level counterpart: the soft closure ratio (E10) below its no-link reference in X_{r1} and above
      it in X_{r2} (RL-503).
    - **Records.** E14; RUN_LOG RL-503, RL-504, RL-510–513, RL-527, RL-528; RL-557, RL-558;
@@ -778,8 +782,8 @@ $$
    - **Role by research stage.** *Stages 0–2:* none. *Stage 3:* the existence statistic of the seesaw measurement.
      *Stage 4:* open, as term 10.
    - **Limits.** The real and world statistics must use the same recipe (number and kind of fits): the maximum of noisy
-     values is pushed up by noise (RL-576: 0.078 for one real fit vs 0.071 for the median over 50 fits); until stage 2
-     the real statistic is a median over 50 fits and each world's a single fit (RL-577/RL-578). Each world's own scores
+     values is pushed up by noise (RL-576: 0.078 for one real fit vs 0.071 for the median over 50 fits); until the seesaw
+     no-link yardstick, step 2: existence test, the real statistic is a median over 50 fits and each world's a single fit (RL-577/RL-578). Each world's own scores
      enter the scale it is measured on (small with 50 worlds).
    - **Related.** Terms 9, 10, 31, 32; E14.
    - **Records.** RL-572–RL-578; `fullscale_pipeline/m1/fit/existence_step_rl572.py`.
@@ -1656,7 +1660,8 @@ p below 0.05/84, i.e. about 1,700 worlds.
 relation pair: the largest pair score (term 33) over the community pairs, raw form primary and scaled form beside it,
 compared with the same statistic in each world; an existence claim (term 31) needs S > 0. Where the link sits is a
 separate location claim (term 32), because scores at community pairs sharing a community move together (term 9). The
-"probably conservative" remark above was measured in RL-576 and is removed in stage 2 by matching recipes (term 10,
+"probably conservative" remark above was measured in RL-576 and is removed in the seesaw no-link yardstick, step 2:
+existence test, by matching recipes (term 10,
 RL-577/RL-578). H0/H1: term 10.
 
 ### E15. Outside single-relation facets, what lets the fit tell a community link from mixed loadings, and when does that fail?

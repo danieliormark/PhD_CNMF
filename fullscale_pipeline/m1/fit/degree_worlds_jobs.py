@@ -1,4 +1,5 @@
-# Jobs for the staged no-link yardstick (RL-578; owner 2026-12-11: "I approve your staged reccomendation ... once updated
+# Jobs for the seesaw no-link yardstick (RL-578; steps renamed RL-596: "Stage 1" below = step 1: choice of world type,
+# "Stage 2" = step 2: existence test; unrelated to the M1 pipeline stages; owner 2026-12-11: "I approve your staged reccomendation ... once updated
 # you can start constructing the job(s)"; plan RL-577, design plans/ticket107_layer2/degree_preserving_worlds.md §7).
 #
 # Every job is the saved spec of the ORIGINAL fit of a W0 no-link world (as fit/world_second_refit_jobs.py, RL-567):

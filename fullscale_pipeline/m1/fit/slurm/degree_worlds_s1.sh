@@ -1,5 +1,6 @@
 #!/bin/bash
-# Stage 1 of the staged no-link yardstick (ticket 107; owner 2026-12-11: "I approve your staged reccomendation"; RL-577,
+# Seesaw no-link yardstick, step 1: choice of world type (file/stage name degree_worlds_s1; called "stage 1 of the staged
+# no-link yardstick" before RL-596) (ticket 107; owner 2026-12-11: "I approve your staged reccomendation"; RL-577,
 # RL-578; design plans/ticket107_layer2/degree_preserving_worlds.md §7). Job list built by fit/degree_worlds_jobs.py
 # stage1: degree-preserving no-link worlds W1 (count values) and W2 (real values carried) x both approaches x worlds 1-10
 # x two seeds (original and + 100) = 80 fits, each the saved spec of the original W0 world fit with only the world type,

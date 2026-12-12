@@ -375,3 +375,11 @@ article's value total (median world / real 0.60, 10–90 % 0.07–2.37); options
 - Article×article values in W2 (open since RL-570): option (b) "rank" brings the per-article value total world / real from
   median 0.61 [q10 0.07, q90 2.40] (carry) to 0.95 [0.27, 2.15]; the owner chooses before the stage-1 job file is written.
 
+
+## Naming (2026-12-12, RL-596; owner: "A, apply it")
+
+The two steps of the staged yardstick are named **seesaw no-link yardstick, step 1: choice of world type** (the 80-fit
+job, "stage 1" above and in records up to RL-595; result W2, RL-583/584) and **seesaw no-link yardstick, step 2:
+existence test** ("stage 2" above; W2 × both approaches × 50 worlds × M = 50 fits, 5,000 fits in two parts, RL-586).
+Short forms in running text: "the seesaw yardstick's world-type step / existence-test step". File and stage names of the
+jobs (`degree_worlds_s1`, `degree_worlds_s2`) are unchanged. They are unrelated to the M1 pipeline stages 0–4.

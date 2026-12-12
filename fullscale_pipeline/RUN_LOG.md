@@ -8482,3 +8482,12 @@ mentioned". **Decided:** (i) the two steps of the staged no-link yardstick (RL-5
 and which step (exact wording proposed to the owner: "seesaw no-link yardstick, step 1: choice of world type" / "step
 2: existence test"; not yet confirmed); (ii) no correction mechanism for absorption / seesaw before pipeline stage 3; a
 sensitivity refit only for an ordered pair of relational matrices where the existence test establishes existence.
+
+### RL-596 — 2026-12-12 — Yardstick steps renamed (owner: option A)
+Owner: "A, apply it. Once done you can move to C". **Decided:** "seesaw no-link yardstick, step 1: choice of world type"
+(earlier "stage 1", 80 fits, done) and "seesaw no-link yardstick, step 2: existence test" (earlier "stage 2", 5,000 fits,
+ready to submit); short forms "the seesaw yardstick's world-type step / existence-test step". Applied: GLOSSARY term 10
+recipe (also brought up to date: W2, M 50, real side = all 50 real pipeline-stage-2 K-4 fits, two parts) and the
+mentions in terms 10, 33 and the existence-step note; `plans/ticket107_layer2/degree_preserving_worlds.md` naming
+section; comments of `fit/slurm/degree_worlds_s1.sh`, `degree_worlds_s2_part{1,2}.sh`, `fit/degree_worlds_jobs.py`,
+`fit/degree_worlds_s1_readings.py`; M1_PROGRESS note. File / stage names and earlier records unchanged.
