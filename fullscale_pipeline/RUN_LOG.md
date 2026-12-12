@@ -8741,3 +8741,25 @@ coherence 0.199 → 0.401 (+0.202 ± 0.004, seed SD 0.014); article×affiliation
 degree-only on its cells; within-relation placement 0.118 of tied articles, RL-610); no hidden cells in article×article, so no
 held-out test of the relation itself. Options put to the owner: keep (pre-registered), regulariser (fallback form, not
 designed or tested), drop.
+
+### RL-614 — 2026-12-12 — Why approach 2's fit reconstructs article×article worse than degree-only: hypothesis check (owner: "are you able to make a check for your hypothesis"); saved fits only
+`fit/article_article_fit_check_rl614.py` → `fit/results/stage3/article_article_fit_check_rl614.{json,log}` (approach 2, K 4, J2,
+10 groups × 5 seeds, 1.5 min). Hypothesis R (assistant, RL-613): small team-sized groups, rank 4 spreads weight over
+community blocks. Rival D: the fit does not reproduce articles' article×article row totals (RL-609/610 mechanism). Reading
+fixed before running (script header). Validation: loss reproduces the saved final loss (max relative diff 3e-7); c −0.180.
+* Structure: 739 tied articles, 1,107 tied pairs, 207 groups (connected components): median size 2, 90th percentile 4, one of
+  159; median 1 tie per tied article — R's premise holds.
+* GKL vs degree-only (c = 1 − L / L_degree-only, mean ± SE over groups): fit −0.180 ± 0.001; C (observed row totals × fitted
+  co-membership, GKL-optimal scale) +0.154 ± 0.001; F-dc (the fit with each article's row total corrected) +0.165 ± 0.001.
+  The whole difference sits in the tie term (fit 186.8, degree-only 153.5, C 125.3, F-dc 123.2); off-tie mass ≈ 31.4–31.8
+  in all (observed total 32.0).
+* Share of model mass on tie cells: fit 0.25 %, degree-only 0.76 %, C 1.67 %, F-dc 1.89 %; mean log(ŷ/x) on ties −5.84 /
+  −4.53 / −3.88 / −3.82 (no model reproduces individual ties: ŷ ≈ 0.3–2 % of x).
+* Tied pairs vs untied pairs in the same main community, mean fitted weight ratio: fit 2.1, degree-only 14.2, C 14.2.
+  Tied pairs in the same main community 0.686 ± 0.004 (Σ size² ≈ 0.26). Fitted vs observed row totals Spearman 0.29.
+Interpretation (assistant; no decision): R is not the reason the fit loses to degree-only. D is: with each article's
+co-author row total supplied, the fitted communities beat degree-only by 15–17 %. The fit's flatness within communities
+comes from article loadings that do not track co-author degree (shared with the semantic relations), not from rank 4 as
+such; rank 4 cannot reproduce individual pair ties in any of the models (R holds in that absolute sense only). Correction
+to the assistant's RL-613 explanation. Possible remedy (not proposed for stage 4): a per-article degree term for
+article×article (a model change).
