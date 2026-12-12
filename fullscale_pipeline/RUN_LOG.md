@@ -8567,3 +8567,26 @@ chosen after seeing W2 p-values); the running author-facet W2 fits continue and 
 questions D1–D7 for byline worlds (W3) drafted in `plans/ticket107_layer2/degree_preserving_worlds.md` (nothing decided).
 Counts used: 11,131 bylines, 10,052 persons (793 with ≥ 2 articles, 582 without an organisation), 2,511 organisations,
 article×article 1,107 edges (1,397 articles without one).
+
+### RL-603 — 2026-12-12 — Byline-world design: owner's PRELIMINARY approvals; name; semantic-side check launched
+Owner (preliminary, "whether to finalize them depends on what you will conclude for my question below about preserving
+higher order dependencies"): D1 a (byline world), D2 person exchange, D3 a, D4 start with a, D5 a, D6 approved, D7
+approved. Owner question: does the organisation-block exchange break higher-order dependencies (e.g. persons from larger
+organisations publishing in certain journals, or co-authoring differently)? Name (owner): "reshuffled byline world" for
+W3 (not "byline world"). Slot: owner asks whether article×organisation ties stay untouched under W3, or whether it
+depends on the approach (answered in the reply). Semantic-side check launched (owner: "Please launch the check"):
+`fit/semantic_dependency_check_rl603.py` (real vs W2 worlds 1–3 of each approach; measures analogous to RL-601).
+Semantic-side check result (`fit/results/degree_worlds/semantic_dependency_check_rl603.log`, ≈ 15 min, 7 processes):
+real vs W2 (6 worlds, 3 per approach; mean, sd): article×article projection of child×article transitivity 0.820 vs
+0.825 (0.001; the projection is dense, 1.28 M of 2.28 M article pairs, so near-saturated and uninformative); share of
+article pairs sharing ≥ 1 child that share ≥ 2: 0.595 vs 0.611 (0.006); share of child pairs sharing a parent that also
+share an article: 0.649 vs 0.246 (0.002); share of child pairs sharing an article that also share a parent: 0.035 vs
+0.014. Within-matrix structure is kept; the dependency between parent×child and child×article is largely lost (each
+matrix reshuffled separately), the same kind of loss as RL-601 on the social side. Most exposed: ordered pairs of
+relational matrices of child×article and parent×child. Semantic joint generator not designed.
+Owner's D2 question answered (reply 2026-12-12): with person exchange alone each article keeps its real organisations in
+both approaches (approach 2: X_article_affiliation = real; approach 1: frozen (article, organisation) pairs couple
+author×article and author×affiliation), so organisation-block exchange is recommended in both approaches, restricted to
+equal-size blocks on articles in the same team-size band (organisation size ↔ mean team size of its articles: Spearman
+0.17 over 2,511 organisations; 6,051 organisation–article blocks, 3,207 of size 1, max 21). Proposed new measures J1–J3
+(organisation / person same-journal shares; organisation size ↔ team size) for the checks; not approved yet.
