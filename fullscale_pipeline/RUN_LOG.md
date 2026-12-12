@@ -8525,3 +8525,11 @@ analysis script while fits run (needs the statistic decision: S and S_Σ co-prim
 RL-590, not decided; α open); (2) design of approach-2 worlds with article×article projected from a degree-preserving
 author×article world (design questions to the owner); (3) back to the pipeline: D1 re-check measurement, then the
 pipeline-stage-3 analysis (RL-544 proposal).
+
+### RL-600 — 2026-12-12 — Co-primary S and S_Σ DECIDED (owner); existence-test analysis script written
+Owner: "yes, co-primary S and S_Σ, write the script". **Decided:** the seesaw no-link yardstick's existence test uses the
+largest pair score S and the summed seesaw score S_Σ as co-primary statistics, each at α/2; S_Σ is tested only where at
+least 5 of the no-link worlds have S_Σ > 0; existence claim also needs a positive real statistic; S̃ (scaled) reported
+beside, S_dim and the seesaw profile (term 38) descriptive; α open (point 2.6). Script `fit/existence_test_rl600.py`
+(saved fits; worlds regenerated once per world × hold-out group, shared by its 5 starts; per-unit cache so reruns skip
+finished units; approach 2 labelled "W2 worlds without article×article clustering", RL-597).

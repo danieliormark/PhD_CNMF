@@ -3971,3 +3971,8 @@ absorption without a seesaw and of a seesaw without absorption, and causes other
 pipeline stage 3 interprets diagonal cores with the seesaw and single-relation measurements; a sensitivity refit only
 where the existence test establishes existence. The staged no-link yardstick's steps are renamed informatively (wording
 pending), to avoid confusion with the pipeline stages.]*
+
+*[2026-12-12, **RL-597–RL-600**: Article×article clustering is lost in W2 worlds (transitivity 0.045 vs real 0.768), so
+approach 2's existence test needs worlds with article×article projected from authorship; part-2 approach-2 fits
+cancelled (owner). Decided (owner): co-primary statistics S and S_Σ, each at α/2, S_Σ tested only where ≥ 5 no-link
+worlds have S_Σ > 0; analysis script `fit/existence_test_rl600.py`.]*
