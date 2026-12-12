@@ -8475,3 +8475,10 @@ decided): no correction mechanism before pipeline stage 3; stage 3 interprets di
 single-relation measurements ("link not excluded" wording); if yardstick step 2 establishes existence for an ordered pair
 of relational matrices, a sensitivity refit for that pair (link cell freed and started at the planted value) is reported
 beside the production model.
+
+### RL-595 — 2026-12-12 — Decided: rename the yardstick steps informatively; no correction mechanism before pipeline stage 3
+Owner: "I agree with both. Though I'd rename more informatively so the reader would understand which yardstic is
+mentioned". **Decided:** (i) the two steps of the staged no-link yardstick (RL-578) get names that say which yardstick
+and which step (exact wording proposed to the owner: "seesaw no-link yardstick, step 1: choice of world type" / "step
+2: existence test"; not yet confirmed); (ii) no correction mechanism for absorption / seesaw before pipeline stage 3; a
+sensitivity refit only for an ordered pair of relational matrices where the existence test establishes existence.

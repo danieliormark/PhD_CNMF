@@ -3966,3 +3966,8 @@ concentrated evidence and in the author-facet approach; the per-dimension maximu
 detail (B0 location claim is conditional on the existence claim; B1 literature under other names; B2 several community
 pairs: binary vs measured location, link of the K-general seesaw to location); C — seesaw vs absorption: probability of
 absorption without a seesaw and of a seesaw without absorption, and causes other than noise.]*
+
+*[2026-12-12, **RL-594/595**: Decided (owner): no correction mechanism for absorption / seesaw before pipeline stage 3;
+pipeline stage 3 interprets diagonal cores with the seesaw and single-relation measurements; a sensitivity refit only
+where the existence test establishes existence. The staged no-link yardstick's steps are renamed informatively (wording
+pending), to avoid confusion with the pipeline stages.]*
