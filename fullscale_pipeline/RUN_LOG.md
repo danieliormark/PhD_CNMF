@@ -8539,3 +8539,9 @@ statistics with 2 worlds are meaningless (p floor 0.333) and were not read. Cost
 approach 2 200 units, approach 1 500 units ≈ 28 CPU-hours (≈ 1.5 h with 20 processes). Proposed: run approach 1 when its
 fits finish; hold the approach-2 W2 analysis until the projected-authorship world design is fixed (so that design is
 not chosen after seeing approach-2 p-values).
+Smoke-test check of the scaled form S̃ (looked implausible: real +0.9 to +60, every world's q95 exactly +1.11). Not a code
+error. (a) Numbering: each world's truth is a real stage-2 fit loaded in aligned numbering (planted_offdiag.fitted_truth,
+M1_ALIGNED=1), and the real β are in aligned numbering, so pair {k,l} means the same pair on both sides. (b) With 2 worlds
+and per-pair medians m1 < m2: μ = (m1+m2)/2, q95 = m1 + 0.95(m2−m1), so q95 − μ = 0.45(m2−m1) and the larger world scores
+(m2−μ)/(q95−μ) = 0.5/0.45 = 1.111 on every pair — the constant seen. The real S̃ values are large because q95 − μ is the
+tiny spread between two worlds. S̃ needs the full set of worlds; no change to the script.
