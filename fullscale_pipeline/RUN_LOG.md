@@ -8677,3 +8677,25 @@ concerns tie-cell values against a degree-aware reference; approach 2's low orga
 degree in article×affiliation, not wrong community assignment. The placed share is therefore not comparable across
 approaches for organisations and should not be counted as an approach-1 advantage (acting entity rule is coverage, where
 both are 1.000). Article placed share (0.734 / 0.637) may share the mechanism — not checked.
+
+### RL-610 — 2026-12-12 — Article placement gap (approach 1 0.734 vs approach 2 0.637): cause (owner: "yes, run the article check"); saved fits only
+`fit/article_placement_check_rl610.py` → `fit/results/stage3/article_placement_check_rl610.{json,log}` (K-4 J2 fits, 10 groups
+× 5 seeds per approach, 12 s). Per article and relation: Σ_ties x, Σ min(x̂, x), degree-only Σ min(x̂₀, x) (measures._row_side);
+overall reproduced share equals entity.npz exactly (max diff 0.0); placed shares reproduced 0.734 / 0.637 (group SD 0.007 / 0.008).
+* Failures: no gain over degree-only 0.187 / 0.260, gain below seed SD 0.079 / 0.103. Same articles: placed in both 0.604,
+  approach 1 only 0.130, approach 2 only 0.034, neither 0.233.
+* Shared cause, both approaches: the article's single journal tie. Relation with the most negative contribution among unplaced
+  articles: article×journal 0.87 (approach 1) / 0.60 (approach 2); articles placed within article×journal 0.43 / 0.44.
+  Unplaced articles have few child ties (median 7 / 9 vs 39 / 40 placed), so the journal tie weighs heavily in their share.
+* Approach-specific part: placement on the shared relations only (child×article + article×journal) 0.736 / 0.682 (gap 0.054,
+  ≈ 15 SE of the group-level difference) vs the full gap 0.096 → ≈ 0.042 (≈ 44 %) from approach 2's own social relations:
+  article×article (articles with ties placed within the relation 0.118; contribution negative even for placed articles — cf.
+  3a M3 loss share c −0.180) and article×affiliation (placed within 0.625; fitted vs observed row totals Spearman 0.09, RL-609
+  mechanism). Approach 1's author×article: placed within 0.677, row totals Spearman 0.12, contributions ≈ 0 (small tie weights).
+  The remaining ≈ 0.054 sits in child×article: articles placed within child×article 0.936 / 0.867 (row totals Spearman 0.98 /
+  0.93); article×journal equal.
+* Stability (seed-pair overlap Σmin(p, q) of article memberships): placed 0.817 / 0.841, unplaced 0.640 / 0.678.
+Interpretation (assistant; no decision): unlike organisations (RL-609), the article gap is partly substantive — approach 2
+reproduces articles' child ties less well than degree-only for more articles (−0.069 of articles), in line with its lower idea
+coherence (RL-473); about 44 % of the gap is a degree-type effect of approach 2's own social relations. Most failures in both
+approaches come from the single journal tie of articles with few child ties (shared, not approach-specific).

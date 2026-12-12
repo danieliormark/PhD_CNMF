@@ -1,0 +1,160 @@
+{
+ "1": {
+  "max_abs_diff_vs_entity_npz": 0.0,
+  "placed_share": 0.7335674157303371,
+  "placed_share_group_sd": 0.0068786422209205465,
+  "placed_share_shared_relations_only": 0.7355337078651686,
+  "placed_share_shared_relations_only_group_sd": 0.007498597777379398,
+  "no_gain": 0.18726591760299627,
+  "gain_below_sd": 0.07916666666666666,
+  "stability_overlap": {
+   "placed": 0.8167476357243054,
+   "not_placed": 0.6401893899002182,
+   "chance_note": "overlap of matched seed pairs, same entity"
+  },
+  "relations": {
+   "child_article": {
+    "articles_with_ties": 1.0,
+    "share_of_article_tie_weight_mean": 0.5608015965935056,
+    "placed_within_relation": 0.9357209737827715,
+    "contribution_to_gain_mean": {
+     "placed": 0.007208035180666631,
+     "no_gain": 0.0011479336504522787,
+     "gain_below_sd": 0.0028040522263341316
+    },
+    "fitted_vs_observed_row_total_spearman": 0.9800551592256819,
+    "ties_median": {
+     "placed": 39.0,
+     "not_placed": 7.0
+    }
+   },
+   "author_article": {
+    "articles_with_ties": 1.0,
+    "share_of_article_tie_weight_mean": 0.2972680804145024,
+    "placed_within_relation": 0.6774812734082397,
+    "contribution_to_gain_mean": {
+     "placed": 0.0001687417942027669,
+     "no_gain": -1.406170642792729e-05,
+     "gain_below_sd": 3.62573777142752e-05
+    },
+    "fitted_vs_observed_row_total_spearman": 0.12476037853831234,
+    "ties_median": {
+     "placed": 5.0,
+     "not_placed": 4.0
+    }
+   },
+   "article_journal": {
+    "articles_with_ties": 0.99812734082397,
+    "share_of_article_tie_weight_mean": 0.1419303229919919,
+    "placed_within_relation": 0.42903377110694185,
+    "contribution_to_gain_mean": {
+     "placed": 0.0006002385814975645,
+     "no_gain": -0.00537973186994132,
+     "gain_below_sd": -0.0012503204160095509
+    },
+    "fitted_vs_observed_row_total_spearman": NaN,
+    "ties_median": {
+     "placed": 1.0,
+     "not_placed": 1.0
+    }
+   }
+  },
+  "worst_relation_among_not_placed": {
+   "child_article": 0.04164470216130733,
+   "author_article": 0.08610086100861009,
+   "article_journal": 0.8722544368300826
+  }
+ },
+ "2": {
+  "max_abs_diff_vs_entity_npz": 0.0,
+  "placed_share": 0.6374531835205993,
+  "placed_share_group_sd": 0.007724955544370645,
+  "placed_share_shared_relations_only": 0.6822097378277154,
+  "placed_share_shared_relations_only_group_sd": 0.008446594794025491,
+  "no_gain": 0.2600187265917603,
+  "gain_below_sd": 0.10252808988764045,
+  "stability_overlap": {
+   "placed": 0.8413497857458823,
+   "not_placed": 0.6779088645679316,
+   "chance_note": "overlap of matched seed pairs, same entity"
+  },
+  "relations": {
+   "child_article": {
+    "articles_with_ties": 1.0,
+    "share_of_article_tie_weight_mean": 0.5769938296706065,
+    "placed_within_relation": 0.8669475655430712,
+    "contribution_to_gain_mean": {
+     "placed": 0.007582445580271036,
+     "no_gain": 0.0009278472357666407,
+     "gain_below_sd": 0.002215569269955816
+    },
+    "fitted_vs_observed_row_total_spearman": 0.9338250679584613,
+    "ties_median": {
+     "placed": 40.0,
+     "not_placed": 9.0
+    }
+   },
+   "article_affiliation": {
+    "articles_with_ties": 0.9845505617977528,
+    "share_of_article_tie_weight_mean": 0.20242291709540575,
+    "placed_within_relation": 0.6251545411317166,
+    "contribution_to_gain_mean": {
+     "placed": 0.00026408592997468645,
+     "no_gain": -0.0003595056618303827,
+     "gain_below_sd": 5.615872589570623e-05
+    },
+    "fitted_vs_observed_row_total_spearman": 0.08761646956346766,
+    "ties_median": {
+     "placed": 2.0,
+     "not_placed": 2.0
+    }
+   },
+   "article_article": {
+    "articles_with_ties": 0.34597378277153557,
+    "share_of_article_tie_weight_mean": 0.06887506976929991,
+    "placed_within_relation": 0.11840324763193505,
+    "contribution_to_gain_mean": {
+     "placed": -0.00025600063600587876,
+     "no_gain": -0.0005009902119001318,
+     "gain_below_sd": -0.0002358123911074849
+    },
+    "fitted_vs_observed_row_total_spearman": 0.30235191653784355,
+    "ties_median": {
+     "placed": 0.0,
+     "not_placed": 0.0
+    }
+   },
+   "article_journal": {
+    "articles_with_ties": 0.99812734082397,
+    "share_of_article_tie_weight_mean": 0.1517081834646877,
+    "placed_within_relation": 0.43545966228893057,
+    "contribution_to_gain_mean": {
+     "placed": 0.0006928951401045693,
+     "no_gain": -0.004685488140964624,
+     "gain_below_sd": -0.00034353789274659506
+    },
+    "fitted_vs_observed_row_total_spearman": NaN,
+    "ties_median": {
+     "placed": 1.0,
+     "not_placed": 1.0
+    }
+   }
+  },
+  "worst_relation_among_not_placed": {
+   "child_article": 0.11660640495867769,
+   "article_affiliation": 0.1421745867768595,
+   "article_article": 0.1377840909090909,
+   "article_journal": 0.6034349173553719
+  }
+ },
+ "crosstab_placed_1_rows_2_cols": [
+  [
+   0.2325374531835206,
+   0.033895131086142324
+  ],
+  [
+   0.13000936329588014,
+   0.6035580524344569
+  ]
+ ]
+}
