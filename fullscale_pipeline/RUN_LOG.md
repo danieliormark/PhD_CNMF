@@ -8729,3 +8729,15 @@ weighted article memberships; uniform-null excess = mean C over article pairs sh
 mean C over all pairs; relative = ÷ all-pairs mean; degree-corrected variant (RL-476); idea correlation beside. Correction
 to the assistant's RL-608-follow-up summaries: the "−41 %" approach difference is the uniform-null relative excess; the
 degree-corrected difference is −28 % (K 4: 0.094 vs 0.068, −0.026 ± 0.001).
+
+### RL-613 — 2026-12-12 — W1 kept after the 3d flags (owner); article×article in approach 2 presented (no computation)
+Owner: "I agree to keep the w1 weighting scheme" (after 3d: 0.65 misleads in both approaches, more journal-shaped
+communities) → W1 stays the main weighting for stage 4. A0 (3b) not yet confirmed in words (rule default: A1 never replaces A0
+automatically). Item 2 of the RL-612 order presented from stage-3 3c (K 4, approach 2 with W vs without N article×article,
+mean ± SE over groups): S −0.0018 ± 0.0005 (redundant); memberships changed (drop 0.096); team-shaped none; co-author people
+coherence 0.199 → 0.401 (+0.202 ± 0.004, seed SD 0.014); article×affiliation held-out gain 0.0005 → 0.0025 (+0.0020 ±
+0.0004); idea excess +0.0023 ± 0.0004; journal coherence −0.033 ± 0.002; in-sample fit of the other relations lower with W
+(c: article×journal −0.030, article×affiliation −0.003, child×article −0.0026); article×article's own c −0.180 (worse than
+degree-only on its cells; within-relation placement 0.118 of tied articles, RL-610); no hidden cells in article×article, so no
+held-out test of the relation itself. Options put to the owner: keep (pre-registered), regulariser (fallback form, not
+designed or tested), drop.
