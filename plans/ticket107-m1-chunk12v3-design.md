@@ -3944,3 +3944,8 @@ Stage 1 (80 fits) measured: W1 and W2 are not separable on two-fit agreement (bo
 spread bimodally around the real value) or on the β baseline (all 90 % intervals contain 0). Under both, the
 article×article → article×affiliation and author×article → author×affiliation single-fit scores are no longer unusual
 (45–80 % of world fits at or above the real value). W2 recommended; not decided.]*
+
+*[2026-12-12, **RL-584**: Decided (owner): stage-2 worlds are W2. Approximate power from stage 1: valid test, adequate
+power on the semantic side (80 % power at shifts 0.015–0.043), none useful for the article×article → article×affiliation
+candidate (80 % only at 0.145, planted links shift it by 0.025–0.049); the spread between no-link worlds is the limit.
+With N 50 the smallest p is 0.020, so a multiplicity-corrected α (point 2.6) needs about 280 worlds.]*

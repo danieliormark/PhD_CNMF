@@ -2340,3 +2340,10 @@ RL-580: author-facet approach in stage 1 (40/80) and now in stage 2 (worlds 11�
   W1 / W2 (45–80 % of single world fits ≥ real). Provisional; stage 2 decides.
 - Waiting for the owner: choice of stage-2 type (W2 recommended). Then build stage-2 jobs:
   `python -m fit.degree_worlds_jobs stage2 --type W2 --approach 1|2 --worlds 50 --aa-values rank`.
+
+## Latest output (44) (2026-12-12, W2 decided; power; RL-584)
+- Owner decided W2 for stage 2.
+- Power (`fit/results/degree_worlds/power_stage2_rl584.log`): semantic pairs detectable (MDE80 0.015–0.043); candidate
+  article×article → article×affiliation not (MDE80 0.145 vs planted shifts 0.025–0.049); author-facet candidate 0.072.
+  Limit = between-world spread. N 50 cannot reach a corrected α below 0.020 (point 2.6).
+- Waiting for the owner: full 1,000-fit stage 2 or worlds 1–20 first (400 fits) then decide.

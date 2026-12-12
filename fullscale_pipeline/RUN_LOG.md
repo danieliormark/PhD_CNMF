@@ -8305,3 +8305,25 @@ tie-break proposed in RL-582 is my proposal, not decided). Job 26342147: 80 / 80
 Interpretation (provisional; the stage-2 recipe decides): under both richer no-link worlds the candidate scores are no
 longer unusual, and the richer worlds produce positive scores in pairs where real data show none. Recommendation to the
 owner: W2 (not decided).
+
+### RL-584 — 2026-12-12 — Stage-2 world type W2 DECIDED (owner); approximate power of the stage-2 test
+Owner: "W2 is more rigorous so I agree to use it" — DECIDED. Owner asked whether the test has enough power.
+`fit/power_stage2_rl584.py` → `fit/results/degree_worlds/power_stage2_rl584.log` (saved stage-1 W2 measurements, no
+fits, 27 s). Model per ordered relation pair: s = world mean + within-world residual (6 community pairs drawn jointly;
+residuals × √2; world means shrunk to the between-world part); simulated 10-fit world statistic S_w = max over pairs of
+the median over 10 fits; real statistic under H1 = null median + δ + the same within-world 10-fit noise; test N 50,
+α 0.05, 4,000 simulated tests per δ. Results (MDE80 = δ with 80 % power):
+- article×article → article×affiliation (candidate): null median +0.034, sd 0.044, q95 +0.143, sd_real 0.019, MDE80
+  0.145; power 0.00 at δ 0.04. Between-world part ≈ √(0.044² − 0.019²) ≈ 0.040 dominates.
+- author facet author×article → author×affiliation: null sd 0.027, MDE80 0.072, power 0.33 at δ 0.04.
+- semantic pairs (child×article, parent×child, journal/affiliation → child×article): MDE80 0.015–0.043.
+- MDE80 ≈ 2.4–3.9 null sd in every pair.
+Planted-link scale (approach 2, RL-503 W0-type planted worlds, single fits): absorbed article×article link shifts S at
+article×article → article×affiliation by +0.025 (ρ 0.1) and +0.049 (ρ 0.3); ρ 0.6 is kept in the core (no seesaw).
+Child×article and parent×child links shift S by +0.04 to +0.13. Reading: valid test (size α by construction); adequate
+power on the semantic side; no useful power for the candidate article×article pair at planted link sizes — the limit is
+the spread between no-link worlds, which more worlds or more fits per world do not reduce. Uncertainty: between-world
+spread from 10 worlds (relative SE of an sd ≈ 24 %). Multiplicity: minimum p with N 50 is 1/51 = 0.020, so any
+correction below that (e.g. Bonferroni over 14 pairs, 0.0036) needs N ≥ about 280 worlds (point 2.6 open).
+Proposed to the owner (not decided): build the W2 stage-2 jobs and submit worlds 1–20 first (400 fits), re-measure the
+null spread and MDE, then decide on worlds 21–50.
