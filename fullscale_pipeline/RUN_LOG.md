@@ -8802,3 +8802,30 @@ are 7.3–26.6 % (D-a, D-b); the earlier "7–31 %" included the journal contras
 larger loss at 0.65: structural hypothesis (all of approach 2's social relational matrices touch the article facet; in
 approach 1 two of three act through authors), not checked; check offered. A0 restated (semantic half split 0.25 / 0.25; A1
 0.35 child×parent / 0.15 child×article failed B2, c_ca −27 %).
+
+### RL-619 — 2026-12-12 — A0 confirmed; robustness statements 1 and 3 approved; why approach 2 is more weighting-sensitive (check run, saved results only)
+Owner: "I approve A0" → stage 4 keeps the semantic split child×parent 0.25 / child×article 0.25. "I approve the revised
+statements" → RL-618 statements 1 (journals) and 3 (weighting) approved as written. Notation (owner): facet labels of factor
+matrices as subscripts (U_article, not U^(article)), "and in similar cases"; GLOSSARY notation table not yet changed (owner
+asked whether Z^(r), d^(r) and the cell form U^(f)_ik follow).
+Check approved ("you can run the check you proposed in 2"): `fit/weighting_sensitivity_check_rl619.py` →
+`fit/results/stage3/weighting_sensitivity_check_rl619.{json,log}`; reads stage3_analysis_K4.json `_units_within` only (no fits,
+no factors). Per approach, 0.65 − W1, with journal ties (J2 → J2_s065) and without (J1 → J1_s065), mean ± SE over 10 groups:
+- child×article captured share c: approach 1 −0.0240 ± 0.0002 (−26 %) / −0.0158 ± 0.0001 (−18 %); approach 2 −0.0469 ± 0.0003
+  (−53 %) / −0.0547 ± 0.0002 (−65 %). Ratio approach 2 / approach 1: 2.0× with journals, 3.5× without (held-out D-a / D-b:
+  2.8× / 3.9×). parent×child: −7 % / −8 % vs −11 % / −12 %.
+- largest gains: approach 2 article×article +0.174 ± 0.0004 / +0.183 ± 0.0005 (from −0.180 / −0.133, i.e. from worse than
+  degree-only to ≈ 0 / +0.05), article×affiliation +0.026 / +0.017, article×journal +0.067; approach 1 article×journal +0.129,
+  author×article +0.019 / +0.024, author×affiliation +0.005 (+3 %).
+- per-facet membership drop D (chance-adjusted Track A, covered entities, C6 permutation test, all p 0.0001): approach 1
+  without journals article 7.3 %, author 2.8 %, organisation 1.6 %, child 5.6 %, parent 2.7 %; with journals article 22.9 %,
+  author 7.2 %, organisation 4.5 %, child 7.6 %, parent 3.9 %. Approach 2 without journals article 21.8 %, organisation 14.6 %,
+  child 12.7 %, parent 6.9 %; with journals article 26.6 %, organisation 18.8 %, child 12.1 %, parent 6.9 %. Size SEs
+  0.0005–0.0029.
+Interpretation (mine, not decided): the structural hypothesis holds in the comparison without journal ties: approach 1's
+article profiles move 7.3 % vs approach 2's 21.8 %, and authors move least (2.8 %). The earlier counter-argument (RL-618:
+"similar drops 0.229 vs 0.266") was the journal arm: in approach 1 the article×journal matrix is the one social matrix that
+acts on articles, and with it approach 1's article drop rises to 22.9 %. In approach 2 the largest c gain is article×article,
+which at W1 is fitted worse than degree-only (RL-614); at higher weight the fit repairs it through the article loadings that
+also carry child×article. Attribution of the child×article loss to article×article specifically is not tested (no
+approach-2 arm without article×article at 0.65; would need ≈ 50 fits).

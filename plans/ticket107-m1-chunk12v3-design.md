@@ -4001,3 +4001,12 @@ Table 4 default). Why its fit loses to degree-only (c −0.180): the fit does no
 fitted communities with true totals beat degree-only by 15–17 % (RL-614). Per-entity degree term (GLOSSARY term 40) approved
 as a concept, not scheduled. Regulariser form of article×article noted as a possible future option (owner: "if in the future
 we would have time, I would also consider the regularizer option"), not decided. A0 (3b) awaiting the owner's words.]*
+
+*[2026-12-12, **RL-619 — A0 confirmed; robustness statements approved**: A0 kept for stage 4 (owner: "I approve A0"; semantic
+split child×parent 0.25 / child×article 0.25). Robustness statements 1 (journal ties under W1) and 3 (weighting) approved as
+revised in RL-618 (owner: "I approve the revised statements"). Why approach 2 loses more semantic prediction at 0.65 (check on
+saved stage-3 results, RL-619): without journal ties, approach 2's child×article captured share falls 3.5× as much as approach
+1's (−65 % vs −18 %) and its article profiles move 3× as much (drop 21.8 % vs 7.3 %), while approach 1's author profiles move
+least (2.8 %); approach 2's largest gain is article×article (c −0.13 → +0.05). Consistent with the structural explanation
+(approach 2's social matrices all act on article loadings); the share due to article×article alone is not tested. Notation:
+facet labels as subscripts (U_article), owner 2026-12-12.]*
