@@ -8647,3 +8647,33 @@ but not at W1; D-d approach 1 better at 0.65 (differs from 3a). K 6: approach 1 
 approach 2 as K 4.
 Stability gate: no arm fails (0 seeds failing in every group); chance-adjusted Track A K 4 0.617–0.690, K 6 0.525–0.570.
 To the owner: which approach leads (3a), the B1 flag (moot because B2 fails), the 3d flags (W1 kept).
+
+### RL-609 — 2026-12-12 — Organisation placement vs stability tension (owner: "Check the organisation placement tension first"); saved fits only
+Owner's two questions on RL-608 answered first from records: (1) stage-3 analysis took minutes because the 800 stage-3 fits ran
+on 5 Dec (jobs 25877270 / 25877273, ≈ 177 CPU-h, wall 46 / 74 min) and the J2 / J1 arms are reused stage-2 fits; the analysis
+jobs only read saved results. (2) Approach comparison on other measures from RL-464 / 498 / 503 / 521 / 535 / 566 / 473–475:
+vetoes 0 in both; per-facet stability equal except organisations (chance-adjusted Track A 0.548 vs 0.617 at K 4) — the
+model-level gap 0.651 vs 0.687 comes from approach 1's author facet (0.555) in the unweighted mean over facets.
+Tension: approach 2's organisations are more stable and better recovered in planted worlds, but placed share 0.688 vs 0.980.
+`fit/org_placement_check_rl609.py`, `fit/org_placement_drivers_rl609.py` → `fit/results/stage3/org_placement_{check,drivers}
+_rl609.{json,log}`; K-4 J2 fits, 10 groups × 5 seeds per approach, ≈ 1.5 min on incline. Placed rule (2026-11-07): mean over
+seeds of reproduced share Σmin(x̂, x)/Σx minus the degree-only share > the entity's own seed SD.
+* Reproduced: placed share 0.980 / 0.688 (per-group SD 0.004 / 0.006). Of organisations live in both: placed in both 0.682,
+  approach 1 only 0.299, approach 2 only 0.007, neither 0.013.
+* Reproduced shares are tiny in both (0.001–0.013 by band) with coverage ≈ 1.0: a rank-4 fit spreads an organisation's
+  reconstructed mass over all rows of its communities; placement compares tie-cell values with the degree-only reference.
+* Approach 2 failures: 0.213 no gain over degree-only, 0.099 gain below seed SD (approach 1: 0.0001 / 0.020). Not a
+  membership failure: unplaced organisations share their tied article's main community in 0.76 (no gain) / 0.78 vs 0.84 of
+  placed; memberships copy the articles' (overlap Σmin(p, q) with the tie-weighted mean of their articles' memberships 0.852,
+  chance 0.291; approach 1: with its authors' 0.878, chance 0.276; with its articles' 0.728).
+* Driver: articles with many organisations. Organisations per tied article, median: no gain 5.0, gain below SD 4.0, placed
+  3.1 (approach 2). The degree-only reference reproduces each article's organisation count; approach 2's fit hardly does —
+  Spearman between fitted and observed article row totals in article×affiliation 0.09 (approach 1, author rows in
+  author×affiliation: 0.41). An article's loadings are shared with its semantic relations, so its fitted organisation count
+  follows its overall mass, not its organisation count; authors in approach 1 are fitted by social relations only.
+  Mean log(x̂/x₀) on tie cells: no gain −0.31, placed +0.94 (approach 2).
+Interpretation (assistant; no decision): no contradiction — stability / recovery concern the membership profile, placement
+concerns tie-cell values against a degree-aware reference; approach 2's low organisation placed share reflects the article
+degree in article×affiliation, not wrong community assignment. The placed share is therefore not comparable across
+approaches for organisations and should not be counted as an approach-1 advantage (acting entity rule is coverage, where
+both are 1.000). Article placed share (0.734 / 0.637) may share the mechanism — not checked.

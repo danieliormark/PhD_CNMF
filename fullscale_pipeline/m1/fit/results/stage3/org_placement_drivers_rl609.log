@@ -1,0 +1,50 @@
+{
+ "1": {
+  "no gain": {
+   "share": 0.00011947431302270011,
+   "rows_per_org_tie_degree_median": 3.48,
+   "rows_degree_mean": 4.874975845410629,
+   "log_xhat_over_x0_mean": -0.07104779663601388,
+   "same_main_community_as_tied_row": 0.4652624798711755
+  },
+  "gain below seed SD": {
+   "share": 0.01971326164874552,
+   "rows_per_org_tie_degree_median": 1.4,
+   "rows_degree_mean": 1.9580328632186565,
+   "log_xhat_over_x0_mean": 1.0991206905759632,
+   "same_main_community_as_tied_row": 0.7885133691200724
+  },
+  "placed": {
+   "share": 0.9801672640382317,
+   "rows_per_org_tie_degree_median": 1.1875,
+   "rows_degree_mean": 1.6201868122138834,
+   "log_xhat_over_x0_mean": 1.1843609539741773,
+   "same_main_community_as_tied_row": 0.9019795470353503
+  },
+  "row_total_spearman_fitted_vs_observed": 0.4126378111153004
+ },
+ "2": {
+  "no gain": {
+   "share": 0.2127837514934289,
+   "rows_per_org_tie_degree_median": 5.0,
+   "rows_degree_mean": 7.582626937176273,
+   "log_xhat_over_x0_mean": -0.30915057167674287,
+   "same_main_community_as_tied_row": 0.7560729989632727
+  },
+  "gain below seed SD": {
+   "share": 0.09896455595380327,
+   "rows_per_org_tie_degree_median": 4.0,
+   "rows_degree_mean": 5.45605144979776,
+   "log_xhat_over_x0_mean": 0.12447575732118994,
+   "same_main_community_as_tied_row": 0.7757079081721007
+  },
+  "placed": {
+   "share": 0.6882516925527679,
+   "rows_per_org_tie_degree_median": 3.087121212121212,
+   "rows_degree_mean": 4.052470780541423,
+   "log_xhat_over_x0_mean": 0.9359007707228975,
+   "same_main_community_as_tied_row": 0.8423565927296232
+  },
+  "row_total_spearman_fitted_vs_observed": 0.08551287788464214
+ }
+}
