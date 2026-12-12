@@ -8459,3 +8459,19 @@ binary; hierarchy existence (S / S_Σ) → dimension (s_k) → pair (s{k,l}) rel
 spillover makes it an inverse problem — planted link-set worlds give the map link set → seesaw profile, and the claim
 becomes the set of link configurations compatible with the real profile. Proposed concepts (not decided): seesaw profile;
 compatible set of link configurations.
+
+### RL-594 — 2026-12-12 — Seesaw profile and compatible set approved (GLOSSARY 38, 39); stage naming clash; correction mechanism question (discussion)
+Owner: "1. I approve both proposed concepts 2. do the proposed ways … (a-c) account for the pairwise seesaw of generalized
+version for any K? 3. what do you mean by stage 2 and 3 … 4. … a mechanism correcting for the seesaw/absorptions and
+their inverses before we move to stage 3?". **Decided:** terms 38 (seesaw profile) and 39 (compatible set of link
+configurations) → GLOSSARY. (2) (a)–(c) cover both: every link in an order-2 core matrix is a community pair, so any
+link set is a set of pairs; K-general structure enters as configurations (c) and resolution levels (b); gap: profiles are
+per ordered pair of relational matrices — a link in X_{r1} shows in every X_{r2} sharing the facet, so (c) should use the
+profiles of all those pairs jointly (proposal). (3) Clash: "stage 1 / stage 2" of the staged no-link yardstick (RL-578)
+≠ M1 pipeline stages; proposed renaming "yardstick step 1 / step 2" (not decided). Status checked: pipeline stage-3 fits
+exist (352 dirs, submitted 2026-12-04), `fit/stage3_analysis.py` written and tested but not run; D1 (journal weighting)
+re-check fits exist (stage2_recheck, 200 dirs) but are not measured and D1 is not decided. (4) Recommendation (not
+decided): no correction mechanism before pipeline stage 3; stage 3 interprets diagonal cores with the seesaw and
+single-relation measurements ("link not excluded" wording); if yardstick step 2 establishes existence for an ordered pair
+of relational matrices, a sensitivity refit for that pair (link cell freed and started at the planted value) is reported
+beside the production model.

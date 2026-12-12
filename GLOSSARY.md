@@ -55,6 +55,7 @@ Words not to use (owner, 2026-09-30 to 2026-10-29): "hub" (say "an entity with N
 | μ_kl, q_kl | median and 95th percentile of a comparison's seesaw scores over the no-link worlds | Term 33 |
 | S_Σ | summed seesaw score of an ordered pair of relational matrices | Term 36 |
 | s_k, S_dim | per-dimension seesaw score of community k; its largest value over k | Term 37 |
+| — | seesaw profile; compatible set of link configurations | Terms 38, 39 |
 | N (worlds) | number of no-link worlds in a yardstick | Term 10 |
 
 **Resolved clash (2026-10-29):** "d" had been used both for the distance between membership shares and for an entity's
@@ -851,7 +852,44 @@ $$
    - **Related.** Terms 10, 32, 33, 34, 36.
    - **Records.** RL-589, RL-590.
 
-**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21, 33, 36, 37) have the fields: status;
+38. **Seesaw profile** of an ordered pair of relational matrices *(proposed RL-593; approved by the owner 2026-12-12,
+   RL-594: "I approve both proposed concepts")*
+   - **Status.** Approved as a measure; uncertainty intervals and scale to be fixed when the location step is designed.
+   - **Definition.** The K(K−1)/2 seesaw scores of one ordered pair of relational matrices X_{r1} → X_{r2}, each on its own
+     no-link scale (scaled form of term 33), reported together with uncertainty intervals across fits: a measured, not
+     binary, description of where the seesaw evidence lies.
+   - **Class.** A measure (term 21). **Property of what.** One ordered pair of relational matrices under one recipe.
+   - **What it is not.** Not a map of links: because of spillover between community pairs sharing a dimension (term 9),
+     a high value at {k, l} can come from a link elsewhere.
+   - **Model level.** The vector (s̃{k,l})_{k<l}, s̃{k,l} = (median s{k,l} − μ_kl)/(q_kl − μ_kl), with intervals.
+   - **Worked example (made up).** K = 4: s̃ = 1.3 at {1,2}, 0.8 at {1,3}, ≤ 0.2 elsewhere: most excess at {1,2}, some
+     at {1,3}.
+   - **Interpretation rule and yardstick.** Read only after an existence claim (term 31), at the resolution the data
+     support (ordered pair of relational matrices → dimension, term 37 → community pair); link locations only through
+     term 39.
+   - **Role by research stage.** *Stage 3:* location step of the seesaw measurement (not designed).
+   - **Limits.** Pairs are correlated; scaled values depend on the no-link worlds.
+   - **Related.** Terms 10, 32, 33, 37, 39. **Records.** RL-593, RL-594.
+39. **Compatible set of link configurations** *(proposed RL-593; approved by the owner 2026-12-12, RL-594)*
+   - **Status.** Approved as a concept; needs planted link-set worlds (not designed).
+   - **Definition.** The planted sets of between-community links (single links, chains, one dimension linked to several
+     others, at several strengths) whose expected seesaw profile (term 38) is consistent with the real profile, judged
+     against the planted worlds' own spread: the form a location claim (term 32) takes.
+   - **Class.** An interpretation rule's output (term 21). **Property of what.** The real data, given a family of planted
+     link-set worlds and one approach.
+   - **What it is not.** Not a single best location; not unconditional: it presumes an existence claim and that the
+     departure is a link (RL-593, B0).
+   - **Model level.** For each planted configuration c, the distribution of profiles over its worlds; c is compatible if
+     the real profile lies inside that distribution at a chosen level.
+   - **Worked example (made up).** The real profile is compatible with a link at {1,2} and with links 1–2 and 2–3, not
+     with a link at {0,3}: claim "{1,2}, possibly with 2–3".
+   - **Interpretation rule and yardstick.** Planted link-set worlds of type W2 (degree-preserving, real tie values) with links in one
+     relational matrix only (R12).
+   - **Role by research stage.** *Stage 3:* location claim of the seesaw measurement.
+   - **Limits.** Only configurations that were planted can be found compatible.
+   - **Related.** Terms 32, 34, 38. **Records.** RL-593, RL-594.
+
+**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21, 33, 36–39) have the fields: status;
 definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to
 the records); interpretation rule and yardstick; role by research stage; limits; related; records. Fields that do not
 apply say so. A smaller glossary for the article submission is a future task.
