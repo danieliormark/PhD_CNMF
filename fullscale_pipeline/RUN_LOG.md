@@ -8533,3 +8533,9 @@ least 5 of the no-link worlds have S_Σ > 0; existence claim also needs a positi
 beside, S_dim and the seesaw profile (term 38) descriptive; α open (point 2.6). Script `fit/existence_test_rl600.py`
 (saved fits; worlds regenerated once per world × hold-out group, shared by its 5 starts; per-unit cache so reruns skip
 finished units; approach 2 labelled "W2 worlds without article×article clustering", RL-597).
+Smoke test (scratch, approach 2, worlds 1–2 = 20 units, 20 processes): 2 min 38 s, all 100 fits converged, all 14 ordered
+pairs of relational matrices produced; real S for article×article → article×affiliation 0.071 at {1,2} (= RL-572);
+statistics with 2 worlds are meaningless (p floor 0.333) and were not read. Cost of a full run ≈ 2.4 CPU-min per unit:
+approach 2 200 units, approach 1 500 units ≈ 28 CPU-hours (≈ 1.5 h with 20 processes). Proposed: run approach 1 when its
+fits finish; hold the approach-2 W2 analysis until the projected-authorship world design is fixed (so that design is
+not chosen after seeing approach-2 p-values).
