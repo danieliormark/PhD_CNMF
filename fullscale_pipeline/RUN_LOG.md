@@ -8790,3 +8790,15 @@ Owner: "I propose we return to study B once we submit stage 4. Shall we now move
 triggers agenda?" → study B (options a–d, RL-616) returns after the stage-4 submission. Item 4 of the RL-612 order presented:
 3d D-c (journal problem at 0.65 only) and D-d (approach comparison at 0.65), with draft robustness statements for the report;
 values from stage3_analysis_K{4,6}.md Table 6 / Table 1. A0 (3b) still awaiting the owner's words before stage 4 is built.
+
+### RL-618 — 2026-12-12 — Robustness statements revised for precision (owner's comments); A0 restated (no computation)
+Owner's comments on the three draft statements (RL-617): "harmless" → "do not worsen the model performance", state how effects
+were measured, define "social side" and the starting value, name the actor; statement 2 accepted, reason asked; statement 3
+"article membership" imprecise. Revised drafts given with the measures (C4 TOST classes, C6 drop and permutation test, C7
+journal-shaped test) and values from stage3_analysis_K4.json 3d (D-c at W1: Δ +0.0009 ± 0.0003 / +0.0013 ± 0.0006, redundant;
+memberships drop 0.060 / 0.085, p 0.0001 — changed at W1 too, not stated before; journal-shaped Δ̄ 0.00, p 1.0; at 0.65 +0.94 /
++0.70, p 0.0001). Social pull share at W1 (stage-3 measured, K 4): 0.16 / 0.08. Correction: the W1-vs-0.65 membership drops
+are 7.3–26.6 % (D-a, D-b); the earlier "7–31 %" included the journal contrast at 0.65 (D-c 0.306). Reason for approach 2's
+larger loss at 0.65: structural hypothesis (all of approach 2's social relational matrices touch the article facet; in
+approach 1 two of three act through authors), not checked; check offered. A0 restated (semantic half split 0.25 / 0.25; A1
+0.35 child×parent / 0.15 child×article failed B2, c_ca −27 %).
