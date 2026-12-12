@@ -8433,3 +8433,10 @@ share of the largest pair.
   (model-level) seesaw relate to location?
 - C. Relation of seesaw and absorption (later): the seesaw as evidence of absorption; (a) how likely is absorption
   without a seesaw; (b) how likely is a seesaw without absorption, and what besides noise can cause it?
+
+### RL-592 — 2026-12-12 — Wording: "ordered pair of relational matrices" (owner)
+Owner: "I think you just better write ordered pair of relational matrices, not just ordered relational pair. Once you
+edit it you can move to B". **Decided (wording):** GLOSSARY now says "ordered pair of relational matrices" everywhere
+(14 places, incl. terms 31, 33, 36, 37 and the notation table) and defines it in the notation note (two relational
+matrices sharing a facet, order X_{r1} → X_{r2}: under-reconstruction tested in X_{r1}, over-reconstruction in X_{r2};
+14 in approach 2, 10 in approach 1; not a cell). Earlier records keep their wording.

@@ -51,9 +51,9 @@ Words not to use (owner, 2026-09-30 to 2026-10-29): "hub" (say "an entity with N
 | π_f | renumbering (permutation) of facet f's communities | Numbering freedom; Alignment |
 | β_r{k,l} | community pair reconstruction ratio of relational matrix X_r, pair {k,l} | Term 9 |
 | s{k,l} | seesaw score of one comparison (X_{r1} → X_{r2}, {k,l}) | Term 10 |
-| S, S̃ | largest pair score of an ordered relation pair, raw and scaled form | Term 33 |
+| S, S̃ | largest pair score of an ordered pair of relational matrices, raw and scaled form | Term 33 |
 | μ_kl, q_kl | median and 95th percentile of a comparison's seesaw scores over the no-link worlds | Term 33 |
-| S_Σ | summed seesaw score of an ordered relation pair | Term 36 |
+| S_Σ | summed seesaw score of an ordered pair of relational matrices | Term 36 |
 | s_k, S_dim | per-dimension seesaw score of community k; its largest value over k | Term 37 |
 | N (worlds) | number of no-link worlds in a yardstick | Term 10 |
 
@@ -527,7 +527,7 @@ k" below means entities in proportion to their loadings on dimension k.*
      link under that world type, not evidence of no link. Threshold and multiplicity (84 / 60 comparisons) open (point
      2.6 of the RL-538 review).
      *Existence before location (decided 2026-12-11, RL-572–RL-575).* Scores at community pairs sharing a community move
-     together (term 9), so the rule is applied in two steps. **Existence** (term 31): for each ordered relation pair the
+     together (term 9), so the rule is applied in two steps. **Existence** (term 31): for each ordered pair of relational matrices the
      statistic is the largest pair score S (term 33) — raw form primary, scaled form reported beside it — compared with
      the same statistic in each no-link world by the p above; a claim requires S > 0 (scaled form: a positive real score
      at the community pair supplying the maximum), because a negative S with a small p only says the real data are less
@@ -737,10 +737,10 @@ $$
    are of equal size (check C3's randomised start: 0.25–0.30).
 
 31. **Existence claim** *(owner 2026-12-11, RL-572: "I approve the split into existence and location"; entry RL-578)* — the
-   claim that the no-link description fails somewhere in the core matrices of one ordered relation pair (X_{r1} → X_{r2},
+   claim that the no-link description fails somewhere in the core matrices of one ordered pair of relational matrices (X_{r1} → X_{r2},
    sharing a facet): its largest pair score S (term 33) is positive and its p against the no-link worlds is below the
    threshold α (open, point 2.6 of the RL-538 review). Class: an interpretation (term 21) of the existence measurement.
-   Property of an ordered relation pair in one approach. It says that a set of links (term 34) — or another departure
+   Property of an ordered pair of relational matrices in one approach. It says that a set of links (term 34) — or another departure
    from H0 (term 10) — is needed somewhere for this relation pair; it does not say which community pairs carry it
    (location claim, term 32), and a large p is not a claim of no link. Also defined for the whole model (largest score
    over all relation pairs, "a link somewhere in the model"). Records: RL-572, RL-575, RL-576.
@@ -750,11 +750,11 @@ $$
    open and closed community triads; to be designed after the W2 fits), because scores at community pairs sharing a
    community move together (term 9). The community pair supplying the largest pair score is a candidate location, not a
    location claim. Records: RL-571, RL-572.
-33. **Largest pair score** S of an ordered relation pair *(approved by the owner 2026-12-11, RL-573: "I approve largest pair
+33. **Largest pair score** S of an ordered pair of relational matrices *(approved by the owner 2026-12-11, RL-573: "I approve largest pair
    score"; forms decided RL-575: "yes, raw primary with scaled beside, require S > 0"; recipe approved RL-578)*
-   - **Definition.** The largest seesaw score (term 10) over the community pairs of one ordered relation pair.
+   - **Definition.** The largest seesaw score (term 10) over the community pairs of one ordered pair of relational matrices.
    - **Class.** A *measure* (term 21); its comparison with no-link worlds is the existence measurement (term 31).
-   - **Property of what.** One ordered relation pair (X_{r1} → X_{r2}, sharing a facet) and one set of fits: the real
+   - **Property of what.** One ordered pair of relational matrices (X_{r1} → X_{r2}, sharing a facet) and one set of fits: the real
      fits of the recipe, or one world's fits.
    - **What it is not.** Not a location (term 32). Not min-p (each pair's own p, then the smallest; Westfall & Young
      1993): not adopted now, because with 50 worlds and 6 community pairs its smallest attainable value is about
@@ -802,13 +802,13 @@ $$
    generator. Length: 50 sweeps (one sweep = as many proposals as the relation has ties). Checks C1 (small-case
    exactness), C3 (same level from two starts): [design §3.0 and §6](plans/ticket107_layer2/degree_preserving_worlds.md). Records: RL-569–RL-571.
 
-36. **Summed seesaw score** S_Σ of an ordered relation pair *(proposed RL-587; approved by the owner 2026-12-12, RL-590:
+36. **Summed seesaw score** S_Σ of an ordered pair of relational matrices *(proposed RL-587; approved by the owner 2026-12-12, RL-590:
    "I approve the concepts you proposed")*
    - **Status.** Approved as a measure; its role in the stage-2 test (beside or instead of term 33) not decided.
-   - **Definition.** The sum of the positive seesaw scores over all community pairs of one ordered relation pair
+   - **Definition.** The sum of the positive seesaw scores over all community pairs of one ordered pair of relational matrices
      X_{r1} → X_{r2}: the total seesaw evidence, whichever pairs carry it.
    - **Class.** A measure (term 21), computed after the fit.
-   - **Property of what.** One ordered relation pair of relational matrices sharing a facet, summarised over a recipe's
+   - **Property of what.** One ordered pair of relational matrices of relational matrices sharing a facet, summarised over a recipe's
      fits (one fit: the fit itself).
    - **What it is not.** Not a location claim (term 32): it does not say which community pairs carry the evidence. Not a
      count of links.
@@ -831,11 +831,11 @@ $$
 37. **Per-dimension seesaw score** s_k of community (latent dimension) k *(proposed RL-589; approved by the owner
    2026-12-12, RL-590)*
    - **Status.** Approved as a measure; location use needs planted link-set worlds (not designed).
-   - **Definition.** For one ordered relation pair X_{r1} → X_{r2}, the sum of the positive seesaw scores of the community
+   - **Definition.** For one ordered pair of relational matrices X_{r1} → X_{r2}, the sum of the positive seesaw scores of the community
      pairs that include k: the seesaw evidence involving dimension k. S_dim = max_k s_k is its largest value.
    - **Class.** A measure (term 21), computed after the fit.
-   - **Property of what.** One community k and one ordered relation pair, summarised over a recipe's fits; S_dim: the
-     ordered relation pair.
+   - **Property of what.** One community k and one ordered pair of relational matrices, summarised over a recipe's fits; S_dim: the
+     ordered pair of relational matrices.
    - **What it is not.** Not independent across k: every community pair enters two dimensions' scores. Not a location
      claim on its own.
    - **Model level.**
@@ -859,7 +859,11 @@ apply say so. A smaller glossary for the article submission is a future task.
 **Notation note (owner, 2026-12-10, RL-550)** — "relational matrix" means a matrix joining two different facets unless
 stated otherwise; one facet on both sides (article×article) = "same-facet relational matrix". Different relational matrices
 are written X_{r1}, X_{r2}, …; the prime ′ marks only a changed version of the same object (U′ = U S). Older entries using
-r, r′ are read as r1, r2.
+r, r′ are read as r1, r2. **Ordered pair of relational matrices** (owner's wording 2026-12-12, RL-592; replaces "ordered relation
+pair") — two relational matrices sharing a facet, taken in a fixed order X_{r1} → X_{r2}: X_{r1} is tested for
+under-reconstruction of a community pair's ties (β < 1, where a link would sit), X_{r2} for over-reconstruction (β > 1,
+where the imitating mixed loadings add ties); swapping the order is a different comparison. 14 in approach 2, 10 in
+approach 1. Not a cell of a relational matrix.
 
 ## Explanations — answers to frequent questions *(started 2026-11-17 at the owner's request)*
 
