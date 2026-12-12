@@ -8770,3 +8770,17 @@ have time, I would also consider the regularizer option". Decided: article×arti
 stage 4. GLOSSARY term 40 "Per-entity degree term d^(r)" added (approved concept; not in the model, not scheduled; notation row
 added). Regulariser form (GLOSSARY section Regularisers) recorded as a possible future option, not decided. Design doc entry
 2026-12-12. Still open for stage 4: A0 in words (3b); next in the RL-612 order: study B.
+
+### RL-616 — 2026-12-12 — Study B status corrected and options sized (no fits)
+Correction to RL-611: study B is not only a trigger. Standing decisions: two full studies, "whatever is tried on one should be
+tried and tested on another" (RL-290, 2026-11-19); each study chooses its own K and λ_child by the same rules and is also fitted at
+the other's choice (C3, RL-295); stage 1 in both studies, B after A (RL-382, 2026-11-24); robustness arms in B only if A's arm
+changes a conclusion (RL-403 P1) — fired (RL-411/435); damping arm planned for B, "we still focus on study A now" (RL-435).
+Done in B: stage 0 only (B_stage0_pass1–3, repeats, start tests, damping test, swap). Not run in B: stage 1 (decided), stages 2–3.
+No record revises RL-290. Study B in stage 0 (RL-303–306): held-out existence lower (genre ties easier), value equal, seed
+stability lower model-wide (a flatter set of solutions, not explained by each article's tie loss).
+Study A compute, stages 1–3 (sum of fit seconds on RDS): stage 1 4,500 fits 2,683 CPU-h; stage 2 2,400 / 1,867; stage2_K4 500 /
+62; D1 re-check 200 / 31; stage 3 350 / 58; stage 3 K 6 450 / 119 → ≈ 4,820 CPU-h; study B ≈ 10 % more per fit (RL-382).
+Options put to the owner: (a) full repeat (≈ 5,300 CPU-h + stage 4); (b) B at study A's decided settings (K 4, W1, J2, A0,
+article×article kept, r 0.3 with B's basis), the stage-3 comparisons + stage-4 seeds, ≈ 100–200 CPU-h; (c) (b) plus B's own K
+curve (stage 2 in B, ≈ 2,000 CPU-h); (d) stop study B with a recorded reason. Assistant recommends (b) first, then decide on (c).
