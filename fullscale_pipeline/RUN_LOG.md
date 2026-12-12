@@ -8621,3 +8621,8 @@ Journal problem (D1-M4 "more" and D1-M2 "changed"): none — 0 of 10 groups, 0 %
 for J2 and J4 in both approaches; so the owner's RL-444 contingency (journal-shaped communities at the final K) is not
 triggered. Stage-3 post-processing complete (aligned / measures 350 / 350 and 450 / 450; post jobs 25877271 / 25877274,
 empty error logs). Owner to confirm D1 = J2; then stage-3 analysis K 4 and K 6 (owner submits).
+
+### RL-607 — 2026-12-12 — Stage-3 analysis SUBMITTED by the owner (K 4: 26379854; K 6: 26379856)
+Owner submitted both jobs in reply to the D1 = J2 confirmation question (no explicit wording; read as proceeding with
+J2). Both started 16:11:40 (16 cores each). Estimate given: K 4 ≈ 10–20 min, K 6 ≈ 15–30 min (script estimate ≈ 10 min
+was not measured on the full fit set; K 6 has 450 fits vs 350); wall limit 4 h.
