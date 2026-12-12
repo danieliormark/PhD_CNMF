@@ -1,0 +1,92 @@
+stage-1 fits found: {'W0': 40, 'W1': 40, 'W2': 40} (keys = approach, world seed, type, fit seed A/B)
+seed pairs: 60, both fits converged in 60
+
+===== article×article approach =====
+M1 seed agreement: overlap fit A vs fit B, median over worlds (chance) | real seeds (RL-566) | truth -> estimate
+  article      3-5           n     26 | W0 0.911 (0.350) | W1 0.728 (0.412) | W2 0.681 (0.360) | real 0.634 | W2 truth->est 0.392
+  article      6-20          n    760 | W0 0.968 (0.297) | W1 0.760 (0.362) | W2 0.747 (0.310) | real 0.723 | W2 truth->est 0.504
+  article      21-1000000000 n   1350 | W0 0.992 (0.280) | W1 0.867 (0.300) | W2 0.885 (0.293) | real 0.819 | W2 truth->est 0.669
+  child        2-2           n  82431 | W0 0.969 (0.322) | W1 0.872 (0.349) | W2 0.903 (0.380) | real 0.854 | W2 truth->est 0.578
+  child        3-5           n   9812 | W0 0.975 (0.370) | W1 0.883 (0.409) | W2 0.912 (0.434) | real 0.876 | W2 truth->est 0.611
+  child        6-20          n   4162 | W0 0.981 (0.423) | W1 0.894 (0.458) | W2 0.933 (0.486) | real 0.893 | W2 truth->est 0.630
+  child        21-1000000000 n   1445 | W0 0.986 (0.541) | W1 0.900 (0.554) | W2 0.952 (0.573) | real 0.924 | W2 truth->est 0.690
+  journal      1-1           n    215 | W0 0.949 (0.372) | W1 0.759 (0.267) | W2 0.768 (0.250) | real 0.715 | W2 truth->est 0.482
+  journal      2-2           n     51 | W0 0.952 (0.307) | W1 0.731 (0.299) | W2 0.773 (0.289) | real 0.728 | W2 truth->est 0.481
+  journal      3-5           n     64 | W0 0.971 (0.298) | W1 0.786 (0.304) | W2 0.805 (0.302) | real 0.716 | W2 truth->est 0.551
+  journal      6-20          n     33 | W0 0.978 (0.400) | W1 0.754 (0.379) | W2 0.777 (0.366) | real 0.766 | W2 truth->est 0.567
+  journal      21-1000000000 n     21 | W0 0.984 (0.485) | W1 0.873 (0.487) | W2 0.860 (0.486) | real 0.861 | W2 truth->est 0.728
+  organisation 1-1           n   1484 | W0 0.981 (0.404) | W1 0.785 (0.262) | W2 0.772 (0.258) | real 0.722 | W2 truth->est 0.502
+  organisation 2-2           n    443 | W0 0.979 (0.317) | W1 0.814 (0.287) | W2 0.787 (0.269) | real 0.769 | W2 truth->est 0.514
+  organisation 3-5           n    373 | W0 0.988 (0.295) | W1 0.802 (0.323) | W2 0.799 (0.290) | real 0.754 | W2 truth->est 0.536
+  organisation 6-20          n    194 | W0 0.989 (0.363) | W1 0.848 (0.392) | W2 0.823 (0.366) | real 0.780 | W2 truth->est 0.606
+  organisation 21-1000000000 n     17 | W0 0.989 (0.579) | W1 0.877 (0.550) | W2 0.844 (0.558) | real 0.840 | W2 truth->est 0.705
+  parent       2-2           n   1260 | W0 0.947 (0.265) | W1 0.826 (0.263) | W2 0.814 (0.283) | real 0.819 | W2 truth->est 0.441
+  parent       3-5           n  17625 | W0 0.958 (0.264) | W1 0.837 (0.281) | W2 0.838 (0.287) | real 0.829 | W2 truth->est 0.491
+  parent       6-20          n  16734 | W0 0.966 (0.264) | W1 0.848 (0.285) | W2 0.857 (0.315) | real 0.841 | W2 truth->est 0.534
+  parent       21-1000000000 n    364 | W0 0.979 (0.319) | W1 0.871 (0.322) | W2 0.883 (0.374) | real 0.867 | W2 truth->est 0.599
+M2 β baseline: per relational matrix, mean over community pairs of |world median β − real median β|; in brackets the median over pairs of (world − real)
+  article_affiliation    W0 0.059 (-0.047) | W1 0.060 (+0.045) | W2 0.044 (+0.018)
+  article_article        W0 0.224 (+0.053) | W1 0.164 (+0.100) | W2 0.165 (+0.028)
+  article_journal        W0 0.016 (-0.010) | W1 0.026 (-0.006) | W2 0.022 (+0.000)
+  child_article          W0 0.018 (-0.001) | W1 0.016 (+0.011) | W2 0.006 (-0.001)
+  parent_child           W0 0.023 (-0.018) | W1 0.040 (-0.044) | W2 0.035 (-0.024)
+M3 seesaw: per ordered relation pair — largest pair score S of single fits, median [q10, q90] by type; real single-fit median and max of medians; share of world fits with S_w >= real max of medians; paired |s(type) − s(W0)| median vs W0 spread (q90 − q10), over comparisons
+   article_affiliation -> article_article      real -0.006 / -0.010 | W0 -0.002 [-0.016,+0.023] ≥ 0.75 | W1 -0.006 [-0.058,+0.027] ≥ 0.55 | W2 +0.021 [-0.021,+0.054] ≥ 0.80 | paired |Δs| W1 0.122 W2 0.084 vs W0 spread 0.068
+   article_affiliation -> article_journal      real -0.015 / -0.017 | W0 -0.017 [-0.022,-0.005] ≥ 0.50 | W1 -0.005 [-0.034,+0.013] ≥ 0.75 | W2 -0.007 [-0.024,+0.013] ≥ 0.75 | paired |Δs| W1 0.047 W2 0.054 vs W0 spread 0.033
+   article_affiliation -> child_article        real -0.001 / -0.006 | W0 -0.017 [-0.024,-0.009] ≥ 0.10 | W1 +0.019 [-0.007,+0.044] ≥ 0.90 | W2 +0.010 [-0.022,+0.024] ≥ 0.75 | paired |Δs| W1 0.062 W2 0.057 vs W0 spread 0.031
+       article_article -> article_affiliation  real +0.078 / +0.071 | W0 +0.037 [+0.018,+0.064] ≥ 0.10 | W1 +0.085 [+0.030,+0.128] ≥ 0.65 | W2 +0.061 [-0.002,+0.115] ≥ 0.45 | paired |Δs| W1 0.125 W2 0.146 vs W0 spread 0.190
+       article_article -> article_journal      real +0.011 / +0.004 | W0 +0.027 [+0.006,+0.055] ≥ 1.00 | W1 +0.028 [-0.025,+0.061] ≥ 0.65 | W2 +0.038 [-0.001,+0.067] ≥ 0.85 | paired |Δs| W1 0.090 W2 0.108 vs W0 spread 0.168
+       article_article -> child_article        real +0.004 / +0.001 | W0 +0.003 [-0.007,+0.010] ≥ 0.75 | W1 +0.045 [+0.027,+0.055] ≥ 1.00 | W2 +0.009 [-0.012,+0.044] ≥ 0.60 | paired |Δs| W1 0.087 W2 0.102 vs W0 spread 0.165
+       article_journal -> article_affiliation  real +0.007 / -0.001 | W0 +0.028 [+0.012,+0.038] ≥ 1.00 | W1 +0.037 [+0.018,+0.056] ≥ 1.00 | W2 +0.017 [-0.000,+0.037] ≥ 0.95 | paired |Δs| W1 0.034 W2 0.034 vs W0 spread 0.044
+       article_journal -> article_article      real +0.011 / -0.001 | W0 +0.039 [+0.026,+0.055] ≥ 1.00 | W1 +0.015 [-0.013,+0.042] ≥ 0.70 | W2 +0.030 [+0.016,+0.063] ≥ 1.00 | paired |Δs| W1 0.069 W2 0.041 vs W0 spread 0.097
+       article_journal -> child_article        real +0.002 / -0.002 | W0 +0.004 [-0.000,+0.017] ≥ 0.90 | W1 +0.029 [+0.013,+0.047] ≥ 0.95 | W2 +0.007 [-0.002,+0.026] ≥ 0.85 | paired |Δs| W1 0.025 W2 0.026 vs W0 spread 0.024
+         child_article -> article_affiliation  real +0.025 / +0.023 | W0 +0.029 [+0.018,+0.044] ≥ 0.70 | W1 +0.038 [+0.013,+0.056] ≥ 0.70 | W2 +0.046 [+0.011,+0.063] ≥ 0.65 | paired |Δs| W1 0.026 W2 0.027 vs W0 spread 0.020
+         child_article -> article_article      real +0.025 / +0.023 | W0 +0.046 [+0.037,+0.061] ≥ 1.00 | W1 +0.033 [-0.013,+0.059] ≥ 0.65 | W2 +0.025 [+0.011,+0.061] ≥ 0.50 | paired |Δs| W1 0.081 W2 0.046 vs W0 spread 0.121
+         child_article -> article_journal      real +0.023 / +0.022 | W0 +0.014 [+0.006,+0.021] ≥ 0.00 | W1 +0.031 [+0.001,+0.049] ≥ 0.70 | W2 +0.026 [+0.006,+0.047] ≥ 0.55 | paired |Δs| W1 0.024 W2 0.019 vs W0 spread 0.036
+         child_article -> parent_child         real +0.023 / +0.023 | W0 +0.029 [+0.023,+0.034] ≥ 0.90 | W1 +0.017 [+0.004,+0.050] ≥ 0.40 | W2 +0.017 [+0.011,+0.029] ≥ 0.25 | paired |Δs| W1 0.026 W2 0.021 vs W0 spread 0.011
+          parent_child -> child_article        real -0.022 / -0.022 | W0 -0.032 [-0.036,-0.025] ≥ 0.00 | W1 +0.012 [-0.001,+0.018] ≥ 1.00 | W2 +0.008 [-0.009,+0.024] ≥ 0.95 | paired |Δs| W1 0.025 W2 0.021 vs W0 spread 0.013
+
+===== author-facet approach =====
+M1 seed agreement: overlap fit A vs fit B, median over worlds (chance) | real seeds (RL-566) | truth -> estimate
+  article      3-5           n      8 | W0 0.967 (0.423) | W1 0.711 (0.569) | W2 0.615 (0.367) | real 0.700 | W2 truth->est 0.532
+  article      6-20          n    754 | W0 0.983 (0.280) | W1 0.789 (0.481) | W2 0.701 (0.339) | real 0.695 | W2 truth->est 0.488
+  article      21-1000000000 n   1374 | W0 0.991 (0.262) | W1 0.876 (0.285) | W2 0.839 (0.281) | real 0.817 | W2 truth->est 0.685
+  author       1-1           n    561 | W0 0.980 (0.390) | W1 0.801 (0.275) | W2 0.749 (0.255) | real 0.745 | W2 truth->est 0.552
+  author       2-2           n   6905 | W0 0.902 (0.298) | W1 0.745 (0.291) | W2 0.697 (0.285) | real 0.694 | W2 truth->est 0.508
+  author       3-5           n   2444 | W0 0.905 (0.294) | W1 0.775 (0.302) | W2 0.728 (0.306) | real 0.693 | W2 truth->est 0.547
+  author       6-20          n    142 | W0 0.918 (0.318) | W1 0.792 (0.353) | W2 0.738 (0.365) | real 0.661 | W2 truth->est 0.580
+  child        2-2           n  82431 | W0 0.973 (0.320) | W1 0.895 (0.365) | W2 0.867 (0.359) | real 0.860 | W2 truth->est 0.670
+  child        3-5           n   9812 | W0 0.979 (0.365) | W1 0.902 (0.421) | W2 0.877 (0.410) | real 0.885 | W2 truth->est 0.672
+  child        6-20          n   4162 | W0 0.983 (0.424) | W1 0.919 (0.485) | W2 0.904 (0.464) | real 0.900 | W2 truth->est 0.693
+  child        21-1000000000 n   1445 | W0 0.987 (0.549) | W1 0.929 (0.587) | W2 0.923 (0.571) | real 0.930 | W2 truth->est 0.732
+  journal      1-1           n    215 | W0 0.939 (0.356) | W1 0.733 (0.256) | W2 0.738 (0.243) | real 0.719 | W2 truth->est 0.503
+  journal      2-2           n     51 | W0 0.942 (0.346) | W1 0.768 (0.298) | W2 0.699 (0.261) | real 0.731 | W2 truth->est 0.536
+  journal      3-5           n     64 | W0 0.969 (0.292) | W1 0.803 (0.316) | W2 0.736 (0.300) | real 0.706 | W2 truth->est 0.529
+  journal      6-20          n     33 | W0 0.983 (0.403) | W1 0.823 (0.388) | W2 0.742 (0.384) | real 0.771 | W2 truth->est 0.614
+  journal      21-1000000000 n     21 | W0 0.987 (0.522) | W1 0.874 (0.464) | W2 0.852 (0.441) | real 0.871 | W2 truth->est 0.702
+  organisation 1-1           n    936 | W0 0.826 (0.368) | W1 0.686 (0.268) | W2 0.646 (0.266) | real 0.681 | W2 truth->est 0.380
+  organisation 2-2           n    380 | W0 0.823 (0.300) | W1 0.666 (0.246) | W2 0.643 (0.247) | real 0.677 | W2 truth->est 0.412
+  organisation 3-5           n    597 | W0 0.846 (0.271) | W1 0.683 (0.263) | W2 0.624 (0.261) | real 0.687 | W2 truth->est 0.433
+  organisation 6-20          n    496 | W0 0.896 (0.260) | W1 0.742 (0.255) | W2 0.664 (0.259) | real 0.658 | W2 truth->est 0.505
+  organisation 21-1000000000 n    102 | W0 0.941 (0.288) | W1 0.807 (0.280) | W2 0.726 (0.304) | real 0.644 | W2 truth->est 0.630
+  parent       2-2           n   1260 | W0 0.954 (0.274) | W1 0.844 (0.264) | W2 0.810 (0.262) | real 0.810 | W2 truth->est 0.468
+  parent       3-5           n  17625 | W0 0.961 (0.263) | W1 0.833 (0.286) | W2 0.823 (0.276) | real 0.826 | W2 truth->est 0.520
+  parent       6-20          n  16734 | W0 0.968 (0.265) | W1 0.840 (0.304) | W2 0.833 (0.301) | real 0.846 | W2 truth->est 0.560
+  parent       21-1000000000 n    364 | W0 0.981 (0.320) | W1 0.854 (0.354) | W2 0.855 (0.368) | real 0.866 | W2 truth->est 0.603
+M2 β baseline: per relational matrix, mean over community pairs of |world median β − real median β|; in brackets the median over pairs of (world − real)
+  article_journal        W0 0.005 (-0.001) | W1 0.011 (-0.006) | W2 0.015 (+0.005)
+  author_affiliation     W0 0.088 (-0.077) | W1 0.045 (-0.043) | W2 0.043 (-0.015)
+  author_article         W0 0.127 (+0.128) | W1 0.074 (+0.055) | W2 0.035 (+0.008)
+  child_article          W0 0.016 (-0.002) | W1 0.016 (+0.007) | W2 0.010 (+0.010)
+  parent_child           W0 0.025 (-0.025) | W1 0.039 (-0.041) | W2 0.040 (-0.037)
+M3 seesaw: per ordered relation pair — largest pair score S of single fits, median [q10, q90] by type; real single-fit median and max of medians; share of world fits with S_w >= real max of medians; paired |s(type) − s(W0)| median vs W0 spread (q90 − q10), over comparisons
+       article_journal -> author_article       real +0.019 / +0.010 | W0 +0.038 [+0.022,+0.077] ≥ 1.00 | W1 +0.044 [+0.023,+0.073] ≥ 0.90 | W2 +0.033 [+0.007,+0.068] ≥ 0.80 | paired |Δs| W1 0.042 W2 0.047 vs W0 spread 0.047
+       article_journal -> child_article        real +0.005 / +0.003 | W0 +0.004 [-0.002,+0.009] ≥ 0.60 | W1 +0.032 [+0.011,+0.066] ≥ 0.95 | W2 +0.007 [-0.000,+0.041] ≥ 0.70 | paired |Δs| W1 0.023 W2 0.023 vs W0 spread 0.015
+    author_affiliation -> author_article       real -0.001 / -0.003 | W0 +0.052 [+0.026,+0.074] ≥ 1.00 | W1 +0.045 [-0.011,+0.087] ≥ 0.80 | W2 +0.038 [-0.008,+0.072] ≥ 0.80 | paired |Δs| W1 0.076 W2 0.069 vs W0 spread 0.056
+        author_article -> article_journal      real -0.004 / -0.009 | W0 -0.088 [-0.144,-0.073] ≥ 0.00 | W1 -0.004 [-0.033,+0.020] ≥ 0.60 | W2 +0.004 [-0.010,+0.061] ≥ 0.85 | paired |Δs| W1 0.111 W2 0.121 vs W0 spread 0.087
+        author_article -> author_affiliation   real +0.035 / +0.033 | W0 -0.088 [-0.144,-0.073] ≥ 0.00 | W1 +0.038 [-0.025,+0.114] ≥ 0.55 | W2 +0.059 [+0.013,+0.092] ≥ 0.80 | paired |Δs| W1 0.112 W2 0.131 vs W0 spread 0.087
+        author_article -> child_article        real +0.000 / -0.001 | W0 -0.088 [-0.144,-0.073] ≥ 0.00 | W1 +0.054 [+0.021,+0.067] ≥ 0.95 | W2 +0.024 [-0.008,+0.051] ≥ 0.80 | paired |Δs| W1 0.126 W2 0.129 vs W0 spread 0.087
+         child_article -> article_journal      real +0.014 / +0.013 | W0 +0.013 [-0.001,+0.020] ≥ 0.50 | W1 +0.008 [-0.006,+0.028] ≥ 0.40 | W2 +0.011 [-0.005,+0.047] ≥ 0.40 | paired |Δs| W1 0.028 W2 0.026 vs W0 spread 0.041
+         child_article -> author_article       real +0.025 / +0.024 | W0 +0.059 [+0.051,+0.064] ≥ 1.00 | W1 +0.029 [+0.013,+0.063] ≥ 0.70 | W2 +0.050 [+0.011,+0.060] ≥ 0.60 | paired |Δs| W1 0.045 W2 0.042 vs W0 spread 0.011
+         child_article -> parent_child         real +0.025 / +0.024 | W0 +0.028 [+0.024,+0.030] ≥ 0.75 | W1 +0.025 [+0.013,+0.039] ≥ 0.60 | W2 +0.014 [+0.008,+0.036] ≥ 0.30 | paired |Δs| W1 0.026 W2 0.023 vs W0 spread 0.009
+          parent_child -> child_article        real -0.020 / -0.020 | W0 -0.030 [-0.034,-0.024] ≥ 0.00 | W1 +0.008 [-0.008,+0.023] ≥ 1.00 | W2 +0.006 [-0.013,+0.025] ≥ 0.90 | paired |Δs| W1 0.021 W2 0.020 vs W0 spread 0.011

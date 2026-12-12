@@ -1,0 +1,35 @@
+approach 2: 21 cells; real seed pairs n 10: cell-mean gap to real median q10 -0.017 q90 +0.010 (sd 0.012)
+  W0: worlds 10  gap median +0.175 [q10 +0.170, q90 +0.177]  |gap| median 0.175
+  W1: worlds 10  gap median +0.004 [q10 -0.090, q90 +0.091]  |gap| median 0.072
+  W2: worlds 10  gap median +0.034 [q10 -0.097, q90 +0.065]  |gap| median 0.046
+  paired |gap W2| - |gap W1| over 10 worlds: median -0.022, W2 closer in 7/10
+    article      W1 +0.066  W2 +0.036
+    child        W1 +0.001  W2 +0.039
+    journal      W1 +0.022  W2 +0.048
+    organisation W1 +0.054  W2 +0.039
+    parent       W1 +0.006  W2 +0.009
+approach 1: 25 cells; real seed pairs n 10: cell-mean gap to real median q10 -0.024 q90 +0.008 (sd 0.017)
+  W0: worlds 10  gap median +0.179 [q10 +0.151, q90 +0.187]  |gap| median 0.179
+  W1: worlds 10  gap median +0.049 [q10 -0.040, q90 +0.071]  |gap| median 0.049
+  W2: worlds 10  gap median +0.004 [q10 -0.196, q90 +0.068]  |gap| median 0.079
+  paired |gap W2| - |gap W1| over 10 worlds: median +0.015, W2 closer in 5/10
+    article      W1 +0.067  W2 -0.006
+    author       W1 +0.079  W2 +0.034
+    child        W1 +0.017  W2 -0.002
+    journal      W1 +0.035  W2 -0.002
+    organisation W1 +0.053  W2 -0.000
+    parent       W1 +0.006  W2 -0.007
+
+bootstrap over worlds (2,000 resamples, worlds drawn with replacement, both fits of a world kept together)
+approach 2 M1 median paired |gap W2|-|gap W1| -0.022, 90% interval [-0.048, +0.008]
+   M2 article_affiliation    W2 - W1 -0.016  90% [-0.040, +0.018]
+   M2 article_article        W2 - W1 +0.001  90% [-0.054, +0.085]
+   M2 article_journal        W2 - W1 -0.004  90% [-0.013, +0.006]
+   M2 child_article          W2 - W1 -0.010  90% [-0.012, +0.004]
+   M2 parent_child           W2 - W1 -0.004  90% [-0.010, +0.006]
+approach 1 M1 median paired |gap W2|-|gap W1| +0.015, 90% interval [-0.017, +0.118]
+   M2 article_journal        W2 - W1 +0.004  90% [-0.012, +0.017]
+   M2 author_affiliation     W2 - W1 -0.002  90% [-0.054, +0.015]
+   M2 author_article         W2 - W1 -0.039  90% [-0.054, +0.004]
+   M2 child_article          W2 - W1 -0.006  90% [-0.010, +0.010]
+   M2 parent_child           W2 - W1 +0.001  90% [-0.011, +0.005]

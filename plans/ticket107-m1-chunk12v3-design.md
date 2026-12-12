@@ -3938,3 +3938,9 @@ refitted as the worlds; H1 one-sided). Like-for-like checked on saved fits: the 
 ≈ 0.007 above the 50-fit median at the candidate; seed noise dominates hold-out noise (sd 0.042 vs 0.013). No-link worlds
 show a β baseline away from 1 (2–5 %). Decided (owner): staged yardstick — stage 1 80-fit W1/W2 job, stage 2 50 worlds ×
 10 fits with a matching 10-fit real recipe. Glossary terms 8–10, E14 updated; terms 31–35 added; proofs R12.]*
+
+*[2026-12-12, **RL-583**: Decided (owner): the stage-2 world type is the one whose fits look most like the real fits.
+Stage 1 (80 fits) measured: W1 and W2 are not separable on two-fit agreement (both far closer to real than W0; worlds
+spread bimodally around the real value) or on the β baseline (all 90 % intervals contain 0). Under both, the
+article×article → article×affiliation and author×article → author×affiliation single-fit scores are no longer unusual
+(45–80 % of world fits at or above the real value). W2 recommended; not decided.]*

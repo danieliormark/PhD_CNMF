@@ -2329,3 +2329,14 @@ Built, checked (defaults bit-identical; hold-out groups disjoint), smoke-tested 
 
 RL-580: author-facet approach in stage 1 (40/80) and now in stage 2 (worlds 11–50 from world 1's spec; 1,000 stage-2 fits ≈ 180 CPU-h for both approaches). Article×article values: real atypicality sd 0.43, 12 % >2× off; (b) rank 0.91 median world/real total, atypical articles pulled to their tie-count prediction (1.52× / 0.66× for lowest / highest 10 %). RL-581: owner chose (b); `fit/slurm/jobs_degree_worlds_s1.jsonl` written (80 jobs); owner submits `bash fit/slurm/degree_worlds_s1.sh`. Next: stage-1 readings script while fits run.
 
+
+## Latest output (43) (2026-12-12, stage-1 measured; RL-583)
+- Owner decided the criterion: stage-2 world type = the type whose fits look most like the real fits.
+- Job 26342147 finished (80 / 80, 36 min). Measurements: `fit/results/degree_worlds/s1_readings_rl583.log`,
+  `s1_choice_summary_rl583.log`.
+- W1 vs W2 not separable (two-fit agreement and β baseline: bootstrap intervals contain 0). Worlds' two-fit agreement
+  is bimodal around the real value; real seed pairs are tight (sd 0.012–0.017).
+- Candidate pairs (article×article → article×affiliation; author×article → author×affiliation) no longer unusual under
+  W1 / W2 (45–80 % of single world fits ≥ real). Provisional; stage 2 decides.
+- Waiting for the owner: choice of stage-2 type (W2 recommended). Then build stage-2 jobs:
+  `python -m fit.degree_worlds_jobs stage2 --type W2 --approach 1|2 --worlds 50 --aa-values rank`.

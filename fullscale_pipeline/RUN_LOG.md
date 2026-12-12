@@ -8279,3 +8279,29 @@ single fits by type vs the real single-fit median and max of medians, share of w
 (scratch output): all three parts run; M2 empty there by design (needs ≥ 5 world fits per type). Expected cost of the
 real run: ≈ 120 world regenerations (W1/W2 ≈ 2 min each) ≈ 20–25 min on incline with 10 processes; to be run with the
 owner's permission after the fits finish. Choice of world type for stage 2: proposed criterion to the owner (not decided).
+
+### RL-583 — 2026-12-12 — Stage-1 job FINISHED; stage-1 measurements run; W1 and W2 not separable; candidate pair no longer stands out
+Owner: "I agree with the selection of type whose fits look most like the real fits. It appears that job 1 is already
+performed" — criterion DECIDED (owner): stage-2 world type = the type whose fits look most like the real fits (the
+tie-break proposed in RL-582 is my proposal, not decided). Job 26342147: 80 / 80 fits done, no errors, tasks 21:50 →
+22:26 (36 min). Measurements (incline, saved fits; `fit/degree_worlds_s1_readings.py`, output
+`fit/results/degree_worlds/s1_readings_rl583.{json,log}`; summary and bootstrap `fit/s1_choice_summary_rl583.py` →
+`s1_choice_summary_rl583.log`). 60 seed pairs, all fits converged.
+- M1 (two-fit overlap minus real seed-to-seed median, mean over facet × tie-count band cells, per world): W0 +0.175 /
+  +0.179 (approach 2 / 1, all worlds); W1 median +0.004 / +0.049, |gap| median 0.072 / 0.049; W2 +0.034 / +0.004, |gap|
+  0.046 / 0.079. Real seed pairs' own spread of the same quantity: sd 0.012 / 0.017. Worlds spread far wider and
+  bimodally: most worlds +0.03 to +0.11 (fits agree more than real), some −0.08 to −0.23 (approach 1 W2: worlds 1, 4, 5,
+  9) where the two fits disagree; truth → estimate is 0.50–0.78 in both fits there, so neither fit simply lost the truth.
+  Paired |gap W2| − |gap W1| median −0.022 [90 % bootstrap over worlds −0.048, +0.008] (approach 2; W2 closer 7 / 10),
+  +0.015 [−0.017, +0.118] (approach 1; 5 / 10). Not separable.
+- M2 (mean over community pairs of |world median β − real median β|): W2 − W1 between −0.039 and +0.004 per relational
+  matrix; every 90 % bootstrap interval contains 0 (largest: author×article −0.039 [−0.054, +0.004]; child×article
+  approach 2 −0.010 [−0.012, +0.004]). Both well below W0 for author×article (W0 0.127, W1 0.074, W2 0.035) and
+  article×article (0.224 / 0.164 / 0.165).
+- M3 (descriptive, single fits): article×article → article×affiliation real single-fit median 0.078, max of medians
+  0.071; W0 0.037 (10 % of fits ≥ 0.071), W1 0.085 (65 %), W2 0.061 (45 %). Author-facet author×article →
+  author×affiliation real 0.035 / 0.033; W0 −0.088 (0 %), W1 0.038 (55 %), W2 0.059 (80 %). Several pairs where real
+  scores are ≤ 0 score above real in W1 / W2 (parent×child → child×article ≥ real in 100 % / 90–95 %).
+Interpretation (provisional; the stage-2 recipe decides): under both richer no-link worlds the candidate scores are no
+longer unusual, and the richer worlds produce positive scores in pairs where real data show none. Recommendation to the
+owner: W2 (not decided).
