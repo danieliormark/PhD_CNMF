@@ -3955,3 +3955,9 @@ between-world part (sd 0.040 for article×article → article×affiliation) is a
 planted link sizes for any M. M 50 (owner: affordable if it gives an advantage) helps the author-facet pair and the
 semantic pairs and uses all 50 real fits as the real side. Stage 2 = W2 × both approaches × 50 worlds × 10 hold-out
 groups × 5 starts, 5,000 fits in two parts (worlds 1–20, then 21–50 after re-measuring the spread).]*
+
+*[2026-12-12, **RL-587–RL-590**: Seesaw discussed at the research level (do kinds of relation link the latent dimensions
+differently; only such differences are identifiable, R12). Summed and per-dimension seesaw scores approved (GLOSSARY 36,
+37). On saved fits: for the article×article → article×affiliation pair the summed score detects a planted two-link
+article×article set at ρ 0.3 (power 0.87 vs 0.02 for the largest pair score); the largest pair score is better for
+concentrated evidence and in the author-facet approach; the per-dimension maximum never wins. Stage-2 statistic open.]*

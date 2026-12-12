@@ -8393,3 +8393,27 @@ mixed loadings of entities. Pairwise seesaw = one pair of dimensions, one ordere
 location needs planted link-set worlds). K-general view = compare the whole link sets of two relational matrices (term
 34); candidate measures: summed seesaw score (proposed RL-587) and a per-dimension sum Σ_{l≠k} max(0, s{k,l}) (proposed
 here, not decided; new measure). Yardstick, existence/location split and "not detectable ≠ no link" unchanged.
+
+### RL-590 — 2026-12-12 — Concepts approved (GLOSSARY 36, 37); S vs S_Σ vs S_dim compared on saved fits
+Owner: "1. why does a location claim on pairwise seesaw require planted link-set worlds and what these worlds are? how
+are they different from W2 worlds we already produced? 2. I approve the concepts you proposed. Once I understand point
+1, you can compare …". **Decided:** summed seesaw score S_Σ and per-dimension seesaw score s_k (S_dim = max_k s_k)
+approved as measures → GLOSSARY terms 36, 37 + notation rows; role in the stage-2 test not decided. The comparison was
+run in parallel with the explanation of point 1 (saved fits, 28 s; the owner's "once I understand point 1" — results
+held for the reply after the explanation). `fit/seesaw_measures_compare_rl590.py` →
+`fit/results/degree_worlds/seesaw_measures_compare_rl590.log`. Recipe form for all three (per-pair medians, then the
+measure); (A) W2 no-link spread at M 50, N 50 (RL-584 noise model); (B) planted shifts (links at {0,1} and {2,3} of r1,
+W0-type worlds: approach 2 RL-503, 16–20 fits per cell; approach 1 RL-518 author×article ρ 0.3, 10 fits) and power of
+the stage-2 test for those shifts against the W2 null. Main results:
+- article×article → article×affiliation: MDE80 S 0.125, S_Σ 0.135, S_dim 0.135 (same spread). Planted article×article
+  link ρ 0.3: shift S +0.057 (power 0.02), S_Σ +0.137 (0.87), S_dim +0.073 (0.00); ρ 0.1: S_Σ +0.094 (0.04); ρ 0.6 kept
+  in the core. The S_Σ gain uses evidence spread over several pairs; the planted set has two links, which favours a sum.
+- S better where evidence is concentrated: parent×child ρ 0.1 → child×article S power 1.00 vs S_Σ 0.00; approach 1
+  author×article ρ 0.3: S detects at all three r2 (shifts 0.11–0.27, power 1.00), S_Σ only at author×affiliation.
+- S_dim never better than both others.
+- Artefact: where every no-link pair median is negative, S_Σ and S_dim have a point-mass null at 0 (null sd 0.000);
+  their power at shift 0 then reads ≈ 0.5 instead of α and MDE80 0.005 — not usable; such rows need a positive-real-
+  score rule (term 33's S > 0).
+- Location (single planted fits, largest pair is a planted pair; chance 2/6): 0.88–1.00 where a measure detects;
+  0.20–0.24 at article×article → child×article (below chance).
+Reading: no measure dominates; choice for stage 2 open (proposal to the owner).

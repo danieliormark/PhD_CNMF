@@ -2353,3 +2353,12 @@ RL-580: author-facet approach in stage 1 (40/80) and now in stage 2 (worlds 11�
 - Stage-2 jobs built and smoke-tested: part 1 (worlds 1–20, 2,000 fits) `bash fit/slurm/degree_worlds_s2_part1.sh`;
   part 2 (worlds 21–50, 3,000 fits) `degree_worlds_s2_part2.sh`. Real side = all 50 real stage-2 K-4 fits.
 - Next: owner submits part 1; then re-measure null spread / MDE on worlds 1–20; stage-2 analysis script still to write.
+
+## Latest output (46) (2026-12-12, seesaw measures; RL-587–RL-590)
+- recon_kk rearrangement checked (SymPy, random, real fits; RL-588). GLOSSARY terms 36 (summed seesaw score S_Σ) and
+  37 (per-dimension seesaw score s_k, S_dim) approved and written.
+- Comparison (RL-590, `fit/results/degree_worlds/seesaw_measures_compare_rl590.log`): S_Σ detects the planted two-link
+  article×article set at ρ 0.3 against the W2 null (power 0.87 vs S 0.02); S better for concentrated evidence and in
+  approach 1; S_dim never best; point-mass-null artefact for S_Σ / S_dim where all no-link medians are negative.
+- Owner can submit stage-2 part 1 (`bash fit/slurm/degree_worlds_s2_part1.sh`); statistic choice open; location claims
+  need planted link-set worlds (explained to the owner).

@@ -53,6 +53,8 @@ Words not to use (owner, 2026-09-30 to 2026-10-29): "hub" (say "an entity with N
 | s{k,l} | seesaw score of one comparison (X_{r1} → X_{r2}, {k,l}) | Term 10 |
 | S, S̃ | largest pair score of an ordered relation pair, raw and scaled form | Term 33 |
 | μ_kl, q_kl | median and 95th percentile of a comparison's seesaw scores over the no-link worlds | Term 33 |
+| S_Σ | summed seesaw score of an ordered relation pair | Term 36 |
+| s_k, S_dim | per-dimension seesaw score of community k; its largest value over k | Term 37 |
 | N (worlds) | number of no-link worlds in a yardstick | Term 10 |
 
 **Resolved clash (2026-10-29):** "d" had been used both for the distance between membership shares and for an entity's
@@ -800,7 +802,56 @@ $$
    generator. Length: 50 sweeps (one sweep = as many proposals as the relation has ties). Checks C1 (small-case
    exactness), C3 (same level from two starts): [design §3.0 and §6](plans/ticket107_layer2/degree_preserving_worlds.md). Records: RL-569–RL-571.
 
-**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21, 33) have the fields: status;
+36. **Summed seesaw score** S_Σ of an ordered relation pair *(proposed RL-587; approved by the owner 2026-12-12, RL-590:
+   "I approve the concepts you proposed")*
+   - **Status.** Approved as a measure; its role in the stage-2 test (beside or instead of term 33) not decided.
+   - **Definition.** The sum of the positive seesaw scores over all community pairs of one ordered relation pair
+     X_{r1} → X_{r2}: the total seesaw evidence, whichever pairs carry it.
+   - **Class.** A measure (term 21), computed after the fit.
+   - **Property of what.** One ordered relation pair of relational matrices sharing a facet, summarised over a recipe's
+     fits (one fit: the fit itself).
+   - **What it is not.** Not a location claim (term 32): it does not say which community pairs carry the evidence. Not a
+     count of links.
+   - **Model level.** With s{k,l} the seesaw score (term 10), summarised over the recipe's fits by the median as in term 33:
+     $$S_\Sigma = \sum_{k<l} \max\big(0,\ \operatorname{median}\ s\{k,l\}\big)$$
+     Pairs with no seesaw contribute 0; K(K−1)/2 pairs (6 at K = 4).
+   - **Worked example (made up).** Median scores {0,1} −0.10, {0,2} 0.01, {0,3} −0.05, {1,2} 0.06, {1,3} 0.00,
+     {2,3} −0.02: S_Σ = 0.01 + 0.06 = 0.07 (S = 0.06). A spread pattern with 0.03 at each of {0,1}, {1,2} and {0,2}
+     and no positive score elsewhere: S_Σ = 0.09, S = 0.03.
+   - **Interpretation rule and yardstick.** As term 10 and 33: p from the same measure in no-link worlds with the same
+     recipe. S_Σ ≥ 0 always, so the condition S > 0 of term 33 becomes: at least one positive median score
+     (S_Σ > 0); the evidence is the comparison with the no-link worlds, as for S.
+     Threshold α open.
+   - **Role by research stage.** *Stages 0–2:* none. *Stage 3:* candidate existence statistic for link sets spread over
+     several community pairs (open triads, one community linked to several others; RL-546, RL-571).
+   - **Limits.** Pools noise from pairs without evidence, so it can lose power against a single-pair link; positive parts
+     of medians, so the no-link value is above 0.
+   - **Related.** Terms 10, 31, 33, 34, 37; E14.
+   - **Records.** RL-587, RL-589, RL-590.
+37. **Per-dimension seesaw score** s_k of community (latent dimension) k *(proposed RL-589; approved by the owner
+   2026-12-12, RL-590)*
+   - **Status.** Approved as a measure; location use needs planted link-set worlds (not designed).
+   - **Definition.** For one ordered relation pair X_{r1} → X_{r2}, the sum of the positive seesaw scores of the community
+     pairs that include k: the seesaw evidence involving dimension k. S_dim = max_k s_k is its largest value.
+   - **Class.** A measure (term 21), computed after the fit.
+   - **Property of what.** One community k and one ordered relation pair, summarised over a recipe's fits; S_dim: the
+     ordered relation pair.
+   - **What it is not.** Not independent across k: every community pair enters two dimensions' scores. Not a location
+     claim on its own.
+   - **Model level.**
+     $$s_k = \sum_{l \ne k} \max\big(0,\ \operatorname{median}\ s\{k,l\}\big), \qquad S_\text{dim} = \max_k s_k$$
+   - **Worked example (made up).** With the medians of term 36: s_0 = 0.01, s_1 = 0.06, s_2 = 0.07, s_3 = 0;
+     S_dim = 0.07 at dimension 2.
+   - **Interpretation rule and yardstick.** As term 36 for S_dim. A large s_k with small scores at the other dimensions
+     would point to dimension k being linked differently in the two relational matrices; which dimension, only after
+     planted link-set worlds show how often a link at k gives the largest s_k.
+   - **Role by research stage.** *Stages 0–2:* none. *Stage 3:* candidate statistic for one community linked to several
+     others in one relation only.
+   - **Limits.** As term 36; uncalibrated for location.
+   - **Related.** Terms 10, 32, 33, 34, 36.
+   - **Records.** RL-589, RL-590.
+
+**Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21, 33, 36, 37) have the fields: status;
 definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to
 the records); interpretation rule and yardstick; role by research stage; limits; related; records. Fields that do not
 apply say so. A smaller glossary for the article submission is a future task.
