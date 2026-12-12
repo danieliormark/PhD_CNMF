@@ -8699,3 +8699,23 @@ Interpretation (assistant; no decision): unlike organisations (RL-609), the arti
 reproduces articles' child ties less well than degree-only for more articles (−0.069 of articles), in line with its lower idea
 coherence (RL-473); about 44 % of the gap is a degree-type effect of approach 2's own social relations. Most failures in both
 approaches come from the single journal tie of articles with few child ties (shared, not approach-specific).
+
+### RL-611 — 2026-12-12 — Owner proposes reporting both approaches after stage 4 (not yet decided); review of stage-3 triggers (no computation)
+Owner: "I would actually consider reporting both approaches 1 and 2 after step 4 as both of them can be useful for different
+purposes. Approach 1 can be used for the post-hoc analysis for authors metadata while approach 2 for posthoc analysis on
+author collectives based on aggregated authors metadata" — recorded as the owner's proposal; confirmation asked. Consistent
+with spec Table 2 (3a equivalent + memberships changed → report both); stage 4 already plans 100 seeds per approach (RL-501).
+Earlier in this exchange (no computation): loss weighting of the comparison (W1: Frobenius-normalised visible matrices, GKL,
+w_r = 0.5 per domain split equally, λ_child = 0.3 × basis; pull shares semantic 0.84 / 0.92, realised shares 0.81 / 1.00;
+approach comparison weighting-dependent: approach 1 better at semantic share 0.65); AP is the 3a primary measure S; why AP
+rather than cutoff measures (recall / precision / F1 need a cutoff; R-precision offered, not proposed).
+Trigger review (owner: "were there any signals on any problems we discussed that fired?"):
+* not fired: stability gate (C10); RL-444 journal contingency at W1 (0 journal-shaped communities per fit at K 4 J2); RL-430
+  D1 contradiction (rule → J2); 3c "misleads" fallback (article×article as regulariser) — redundant; team-shaped none.
+* fired, to the owner (no automatic action): 3a memberships changed (choice of lead → owner's proposal above); 3b B1 readings
+  disagree (moot, B2 fails → A0); all 3d flags (D-a, D-b misleads + memberships changed; D-a more journal-shaped; D-c journal
+  problem at 0.65 only; D-d approach comparison differs at 0.65); K 6: 3a inconclusive (report both, no ranking).
+* open from stage 1: RL-403 P1 / RL-411 — a robustness arm changing memberships (≥ 5 %, Holm) triggers study B (build without
+  genre hyperedges, RL-293); fired in stage 1 for J2_s065 and J1_s065 in both approaches (RL-434/436 flags), owner then: study A
+  first. Stage 3 repeats the signal at K 4 (memberships drop D-a 0.229 / 0.266, D-b 0.073 / 0.218). No later record runs or
+  drops study B → put to the owner.
