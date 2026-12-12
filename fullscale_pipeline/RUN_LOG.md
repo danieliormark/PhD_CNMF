@@ -8763,3 +8763,10 @@ comes from article loadings that do not track co-author degree (shared with the 
 such; rank 4 cannot reproduce individual pair ties in any of the models (R holds in that absolute sense only). Correction
 to the assistant's RL-613 explanation. Possible remedy (not proposed for stage 4): a per-article degree term for
 article×article (a model change).
+
+### RL-615 — 2026-12-12 — article×article kept in approach 2 (owner); per-entity degree term approved as a concept; regulariser as a future option (no computation)
+Owner: "I agree to keep article*article for approach 2. I also approve the concept you proposed. But if in the future we would
+have time, I would also consider the regularizer option". Decided: article×article stays a fitted relation in approach 2 for
+stage 4. GLOSSARY term 40 "Per-entity degree term d^(r)" added (approved concept; not in the model, not scheduled; notation row
+added). Regulariser form (GLOSSARY section Regularisers) recorded as a possible future option, not decided. Design doc entry
+2026-12-12. Still open for stage 4: A0 in words (3b); next in the RL-612 order: study B.

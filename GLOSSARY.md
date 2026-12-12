@@ -54,6 +54,7 @@ Words not to use (owner, 2026-09-30 to 2026-10-29): "hub" (say "an entity with N
 | S, S̃ | largest pair score of an ordered pair of relational matrices, raw and scaled form | Term 33 |
 | μ_kl, q_kl | median and 95th percentile of a comparison's seesaw scores over the no-link worlds | Term 33 |
 | S_Σ | summed seesaw score of an ordered pair of relational matrices | Term 36 |
+| d^(r)_i | per-entity degree term of entity i in relational matrix X_r (proposed extension, not in the model) | Term 40 |
 | s_k, S_dim | per-dimension seesaw score of community k; its largest value over k | Term 37 |
 | — | seesaw profile; compatible set of link configurations | Terms 38, 39 |
 | N (worlds) | number of no-link worlds in a yardstick | Term 10 |
@@ -892,6 +893,35 @@ $$
    - **Role by research stage.** *Stage 3:* location claim of the seesaw measurement.
    - **Limits.** Only configurations that were planted can be found compatible.
    - **Related.** Terms 32, 34, 38. **Records.** RL-593, RL-594.
+
+40. **Per-entity degree term** d^(r) of a social relational matrix *(proposed RL-614; approved by the owner 2026-12-12, RL-615:
+   "I also approve the concept you proposed")*
+   - **Status.** Approved as a concept; not in the model, not scheduled (owner: possible later improvement). Not used in
+     stage 4.
+   - **Definition.** A vector of non-negative, entity-specific scale factors d^(r)_i that enters only relational matrix X_r,
+     so the fit can match each entity's tie total in X_r without changing its loadings (its memberships in every relation).
+   - **Class.** A model component (a proposed extension of the model; term 21 classes do not cover model parameters).
+     **Property of what.** One relational matrix of one approach, at the entities of one facet.
+   - **What it is not.** Not a regulariser (it is fitted to X_r, not a penalty); not a column weight (one value per entity,
+     not per community); not the degree-only reference (E11), which has no communities.
+   - **Model level.** For the same-facet matrix article×article:
+     $$\hat x_{ij} = d_i\, d_j \sum_k\sum_l U^{(\text{article})}_{ik}\, Z^{(r)}_{kl}\, U^{(\text{article})}_{jl}$$
+     for article×affiliation the factor multiplies the article side only. A common factor of all d_i can be moved into
+     Z^(r), so the vector is fixed up to scale (for example, geometric mean 1). Because U^(article) also enters the semantic
+     relations, d^(r) is not absorbable into U^(article): it is the extra freedom that lets X_r's row totals differ from the
+     article's overall loading mass.
+   - **Worked example (made up).** Articles A and B have equal loadings, but A has 4 co-author ties and B 1. Without d the
+     fit gives both the same co-author weight; with d_A = 2, d_B = 0.5 (geometric mean 1) A's reconstructed row total is 4×
+     B's, as observed.
+   - **Interpretation rule and yardstick.** Would be judged as in RL-614: c of X_r against the degree-only reference, and
+     held-out AP where X_r has hidden cells (article×affiliation), with seed SD as yardstick.
+   - **Role by research stage.** None yet. Motivation: RL-609 (organisations: approach 2's article×affiliation row totals
+     Spearman 0.09) and RL-614 (article×article: the fit loses to degree-only by 18 %, while the fitted communities with true
+     row totals beat it by 15–17 %).
+   - **Limits.** Adds N_f parameters per relational matrix; may let a matrix's degree pattern be fitted without community
+     information (a check would compare memberships with and without it).
+   - **Related.** E11 (degree-only reference); "Regulariser" (section Regularisers), the alternative the owner would also
+     consider for article×article. **Records.** RL-609, RL-614, RL-615.
 
 **Entry structure (owner, 2026-12-11, RL-559)** — restructured entries (so far terms 8, 9, 10, 21, 33, 36–39) have the fields: status;
 definition; class (term 21); property of what; what it is not; model level; worked example (made up — results belong to

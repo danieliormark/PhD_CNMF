@@ -3994,3 +3994,10 @@ equivalent with memberships changed (spec Table 2: report both); 3b A1 fails B2 
 3d 0.65 flags all fired → to the owner, W1 stays main (RL-368). Organisation placed share not comparable across approaches
 (RL-609); article placement gap partly substantive (RL-610). Study B trigger (RL-403/411) still open (RL-611). Stage 4 =
 100 seeds per approach at K 4 (RL-501), both approaches, each reported for its purpose; neither ranked as the lead.]*
+
+*[2026-12-12, **RL-613–RL-615 — stage-4 settings**: W1 kept (owner: "I agree to keep the w1 weighting scheme");
+article×article kept as a fitted relation in approach 2 (owner: "I agree to keep article*article for approach 2"; spec
+Table 4 default). Why its fit loses to degree-only (c −0.180): the fit does not reproduce articles' co-author totals; the
+fitted communities with true totals beat degree-only by 15–17 % (RL-614). Per-entity degree term (GLOSSARY term 40) approved
+as a concept, not scheduled. Regulariser form of article×article noted as a possible future option (owner: "if in the future
+we would have time, I would also consider the regularizer option"), not decided. A0 (3b) awaiting the owner's words.]*
