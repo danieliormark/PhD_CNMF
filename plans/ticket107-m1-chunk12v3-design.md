@@ -3981,3 +3981,8 @@ worlds have S_Σ > 0; analysis script `fit/existence_test_rl600.py`.]*
 the co-author/organisation overlap (0.004 vs 0.437 of co-author pairs). Decided (owner): the existence analysis is held
 for both approaches until replacement worlds exist. Byline-world (W3) design questions D1–D7 drafted
 (`plans/ticket107_layer2/degree_preserving_worlds.md`), not decided.]*
+
+*[2026-12-12, **RL-604–RL-606**: D1 re-check analysis (never run before: argument bug, fixed) submitted by the owner and
+read: at K 4 the RL-430 rule chooses J2 in both approaches, no contradiction, no journal problem (RL-444 contingency not
+triggered). Owner to confirm D1 = J2. Seesaw / reshuffled-byline-world work paused until stage 3 is submitted;
+design questions renamed W3-1 … W3-7 (owner).]*

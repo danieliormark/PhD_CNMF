@@ -1,0 +1,4 @@
+approach 1: J* J2, second-best J* J4
+  K 4: rule → J2; contradiction False
+approach 2: J* J2, second-best J* J4
+  K 4: rule → J2; contradiction False

@@ -8602,3 +8602,22 @@ attached to the `recheck-jobs` subcommand instead of `recheck` (RL-489 code). Fi
 decided): owner submits the D1 re-check analysis → D1 decided → if J2 holds, stage-3 analysis K 4 and K 6 (owner submits);
 seesaw / W3 work paused meanwhile. Link measures as selection criteria for approach / K: recommended against for now
 (reply). Byline-world design questions "D1–D7" clash with the journal-weighting D1: renaming to W3-1 … W3-7 proposed.
+
+### RL-605 — 2026-12-12 — D1 re-check analysis submitted (owner); W3 design questions renamed W3-1 … W3-7 (owner)
+Owner: "I have submitted the job" (CSF 26379675, `d1_recheck_K4_analysis.sh`, 16 cores; started 16:02) and "I approve
+renaming the worlds design questions": byline-world design questions D1–D7 → W3-1 … W3-7 (doc section retitled
+"Reshuffled byline worlds (W3)"; status line added). Also renamed (naming clash with the journal arms J1–J5): the proposed
+higher-order measures J1–J3 of RL-603 → H1–H3 (not approved). Owner asked whether D1 must wait for the job: yes (the D1
+re-check rule reads it); estimated a few minutes (stage-1 D1 analysis: 4,500 fits in 34 min; re-check: 300 fits).
+
+### RL-606 — 2026-12-12 — D1 re-check at K 4 READ: rule → J2 in both approaches, no contradiction
+CSF 26379675 (16:02–16:07) → `fit/results/stage2/d1_recheck_K4.{json,log}` (J1 / J2 / J4 at K 4, r* 0.3, 10 hold-out
+groups × 5 seeds; RL-430 rule). Both approaches: J* (stage 1) = J2, second-best J* = J4; at K 4 the rule chooses J2
+("no arm adds information; remaining J2, J4 → J2, the decided default"); contradiction False. D1-M1 (Δ = arm − J1
+semantic-equal held-out gain, mean ± SE over 10 groups; δ = 10 % of J1's gain): approach 1 J2 +0.00091 ± 0.00030, J4
++0.00078 ± 0.00031 (δ 0.00277, both redundant; Dunnett 95 % intervals inside ±δ); approach 2 J2 +0.00128 ± 0.00056, J4
++0.00095 ± 0.00049 (δ 0.00260, both redundant); at the stricter class_at 0.05 setting J2 is inconclusive in both.
+Journal problem (D1-M4 "more" and D1-M2 "changed"): none — 0 of 10 groups, 0 % of fits above J1's group mean, M3 flag 0,
+for J2 and J4 in both approaches; so the owner's RL-444 contingency (journal-shaped communities at the final K) is not
+triggered. Stage-3 post-processing complete (aligned / measures 350 / 350 and 450 / 450; post jobs 25877271 / 25877274,
+empty error logs). Owner to confirm D1 = J2; then stage-3 analysis K 4 and K 6 (owner submits).

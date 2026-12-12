@@ -1,0 +1,321 @@
+{
+ "_source": "fit/results/stage1/d1_analysis.json",
+ "approaches": {
+  "1": {
+   "J_star_stage1": "J2",
+   "second_best_J_star": "J4",
+   "arms": [
+    "J1",
+    "J2",
+    "J4"
+   ],
+   "per_K": {
+    "4": {
+     "stage": "stage2_K4+stage2_recheck",
+     "r_star": 0.3,
+     "decision_at_K": {
+      "J_star": "J2",
+      "remaining": [
+       "J2",
+       "J4"
+      ],
+      "reasons": [
+       "no arm adds information; remaining ['J2', 'J4'] \u2192 J2 (J2, the decided default P4)"
+      ],
+      "candidate_K": [
+       4
+      ],
+      "step3_C4": null,
+      "note": "default of the rule; the owner decides after the text check (step 5)"
+     },
+     "arms": {
+      "J2": {
+       "class_per_K": {
+        "4": "redundant"
+       },
+       "class": "redundant",
+       "class_uncorrected_per_K": {
+        "4": "redundant"
+       },
+       "problem_per_K": {
+        "4": false
+       },
+       "problem_K": [],
+       "problem_share": 0.0,
+       "excluded_journal_problem": false,
+       "M3_flag_per_K": {
+        "4": false
+       },
+       "s_journal_mean_over_candidate_K": 0.005771092252948079,
+       "delta_mean_over_candidate_K": 0.00091352668554983
+      },
+      "J4": {
+       "class_per_K": {
+        "4": "redundant"
+       },
+       "class": "redundant",
+       "class_uncorrected_per_K": {
+        "4": "redundant"
+       },
+       "problem_per_K": {
+        "4": false
+       },
+       "problem_K": [],
+       "problem_share": 0.0,
+       "excluded_journal_problem": false,
+       "M3_flag_per_K": {
+        "4": false
+       },
+       "s_journal_mean_over_candidate_K": 0.008425262853755338,
+       "delta_mean_over_candidate_K": 0.0007814368527344073
+      }
+     },
+     "M1": {
+      "groups": 10,
+      "crit_dunnett_95": 2.4683419796912403,
+      "crit_dunnett_90": 2.0355161987164965,
+      "crit_t_95": 2.2621571628540993,
+      "crit_t_90": 1.8331129326536335,
+      "correlation": [
+       [
+        0.9999999999999999,
+        0.8758092525334181
+       ],
+       [
+        0.8758092525334181,
+        1.0
+       ]
+      ],
+      "J2": {
+       "mean": 0.00091352668554983,
+       "se": 0.0002967378773008639,
+       "delta": 0.0027651824624493056,
+       "class": "redundant",
+       "ci95": [
+        0.00018107612604363935,
+        0.0016459772450560207
+       ],
+       "ci90": [
+        0.00030951192953117344,
+        0.0015175414415684865
+       ],
+       "class_uncorrected": "redundant",
+       "ci95_uncorrected": [
+        0.00024225897092355995,
+        0.0015847944001761002
+       ],
+       "ci90_uncorrected": [
+        0.0003695726450614294,
+        0.0014574807260382306
+       ],
+       "class_at": {
+        "0.05": "inconclusive",
+        "0.2": "redundant"
+       }
+      },
+      "J4": {
+       "mean": 0.0007814368527344073,
+       "se": 0.00031176251498051704,
+       "delta": 0.0027651824624493056,
+       "class": "redundant",
+       "ci95": [
+        1.1900349313877972e-05,
+        0.0015509733561549367
+       ],
+       "ci90": [
+        0.0001468392033389705,
+        0.0014160345021298443
+       ],
+       "class_uncorrected": "redundant",
+       "ci95_uncorrected": [
+        7.61810463618223e-05,
+        0.0014866926591069925
+       ],
+       "ci90_uncorrected": [
+        0.0002099409546069994,
+        0.0013529327508618153
+       ],
+       "class_at": {
+        "0.05": "inconclusive",
+        "0.2": "redundant"
+       }
+      }
+     },
+     "problem": {
+      "J2": {
+       "problem": false,
+       "share_fits_above_J1_group_mean": 0.0,
+       "groups_showing": 0,
+       "M3_flag": 0.0
+      },
+      "J4": {
+       "problem": false,
+       "share_fits_above_J1_group_mean": 0.0,
+       "groups_showing": 0,
+       "M3_flag": 0.0
+      }
+     },
+     "contradiction": false
+    }
+   }
+  },
+  "2": {
+   "J_star_stage1": "J2",
+   "second_best_J_star": "J4",
+   "arms": [
+    "J1",
+    "J2",
+    "J4"
+   ],
+   "per_K": {
+    "4": {
+     "stage": "stage2_K4+stage2_recheck",
+     "r_star": 0.3,
+     "decision_at_K": {
+      "J_star": "J2",
+      "remaining": [
+       "J2",
+       "J4"
+      ],
+      "reasons": [
+       "no arm adds information; remaining ['J2', 'J4'] \u2192 J2 (J2, the decided default P4)"
+      ],
+      "candidate_K": [
+       4
+      ],
+      "step3_C4": null,
+      "note": "default of the rule; the owner decides after the text check (step 5)"
+     },
+     "arms": {
+      "J2": {
+       "class_per_K": {
+        "4": "redundant"
+       },
+       "class": "redundant",
+       "class_uncorrected_per_K": {
+        "4": "redundant"
+       },
+       "problem_per_K": {
+        "4": false
+       },
+       "problem_K": [],
+       "problem_share": 0.0,
+       "excluded_journal_problem": false,
+       "M3_flag_per_K": {
+        "4": false
+       },
+       "s_journal_mean_over_candidate_K": 0.00769395833340267,
+       "delta_mean_over_candidate_K": 0.0012811459879534456
+      },
+      "J4": {
+       "class_per_K": {
+        "4": "redundant"
+       },
+       "class": "redundant",
+       "class_uncorrected_per_K": {
+        "4": "redundant"
+       },
+       "problem_per_K": {
+        "4": false
+       },
+       "problem_K": [],
+       "problem_share": 0.0,
+       "excluded_journal_problem": false,
+       "M3_flag_per_K": {
+        "4": false
+       },
+       "s_journal_mean_over_candidate_K": 0.01103910675388039,
+       "delta_mean_over_candidate_K": 0.0009521792350375979
+      }
+     },
+     "M1": {
+      "groups": 10,
+      "crit_dunnett_95": 2.387835870649898,
+      "crit_dunnett_90": 1.9552452337616555,
+      "crit_t_95": 2.2621571628540993,
+      "crit_t_90": 1.8331129326536335,
+      "correlation": [
+       [
+        1.0,
+        0.958436864987724
+       ],
+       [
+        0.958436864987724,
+        1.0
+       ]
+      ],
+      "J2": {
+       "mean": 0.0012811459879534456,
+       "se": 0.0005576505306213301,
+       "delta": 0.002600369579672058,
+       "class": "redundant",
+       "ci95": [
+        -5.043195235111559e-05,
+        0.002612723928258007
+       ],
+       "ci90": [
+        0.00019080244585143184,
+        0.0023714895300554597
+       ],
+       "class_uncorrected": "redundant",
+       "ci95_uncorrected": [
+        1.9652845739014406e-05,
+        0.0025426391301678767
+       ],
+       "ci90_uncorrected": [
+        0.00025890958837032434,
+        0.0023033823875365667
+       ],
+       "class_at": {
+        "0.05": "inconclusive",
+        "0.2": "redundant"
+       }
+      },
+      "J4": {
+       "mean": 0.0009521792350375979,
+       "se": 0.000493017366808233,
+       "delta": 0.002600369579672058,
+       "class": "redundant",
+       "ci95": [
+        -0.00022506531828045905,
+        0.002129423788355655
+       ],
+       "ci90": [
+        -1.1790621575921397e-05,
+        0.0019161490916511173
+       ],
+       "class_uncorrected": "redundant",
+       "ci95_uncorrected": [
+        -0.00016310353269911307,
+        0.002067462002774309
+       ],
+       "ci90_uncorrected": [
+        4.842272391858578e-05,
+        0.00185593574615661
+       ],
+       "class_at": {
+        "0.05": "inconclusive",
+        "0.2": "redundant"
+       }
+      }
+     },
+     "problem": {
+      "J2": {
+       "problem": false,
+       "share_fits_above_J1_group_mean": 0.0,
+       "groups_showing": 0,
+       "M3_flag": 0.0
+      },
+      "J4": {
+       "problem": false,
+       "share_fits_above_J1_group_mean": 0.0,
+       "groups_showing": 0,
+       "M3_flag": 0.0
+      }
+     },
+     "contradiction": false
+    }
+   }
+  }
+ }
+}
