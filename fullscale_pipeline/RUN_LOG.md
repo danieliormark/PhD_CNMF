@@ -8440,3 +8440,22 @@ edit it you can move to B". **Decided (wording):** GLOSSARY now says "ordered pa
 (14 places, incl. terms 31, 33, 36, 37 and the notation table) and defines it in the notation note (two relational
 matrices sharing a facet, order X_{r1} → X_{r2}: under-reconstruction tested in X_{r1}, over-reconstruction in X_{r2};
 14 in approach 2, 10 in approach 1; not a cell). Earlier records keep their wording.
+
+### RL-593 — 2026-12-12 — Point B answered (location of the seesaw): conditional claim, literature, binary vs measured location (discussion, web-checked citations)
+B0: the location claim is conditional — on the existence claim and on the departure being a link (not structure outside
+the model or a world/real generation difference; question C). Formal analogue: closure principle (Marcus, Peritz &
+Gabriel 1976, Biometrika 63(3): 655–660): an elementary hypothesis ("no link at {k,l}") is rejected only if every
+intersection containing it is rejected; but "no link at {k,l}, links elsewhere allowed" is a composite null that no-link
+worlds do not represent (needs planted link-set worlds). B1 (web-checked; abstracts / secondary sources, full texts not
+read): no source found that names the seesaw of a multi-relational factorisation; closest analogues — SEM: omitted
+cross-loadings absorbed into inflated factor correlations (Asparouhov & Muthén 2009, SEM 16: 397–438; the converse
+direction of the same trade-off); locating misspecification by searches over local indices often fails, especially with
+several errors (MacCallum 1986, Psychol. Bull. 100: 107–120); per-parameter detection with expected parameter change,
+modification index and the power of its test (Saris, Satorra & van der Veld 2009, SEM 16(4): 561–582); model checks by
+simulating from the fitted model (Hunter, Goodreau & Handcock 2008, JASA 103: 248–258; Gelman, Meng & Stern 1996, Stat.
+Sinica 6: 733–807); hierarchical testing from the global null to clusters to single variables when variables are
+correlated (Meinshausen 2008, Biometrika 95(2): 265–278). B2: location as measured profile with uncertainty rather than
+binary; hierarchy existence (S / S_Σ) → dimension (s_k) → pair (s{k,l}) relates the K-general measures to location;
+spillover makes it an inverse problem — planted link-set worlds give the map link set → seesaw profile, and the claim
+becomes the set of link configurations compatible with the real profile. Proposed concepts (not decided): seesaw profile;
+compatible set of link configurations.
