@@ -3961,3 +3961,8 @@ differently; only such differences are identifiable, R12). Summed and per-dimens
 37). On saved fits: for the article×article → article×affiliation pair the summed score detects a planted two-link
 article×article set at ρ 0.3 (power 0.87 vs 0.02 for the largest pair score); the largest pair score is better for
 concentrated evidence and in the author-facet approach; the per-dimension maximum never wins. Stage-2 statistic open.]*
+
+*[2026-12-12, **RL-591**: Open questions recorded from the owner (not yet answered): B — location of the seesaw in more
+detail (B0 location claim is conditional on the existence claim; B1 literature under other names; B2 several community
+pairs: binary vs measured location, link of the K-general seesaw to location); C — seesaw vs absorption: probability of
+absorption without a seesaw and of a seesaw without absorption, and causes other than noise.]*

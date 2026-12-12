@@ -8417,3 +8417,19 @@ the stage-2 test for those shifts against the W2 null. Main results:
 - Location (single planted fits, largest pair is a planted pair; chance 2/6): 0.88–1.00 where a measure detects;
   0.20–0.24 at article×article → child×article (below chance).
 Reading: no measure dominates; choice for stage 2 open (proposal to the owner).
+
+### RL-591 — 2026-12-12 — Point A answered (which measures serve existence vs location); owner's questions B and C recorded, not yet answered
+Owner, A: "are summed seesaw score … and per dimension seesaw score as well as these 3 measures S: shift [power] S_Σ:
+shift [power] S_dim: shift [power] used for seesaw presence or location identification/measurement?" Answer: S, S_Σ and
+S_dim are existence statistics (one value per ordered relation pair); the shift / power columns of RL-590 Table 2
+evaluate them as existence statistics; per-dimension scores s_k (the K values) and per-pair scores s{k,l} are
+location-type measurements, uncalibrated for location claims; the only location result so far is RL-590's planted-pair
+share of the largest pair.
+**Recorded for later (owner: "to be recorded but not answered yet"):**
+- B. Analyse the location of the seesaw in more detail. B0: a location claim is conditional ("given the existence claim
+  is correct"). B1: is the problem of presence and especially location of the seesaw discussed in the literature
+  (perhaps under other names)? B2: absorbed links and their seesaw may involve more than one community pair — should
+  location be binary or measured (values v1, v2 per community pair and relational matrix)? How should the K-general
+  (model-level) seesaw relate to location?
+- C. Relation of seesaw and absorption (later): the seesaw as evidence of absorption; (a) how likely is absorption
+  without a seesaw; (b) how likely is a seesaw without absorption, and what besides noise can cause it?
