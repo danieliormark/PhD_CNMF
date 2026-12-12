@@ -8383,3 +8383,13 @@ dense loss cells (parent×child on a random 3,000-row subset): largest relative 
 round-off). Scope: confirms the arithmetic of recon_kk for the cell set it uses (observed rows × all columns minus hidden
 cells and the article×article diagonal); that this set equals the cells the fit's loss sees is the documented definition
 (GLOSSARY term 9; RL-512), not re-checked here. Answer to 1: yes — stage-2 fits do not depend on the statistic.
+
+### RL-589 — 2026-12-12 — Research-level meaning of the pairwise seesaw and of a K-general version (discussion, no computation)
+Owner: "please explain me what the seesaw and its measures based on pairs of communities and seesaw generalized
+understanding and measures adapted for any K mean on the level of research". Reply: the research question is whether
+the K latent dimensions are coupled differently in different kinds of relations (social, institutional, semantic) that
+the same entities enter; by R12 only such differences between relational matrices' link sets are distinguishable from
+mixed loadings of entities. Pairwise seesaw = one pair of dimensions, one ordered relation pair (existence claim;
+location needs planted link-set worlds). K-general view = compare the whole link sets of two relational matrices (term
+34); candidate measures: summed seesaw score (proposed RL-587) and a per-dimension sum Σ_{l≠k} max(0, s{k,l}) (proposed
+here, not decided; new measure). Yardstick, existence/location split and "not detectable ≠ no link" unchanged.
