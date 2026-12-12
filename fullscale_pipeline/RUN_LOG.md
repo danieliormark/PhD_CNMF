@@ -8327,3 +8327,16 @@ spread from 10 worlds (relative SE of an sd ≈ 24 %). Multiplicity: minimum p w
 correction below that (e.g. Bonferroni over 14 pairs, 0.0036) needs N ≥ about 280 worlds (point 2.6 open).
 Proposed to the owner (not decided): build the W2 stage-2 jobs and submit worlds 1–20 first (400 fits), re-measure the
 null spread and MDE, then decide on worlds 21–50.
+
+### RL-585 — 2026-12-12 — More fits per world: power by M (owner's question)
+Owner: "Wouldn't is be more simle to make more fits per world so we would be sure that the test has sufficient
+statistical power?". `fit/power_by_fits_rl585.py` → `fit/results/degree_worlds/power_by_fits_rl585.log` (same noise model
+as RL-584, M fits per world and the same M on the real side, N 50, α 0.05). MDE80 at M 10 / 20 / 50 / 100:
+article×article → article×affiliation 0.155 / 0.135 / 0.125 / 0.120 (between-world sd 0.040 at every M; planted shifts
+0.025–0.049); author×article → author×affiliation 0.075 / 0.050 / 0.040 / 0.040 (power at δ 0.04: 0.29 / 0.56 / 0.83 /
+0.92); article×article → child×article 0.040 / 0.025 / 0.015 / 0.010. Simulation is rough (max of medians has a heavy
+tail; null sd at M 10 differs between RL-584 and RL-585 seeds for the semantic pair: 0.012 vs 0.035, MDE80 0.037 vs
+0.040). Like-for-like: real side needs M fits in the same hold-out-group × seed layout; 50 real fits exist per approach
+(10 groups × 5 seeds), so M ≤ 50 needs no new real fits. Cost at about 0.18 CPU-h per fit: M 20 → 2,000 fits ≈ 360
+CPU-h; M 50 → 5,000 ≈ 900 CPU-h (both approaches, 50 worlds). Reading: more fits help the author-facet candidate and the
+semantic pairs, up to about M 20–50; they do not rescue the article×article candidate. Proposal to the owner (not decided).
