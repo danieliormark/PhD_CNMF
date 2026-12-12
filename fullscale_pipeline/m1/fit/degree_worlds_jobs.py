@@ -22,6 +22,7 @@
 # Usage (fullscale_pipeline/m1):
 #   python -m fit.degree_worlds_jobs stage1 --aa-values carry|rank --out fit/slurm/jobs_degree_worlds_s1.jsonl
 #   python -m fit.degree_worlds_jobs stage2 --type W1|W2 --approach 2 --worlds 50 [--aa-values ...] --out ...
+#   M 50 (RL-586): ... stage2 --type W2 --approaches 2,1 --seeds-per-group 5 --first-world 1 --worlds 20 --aa-values rank
 import argparse, glob, json, os
 
 ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
@@ -79,13 +80,18 @@ def template(orig, ws):
     return d, j
 
 
-def stage2(wtype, approach, n_worlds, aa_values):
+def stage2(wtype, approach, n_worlds, aa_values, seeds_per_group=1, first_world=1):
+    """Worlds first_world..n_worlds x hold-out groups 0-9 x seeds_per_group starts. Seed of start j (0-based) of group h
+    in world ws: 10_000 x (j + 1) + 10 x ws + h (j = 0 is the RL-579 one-start seed; ranges of different j are
+    disjoint because 10 x ws + h < 10_000). M 50 (RL-586; owner: "we can afford M50 if this expected to give an
+    advantage") = 10 groups x 5 starts, matching the real side's 10 groups x seeds 1-5 (all 50 real stage-2 K-4 fits)."""
     orig = originals(approach)
     js = []
-    for ws in range(1, n_worlds + 1):
+    for ws in range(first_world, n_worlds + 1):
         d, job = template(orig, ws)
         for h in range(10):
-            js.append(world_job(job, d, wtype, "degree_worlds_s2", 10_000 + 10 * ws + h, aa_values, h))
+            for j in range(seeds_per_group):
+                js.append(world_job(job, d, wtype, "degree_worlds_s2", 10_000 * (j + 1) + 10 * ws + h, aa_values, h))
     return js
 
 
@@ -94,13 +100,16 @@ if __name__ == "__main__":
     ap.add_argument("stage", choices=("stage1", "stage2")); ap.add_argument("--out", required=True)
     ap.add_argument("--aa-values", choices=("carry", "rank"), required=True)
     ap.add_argument("--type", choices=("W1", "W2")); ap.add_argument("--approach", type=int, default=2)
-    ap.add_argument("--worlds", type=int, default=50)
+    ap.add_argument("--worlds", type=int, default=50); ap.add_argument("--first-world", type=int, default=1)
+    ap.add_argument("--seeds-per-group", type=int, default=1)
+    ap.add_argument("--approaches", default=None, help="comma list, e.g. 2,1 (overrides --approach)")
     a = ap.parse_args()
     if a.stage == "stage1":
         js = stage1(a.aa_values); assert len(js) == 80, len(js)
     else:
         assert a.type, "--type is required for stage 2"
-        js = stage2(a.type, a.approach, a.worlds, a.aa_values)
+        aps = [int(x) for x in a.approaches.split(",")] if a.approaches else [a.approach]
+        js = [j for ap_ in aps for j in stage2(a.type, ap_, a.worlds, a.aa_values, a.seeds_per_group, a.first_world)]
     from fit.run_fit import job_id
     ids = [job_id(j) for j in js]
     assert len(set(ids)) == len(ids), "duplicate job ids"

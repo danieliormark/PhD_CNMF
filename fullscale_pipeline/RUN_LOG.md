@@ -8340,3 +8340,20 @@ tail; null sd at M 10 differs between RL-584 and RL-585 seeds for the semantic p
 (10 groups × 5 seeds), so M ≤ 50 needs no new real fits. Cost at about 0.18 CPU-h per fit: M 20 → 2,000 fits ≈ 360
 CPU-h; M 50 → 5,000 ≈ 900 CPU-h (both approaches, 50 worlds). Reading: more fits help the author-facet candidate and the
 semantic pairs, up to about M 20–50; they do not rescue the article×article candidate. Proposal to the owner (not decided).
+
+### RL-586 — 2026-12-12 — Stage 2 at M 50 BUILT (W2, both approaches, 5,000 fits in two parts); ready for the owner
+Owner: "I think we can afford M50 if this expected to give an advantage. also what do you mean by article article
+candidate and author facet candidate?". Advantage of M 50 over M 20 (RL-585): MDE80 author×article → author×affiliation
+0.050 → 0.040 (power at δ 0.04: 0.56 → 0.83), article×article → child×article 0.025 → 0.015, article×article →
+article×affiliation 0.135 → 0.125; and the real side becomes all 50 existing real stage-2 K-4 fits (10 hold-out groups ×
+seeds 1–5, checked for both approaches), so no subset of real fits has to be chosen. On the owner's condition, M 50 is
+used. `fit/degree_worlds_jobs.py stage2` gains `--seeds-per-group`, `--first-world`, `--approaches`; seed of start j of
+group h in world ws = 10,000 × (j + 1) + 10 × ws + h. Job files: `fit/slurm/jobs_degree_worlds_s2_part1.jsonl` (worlds
+1–20, 2,000 fits) and `_part2.jsonl` (worlds 21–50, 3,000 fits); 5,000 unique job ids, 5 fits per (approach, world,
+group), W2 values real, article×article values rank (approach 2), stage degree_worlds_s2; a stage-2 job differs from the
+stage-1 W2 job of the same world only in seed, stage, holdout_group. Smoke test (scratch, 40 epochs): approach 2 world 1
+group 7 seed 50,017 and approach 1 world 44 group 3 seed 10,443 both done, world.json records W2 / rank / hold-out group.
+Submit: `bash fit/slurm/degree_worlds_s2_part1.sh` (250 tasks × 8, ≈ 360 CPU-hours) then, after the re-measurement of
+the null spread on worlds 1–20, `degree_worlds_s2_part2.sh` (375 tasks, ≈ 540 CPU-hours). Real statistic per ordered
+relation pair = max over community pairs of the median over the 50 real fits (fixed in advance; = the already reported
+max of medians, e.g. 0.071 for article×article → article×affiliation).

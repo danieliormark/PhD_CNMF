@@ -2347,3 +2347,9 @@ RL-580: author-facet approach in stage 1 (40/80) and now in stage 2 (worlds 11�
   article×article → article×affiliation not (MDE80 0.145 vs planted shifts 0.025–0.049); author-facet candidate 0.072.
   Limit = between-world spread. N 50 cannot reach a corrected α below 0.020 (point 2.6).
 - Waiting for the owner: full 1,000-fit stage 2 or worlds 1–20 first (400 fits) then decide.
+
+## Latest output (45) (2026-12-12, stage 2 at M 50 built; RL-585/586)
+- M 50 fits per world adopted (owner's condition: an advantage; shown for the author-facet pair and semantic pairs).
+- Stage-2 jobs built and smoke-tested: part 1 (worlds 1–20, 2,000 fits) `bash fit/slurm/degree_worlds_s2_part1.sh`;
+  part 2 (worlds 21–50, 3,000 fits) `degree_worlds_s2_part2.sh`. Real side = all 50 real stage-2 K-4 fits.
+- Next: owner submits part 1; then re-measure null spread / MDE on worlds 1–20; stage-2 analysis script still to write.

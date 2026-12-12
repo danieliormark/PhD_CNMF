@@ -3949,3 +3949,9 @@ article×article → article×affiliation and author×article → author×affili
 power on the semantic side (80 % power at shifts 0.015–0.043), none useful for the article×article → article×affiliation
 candidate (80 % only at 0.145, planted links shift it by 0.025–0.049); the spread between no-link worlds is the limit.
 With N 50 the smallest p is 0.020, so a multiplicity-corrected α (point 2.6) needs about 280 worlds.]*
+
+*[2026-12-12, **RL-585/586**: More fits per world shrink only the fit-to-fit part of the no-link spread; the
+between-world part (sd 0.040 for article×article → article×affiliation) is a floor, so that pair stays undetectable at
+planted link sizes for any M. M 50 (owner: affordable if it gives an advantage) helps the author-facet pair and the
+semantic pairs and uses all 50 real fits as the real side. Stage 2 = W2 × both approaches × 50 worlds × 10 hold-out
+groups × 5 starts, 5,000 fits in two parts (worlds 1–20, then 21–50 after re-measuring the spread).]*
