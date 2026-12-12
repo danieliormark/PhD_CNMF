@@ -8716,6 +8716,6 @@ Trigger review (owner: "were there any signals on any problems we discussed that
   disagree (moot, B2 fails → A0); all 3d flags (D-a, D-b misleads + memberships changed; D-a more journal-shaped; D-c journal
   problem at 0.65 only; D-d approach comparison differs at 0.65); K 6: 3a inconclusive (report both, no ranking).
 * open from stage 1: RL-403 P1 / RL-411 — a robustness arm changing memberships (≥ 5 %, Holm) triggers study B (build without
-  genre hyperedges, RL-293); fired in stage 1 for J2_s065 and J1_s065 in both approaches (RL-434/436 flags), owner then: study A
+  genre hyperedges, RL-293); fired in stage 1 for J2_s065 and J1_s065 in both approaches (RL-435 flags), owner then: study A
   first. Stage 3 repeats the signal at K 4 (memberships drop D-a 0.229 / 0.266, D-b 0.073 / 0.218). No later record runs or
   drops study B → put to the owner.
