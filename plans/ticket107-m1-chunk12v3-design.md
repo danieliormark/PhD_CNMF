@@ -3986,3 +3986,11 @@ for both approaches until replacement worlds exist. Byline-world (W3) design que
 read: at K 4 the RL-430 rule chooses J2 in both approaches, no contradiction, no journal problem (RL-444 contingency not
 triggered). Owner to confirm D1 = J2. Seesaw / reshuffled-byline-world work paused until stage 3 is submitted;
 design questions renamed W3-1 … W3-7 (owner).]*
+
+*[2026-12-12, **RL-608–RL-612 — stage 3 read; both approaches reported after stage 4 DECIDED** (owner: "I approve reporting
+both approaches on stage 4"; purpose, owner: "Approach 1 can be used for the post-hoc analysis for authors metadata while
+approach 2 for posthoc analysis on author collectives based on aggregated authors metadata"). Stage 3 at K 4 (RL-608): 3a
+equivalent with memberships changed (spec Table 2: report both); 3b A1 fails B2 → A0; 3c article×article redundant → keep;
+3d 0.65 flags all fired → to the owner, W1 stays main (RL-368). Organisation placed share not comparable across approaches
+(RL-609); article placement gap partly substantive (RL-610). Study B trigger (RL-403/411) still open (RL-611). Stage 4 =
+100 seeds per approach at K 4 (RL-501), both approaches, each reported for its purpose; neither ranked as the lead.]*

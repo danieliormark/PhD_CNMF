@@ -8719,3 +8719,13 @@ Trigger review (owner: "were there any signals on any problems we discussed that
   genre hyperedges, RL-293); fired in stage 1 for J2_s065 and J1_s065 in both approaches (RL-435 flags), owner then: study A
   first. Stage 3 repeats the signal at K 4 (memberships drop D-a 0.229 / 0.266, D-b 0.073 / 0.218). No later record runs or
   drops study B → put to the owner.
+
+### RL-612 — 2026-12-12 — Reporting both approaches after stage 4 DECIDED (owner); idea coherence restated (no computation)
+Owner: "I approve reporting both approaches on stage 4" (purposes as RL-611: approach 1 for post-hoc analysis of authors'
+metadata, approach 2 for author collectives from aggregated authors' metadata). Design doc entry 2026-12-12. Stage 4: 100
+seeds per approach at K 4 (RL-501), both approaches, no lead ranked.
+Idea coherence restated for the owner (GLOSSARY E9, FINDINGS §33, RL-468 (c), RL-476): co-membership C_ij = Σ_k p_ik p_jk of
+weighted article memberships; uniform-null excess = mean C over article pairs sharing ≥ 1 child hyperedge (visible ties) −
+mean C over all pairs; relative = ÷ all-pairs mean; degree-corrected variant (RL-476); idea correlation beside. Correction
+to the assistant's RL-608-follow-up summaries: the "−41 %" approach difference is the uniform-null relative excess; the
+degree-corrected difference is −28 % (K 4: 0.094 vs 0.068, −0.026 ± 0.001).
