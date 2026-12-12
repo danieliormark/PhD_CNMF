@@ -486,10 +486,10 @@ def main():
     p = sub.add_parser("recheck"); p.add_argument("--d1", required=True); p.add_argument("--final-K", nargs="+", required=True)
     p.add_argument("--stage-for", nargs="*", default=[]); p.add_argument("--root", default=ROOT)
     p.add_argument("--out", required=True); p.add_argument("--workers", type=int, default=1)
+    p.add_argument("--r-star", nargs="*", default=[], help="approach:K=r, e.g. 1:4=0.3 2:4=0.3 (RL-489; moved here from recheck-jobs, RL-604)")
     p = sub.add_parser("recheck-jobs"); p.add_argument("--approach", type=int, required=True); p.add_argument("--K", type=int, required=True)
     p.add_argument("--arms", required=True); p.add_argument("--lambda-child", type=float, required=True)
     p.add_argument("--study", default="A"); p.add_argument("--out", required=True)
-    p.add_argument("--r-star", nargs="*", default=[], help="approach:K=r, e.g. 1:4=0.3 2:4=0.3 (RL-489)")
     p = sub.add_parser("recheck-jobs-from"); p.add_argument("--base", required=True); p.add_argument("--cells", nargs="+", required=True,
                                                                                                   help="approach:K=r")
     p.add_argument("--arms", default="J1,J4"); p.add_argument("--out", required=True)

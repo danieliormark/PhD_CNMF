@@ -8590,3 +8590,15 @@ author×article and author×affiliation), so organisation-block exchange is reco
 equal-size blocks on articles in the same team-size band (organisation size ↔ mean team size of its articles: Spearman
 0.17 over 2,511 organisations; 6,051 organisation–article blocks, 3,207 of size 1, max 21). Proposed new measures J1–J3
 (organisation / person same-journal shares; organisation size ↔ team size) for the checks; not approved yet.
+
+### RL-604 — 2026-12-12 — Sequencing (owner's question): pipeline stage 3 does not need the seesaw work; D1 re-check analysis had never run (bug fixed)
+Owner: "If we do not need the absorption/seesaw detection measures to select [the journal weighting] and launch step 3,
+then I would propose to launch step 3 and return to the seesaw … once it is submitted"; also asked whether link measures
+should judge approaches / K. Status checked: stage-3 fits complete (stage3 350 / 350, stage3_K6 450 / 450, aligned);
+`fit/stage3_analysis.py` not run; D1 re-check fits complete (stage2_recheck 200 / 200, finished 2026-12-05) but the chained
+analysis job (CSF 25876421) failed at once: `d1_extra.py: error: unrecognized arguments: --r-star` — the option had been
+attached to the `recheck-jobs` subcommand instead of `recheck` (RL-489 code). Fixed (option moved; parse checked;
+`recheck-jobs` never used it). D1 therefore not measured and not decided; stage-3 fits use J2. Proposed sequence (not
+decided): owner submits the D1 re-check analysis → D1 decided → if J2 holds, stage-3 analysis K 4 and K 6 (owner submits);
+seesaw / W3 work paused meanwhile. Link measures as selection criteria for approach / K: recommended against for now
+(reply). Byline-world design questions "D1–D7" clash with the journal-weighting D1: renaming to W3-1 … W3-7 proposed.
