@@ -8784,3 +8784,9 @@ Study A compute, stages 1–3 (sum of fit seconds on RDS): stage 1 4,500 fits 2,
 Options put to the owner: (a) full repeat (≈ 5,300 CPU-h + stage 4); (b) B at study A's decided settings (K 4, W1, J2, A0,
 article×article kept, r 0.3 with B's basis), the stage-3 comparisons + stage-4 seeds, ≈ 100–200 CPU-h; (c) (b) plus B's own K
 curve (stage 2 in B, ≈ 2,000 CPU-h); (d) stop study B with a recorded reason. Assistant recommends (b) first, then decide on (c).
+
+### RL-617 — 2026-12-12 — Study B deferred until stage 4 is submitted (owner); item 4 (3d D-c, D-d) presented (no computation)
+Owner: "I propose we return to study B once we submit stage 4. Shall we now move towards the next point in study A stage 3
+triggers agenda?" → study B (options a–d, RL-616) returns after the stage-4 submission. Item 4 of the RL-612 order presented:
+3d D-c (journal problem at 0.65 only) and D-d (approach comparison at 0.65), with draft robustness statements for the report;
+values from stage3_analysis_K{4,6}.md Table 6 / Table 1. A0 (3b) still awaiting the owner's words before stage 4 is built.
