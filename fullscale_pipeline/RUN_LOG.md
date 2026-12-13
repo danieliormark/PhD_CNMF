@@ -8829,3 +8829,33 @@ acts on articles, and with it approach 1's article drop rises to 22.9 %. In appr
 which at W1 is fitted worse than degree-only (RL-614); at higher weight the fit repairs it through the article loadings that
 also carry child×article. Attribution of the child×article loss to article×article specifically is not tested (no
 approach-2 arm without article×article at 0.65; would need ≈ 50 fits).
+
+### RL-620 — 2026-12-13 — Stage-3 record reviewed for open flags; stage-4 jobs BUILT and smoke-tested (not submitted)
+Owner: "Please check the stage 3-rlated discussions, so we would not miss any flagged things or mechanisms we need to conider.
+If things are clear you can proceed with building stage 4 jobs". Reviewed: RUN_LOG RL-438, RL-497–502, RL-604–619; design doc
+entries 2026-11-03 (final refit), 2026-11-09 (C4, counting rule), 2026-11-18/19 (KL, child×article requirement T1 + V1),
+2026-11-28, 2026-12-04/05, 2026-12-12; staged plan `plans/ticket107_layer2/test_architecture.txt` STAGE 4; method note
+`two_component_reading.md`; ROLLING_NOTES open list. Nothing found that changes the stage-4 fits. Open items (none blocks the
+build or the submission):
+* before the stage-4 fits are read: (1) mode-detection procedure and restart top-up rule (RL-500 (8), RL-502; the S 50
+  entry pre-registered a 50-seed top-up if the Calatayud et al. 2019 stopping score < 0.9; at S 100 the check is kept, the
+  top-up size not restated); (2) which vetoes the reported-model rule uses — C4 (2026-11-09) says "both vetoes", which then
+  meant the ghost and alignment vetoes; the child×article veto V1 (2026-11-19) and the mono-domain veto (RL-460) came later;
+  (3) a stage-4 analysis specification (reported model per approach, medoid seed, Track A / B agreement, stopping score,
+  unweighted memberships beside weighted, RL-500 (6)); (4) two-component measurement still a proposal, planted check to be
+  discussed; (5) reporting rules carried from stage 3: organisation placed share not comparable across approaches (RL-609),
+  approved robustness statements (RL-618/619), journal-shaped communities read again at the final fits (RL-444).
+* owner's call, not built: optional graded swap at the final settings (confirmation only, staged plan); K-6 reserve of
+  stage 4 (200 fits, conditional; no trigger stated).
+* stale in the staged plan: "re-check of the loss at K₁, K₂" (required since 2026-11-05, ≈ 100 fits) — never run; its
+  premise (the stage-0 loss rule) was overridden when KL was chosen by the child×article requirement (2026-11-18: squared
+  error fails it in every pass-1 and pass-2 fit); withdrawal proposed to the owner, not decided.
+* after submission: study B (RL-617); paused link work; seesaw scores over the stage-4 seeds open (GLOSSARY).
+Built: `fit/stage4.py` → `fit/slurm/jobs_stage4.jsonl` (200 jobs = 2 approaches × seeds 1–100, all unique ids), each a copy
+of the stage-2 K-4 J2 job at (approach, r* 0.3, group 0, seed 1) with group None (all cells), stage `stage4`, seed changed:
+K 4, KL, W1, J2, A0, article×article kept (approach 2), start S3 at 10 %, float32, fraction 0.03, warm-up 300, ceiling 8,000,
+λ_child 702.8033 / 646.1259 (absolute, as stage 2 / 3). Launcher `fit/slurm/stage4.sh` (25 array tasks × 8 fits, then
+alignment and aggregation). λ check: weighted degree-only data loss on all cells vs group-0 visible cells 1,803.0 / 1,781.3
+(× 1.012, approach 1) and 1,652.8 / 1,631.1 (× 1.013, approach 2) → effective r ≈ 0.296 with λ held absolute (r grid step
+0.3 → 0.45). Smoke test (scratch, 4 fits, ceiling 25 epochs, incline): run_fit, align, aggregate (fitted and aligned) all
+exit 0 in 52 s; held-out fields empty as expected; group None stored. Estimate: ≈ 20–35 CPU-h (RL-499). Not submitted.

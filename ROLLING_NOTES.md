@@ -7,29 +7,23 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-08, ticket 107 M1 — planted bridges approach 2 READ with AP (RL-520, corrected RL-521); approach-1 arm running)
+## State (2026-12-13, ticket 107 M1 — stage 3 read and settled; stage-4 jobs BUILT, not submitted; RL-608–620)
 
-* **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); agenda
-  points (1)–(2) DONE (RL-504). **Triangulation parsimonious** (owner): only short math-claim chains. Community = latent
-  dimension (RL-515). Approach-1 bridges arm approved (RL-518). **AP within tie-count bands (+ chance) is the primary
-  separation measure for entity measurements too (owner challenge RL-521; E11); AUC beside only.**
-* **Proposal 3 (planted bridges), approach 2 (RL-520 + RL-521 corrections):** articles — AP 0.72 / 0.97 (chance 0.10),
-  clean under article×affiliation / article×journal links only (article×article ρ 0.1–0.3 and child×article lower AP);
-  journals / organisations — mixed entity vs link not separable (AP at / below chance at ρ ≥ 0.3; homogeneity measurement
-  responds to links only); children / organisations weak (AP 0.24–0.57), children good only from 21 tie cells; arm B —
-  AP −0.19 in 10 / 10 worlds, link absorbed 20 / 20 into unmixed articles. Proposed, not decided: method-note points;
-  R3 (proposal 2) triggered (articles, children), design first. RL-520 reply (Tables 1–6) is in git history; RL-521
-  replaces its Tables 1, 2, 4 and the AUC rows of 5 by Tables 7–10.
-* **Approach-1 arm** (stage `planted_bridges_a1`): **60 / 60 finished** (checked 2026-12-08 evening; RL-525). Measurements
-  when complete (AP primary): adapt `fit/planted_bridges_readings.py` (DEG approach 1; author / organisation; references =
-  the arm's own no-link / link worlds). Optional author×affiliation link worlds (10) offered, not included.
-* **Explanation file** `plans/ticket107_layer2/link_vs_mixed_loadings_explained.md`: revised after the owner's questions (RL-522: Key terms incl. mixing; tie-formula source; s_r removed, also from GLOSSARY; RL-523: general-K formula with K = 3 example). The owner then wants to re-examine the planted-bridges report (RL-520/521).
-* **Seesaw measurements (RL-526 → corrected RL-527 → RL-528):** **per-cell measurement DECIDED (owner, RL-528)** — p_c vs the same cell in no-link worlds = model check, not a link test; RL-513 'relation pair better than community pair' and RL-526 side-effect WITHDRAWN. Real {1,2}: per-cell p 0.02, family-wise p 0.16 raw / 0.77 scaled → exploratory. Author blocks (RL-528): 158 authors with ≥ 3 articles carry 36 % of shared-author tie weight; {1,2} shared-author tie weight 58 % from them, half from 14 authors vs 27–29 for same-size pairs → fits 'few authors bridge 1 and 2' better than a dimension-level link; cause not established. No community link in fits. Terms (RL-529): Psychology data set, person, shared-author tie, block author (GLOSSARY 15–19); always state provenance (A data / B real fits / C planted worlds) and method vs data. **RL-530 (owner): "block author"/"block" RETIRED → "authors with more than two articles" / "the set of all article pairs written by an author with more than two articles"; new concepts only via a "Proposed concepts" end section; SESSION_PROTOCOL §L Language; {1,2} thesis line corrected (β 0.81 vs no-link refits 1.02, q05 0.85). Pending owner: keep/drop "shared-author tie" and (A)/(B)/(C) labels. Owner said more administrative items follow ("This is the first set").** **RL-531 (owner): "article×article tie" (not shared-author tie); no (A)/(B)/(C) letters — "data only / real fits / planted worlds"; fewer labels generally (§L item 6). Owner draft of explanation levels (mathematical / model / research / theory) in §L item 7; my refinements + Lean tiers proposed, pending; Lean pilot offered (not installed). Proposed: "author-facet approach" / "article×article approach" names.** **RL-532 decided: §L items 7–8 (Lean only for complex, less testable claims; fit vs after-fit; measurement + inference; NEW MEASURES NEED OWNER APPROVAL FIRST); GLOSSARY 20 author-facet approach (1) / article×article approach (2). Lean pilot claim to choose.** **RL-533 (owner): "reading" REPLACED — measure (instrument with value: AP, β, seesaw score) / measurement (procedure applying measures) / interpretation (conclusion); GLOSSARY 21; living docs corrected, historical records got a top note. Lean: toolchain + ~/lean_pilot created; Mathlib cache first failed (CA path), retried with CURL_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt; WORKS (test proof compiles; 29 GB + 7.2 GB + 2.2 GB removable cache).** **RL-534: historical records rewritten too (owner) — 623 occurrences classified/reviewed; quotes, ordinary English, file/job names, RL-532/533 kept.**
-* **Planted truth on the data's scale (RL-523 → RL-524 → RL-525):** helper applied (bit-identical to regenerated worlds). **Re-readings job 26123985 FINISHED 21:28 (both steps written; RL-526)** — next: compare old (RDS `readings/*_pre_rl523.*`) vs new "community lost" counts; amend RL-503, RL-512, RL-513, RL-520, RL-521. AP measurements stand. s_cal explained (RL-525).
-* **Planted bridges, author-facet approach (RL-535, 2026-12-09):** measured and reported — link absorbed 10/10 (core 0.000 vs 0.229); seesaw author×article → author×affiliation positive 10/10 on planted pairs; author bridges never positive seesaw, organisation bridges weak opposite seesaw 1–3/10; bridge AP authors 0.25/0.44, organisations 0.20/0.38 (chance 0.10); after the link, bridges ≈ link-made author mixing (AP 0.12/0.21). RL-536 real vs these worlds: 17/60 cells beyond all worlds but mostly a relation-wide author×article mismatch (worlds β 1.12–1.22, real 0.96–1.11) → worlds inadequate yardstick for author×article; weak seesaw shape author×article→author×affiliation {0,2} +0.033; no family-wise signal. RL-537 cause check: authors with 1–2 ties (7,466/10,052) much more mixed in world refits than in the source real fits (main share <0.9: 0.45 vs 0.08 at 1 tie; 0.39 vs 0.29 at 2), 25–35 % change main dimension; articles not → worlds inadequate for author×article cells; RL-536 cells not evidence about our data. Open: whether to build worlds that keep the clustering of authors' ties (design, owner).
-* **Other open items:** method-note wording (owner); whether the RL-504 measurements enter the method note; penalty question;
-  stage-3 analysis (owner submits `stage3_analysis.sh 4` / `6`); D1 re-check; mode-detection procedure for stage 4; loss
-  re-check at K 4.
+* **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); D1 = J2
+  (RL-606/607); both approaches reported after stage 4 (RL-612); W1 kept (RL-613); article×article kept in approach 2
+  (RL-615; regulariser = future option; per-entity degree term GLOSSARY 40 approved as concept, not scheduled); A0 kept
+  (RL-619); robustness statements 1 and 3 approved (RL-618/619); study B deferred until stage 4 is submitted (RL-617).
+  Notation: facet labels as subscripts, U_article (owner 2026-12-12; GLOSSARY conversion asked, not done).
+* **Stage-3 checks done (saved results):** organisation placement (RL-609, degree effect), article placement gap (RL-610),
+  article×article fit worse than degree-only = row-total mismatch (RL-614), weighting sensitivity (RL-619: approach 2's
+  child×article c falls 3.5× approach 1's without journals; article profiles move 21.8 % vs 7.3 %).
+* **Stage 4:** `bash fit/slurm/stage4.sh` from a CSF3 login node (200 all-data fits, then alignment/aggregation; ≈ 20–35
+  CPU-h; smoke-tested; RL-620). **Awaiting the owner's submission.**
+* **Open before the stage-4 fits are read (RL-620):** mode-detection procedure + top-up rule; which vetoes the reported-model
+  rule uses (C4 "both vetoes" = ghost + alignment in 2026-11; V1 child×article and mono-domain added later); stage-4 analysis
+  spec. Owner's call: optional graded swap; K-6 reserve. Stale: staged plan's loss re-check at K₁, K₂ — withdrawal proposed.
+* **After submission:** study B (options a–d, RL-616; (b) recommended); paused link work (existence analysis held; W3 design,
+  H1–H3 not approved); job-26123985 old/new "community lost" comparison (its outputs not committed); RL-544 proposal; α (2.6).
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
 

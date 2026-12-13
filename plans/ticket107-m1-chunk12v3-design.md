@@ -4010,3 +4010,11 @@ saved stage-3 results, RL-619): without journal ties, approach 2's child×articl
 least (2.8 %); approach 2's largest gain is article×article (c −0.13 → +0.05). Consistent with the structural explanation
 (approach 2's social matrices all act on article loadings); the share due to article×article alone is not tested. Notation:
 facet labels as subscripts (U_article), owner 2026-12-12.]*
+
+*[2026-12-13, **RL-620 — stage-4 jobs BUILT (not submitted)** after a review of the stage-3 record (owner: "If things are clear
+you can proceed with building stage 4 jobs"): 200 all-data fits (2 approaches × 100 seeds, K 4, KL, W1, J2, A0, article×article
+kept, λ_child absolute as stages 2–3, effective r ≈ 0.296 because the data loss grows 1.2–1.3 % with all cells visible);
+`fit/stage4.py`, `fit/slurm/stage4.sh`; smoke-tested. Open before the fits are read: mode-detection procedure and top-up rule;
+which vetoes the reported-model rule (C4, "both vetoes" = ghost and alignment on 2026-11-09) uses now that V1 and the
+mono-domain veto exist; the stage-4 analysis specification. Owner's call: optional graded swap; K-6 reserve. Stale: the
+staged plan's loss re-check at K₁, K₂ (premise overridden by the KL decision of 2026-11-18) — withdrawal proposed.]*
