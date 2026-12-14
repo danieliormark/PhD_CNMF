@@ -1,6 +1,7 @@
 # Normalised purity: deciding whether two restarts of a soft-membership model reached the same solution — summary for an independent check (version 1)
 
-Status: proposal, not adopted (2026-12-14; owner: "normalised purity - I propose making a file for triangulating this
+Status: **ADOPTED 2026-12-14** (owner: "I approve the seven changes and normalised purity"; RL-629; §9 lists the seven
+revisions). Originally a proposal (2026-12-14; owner: "normalised purity - I propose making a file for triangulating this
 measure on git"). Written so that a reviewer (human or language model) can check the argument without access to the
 project. Please check the reasoning, not only the arithmetic. Records: RUN_LOG RL-625 to RL-627; stage-4 analysis
 specification §3.3 (`stage4_analysis_spec.md`, same folder).
@@ -380,3 +381,11 @@ facet's alignment permutation is the identity.
 7. *Name* — "self-normalised overlap score" is accurate; the name is the owner's choice.
 9. *Simulation of the score's mechanics* — useful and cheap (no fits): identical, unrelated, even / uneven splits and
    merges, proportional mass change, change of diffuseness. Proposed, not run.
+
+**Addendum (2026-12-14, RL-629): adopted; simulation of the mechanics** (`fit/normalised_purity_simulation_rl629.py`; one
+facet, n 2,000, K 4, 50 worlds per case). Whole-solution minimum, sharp memberships (self-purity 0.80) / diffuse (0.58):
+identical 1.00 / 1.00 (raw purity 0.79 / 0.57); seed noise 1.00 / 0.99; unrelated 0.31 / 0.42; half of one community's
+members moved to another 0.51 / 0.67; 70 / 30 0.71 / 0.81; full merge 0.04 / 0.33; one community halved in every member
+0.50 / 0.50 (cosine 1, norm ratio 0.5); rows mixed with the uniform row at 0.3 0.79 / 0.83, at 0.6 0.59 / 0.65. An even
+split of a community's main members sits at the threshold for sharp memberships and below detection for diffuse ones; a
+full merge is caught; chance stays below 0.5 but approaches it for diffuse memberships.

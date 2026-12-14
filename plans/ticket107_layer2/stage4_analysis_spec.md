@@ -154,8 +154,29 @@ $$d_{st}=1-\min_{f}\,\min_{k}\ \text{purity}^{(f)}_{k}(s,t),\qquad \text{same so
   distance and threshold unchanged. On the same fits: one family of 50 at K 4 in both approaches; at K 5 the share of
   same-group pairs judged the same solution is 0.72 / 0.86 (approach 1 / 2), at K 6 0.43 / 0.37, at K 9 (approach 2) 0;
   stopping score 1.00 at K 4, 0.90 / 0.94 at K 5, 0.62 / 0.68 at K 6, 0 at K 9.
+- **Normalised purity and seven revisions DECIDED (owner 2026-12-14: "I approve the seven changes and normalised purity";
+  RL-629), after an external triangulation (`normalised_purity_triangulation.md` §8–§9, RL-628).** The score in the
+  distance above is the normalised purity $\tilde\pi_k=\langle p_{\cdot k},q_{\cdot k}\rangle/\max(\lVert p_{\cdot k}\rVert_2^2,\lVert q_{\cdot k}\rVert_2^2)$
+  (= the cross-fit share ÷ each fit's self-purity; = cosine × smaller/larger norm; Braun-Blanquet for 0/1 memberships):
+  $d_{st}=1-\min_f\min_k\tilde\pi^{(f)}_k(s,t)$, same solution iff $d_{st}\le 0.5$. Revisions:
+  1. the cosine and the norm ratio are reported beside every score; a community with zero membership mass on a facet's
+     active entities in either seed makes the pair forced (flagged);
+  2. permutation null of the whole procedure: for every pair, one seed's entity rows shuffled within each facet, the
+     joint matching redone and $d$ recomputed; reported beside the observed distribution (stage-2 check: null minimum
+     0.12–0.22, every community ≤ 0.40 at 95 %);
+  3. the mode rule reads the aligned numbering (RL-260); the number of non-identity within-fit permutations is reported;
+  4. beside the minimum, per pair: the facet and community holding it, the number of communities below 0.5 and their
+     share of membership mass, per facet;
+  5. cluster centre = the founding seed, i.e. the lowest-loss seed of its cluster, never updated; seeds enter in
+     training-loss order (deterministic); sensitivity: the clustering repeated under 100 random seed orders (share of
+     seeds whose mode changes, number of modes);
+  6. the stopping score is called **leave-one-out empirical coverage** (motivated by, not equal to, the Good–Turing
+     coverage);
+  7. a simulation of the score's mechanics (no fits): `fit/normalised_purity_simulation_rl629.py`.
+  A forced match is described as "the matched community shares less than half of its membership" (a 70 / 30 split is not
+  forced), not as evidence of a particular split or merge.
 
-**3.4 Stopping score and top-up (O3 — ELABORATED 2026-12-14, proposal).** The question: have 100 seeds found every solution
+**3.4 Stopping score (leave-one-out empirical coverage; name DECIDED 2026-12-14, RL-629) and top-up (O3 — ELABORATED 2026-12-14, proposal).** The question: have 100 seeds found every solution
 that a further seed would be likely to reach? Calatayud et al. (2019) estimate the probability that new partitions fall
 within the clusters already defined and check it on hold-out partitions; the version here is the project's adaptation
 (their exact criterion was not checked in the full text).

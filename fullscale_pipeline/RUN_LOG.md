@@ -9005,3 +9005,22 @@ report cosine and norm ratio, permutation null in the stage-4 analysis, suppleme
 stated (founding = lowest-loss seed, fixed) with random-order sensitivity, rename the stopping score "leave-one-out
 empirical coverage", aligned numbering in the stage-4 mode rule; not agreed — reconstruction weighting as a confound (the
 weighted membership is the identified quantity, C2). All PROPOSED, not decided; score-mechanics simulation proposed, not run.
+
+### RL-629 — 2026-12-14 — normalised purity and the seven mode-rule revisions DECIDED (owner); mechanics simulation run
+Owner: "I approve the seven changes and normalised purity". Spec §3.3 (decided block) and §3.4 (name: leave-one-out
+empirical coverage) updated; triangulation file status ADOPTED. Revisions: (1) cosine and norm ratio beside every score,
+zero-mass column → forced and flagged; (2) permutation null of the whole procedure; (3) aligned numbering (RL-260), count of
+non-identity permutations reported; (4) supplements to the minimum (facet / community holding it, communities < 0.5 and
+their mass share); (5) cluster centre = founding lowest-loss seed, never updated, loss order, 100 random orders as
+sensitivity; (6) stopping score renamed; (7) simulation. O2 / O3 otherwise as before (the owner agreed with "most"; parts
+not agreed unspecified).
+**Simulation (revision 7)** `fit/normalised_purity_simulation_rl629.py` → `fit/results/stage2/normalised_purity_simulation_rl629.log`
+(one facet, n 2,000, K 4, 50 worlds per case; sharp memberships, self-purity 0.80, and diffuse, 0.58). Whole-solution
+minimum normalised purity (sharp / diffuse): identical 1.00 / 1.00 (raw purity 0.79 / 0.57); seed noise 1.00 / 0.99;
+unrelated 0.31 / 0.42 (every community < 0.5); half of one community's members moved to another 0.51 / 0.67 (not forced);
+70 / 30 0.71 / 0.81; full merge of two communities 0.04 / 0.33 (forced); one community's membership halved in every member
+0.50 / 0.50 (cosine 1.00, norm ratio 0.50: a pure size change sits at the boundary); every row mixed with the uniform row at
+0.3: 0.79 / 0.83, at 0.6: 0.59 / 0.65 (not forced; via the norm ratio). Reading: the score is 1 for identical solutions
+whatever the mixedness; chance lies below 0.5 but closer to it for diffuse memberships (≈ share ÷ self-purity); an even
+split of a community's main members is at the boundary for sharp and below detection for diffuse memberships; a full merge
+is caught. The threshold flags losses of more than half, as described; detection power is weaker in diffuse facets.
