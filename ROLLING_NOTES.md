@@ -7,25 +7,21 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-14, ticket 107 M1 — stage 4 FINISHED (not read); analysis spec decisions; RL-621–627)
+## State (2026-12-14, ticket 107 M1 — stage 4 FINISHED (not read); analysis script WRITTEN, not run; RL-621–630)
 
 * **Stage 4 finished (RL-621):** 200 / 200 fits converged (jobs 26399224 / 26399225), post-processing done. **No stage-4
-  measurement has been read.** Spec: `plans/ticket107_layer2/stage4_analysis_spec.md`; analysis script
-  `fit/stage4_analysis.py` NOT written yet.
-* **Decided (owner, 2026-12-14):** presentation order + four vetoes (ghost, alignment, child×article T1, mono-domain;
-  RL-622); O1 total training loss (RL-623); whole-solution comparison for modes (RL-625); O5 (b) (average, SE, main-community
-  share; two-part split later); O6 labelling postponed; O7 loss re-check withdrawn; O8 graded swap at final settings to be
-  run; O9 (a) > 20 % → owner (RL-626); **O4: reported model = medoid of the largest mode** (replaces lowest-loss rule of
-  2026-11-09; lowest-loss seed beside; RL-627).
-* **Graded swap BUILT, not submitted:** `bash fit/slurm/stage4_swap.sh` (80 fits, smoke-tested). Awaiting the owner.
-* **Mode rule:** raw purity failed the calibration on stage-2 fits (soft-membership ceiling; RL-625). Normalised purity
-  (= ⟨p,q⟩ / max(‖p‖², ‖q‖²) per community; cosine × norm ratio; Braun-Blanquet in the hard case) PROPOSED; owner asked for
-  a triangulation file: `plans/ticket107_layer2/normalised_purity_triangulation.md` (RL-627) — awaiting review.
-* **Still open:** O2/O3 parts the owner did not agree with ("most" agreed; not specified); medoid implementation details
-  (mean over all mode seeds; tie of equal modes → owner); GLOSSARY subscript conversion; Calatayud full-text check
-  (web-fetch agent not approved); K-6 reserve trigger.
-* **After that:** write `fit/stage4_analysis.py` (owner submits); present results in the decided order; study B (options
-  a–d, RL-616; (b) recommended); paused link work; job-26123985 comparison (outputs not committed); RL-544; α (2.6).
+  measurement has been read.** Spec: `plans/ticket107_layer2/stage4_analysis_spec.md`.
+* **Analysis script written and smoke-tested (RL-630):** `fit/stage4_analysis.py`; owner submits
+  `sbatch fit/slurm/stage4_analysis.sh` (16 cores, ≤ 4 h) → `fit/results/stage4/`. Question put to the owner: medoid
+  eligibility = four vetoes only, gate reported/flagged (spec §4 vs §2.4 wording).
+* **Decided (owner, 2026-12-14):** presentation order + four vetoes (RL-622); O1 total training loss (RL-623); whole-
+  solution comparison (RL-625); O5 (b), O6 postponed, O7 withdrawn, O8 swap to run, O9 (a) (RL-626); O4 medoid of the
+  largest mode (RL-627); normalised purity + seven revisions (RL-629); medoid details (RL-630: mean A_adj over all other
+  mode seeds; equal largest modes → owner; one fitted seed, no consensus).
+* **Graded swap BUILT, not submitted:** `bash fit/slurm/stage4_swap.sh` (80 fits). Swap analysis subcommand after it runs.
+* **Still open:** O2/O3 parts not agreed; top-up rule (proposal); GLOSSARY subscript conversion; Calatayud full-text
+  check; K-6 reserve trigger; study B (RL-616); paused link work; job-26123985 comparison (outputs not committed);
+  RL-544; α (2.6).
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article).
