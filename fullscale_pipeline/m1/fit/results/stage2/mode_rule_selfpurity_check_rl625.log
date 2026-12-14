@@ -1,0 +1,73 @@
+== approach 1 K 4: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.83 0.88 0.91 0.92 0.92
+   self-purity author: per community 5/25/50/75/95 % 0.82 0.84 0.85 0.86 0.87
+   self-purity child: per community 5/25/50/75/95 % 0.66 0.68 0.70 0.73 0.75
+   self-purity organisation: per community 5/25/50/75/95 % 0.85 0.89 0.90 0.92 0.94
+   self-purity parent: per community 5/25/50/75/95 % 0.89 0.90 0.90 0.90 0.91
+   raw distance d 5/25/50/75/95 %: same group 0.42 0.44 0.44 0.46 0.48 | different group 0.45 0.47 0.48 0.49 0.51
+   raw rule clusters by group: g0 [0, 0, 0, 0, 0]; g1 [0, 0, 0, 0, 0]; g2 [0, 0, 0, 0, 0]; g3 [0, 0, 0, 0, 0]; g4 [0, 0, 0, 0, 0]; g5 [0, 0, 0, 0, 0]; g6 [0, 1, 0, 1, 1]; g7 [0, 0, 0, 0, 0]; g8 [0, 3, 0, 0, 0]; g9 [0, 2, 2, 0, 0]
+   raw rule cluster loss medians: cluster 0 (44 fits) 1653.46; cluster 1 (3 fits) 1654.51; cluster 2 (2 fits) 1654.21
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.63 0.65 0.68 0.69 0.70 | different group 0.55 0.59 0.60 0.62 0.64
+   normalised rule: same-solution share same group 1.000, different group 1.000; clusters 1, sizes [50]; modes 1; stopping score 1.00
+== approach 1 K 5: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.83 0.87 0.89 0.90 0.91
+   self-purity author: per community 5/25/50/75/95 % 0.79 0.82 0.83 0.84 0.85
+   self-purity child: per community 5/25/50/75/95 % 0.64 0.66 0.68 0.70 0.75
+   self-purity organisation: per community 5/25/50/75/95 % 0.84 0.87 0.88 0.90 0.92
+   self-purity parent: per community 5/25/50/75/95 % 0.86 0.87 0.88 0.88 0.89
+   raw distance d 5/25/50/75/95 %: same group 0.51 0.54 0.59 0.67 0.85 | different group 0.55 0.59 0.63 0.69 0.83
+   raw rule clusters by group: g0 [32, 43, 25, 20, 46]; g1 [33, 3, 40, 3, 23]; g2 [6, 26, 9, 16, 0]; g3 [44, 12, 24, 5, 35]; g4 [7, 31, 10, 38, 17]; g5 [45, 28, 19, 18, 42]; g6 [48, 30, 27, 13, 22]; g7 [21, 14, 34, 47, 2]; g8 [11, 39, 1, 36, 15]; g9 [37, 4, 8, 29, 41]
+   raw rule cluster loss medians: cluster 3 (2 fits) 1623.62
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.20 0.49 0.57 0.61 0.65 | different group 0.23 0.45 0.50 0.53 0.57
+   normalised rule: same-solution share same group 0.720, different group 0.488; clusters 10, sizes [15, 11, 7, 7, 4, 2, 1, 1, 1, 1]; modes 4; stopping score 0.90
+== approach 1 K 6: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.85 0.87 0.89 0.90 0.91
+   self-purity author: per community 5/25/50/75/95 % 0.79 0.80 0.81 0.82 0.83
+   self-purity child: per community 5/25/50/75/95 % 0.62 0.64 0.67 0.68 0.74
+   self-purity organisation: per community 5/25/50/75/95 % 0.79 0.85 0.87 0.88 0.90
+   self-purity parent: per community 5/25/50/75/95 % 0.83 0.86 0.87 0.87 0.88
+   raw distance d 5/25/50/75/95 %: same group 0.62 0.66 0.69 0.72 0.80 | different group 0.69 0.72 0.75 0.78 0.84
+   raw rule clusters by group: g0 [14, 4, 10, 39, 25]; g1 [34, 23, 35, 48, 30]; g2 [8, 31, 6, 11, 1]; g3 [21, 26, 36, 16, 7]; g4 [44, 47, 41, 15, 29]; g5 [28, 32, 40, 27, 17]; g6 [49, 22, 43, 24, 45]; g7 [19, 12, 18, 33, 20]; g8 [2, 3, 46, 42, 0]; g9 [38, 13, 5, 37, 9]
+   raw rule cluster loss medians: 
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.31 0.45 0.49 0.54 0.58 | different group 0.25 0.35 0.40 0.44 0.49
+   normalised rule: same-solution share same group 0.430, different group 0.020; clusters 28, sizes [6, 4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; modes 1; stopping score 0.62
+== approach 2 K 4: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.81 0.86 0.89 0.90 0.91
+   self-purity child: per community 5/25/50/75/95 % 0.66 0.68 0.71 0.74 0.75
+   self-purity organisation: per community 5/25/50/75/95 % 0.81 0.83 0.85 0.87 0.88
+   self-purity parent: per community 5/25/50/75/95 % 0.89 0.89 0.89 0.90 0.90
+   raw distance d 5/25/50/75/95 %: same group 0.44 0.45 0.46 0.47 0.48 | different group 0.47 0.48 0.49 0.50 0.52
+   raw rule clusters by group: g0 [1, 0, 1, 0, 0]; g1 [1, 1, 1, 1, 1]; g2 [1, 0, 2, 0, 0]; g3 [0, 1, 0, 0, 1]; g4 [1, 1, 1, 1, 0]; g5 [0, 0, 0, 0, 0]; g6 [1, 0, 1, 0, 1]; g7 [0, 0, 1, 0, 1]; g8 [0, 1, 1, 1, 1]; g9 [1, 1, 1, 1, 0]
+   raw rule cluster loss medians: cluster 0 (22 fits) 1532.39; cluster 1 (27 fits) 1533.13
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.65 0.67 0.70 0.72 0.74 | different group 0.59 0.62 0.63 0.65 0.67
+   normalised rule: same-solution share same group 1.000, different group 1.000; clusters 1, sizes [50]; modes 1; stopping score 1.00
+== approach 2 K 5: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.80 0.86 0.88 0.88 0.89
+   self-purity child: per community 5/25/50/75/95 % 0.65 0.66 0.69 0.70 0.75
+   self-purity organisation: per community 5/25/50/75/95 % 0.80 0.82 0.83 0.84 0.87
+   self-purity parent: per community 5/25/50/75/95 % 0.85 0.87 0.87 0.88 0.89
+   raw distance d 5/25/50/75/95 %: same group 0.51 0.54 0.59 0.63 0.78 | different group 0.55 0.59 0.63 0.69 0.80
+   raw rule clusters by group: g0 [17, 32, 23, 37, 35]; g1 [13, 10, 4, 43, 11]; g2 [1, 15, 7, 27, 12]; g3 [24, 6, 42, 33, 38]; g4 [18, 19, 29, 31, 45]; g5 [36, 22, 34, 28, 5]; g6 [44, 9, 14, 39, 26]; g7 [41, 21, 46, 30, 16]; g8 [2, 3, 3, 2, 0]; g9 [8, 25, 40, 8, 20]
+   raw rule cluster loss medians: cluster 2 (2 fits) 1505.51; cluster 3 (2 fits) 1506.11; cluster 8 (2 fits) 1507.28
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.33 0.55 0.59 0.63 0.66 | different group 0.29 0.46 0.52 0.55 0.58
+   normalised rule: same-solution share same group 0.860, different group 0.588; clusters 6, sizes [32, 7, 7, 2, 1, 1]; modes 3; stopping score 0.94
+== approach 2 K 6: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.81 0.85 0.86 0.87 0.88
+   self-purity child: per community 5/25/50/75/95 % 0.63 0.65 0.68 0.69 0.74
+   self-purity organisation: per community 5/25/50/75/95 % 0.79 0.81 0.81 0.83 0.84
+   self-purity parent: per community 5/25/50/75/95 % 0.83 0.85 0.86 0.87 0.88
+   raw distance d 5/25/50/75/95 %: same group 0.62 0.66 0.70 0.73 0.81 | different group 0.69 0.73 0.76 0.79 0.84
+   raw rule clusters by group: g0 [26, 28, 15, 21, 38]; g1 [20, 2, 36, 34, 9]; g2 [19, 3, 7, 4, 16]; g3 [11, 17, 47, 33, 30]; g4 [12, 23, 22, 14, 0]; g5 [13, 8, 25, 35, 40]; g6 [49, 24, 43, 39, 45]; g7 [31, 48, 46, 42, 44]; g8 [5, 10, 18, 6, 1]; g9 [32, 29, 37, 27, 41]
+   raw rule cluster loss medians: 
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.25 0.43 0.47 0.53 0.59 | different group 0.21 0.33 0.38 0.42 0.48
+   normalised rule: same-solution share same group 0.370, different group 0.012; clusters 27, sizes [6, 6, 5, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; modes 3; stopping score 0.68
+== approach 2 K 9: 50 fits
+   self-purity article: per community 5/25/50/75/95 % 0.74 0.77 0.81 0.84 0.86
+   self-purity child: per community 5/25/50/75/95 % 0.56 0.59 0.60 0.62 0.69
+   self-purity organisation: per community 5/25/50/75/95 % 0.72 0.77 0.80 0.82 0.84
+   self-purity parent: per community 5/25/50/75/95 % 0.76 0.80 0.82 0.84 0.85
+   raw distance d 5/25/50/75/95 %: same group 0.70 0.74 0.79 0.87 0.93 | different group 0.76 0.80 0.83 0.88 0.93
+   raw rule clusters by group: g0 [21, 37, 14, 34, 17]; g1 [42, 45, 20, 12, 19]; g2 [7, 2, 32, 29, 5]; g3 [38, 24, 40, 49, 27]; g4 [10, 8, 0, 48, 6]; g5 [23, 28, 1, 11, 13]; g6 [30, 18, 15, 46, 39]; g7 [47, 43, 16, 35, 44]; g8 [36, 25, 9, 31, 4]; g9 [22, 41, 3, 33, 26]
+   raw rule cluster loss medians: 
+   normalised min purity (1 - d_n) 5/25/50/75/95 %: same group 0.09 0.18 0.28 0.36 0.44 | different group 0.08 0.16 0.23 0.28 0.34
+   normalised rule: same-solution share same group 0.000, different group 0.000; clusters 50, sizes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; modes 0; stopping score 0.00

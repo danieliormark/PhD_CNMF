@@ -139,9 +139,19 @@ $$d_{st}=1-\min_{f}\,\min_{k}\ \text{purity}^{(f)}_{k}(s,t),\qquad \text{same so
   number of seeds enters in three ways, each handled separately: detection of rare modes (binomial, RL-499); isolated
   odd seeds (minimum size 5 → outlier groups, not modes); dependence of pair-level quantities (4,950 pairs from 100
   seeds share seeds, so SEs of pair-level means are computed by resampling seeds, not pairs).
+- **Whole-solution comparison DECIDED (owner 2026-12-14: "I approve whole-solution comparison")**, with facet diagnostics (descriptive): for each pair of cluster centres, the forced matches by facet; clusters recomputed with each facet left out of the distance — a mode that disappears when one facet is left out is labelled a mode of that facet, not of the whole solution; joint vs own matching per facet as the standing check.
 - **Calibration before stage 4 is read (proposal):** the same procedure applied to the saved stage-2 fits of RL-497
   (10 groups × 5 seeds pooled per cell; K 4 / 5 / 6 / 9), where K 4 had no forced matches within a group and K 5–6 had
   small groups of 2–3 outlying fits; the procedure should return one family at K 4 and isolate those groups at K 5–6.
+- *Calibration result (2026-12-14, RL-625): the rule as written fails.* With soft memberships the purity of a fit compared
+  with itself (self-purity) is below 1 (K 4 median: child hyperedges 0.70, other facets 0.85–0.91), so the raw threshold 0.5
+  lies close to the ceiling: approach 2 K 4 splits into two "modes" that are mixed inside hold-out groups and differ in
+  training loss by 0.05 %, and at K ≥ 5 every fit is its own cluster, even among fits of one group. **Proposed revision (not
+  decided):** normalised purity = the cross-fit forward (reverse) share ÷ the first (second) fit's self-purity of that
+  community, $\tilde\pi_k = \min\big(\tfrac{O_{kk}/\sum_l O_{kl}}{S^{(s)}_{kk}/\sum_l S^{(s)}_{kl}},\ \tfrac{O_{kk}/\sum_l O_{lk}}{S^{(t)}_{kk}/\sum_l S^{(t)}_{lk}}\big)$ with $S^{(s)} = P^{(s)\top}P^{(s)}$;
+  distance and threshold unchanged. On the same fits: one family of 50 at K 4 in both approaches; at K 5 the share of
+  same-group pairs judged the same solution is 0.72 / 0.86 (approach 1 / 2), at K 6 0.43 / 0.37, at K 9 (approach 2) 0;
+  stopping score 1.00 at K 4, 0.90 / 0.94 at K 5, 0.62 / 0.68 at K 6, 0 at K 9.
 
 **3.4 Stopping score and top-up (O3 — ELABORATED 2026-12-14, proposal).** The question: have 100 seeds found every solution
 that a further seed would be likely to reach? Calatayud et al. (2019) estimate the probability that new partitions fall

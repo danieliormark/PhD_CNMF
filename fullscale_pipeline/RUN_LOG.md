@@ -8917,3 +8917,32 @@ weighted memberships (7 articles, K 3; community mass table O_kl = Σ_i p_ik(s) 
 (probability that new runs fall in existing clusters, hold-out check) and Good (1953, Biometrika 40:237–264, Turing's
 formula; web-checked via secondary sources): the leave-one-out score ≈ Good–Turing sample coverage 1 − n₁/N; cut-off 0.9 and
 top-up 50 are the project's own. Spec §3.4 updated.
+
+### RL-625 — 2026-12-14 — Whole-solution comparison DECIDED (owner); mode-rule calibration on stage-2 fits run
+Owner (on the question whole solutions vs facet-based): "I approve whole-solution comparison; run the calibration". Earlier
+in the exchange: "I agree with most your proposals on O2 and O3" (which parts not, asked; O2/O3 kept as proposals except
+the whole-solution comparison). Spec §3.3 updated (facet diagnostics: forced matches by facet, leave-one-facet-out, joint vs
+own matching). Calibration script `fit/mode_rule_calibration_rl625.py` → `fit/results/stage2/mode_rule_calibration_rl625.
+{json,log}` (saved stage-2 fits of RL-497; results below).
+
+**Calibration result (rule as specified: raw purity, threshold 0.5) — the rule does not work as intended.** 50 fits per cell
+(10 hold-out groups × 5 seeds). Same-solution share of pairs (same / different hold-out group) and pooled clusters:
+approach 1 K 4 1.000 / 0.872, clusters [44, 3, 2, 1], one mode, stopping score 0.94; approach 2 K 4 1.000 / 0.707, clusters
+[27, 22, 1], **two modes**, score 0.98; approach 1 K 5 0.010 / 0.001, 49 clusters; approach 2 K 5 0.050 / 0.000, 47 clusters;
+K 6 (both) and approach 2 K 9: 0.000 / 0.000, 50 singletons; at K ≥ 5 even fits of one hold-out group (same data) fall into
+4–5 clusters of 5. Forced share by facet at K 5–6 within a group: child 0.93–1.00, journal 0.67–0.95 (journals not used in
+the distance), others 0.09–0.82. Best fit by total loss = best by data loss in all 7 cells.
+**Cause (follow-up `fit/mode_rule_selfpurity_check_rl625.py` → `fit/results/stage2/mode_rule_selfpurity_check_rl625.log`):**
+with soft memberships the purity of a fit compared with itself (self-purity, diag(S)/row sums, S = PᵀP) is below 1 —
+K 4 median per community: child 0.70–0.71, article 0.89–0.91, author 0.85, organisation 0.85–0.90, parent 0.89–0.90 — so
+the raw threshold 0.5 sits close to the ceiling (child: 0.5 / 0.70 ≈ 71 % of it). K 4 raw distances: same group 5–95 %
+0.42–0.48, different group 0.45–0.52 — the threshold cuts a continuum. Approach 2's two K-4 "modes" are mixed inside hold-out
+groups (8 of 10 groups contain both) and differ in median training loss by 0.05 % (1532.39 vs 1533.13): not two solutions.
+**Normalised purity** (cross-fit share ÷ the fit's own self-purity; same 0.5 threshold, same clustering): K 4 one family of
+50 in both approaches (every pair same solution; normalised min purity same group 0.63–0.74, different group 0.55–0.67,
+5–95 %); approach 1 K 5 same-group share 0.72, clusters 15, 11, 7, 7 + small; approach 2 K 5 0.86, clusters 32, 7, 7 + small;
+approach 1 K 6 0.43, 28 clusters (largest 6); approach 2 K 6 0.37, 27 clusters (6, 6, 5 + small); approach 2 K 9
+0.00, 50 singletons — agreement falls with K, as RL-497 found. Stopping score (normalised): 1.00 / 1.00 at K 4, 0.90 / 0.94
+at K 5, 0.62 / 0.68 at K 6, 0.00 at K 9 (approach 1 / 2). Normalisation
+is a change to the measure: PROPOSED to the owner, not decided. My earlier worked example used hard (0/1) memberships, which
+hid the ceiling.
