@@ -9094,3 +9094,28 @@ the file held one entry. Restored: the intact file of dcb595b (RL-001 … RL-631
 followed by the RL-632, RL-633 and RL-634 entries taken from those commits, unchanged. Other record files checked over
 the same commits (M1_PROGRESS, design doc, stage-4 spec, ROLLING_NOTES, the analysis script): sizes grow steadily, not
 affected.
+
+### RL-636 — 2026-12-14 — stage-4 steps 1–2 measured (job 26467629)
+`fit/results/stage4/stage4_analysis.{json,log}`, figures `stage4_landscape_a{1,2}.png`; mode-centre comparison by a
+scratch script on saved fits (not committed). **Step 1:** 100/100 converged per approach; failing seeds 0 for ghost,
+alignment, T1, mono-domain and the gate in both approaches; within-fit alignment non-identity permutations 0. Margins:
+gate, seed mean Track A 0.615–0.794 / 0.785–0.827 (approach 1 / 2) vs largest chance 0.392–0.405 (smallest margin 0.22 /
+0.39), Track B smallest margin 0.29 / 0.46; alignment observed 0.533–0.551 / 0.527–0.544 vs shuffle 95th ≤ 0.265, gap
+≥ 77.6 / 86.9 seed SDs; two-domain communities 4/4 in every seed; T1 minimum margin 0.499998 in every seed because
+every fitted core (all relations) is diagonal (off-diagonal cells at the 1e-7 floor, share of reconstructed tie weight
+≈ 1e-6; as RL-280) — T1 cannot fail for such fits. **Step 2:** A_adj (model level) median 0.659 / 0.702; article A_adj
+median 0.681 / 0.699 vs stage 2 same hold-out group 0.671 / 0.681 (RL-497; different entity set and hidden ties there).
+Same-solution share 0.904 / 1.000; null (rows shuffled) d 0.79–0.82 / 0.78–0.84, never ≤ 0.5, no null community ≥ 0.5.
+Approach 2: one family of 100 (d max 0.401). Approach 1: clusters 95 + 5 = two modes (second: seeds 79, 89, 72, 31, 11;
+loss ranks 52, 69, 73, 80, 94; 5 %, exact CI 1.6–11.3 %); d within 0.26–0.43, between 0.66–0.80; A_adj within main
+0.659 (SD 0.022), within second 0.676, between 0.368 (SD 0.024); unchanged under 100 random orders and under each
+facet left out. Centre 83 vs centre 79, normalised purity article 0.55/0.71/0.42/0.59, author 0.55/0.68/0.33/0.46,
+child 0.65/0.77/0.39/0.68, organisation 0.49/0.68/0.31/0.41, parent 0.61/0.78/0.54/0.74, journal 0.54/0.75/0.38/0.44
+(communities 0–3, main-centre numbering): community 1 is shared; community 2's child membership is split 0.48 to
+community 0 and 0.27 to its partner, its author / organisation membership 0.40 / 0.41 to community 0; community 3's
+author / organisation / article membership 0.43 / 0.44 / 0.38 to community 2's partner. The same pattern holds for all
+five second-mode seeds. Training loss, second vs main mode: +0.71 (0.74 seed SD; 0.043 % of the lowest); Mann–Whitney
+p = 0.068. Forced-match share 0.096 of pairs (exactly the 475 between-mode pairs) on article/author/child/organisation,
+0.005 on parent; approach 2 0. Cycle consistency 1.000 / 1.000. Empirical coverage 1.00 / 1.00 → top-up does not fire.
+**Gap:** spec §3.5 (if modes exist: entity measurements within each mode, medoid of every other mode beside the
+reported one) is not implemented in `fit/stage4_analysis.py`; steps 4–6 of approach 1 therefore pool both modes.
