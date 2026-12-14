@@ -8972,3 +8972,19 @@ normalising a cross-comparison by self-comparison is the construction of normali
 recommended by Lei, Bezdek, Chan, Vinh, Romano & Bailey 2017, IEEE TFS 25(4): 1013–1018) and of CLUMPP's similarity, which
 equals 1 for identical membership matrices (Jakobsson & Rosenberg 2007, Bioinformatics 23(14): 1801–1806). Purity ÷
 self-purity per community is our construction, still a proposal.
+
+### RL-627 — 2026-12-14 — O4 DECIDED: reported model = medoid of the largest mode; normalised-purity triangulation file
+Owner: "I approve the largest mode medoid" (after "reporting the best model appears a bit of cherry picking to me"). The
+reported model is now, per approach, the medoid of the largest mode (§3.3; the single family if there is one) among the
+seeds that pass the four vetoes: the seed with the highest mean chance-adjusted Track A agreement with the other seeds of
+the mode; if it fails a veto, flagged and the next-highest taken. Replaces the lowest-loss rule (C4, 2026-11-09); the
+lowest-loss seed (O1 total loss) is reported beside it with the loss gap against the seed SD of the loss. Implementation
+details proposed, not decided: mean over all other seeds of the mode (passing or not); two modes of equal size → owner.
+Spec §§0, 3.5, 4 and Table 7 updated.
+Owner: "normalised purity - I propose making a file for triangulating this measure on git" →
+`plans/ticket107_layer2/normalised_purity_triangulation.md` (version 1; setting, use in the mode rule, raw purity and its
+defect, normalised purity, calibration Table 1, 7 questions for the reviewer, sources). New in it: closed form
+$\tilde\pi_k=\langle p_{\cdot k},q_{\cdot k}\rangle/\max(\lVert p_{\cdot k}\rVert^2,\lVert q_{\cdot k}\rVert^2)$ = cosine
+(Tucker's congruence) × ratio of the column norms (smaller / larger); equals raw purity = Braun-Blanquet coefficient for hard
+memberships; checked numerically (≤ 3e-16). Citations web-checked (Calatayud et al. 2019 PRE 100:052308; Lorenzo-Seva &
+ten Berge 2006; Braun-Blanquet 1932 via the Abydos documentation).

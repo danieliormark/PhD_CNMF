@@ -7,25 +7,28 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-13, ticket 107 M1 — stage 3 read and settled; stage-4 jobs BUILT, not submitted; RL-608–620)
+## State (2026-12-14, ticket 107 M1 — stage 4 FINISHED (not read); analysis spec decisions; RL-621–627)
 
-* **Decided (owner):** K₁ = K₂ = 4, K 6 reserve (RL-482); stage 4 = 100 seeds per approach at K 4 (RL-501); D1 = J2
-  (RL-606/607); both approaches reported after stage 4 (RL-612); W1 kept (RL-613); article×article kept in approach 2
-  (RL-615; regulariser = future option; per-entity degree term GLOSSARY 40 approved as concept, not scheduled); A0 kept
-  (RL-619); robustness statements 1 and 3 approved (RL-618/619); study B deferred until stage 4 is submitted (RL-617).
-  Notation: facet labels as subscripts, U_article (owner 2026-12-12; GLOSSARY conversion asked, not done).
-* **Stage-3 checks done (saved results):** organisation placement (RL-609, degree effect), article placement gap (RL-610),
-  article×article fit worse than degree-only = row-total mismatch (RL-614), weighting sensitivity (RL-619: approach 2's
-  child×article c falls 3.5× approach 1's without journals; article profiles move 21.8 % vs 7.3 %).
-* **Stage 4:** `bash fit/slurm/stage4.sh` from a CSF3 login node (200 all-data fits, then alignment/aggregation; ≈ 20–35
-  CPU-h; smoke-tested; RL-620). **Awaiting the owner's submission.**
-* **Open before the stage-4 fits are read (RL-620):** mode-detection procedure + top-up rule; which vetoes the reported-model
-  rule uses (C4 "both vetoes" = ghost + alignment in 2026-11; V1 child×article and mono-domain added later); stage-4 analysis
-  spec. Owner's call: optional graded swap; K-6 reserve. Stale: staged plan's loss re-check at K₁, K₂ — withdrawal proposed.
-* **After submission:** study B (options a–d, RL-616; (b) recommended); paused link work (existence analysis held; W3 design,
-  H1–H3 not approved); job-26123985 old/new "community lost" comparison (its outputs not committed); RL-544 proposal; α (2.6).
+* **Stage 4 finished (RL-621):** 200 / 200 fits converged (jobs 26399224 / 26399225), post-processing done. **No stage-4
+  measurement has been read.** Spec: `plans/ticket107_layer2/stage4_analysis_spec.md`; analysis script
+  `fit/stage4_analysis.py` NOT written yet.
+* **Decided (owner, 2026-12-14):** presentation order + four vetoes (ghost, alignment, child×article T1, mono-domain;
+  RL-622); O1 total training loss (RL-623); whole-solution comparison for modes (RL-625); O5 (b) (average, SE, main-community
+  share; two-part split later); O6 labelling postponed; O7 loss re-check withdrawn; O8 graded swap at final settings to be
+  run; O9 (a) > 20 % → owner (RL-626); **O4: reported model = medoid of the largest mode** (replaces lowest-loss rule of
+  2026-11-09; lowest-loss seed beside; RL-627).
+* **Graded swap BUILT, not submitted:** `bash fit/slurm/stage4_swap.sh` (80 fits, smoke-tested). Awaiting the owner.
+* **Mode rule:** raw purity failed the calibration on stage-2 fits (soft-membership ceiling; RL-625). Normalised purity
+  (= ⟨p,q⟩ / max(‖p‖², ‖q‖²) per community; cosine × norm ratio; Braun-Blanquet in the hard case) PROPOSED; owner asked for
+  a triangulation file: `plans/ticket107_layer2/normalised_purity_triangulation.md` (RL-627) — awaiting review.
+* **Still open:** O2/O3 parts the owner did not agree with ("most" agreed; not specified); medoid implementation details
+  (mean over all mode seeds; tie of equal modes → owner); GLOSSARY subscript conversion; Calatayud full-text check
+  (web-fetch agent not approved); K-6 reserve trigger.
+* **After that:** write `fit/stage4_analysis.py` (owner submits); present results in the decided order; study B (options
+  a–d, RL-616; (b) recommended); paused link work; job-26123985 comparison (outputs not committed); RL-544; α (2.6).
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
-  scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited).
+  scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
+  facet labels as subscripts (U_article).
 
 ## Latest output (2026-12-09, reply to "Do answer this question I need to better understand what the current results mean on the level of our research … restore the "true" membership and links for the non-leaf facets"; RL-538)
 

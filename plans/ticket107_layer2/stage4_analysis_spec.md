@@ -12,9 +12,11 @@ would be tuning).
 **Decided elements this specification rests on.**
 - Stage 4 = the final refit on all data (no hidden cells) at the settings chosen in stages 1–3 (RL-438; 2026-11-03).
 - 100 seeds per approach at K 4 (RL-501); both approaches reported, no ranking (RL-612).
-- Reported model = the converged seed with the lowest training loss that passes the vetoes; if the lowest-loss seed fails
+- ~~Reported model = the converged seed with the lowest training loss that passes the vetoes; if the lowest-loss seed fails
   a veto it is flagged and the next seed is taken; its agreement with the other seeds and the medoid seed are reported
-  (C4, 2026-11-09).
+  (C4, 2026-11-09).~~ **Superseded 2026-12-14 (O4, owner: "I approve the largest mode medoid"; RL-627):** reported model =
+  the medoid of the largest mode among the converged seeds that pass the four vetoes (§4); the lowest-loss seed is
+  reported beside it.
 - **The vetoes are the four fit-level vetoes: ghost, alignment, child×article requirement (T1) and mono-domain (DECIDED,
   owner 2026-12-14).**
 - Order of presentation: steps 1–8 of RL-621 (DECIDED, owner 2026-12-14).
@@ -174,19 +176,25 @@ within the clusters already defined and check it on hold-out partitions; the ver
   model, this is flagged.
 
 **3.5 If modes exist (O4).** Entity measurements (§6) are computed within each mode as well as over all seeds; the
-difference between modes is reported separately (method note §6); the reported model stays as in §4 (C4), and the mode it
-belongs to is stated.
+difference between modes is reported separately (method note §6); the reported model is the medoid of the largest mode
+(§4, O4 DECIDED); the medoid of every other mode is reported beside it.
 
 ## 4. Step 3 — the reported model per approach
 
-- **Reported model:** among the converged seeds that pass all four vetoes, the one with the lowest training loss (C6). If
-  the lowest-loss seed fails a veto, it is flagged with the failing veto, and the next seed is taken (C4, 2026-11-09).
-- **Medoid seed:** the seed with the highest mean $A^{\mathrm{adj}}$ with the other 99 (model level).
+- **Reported model — DECIDED 2026-12-14 (O4; owner: "I am actually now sure whether we should report the best model
+  (lowest loss) or the most representative model in terms of mode. Because reporting the best model appears a bit of
+  cherry picking to me"; then "I approve the largest mode medoid"; RL-627). Replaces the lowest-loss rule of 2026-11-09.**
+  The **medoid of the largest mode**: among the seeds of the largest mode (§3.3; the single family if there is one) that
+  passed all four vetoes, the seed with the highest mean $A^{\mathrm{adj}}$ (C5, model level) with the other seeds of
+  that mode. If it fails a veto, it is flagged with the failing veto and the seed with the next-highest mean agreement in
+  the same mode is taken. Implementation details (proposal, not decided): mean agreement over all other seeds of the
+  mode, whether or not they pass the vetoes; two modes of equal size → flagged, the owner decides.
+- **Beside it:** the lowest-loss seed that passes the vetoes (final total training loss, O1), with the loss gap
+  (% of the medoid's loss) against the seed SD of the training loss as yardstick, their $A^{\mathrm{adj}}$, and whether it
+  lies in the largest mode; the medoid over all seeds if it differs from the reported model.
 - Reported: the reported model's loss rank and its loss distance from the median seed (%); its mean agreement with the
-  other seeds (and its percentile among the 100 seeds' means); its agreement with the medoid; whether it and the medoid lie
-  in the same mode (or the single family); the spread of training loss over seeds (seed SD; range as % of the best).
-- If the reported model lies outside the largest mode or family (O4): flagged; the best seed of the largest mode is
-  reported beside it, and the choice stays the owner's.
+  other seeds (and its percentile among the 100 seeds' means); the spread of training loss over seeds (seed SD; range as
+  % of the best).
 
 ## 5. Step 4 — what the reported models contain
 
@@ -261,7 +269,7 @@ public names of journals, organisations and hyperedges only.
 | O1 | quantity that picks the reported model (C6) | (a) total training loss (data + λ_child term); (b) data loss only, as the aggregation has used | **DECIDED (a), (b) beside (owner 2026-12-14: "O1 approved")** | (a) is what the fit minimises; choosing restarts by the minimised objective is standard practice (2026-11-18); (b) ignores the term the setting includes |
 | O2 | mode procedure (§3.3) | (a) REVISED: best-loss-first threshold clustering on the forced-match distance, clusters ≥ 5 seeds, calibrated on stage-2 fits first; (b) Markov clustering of a same-solution graph as in Clumpak (Kopelman et al. 2015); (c) the first draft (average linkage + silhouette ≥ 0.5) | (a) | the first draft failed a simulation (§3.3); (a) has a threshold with a meaning (split / merge), a literature model (Calatayud et al. 2019) and no chaining; (b) needs a similarity threshold too |
 | O3 | stopping score and top-up (§3.4) | (a) leave-one-out score on the §3.3 rule, one top-up of 50 seeds if < 0.9 with a hold-out check, then owner; (b) no top-up, score reported only | (a) | pre-registered size (2026-12-05); cost ≈ 2 CPU-hours per approach at stage-4 speed |
-| O4 | reported model outside the largest mode | (a) keep C4's choice, flag it, report the largest mode's best seed beside; (b) take the best seed of the largest mode | (a) | C4 is decided; (b) would be a choice by a measurement unless fixed now (RL-498) — **REOPENED (owner 2026-12-14: "I am actually now sure whether we should report the best model (lowest loss) or the most representative model in terms of mode. Because reporting the best model appears a bit of cherry picking to me.")** — C4 itself under reconsideration; options put to the owner (RL-626) |
+| O4 | reported model outside the largest mode | (a) keep C4's choice, flag it, report the largest mode's best seed beside; (b) take the best seed of the largest mode | (a) | C4 is decided; (b) would be a choice by a measurement unless fixed now (RL-498) — **DECIDED: medoid of the largest mode (owner 2026-12-14: "I approve the largest mode medoid"; RL-627)**, after reopening ("reporting the best model appears a bit of cherry picking to me") |
 | O5 | two-part split of entity variation | (a) adopt now (method note §3–§8); (b) report only $\bar p_i$, SE and main-community share now; adopt after the planted check | (b) | the method note is still a proposal; its planted-world check is not discussed yet — **DECIDED (b) (owner 2026-12-14: "now report b. the 2 part split of entity variation is good to be reported as well (bayme on later stages)")** — split reported at a later stage |
 | O6 | qualitative labelling of communities | (a) descriptive lists only (§8); (b) a labelling protocol, proposed separately | (a) now | a labelling is a new measure (needs approval) — **DECIDED: postponed (owner 2026-12-14: "we can should posstpone the qualitative labeling and exploration until later steps, once we see what managed to pass through vetos")** |
 | O7 | the staged plan's "re-check of the loss at K₁, K₂" | (a) withdraw; (b) run (≈ 100 fits) | (a) | its premise was overridden by the KL decision (2026-11-18): squared error fails the child×article requirement in every fit — **DECIDED (a) withdraw (owner 2026-12-14: "I approve to withdraw")** — caveat recorded: K 4 itself was not fitted under squared error (pass-1 grid K 3, 5, 8, 13, 20) |
