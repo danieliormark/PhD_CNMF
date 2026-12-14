@@ -8,12 +8,17 @@
 # start (S3 at 10 %, "nndsvd_sub0.8": each seed draws its own 80 % of the anchor ties, 2026-11-12), loss, fraction, dtype,
 # warm-up, epoch ceiling and link-start settings — with only group (None = all cells, data.fit_data), stage and seed changed.
 # Seeds 1–100 per approach. The fits share nothing but the data, so restarts are exchangeable (RL-500 (4)).
-# Not included: the optional graded swap at the final settings (confirmation only; staged plan) — owner's call.
+# Graded swap at the final settings (owner 2026-12-14, O8: "I approve to run"; confirmation only, decides nothing): the same
+# jobs with arm swap_p = p ∈ {0.25, 0.5, 0.75, 1} (banded swap, worlds.graded_swap, social relations only; swap seed = fit
+# seed, so p values nest), seeds 1–10 per approach, stage "stage4_swap"; p = 0 = stage-4 seeds 1–10 (same seed = same start
+# and same swap draw). 80 fits. Read with the decided swap measures and margins (GLOSSARY E6/E7) in the stage-4 analysis.
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.stage4 jobs --out fit/slurm/jobs_stage4.jsonl
+#                                PYTHONPATH=. python -m fit.stage4 swap --out fit/slurm/jobs_stage4_swap.jsonl
 import argparse, json
 
 BASE = "fit/slurm/jobs_stage2_K4.jsonl"
 K, R_STAR, SEEDS, STAGE = 4, 0.3, range(1, 101), "stage4"
+SWAP_P, SWAP_SEEDS, SWAP_STAGE = (0.25, 0.5, 0.75, 1.0), range(1, 11), "stage4_swap"
 LAMBDA = {1: 702.8033309433991, 2: 646.1258693767483}       # checked against the base jobs below
 
 
@@ -32,12 +37,21 @@ def jobs(seeds=SEEDS, stage=STAGE):
     return out
 
 
+def swap_jobs():
+    out = []
+    for j in jobs(seeds=SWAP_SEEDS, stage=SWAP_STAGE):
+        for p in SWAP_P:
+            out.append(dict(j, arm=dict(j["arm"], swap_p=p)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("jobs"); p.add_argument("--out", required=True)
+    for c in ("jobs", "swap"):
+        p = sub.add_parser(c); p.add_argument("--out", required=True)
     a = ap.parse_args()
-    if a.cmd == "jobs":
-        js = jobs()
+    if a.cmd in ("jobs", "swap"):
+        js = jobs() if a.cmd == "jobs" else swap_jobs()
         with open(a.out, "w") as fh:
             for j in js:
                 fh.write(json.dumps(j, sort_keys=True) + "\n")

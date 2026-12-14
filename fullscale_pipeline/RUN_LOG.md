@@ -8946,3 +8946,29 @@ approach 1 K 6 0.43, 28 clusters (largest 6); approach 2 K 6 0.37, 27 clusters (
 at K 5, 0.62 / 0.68 at K 6, 0.00 at K 9 (approach 1 / 2). Normalisation
 is a change to the measure: PROPOSED to the owner, not decided. My earlier worked example used hard (0/1) memberships, which
 hid the ceiling.
+
+### RL-626 — 2026-12-14 — O5–O9 DECIDED (owner); O4 reopened (C4 questioned); graded swap at the final settings built
+Owner: O5 "now report b. the 2 part split of entity variation is good to be reported as well (bayme on later stages)" —
+stage 4 reports p̄, SE over seeds and main-community share; the two-part split later. O6 "we can should posstpone the
+qualitative labeling and exploration until later steps, once we see what managed to pass through vetos" — postponed. O7 "I
+approve to withdraw" — the staged plan's loss re-check at K₁, K₂ is withdrawn (caveat: squared error was not fitted at K 4
+itself; pass-1 grid K 3, 5, 8, 13, 20, failing the child×article requirement in every fit). O8 "I approve to run". O9 "I
+approve a" (> 20 % of an approach's seeds failing a veto or the gate → owner; every count reported). **O4 reopened:** "I am
+actually now sure whether we should report the best model (lowest loss) or the most representative model in terms of
+mode. Because reporting the best model appears a bit of cherry picking to me." — C4 (lowest training loss, 2026-11-09) is
+under reconsideration; options (lowest loss; medoid of the largest mode; consensus memberships) put to the owner, not
+decided. Spec Table 7 updated.
+**Graded swap built (O8):** `fit/stage4.py swap` → `fit/slurm/jobs_stage4_swap.jsonl` — the stage-4 jobs (K 4, W1, J2, A0,
+λ_child 702.80 / 646.13, S3 start, all cells) with arm swap_p ∈ {0.25, 0.5, 0.75, 1}, banded swap, seeds 1–10 per approach,
+stage `stage4_swap`; 80 jobs, unique ids, none shared with stage 4; p = 0 = stage-4 seeds 1–10 (same seed = same start and
+same swap draw); the stage-4 job file regenerates byte-identical. Submit script `fit/slurm/stage4_swap.sh` (10 tasks × 8
+fits, 12 h; post-processing align + aggregate). Smoke test (2 fits at p 1, 25 epochs, scratchpad): run_fit, align,
+aggregate exit 0; 99.7–99.9 % of articles moved. Not submitted (owner submits).
+**Normalised purity — literature (owner question, web search):** not found as such. Established pieces: the soft
+contingency table N = U Vᵀ for fuzzy/probabilistic partitions (Anderson, Bezdek, Popescu & Keller 2010, IEEE TFS 18(5):
+906–918; our O per facet is this table); the known defect that indices built on it need not reach their maximum when a soft
+partition is compared with itself (Horta & Campello 2015, JMLR 16: 2949–2997, on Campello's 2007 fuzzy Rand index);
+normalising a cross-comparison by self-comparison is the construction of normalised mutual information (soft version
+recommended by Lei, Bezdek, Chan, Vinh, Romano & Bailey 2017, IEEE TFS 25(4): 1013–1018) and of CLUMPP's similarity, which
+equals 1 for identical membership matrices (Jakobsson & Rosenberg 2007, Bioinformatics 23(14): 1801–1806). Purity ÷
+self-purity per community is our construction, still a proposal.
