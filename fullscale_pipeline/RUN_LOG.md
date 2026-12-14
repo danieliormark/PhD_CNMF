@@ -8906,3 +8906,14 @@ clusters ≥ 5 seeds, smaller = outlier groups; no multiplicity correction (not 
 SEs; calibration on the stage-2 K 4–9 fits of RL-497 before stage 4 is read. O3 elaborated (spec §3.4): leave-one-out
 score (seed falls in if within distance 0.5 of a cluster centre found among the other 99), one top-up of 50 seeds if
 < 0.9, hold-out check of seeds 101–150 against the clusters of 1–100, then the owner; reported model over all seeds.
+
+### RL-624 — 2026-12-14 — O2 clarifications (silhouette, width, seeds vs entities); O3 literature basis (Good–Turing added)
+Owner: "what is soluete - explain on the model level"; "what is meant by width?"; "in the example on no forced match you
+again swallowed some parts. seeds per se do not have any weight or membership in communities. only entities within seeds have
+their factor matrices weights"; "O3 clarification: on which literature is the proposal based?" Answered: silhouette and
+silhouette width defined on the model level (the objects clustered are whole fitted models, one per seed; their distance is
+built from the entities' weighted memberships; withdrawn rule, RL-623); the forced-match example redone with entities'
+weighted memberships (7 articles, K 3; community mass table O_kl = Σ_i p_ik(s) p_il(t)). O3 basis: Calatayud et al. (2019)
+(probability that new runs fall in existing clusters, hold-out check) and Good (1953, Biometrika 40:237–264, Turing's
+formula; web-checked via secondary sources): the leave-one-out score ≈ Good–Turing sample coverage 1 − n₁/N; cut-off 0.9 and
+top-up 50 are the project's own. Spec §3.4 updated.
