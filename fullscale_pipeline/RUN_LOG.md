@@ -1,11 +1,7 @@
 
 
-### RL-633 — 2026-12-14 — flag behaviour confirmed; selection record of the reported model (owner DECIDED)
-Owner: "When the flag fires, the script still reports the next eligible seed of the mode, with the flag beside it. - this
-is the desired behaviour. At the same time, I think it is also important to know if the reported model is the one
-originally selected or it was not the first choice, so we should know which models were flagged/rejected by vetos".
-`fit/stage4_analysis.py` step 3 now records, per approach: first-choice seed, whether the reported model is the first
-choice, its rank in the mode, the seeds rejected before it (with failing vetoes), the full ranking of the largest mode
-(mean A_adj in the mode, loss rank, vetoes failed, chosen), and the lowest-loss seed overall with any veto it fails; step 1
-lists the failing seeds of each check. The log prints the selection line. Spec §4 updated. Smoke-tested (forced gate
-failure: "NOT the first choice (rank 2); rejected before it: seed 1 (gate)"). Still NOT submitted.
+### RL-634 — 2026-12-14 — stage-4 analysis submitted (owner)
+Job 26467629 (`fit/slurm/stage4_analysis.sh`, 16 cores), started 20:57. Estimate from per-part timings on the smoke fits
+(same data sizes): pass 1 0.6 s per fit, pass 2 0.3 s, 0.12 s per seed pair (9,900), 0.11 s per cross-approach pair
+(10,000), on 16 workers ≈ 3 min; serial parts (entity certainty ≈ 1 s per seed, derived person memberships over ≈ 15,000
+seed pairs twice, random orders, coverage) ≈ 5–10 min; total ≈ 15 min, ≤ 30 min.
