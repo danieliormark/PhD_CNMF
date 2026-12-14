@@ -71,6 +71,18 @@ def qd(v):
             **{f"q{int(100 * q)}": float(np.quantile(v, q)) for q in QS}}
 
 
+def two(v, ok):
+    """Owner 2026-12-14 (RL-631): a quantity over seeds reported twice — all converged seeds and only the seeds passing the
+    four vetoes — with the difference of means and the seed-to-seed SD over all seeds as its yardstick."""
+    v = np.asarray([np.nan if x is None else x for x in v], float); ok = np.asarray(ok, bool)
+    a, p = qd(v), qd(v[ok])
+    out = {"all": a, "passing": p}
+    if a and p:
+        d = p["mean"] - a["mean"]; sd = a["sd"]
+        out.update(difference_of_means=d, seed_sd_all=sd, difference_in_seed_sd=(d / sd) if sd else None)
+    return out
+
+
 def norm_purity(P, Q):
     """Normalised purity per community (RL-629): ⟨p,q⟩ / max(‖p‖², ‖q‖²); cosine; norm ratio; zero-mass flag."""
     ip = (P * Q).sum(0); a, b = (P ** 2).sum(0), (Q ** 2).sum(0)
@@ -493,21 +505,24 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     # ---------------------------------------------------------------- step 4: contents
     step4 = {}
     for a in (1, 2):
-        R = rows[a]; T = tests[a]; ri = raw[a]["reported"]
+        R = rows[a]; T = tests[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_four_vetoes"]
         rels = sorted(R[0]["c_r"])
         jsh = [T[i]["journal_shaped"]["journal_shaped"] if T[i]["journal_shaped"] else 0 for i in range(len(R))]
-        e = {"captured_share_c_r": {r: qd([x["c_r"][r] for x in R]) for r in rels},
-             "pull_share_p_r": {r: qd([x["p_r"][r] for x in R]) for r in rels},
-             "realised_share_s_r": {r: qd([x["s_r"][r] for x in R]) for r in rels},
-             "two_domain_communities": qd([x["two_domain"] for x in R]),
-             "offdiag_share": {r: qd([x["offdiag_share"][r] for x in R]) for r in rels},
-             "T1_min_margin": qd([min(x["T1_margin"]) for x in R]),
-             "genre_share_max": qd([max(x["genre_share"]) for x in R]), "genre_share_corpus": R[0]["genre_share_corpus"],
-             "journal_shaped_per_seed": qd(jsh), "seeds_with_journal_shaped": int(sum(v > 0 for v in jsh))}
+        cnt = lambda v: {"all": int(sum(x > 0 for x in v)), "passing": int(sum(x > 0 for x, o in zip(v, ok) if o)),
+                         "seeds_all": len(v), "seeds_passing": int(sum(ok))}
+        e = {"seed_sets": "all = every converged seed; passing = seeds passing the four vetoes (RL-631)",
+             "captured_share_c_r": {r: two([x["c_r"][r] for x in R], ok) for r in rels},
+             "pull_share_p_r": {r: two([x["p_r"][r] for x in R], ok) for r in rels},
+             "realised_share_s_r": {r: two([x["s_r"][r] for x in R], ok) for r in rels},
+             "two_domain_communities": two([x["two_domain"] for x in R], ok),
+             "offdiag_share": {r: two([x["offdiag_share"][r] for x in R], ok) for r in rels},
+             "T1_min_margin": two([min(x["T1_margin"]) for x in R], ok),
+             "genre_share_max": two([max(x["genre_share"]) for x in R], ok), "genre_share_corpus": R[0]["genre_share_corpus"],
+             "journal_shaped_per_seed": two(jsh, ok), "seeds_with_journal_shaped": cnt(jsh)}
         if a == 2:
             tsh = [T[i]["team_shaped"]["team_shaped"] for i in range(len(R))]
-            e["team_shaped_per_seed"] = qd(tsh); e["seeds_with_team_shaped"] = int(sum(v > 0 for v in tsh))
-            e["closure_ratio_article_article"] = qd([x["closure_ratio"].get("article_article") for x in R])
+            e["team_shaped_per_seed"] = two(tsh, ok); e["seeds_with_team_shaped"] = cnt(tsh)
+            e["closure_ratio_article_article"] = two([x["closure_ratio"].get("article_article") for x in R], ok)
         if ri is not None:
             x = R[ri]
             e["reported_model"] = {"seed": x["seed"], "c_r": x["c_r"], "p_r": x["p_r"], "s_r": x["s_r"],
@@ -546,19 +561,36 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                     ties += np.bincount(rd.tie_col, minlength=len(ties))
             bands = band_index(ties)
             ent = {}
-            for name, X in (("weighted", Pw), ("unweighted", Pu)):
-                pbar = X.mean(0); se = X.std(0, ddof=1) / np.sqrt(X.shape[0])
-                main = (X.argmax(2) == X[ri].argmax(1)[None, :]).mean(0)
-                ent[name] = {"main_share": qd(main[pl]), "se_max": qd(se.max(1)[pl]),
-                             "pbar_largest": qd(pbar.max(1)[pl]),
-                             "by_band": {band_name(k): {"entities": int((pl & (bands == k)).sum()),
-                                                        "main_share": qd(main[pl & (bands == k)]),
-                                                        "se_max": qd(se.max(1)[pl & (bands == k)])}
-                                         for k in range(len(BANDS))}}
-                save[f"{f}__{name}__pbar"] = pbar.astype(np.float32); save[f"{f}__{name}__se"] = se.astype(np.float32)
-                save[f"{f}__{name}__main_share"] = main.astype(np.float32)
+            ok = np.asarray(step1[str(a)]["passes_four_vetoes"], bool)
+            subsets = {"all": np.arange(len(W))}
+            if ok.sum() >= 2:
+                subsets["passing"] = np.nonzero(ok)[0]          # RL-631: the same averages over the passing seeds only
+            for name, Xf in (("weighted", Pw), ("unweighted", Pu)):
+                ref = Xf[ri].argmax(1)                         # the reported model's main community per entity
+                ent[name] = {}; keep = {}
+                for sname, idx in subsets.items():
+                    X = Xf[idx]
+                    pbar = X.mean(0); se = X.std(0, ddof=1) / np.sqrt(X.shape[0])
+                    main = (X.argmax(2) == ref[None, :]).mean(0)
+                    keep[sname] = (pbar, se, main)
+                    ent[name][sname] = {"seeds": int(len(idx)), "main_share": qd(main[pl]), "se_max": qd(se.max(1)[pl]),
+                                        "pbar_largest": qd(pbar.max(1)[pl]),
+                                        "by_band": {band_name(k): {"entities": int((pl & (bands == k)).sum()),
+                                                                   "main_share": qd(main[pl & (bands == k)]),
+                                                                   "se_max": qd(se.max(1)[pl & (bands == k)])}
+                                                    for k in range(len(BANDS))}}
+                    tag = "" if sname == "all" else "__passing"
+                    save[f"{f}__{name}__pbar{tag}"] = pbar.astype(np.float32)
+                    save[f"{f}__{name}__se{tag}"] = se.astype(np.float32)
+                    save[f"{f}__{name}__main_share{tag}"] = main.astype(np.float32)
+                if "passing" in keep:
+                    (pa, sa, ma), (pp, _, mp) = keep["all"], keep["passing"]
+                    ent[name]["difference"] = {
+                        "main_share_mean_passing_minus_all": float(mp[pl].mean() - ma[pl].mean()) if pl.any() else None,
+                        "pbar_largest_abs_change": qd(np.abs(pp - pa).max(1)[pl]),
+                        "yardstick_se_max_all": qd(sa.max(1)[pl])}
                 if name == "weighted":
-                    main_share_hist[f] = main[pl].tolist()
+                    main_share_hist[f] = keep["all"][2][pl].tolist()
             ent["entity_set_share"] = float(pl.mean()); ent["entities"] = int(len(pl))
             ent["placed_share"] = float(placed_rule[a][f].mean()) if f in placed_rule[a] else None
             e[f] = ent
@@ -577,25 +609,33 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     with ctx.Pool(workers) as pool:
         XR = dict(pool.map(cross_task, xp, chunksize=50))
     xv = list(XR.values())
+    ok1 = np.asarray(step1["1"]["passes_four_vetoes"], bool); ok2 = np.asarray(step1["2"]["passes_four_vetoes"], bool)
+    xok = [bool(ok1[i] and ok2[j]) for (i, j) in XR]           # RL-631: pairs of two passing seeds
     r1, r2 = raw[1]["reported"], raw[2]["reported"]
     within = {str(a): {f: step2[str(a)]["agreement"]["A_facet"][f] for f in common if f in step2[str(a)]["agreement"]["A_facet"]}
               for a in (1, 2)}
     rd_aa = _G["rds"][1]["author_article"]
-    auth = author_readings(W1, W2, raw[1]["seeds"], raw[2]["seeds"], rd_aa, common, np.random.default_rng(4612))
+    auth = {"all": author_readings(W1, W2, raw[1]["seeds"], raw[2]["seeds"], rd_aa, common, np.random.default_rng(4612))}
+    i1, i2 = np.nonzero(ok1)[0], np.nonzero(ok2)[0]
+    if len(i1) >= 2 and len(i2) >= 1:
+        auth["passing"] = author_readings([W1[i] for i in i1], [W2[j] for j in i2], [raw[1]["seeds"][i] for i in i1],
+                                          [raw[2]["seeds"][j] for j in i2], rd_aa, common, np.random.default_rng(4612))
     coh = {}
     for a in (1, 2):
-        R = rows[a]; ri = raw[a]["reported"]
+        R = rows[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_four_vetoes"]
         names = sorted(R[0]["coherence"])
-        coh[str(a)] = {e: {"uniform_excess": qd([x["coherence"][e]["uniform"]["excess"] for x in R]),
-                           "degree_excess": qd([x["coherence"][e]["degree"]["excess"] for x in R]),
+        coh[str(a)] = {e: {"uniform_excess": two([x["coherence"][e]["uniform"]["excess"] for x in R], ok),
+                           "degree_excess": two([x["coherence"][e]["degree"]["excess"] for x in R], ok),
                            "reported_model": (R[ri]["coherence"][e] if ri is not None else None)} for e in names}
-        coh[str(a)]["idea_correlation"] = {"seeds": qd([x["idea"]["idea_corr_w"] for x in R]),
+        coh[str(a)]["idea_correlation"] = {"seeds": two([x["idea"]["idea_corr_w"] for x in R], ok),
                                            "reported_model": R[ri]["idea"]["idea_corr_w"] if ri is not None else None}
     rep["step6"] = {"shared_facets": shared, "matched_facets": common,
                     "agreement_reported_vs_reported": XR.get((r1, r2)) if (r1 is not None and r2 is not None) else None,
-                    "agreement_all_cross_pairs": {"A_model": qd([v["A"] for v in xv]), "B_model": qd([v["B"] for v in xv]),
-                                                  "A_facet": {f: qd([v["A_facet"][f] for v in xv]) for f in common},
-                                                  "A_with_journal_facet": {f: qd([v["A_with_journal_facet"][f] for v in xv]) for f in shared}},
+                    "agreement_all_cross_pairs": {"note": "all = every pair of converged seeds; passing = pairs of two seeds passing "
+                                                          "the four vetoes; yardstick = SD over all pairs (RL-631)",
+                                                  "A_model": two([v["A"] for v in xv], xok), "B_model": two([v["B"] for v in xv], xok),
+                                                  "A_facet": {f: two([v["A_facet"][f] for v in xv], xok) for f in common},
+                                                  "A_with_journal_facet": {f: two([v["A_with_journal_facet"][f] for v in xv], xok) for f in shared}},
                     "within_approach_yardstick_A_facet": within,
                     "derived_person_memberships": auth, "coherence": coh,
                     "robustness_statements": "RL-618/619, restated unchanged in the report"}
@@ -639,6 +679,17 @@ def summary_lines(rep):
                  f"over the lowest, mean A_adj {rm['mean_A_all']:.3f})" if rm else "") +
                  f"; lowest-loss passing seed {s3['lowest_loss_passing']['seed'] if s3['lowest_loss_passing'] else None}"
                  + ("; EQUAL LARGEST MODES — owner decides" if s3["equal_largest_modes"] else ""))
+        diffs = []
+        def walk(x, path):
+            if isinstance(x, dict):
+                if "difference_in_seed_sd" in x and x["difference_in_seed_sd"] is not None:
+                    diffs.append((abs(x["difference_in_seed_sd"]), path))
+                for k, v in x.items():
+                    walk(v, path + "/" + str(k))
+        walk(rep["step4"][a], "step4")
+        if diffs:
+            m = max(diffs)
+            L.append(f"  step 4: passing vs all seeds — largest |difference of means| = {m[0]:.2f} seed SD ({m[1]})")
     return L
 
 

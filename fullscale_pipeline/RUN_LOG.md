@@ -9046,3 +9046,15 @@ step 6 cross-approach agreement (reported pair, all 10,000 pairs, within-approac
 memberships, coherence and idea correlation. Smoke test on 4 unconverged 25-epoch fits (`--test`): all steps run,
 11 s. **Interpretation to confirm with the owner:** eligibility for the medoid = the four vetoes (§4); the stability
 gate is reported for the medoid and flagged if failed, not used to exclude (§2.4 wording differs).
+
+### RL-631 — 2026-12-14 — steps 4–6 reported for all seeds and for seeds passing the vetoes (owner DECIDED)
+Owner asked whether the literature discusses if seeds failing a criterion should take part in other measures. Found:
+filtering before combining (Degasperi et al. 2020 Nature Cancer, RTOL fit filter; Fern & Lin 2008 ensemble selection)
+vs keeping all runs and describing or weighting them (Kopelman et al. 2015 CLUMPAK modes; Yao, Vehtari & Gelman 2022
+stacking). None treats substantive validity vetoes; pong's (Behr et al. 2016) representative-run rule not verified.
+Recommendation accepted (owner: "Yes, add the with/without veto-failing seeds column"): steps 4–6 of
+`fit/stage4_analysis.py` now report every quantity over seeds twice — all converged seeds and seeds passing the four
+vetoes — with the difference of means and the seed SD over all seeds as yardstick (step 5: change of p̄ per entity
+against the SE; step 6: pairs of two passing seeds, SD over pairs; derived person memberships rerun on passing seeds).
+Landscape (modes, medoid agreement) keeps all converged seeds; eligibility for the reported model stays the four
+vetoes. Smoke-tested (one seed forced to fail T1). Gate-eligibility question (§4 vs §2.4) still open.
