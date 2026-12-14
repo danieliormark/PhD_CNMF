@@ -6,9 +6,9 @@
 # Aligned community numbering throughout (M1_ALIGNED=1, RL-260; mode-rule revision 3, RL-629).
 #
 # Steps (spec order; step 7, community contents, is postponed by the owner, O6, RL-626):
-#   1 run integrity: convergence; the four vetoes per seed — ghost, alignment (both read from the post-processing's
+#   1 run integrity: convergence; five vetoes per seed — ghost, alignment (both read from the post-processing's
 #     _aggregate_aligned.json, fit/aggregate.group_checks), child×article requirement T1 (own cell > half of the
-#     community's child×article tie weight on both sides), mono-domain (aligned per-fit flags); the stability gate
+#     community's child×article tie weight on both sides), mono-domain (aligned per-fit flags); the stability gate, fifth veto since RL-632
 #     (same file); counts, and the flag rule O9 (> 20 % of an approach's seeds failing one check → owner).
 #   2 solution landscape: chance-adjusted Track A (C5) for all 4,950 seed pairs, model level and per facet, Track B
 #     beside; matching quality: normalised purity per facet and community, ⟨p,q⟩ / max(‖p‖², ‖q‖²) on the facet's active
@@ -20,7 +20,8 @@
 #     sensitivity; leave-one-facet-out clustering; leave-one-out empirical coverage (revision 6) and the top-up rule
 #     (< 0.9 → 50 more seeds, the owner submits).
 #   3 reported model (O4, RL-627/630): medoid of the largest mode = among the seeds of the largest mode that pass the
-#     four vetoes, the highest mean model-level A_adj with all other seeds of the mode; failing → next; equal largest
+#     five vetoes (the four + the stability gate, owner 2026-12-14, RL-632; method-quality flag to the owner if the
+#     seed with the highest agreement fails the gate), the highest mean model-level A_adj with all other seeds of the mode; failing → next; equal largest
 #     modes → flagged, the owner decides (each medoid reported). Beside: the lowest-loss seed passing the vetoes (final
 #     total training loss, O1; data loss beside) with the loss gap against the seed SD; the medoid over all seeds.
 #   4 contents of the reported model, with the distribution over the 100 seeds: captured share c_r, pull share p_r and
@@ -56,6 +57,8 @@ from .stage3_analysis import team_shaped, co_author_groups, author_readings, ban
 
 ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
 STAGE = "stage4"
+# vetoes for the choice of the reported model: the four of RL-622 and, owner 2026-12-14 (RL-632), the stability gate
+VETOES = ("ghost", "alignment", "T1", "mono_domain", "gate")
 THR, MIN_MODE, COVERAGE_C, FLAG_FRACTION, COVERAGE_TARGET = 0.5, 5, 0.5, 0.2, 0.9
 N_ORDERS, N_TRIPLES = 100, 2000
 QS = (0.05, 0.25, 0.5, 0.75, 0.95)
@@ -73,7 +76,7 @@ def qd(v):
 
 def two(v, ok):
     """Owner 2026-12-14 (RL-631): a quantity over seeds reported twice — all converged seeds and only the seeds passing the
-    four vetoes — with the difference of means and the seed-to-seed SD over all seeds as its yardstick."""
+    vetoes (VETOES) — with the difference of means and the seed-to-seed SD over all seeds as its yardstick."""
     v = np.asarray([np.nan if x is None else x for x in v], float); ok = np.asarray(ok, bool)
     a, p = qd(v), qd(v[ok])
     out = {"all": a, "passing": p}
@@ -353,12 +356,14 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                   for k, v in checks.items()}
         for k, c in counts.items():
             c["flag_to_owner"] = bool(c["evaluated"] and c["failing"] / c["evaluated"] > FLAG_FRACTION)
-        # a seed is eligible if it passes all four vetoes; in --test runs (unconverged smoke fits, which the post-processing
-        # does not evaluate) a check that was not evaluated does not exclude
-        vetoes_ok = [all((checks[k][i] is not True) if test else (checks[k][i] is False)
-                         for k in ("ghost", "alignment", "T1", "mono_domain")) for i in range(len(seeds))]
+        # a seed is eligible if it passes all five vetoes (VETOES); in --test runs (unconverged smoke fits, which the
+        # post-processing does not evaluate) a check that was not evaluated does not exclude
+        ok_of = lambda ks: [all((checks[k][i] is not True) if test else (checks[k][i] is False) for k in ks)
+                            for i in range(len(seeds))]
+        vetoes_ok = ok_of(VETOES)
         step1[str(a)] = {"converged": len(seeds), "fits_found": n_found[a], "counts": counts, "checks_per_seed": checks,
-                         "passes_four_vetoes": vetoes_ok, "aggregate_file": agg_path if g else None,
+                         "passes_vetoes": vetoes_ok, "passes_four_vetoes_without_gate": ok_of(VETOES[:4]),
+                         "aggregate_file": agg_path if g else None,
                          "within_fit_alignment_non_identity": int(sum(int(list(v) != sorted(v))
                                                                       for r in rows[a] for v in json.load(open(os.path.join(r["dir"], "aligned.json")))["perms"].values()))}
     rep["step1"] = step1
@@ -448,7 +453,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
             "leave_one_facet_out": lofo,
             "empirical_coverage": cover, "top_up_rule_fires": bool(cover < COVERAGE_TARGET)}
         # ------------------------------------------------------------ step 3: reported model
-        vok = step1[str(a)]["passes_four_vetoes"]; gate = step1[str(a)]["checks_per_seed"]["gate"]
+        vok = step1[str(a)]["passes_vetoes"]; gate = step1[str(a)]["checks_per_seed"]["gate"]
         msz = max(sizes); largest = [k for k in range(len(centres)) if sizes[k] == msz]
 
         def medoid(k):
@@ -459,10 +464,17 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
             for i in ranked:
                 if vok[i]:
                     return i, meanA[i], skipped
-                skipped.append({"seed": seeds[i], "failing": [c for c in ("ghost", "alignment", "T1", "mono_domain")
-                                                               if step1[str(a)]["checks_per_seed"][c][i]]})
+                skipped.append({"seed": seeds[i], "failing": [c for c in VETOES if step1[str(a)]["checks_per_seed"][c][i]]})
             return None, None, skipped
         meds = [medoid(k) for k in largest]
+        # method-quality flag (RL-632): the seed with the highest mean agreement in the largest mode fails the stability gate,
+        # or no seed of the largest mode passes the vetoes — a reason to review the method, not only to take the next seed
+        tops = [max((i for i in range(n) if lab[i] == k), key=lambda i: np.nanmean([Am[i, j] for j in range(n)
+                    if lab[j] == k and j != i]) if sizes[k] > 1 else 0) for k in largest]
+        method_flag = {"top_seed_fails_gate": [bool(gate[t]) if gate[t] is not None else None for t in tops],
+                       "no_eligible_seed_in_largest_mode": [m[0] is None for m in meds]}
+        method_flag["to_owner"] = bool(any(x for x in method_flag["top_seed_fails_gate"] if x)
+                                       or any(method_flag["no_eligible_seed_in_largest_mode"]))
         rep_i = meds[0][0] if len(largest) == 1 else None
         elig = [i for i in range(n) if vok[i]]
         low = min(elig, key=lambda i: loss[i]) if elig else None
@@ -481,7 +493,9 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                     "cluster_size": int(sizes[lab[i]]), "in_largest_mode": bool(sizes[lab[i]] == msz and msz >= MIN_MODE),
                     "passes_vetoes": bool(vok[i]), "passes_gate": None if gate[i] is None else (not gate[i])}
         step3[str(a)] = {
-            "rule": "medoid of the largest mode among seeds passing the four vetoes (O4, RL-627/630)",
+            "rule": "medoid of the largest mode among seeds passing the five vetoes (four of RL-622 + stability gate, "
+                    "RL-632; O4, RL-627/630)",
+            "method_quality_flag": method_flag,
             "equal_largest_modes": len(largest) > 1,
             "largest_cluster_size": int(msz), "largest_cluster_is_mode": bool(msz >= MIN_MODE),
             "reported_model": describe(rep_i),
@@ -505,12 +519,12 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     # ---------------------------------------------------------------- step 4: contents
     step4 = {}
     for a in (1, 2):
-        R = rows[a]; T = tests[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_four_vetoes"]
+        R = rows[a]; T = tests[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_vetoes"]
         rels = sorted(R[0]["c_r"])
         jsh = [T[i]["journal_shaped"]["journal_shaped"] if T[i]["journal_shaped"] else 0 for i in range(len(R))]
         cnt = lambda v: {"all": int(sum(x > 0 for x in v)), "passing": int(sum(x > 0 for x, o in zip(v, ok) if o)),
                          "seeds_all": len(v), "seeds_passing": int(sum(ok))}
-        e = {"seed_sets": "all = every converged seed; passing = seeds passing the four vetoes (RL-631)",
+        e = {"seed_sets": "all = every converged seed; passing = seeds passing the five vetoes (RL-631/632)",
              "captured_share_c_r": {r: two([x["c_r"][r] for x in R], ok) for r in rels},
              "pull_share_p_r": {r: two([x["p_r"][r] for x in R], ok) for r in rels},
              "realised_share_s_r": {r: two([x["s_r"][r] for x in R], ok) for r in rels},
@@ -561,7 +575,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                     ties += np.bincount(rd.tie_col, minlength=len(ties))
             bands = band_index(ties)
             ent = {}
-            ok = np.asarray(step1[str(a)]["passes_four_vetoes"], bool)
+            ok = np.asarray(step1[str(a)]["passes_vetoes"], bool)
             subsets = {"all": np.arange(len(W))}
             if ok.sum() >= 2:
                 subsets["passing"] = np.nonzero(ok)[0]          # RL-631: the same averages over the passing seeds only
@@ -609,7 +623,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     with ctx.Pool(workers) as pool:
         XR = dict(pool.map(cross_task, xp, chunksize=50))
     xv = list(XR.values())
-    ok1 = np.asarray(step1["1"]["passes_four_vetoes"], bool); ok2 = np.asarray(step1["2"]["passes_four_vetoes"], bool)
+    ok1 = np.asarray(step1["1"]["passes_vetoes"], bool); ok2 = np.asarray(step1["2"]["passes_vetoes"], bool)
     xok = [bool(ok1[i] and ok2[j]) for (i, j) in XR]           # RL-631: pairs of two passing seeds
     r1, r2 = raw[1]["reported"], raw[2]["reported"]
     within = {str(a): {f: step2[str(a)]["agreement"]["A_facet"][f] for f in common if f in step2[str(a)]["agreement"]["A_facet"]}
@@ -622,7 +636,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                                           [raw[2]["seeds"][j] for j in i2], rd_aa, common, np.random.default_rng(4612))
     coh = {}
     for a in (1, 2):
-        R = rows[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_four_vetoes"]
+        R = rows[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_vetoes"]
         names = sorted(R[0]["coherence"])
         coh[str(a)] = {e: {"uniform_excess": two([x["coherence"][e]["uniform"]["excess"] for x in R], ok),
                            "degree_excess": two([x["coherence"][e]["degree"]["excess"] for x in R], ok),
@@ -632,7 +646,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     rep["step6"] = {"shared_facets": shared, "matched_facets": common,
                     "agreement_reported_vs_reported": XR.get((r1, r2)) if (r1 is not None and r2 is not None) else None,
                     "agreement_all_cross_pairs": {"note": "all = every pair of converged seeds; passing = pairs of two seeds passing "
-                                                          "the four vetoes; yardstick = SD over all pairs (RL-631)",
+                                                          "the five vetoes; yardstick = SD over all pairs (RL-631/632)",
                                                   "A_model": two([v["A"] for v in xv], xok), "B_model": two([v["B"] for v in xv], xok),
                                                   "A_facet": {f: two([v["A_facet"][f] for v in xv], xok) for f in common},
                                                   "A_with_journal_facet": {f: two([v["A_with_journal_facet"][f] for v in xv], xok) for f in shared}},
@@ -678,7 +692,9 @@ def summary_lines(rep):
         L.append(f"  step 3 reported model: {rm['seed'] if rm else None}" + (f" (loss rank {rm['loss_rank']}, +{rm['loss_vs_lowest_pct']:.3f} % "
                  f"over the lowest, mean A_adj {rm['mean_A_all']:.3f})" if rm else "") +
                  f"; lowest-loss passing seed {s3['lowest_loss_passing']['seed'] if s3['lowest_loss_passing'] else None}"
-                 + ("; EQUAL LARGEST MODES — owner decides" if s3["equal_largest_modes"] else ""))
+                 + ("; EQUAL LARGEST MODES — owner decides" if s3["equal_largest_modes"] else "")
+                 + ("; METHOD-QUALITY FLAG (top seed of the largest mode fails the gate, or no eligible seed) — owner"
+                    if s3["method_quality_flag"]["to_owner"] else ""))
         diffs = []
         def walk(x, path):
             if isinstance(x, dict):
