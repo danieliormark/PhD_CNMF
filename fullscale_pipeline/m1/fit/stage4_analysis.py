@@ -35,6 +35,12 @@
 #   6 approaches side by side: agreement on the shared facets (reported vs reported; all 10,000 cross pairs; within-
 #     approach yardstick); derived memberships of persons with ≥ 2 articles (stage-3 3a M4); people and idea coherence
 #     (uniform and degree-corrected excess, idea correlation).
+#   Modes (spec §3.5; owner 2026-12-14: "Yes, add the per-mode measurements to the script"; RL-637): if an approach has
+#     ≥ 2 modes, step 3 also gives each other mode's medoid (same rule as the reported model) with its agreement and
+#     distance to the reported model and its loss against the main mode; steps 4–6 give every quantity within each mode
+#     and each other mode minus the main mode (yardsticks: main-mode seed SD and SE of the difference); step 5 within a
+#     mode matches each seed to the mode's own medoid, and the entity difference between modes (largest |Δp̄|, main
+#     community differs) is set against draws of as many main-mode seeds (N_MODE_DRAWS); step 6 per combination of modes.
 # Graphs (C7): PNG per distribution in the output folder.
 # Usage (fullscale_pipeline/m1):
 #   PYTHONPATH=. python -m fit.stage4_analysis --workers 16 --out-dir fit/results/stage4
@@ -61,6 +67,7 @@ STAGE = "stage4"
 VETOES = ("ghost", "alignment", "T1", "mono_domain", "gate")
 THR, MIN_MODE, COVERAGE_C, FLAG_FRACTION, COVERAGE_TARGET = 0.5, 5, 0.5, 0.2, 0.9
 N_ORDERS, N_TRIPLES = 100, 2000
+N_MODE_DRAWS = 200          # spec §3.5 (RL-637): draws of main-mode seeds for the yardstick of an entity difference
 QS = (0.05, 0.25, 0.5, 0.75, 0.95)
 _G = {}
 
@@ -83,6 +90,30 @@ def two(v, ok):
     if a and p:
         d = p["mean"] - a["mean"]; sd = a["sd"]
         out.update(difference_of_means=d, seed_sd_all=sd, difference_in_seed_sd=(d / sd) if sd else None)
+    return out
+
+
+def by_modes(v, groups, ok):
+    """Spec §3.5 (owner 2026-12-14: "Yes, add the per-mode measurements to the script"; RL-637): a quantity over seeds
+    within each mode (all / passing seeds of the mode, as two()), and each other mode minus the main mode (groups[0]) with
+    two yardsticks: the main mode's seed SD and the SE of the difference, √(sd_main²/n_main + sd_mode²/n_mode)."""
+    v = np.asarray([np.nan if x is None else x for x in v], float); ok = np.asarray(ok, bool)
+    out = {lab: two(v[idx], ok[idx]) for lab, idx in groups}
+    mlab, midx = groups[0]
+    for lab, idx in groups[1:]:
+        dd = {}
+        for sname, use in (("all", np.ones(len(v), bool)), ("passing", ok)):
+            a = v[[i for i in midx if use[i]]]; b = v[[i for i in idx if use[i]]]
+            a, b = a[np.isfinite(a)], b[np.isfinite(b)]
+            if len(a) < 2 or len(b) < 2:
+                dd[sname] = None; continue
+            d = float(b.mean() - a.mean()); sd = float(a.std(ddof=1))
+            se = float(np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b)))
+            tol = 1e-9 * max(1.0, float(np.abs(a).mean()))      # an SD or SE at round-off level counts as 0
+            dd[sname] = {"difference": d, "seed_sd_main": sd, "difference_in_seed_sd": d / sd if sd > tol else None,
+                         "se_of_difference": se, "difference_in_se": d / se if se > tol else None,
+                         "seeds_main_mode": int(len(a)), "seeds_mode": int(len(b))}
+        out[f"{lab}_minus_{mlab}"] = dd
     return out
 
 
@@ -231,6 +262,65 @@ def empirical_coverage(order, D_):
     return fall / len(order)
 
 
+# ============================================================================================== step 5 within modes
+def mode_entities(a, f, G, GR, ri, Pw, Pu, W, UW, pl, bands, save, raw):
+    """Spec §3.5 / method note §6 (RL-637): entity measurements within each mode, and the difference between modes.
+    Within a mode: each seed of the mode matched on its own (facet f, C3) to the mode's reference seed (the reported model
+    for the main mode, the mode's medoid otherwise); p̄, its SE, and the share of the mode's seeds whose main community
+    equals the reference's. Difference from the main mode: both modes' seeds in the reported model's numbering (each seed
+    matched on its own to it, as step 5 over all seeds); per entity the largest |p̄_mode − p̄_main| over communities and
+    whether the main community of p̄ differs. Yardstick: N_MODE_DRAWS draws of as many seeds as the mode has from the
+    main mode, compared with the rest of the main mode (the difference expected from that many seeds of one mode)."""
+    out = {}
+    mlab, midx = G[0]
+    for name, Xf, src in (("weighted", Pw, lambda s: W[s][f]["P"]), ("unweighted", Pu, lambda s: UW[s][f])):
+        res = {}
+        Xm = Xf[midx]; pm = Xm.mean(0)
+        for (glab, idx), ref in zip(G, GR):
+            if ref == ri:
+                X = Xf[idx]
+            else:
+                X = np.stack([src(s)[:, own_perm(W[ref], W[s], f)] for s in idx])
+            pbar = X.mean(0)
+            se = X.std(0, ddof=1) / np.sqrt(len(idx)) if len(idx) > 1 else np.zeros_like(pbar)
+            main = (X.argmax(2) == X[idx.index(ref)].argmax(1)[None, :]).mean(0)
+            res[glab] = {"seeds": len(idx), "reference_seed": raw[a]["seeds"][ref], "main_share": qd(main[pl]),
+                         "se_max": qd(se.max(1)[pl]), "pbar_largest": qd(pbar.max(1)[pl]),
+                         "by_band": {band_name(k): {"entities": int((pl & (bands == k)).sum()),
+                                                    "main_share": qd(main[pl & (bands == k)]),
+                                                    "se_max": qd(se.max(1)[pl & (bands == k)])} for k in range(len(BANDS))}}
+            save[f"{f}__{name}__pbar__{glab}"] = pbar.astype(np.float32)
+            save[f"{f}__{name}__se__{glab}"] = se.astype(np.float32)
+            save[f"{f}__{name}__main_share__{glab}"] = main.astype(np.float32)
+            if glab == mlab:
+                continue
+            po = Xf[idx].mean(0)
+            dmax = np.abs(po - pm).max(1); flip = po.argmax(1) != pm.argmax(1)
+            k_ = len(idx); yd, yf = [], []
+            if len(midx) > k_:
+                S_all = Xm.sum(0); rng = np.random.default_rng([5, a, k_, len(midx)])
+                for _ in range(N_MODE_DRAWS):
+                    dr = rng.choice(len(midx), k_, replace=False)
+                    ps = Xm[dr].mean(0); pr = (S_all - Xm[dr].sum(0)) / (len(midx) - k_)
+                    yd.append(float(np.abs(ps - pr).max(1)[pl].mean())); yf.append(float((ps.argmax(1) != pr.argmax(1))[pl].mean()))
+            res[f"{glab}_minus_{mlab}"] = {
+                "numbering": "reported model's (each seed matched on its own, C3)",
+                "max_abs_pbar_difference": qd(dmax[pl]), "main_community_differs_share": float(flip[pl].mean()),
+                "yardstick": {"note": f"{N_MODE_DRAWS} draws of {k_} main-mode seeds vs the other {len(midx) - k_}",
+                              "mean_max_abs_pbar_difference": qd(yd), "main_community_differs_share": qd(yf)},
+                "by_band": {band_name(k): {"entities": int((pl & (bands == k)).sum()),
+                                           "mean_max_abs_pbar_difference": float(dmax[pl & (bands == k)].mean()) if (pl & (bands == k)).any() else None,
+                                           "main_community_differs_share": float(flip[pl & (bands == k)].mean()) if (pl & (bands == k)).any() else None}
+                            for k in range(len(BANDS))}}
+            save[f"{f}__{name}__max_abs_pbar_difference__{glab}"] = dmax.astype(np.float32)
+            if name == "weighted":
+                raw[a].setdefault("mode_diff", {})[f] = {"obs": dmax[pl].tolist(), "label": f"{glab} − {mlab}",
+                                                         "flip": float(flip[pl].mean()),
+                                                         "flip_yardstick_q95": float(np.quantile(yf, 0.95)) if yf else None}
+        out[name] = res
+    return out
+
+
 # ============================================================================================== cross-approach pairs
 def cross_task(ij):
     i, j = ij; W1, W2 = _G["W"][1], _G["W"][2]; common, shared, PLX = _G["x_common"], _G["x_shared"], _G["x_placed"]
@@ -280,6 +370,18 @@ def graphs(rep, raw, out_dir):
                 ax[k].hist(v, bins=20, range=(0, 1), color="#4C72B0"); ax[k].set_title(f"a{a} {f}")
                 ax[k].set_xlabel("share of seeds with the reported model's main community")
             fig.tight_layout(); p = os.path.join(fig_dir, f"stage4_entity_main_share_a{a}.png"); fig.savefig(p, dpi=110)
+            plt.close(fig); files.append(p)
+        md = R.get("mode_diff")          # spec §3.5 (RL-637): per-entity difference between modes, weighted memberships
+        if md:
+            fig, ax = plt.subplots(1, len(md), figsize=(3.6 * len(md), 3.4))
+            ax = np.atleast_1d(ax)
+            for k, (f, v) in enumerate(md.items()):
+                ax[k].hist(v["obs"], bins=25, range=(0, 1), color="#C44E52")
+                yq = v["flip_yardstick_q95"]
+                ax[k].set_title(f"a{a} {f}: main differs {v['flip']:.2f}" + (f" (draws q95 {yq:.2f})" if yq is not None else ""),
+                                fontsize=8)
+                ax[k].set_xlabel(f"max |Δp̄| over communities, {v['label']}", fontsize=8)
+            fig.tight_layout(); p = os.path.join(fig_dir, f"stage4_mode_difference_a{a}.png"); fig.savefig(p, dpi=110)
             plt.close(fig); files.append(p)
     return files
 
@@ -500,6 +602,37 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                     "mean_A_all": float(allmean[i]), "mean_A_percentile": float(100 * (allmean < allmean[i]).mean()),
                     "cluster_size": int(sizes[lab[i]]), "in_largest_mode": bool(sizes[lab[i]] == msz and msz >= MIN_MODE),
                     "passes_vetoes": bool(vok[i]), "passes_gate": None if gate[i] is None else (not gate[i])}
+        # spec §3.5 (RL-637): if ≥ 2 modes, groups of seeds per mode — main mode first (the mode of the reported model,
+        # else the first of the equal largest modes), then the others by size; each mode's medoid by the same rule as
+        # the reported model (§4); its reference seed for entity measurements = the medoid, or, if no seed of the mode
+        # passes the vetoes, the seed with the highest mean agreement in the mode (flagged)
+        main_k = lab[rep_i] if rep_i is not None else largest[0]
+        mode_ks = ([main_k] + sorted((k for k in modes if k != main_k), key=lambda k: (-sizes[k], k))) if main_k in modes else []
+        groups, group_ref, other_modes = [], [], []
+        within_mean = lambda idx: float(np.nanmean([Am[i, j] for i, j in itertools.combinations(idx, 2)])) if len(idx) > 1 else None
+        if len(mode_ks) >= 2:
+            for k in mode_ks:
+                mem = [i for i in range(n) if lab[i] == k]
+                ch, mA, skipped, ranking = medoid(k)
+                top = max(mem, key=lambda i: np.nanmean([Am[i, j] for j in mem if j != i]) if len(mem) > 1 else 0)
+                ref = ch if ch is not None else top
+                name = f"mode_{seeds[centres[k]]}"
+                groups.append((name, mem)); group_ref.append(ref)
+                if k == main_k:
+                    main_mem = mem
+                    continue
+                other_modes.append({
+                    "mode": name, "centre_seed": seeds[centres[k]], "size": int(sizes[k]),
+                    "seeds": [seeds[i] for i in mem], "medoid": describe(ch), "medoid_mean_A_in_mode": mA,
+                    "reference_seed_for_entities": seeds[ref], "no_eligible_seed_in_mode": ch is None,
+                    "first_choice_seed": ranking[0]["seed"] if ranking else None,
+                    "medoid_is_first_choice": bool(ranking and ranking[0]["chosen"]), "rejected_before_choice": skipped,
+                    "mode_ranking": ranking,
+                    "medoid_vs_reported": None if (ch is None or rep_i is None) else
+                        {"A_adj": float(Am[ch, rep_i]), "d": float(Dm[ch, rep_i])},
+                    "A_adj_within_mode_mean": within_mean(mem), "A_adj_within_main_mode_mean": within_mean(main_mem),
+                    "A_adj_between_mean": float(np.nanmean([Am[i, j] for i in mem for j in main_mem])),
+                    "loss_vs_main_mode": by_modes(loss.tolist(), [("main", main_mem), ("mode", mem)], [True] * n)["mode_minus_main"]})
         step3[str(a)] = {
             "rule": "medoid of the largest mode among seeds passing the five vetoes (four of RL-622 + stability gate, "
                     "RL-632; O4, RL-627/630)",
@@ -525,10 +658,13 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                 "A_adj_between": float(Am[rep_i, low]) if rep_i != low else 1.0},
             "medoid_all_seeds": describe(med_all),
             "training_loss": {"seed_sd": sd_loss, "range_pct_of_lowest": float(100 * (loss.max() / loss.min() - 1)),
-                              "lowest_by_total_equals_lowest_by_data": bool(np.argmin(loss) == np.argmin(dloss))}}
+                              "lowest_by_total_equals_lowest_by_data": bool(np.argmin(loss) == np.argmin(dloss))},
+            "mode_groups": [{"mode": g[0], "seeds": [seeds[i] for i in g[1]], "reference_seed": seeds[r]}
+                            for g, r in zip(groups, group_ref)] or None,
+            "other_mode_medoids": other_modes or None}
         raw[a] = {"A_pairs": [v["A"] for v in pv], "d_pairs": [v["d"] for v in pv], "d_null_pairs": [v["d_null"] for v in pv],
                   "loss": loss.tolist(), "mean_agreement": allmean.tolist(), "reported": rep_i, "lowest_loss": low,
-                  "Am": Am, "Dm": Dm, "seeds": seeds}
+                  "Am": Am, "Dm": Dm, "seeds": seeds, "groups": groups or None, "group_ref": group_ref or None}
         print(f"approach {a}: landscape done ({time.time() - t0:.0f} s)", flush=True)
     rep["step2"] = step2; rep["step3"] = step3
     # ---------------------------------------------------------------- step 4: contents
@@ -552,18 +688,35 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
             tsh = [T[i]["team_shaped"]["team_shaped"] for i in range(len(R))]
             e["team_shaped_per_seed"] = two(tsh, ok); e["seeds_with_team_shaped"] = cnt(tsh)
             e["closure_ratio_article_article"] = two([x["closure_ratio"].get("article_article") for x in R], ok)
+        def contents(i):
+            x = R[i]
+            return {"seed": x["seed"], "c_r": x["c_r"], "p_r": x["p_r"], "s_r": x["s_r"],
+                    "community_mass": x["mass"],
+                    "community_mass_mean_over_relations": np.mean([x["mass"][r] for r in rels], 0).tolist(),
+                    "presence_semantic": x["presence_semantic"], "presence_social": x["presence_social"],
+                    "two_domain": x["two_domain"], "offdiag_share": x["offdiag_share"],
+                    "T1_margin": x["T1_margin"], "genre_share": x["genre_share"],
+                    "journal_shaped": T[i]["journal_shaped"],
+                    "team_shaped": T[i].get("team_shaped"), "closure_ratio": x["closure_ratio"]}
         if ri is not None:
-            x = R[ri]
-            e["reported_model"] = {"seed": x["seed"], "c_r": x["c_r"], "p_r": x["p_r"], "s_r": x["s_r"],
-                                   "community_mass": x["mass"],
-                                   "community_mass_mean_over_relations": np.mean([x["mass"][r] for r in rels], 0).tolist(),
-                                   "presence_semantic": x["presence_semantic"], "presence_social": x["presence_social"],
-                                   "two_domain": x["two_domain"], "offdiag_share": x["offdiag_share"],
-                                   "T1_margin": x["T1_margin"], "genre_share": x["genre_share"],
-                                   "journal_shaped": T[ri]["journal_shaped"],
-                                   "team_shaped": T[ri].get("team_shaped"), "closure_ratio": x["closure_ratio"]}
+            e["reported_model"] = contents(ri)
             e["RL444_contingency_to_owner"] = bool((T[ri]["journal_shaped"] or {}).get("journal_shaped", 0) > 0
                                                   or np.mean([v > 0 for v in jsh]) > FLAG_FRACTION)
+        G = raw[a]["groups"]
+        if G:
+            # spec §3.5 (RL-637): every per-seed quantity within each mode, and each other mode minus the main mode
+            vec = {f"{nm}/{r}": [x[key][r] for x in R] for key, nm in (("c_r", "captured_share_c_r"), ("p_r", "pull_share_p_r"),
+                                                                       ("s_r", "realised_share_s_r")) for r in rels}
+            vec.update({f"offdiag_share/{r}": [x["offdiag_share"][r] for x in R] for r in rels})
+            vec.update(two_domain_communities=[x["two_domain"] for x in R], T1_min_margin=[min(x["T1_margin"]) for x in R],
+                       genre_share_max=[max(x["genre_share"]) for x in R], journal_shaped_per_seed=jsh)
+            if a == 2:
+                vec["team_shaped_per_seed"] = [T[i]["team_shaped"]["team_shaped"] for i in range(len(R))]
+                vec["closure_ratio_article_article"] = [x["closure_ratio"].get("article_article") for x in R]
+            e["by_mode"] = {k: by_modes(v, G, ok) for k, v in vec.items()}
+            e["by_mode_seeds_with_journal_shaped"] = {g: int(sum(jsh[i] > 0 for i in idx)) for g, idx in G}
+            # the other modes' medoids (or reference seeds), described like the reported model
+            e["other_mode_medoids"] = [dict(contents(i), mode=g[0]) for g, i in zip(G[1:], raw[a]["group_ref"][1:])]
         step4[str(a)] = e
     rep["step4"] = step4
     # ---------------------------------------------------------------- step 5: entity certainty
@@ -620,6 +773,9 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                         "yardstick_se_max_all": qd(sa.max(1)[pl])}
                 if name == "weighted":
                     main_share_hist[f] = keep["all"][2][pl].tolist()
+            G, GR = raw[a]["groups"], raw[a]["group_ref"]
+            if G:
+                ent["by_mode"] = mode_entities(a, f, G, GR, ri, Pw, Pu, W, UW, pl, bands, save, raw)
             ent["entity_set_share"] = float(pl.mean()); ent["entities"] = int(len(pl))
             ent["placed_share"] = float(placed_rule[a][f].mean()) if f in placed_rule[a] else None
             e[f] = ent
@@ -658,6 +814,45 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                            "reported_model": (R[ri]["coherence"][e] if ri is not None else None)} for e in names}
         coh[str(a)]["idea_correlation"] = {"seeds": two([x["idea"]["idea_corr_w"] for x in R], ok),
                                            "reported_model": R[ri]["idea"]["idea_corr_w"] if ri is not None else None}
+        G = raw[a]["groups"]
+        if G:       # spec §3.5 (RL-637): coherence within each mode and each other mode minus the main mode
+            coh[str(a)]["by_mode"] = {e: {"uniform_excess": by_modes([x["coherence"][e]["uniform"]["excess"] for x in R], G, ok),
+                                          "degree_excess": by_modes([x["coherence"][e]["degree"]["excess"] for x in R], G, ok)}
+                                      for e in names}
+            coh[str(a)]["by_mode"]["idea_correlation"] = by_modes([x["idea"]["idea_corr_w"] for x in R], G, ok)
+            coh[str(a)]["other_mode_medoids"] = [{"mode": g[0], "seed": R[i]["seed"], "coherence": R[i]["coherence"],
+                                                  "idea_correlation": R[i]["idea"]["idea_corr_w"]}
+                                                 for g, i in zip(G[1:], raw[a]["group_ref"][1:])]
+    # spec §3.5 (RL-637): cross-approach agreement and derived person memberships per combination of modes
+    by_mode_x = None
+    G1, G2 = raw[1]["groups"], raw[2]["groups"]
+    if G1 or G2:
+        g1 = G1 or [("all", list(range(len(W1))))]; g2 = G2 or [("all", list(range(len(W2))))]
+        by_mode_x = {"note": "pairs (approach-1 seed, approach-2 seed) with each seed in the named mode ('all' = the approach "
+                             "has one mode); within-mode yardstick = model-level A_adj between seeds of that mode"}
+        for l1, i1s in g1:
+            for l2, i2s in g2:
+                s1_, s2_ = set(i1s), set(i2s)
+                sel = [v for (i, j), v in XR.items() if i in s1_ and j in s2_]
+                key = f"a1_{l1}__a2_{l2}"
+                by_mode_x[key] = {"pairs": len(sel), "A_model": qd([v["A"] for v in sel]), "B_model": qd([v["B"] for v in sel]),
+                                  "A_facet": {f: qd([v["A_facet"][f] for v in sel]) for f in common},
+                                  "A_with_journal_facet": {f: qd([v["A_with_journal_facet"][f] for v in sel]) for f in shared}}
+                if (r1 in s1_) and (r2 in s2_):
+                    by_mode_x[key]["holds_reported_pair"] = True
+                gi = [r for g, r in zip(g1, raw[1]["group_ref"] or [None]) if g[0] == l1]
+                gj = [r for g, r in zip(g2, raw[2]["group_ref"] or [None]) if g[0] == l2]
+                if gi and gj and gi[0] is not None and gj[0] is not None:
+                    by_mode_x[key]["reference_vs_reference"] = XR.get((gi[0], gj[0]))
+                if len(i1s) >= 2:
+                    by_mode_x[key]["derived_person_memberships"] = author_readings(
+                        [W1[i] for i in i1s], [W2[j] for j in i2s], [raw[1]["seeds"][i] for i in i1s],
+                        [raw[2]["seeds"][j] for j in i2s], rd_aa, common, np.random.default_rng(4612))
+        for a, G in ((1, G1), (2, G2)):
+            if G:
+                Am = raw[a]["Am"]
+                by_mode_x[f"within_approach_{a}_A_model"] = {g: qd([Am[i, j] for i, j in itertools.combinations(idx, 2)])
+                                                             for g, idx in G}
     rep["step6"] = {"shared_facets": shared, "matched_facets": common,
                     "agreement_reported_vs_reported": XR.get((r1, r2)) if (r1 is not None and r2 is not None) else None,
                     "agreement_all_cross_pairs": {"note": "all = every pair of converged seeds; passing = pairs of two seeds passing "
@@ -666,7 +861,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                                                   "A_facet": {f: two([v["A_facet"][f] for v in xv], xok) for f in common},
                                                   "A_with_journal_facet": {f: two([v["A_with_journal_facet"][f] for v in xv], xok) for f in shared}},
                     "within_approach_yardstick_A_facet": within,
-                    "derived_person_memberships": auth, "coherence": coh,
+                    "derived_person_memberships": auth, "coherence": coh, "by_mode": by_mode_x,
                     "robustness_statements": "RL-618/619, restated unchanged in the report"}
     print(f"step 6 done ({time.time() - t0:.0f} s)", flush=True)
     rep["_status"]["seconds"] = time.time() - t0
@@ -688,6 +883,10 @@ def _json_default(x):
     if isinstance(x, (np.bool_,)):
         return bool(x)
     return str(x)
+
+
+def _f(x, spec=".2f"):
+    return "n/a" if x is None else format(x, spec)
 
 
 def summary_lines(rep):
@@ -720,13 +919,46 @@ def summary_lines(rep):
                  + ("; EQUAL LARGEST MODES — owner decides" if s3["equal_largest_modes"] else "")
                  + ("; METHOD-QUALITY FLAG (top seed of the largest mode fails the gate, or no eligible seed) — owner"
                     if s3["method_quality_flag"]["to_owner"] else ""))
+        for om in s3.get("other_mode_medoids") or []:
+            md_ = om["medoid"]; lv = om["loss_vs_main_mode"]["all"]
+            L.append(f"  step 3 other mode {om['mode']} ({om['size']} seeds): medoid "
+                     + (f"seed {md_['seed']} (loss rank {md_['loss_rank']}" + (f", A_adj with reported {om['medoid_vs_reported']['A_adj']:.3f}, "
+                        f"d {om['medoid_vs_reported']['d']:.3f}" if om["medoid_vs_reported"] else "") + ")"
+                        if md_ else f"NONE ELIGIBLE (reference seed {om['reference_seed_for_entities']})")
+                     + (f"; A_adj within {om['A_adj_within_mode_mean']:.3f}" if om["A_adj_within_mode_mean"] is not None else "")
+                     + f", within main {om['A_adj_within_main_mode_mean']:.3f}, between {om['A_adj_between_mean']:.3f}"
+                     + (f"; loss minus main mode {lv['difference']:.3f} ({_f(lv['difference_in_seed_sd'])} seed SD, "
+                        f"{_f(lv['difference_in_se'])} SE)" if lv else ""))
+        bm = rep["step4"][a].get("by_mode")
+        if bm:
+            big = []
+            for q, v in bm.items():
+                for k_, x in v.items():
+                    if k_.endswith("_minus_" + rep["step3"][a]["mode_groups"][0]["mode"]) and x and x.get("all") \
+                            and x["all"]["difference_in_se"] is not None:
+                        big.append((abs(x["all"]["difference_in_se"]), q, k_, x["all"]))
+            if big:
+                m = max(big)
+                L.append(f"  step 4 by mode: largest |difference| {m[1]} ({m[2]}): {m[3]['difference']:+.4f} = "
+                         f"{_f(m[3]['difference_in_se'])} SE, {_f(m[3]['difference_in_seed_sd'])} main-mode seed SD")
+        s5 = rep["step5"].get(a) or {}
+        parts = []
+        for f, v in s5.items():
+            if isinstance(v, dict) and v.get("by_mode"):
+                for k_, x in v["by_mode"]["weighted"].items():
+                    if "_minus_" in k_:
+                        yq = (x["yardstick"]["main_community_differs_share"] or {}).get("q95")
+                        parts.append(f"{f} {x['main_community_differs_share']:.2f}" + (f" (draws q95 {yq:.2f})" if yq is not None else ""))
+        if parts:
+            L.append("  step 5 by mode: share of entities whose main community of p̄ differs between modes — " + "; ".join(parts))
         diffs = []
         def walk(x, path):
             if isinstance(x, dict):
                 if "difference_in_seed_sd" in x and x["difference_in_seed_sd"] is not None:
                     diffs.append((abs(x["difference_in_seed_sd"]), path))
                 for k, v in x.items():
-                    walk(v, path + "/" + str(k))
+                    if k not in ("by_mode", "other_mode_medoids", "by_mode_seeds_with_journal_shaped"):   # RL-637 blocks
+                        walk(v, path + "/" + str(k))
         walk(rep["step4"][a], "step4")
         if diffs:
             m = max(diffs)

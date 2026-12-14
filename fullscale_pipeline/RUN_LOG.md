@@ -9119,3 +9119,21 @@ p = 0.068. Forced-match share 0.096 of pairs (exactly the 475 between-mode pairs
 0.005 on parent; approach 2 0. Cycle consistency 1.000 / 1.000. Empirical coverage 1.00 / 1.00 → top-up does not fire.
 **Gap:** spec §3.5 (if modes exist: entity measurements within each mode, medoid of every other mode beside the
 reported one) is not implemented in `fit/stage4_analysis.py`; steps 4–6 of approach 1 therefore pool both modes.
+
+### RL-637 — 2026-12-14 — per-mode measurements (spec §3.5) added to the stage-4 analysis (owner DECIDED)
+Owner: "Yes, add the per-mode measurements to the script" (after RL-636: approach 1 has two modes, 95 + 5 seeds).
+`fit/stage4_analysis.py`: helper `by_modes` (quantity within each mode, all / passing seeds of the mode; each other mode
+minus the main mode with the main-mode seed SD and the SE of the difference as yardsticks; SD or SE at round-off level
+→ n/a); step 3 `mode_groups`, `other_mode_medoids` (medoid by the §4 rule, reference seed if none eligible, A_adj and d
+with the reported model, A_adj within / between modes, loss vs main mode); step 4 `by_mode` (every per-seed quantity)
+and `other_mode_medoids` (contents as the reported model); step 5 `mode_entities` (within a mode, seeds matched on their
+own to the mode's reference; between modes in the reported model's numbering: largest |Δp̄| per entity and whether the
+main community of p̄ differs, against 200 draws of as many main-mode seeds vs the rest of the main mode; arrays
+`…__mode_<seed>` in the RDS npz); step 6 `by_mode` (cross pairs, reference vs reference and derived person memberships
+per combination of modes; within-mode A_adj as yardstick) and coherence / idea correlation by mode; figure
+`stage4_mode_difference_a{a}.png`; log lines for other modes and the step-4 / step-5 mode differences. Smoke tests:
+(i) 14 fits (2 smoke seeds × 3–4 perturbed copies per approach, minimum mode size 3, threshold 0.15): modes 4 + 3 in
+both approaches, all blocks written, step-5 within-mode main share 1.00 vs 0.87 over all seeds, figure checked; (ii) the
+earlier gate smoke test without modes: output identical except the new keys (None). First-run outputs kept in
+`fit/results/stage4/job26467629/`. Expected run time ≈ 8–10 min (extra: two derived-person runs, step-5 draws).
+Spec §3.5 updated. Not yet submitted.

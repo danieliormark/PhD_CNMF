@@ -199,6 +199,21 @@ within the clusters already defined and check it on hold-out partitions; the ver
 **3.5 If modes exist (O4).** Entity measurements (§6) are computed within each mode as well as over all seeds; the
 difference between modes is reported separately (method note §6); the reported model is the medoid of the largest mode
 (§4, O4 DECIDED); the medoid of every other mode is reported beside it.
+- **Implemented (owner 2026-12-14: "Yes, add the per-mode measurements to the script"; RL-637)**, after steps 1–2 showed
+  two modes in approach 1 (95 + 5 seeds, RL-636). Main mode = the mode of the reported model. Step 3: each other mode's
+  medoid by the §4 rule (if no seed of the mode passes the vetoes, the seed with the highest mean agreement in the mode is
+  its reference, flagged), its $A^{\mathrm{adj}}$ and $d$ with the reported model, mean $A^{\mathrm{adj}}$ within the
+  mode, within the main mode and between them, and its training loss minus the main mode's. Steps 4 and 6 (coherence,
+  idea correlation): every per-seed quantity within each mode (all / passing seeds of the mode) and each other mode minus
+  the main mode, with two yardsticks — the main mode's seed SD and the SE of the difference,
+  $\sqrt{s^2_{\text{main}}/n_{\text{main}}+s^2_{\text{mode}}/n_{\text{mode}}}$; the other medoid's contents as for the
+  reported model. Step 5: within a mode each seed is matched on its own (C3) to the mode's reference seed (the reported
+  model for the main mode); $\bar p$, SE and main share as §6. Difference between modes, both in the reported model's
+  numbering (each seed matched on its own to it): per entity the largest $|\bar p_{\text{mode}}-\bar p_{\text{main}}|$
+  over communities and whether the main community of $\bar p$ differs; yardstick = 200 draws of as many main-mode seeds
+  as the mode has, compared with the rest of the main mode. Step 6: cross-approach agreement and derived person
+  memberships per combination of modes, with the within-mode agreement as yardstick. Figure
+  `stage4_mode_difference_a{a}.png`.
 
 ## 4. Step 3 — the reported model per approach
 
