@@ -67,7 +67,7 @@ $$A^{\mathrm{adj}}_{st}=\frac{A_{st}-A^{0}_{st}}{1-A^{0}_{st}}$$
 
 Track B (mass-weighted cosine) is reported beside.
 
-**C6 — Training loss.** The quantity that picks the reported model (O1): the fit's final total training loss (data loss +
+**C6 — Training loss** (DECIDED, owner 2026-12-14, O1). The quantity that picks the reported model: the fit's final total training loss (data loss +
 λ_child × word-similarity term, the objective the fit minimises; `loss_history[-1]`), with the final data loss
 (`data_loss_history[-1]`, the quantity the aggregation has used so far) reported beside. If the two pick different seeds,
 both are reported.
@@ -111,27 +111,56 @@ $$\text{purity}_k=\min\!\left(\frac{O_{k\pi(k)}}{\sum_l O_{kl}},\ \frac{O_{k\pi(
 a match is **forced** when purity < 0.5 (a split or a merge). **Cycle consistency** over 2,000 random triples (s, t, u):
 the share of communities with $\pi_{tu}(\pi_{st}(k))=\pi_{su}(k)$.
 
-**3.3 Modes (procedure, O2).** A mode is a group of seeds that reach a solution distinct from the other seeds' and
-internally consistent.
-- Average-linkage clustering of the seeds on the distance $1-A^{\mathrm{adj}}_{st}$ (model level).
-- For each number of clusters c = 2, …, 5: the mean silhouette width (Rousseeuw 1987, J. Comput. Appl. Math. 20:53).
-- **Modes are declared** at the c with the largest mean silhouette width if that width is ≥ 0.5 and every cluster has at
-  least 5 seeds. 0.5 is the lower edge of "reasonable structure" in the interpretation of Kaufman & Rousseeuw (1990,
-  *Finding Groups in Data*), as cited in secondary sources (exact wording in the book not checked); 5 seeds = 5 %, the mode
-  frequency the 100-seed design was sized to see at least twice (probability 0.96, RL-499).
-- Otherwise the seeds form **one solution family**. Clusters with fewer than 5 seeds are listed as **outlier groups**
-  (seeds, size, mean agreement with the rest, training loss relative to the best).
-- Reported for every cluster, mode or not: size, mean agreement within and between, the range of training loss, and which
-  communities differ (forced matches between the clusters' medoids, per facet).
+**3.3 Modes (procedure, O2 — REVISED 2026-12-14, proposal).** A mode is a group of seeds that reach a solution with a
+different community structure from the other seeds': some community is split or merged, not only its boundary placed
+differently.
+- **Why not a general clustering index.** The first draft (average linkage, mean silhouette ≥ 0.5, clusters ≥ 5 seeds)
+  failed a simulation of 100 seeds (scratch, 200 worlds per case): it declared modes in 100 % of one-dimensional continua
+  with no modes and in none of the worlds with two real modes (85/15 and 95/5, gap 4 SD, 5 dimensions). Prediction
+  strength (Tibshirani & Walther 2005, JCGS 14:511; cutoff 0.8) did not separate them either (≥ 0.8 in 54 % of no-mode
+  5-D worlds vs 62–67 % of two-mode worlds).
+- **Same solution.** Two seeds s and t reach the same solution if their joint matching (C3) has **no forced match**: for
+  every community k and every facet in the matching (journals excluded, as in C3), purity_k ≥ 0.5 (§3.2). A forced match
+  means a split or a merge (method note §6). Distance:
 
-**3.4 Stopping score and top-up (O3).** An adaptation of the idea of Calatayud et al. (2019, Phys. Rev. E 100:052308): check
-whether the seeds already found describe the solution landscape. Their exact criterion was not checked; the score below
-is the project's own.
-- For each seed s: apply §3.3 to the other 99 seeds. Seed s **falls into** a found mode (or the single family) if its mean
-  agreement with that mode's members is at least the 5th percentile of the members' own mean agreement within the mode.
-- Score = the share of the 100 seeds that fall into a mode found without them.
-- **Top-up rule:** if the score is below 0.9 for an approach, 50 more seeds of that approach are fitted (seeds 101–150, the
-  size pre-registered with S = 50, 2026-12-05), §3 is repeated on all 150 seeds, and both results are reported.
+$$d_{st}=1-\min_{f}\,\min_{k}\ \text{purity}^{(f)}_{k}(s,t),\qquad \text{same solution} \iff d_{st}\le 0.5$$
+
+- **Clustering, best loss first** (the stream clustering of Calatayud et al. 2019, PRE 100:052308, with their partition
+  distance replaced by $d$ and their threshold by 0.5): order the seeds by training loss (C6). The first seed is the
+  centre of cluster 1. Each next seed joins the existing cluster whose centre is nearest (smallest $d$) if that distance
+  is ≤ 0.5; otherwise it becomes the centre of a new cluster. A centre is thus the lowest-loss seed of its cluster.
+- **Modes** = clusters with at least 5 seeds (5 %, the mode size the design was sized to see at least twice, RL-499).
+  Clusters with fewer seeds are **outlier groups**, each listed (seeds, size, training loss relative to the best, which
+  communities differ from the main cluster's centre). If only one cluster has ≥ 5 seeds, the seeds form **one solution
+  family**.
+- **Reported for every cluster:** size, mean chance-adjusted Track A within and between, range of training loss, the
+  forced matches against the main cluster's centre per facet (which communities split or merge).
+- **No multiplicity correction.** The procedure is not a set of hypothesis tests, so no p-value correction applies. The
+  number of seeds enters in three ways, each handled separately: detection of rare modes (binomial, RL-499); isolated
+  odd seeds (minimum size 5 → outlier groups, not modes); dependence of pair-level quantities (4,950 pairs from 100
+  seeds share seeds, so SEs of pair-level means are computed by resampling seeds, not pairs).
+- **Calibration before stage 4 is read (proposal):** the same procedure applied to the saved stage-2 fits of RL-497
+  (10 groups × 5 seeds pooled per cell; K 4 / 5 / 6 / 9), where K 4 had no forced matches within a group and K 5–6 had
+  small groups of 2–3 outlying fits; the procedure should return one family at K 4 and isolate those groups at K 5–6.
+
+**3.4 Stopping score and top-up (O3 — ELABORATED 2026-12-14, proposal).** The question: have 100 seeds found every solution
+that a further seed would be likely to reach? Calatayud et al. (2019) estimate the probability that new partitions fall
+within the clusters already defined and check it on hold-out partitions; the version here is the project's adaptation
+(their exact criterion was not checked in the full text).
+- **Score.** For each seed s = 1, …, 100: apply §3.3 to the other 99 seeds; s **falls in** if its distance $d$ to some
+  cluster centre found among the 99 is ≤ 0.5 (it would join an existing cluster, of any size). Score = the share of the
+  100 seeds that fall in — an estimate of the probability that a new seed reaches a solution already seen. Under a single
+  solution family every seed falls in, so the score is 1.0; each seed with a solution of its own lowers it by 0.01. Its
+  SE near 0.9 is about √(0.9 × 0.1 / 100) ≈ 0.03.
+- **Top-up rule.** If an approach's score is below 0.9 (an estimated ≥ 10 % chance that a new seed reaches an unseen
+  solution), 50 more seeds of that approach are fitted (seeds 101–150, ≈ 1.7 CPU-hours at stage-4 speed; the size
+  pre-registered on 2026-12-05).
+- **After a top-up**, two results are reported: (i) the **hold-out check** — the share of seeds 101–150 that fall into
+  clusters found among seeds 1–100 (a direct test of the estimate); (ii) §3.3 and the score on all 150 seeds.
+- **Bound.** If the score is still below 0.9 after one top-up, no further seeds are added automatically; the landscape is
+  reported as not saturated and the owner decides.
+- **Reported model after a top-up:** chosen by §4 over all converged seeds (1–150); if a top-up seed becomes the reported
+  model, this is flagged.
 
 **3.5 If modes exist (O4).** Entity measurements (§6) are computed within each mode as well as over all seeds; the
 difference between modes is reported separately (method note §6); the reported model stays as in §4 (C4), and the mode it
@@ -218,9 +247,9 @@ public names of journals, organisations and hyperedges only.
 
 | # | Decision | Options | Recommended | Why |
 |---|---|---|---|---|
-| O1 | quantity that picks the reported model (C6) | (a) total training loss (data + λ_child term); (b) data loss only, as the aggregation has used | (a), (b) beside | (a) is what the fit minimises; choosing restarts by the minimised objective is standard practice (2026-11-18); (b) ignores the term the setting includes |
-| O2 | mode procedure (§3.3) | (a) average linkage, silhouette ≥ 0.5, clusters ≥ 5 seeds; (b) the same with Track B; (c) Markov clustering as in Clumpak (Kopelman et al. 2015) | (a) | already used descriptively in stage 2 (RL-497); one threshold with a published interpretation; 5 seeds matches the design's power |
-| O3 | stopping score and top-up (§3.4) | (a) leave-one-out score, top-up of 50 seeds if < 0.9; (b) no top-up, score reported only | (a) | pre-registered size (2026-12-05); cost ≈ 2 CPU-hours per approach at stage-4 speed |
+| O1 | quantity that picks the reported model (C6) | (a) total training loss (data + λ_child term); (b) data loss only, as the aggregation has used | **DECIDED (a), (b) beside (owner 2026-12-14: "O1 approved")** | (a) is what the fit minimises; choosing restarts by the minimised objective is standard practice (2026-11-18); (b) ignores the term the setting includes |
+| O2 | mode procedure (§3.3) | (a) REVISED: best-loss-first threshold clustering on the forced-match distance, clusters ≥ 5 seeds, calibrated on stage-2 fits first; (b) Markov clustering of a same-solution graph as in Clumpak (Kopelman et al. 2015); (c) the first draft (average linkage + silhouette ≥ 0.5) | (a) | the first draft failed a simulation (§3.3); (a) has a threshold with a meaning (split / merge), a literature model (Calatayud et al. 2019) and no chaining; (b) needs a similarity threshold too |
+| O3 | stopping score and top-up (§3.4) | (a) leave-one-out score on the §3.3 rule, one top-up of 50 seeds if < 0.9 with a hold-out check, then owner; (b) no top-up, score reported only | (a) | pre-registered size (2026-12-05); cost ≈ 2 CPU-hours per approach at stage-4 speed |
 | O4 | reported model outside the largest mode | (a) keep C4's choice, flag it, report the largest mode's best seed beside; (b) take the best seed of the largest mode | (a) | C4 is decided; (b) would be a choice by a measurement unless fixed now (RL-498) |
 | O5 | two-part split of entity variation | (a) adopt now (method note §3–§8); (b) report only $\bar p_i$, SE and main-community share now; adopt after the planted check | (b) | the method note is still a proposal; its planted-world check is not discussed yet |
 | O6 | qualitative labelling of communities | (a) descriptive lists only (§8); (b) a labelling protocol, proposed separately | (a) now | a labelling is a new measure (needs approval) |

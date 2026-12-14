@@ -8885,3 +8885,24 @@ interpretation bands of Kaufman & Rousseeuw (1990) only via secondary sources, w
 uses only 0.5, "reasonable structure"); Calatayud et al. (2019, PRE 100:052308) confirmed as proposing a minimum number of
 searches, its exact criterion not checked (full text needs a web-fetch agent, owner's permission) — the stopping score is
 marked as the project's own adaptation.
+
+### RL-623 — 2026-12-14 — O1 DECIDED (owner); O2 mode procedure revised after a simulation; O3 elaborated (proposal)
+Owner: "O1 approved" → the reported model is picked by the final total training loss (data + λ_child term), data loss
+beside. Owner's O2 questions (literature on the clustering technique for seed modes; relation between the number of seeds
+and mode identification; correction for 100 seeds) and O3 request ("please elaborate in more details") answered.
+Literature (web search, standard; full texts not read): Clumpak (Kopelman et al. 2015, Mol. Ecol. Resour.) — Markov
+clustering of a similarity network of aligned replicate runs, presented as an improvement on a fixed-threshold method;
+Calatayud et al. (2019, PRE 100:052308) — stream clustering of partitions with a distance threshold d_max, best-scoring
+first, and an estimate of the probability that new partitions fall within existing clusters, checked on hold-out
+partitions; Peixoto (2021, PRX 11:021003) — model-based multimodal populations of hard partitions; Tibshirani & Walther
+(2005, JCGS 14:511) — prediction strength, cutoff 0.8 or 0.9 (secondary sources); pong (Behr et al. 2016) not found by the
+search, not cited. Simulation (scratch `sil_null.py`, `ps_null.py`, not committed; 100 points per world): the first-draft
+rule (average linkage, best mean silhouette over c = 2–5 ≥ 0.5, clusters ≥ 5) declared modes in 100 % of 1-D uniform
+continua and 48 % of 1-D normal clouds, in 0 % of 5-D normal clouds and in 0 % of two-mode worlds (85/15, 95/5; gap 4 SD);
+prediction strength (c = 2) ≥ 0.8 in 36 % / 3 % / 54 % of no-mode worlds vs 62 % / 67 % of two-mode worlds. Revised O2
+(proposal; spec §3.3): same solution = no forced match (purity ≥ 0.5 for every community in every matched facet, journals
+excluded); best-loss-first threshold clustering (Calatayud et al.'s scheme with this distance and threshold 0.5); modes =
+clusters ≥ 5 seeds, smaller = outlier groups; no multiplicity correction (not a test), seed-level resampling for pair-level
+SEs; calibration on the stage-2 K 4–9 fits of RL-497 before stage 4 is read. O3 elaborated (spec §3.4): leave-one-out
+score (seed falls in if within distance 0.5 of a cluster centre found among the other 99), one top-up of 50 seeds if
+< 0.9, hold-out check of seeds 101–150 against the clusters of 1–100, then the owner; reported model over all seeds.
