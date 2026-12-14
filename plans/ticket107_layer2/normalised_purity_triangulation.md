@@ -323,3 +323,60 @@ I would avoid saying that normalised purity measures whether two communities are
 We compare matched communities across optimisation restarts using a self-normalised overlap score. The score divides the cross-solution overlap of two membership columns by the larger of their respective squared L2 norms. It therefore equals one for identical membership profiles, including diffuse soft memberships, and reduces to the Braun–Blanquet coefficient for hard memberships. For soft memberships, the score captures both similarity in the distribution of membership across entities and changes in the overall magnitude of a community's membership profile. We interpret low scores as evidence of weak correspondence, rather than as direct evidence of a particular split or merge mechanism. The threshold used to identify forced matches is calibrated against a permutation-based null that repeats the complete matching and scoring procedure.
 
 Bottom line: I think the normalised purity is a worthwhile improvement over raw purity, and I would retain it as the basis of the comparison. The main mathematical construction is sound. The main concern is not the formula itself but the interpretation of its values and the way they are aggregated into whole-solution distances and modes. In particular, I would not yet treat the 0.5 threshold or the resulting clusters as established evidence of distinct optimisation modes. With the alignment correction, a proper null calibration, and a more transparent treatment of the minimum, the procedure would be considerably more defensible.
+
+## 9. Assessment of the triangulation and checks on saved fits (Claude, 2026-12-14; RL-628)
+
+Checks on the saved stage-2 fits (no new fits): `fullscale_pipeline/m1/fit/mode_rule_null_check_rl628.py` →
+`fit/results/stage2/mode_rule_null_check_rl628.log`. Within-group pairs only (same data, different starts; 100 pairs per
+cell).
+
+**Table 2.** Observed vs permutation-null whole-solution score. *Columns: cell; observed minimum normalised purity over
+facets and communities (5 / 50 / 95 % over pairs); facet that holds the minimum (number of pairs); cosine and norm ratio at
+that minimum (median); null minimum (fit j's rows shuffled within each facet, joint matching redone; 5 / 50 / 95 %); null
+score of every single community (5 / 50 / 95 %).*
+
+| Cell | Observed min | Facet holding the min | Cosine / norm ratio | Null min | Null, every community |
+|---|---|---|---|---|---|
+| approach 1 K 4 | 0.63 / 0.68 / 0.70 | organisation 72, author 24, article 4 | 0.70 / 0.97 | 0.18 / 0.20 / 0.21 | 0.20 / 0.26 / 0.37 |
+| approach 2 K 4 | 0.65 / 0.70 / 0.74 | organisation 85, article 15 | 0.72 / 0.97 | 0.16 / 0.18 / 0.22 | 0.19 / 0.27 / 0.40 |
+| approach 1 K 5 | 0.20 / 0.57 / 0.65 | organisation 40, child 34, article 19, author 7 | 0.61 / 0.92 | 0.14 / 0.16 / 0.17 | 0.16 / 0.21 / 0.31 |
+| approach 2 K 5 | 0.33 / 0.59 / 0.66 | organisation 39, child 33, article 25, parent 3 | 0.64 / 0.93 | 0.12 / 0.15 / 0.17 | 0.15 / 0.22 / 0.32 |
+
+No null pair and no single null community exceeded 0.5. Within-fit alignment (RL-260): over all 350 stage-2 fits, every
+facet's alignment permutation is the identity.
+
+**Point by point.**
+1. *Derivation and properties* — agreed (independently confirmed). Zero columns: not observed (factor entries are clamped
+   at 1e-7, so weighted memberships are positive), but an explicit rule is needed: a community with zero membership mass
+   on a facet's active entities in either seed → the pair is counted as forced and flagged.
+2. *Shape vs size* — agreed: report the cosine and the norm ratio beside the score. On the saved fits the minimum is set
+   by shape (cosine 0.61–0.72), not size (norm ratio 0.92–0.97). Not agreed: that reconstruction weighting is a
+   confound. The unweighted rows of $U_f$ depend on the scale freedom of each column; the weighted membership is the
+   identified quantity and the decided one (C2). The unweighted version is reported beside wherever a membership enters
+   (C2), so the score can be given on both.
+3. *Threshold 0.5* — the reviewer's arithmetic is right: under independence the expected score is about
+   $E[p]^2/E[p^2]$ = community share ÷ self-purity, 0.625 for Dirichlet(1, 1, 1, 1) memberships. The fitted memberships are
+   much sharper (self-purity 0.70–0.91), so the null is far lower: 0.12–0.22 for the whole-solution minimum and ≤ 0.40
+   (95 %) for any single community, matching share ÷ self-purity ≈ 0.25 ÷ (0.70–0.91) ≈ 0.27–0.36. 0.5 is therefore
+   conservative against chance on these data. Agreed: include the permutation null in the stage-4 analysis (the full
+   procedure, as here), and describe a forced match as "the matched community shares less than half", not as "a split or
+   merge occurred" (a 70 / 30 split is not forced).
+4. *Minimum is fragile* — agreed to supplement it: the facet and community holding the minimum, the number of communities
+   below 0.5, and the share of membership mass on them, per facet. Already in the specification: forced matches by facet,
+   leave-one-facet-out clustering. At K 4 the minimum is held by organisations in 72–85 % of pairs (their membership is the
+   least stable facet, RL-497/609), and stays ≥ 0.63. *Cluster centre* — agreed to state it: the centre is the founding
+   seed (the lowest-loss seed of its cluster), never updated; seeds enter in training-loss order, so the result is
+   deterministic; sensitivity: the clustering repeated under random seed orders. *Stopping score* — agreed: call it
+   "leave-one-out empirical coverage", motivated by (not equal to) the Good–Turing coverage.
+5. *Within-fit alignment* — correct in principle; the project already aligns every facet's numbering to the articles'
+   within each fit through the relation chains (RL-260). On the stage-2 fits it permutes nothing (the diagonal start and
+   the child×article requirement keep the fitted numbering aligned). Proposal: the stage-4 mode rule reads the aligned
+   numbering (identical where the permutation is the identity, safe otherwise) and reports the number of non-identity
+   permutations. Joint vs facet-own matching is already a standing check (C3); facet weighting in the stacked matching is
+   by entity count, as decided (C3/C6).
+6. *What the calibration establishes* — agreed: preliminary, pairs not independent (10 groups), K 4 does not separate
+   within- from across-group pairs. Stage 4 has one data set, so only the within-seed question arises; the diagnostics are
+   rerun on the stage-4 fits.
+7. *Name* — "self-normalised overlap score" is accurate; the name is the owner's choice.
+9. *Simulation of the score's mechanics* — useful and cheap (no fits): identical, unrelated, even / uneven splits and
+   merges, proportional mass change, change of diffuseness. Proposed, not run.

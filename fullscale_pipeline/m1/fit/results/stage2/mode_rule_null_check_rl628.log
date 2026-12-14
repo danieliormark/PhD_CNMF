@@ -1,0 +1,17 @@
+== approach 1 K 4: within-group pairs 100
+   observed whole-solution min normalised purity 5/50/95 %: 0.63 0.68 0.70; facet holding the min: {'organisation': 72, 'author': 24, 'article': 4}
+   at the min: cosine 0.65 0.70 0.73 | norm ratio 0.92 0.97 0.99
+   NULL (rows shuffled within facets, matching redone): min 0.18 0.20 0.21 | every community 0.20 0.26 0.37; null min > 0.5 in 0.000 of pairs; any community > 0.5: 0.000
+== approach 2 K 4: within-group pairs 100
+   observed whole-solution min normalised purity 5/50/95 %: 0.65 0.70 0.74; facet holding the min: {'organisation': 85, 'article': 15}
+   at the min: cosine 0.68 0.72 0.76 | norm ratio 0.93 0.97 1.00
+   NULL (rows shuffled within facets, matching redone): min 0.16 0.18 0.22 | every community 0.19 0.27 0.40; null min > 0.5 in 0.000 of pairs; any community > 0.5: 0.000
+== approach 1 K 5: within-group pairs 100
+   observed whole-solution min normalised purity 5/50/95 %: 0.20 0.57 0.65; facet holding the min: {'organisation': 40, 'child': 34, 'article': 19, 'author': 7}
+   at the min: cosine 0.25 0.61 0.70 | norm ratio 0.78 0.92 0.99
+   NULL (rows shuffled within facets, matching redone): min 0.14 0.16 0.17 | every community 0.16 0.21 0.31; null min > 0.5 in 0.000 of pairs; any community > 0.5: 0.000
+== approach 2 K 5: within-group pairs 100
+   observed whole-solution min normalised purity 5/50/95 %: 0.33 0.59 0.66; facet holding the min: {'organisation': 39, 'child': 33, 'article': 25, 'parent': 3}
+   at the min: cosine 0.46 0.64 0.69 | norm ratio 0.78 0.93 0.99
+   NULL (rows shuffled within facets, matching redone): min 0.12 0.15 0.17 | every community 0.15 0.22 0.32; null min > 0.5 in 0.000 of pairs; any community > 0.5: 0.000
+within-fit alignment: non-identity facet permutations over all stage-2 cells: 0

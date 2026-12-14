@@ -8988,3 +8988,20 @@ $\tilde\pi_k=\langle p_{\cdot k},q_{\cdot k}\rangle/\max(\lVert p_{\cdot k}\rVer
 (Tucker's congruence) × ratio of the column norms (smaller / larger); equals raw purity = Braun-Blanquet coefficient for hard
 memberships; checked numerically (≤ 3e-16). Citations web-checked (Calatayud et al. 2019 PRE 100:052308; Lorenzo-Seva &
 ten Berge 2006; Braun-Blanquet 1932 via the Abydos documentation).
+
+### RL-628 — 2026-12-14 — external triangulation of normalised purity (owner added ChatGPT's review); checks on saved fits
+Owner added a ChatGPT review as §8 of `plans/ticket107_layer2/normalised_purity_triangulation.md` (commit f707c0b) and asked
+for an opinion. Review: closed form and properties correct (zero columns need a rule); score mixes shape (cosine) and size
+(norm ratio); 0.5 has no general chance meaning for soft memberships (Dirichlet(1) example: 0.625); the minimum is fragile;
+cluster centre and Good–Turing link to be specified; within-fit facet alignment must precede the joint matching;
+calibration preliminary. Checks (`fit/mode_rule_null_check_rl628.py` → `fit/results/stage2/mode_rule_null_check_rl628.log`;
+stage-2 within-group pairs, 100 per cell): permutation null (rows shuffled within facets, joint matching redone) gives a
+whole-solution minimum of 0.12–0.22 and ≤ 0.40 (95 %) for any single community — no null pair or community above 0.5,
+against observed minima 0.63–0.74 at K 4 and 0.20–0.66 at K 5; null ≈ community share ÷ self-purity (sharp memberships),
+so 0.5 is conservative on these data. At the observed minimum the cosine is 0.61–0.72 and the norm ratio 0.92–0.97 (median):
+shape, not size, sets the score. Organisations hold the K-4 minimum in 72–85 % of pairs. Within-fit alignment (RL-260)
+permutes no facet in any of the 350 stage-2 fits. Assessment appended as §9 of the file: agreed — zero-column rule,
+report cosine and norm ratio, permutation null in the stage-4 analysis, supplements to the minimum, cluster-centre rule
+stated (founding = lowest-loss seed, fixed) with random-order sensitivity, rename the stopping score "leave-one-out
+empirical coverage", aligned numbering in the stage-4 mode rule; not agreed — reconstruction weighting as a confound (the
+weighted membership is the identified quantity, C2). All PROPOSED, not decided; score-mechanics simulation proposed, not run.
