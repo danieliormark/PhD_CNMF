@@ -208,8 +208,9 @@ difference between modes is reported separately (method note §6); the reported 
   The **medoid of the largest mode**: among the seeds of the largest mode (§3.3; the single family if there is one) that
   passed all four vetoes, the seed with the highest mean $A^{\mathrm{adj}}$ (C5, model level) with the other seeds of
   that mode. If it fails a veto, it is flagged with the failing veto and the seed with the next-highest mean agreement in
-  the same mode is taken. Implementation details (proposal, not decided): mean agreement over all other seeds of the
-  mode, whether or not they pass the vetoes; two modes of equal size → flagged, the owner decides.
+  the same mode is taken. Implementation details DECIDED (owner 2026-12-14: "I approve the medoid details"): mean agreement over all other
+  seeds of the mode, whether or not they pass the vetoes; two modes of equal size → flagged, the owner decides. The medoid
+  is one fitted seed, used as fitted (no averaging, no consensus).
 - **Beside it:** the lowest-loss seed that passes the vetoes (final total training loss, O1), with the loss gap
   (% of the medoid's loss) against the seed SD of the training loss as yardstick, their $A^{\mathrm{adj}}$, and whether it
   lies in the largest mode; the medoid over all seeds if it differs from the reported model.

@@ -1,0 +1,661 @@
+# Stage 4 — analysis of the final refit (ticket 107). Specification: plans/ticket107_layer2/stage4_analysis_spec.md
+# (decisions RL-622–630; owner 2026-12-14: "I approve the medoid details; start writing the analysis script"). Written
+# before any stage-4 measurement is read. Saved fits only; no new fits. The owner submits it (CSF job).
+#
+# Fits: stage "stage4", approaches 1 and 2, seeds 1–100, K 4, all cells (no hold-out groups, no held-out measure).
+# Aligned community numbering throughout (M1_ALIGNED=1, RL-260; mode-rule revision 3, RL-629).
+#
+# Steps (spec order; step 7, community contents, is postponed by the owner, O6, RL-626):
+#   1 run integrity: convergence; the four vetoes per seed — ghost, alignment (both read from the post-processing's
+#     _aggregate_aligned.json, fit/aggregate.group_checks), child×article requirement T1 (own cell > half of the
+#     community's child×article tie weight on both sides), mono-domain (aligned per-fit flags); the stability gate
+#     (same file); counts, and the flag rule O9 (> 20 % of an approach's seeds failing one check → owner).
+#   2 solution landscape: chance-adjusted Track A (C5) for all 4,950 seed pairs, model level and per facet, Track B
+#     beside; matching quality: normalised purity per facet and community, ⟨p,q⟩ / max(‖p‖², ‖q‖²) on the facet's active
+#     entities, with cosine and norm ratio (revision 1), zero-mass columns → forced (flagged); whole-solution distance
+#     d = 1 − min over matched facets (journals excluded, C3) and communities; supplements to the minimum (revision 4);
+#     permutation null of the whole procedure (revision 2: one seed's rows shuffled within each facet, matching redone);
+#     joint vs own matching per facet; cycle consistency over 2,000 random triples; clustering (founding = lowest-loss
+#     seed, never updated, loss order; same solution iff d ≤ 0.5; modes ≥ 5 seeds; revision 5) with 100 random orders as
+#     sensitivity; leave-one-facet-out clustering; leave-one-out empirical coverage (revision 6) and the top-up rule
+#     (< 0.9 → 50 more seeds, the owner submits).
+#   3 reported model (O4, RL-627/630): medoid of the largest mode = among the seeds of the largest mode that pass the
+#     four vetoes, the highest mean model-level A_adj with all other seeds of the mode; failing → next; equal largest
+#     modes → flagged, the owner decides (each medoid reported). Beside: the lowest-loss seed passing the vetoes (final
+#     total training loss, O1; data loss beside) with the loss gap against the seed SD; the medoid over all seeds.
+#   4 contents of the reported model, with the distribution over the 100 seeds: captured share c_r, pull share p_r and
+#     realised share s_r; community mass per relation; domain presence and two-domain communities; off-diagonal share of
+#     reconstructed tie weight; T1 margins; genre share of each community's child-side tie weight; journal-shaped
+#     communities (999 shuffles; RL-444 contingency); approach 2: team-shaped communities, closure ratio of
+#     article×article.
+#   5 entity certainty (O5 (b)): per facet, each seed matched on its own to the reported model; average membership over
+#     seeds p̄, its SE per community, the share of seeds whose main community equals the reported model's; weighted and
+#     unweighted (C2); by tie-count band; covered and placed shares. Per-entity arrays stay on RDS.
+#   6 approaches side by side: agreement on the shared facets (reported vs reported; all 10,000 cross pairs; within-
+#     approach yardstick); derived memberships of persons with ≥ 2 articles (stage-3 3a M4); people and idea coherence
+#     (uniform and degree-corrected excess, idea correlation).
+# Graphs (C7): PNG per distribution in the output folder.
+# Usage (fullscale_pipeline/m1):
+#   PYTHONPATH=. python -m fit.stage4_analysis --workers 16 --out-dir fit/results/stage4
+#   (--root / --stage for other locations; --test runs on a few unconverged smoke-test fits)
+import os
+os.environ["M1_ALIGNED"] = "1"
+import argparse, itertools, json, time
+from collections import Counter
+from multiprocessing import get_context
+import numpy as np
+
+from . import data as D, measures as M
+from . import d1_analysis as A
+from .aggregate import load_fit, load_UZ, load_entity, _rds_of, latest_fits
+from .start_test_analysis import anchor_guard
+from .start_test2_analysis import offdiag
+from .closure_check import one as closure_one
+from .stage2_dc_coherence import pair_sets, readings as coherence_readings
+from .stage3_analysis import team_shaped, co_author_groups, author_readings, band_index, band_name, BANDS
+
+ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits"
+STAGE = "stage4"
+THR, MIN_MODE, COVERAGE_C, FLAG_FRACTION, COVERAGE_TARGET = 0.5, 5, 0.5, 0.2, 0.9
+N_ORDERS, N_TRIPLES = 100, 2000
+QS = (0.05, 0.25, 0.5, 0.75, 0.95)
+_G = {}
+
+
+# ============================================================================================== small helpers
+def qd(v):
+    v = np.asarray([x for x in v if x is not None and np.isfinite(x)], float)
+    if not len(v):
+        return None
+    return {"mean": float(v.mean()), "sd": float(v.std(ddof=1)) if len(v) > 1 else None, "n": int(len(v)),
+            **{f"q{int(100 * q)}": float(np.quantile(v, q)) for q in QS}}
+
+
+def norm_purity(P, Q):
+    """Normalised purity per community (RL-629): ⟨p,q⟩ / max(‖p‖², ‖q‖²); cosine; norm ratio; zero-mass flag."""
+    ip = (P * Q).sum(0); a, b = (P ** 2).sum(0), (Q ** 2).sum(0)
+    zero = (a <= 0) | (b <= 0)
+    pi = np.where(zero, 0.0, ip / np.maximum(np.maximum(a, b), 1e-300))
+    cos = np.where(zero, 0.0, ip / np.maximum(np.sqrt(a * b), 1e-300))
+    ratio = np.where(zero, 0.0, np.sqrt(np.minimum(a, b) / np.maximum(np.maximum(a, b), 1e-300)))
+    return pi, cos, ratio, zero
+
+
+def joint_perm(w1, w2, facets):
+    return M.match(w1, w2, facets)
+
+
+def own_perm(w1, w2, f):
+    return M.match(w1, w2, [f])
+
+
+# ============================================================================================== pass 1: per seed
+def seed_pass1(d):
+    f = load_fit(d); j = f["job"]; a = j["approach"]
+    if _G.get("test"):
+        f["result"]["converged"] = True
+    rds = _rds_of(j); by = {rd.name: rd for rd in rds}
+    U, Z = load_UZ(d)
+    rel = {r: tuple(v) for r, v in f["result"]["relations"].items()}
+    wm = M.weighted_memberships(U, Z, rel)
+    unw = {x: U[x] / np.maximum(U[x].sum(1, keepdims=True), 1e-300) for x in U}
+    cov = M.entity_coverage(U, Z, rds)
+    ent = load_entity(d)
+    res = f["result"]; meas = f["measures"]
+    # T1 and its margins (anchor guard on the child×article parts table)
+    Pca, _ = M.parts(U, Z, by["child_article"])
+    dg = np.diag(Pca); rw, cw = Pca.sum(1), Pca.sum(0)
+    margin = np.minimum(dg / np.maximum(rw, 1e-300), dg / np.maximum(cw, 1e-300)) - 0.5
+    ag = anchor_guard(Pca)
+    # genre share of each community's child-side child×article tie weight (pass3_readings.t1_profile, every community)
+    lab = _G["genre"]; ca = by["child_article"]
+    Aa, Bc, z = U["article"], U["child"], Z["child_article"]
+    r, c, v = ca.tie_row, ca.tie_col, ca.tie_val
+    AZ = Aa[r] @ z; xh = (AZ * Bc[c]).sum(1); resp = AZ * Bc[c] / np.maximum(xh, 1e-300)[:, None]
+    tot = (resp * v[:, None]).sum(0)
+    genre = (resp * (v * (lab[c] == "G"))[:, None]).sum(0) / np.maximum(tot, 1e-300)
+    # community mass per relation: (row + column sum of the parts table) / 2 / total reconstructed tie weight
+    mass = {}
+    for name, rd in by.items():
+        Pp, T = M.parts(U, Z, rd, floor_zero=None)
+        mass[name] = (0.5 * (Pp.sum(1) + Pp.sum(0)) / max(T, 1e-300)).tolist()
+    od = offdiag(f, by); cl = closure_one(f, by)
+    dp = meas["domain_presence"]; S = np.array(dp["semantic"]["mean"]); O = np.array(dp["social"]["mean"])
+    mono = meas["mono_flags"]["mono_domain"] if isinstance(meas.get("mono_flags"), dict) else meas.get("mono_flags")
+    m3 = A.loss_shares(res["final_relation_loss"], _G["ref_loss"][a], {n: rd.weight for n, rd in by.items()})
+    coh = {e: coherence_readings(wm["article"]["P"], _G["n_art"], *rs) for e, rs in _G["pairsets"][a].items()}
+    from .d1_extra import idea_from_P
+    idea = idea_from_P(wm["article"]["P"], _G["content"])
+    row = {"dir": d, "seed": j["seed"], "approach": a, "converged": bool(res["converged"]), "epochs": res["epochs"],
+           "loss": float(res["loss_history"][-1]), "data_loss": float(res["data_loss_history"][-1]),
+           "T1_fails": bool(ag["n_communities_over_half"] < len(dg)), "T1_margin": margin.tolist(),
+           "anchor_within_share": ag["within_share"], "genre_share": genre.tolist(),
+           "genre_share_corpus": float(v[lab[c] == "G"].sum() / v.sum()),
+           "mono_fails": bool(len(mono) > 0) if mono is not None else None, "mono_flags": mono,
+           "presence_semantic": S.tolist(), "presence_social": O.tolist(),
+           "two_domain": int(((S >= 0.5) & (O >= 0.5)).sum()),
+           "mass": mass, "offdiag_share": {n: v_["offdiag_share"] for n, v_ in od.items()},
+           "closure_ratio": {n: v_["ratio_between"] for n, v_ in cl.items()},
+           "c_r": m3["c"], "s_r": m3["s"], "p_r": m3["p"], "coherence": coh, "idea": idea}
+    arrays = {"wm": wm, "unw": unw, "cov": cov,
+              "reproduced": {x: ent[x]["reproduced_share"] for x in ent},
+              "reproduced0": {x: ent[x]["reproduced_share_degree_only"] for x in ent}}
+    return row, arrays
+
+
+# ============================================================================================== pass 2: per seed
+def seed_pass2(i):
+    """Tests that need the approach's entity set (C4): journal-shaped and (approach 2) team-shaped communities."""
+    a = _G["cur"]; w = _G["W"][a][i]; placed = _G["placed"][a]
+    rng = np.random.default_rng([4, a, i, 444])
+    keep = placed["article"]; jour = _G["journal_of_article"]; kj = keep & (jour >= 0)
+    _, lab = np.unique(jour[kj], return_inverse=True); J = int(lab.max()) + 1 if kj.any() else 0
+    out = {"journal_shaped": A.journal_shaped(w["article"]["P"][kj], lab, J, rng) if J else None}
+    if a == 2:
+        team = _G["team_of_article"]
+        out["team_shaped"] = team_shaped(w["article"]["P"][keep], team[keep], rng)
+    return i, out
+
+
+# ============================================================================================== pairs within an approach
+def pair_task(ij):
+    i, j = ij; a = _G["cur"]; W = _G["W"][a]; PL = _G["placed"][a]; ACT = _G["act"][a]; MF = _G["mf"][a]
+    rng = np.random.default_rng([4, a, i, j])
+    w1, w2 = W[i], W[j]
+    w2s = M._shuffled(w2, rng)           # one row shuffle per facet: Track A/B chance and the null of the mode rule
+    FA = sorted(w1)                      # Track A/B as the stability gate and stage 2 (all facets, measures.stability)
+    real = M.track_pair(w1, w2, PL, FA); ch = M.track_pair(w1, w2s, PL, FA)
+    adj = lambda r, c: (r - c) / (1 - c) if c < 1 else float("nan")
+    out = {"A": adj(real["A_model"], ch["A_model"]), "B": adj(real["B_model"], ch["B_model"]),
+           "A_facet": {f: adj(real["A"][f], ch["A"][f]) for f in FA}, "B_facet": {f: adj(real["B"][f], ch["B"][f]) for f in FA}}
+    perm = joint_perm(w1, w2, MF); perm_null = joint_perm(w1, w2s, MF)
+    out["perm"] = perm.tolist()
+    fac, fac_null, own_same = {}, {}, {}
+    for f in MF:
+        m = ACT[f]
+        P, Q = w1[f]["P"][m], w2[f]["P"][m][:, perm]
+        pi, cos, ratio, zero = norm_purity(P, Q)
+        k = int(np.argmin(pi)); colmass = P.sum(0)
+        fac[f] = {"min": float(pi[k]), "k": k, "cos": float(cos[k]), "ratio": float(ratio[k]), "zero": bool(zero.any()),
+                  "below": int((pi < THR).sum()), "mass_below": float(colmass[pi < THR].sum() / max(colmass.sum(), 1e-300)),
+                  "all": pi.tolist()}
+        pn, _, _, _ = norm_purity(P, w2s[f]["P"][m][:, perm_null])
+        fac_null[f] = {"min": float(pn.min()), "all": pn.tolist()}
+        own_same[f] = float((own_perm(w1, w2, f) == perm).mean())
+    out["purity"] = fac; out["purity_null"] = fac_null; out["own_equals_joint"] = own_same
+    out["d"] = 1 - min(v["min"] for v in fac.values()); out["d_null"] = 1 - min(v["min"] for v in fac_null.values())
+    out["d_facet"] = {f: 1 - v["min"] for f, v in fac.items()}
+    return (i, j), out
+
+
+def cluster(order, D_, thr=THR):
+    """Founding-seed clustering (revision 5): seeds in the given order; a seed joins the nearest existing centre if its
+    distance is ≤ thr, else founds a new cluster; centres are never updated."""
+    centres, lab = [], {}
+    for i in order:
+        if centres:
+            dd = [D_[i, c] for c in centres]; k = int(np.argmin(dd))
+            if dd[k] <= thr:
+                lab[i] = k; continue
+        centres.append(i); lab[i] = len(centres) - 1
+    return centres, lab
+
+
+def clusters_summary(order, D_):
+    centres, lab = cluster(order, D_)
+    sizes = np.bincount([lab[i] for i in order], minlength=len(centres))
+    return centres, lab, sizes
+
+
+def empirical_coverage(order, D_):
+    fall = 0
+    for s in order:
+        rest = [i for i in order if i != s]
+        cs, _ = cluster(rest, D_)
+        fall += int(min(D_[s, c] for c in cs) <= THR)
+    return fall / len(order)
+
+
+# ============================================================================================== cross-approach pairs
+def cross_task(ij):
+    i, j = ij; W1, W2 = _G["W"][1], _G["W"][2]; common, shared, PLX = _G["x_common"], _G["x_shared"], _G["x_placed"]
+    rng = np.random.default_rng([4, 12, i, j])
+    a = {f: W1[i][f] for f in shared}; b = {f: W2[j][f] for f in shared}
+    bs = M._shuffled(b, rng)
+    adj = lambda r, c: (r - c) / (1 - c) if c < 1 else float("nan")
+    ac, bc = {f: a[f] for f in common}, {f: b[f] for f in common}; bsc = {f: bs[f] for f in common}
+    real = M.track_pair(ac, bc, PLX, common); ch = M.track_pair(ac, bsc, PLX, common)
+    rj = M.track_pair(a, b, PLX, shared); cj = M.track_pair(a, bs, PLX, shared)
+    return (i, j), {"A": adj(real["A_model"], ch["A_model"]), "B": adj(real["B_model"], ch["B_model"]),
+                    "A_facet": {f: adj(real["A"][f], ch["A"][f]) for f in common},
+                    "A_with_journal_facet": {f: adj(rj["A"][f], cj["A"][f]) for f in shared}}
+
+
+# ============================================================================================== graphs (C7)
+def graphs(rep, raw, out_dir):
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig_dir = os.path.join(out_dir, "figures"); os.makedirs(fig_dir, exist_ok=True)
+    files = []
+    for a in (1, 2):
+        R = raw.get(a)
+        if R is None:
+            continue
+        fig, ax = plt.subplots(1, 4, figsize=(18, 3.8))
+        ax[0].hist(R["A_pairs"], bins=50, color="#4C72B0"); ax[0].set_title(f"approach {a}: A_adj over seed pairs")
+        ax[0].set_xlabel("chance-adjusted Track A (model level)")
+        ax[1].hist(R["d_pairs"], bins=50, alpha=0.7, label="observed", color="#4C72B0")
+        ax[1].hist(R["d_null_pairs"], bins=50, alpha=0.7, label="null (rows shuffled)", color="#DD8452")
+        ax[1].axvline(1 - THR, color="k", ls="--", lw=1); ax[1].legend(); ax[1].set_title("whole-solution distance d")
+        ax[1].set_xlabel("d = 1 − min normalised purity")
+        L = np.array(R["loss"]); ax[2].hist(100 * (L / L.min() - 1), bins=40, color="#55A868")
+        for key, col in (("reported", "r"), ("lowest_loss", "k")):
+            s = R.get(key)
+            if s is not None:
+                ax[2].axvline(100 * (L[s] / L.min() - 1), color=col, lw=1.5, label=key)
+        ax[2].legend(); ax[2].set_title("final total training loss"); ax[2].set_xlabel("% above the lowest")
+        ax[3].hist(R["mean_agreement"], bins=40, color="#8172B3"); ax[3].set_title("each seed's mean A_adj")
+        ax[3].set_xlabel("mean over the other seeds")
+        fig.tight_layout(); p = os.path.join(fig_dir, f"stage4_landscape_a{a}.png"); fig.savefig(p, dpi=110); plt.close(fig)
+        files.append(p)
+        ec = R.get("main_share")
+        if ec:
+            fig, ax = plt.subplots(1, len(ec), figsize=(3.6 * len(ec), 3.4))
+            for k, (f, v) in enumerate(ec.items()):
+                ax[k].hist(v, bins=20, range=(0, 1), color="#4C72B0"); ax[k].set_title(f"a{a} {f}")
+                ax[k].set_xlabel("share of seeds with the reported model's main community")
+            fig.tight_layout(); p = os.path.join(fig_dir, f"stage4_entity_main_share_a{a}.png"); fig.savefig(p, dpi=110)
+            plt.close(fig); files.append(p)
+    return files
+
+
+# ============================================================================================== driver
+def run(root, stage, out_dir, rds_out, workers, test=False):
+    t0 = time.time()
+    b = D.Build(D.BUILD)
+    base = os.path.join(root, stage)
+    fits = latest_fits([load_fit(os.path.join(base, d)) for d in sorted(os.listdir(base))
+                        if os.path.exists(os.path.join(base, d, "measures.json"))])
+    by_a = {a: sorted([f for f in fits if f["job"]["approach"] == a], key=lambda f: f["job"]["seed"]) for a in (1, 2)}
+    n_found = {a: len(v) for a, v in by_a.items()}
+    if not test and any(n != 100 for n in n_found.values()):
+        raise SystemExit(f"expected 100 fits per approach, found {n_found}")
+    conv = {a: [f for f in v if f["result"]["converged"] or test] for a, v in by_a.items()}
+    rep = {"_status": {"stage": stage, "root": root, "build": b.path, "fits_found": n_found,
+                       "converged": {a: len(v) for a, v in conv.items()}, "test": test, "aligned_numbering": True,
+                       "spec": "plans/ticket107_layer2/stage4_analysis_spec.md"}}
+    # shared inputs
+    from .generic_hyperedges import labels
+    from .d1_extra import _content
+    _G.update(test=test, genre=labels(b))
+    r_, c_, _ = b.ties("article_journal")
+    jour = -np.ones(b.sizes["article"], dtype=np.int64); jour[r_] = c_
+    _G.update(journal_of_article=jour, team_of_article=co_author_groups(b))
+    _G["ref_loss"], _G["pairsets"], _G["act"], _G["mf"], _G["rds"] = {}, {}, {}, {}, {}
+    for a in (1, 2):
+        j0 = conv[a][0]["job"]
+        rds = {rd.name: rd for rd in _rds_of(j0)}
+        _G["rds"][a] = rds
+        _G["ref_loss"][a] = {n: A.degree_only_loss(rd) for n, rd in rds.items()}
+        n_art, S = pair_sets(rds, a); _G["n_art"] = n_art; _G["pairsets"][a] = {e: S[e] for e in S}
+        act = {}
+        for rd in rds.values():
+            for fac, idx, n in ((rd.row_facet, rd.tie_row, rd.shape[0]), (rd.col_facet, rd.tie_col, rd.shape[1])):
+                m = act.setdefault(fac, np.zeros(n, bool)); m[idx] = True
+        _G["act"][a] = act
+    _G["content"] = _content(_G["rds"][1])
+    # ---------------------------------------------------------------- pass 1
+    rows, arrays = {}, {}
+    ctx = get_context("fork")
+    for a in (1, 2):
+        dirs = [f["dir"] for f in conv[a]]
+        with ctx.Pool(workers) as pool:
+            res = pool.map(seed_pass1, dirs)
+        rows[a] = [r for r, _ in res]; arrays[a] = [x for _, x in res]
+    print(f"pass 1 done ({time.time() - t0:.0f} s)", flush=True)
+    _G["W"] = {a: [x["wm"] for x in arrays[a]] for a in (1, 2)}
+    # entity set C4 and placed rule (reported)
+    _G["placed"], placed_rule = {}, {}
+    for a in (1, 2):
+        _G["placed"][a] = M.covered_entities([x["cov"] for x in arrays[a]], COVERAGE_C)
+        placed_rule[a] = {f: M.placed_entities([x["reproduced"][f] for x in arrays[a]], arrays[a][0]["reproduced0"][f])
+                          for f in arrays[a][0]["reproduced"]}
+        _G["mf"][a] = sorted(f for f in _G["W"][a][0] if f != "journal")
+    # ---------------------------------------------------------------- step 1: vetoes and gate
+    agg_path = os.path.join(base, "_aggregate_aligned.json")
+    agg = json.load(open(agg_path)) if os.path.exists(agg_path) else None
+    step1 = {}
+    for a in (1, 2):
+        seeds = [r["seed"] for r in rows[a]]
+        g = None
+        if agg is not None:
+            for ck, e in agg.items():
+                if ck != "_status" and json.loads(ck)["approach"] == a:
+                    g = next(iter(e["per_K"].values()))["groups"][0]
+        lookup = (lambda key: {s: v for s, v in zip(g["seeds"], g[key])}) if g else (lambda key: {})
+        gh, al, gt = lookup("ghost_fails"), lookup("alignment_fails"), lookup("gate_fails")
+        checks = {"ghost": [gh.get(s) for s in seeds], "alignment": [al.get(s) for s in seeds],
+                  "T1": [r["T1_fails"] for r in rows[a]], "mono_domain": [r["mono_fails"] for r in rows[a]],
+                  "gate": [gt.get(s) for s in seeds]}
+        counts = {k: {"failing": int(sum(bool(x) for x in v if x is not None)), "evaluated": int(sum(x is not None for x in v))}
+                  for k, v in checks.items()}
+        for k, c in counts.items():
+            c["flag_to_owner"] = bool(c["evaluated"] and c["failing"] / c["evaluated"] > FLAG_FRACTION)
+        # a seed is eligible if it passes all four vetoes; in --test runs (unconverged smoke fits, which the post-processing
+        # does not evaluate) a check that was not evaluated does not exclude
+        vetoes_ok = [all((checks[k][i] is not True) if test else (checks[k][i] is False)
+                         for k in ("ghost", "alignment", "T1", "mono_domain")) for i in range(len(seeds))]
+        step1[str(a)] = {"converged": len(seeds), "fits_found": n_found[a], "counts": counts, "checks_per_seed": checks,
+                         "passes_four_vetoes": vetoes_ok, "aggregate_file": agg_path if g else None,
+                         "within_fit_alignment_non_identity": int(sum(int(list(v) != sorted(v))
+                                                                      for r in rows[a] for v in json.load(open(os.path.join(r["dir"], "aligned.json")))["perms"].values()))}
+    rep["step1"] = step1
+    # ---------------------------------------------------------------- pass 2 (entity-set tests)
+    tests = {}
+    for a in (1, 2):
+        _G["cur"] = a
+        with ctx.Pool(workers) as pool:
+            tests[a] = dict(pool.map(seed_pass2, range(len(rows[a]))))
+    print(f"pass 2 done ({time.time() - t0:.0f} s)", flush=True)
+    # ---------------------------------------------------------------- step 2: landscape
+    raw, step2, step3 = {}, {}, {}
+    for a in (1, 2):
+        _G["cur"] = a; n = len(rows[a]); seeds = [r["seed"] for r in rows[a]]
+        pairs = list(itertools.combinations(range(n), 2))
+        with ctx.Pool(workers) as pool:
+            PR = dict(pool.map(pair_task, pairs, chunksize=20))
+        MF = _G["mf"][a]
+        Dm = np.zeros((n, n)); Am = np.full((n, n), np.nan); Dfac = {f: np.zeros((n, n)) for f in MF}
+        for (i, j), v in PR.items():
+            Dm[i, j] = Dm[j, i] = v["d"]; Am[i, j] = Am[j, i] = v["A"]
+            for f in MF:
+                Dfac[f][i, j] = Dfac[f][j, i] = v["d_facet"][f]
+        loss = np.array([r["loss"] for r in rows[a]]); dloss = np.array([r["data_loss"] for r in rows[a]])
+        order = list(np.argsort(loss, kind="stable"))
+        centres, lab, sizes = clusters_summary(order, Dm)
+        cl = [{"size": int(sizes[k]), "centre_seed": seeds[c], "seeds": [seeds[i] for i in order if lab[i] == k],
+               "loss_range_pct": [float(100 * (loss[[i for i in order if lab[i] == k]].min() / loss.min() - 1)),
+                                  float(100 * (loss[[i for i in order if lab[i] == k]].max() / loss.min() - 1))],
+               "mean_A_within": float(np.nanmean([Am[i, j] for i, j in pairs if lab[i] == k and lab[j] == k])) if sizes[k] > 1 else None}
+              for k, c in enumerate(centres)]
+        modes = [k for k in range(len(centres)) if sizes[k] >= MIN_MODE]
+        # against the main cluster's centre: forced matches per facet for every other centre
+        main = int(np.argmax(sizes))
+        for k, c in enumerate(centres):
+            if k != main:
+                key = (min(c, centres[main]), max(c, centres[main]))
+                cl[k]["vs_main_centre"] = {f: {"min": PR[key]["purity"][f]["min"], "below": PR[key]["purity"][f]["below"]}
+                                           for f in MF}
+        # random-order sensitivity (revision 5)
+        rng = np.random.default_rng(4040 + a)
+        co_ref = np.array([[lab[i] == lab[j] for j in range(n)] for i in range(n)])
+        sens = []
+        for _ in range(N_ORDERS):
+            o = list(rng.permutation(n)); _, lb, sz = clusters_summary(o, Dm)
+            co = np.array([[lb[i] == lb[j] for j in range(n)] for i in range(n)])
+            sens.append({"modes": int((sz >= MIN_MODE).sum()), "pairs_changed": float((co != co_ref)[np.triu_indices(n, 1)].mean())})
+        lofo = {}
+        for f in MF:
+            D2 = np.zeros((n, n))
+            for g_ in MF:
+                if g_ != f:
+                    D2 = np.maximum(D2, Dfac[g_])
+            _, _, sz = clusters_summary(order, D2)
+            lofo[f] = {"clusters": int(len(sz)), "sizes": sorted(sz.tolist(), reverse=True), "modes": int((sz >= MIN_MODE).sum())}
+        cover = empirical_coverage(order, Dm)
+        # cycle consistency
+        trip = []
+        rng = np.random.default_rng(4141 + a)
+        for _ in range(N_TRIPLES if n >= 3 else 0):
+            s, t, u = sorted(rng.choice(n, 3, replace=False))
+            pst, ptu, psu = (np.array(PR[(s, t)]["perm"]), np.array(PR[(t, u)]["perm"]), np.array(PR[(s, u)]["perm"]))
+            trip.append(float((ptu[pst] == psu).mean()))
+        pv = list(PR.values())
+        step2[str(a)] = {
+            "agreement": {"A_model": qd([v["A"] for v in pv]), "B_model": qd([v["B"] for v in pv]),
+                          "A_facet": {f: qd([v["A_facet"][f] for v in pv]) for f in pv[0]["A_facet"]},
+                          "B_facet": {f: qd([v["B_facet"][f] for v in pv]) for f in pv[0]["B_facet"]}},
+            "matching": {"normalised_purity_min_facet": {f: qd([v["purity"][f]["min"] for v in pv]) for f in MF},
+                         "cosine_at_min": {f: qd([v["purity"][f]["cos"] for v in pv]) for f in MF},
+                         "norm_ratio_at_min": {f: qd([v["purity"][f]["ratio"] for v in pv]) for f in MF},
+                         "forced_share_of_pairs": {f: float(np.mean([v["purity"][f]["below"] > 0 for v in pv])) for f in MF},
+                         "communities_below_per_pair": {f: float(np.mean([v["purity"][f]["below"] for v in pv])) for f in MF},
+                         "mass_below_per_pair": {f: qd([v["purity"][f]["mass_below"] for v in pv]) for f in MF},
+                         "zero_mass_pairs": int(sum(any(v["purity"][f]["zero"] for f in MF) for v in pv)),
+                         "facet_holding_min": dict(Counter(min(MF, key=lambda f: v["purity"][f]["min"]) for v in pv)),
+                         "own_equals_joint": {f: float(np.mean([v["own_equals_joint"][f] for v in pv])) for f in MF},
+                         "cycle_consistency": qd(trip)},
+            "distance": {"observed": qd([v["d"] for v in pv]), "null": qd([v["d_null"] for v in pv]),
+                         "null_same_solution_share": float(np.mean([v["d_null"] <= THR for v in pv])),
+                         "null_any_community_above_threshold": float(np.mean([max(max(v["purity_null"][f]["all"]) for f in MF) >= THR for v in pv])),
+                         "same_solution_share": float(np.mean([v["d"] <= THR for v in pv]))},
+            "clusters": cl, "modes": len(modes), "one_family": len(modes) <= 1,
+            "outlier_groups": [c for c in cl if c["size"] < MIN_MODE],
+            "random_order_sensitivity": {"modes": dict(Counter(s["modes"] for s in sens)),
+                                         "pairs_changed": qd([s["pairs_changed"] for s in sens])},
+            "leave_one_facet_out": lofo,
+            "empirical_coverage": cover, "top_up_rule_fires": bool(cover < COVERAGE_TARGET)}
+        # ------------------------------------------------------------ step 3: reported model
+        vok = step1[str(a)]["passes_four_vetoes"]; gate = step1[str(a)]["checks_per_seed"]["gate"]
+        msz = max(sizes); largest = [k for k in range(len(centres)) if sizes[k] == msz]
+
+        def medoid(k):
+            mem = [i for i in range(n) if lab[i] == k]
+            meanA = {i: float(np.nanmean([Am[i, j] for j in mem if j != i])) if len(mem) > 1 else float("nan") for i in mem}
+            ranked = sorted(mem, key=lambda i: -meanA[i])
+            skipped = []
+            for i in ranked:
+                if vok[i]:
+                    return i, meanA[i], skipped
+                skipped.append({"seed": seeds[i], "failing": [c for c in ("ghost", "alignment", "T1", "mono_domain")
+                                                               if step1[str(a)]["checks_per_seed"][c][i]]})
+            return None, None, skipped
+        meds = [medoid(k) for k in largest]
+        rep_i = meds[0][0] if len(largest) == 1 else None
+        elig = [i for i in range(n) if vok[i]]
+        low = min(elig, key=lambda i: loss[i]) if elig else None
+        lowd = min(elig, key=lambda i: dloss[i]) if elig else None
+        allmean = np.nanmean(Am, 1); med_all = int(np.nanargmax(allmean))
+        sd_loss = float(loss.std(ddof=1))
+
+        def describe(i):
+            if i is None:
+                return None
+            return {"seed": seeds[i], "loss": float(loss[i]), "data_loss": float(dloss[i]),
+                    "loss_rank": int((loss < loss[i]).sum()) + 1,
+                    "loss_vs_median_pct": float(100 * (loss[i] / np.median(loss) - 1)),
+                    "loss_vs_lowest_pct": float(100 * (loss[i] / loss.min() - 1)),
+                    "mean_A_all": float(allmean[i]), "mean_A_percentile": float(100 * (allmean < allmean[i]).mean()),
+                    "cluster_size": int(sizes[lab[i]]), "in_largest_mode": bool(sizes[lab[i]] == msz and msz >= MIN_MODE),
+                    "passes_vetoes": bool(vok[i]), "passes_gate": None if gate[i] is None else (not gate[i])}
+        step3[str(a)] = {
+            "rule": "medoid of the largest mode among seeds passing the four vetoes (O4, RL-627/630)",
+            "equal_largest_modes": len(largest) > 1,
+            "largest_cluster_size": int(msz), "largest_cluster_is_mode": bool(msz >= MIN_MODE),
+            "reported_model": describe(rep_i),
+            "medoids_of_tied_modes": [describe(m[0]) for m in meds] if len(largest) > 1 else None,
+            "medoid_mean_A_in_mode": meds[0][1] if rep_i is not None else None,
+            "skipped_for_vetoes": meds[0][2] if meds else None,
+            "lowest_loss_passing": describe(low),
+            "lowest_data_loss_passing": describe(lowd),
+            "lowest_loss_vs_reported": None if (low is None or rep_i is None) else {
+                "loss_gap_pct_of_reported": float(100 * (loss[rep_i] - loss[low]) / loss[rep_i]),
+                "loss_gap_in_seed_sd": float((loss[rep_i] - loss[low]) / sd_loss) if sd_loss > 0 else None,
+                "A_adj_between": float(Am[rep_i, low]) if rep_i != low else 1.0},
+            "medoid_all_seeds": describe(med_all),
+            "training_loss": {"seed_sd": sd_loss, "range_pct_of_lowest": float(100 * (loss.max() / loss.min() - 1)),
+                              "lowest_by_total_equals_lowest_by_data": bool(np.argmin(loss) == np.argmin(dloss))}}
+        raw[a] = {"A_pairs": [v["A"] for v in pv], "d_pairs": [v["d"] for v in pv], "d_null_pairs": [v["d_null"] for v in pv],
+                  "loss": loss.tolist(), "mean_agreement": allmean.tolist(), "reported": rep_i, "lowest_loss": low,
+                  "Am": Am, "Dm": Dm, "seeds": seeds}
+        print(f"approach {a}: landscape done ({time.time() - t0:.0f} s)", flush=True)
+    rep["step2"] = step2; rep["step3"] = step3
+    # ---------------------------------------------------------------- step 4: contents
+    step4 = {}
+    for a in (1, 2):
+        R = rows[a]; T = tests[a]; ri = raw[a]["reported"]
+        rels = sorted(R[0]["c_r"])
+        jsh = [T[i]["journal_shaped"]["journal_shaped"] if T[i]["journal_shaped"] else 0 for i in range(len(R))]
+        e = {"captured_share_c_r": {r: qd([x["c_r"][r] for x in R]) for r in rels},
+             "pull_share_p_r": {r: qd([x["p_r"][r] for x in R]) for r in rels},
+             "realised_share_s_r": {r: qd([x["s_r"][r] for x in R]) for r in rels},
+             "two_domain_communities": qd([x["two_domain"] for x in R]),
+             "offdiag_share": {r: qd([x["offdiag_share"][r] for x in R]) for r in rels},
+             "T1_min_margin": qd([min(x["T1_margin"]) for x in R]),
+             "genre_share_max": qd([max(x["genre_share"]) for x in R]), "genre_share_corpus": R[0]["genre_share_corpus"],
+             "journal_shaped_per_seed": qd(jsh), "seeds_with_journal_shaped": int(sum(v > 0 for v in jsh))}
+        if a == 2:
+            tsh = [T[i]["team_shaped"]["team_shaped"] for i in range(len(R))]
+            e["team_shaped_per_seed"] = qd(tsh); e["seeds_with_team_shaped"] = int(sum(v > 0 for v in tsh))
+            e["closure_ratio_article_article"] = qd([x["closure_ratio"].get("article_article") for x in R])
+        if ri is not None:
+            x = R[ri]
+            e["reported_model"] = {"seed": x["seed"], "c_r": x["c_r"], "p_r": x["p_r"], "s_r": x["s_r"],
+                                   "community_mass": x["mass"],
+                                   "community_mass_mean_over_relations": np.mean([x["mass"][r] for r in rels], 0).tolist(),
+                                   "presence_semantic": x["presence_semantic"], "presence_social": x["presence_social"],
+                                   "two_domain": x["two_domain"], "offdiag_share": x["offdiag_share"],
+                                   "T1_margin": x["T1_margin"], "genre_share": x["genre_share"],
+                                   "journal_shaped": T[ri]["journal_shaped"],
+                                   "team_shaped": T[ri].get("team_shaped"), "closure_ratio": x["closure_ratio"]}
+            e["RL444_contingency_to_owner"] = bool((T[ri]["journal_shaped"] or {}).get("journal_shaped", 0) > 0
+                                                  or np.mean([v > 0 for v in jsh]) > FLAG_FRACTION)
+        step4[str(a)] = e
+    rep["step4"] = step4
+    # ---------------------------------------------------------------- step 5: entity certainty
+    step5 = {}
+    os.makedirs(rds_out, exist_ok=True)
+    for a in (1, 2):
+        ri = raw[a]["reported"]
+        if ri is None:
+            step5[str(a)] = None; continue
+        W = _G["W"][a]; UW = [x["unw"] for x in arrays[a]]; rds = _G["rds"][a]
+        e = {}; save = {}; main_share_hist = {}
+        for f in sorted(W[ri]):
+            Pw, Pu = [], []
+            for s in range(len(W)):
+                p = own_perm(W[ri], W[s], f)
+                Pw.append(W[s][f]["P"][:, p]); Pu.append(UW[s][f][:, p])
+            Pw, Pu = np.stack(Pw), np.stack(Pu)
+            pl = _G["placed"][a][f]
+            ties = np.zeros(Pw.shape[1], int)
+            for rd in rds.values():
+                if rd.row_facet == f:
+                    ties += np.bincount(rd.tie_row, minlength=len(ties))
+                if rd.col_facet == f:
+                    ties += np.bincount(rd.tie_col, minlength=len(ties))
+            bands = band_index(ties)
+            ent = {}
+            for name, X in (("weighted", Pw), ("unweighted", Pu)):
+                pbar = X.mean(0); se = X.std(0, ddof=1) / np.sqrt(X.shape[0])
+                main = (X.argmax(2) == X[ri].argmax(1)[None, :]).mean(0)
+                ent[name] = {"main_share": qd(main[pl]), "se_max": qd(se.max(1)[pl]),
+                             "pbar_largest": qd(pbar.max(1)[pl]),
+                             "by_band": {band_name(k): {"entities": int((pl & (bands == k)).sum()),
+                                                        "main_share": qd(main[pl & (bands == k)]),
+                                                        "se_max": qd(se.max(1)[pl & (bands == k)])}
+                                         for k in range(len(BANDS))}}
+                save[f"{f}__{name}__pbar"] = pbar.astype(np.float32); save[f"{f}__{name}__se"] = se.astype(np.float32)
+                save[f"{f}__{name}__main_share"] = main.astype(np.float32)
+                if name == "weighted":
+                    main_share_hist[f] = main[pl].tolist()
+            ent["entity_set_share"] = float(pl.mean()); ent["entities"] = int(len(pl))
+            ent["placed_share"] = float(placed_rule[a][f].mean()) if f in placed_rule[a] else None
+            e[f] = ent
+        np.savez_compressed(os.path.join(rds_out, f"stage4_entity_certainty_a{a}.npz"), **save)
+        e["_note"] = ("organisation placed share not comparable across approaches (RL-609); per-entity arrays on RDS: "
+                      + os.path.join(rds_out, f"stage4_entity_certainty_a{a}.npz"))
+        step5[str(a)] = e; raw[a]["main_share"] = main_share_hist
+    rep["step5"] = step5
+    print(f"step 5 done ({time.time() - t0:.0f} s)", flush=True)
+    # ---------------------------------------------------------------- step 6: approaches side by side
+    W1, W2 = _G["W"][1], _G["W"][2]
+    shared = sorted(set(W1[0]) & set(W2[0])); common = [f for f in shared if f != "journal"]
+    _G.update(x_shared=shared, x_common=common,
+              x_placed={f: _G["placed"][1][f] & _G["placed"][2][f] for f in shared})
+    xp = [(i, j) for i in range(len(W1)) for j in range(len(W2))]
+    with ctx.Pool(workers) as pool:
+        XR = dict(pool.map(cross_task, xp, chunksize=50))
+    xv = list(XR.values())
+    r1, r2 = raw[1]["reported"], raw[2]["reported"]
+    within = {str(a): {f: step2[str(a)]["agreement"]["A_facet"][f] for f in common if f in step2[str(a)]["agreement"]["A_facet"]}
+              for a in (1, 2)}
+    rd_aa = _G["rds"][1]["author_article"]
+    auth = author_readings(W1, W2, raw[1]["seeds"], raw[2]["seeds"], rd_aa, common, np.random.default_rng(4612))
+    coh = {}
+    for a in (1, 2):
+        R = rows[a]; ri = raw[a]["reported"]
+        names = sorted(R[0]["coherence"])
+        coh[str(a)] = {e: {"uniform_excess": qd([x["coherence"][e]["uniform"]["excess"] for x in R]),
+                           "degree_excess": qd([x["coherence"][e]["degree"]["excess"] for x in R]),
+                           "reported_model": (R[ri]["coherence"][e] if ri is not None else None)} for e in names}
+        coh[str(a)]["idea_correlation"] = {"seeds": qd([x["idea"]["idea_corr_w"] for x in R]),
+                                           "reported_model": R[ri]["idea"]["idea_corr_w"] if ri is not None else None}
+    rep["step6"] = {"shared_facets": shared, "matched_facets": common,
+                    "agreement_reported_vs_reported": XR.get((r1, r2)) if (r1 is not None and r2 is not None) else None,
+                    "agreement_all_cross_pairs": {"A_model": qd([v["A"] for v in xv]), "B_model": qd([v["B"] for v in xv]),
+                                                  "A_facet": {f: qd([v["A_facet"][f] for v in xv]) for f in common},
+                                                  "A_with_journal_facet": {f: qd([v["A_with_journal_facet"][f] for v in xv]) for f in shared}},
+                    "within_approach_yardstick_A_facet": within,
+                    "derived_person_memberships": auth, "coherence": coh,
+                    "robustness_statements": "RL-618/619, restated unchanged in the report"}
+    print(f"step 6 done ({time.time() - t0:.0f} s)", flush=True)
+    rep["_status"]["seconds"] = time.time() - t0
+    rep["_status"]["step7"] = "postponed (owner, O6, RL-626)"
+    rep["_status"]["figures"] = graphs(rep, raw, out_dir)
+    np.savez_compressed(os.path.join(out_dir, "stage4_pair_matrices.npz"),
+                        **{f"a{a}_{k}": raw[a][k] for a in (1, 2) for k in ("Am", "Dm")},
+                        **{f"a{a}_seeds": np.array(raw[a]["seeds"]) for a in (1, 2)})
+    return rep
+
+
+def _json_default(x):
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, (np.floating,)):
+        return float(x)
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    if isinstance(x, (np.bool_,)):
+        return bool(x)
+    return str(x)
+
+
+def summary_lines(rep):
+    L = [f"stage-4 analysis — {rep['_status']['stage']} — fits {rep['_status']['fits_found']} converged {rep['_status']['converged']}"]
+    for a in ("1", "2"):
+        s1, s2, s3 = rep["step1"][a], rep["step2"][a], rep["step3"][a]
+        L.append(f"== approach {a}")
+        L.append("  step 1 checks (failing / evaluated, flag): " + "; ".join(
+            f"{k} {v['failing']}/{v['evaluated']}{' FLAG' if v['flag_to_owner'] else ''}" for k, v in s1["counts"].items())
+            + f"; within-fit alignment non-identity permutations {s1['within_fit_alignment_non_identity']}")
+        ag = s2["agreement"]["A_model"]; d = s2["distance"]
+        L.append(f"  step 2 A_adj model median {ag['q50']:.3f} (5–95 % {ag['q5']:.3f}–{ag['q95']:.3f}); same-solution share "
+                 f"{d['same_solution_share']:.3f}; null same-solution share {d['null_same_solution_share']:.3f}; clusters "
+                 f"{[c['size'] for c in s2['clusters']]}; modes {s2['modes']}; empirical coverage {s2['empirical_coverage']:.2f}"
+                 f"{' TOP-UP RULE FIRES' if s2['top_up_rule_fires'] else ''}")
+        rm = s3["reported_model"]
+        L.append(f"  step 3 reported model: {rm['seed'] if rm else None}" + (f" (loss rank {rm['loss_rank']}, +{rm['loss_vs_lowest_pct']:.3f} % "
+                 f"over the lowest, mean A_adj {rm['mean_A_all']:.3f})" if rm else "") +
+                 f"; lowest-loss passing seed {s3['lowest_loss_passing']['seed'] if s3['lowest_loss_passing'] else None}"
+                 + ("; EQUAL LARGEST MODES — owner decides" if s3["equal_largest_modes"] else ""))
+    return L
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=ROOT); ap.add_argument("--stage", default=STAGE)
+    ap.add_argument("--out-dir", default="fit/results/stage4"); ap.add_argument("--rds-out", default=None)
+    ap.add_argument("--workers", type=int, default=8); ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    os.makedirs(a.out_dir, exist_ok=True)
+    rds_out = a.rds_out or os.path.join(a.root, a.stage, "_analysis")
+    rep = run(a.root, a.stage, a.out_dir, rds_out, a.workers, test=a.test)
+    json.dump(rep, open(os.path.join(a.out_dir, "stage4_analysis.json"), "w"), indent=1, default=_json_default)
+    lines = summary_lines(rep)
+    open(os.path.join(a.out_dir, "stage4_analysis.log"), "w").write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

@@ -9024,3 +9024,25 @@ unrelated 0.31 / 0.42 (every community < 0.5); half of one community's members m
 whatever the mixedness; chance lies below 0.5 but closer to it for diffuse memberships (≈ share ÷ self-purity); an even
 split of a community's main members is at the boundary for sharp and below detection for diffuse memberships; a full merge
 is caught. The threshold flags losses of more than half, as described; detection power is weaker in diffuse facets.
+
+### RL-630 — 2026-12-14 — medoid details DECIDED (owner); stage-4 analysis script started
+Owner: "I approve the medoid details; start writing the analysis script". Mean agreement over all other seeds of the mode
+(passing the vetoes or not); two largest modes of equal size → flagged to the owner. Owner's clarification question
+answered: the medoid is one fitted seed as the optimiser left it (no averaging, no consensus); the average membership over
+seeds (step 5) is a separate description.
+`fit/stage4_analysis.py` written (saved fits only; the owner submits `fit/slurm/stage4_analysis.sh`, 16 cores, ≤ 4 h).
+Steps 1–6 of the spec (step 7 postponed, O6): vetoes and gate per seed (ghost, alignment and gate read from
+`_aggregate_aligned.json`; T1 and mono-domain from each fit) with the O9 flag; Track A/B chance-adjusted for all
+4,950 pairs per approach (all facets, as the gate); the decided mode rule (normalised purity, journals excluded, joint
+match, founding-seed clustering in loss order, modes ≥ 5) with revisions 1–6 (cosine and norm ratio, zero-mass flag,
+row-shuffle null of the whole procedure, aligned numbering with the count of non-identity permutations, supplements to
+the minimum, 100 random orders, leave-one-out empirical coverage with the top-up flag); also joint-vs-own matching,
+cycle consistency over 2,000 triples and leave-one-facet-out clustering; the medoid of the largest mode among seeds
+passing the four vetoes, with gate status, the lowest-loss passing seed and the overall medoid beside it; step 4
+contents with the distribution over seeds (c_r, p_r, s_r, community mass, domain presence, off-diagonal share, T1
+margins, genre share, journal-shaped (RL-444 flag), team-shaped and closure for approach 2); step 5 entity certainty
+(own matching to the reported model, p̄, SE, main-community share, weighted and unweighted, by tie-count band);
+step 6 cross-approach agreement (reported pair, all 10,000 pairs, within-approach yardstick), derived person
+memberships, coherence and idea correlation. Smoke test on 4 unconverged 25-epoch fits (`--test`): all steps run,
+11 s. **Interpretation to confirm with the owner:** eligibility for the medoid = the four vetoes (§4); the stability
+gate is reported for the medoid and flagged if failed, not used to exclude (§2.4 wording differs).
