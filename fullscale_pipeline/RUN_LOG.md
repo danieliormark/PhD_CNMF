@@ -9137,3 +9137,20 @@ both approaches, all blocks written, step-5 within-mode main share 1.00 vs 0.87 
 earlier gate smoke test without modes: output identical except the new keys (None). First-run outputs kept in
 `fit/results/stage4/job26467629/`. Expected run time ≈ 8–10 min (extra: two derived-person runs, step-5 draws).
 Spec §3.5 updated. Not yet submitted.
+
+### RL-638 — 2026-12-14 — stage-4 rerun (job 26472982) and step 3 measured
+Rerun with the per-mode measurements (RL-637): 8 min, error log empty; steps 1–6 identical to job 26467629 (0 differing
+values, pair matrices identical); new blocks only. **Step 3.** Approach 1: reported model seed 97 = first choice of the
+95-seed mode (mean A_adj in mode 0.681, rank 1 of 95; next 0.680, 0.677, 0.675, 0.674); loss rank 33, +0.120 % over the
+lowest (2.09 seed SD; seed SD 0.956), −0.034 % vs the median; mean A_adj over all 99 others 0.665 (99th percentile).
+Lowest-loss seed 83 (passes the vetoes, main mode): A_adj with 97 0.669 (66th percentile of main-mode pairs), d 0.320.
+Lowest data loss = lowest total loss (83). Medoid over all seeds = 97. Second mode (seeds 11, 31, 72, 79, 89): medoid
+seed 31 (mean A_adj in mode 0.684; loss rank 80, +0.196 %), A_adj with 97 0.374, d 0.722; A_adj within mode 0.676,
+within main 0.659, between 0.368. Loss, second minus main mode: +0.714 = 0.74 main-mode seed SD = 3.13 SE of the
+difference (SE 0.228; Mann–Whitney p 0.068, RL-636) — on average slightly higher, inside the main mode's spread.
+Approach 2: reported model seed 64 = first choice (mean A_adj 0.717, rank 1 of 100; next 0.716, 0.714); loss rank 15,
++0.037 % (0.82 seed SD; seed SD 0.713); lowest-loss seed 7: A_adj with 64 0.734 (98th percentile of pairs), d 0.275.
+No veto rejections, no method-quality flag, no equal largest modes in either approach. Sensitivity of the medoid choice
+(scratch, saved pair matrices): gap between ranks 1 and 2 in mean agreement 0.0015 / 0.0012 vs bootstrap-over-seeds SD
+0.0016 / 0.0013 (rank 1 stays first in 80 % / 85 % of resamples); mutual A_adj of the top five 0.671–0.713 /
+0.721–0.749, above the median pair (0.661 / 0.702).
