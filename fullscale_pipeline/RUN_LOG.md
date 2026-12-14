@@ -1,12 +1,11 @@
 
 
-### RL-632 — 2026-12-14 — stability gate becomes a fifth veto for the reported model (owner DECIDED)
-Owner asked whether the stage-4 gate works as before; answered: same rule and code (`measures.stability` via
-`aggregate.group_checks`, read from `_aggregate_aligned.json`): a seed passes if its mean Track A and mean Track B over its
-pairs both exceed the largest chance value (rows shuffled) among those pairs; only change: 99 pairs per seed instead of 4
-(stages 1–3), so a less noisy mean and a slightly higher chance bar. Owner: "if a medoid fails the stability [gate], it is a
-reason to think about the method quality rather than report the model, therefore I would consider having it as a veto".
-Implemented in `fit/stage4_analysis.py`: eligibility = ghost, alignment, T1, mono-domain and the gate; the passing set of
-steps 4–6 (RL-631) uses the same five; method-quality flag to the owner if the seed with the highest mean agreement in the
-largest mode fails the gate or no seed of that mode passes. Spec §4 updated (settles the §2.4/§4 wording). Smoke-tested
-with a forced gate failure (seed skipped, flag raised). Still NOT submitted.
+### RL-633 — 2026-12-14 — flag behaviour confirmed; selection record of the reported model (owner DECIDED)
+Owner: "When the flag fires, the script still reports the next eligible seed of the mode, with the flag beside it. - this
+is the desired behaviour. At the same time, I think it is also important to know if the reported model is the one
+originally selected or it was not the first choice, so we should know which models were flagged/rejected by vetos".
+`fit/stage4_analysis.py` step 3 now records, per approach: first-choice seed, whether the reported model is the first
+choice, its rank in the mode, the seeds rejected before it (with failing vetoes), the full ranking of the largest mode
+(mean A_adj in the mode, loss rank, vetoes failed, chosen), and the lowest-loss seed overall with any veto it fails; step 1
+lists the failing seeds of each check. The log prints the selection line. Spec §4 updated. Smoke-tested (forced gate
+failure: "NOT the first choice (rank 2); rejected before it: seed 1 (gate)"). Still NOT submitted.

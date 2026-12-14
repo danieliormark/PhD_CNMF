@@ -7,13 +7,14 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-14, ticket 107 M1 — stage 4 FINISHED (not read); analysis script WRITTEN, not run; RL-621–632)
+## State (2026-12-14, ticket 107 M1 — stage 4 FINISHED (not read); analysis script WRITTEN, not run; RL-621–633)
 
 * **Stage 4 finished (RL-621):** 200 / 200 fits converged (jobs 26399224 / 26399225), post-processing done. **No stage-4
   measurement has been read.** Spec: `plans/ticket107_layer2/stage4_analysis_spec.md`.
 * **Analysis script written and smoke-tested (RL-630):** `fit/stage4_analysis.py`; owner submits
   `sbatch fit/slurm/stage4_analysis.sh` (16 cores, ≤ 4 h) → `fit/results/stage4/`. RL-632: stability gate = fifth veto
-  (owner decided), method-quality flag if the top seed of the largest mode fails it. RL-631: steps 4–6 reported for all
+  (owner decided), method-quality flag if the top seed of the largest mode fails it. RL-633: next eligible seed still reported
+  with the flag; selection record (first choice, rank, rejected seeds and vetoes). RL-631: steps 4–6 reported for all
   seeds and for seeds passing the vetoes (owner decided).
 * **Decided (owner, 2026-12-14):** presentation order + four vetoes (RL-622); O1 total training loss (RL-623); whole-
   solution comparison (RL-625); O5 (b), O6 postponed, O7 withdrawn, O8 swap to run, O9 (a) (RL-626); O4 medoid of the

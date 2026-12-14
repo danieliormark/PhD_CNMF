@@ -216,7 +216,14 @@ difference between modes is reported separately (method note §6); the reported 
   Eligibility = the four vetoes and the gate (§2 item 3); this settles the §2.4 / §4 wording difference. A seed that
   fails is skipped as for any veto. **Method-quality flag** to the owner if the seed with the highest mean agreement in the
   largest mode fails the gate, or no seed of the largest mode passes the vetoes. The passing set of steps 4–6 (RL-631)
-  uses the same five vetoes.
+  uses the same five vetoes. **Flag behaviour DECIDED (owner 2026-12-14, RL-633):** "When the flag fires, the script still
+  reports the next eligible seed of the mode, with the flag beside it. - this is the desired behaviour".
+- **Selection record — DECIDED (owner 2026-12-14: "it is also important to know if the reported model is the one
+  originally selected or it was not the first choice, so we should know which models were flagged/rejected by vetos";
+  RL-633).** Per approach: the first choice (highest mean agreement in the largest mode), whether the reported model is it,
+  the reported model's rank in the mode, the seeds rejected before it with their failing vetoes, the full ranking of the
+  mode (mean agreement, loss rank, vetoes failed), the seeds each veto rejects over all 100, and the lowest-loss seed
+  overall with any veto it fails.
 - **Beside it:** the lowest-loss seed that passes the vetoes (final total training loss, O1), with the loss gap
   (% of the medoid's loss) against the seed SD of the training loss as yardstick, their $A^{\mathrm{adj}}$, and whether it
   lies in the largest mode; the medoid over all seeds if it differs from the reported model.

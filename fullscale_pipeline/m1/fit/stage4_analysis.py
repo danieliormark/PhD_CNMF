@@ -352,7 +352,8 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
         checks = {"ghost": [gh.get(s) for s in seeds], "alignment": [al.get(s) for s in seeds],
                   "T1": [r["T1_fails"] for r in rows[a]], "mono_domain": [r["mono_fails"] for r in rows[a]],
                   "gate": [gt.get(s) for s in seeds]}
-        counts = {k: {"failing": int(sum(bool(x) for x in v if x is not None)), "evaluated": int(sum(x is not None for x in v))}
+        counts = {k: {"failing": int(sum(bool(x) for x in v if x is not None)), "evaluated": int(sum(x is not None for x in v)),
+                      "failing_seeds": [s_ for s_, x in zip(seeds, v) if x]}        # RL-633: which seeds each check rejects
                   for k, v in checks.items()}
         for k, c in counts.items():
             c["flag_to_owner"] = bool(c["evaluated"] and c["failing"] / c["evaluated"] > FLAG_FRACTION)
@@ -456,16 +457,23 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
         vok = step1[str(a)]["passes_vetoes"]; gate = step1[str(a)]["checks_per_seed"]["gate"]
         msz = max(sizes); largest = [k for k in range(len(centres)) if sizes[k] == msz]
 
+        failing_of = lambda i: [c for c in VETOES if step1[str(a)]["checks_per_seed"][c][i]]
+        loss_rank = lambda i: int((loss < loss[i]).sum()) + 1
+
         def medoid(k):
+            """Seeds of mode k ranked by mean A_adj with the other seeds of the mode; the first that passes the vetoes is
+            chosen. Returns (chosen, its mean, seeds rejected before it, full ranking) — RL-633: the record shows whether the
+            reported model was the first choice and which seeds the vetoes rejected."""
             mem = [i for i in range(n) if lab[i] == k]
             meanA = {i: float(np.nanmean([Am[i, j] for j in mem if j != i])) if len(mem) > 1 else float("nan") for i in mem}
             ranked = sorted(mem, key=lambda i: -meanA[i])
-            skipped = []
-            for i in ranked:
-                if vok[i]:
-                    return i, meanA[i], skipped
-                skipped.append({"seed": seeds[i], "failing": [c for c in VETOES if step1[str(a)]["checks_per_seed"][c][i]]})
-            return None, None, skipped
+            chosen = next((i for i in ranked if vok[i]), None)
+            ranking = [{"rank_in_mode": r + 1, "seed": seeds[i], "mean_A_in_mode": meanA[i], "loss_rank": loss_rank(i),
+                        "passes_vetoes": bool(vok[i]), "failing_vetoes": failing_of(i), "chosen": i == chosen}
+                       for r, i in enumerate(ranked)]
+            skipped = [x for x in ranking if not x["passes_vetoes"]
+                       and (chosen is None or x["rank_in_mode"] < ranked.index(chosen) + 1)]
+            return chosen, (meanA[chosen] if chosen is not None else None), skipped, ranking
         meds = [medoid(k) for k in largest]
         # method-quality flag (RL-632): the seed with the highest mean agreement in the largest mode fails the stability gate,
         # or no seed of the largest mode passes the vetoes — a reason to review the method, not only to take the next seed
@@ -502,6 +510,13 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
             "medoids_of_tied_modes": [describe(m[0]) for m in meds] if len(largest) > 1 else None,
             "medoid_mean_A_in_mode": meds[0][1] if rep_i is not None else None,
             "skipped_for_vetoes": meds[0][2] if meds else None,
+            "selection": [{"first_choice_seed": m[3][0]["seed"] if m[3] else None,
+                           "reported_is_first_choice": bool(m[3] and m[3][0]["chosen"]),
+                           "reported_rank_in_mode": next((x["rank_in_mode"] for x in m[3] if x["chosen"]), None),
+                           "rejected_before_choice": m[2],
+                           "vetoed_seeds_in_mode": [x["seed"] for x in m[3] if not x["passes_vetoes"]],
+                           "mode_ranking": m[3]} for m in meds],
+            "lowest_loss_overall": dict(describe(int(np.argmin(loss))), failing_vetoes=failing_of(int(np.argmin(loss)))),
             "lowest_loss_passing": describe(low),
             "lowest_data_loss_passing": describe(lowd),
             "lowest_loss_vs_reported": None if (low is None or rep_i is None) else {
@@ -689,6 +704,16 @@ def summary_lines(rep):
                  f"{[c['size'] for c in s2['clusters']]}; modes {s2['modes']}; empirical coverage {s2['empirical_coverage']:.2f}"
                  f"{' TOP-UP RULE FIRES' if s2['top_up_rule_fires'] else ''}")
         rm = s3["reported_model"]
+        for sel in s3["selection"]:
+            L.append("  step 3 selection: " + ("reported model is the first choice of the largest mode"
+                     if sel["reported_is_first_choice"] else
+                     f"reported model is NOT the first choice (rank {sel['reported_rank_in_mode']} in the mode); rejected "
+                     "before it: " + ", ".join(f"seed {x['seed']} ({'/'.join(x['failing_vetoes'])})"
+                                               for x in sel["rejected_before_choice"]))
+                     + f"; seeds of the mode failing a veto: {len(sel['vetoed_seeds_in_mode'])}")
+        lo = s3["lowest_loss_overall"]
+        L.append(f"  step 3 lowest-loss seed overall: {lo['seed']}" + (f" (vetoed: {'/'.join(lo['failing_vetoes'])})"
+                 if lo["failing_vetoes"] else " (passes the vetoes)"))
         L.append(f"  step 3 reported model: {rm['seed'] if rm else None}" + (f" (loss rank {rm['loss_rank']}, +{rm['loss_vs_lowest_pct']:.3f} % "
                  f"over the lowest, mean A_adj {rm['mean_A_all']:.3f})" if rm else "") +
                  f"; lowest-loss passing seed {s3['lowest_loss_passing']['seed'] if s3['lowest_loss_passing'] else None}"
