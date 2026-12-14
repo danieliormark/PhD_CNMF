@@ -8869,3 +8869,19 @@ held-back job-26123985 outputs and untracked results); all 157 code files' hashe
 `_aggregate_aligned.json` written. No stage-4 measurement read yet (only convergence, epochs, time). Order of presentation
 proposed to the owner (reply); the three pre-read items of RL-620 (vetoes of the reported-model rule, mode-detection and
 top-up rule, stage-4 analysis specification) still open, plus the loss re-check withdrawal and the optional graded swap.
+
+### RL-622 — 2026-12-14 — Presentation order and the four vetoes DECIDED (owner); stage-4 analysis specification drafted (proposal)
+Owner: "I approve the order and the vetos you proposed with drafting analysis specifications" → (1) stage-4 results are
+presented in the order of RL-621 (0 rules fixed blind → 1 integrity → 2 solution landscape / modes / stopping score → 3
+reported model → 4 contents → 5 entity certainty → 6 approaches side by side → 7 community contents → 8 study B, link work);
+(2) the reported-model rule (C4, 2026-11-09) uses all four fit-level vetoes: ghost, alignment, child×article requirement T1,
+mono-domain. Drafted `plans/ticket107_layer2/stage4_analysis_spec.md` (proposal, written before any stage-4 measurement was
+computed): conventions C1–C7, steps 1–7, implementation (`fit/stage4_analysis.py`, ≈ 20–40 min on 16 cores, not written yet),
+open decisions O1–O9 (O1 total vs data training loss — the aggregation so far picked the lowest-loss seed by data loss;
+O2 mode procedure: average linkage on 1 − chance-adjusted Track A, silhouette ≥ 0.5, clusters ≥ 5 seeds; O3 leave-one-out
+stopping score, 50-seed top-up if < 0.9; O4 reported model outside the largest mode; O5 two-part split deferred; O6 labelling;
+O7 loss re-check withdrawal; O8 graded swap; O9 flag rule > 20 % of seeds). Citations checked by web search: silhouette
+interpretation bands of Kaufman & Rousseeuw (1990) only via secondary sources, which disagree on the 0.25 boundary (the spec
+uses only 0.5, "reasonable structure"); Calatayud et al. (2019, PRE 100:052308) confirmed as proposing a minimum number of
+searches, its exact criterion not checked (full text needs a web-fetch agent, owner's permission) — the stopping score is
+marked as the project's own adaptation.

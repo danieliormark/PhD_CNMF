@@ -4018,3 +4018,10 @@ kept, λ_child absolute as stages 2–3, effective r ≈ 0.296 because the data 
 which vetoes the reported-model rule (C4, "both vetoes" = ghost and alignment on 2026-11-09) uses now that V1 and the
 mono-domain veto exist; the stage-4 analysis specification. Owner's call: optional graded swap; K-6 reserve. Stale: the
 staged plan's loss re-check at K₁, K₂ (premise overridden by the KL decision of 2026-11-18) — withdrawal proposed.]*
+
+*[2026-12-14, **RL-621/622 — stage 4 FINISHED; presentation order and vetoes DECIDED** (owner: "I approve the order and the
+vetos you proposed with drafting analysis specifications"): 200 / 200 fits converged (6.9 CPU-h). Order: rules fixed blind →
+integrity → solution landscape and modes → reported model → contents → entity certainty → approaches side by side →
+community contents → study B / link work. The reported model (C4) must pass all four fit-level vetoes: ghost, alignment,
+child×article requirement T1, mono-domain. Analysis specification drafted as a proposal,
+`plans/ticket107_layer2/stage4_analysis_spec.md` (open O1–O9).]*

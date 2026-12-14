@@ -1,0 +1,229 @@
+# Stage 4 — analysis specification (PROPOSAL, 2026-12-14; ticket 107)
+
+**Status.** A proposal for the owner (owner 2026-12-14: "I approve the order and the vetos you proposed with drafting
+analysis specifications"). Nothing here is decided unless it is marked DECIDED with its source. Open decisions are
+collected in §10 (Table 7), each with a recommendation.
+
+**Written blind.** Before this file was written, only the fits' convergence, epochs and run time were looked at (RL-621).
+No membership, loss value, veto or agreement of a stage-4 fit has been computed. The rules below are fixed before any of
+them is, so that no choice is made after seeing the results (owner, RL-498: choosing the reported fit by a measurement
+would be tuning).
+
+**Decided elements this specification rests on.**
+- Stage 4 = the final refit on all data (no hidden cells) at the settings chosen in stages 1–3 (RL-438; 2026-11-03).
+- 100 seeds per approach at K 4 (RL-501); both approaches reported, no ranking (RL-612).
+- Reported model = the converged seed with the lowest training loss that passes the vetoes; if the lowest-loss seed fails
+  a veto it is flagged and the next seed is taken; its agreement with the other seeds and the medoid seed are reported
+  (C4, 2026-11-09).
+- **The vetoes are the four fit-level vetoes: ghost, alignment, child×article requirement (T1) and mono-domain (DECIDED,
+  owner 2026-12-14).**
+- Order of presentation: steps 1–8 of RL-621 (DECIDED, owner 2026-12-14).
+- Compare membership distributions, not ranks of communities (owner, RL-497).
+- Weighted memberships, unweighted reported beside; per-facet matching for entity measurements; joint-vs-own matching as
+  a standing check (RL-500 (2), (6)).
+
+## 0. Setting
+
+**Table 1 — Fits entering stage 4.** *Approach*: 1 = author facet, 2 = article×article. *Fits*: seeds 1–100, all on the
+same data. *Settings*: those shared by all fits of the approach. *λ_child*: the absolute weight of the word-similarity term
+(r* 0.3 × the K-4 basis; effective r ≈ 0.296 on all cells, RL-620).
+
+| Approach | Folder (RDS) | Fits | Settings | λ_child |
+|---|---|---|---|---|
+| 1 | `m1_fits/stage4` | 100, all converged | K 4, KL, W1, J2, A0, start S3 at 10 % | 702.80 |
+| 2 | `m1_fits/stage4` | 100, all converged | as approach 1, with article×article | 646.13 |
+
+The seeds of one approach use the same data and differ only in their start (each draws its own 80 % of the anchor ties
+plus noise, 2026-11-12), so they are exchangeable (RL-500 (4)). There are no hold-out groups and no hidden cells, so
+**no held-out measure exists in stage 4**; held-out prediction is stage 3's result.
+
+## 1. Common conventions (C1–C7)
+
+**C1 — Unit and noise.** The unit is the seed. A quantity measured per seed is summarised over the 100 seeds by its mean,
+its seed SD and quantiles (5, 25, 50, 75, 95 %); the SE of the mean is the seed SD ÷ √100. A quantity measured per pair of
+seeds is summarised over the 4,950 pairs by quantiles. Every difference is reported as an absolute value, as a percentage
+of a stated reference, and against the seed SD (or the pair-level spread) as yardstick (C8 of stage 3).
+
+**C2 — Memberships.** Each entity's weighted membership is its row of the factor matrix U_f, with column k multiplied by
+community k's reconstructed mass and the row scaled to sum to 1 (GLOSSARY; `measures.weighted_memberships`). The
+unweighted membership (the row of U_f scaled to sum to 1) is reported beside wherever a membership enters.
+
+**C3 — Matching of communities between two seeds.**
+- Model level: Hungarian assignment on the cosine of the weighted-membership columns stacked over all facets
+  (`measures.match`; the decided C6 matching), journals excluded from the matching as in stage 3 (RL-410 (b)).
+- Entity measurements (§6): each facet matched on its own (RL-500 (2)). The share of communities whose own matching
+  equals the joint one is reported (standing check).
+
+**C4 — Entity set.** The coverage rule c = 0.5 (RL-345): an entity enters if its coverage is ≥ 0.5 on average over the
+approach's 100 seeds. The per-seed set is reported beside.
+
+**C5 — Agreement of two seeds.** Chance-adjusted Track A on the entity set (C4):
+
+$$A^{\mathrm{adj}}_{st}=\frac{A_{st}-A^{0}_{st}}{1-A^{0}_{st}}$$
+
+- $A_{st}$ = 1 − the mean Jensen–Shannon distance (natural log) between seed s's and seed t's matched memberships, averaged
+  over entities of a facet, then over facets with equal weight (model level) — CLAUDE.md §4.24;
+- $A^{0}_{st}$ = the same with seed t's rows shuffled within each facet (one shuffle per pair).
+
+Track B (mass-weighted cosine) is reported beside.
+
+**C6 — Training loss.** The quantity that picks the reported model (O1): the fit's final total training loss (data loss +
+λ_child × word-similarity term, the objective the fit minimises; `loss_history[-1]`), with the final data loss
+(`data_loss_history[-1]`, the quantity the aggregation has used so far) reported beside. If the two pick different seeds,
+both are reported.
+
+**C7 — Distributions as graphs.** Every distribution in §2–§7 is also drawn (PNG, looked at before it is reported).
+
+## 2. Step 1 — run integrity
+
+1. **Convergence:** 200 / 200 (RL-621).
+2. **Vetoes, per seed** (DECIDED, owner 2026-12-14), each on the seed's own fit:
+
+**Table 2 — The four vetoes.** *Veto*: name. *A seed fails if*: the rule. *Source*: where it was decided. *Code*: where it is
+computed.
+
+| Veto | A seed fails if | Source | Code |
+|---|---|---|---|
+| ghost | some community is the largest weighted membership of no entity in the entity set, in any facet | 2026-11-07 | `measures.ghosts` |
+| alignment | child×article alignment over the entity set is not above its stratified shuffle's 95th percentile, or its gap over the shuffle mean is not larger than the seed SD of the observed alignment (over the 100 seeds) | option (c), 2026-11-10 | `aggregate.group_checks` |
+| child×article requirement (T1) | some community's own cell holds no more than half of its child×article tie weight, on the children side or on the articles side | T1, 2026-11-19 | `pass3_readings.one_fit` |
+| mono-domain | some community has presence < 0.1 in one domain and ≥ 0.5 in the other (aligned per-fit flags) | rule 2026-11-07; veto RL-460 | `measures.mono_flags` |
+
+3. **Stability gate, per seed:** the seed's mean Track A and mean Track B over its 99 pairs both exceed the largest chance
+   value over those pairs (2026-11-09 (E); `measures.stability`).
+4. **Counts:** for each veto and the gate, the number of failing seeds out of 100. **Flag rule (proposal, O9):** if more
+   than 20 % of an approach's seeds fail a veto or the gate (the decided counting fraction, 2026-11-24, applied to one
+   group), the finding goes to the owner; there is no automatic action. Fewer failures only remove seeds from the choice
+   of the reported model (§4).
+
+## 3. Step 2 — how many distinct solutions the seeds reach
+
+**3.1 Agreement landscape.** The 100 × 100 matrix of $A^{\mathrm{adj}}_{st}$ (model level, and per facet), its distribution
+over the 4,950 pairs, and each seed's mean agreement with the other 99. Reference: the stage-2 K-4 agreement between seeds
+of the same hold-out group (approach 1 / 2: 0.671 / 0.681 on articles, RL-497).
+
+**3.2 Matching quality** (method note `two_component_reading.md` §6), per pair and per facet, summarised over pairs: for
+community k of seed s and its partner π(k) in seed t, with $O_{kl}=\sum_i p^{(s)}_{ik}p^{(t)}_{il}$ over the facet's
+entity set,
+
+$$\text{purity}_k=\min\!\left(\frac{O_{k\pi(k)}}{\sum_l O_{kl}},\ \frac{O_{k\pi(k)}}{\sum_m O_{m\pi(k)}}\right)$$
+
+a match is **forced** when purity < 0.5 (a split or a merge). **Cycle consistency** over 2,000 random triples (s, t, u):
+the share of communities with $\pi_{tu}(\pi_{st}(k))=\pi_{su}(k)$.
+
+**3.3 Modes (procedure, O2).** A mode is a group of seeds that reach a solution distinct from the other seeds' and
+internally consistent.
+- Average-linkage clustering of the seeds on the distance $1-A^{\mathrm{adj}}_{st}$ (model level).
+- For each number of clusters c = 2, …, 5: the mean silhouette width (Rousseeuw 1987, J. Comput. Appl. Math. 20:53).
+- **Modes are declared** at the c with the largest mean silhouette width if that width is ≥ 0.5 and every cluster has at
+  least 5 seeds. 0.5 is the lower edge of "reasonable structure" in the interpretation of Kaufman & Rousseeuw (1990,
+  *Finding Groups in Data*), as cited in secondary sources (exact wording in the book not checked); 5 seeds = 5 %, the mode
+  frequency the 100-seed design was sized to see at least twice (probability 0.96, RL-499).
+- Otherwise the seeds form **one solution family**. Clusters with fewer than 5 seeds are listed as **outlier groups**
+  (seeds, size, mean agreement with the rest, training loss relative to the best).
+- Reported for every cluster, mode or not: size, mean agreement within and between, the range of training loss, and which
+  communities differ (forced matches between the clusters' medoids, per facet).
+
+**3.4 Stopping score and top-up (O3).** An adaptation of the idea of Calatayud et al. (2019, Phys. Rev. E 100:052308): check
+whether the seeds already found describe the solution landscape. Their exact criterion was not checked; the score below
+is the project's own.
+- For each seed s: apply §3.3 to the other 99 seeds. Seed s **falls into** a found mode (or the single family) if its mean
+  agreement with that mode's members is at least the 5th percentile of the members' own mean agreement within the mode.
+- Score = the share of the 100 seeds that fall into a mode found without them.
+- **Top-up rule:** if the score is below 0.9 for an approach, 50 more seeds of that approach are fitted (seeds 101–150, the
+  size pre-registered with S = 50, 2026-12-05), §3 is repeated on all 150 seeds, and both results are reported.
+
+**3.5 If modes exist (O4).** Entity measurements (§6) are computed within each mode as well as over all seeds; the
+difference between modes is reported separately (method note §6); the reported model stays as in §4 (C4), and the mode it
+belongs to is stated.
+
+## 4. Step 3 — the reported model per approach
+
+- **Reported model:** among the converged seeds that pass all four vetoes, the one with the lowest training loss (C6). If
+  the lowest-loss seed fails a veto, it is flagged with the failing veto, and the next seed is taken (C4, 2026-11-09).
+- **Medoid seed:** the seed with the highest mean $A^{\mathrm{adj}}$ with the other 99 (model level).
+- Reported: the reported model's loss rank and its loss distance from the median seed (%); its mean agreement with the
+  other seeds (and its percentile among the 100 seeds' means); its agreement with the medoid; whether it and the medoid lie
+  in the same mode (or the single family); the spread of training loss over seeds (seed SD; range as % of the best).
+- If the reported model lies outside the largest mode or family (O4): flagged; the best seed of the largest mode is
+  reported beside it, and the choice stays the owner's.
+
+## 5. Step 4 — what the reported models contain
+
+Each measure is given for the reported model and as a distribution over the 100 seeds (the yardstick for "typical").
+
+1. **Captured share per relational matrix:** $c_r = 1 - L_r(\text{fit}) / L_r(\text{degree-only})$, with the pull share
+   $p_r$ and the realised share $s_r$ (as stage 3, `d1_analysis.loss_shares`; GLOSSARY E11 for the degree-only reference).
+2. **Community mass:** each community's share of the reconstructed tie weight, per relational matrix and over all of them.
+3. **Domain presence:** each community's presence in the semantic and the social domain; the number of communities
+   present (≥ 0.5) in both.
+4. **Tie weight between communities:** per relational matrix, the share of reconstructed tie weight on the off-diagonal
+   cells of the core matrix $Z_r$ (attributed to community pairs as in GLOSSARY term 9).
+5. **Child×article requirement margins:** per community, the own cell's share of its child×article tie weight, smaller of
+   the two sides, minus 0.5.
+6. **Generic vocabulary:** per community, the share of its child-side tie weight on genre hyperedges (study A has them;
+   reported as a finding wherever a catch-all community appears, 2026-11-19).
+7. **Journal-shaped communities** (C7 community test of stage 3: 999 label shuffles; flagged if p < 0.05 and the largest
+   journal holds ≥ 25 % of the community's article membership): number per seed and in the reported model. **RL-444
+   contingency:** if the reported model has a journal-shaped community, or more than 20 % of seeds do, it goes to the
+   owner (owner, RL-444: "we can consider making a mechanism to prevent it or removing journal facet in the worst case").
+8. **Team-shaped communities** (approach 2; the same test with co-author groups) and the **closure ratio of
+   article×article** (reconstructed ÷ observed tie weight crossing main-community boundaries; standing measurement,
+   2026-11-18).
+
+## 6. Step 5 — how certain each entity's membership is across seeds
+
+Per facet, on the entity set (C4), each facet matched on its own to the reported model (C3):
+1. the average membership over seeds $\bar p_i$ and, per community, its SE over seeds;
+2. the share of seeds whose main community equals the reported model's;
+3. distributions per facet and per tie-count band (visible ties in the facet's relational matrices);
+4. coverage share and placed share per facet — the organisations' placed share is not comparable across approaches
+   (RL-609).
+
+The two-part split of the variation (within-fit membership mixedness and restart disagreement, method note) is computed
+only if the owner adopts it (O5).
+
+## 7. Step 6 — the two approaches side by side (descriptive, no ranking)
+
+1. Agreement between approaches on the facets they share (article, child, parent, journal, organisation): reported model
+   vs reported model, and over all 10,000 seed pairs (one seed from each approach), against the within-approach seed-pair
+   agreement as yardstick (§3.1).
+2. Derived memberships of persons with ≥ 2 articles (stage-3 3a M4, O8 of stage 3: weighted by author×article tie
+   values, unweighted beside): approach 1's author memberships vs approach 2's derived ones.
+3. People coherence and idea coherence (uniform-null and degree-corrected excess, idea correlation beside; GLOSSARY E9),
+   per approach, reported model and seed distribution.
+4. The approved robustness statements (RL-618/619) are restated beside, unchanged.
+
+## 8. Step 7 — what the communities contain
+
+For each community of the reported model and each facet: the entities with the largest contribution (weighted membership ×
+the entity's tie weight), as a list with values, plus each community's journals and organisations by share of its article
+membership. This is a description, not a labelling. A systematic qualitative labelling of communities would be a new
+measure and needs the owner's approval (O6). Person-level lists stay on RDS (standing rule); outputs contain counts and
+public names of journals, organisations and hyperedges only.
+
+## 9. Implementation and cost
+
+- Script `fit/stage4_analysis.py` (saved fits only; no new fits unless the top-up rule fires). Reuses `aggregate`,
+  `measures`, `d1_analysis`, `stage3_analysis`, `pass3_readings`, `seed_modes_check`.
+- Cost estimate: the agreement matrices are the largest part (4,950 pairs per approach + 10,000 cross-approach pairs; stage-2
+  pace ≈ 0.1 s per pair) plus 200 × 999 journal-label shuffles; ≈ 20–40 minutes on 16 cores. Run as a CSF job submitted
+  by the owner (or on incline with permission).
+- Output: `fit/results/stage4/stage4_analysis.{json,md,log}` and the graphs; numbered tables with captions.
+
+## 10. Open decisions
+
+**Table 7 — Open decisions.** *Options*: the choices. *Recommended*: the assistant's recommendation (not a decision).
+*Why*: the reason.
+
+| # | Decision | Options | Recommended | Why |
+|---|---|---|---|---|
+| O1 | quantity that picks the reported model (C6) | (a) total training loss (data + λ_child term); (b) data loss only, as the aggregation has used | (a), (b) beside | (a) is what the fit minimises; choosing restarts by the minimised objective is standard practice (2026-11-18); (b) ignores the term the setting includes |
+| O2 | mode procedure (§3.3) | (a) average linkage, silhouette ≥ 0.5, clusters ≥ 5 seeds; (b) the same with Track B; (c) Markov clustering as in Clumpak (Kopelman et al. 2015) | (a) | already used descriptively in stage 2 (RL-497); one threshold with a published interpretation; 5 seeds matches the design's power |
+| O3 | stopping score and top-up (§3.4) | (a) leave-one-out score, top-up of 50 seeds if < 0.9; (b) no top-up, score reported only | (a) | pre-registered size (2026-12-05); cost ≈ 2 CPU-hours per approach at stage-4 speed |
+| O4 | reported model outside the largest mode | (a) keep C4's choice, flag it, report the largest mode's best seed beside; (b) take the best seed of the largest mode | (a) | C4 is decided; (b) would be a choice by a measurement unless fixed now (RL-498) |
+| O5 | two-part split of entity variation | (a) adopt now (method note §3–§8); (b) report only $\bar p_i$, SE and main-community share now; adopt after the planted check | (b) | the method note is still a proposal; its planted-world check is not discussed yet |
+| O6 | qualitative labelling of communities | (a) descriptive lists only (§8); (b) a labelling protocol, proposed separately | (a) now | a labelling is a new measure (needs approval) |
+| O7 | the staged plan's "re-check of the loss at K₁, K₂" | (a) withdraw; (b) run (≈ 100 fits) | (a) | its premise was overridden by the KL decision (2026-11-18): squared error fails the child×article requirement in every fit |
+| O8 | optional graded swap at the final settings | (a) not run; (b) run (≈ 80 fits, confirmation only) | owner's call | it confirms, it decides nothing |
+| O9 | flag rule for veto and gate failures (§2) | (a) > 20 % of seeds → owner; (b) any failure → owner | (a) | the decided counting fraction; a few failing seeds only change which seed is reported |
