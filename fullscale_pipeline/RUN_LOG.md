@@ -8859,3 +8859,13 @@ alignment and aggregation). λ check: weighted degree-only data loss on all cell
 (× 1.012, approach 1) and 1,652.8 / 1,631.1 (× 1.013, approach 2) → effective r ≈ 0.296 with λ held absolute (r grid step
 0.3 → 0.45). Smoke test (scratch, 4 fits, ceiling 25 epochs, incline): run_fit, align, aggregate (fitted and aligned) all
 exit 0 in 52 s; held-out fields empty as expected; group None stored. Estimate: ≈ 20–35 CPU-h (RL-499). Not submitted.
+
+### RL-621 — 2026-12-14 — Stage 4 FINISHED (fits 26399224, post 26399225); presentation order proposed (no measurements read)
+Owner submitted `fit/slurm/stage4.sh` (job ids from the logs: fit array 26399224, 25 tasks; post-processing 26399225, done
+2026-12-13 03:33; error logs empty). 200 / 200 fits in `/mnt/hum01-rds/Basov/p91688di/m1_fits/stage4`, all converged; epochs
+median 1,232 / 1,145 (max 1,395 / 1,318), minutes per fit median 2.2 / 1.9, 3.6 / 3.3 CPU-h (approach 1 / 2; estimate was
+20–35 CPU-h: no hidden empty cells). Code: commit 9eb06d5; manifest "dirty" only because of uncommitted result files (the
+held-back job-26123985 outputs and untracked results); all 157 code files' hashes equal the commit. `_aggregate.json` and
+`_aggregate_aligned.json` written. No stage-4 measurement read yet (only convergence, epochs, time). Order of presentation
+proposed to the owner (reply); the three pre-read items of RL-620 (vetoes of the reported-model rule, mode-detection and
+top-up rule, stage-4 analysis specification) still open, plus the loss re-check withdrawal and the optional graded swap.
