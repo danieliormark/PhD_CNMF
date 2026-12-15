@@ -58,7 +58,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 - Name: LLM
 - Role: a proposed tool; NLP tool; measuring latent constructs through the analysis of text data
 - People: authors of article
-- Comparison: traditional rating scales
+- Comparison: traditional rating scales (after)
 - Judgement: a tool being proposed; llm as something which should be used as a tool for solving particular tasks
 - Note: 
 
@@ -93,11 +93,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* We also examined societal implications, including long-term trust, anthropomorphism and attachment, cross-cultural acceptance, and alignment with emerging regulatory frameworks such as the EU AI Act, particularly for vulnerable populations and public-sector deployments.
 
-- Name: LLM; XIA; IAI
+- Name: LLM
 - Role: part of a framework, a type case of a design
 - People: authors of reviewed articles
 - Comparison: -
-- Judgement: interpretable, explainable
+- Judgement: -
 - Note: -
 
 ---
@@ -134,7 +134,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 - Name: LLM
 - Role: a research tool; a labeling tool
 - People: scientists; labelled object is psychologists and their clients' interactions
-- Comparison: earlier-generation machine learning-based programs
+- Comparison: earlier-generation machine learning-based programs (before)
 - Judgement: focus on affordances LLMs do nor require training with large sets of human coded data (advantage)
 - Note: 
 
@@ -151,10 +151,10 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 > *After:* (none)
 
 - Name: ChatGPT
-- Role: used to retrieve information (googling) about clinical symptoms by a lay person
+- Role: used to retrieve and summarize information about clinical symptoms by a lay person
 - People: research participant
-- Comparison: -
-- Judgement: -
+- Comparison: Google
+- Judgement: positive: chatGPT as a more useful tool than google; indicates which links to use
 - Note: -
 
 ---
@@ -189,7 +189,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 > *After:* These efforts will solidify the model’s standing as a prominent method in affective computing and broaden its suitability for a wider range of scenarios and domains.
 
 - Name: LLM
-- Role: a tool for label generation for an ad-hoc task set by authors 
+- Role: generating labels for an ad-hoc task set by authors 
 - People: authors
 - Comparison: -
 - Judgement: -
@@ -208,7 +208,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 > *After:* This close association between the two measures studied shows that an LLM’s depression diagnosis capability may rely heavily on the neurologist assessing whether depression is present or not.
 
 - Name: LLM
-- Role: a tool for inferring mood of patients or respondents
+- Role: inferring mood of patients or respondents
 - People: Authors of article; tool is applied on participants
 - Comparison: clinicians assessment (almost same results)
 - Judgement: almost as accurate as clinicians' assessment
@@ -245,12 +245,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: predicting mental health disorder sub-item labels from textual data; NLP
+- People: authors of article
+- Comparison: -
+- Judgement: inferred limitation: LLMs require preprocessed input; LLMs require prompt-engeneering
+- Note: -
 
 ---
 
@@ -264,12 +264,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Overall, results are varied both between tasks and, for a single benchmark, between different lexical items: a result that, as the authors say “would not be expected if its syntactic representations were fully abstract.” The outcome is however perfectly reasonable in a usage-based framework, if we think of abstraction as induced by the association of specific lexical items with grammatical structure and intentions.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: RNN language model
+- Role: perform language modelling and tagging tasks; being evaluated (and potentially developed) by authors of the article
+- People: authors of the article
+- Comparison: simple RNN language model; multitask RNN 
+- Judgement: -
+- Note: -
 
 ---
 
@@ -283,12 +283,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: object of research; a chatbot; improving engagement and efficacy of some process; 
+- People: colleagues, future researchers
+- Comparison: existing approaches using rigid, rule-based scripts (before)
+- Judgement: positive; opportunistic; LLMs have a potential for improving long-term engagement and efficacy; skeptical: need for adhering evidenced-based CBT and guard against hallucinating is required; optimistic - superiority over approaches es using rigid rule-based script
+- Note: -
 
 ---
 
@@ -302,12 +302,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The Trm established semantic relationships between words according to the context.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT
+- Role: converting words into embeddings
+- People: authors of article
+- Comparison: -
+- Judgement: has an input limitation (n of characters) which leads to truncating longer sentenses (before)
+- Note: -
 
 ---
 
@@ -321,12 +321,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The primary aim of the app is to facilitate self-directed engagement with therapeutic materials, enabling patients to independently apply clinically-validated techniques in their daily lives.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: used in an AI-powered conversational chatbot; assisting users in completing therapeutic exercises; provides emotional support; guide through structures problem exploration sessions and clinically personalized exersize suggestions
+- People: authors of article; users
+- Comparison: human professional
+- Judgement: positive: can supplement therapy or can be a standalone tool without therapist involvement
+- Note: -
 
 ---
 
