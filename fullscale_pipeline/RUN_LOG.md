@@ -9574,3 +9574,11 @@ Owner asked how step 3 ("Group the codes into traits") should be performed.
 * Limits noted: 60 comparisons give about 1–2 chance findings; the 95 % interval assumes random draws and only set B is random.
 * Sources read in the text: Hsieh & Shannon 2005 (conventional approach), Braun & Clarke 2021 (kinds of thematic analysis).
   Glaser 1965: search result only. MacQueen et al. 1998: abstract and a reader's notes only. Not decided; no community opened.
+
+### RL-661 — 2026-12-15 — Qualitative protocol: fewer items, titles as a third of them (PROPOSAL)
+Owner: "I think 240 titles is too much, so I would probably increase the share of titles in the excerpts".
+* My interpretation: one set of 240 items, part of them titles, instead of 240 excerpts + 240 titles. Per community: A 15, B 15, C 10,
+  titles (T) 20, all from different articles; in total 160 excerpts + 80 titles. Titles drawn at random from articles with at least
+  half of their membership in k. Coded after the excerpts and counted separately (13.5 % of titles name an LLM).
+* Cost: half-width of the 95 % interval for shares of 30–50 % rises from 13–15 to 16–18 points (excerpts) and 23–25 (titles).
+* Offered: share of titles naming an LLM per community over all 2,136 titles (no coding; NEW measure). Not decided; no community opened.

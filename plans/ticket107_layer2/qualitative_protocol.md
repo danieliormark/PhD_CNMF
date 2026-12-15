@@ -39,17 +39,20 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
 
 | Set | Selection | Number | At most per article |
 |---|---|---|---|
-| A. Parents, strongest | highest contribution | 20 | 1 |
-| B. Parents, random | random among eligible parents outside A, from articles not in A | 20 | 1 |
-| C. Longer child hyperedges with an LLM term (3 or more words) | highest contribution, from articles not in A or B | 20 | 1 |
+| A. Parents, strongest | highest contribution | 15 | 1 |
+| B. Parents, random | random among eligible parents outside A, from articles not in A | 15 | 1 |
+| C. Longer child hyperedges with an LLM term (3 or more words) | highest contribution, from articles not in A or B | 10 | 1 |
+| T. Titles | random among articles with at least half of their membership in k, not in A, B or C | 20 | 1 |
 | D. Short child hyperedges (1–2 words) | highest contribution; generic academic phrases (the genre list) left out; shown with their number of articles | 20 | – |
 | E. Articles | 4 with the highest contribution, 4 random with main community k, 4 mixed (largest two memberships within 0.1, k one of them) | 12 | up to 10 sentences |
 
-- **Titles** (added 2026-12-15 after the owner's remark that titles frame what an article is about, RL-659): the titles of the
-  60 articles behind A–C, coded as a separate list. All 2,136 titles are available, and none was part of the model's input.
+- **Titles** (added RL-659 after the owner's remark that titles frame what an article is about; changed RL-661, because the owner
+  found 240 separate titles too many): titles now take a third of the 60 items per community, instead of forming a second list of
+  240. They come from other articles than A–C, so every item still stands for a different article. All 2,136 titles are
+  available, and none was part of the model's input.
 - Each hyperedge in A–C is shown with its source sentence and the sentence before and after it.
 - The limit of one per article is needed because a tenth of the articles holds 54 % of the sentences with an LLM term.
-- A–C give 60 excerpts from 60 different articles per community. If a set has too few eligible hyperedges, we report the
+- Per community: 40 excerpts (A–C) and 20 titles (T), from 60 different articles. In total: 160 excerpts and 80 titles. If a set has too few eligible hyperedges, we report the
   smaller number and do not relax the rule.
 - The random draws use a fixed seed (658).
 
@@ -66,26 +69,29 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
    - *Comparison*: what is it compared with?
    - *Judgement*: which benefits, risks or doubts are stated, and how firmly?
    The article's title is not shown at this point, because it would colour the coding of the excerpt.
-   **Then code the titles**, shuffled again and also without community:
+   **Excerpts and titles are counted separately:** only 13.5 % of all titles name an LLM, so most titles would be "not stated" on
+   Role and Judgement, and a joint count would make every trait look rarer.
+   **Then code the 80 titles**, shuffled and also without community:
    - *Topic*: what is the article about?
    - *Place of the LLM*: named in the title as the main subject, named as a means to something else, only AI or a chatbot
      named, or neither named? (13 % of all titles name an LLM.)
    - *Framing*: does the title state a promise, a risk, a question or a comparison, or is it neutral?
 3. **Group the codes into traits** over the whole list, still without communities; excerpts and titles separately. Procedure: §4a.
-4. **Reveal the communities** and count each trait per community, in excerpts out of 60.
-   - A trait is **shared** in a community if it occurs in at least 5 of its articles.
+4. **Reveal the communities** and count each trait per community: excerpts out of 40, titles out of 20.
+   - A trait is **shared** in a community if it occurs in at least 5 of its articles (12.5 % of 40 excerpts, 25 % of 20 titles).
    - It is **characteristic** if its share there is also higher than in the other three communities together, with a 95 % interval of
-     the difference that excludes 0. With 60 against 180 excerpts, differences below about 15 percentage points cannot be
-     distinguished from chance.
+     the difference that excludes 0. Half-width of that interval, for shares of 30–50 %: about 16–18 percentage points for
+     excerpts (40 against 120) and 23–25 for titles (20 against 60). Smaller differences cannot be distinguished from chance.
    - Sets A, B and C are also reported separately: a trait found only in A holds for the strongest hyperedges, not for the
      community in general.
-   - For each community, the titles and the excerpts of the same articles are set side by side: what the articles are about, and
-     what an LLM is within them. These are two different findings and are reported as such.
+   - For each community, title traits and excerpt traits are reported side by side: what the articles are about, and what an LLM is
+     within them. They come from different articles; titles and text of the same article are compared in step 6.
 5. **Describe, then label.** From here on, each community is read as a whole, with communities and titles visible. One description per community (up to 200 words) from its shared traits, with at least three
    quotations from different articles. Excerpts that contradict it are listed. The label comes last.
-6. **Read the articles (set E)** to check whether the description holds in longer passages, and what mixed articles combine.
+6. **Read the articles (set E)** to check whether the description holds in longer passages, what mixed articles combine, and
+   whether title and text of one article frame the LLM alike.
 7. **Check in the abstracts.** For 1,916 of the 2,136 articles, the abstract was not part of the model's input. For 15 random
-   articles per community, not used in sets A–C or E, we note whether the abstract supports, contradicts or does not touch the
+   articles per community, not used in sets A–C, T or E, we note whether the abstract supports, contradicts or does not touch the
    description.
 8. **Stability note.** After coding, we add how often each hyperedge keeps its main community in the 95 fits of the dominant
    mode. A trait that rests mainly on hyperedges below 50 % is marked as uncertain.
@@ -108,7 +114,7 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
 6. **Check the size.** Aim: 2–4 traits per question, 10–15 for the excerpts in total. A trait found in fewer than 5 articles of the
    whole list cannot be shared in any community (step 4); it is merged if the test in 2 allows it, otherwise listed as rare. A
    trait covering more than half of the excerpts is checked for a missed distinction, but not split automatically.
-7. **Return to the excerpts.** All 240 are gone through again with the cards, and each trait is marked present or absent from
+7. **Return to the excerpts.** All 160 excerpts, and then the 80 titles, are gone through again with their cards, and each trait is marked present or absent from
    the excerpt, not from the code. An excerpt can have several traits of one question, or none ("not stated").
 8. **Second coder, then freeze.** The assistant marks the same excerpts with the cards, without seeing the owner's marks or the
    communities. Agreement is reported as it was before discussion. Where a disagreement shows an unclear card, the owner
@@ -142,5 +148,7 @@ reflexive thematic analysis*; ours is not reflexive thematic analysis and should
 1. Whether the assistant is second coder (recommended: yes, with the owner's cards, before the communities are revealed).
 2. The numbers in Table 2 and the thresholds in steps 4 and 4a are proposals; no literature value supports them, except the
    10–15 categories.
-3. Trait counts per community, step 4's comparison, the title coding, the abstract check, and the agreement between coders
+3. Optional addition without coding (RL-661): the share of titles that name an LLM, per community, over all 2,136 titles weighted by
+   article membership. It would make up for the small number of coded titles on this one point. New measure, needs approval.
+4. Trait counts per community, step 4's comparison, the title coding, the abstract check, and the agreement between coders
    (percentage of excerpts marked alike, and Cohen's kappa, per trait) are new measures and need the owner's approval.
