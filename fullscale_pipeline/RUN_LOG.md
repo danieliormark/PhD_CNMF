@@ -9563,3 +9563,14 @@ frame perception of article, the authors tried to shape in readers: what the art
 * Protocol changed: titles of the 60 articles behind sets A–C per community, coded after the excerpts in a separate shuffled list
   (topic, place of the LLM, framing); topic and LLM role reported as two findings. Still a proposal; no community of the reported
   fit opened.
+
+### RL-660 — 2026-12-15 — Qualitative protocol: how codes are grouped into traits (PROPOSAL)
+Owner asked how step 3 ("Group the codes into traits") should be performed.
+* Protocol §4a added: one question at a time; constant comparison with a replacement test; traits worded as statements, not topics;
+  a card per trait; 10–15 traits for the excerpts; second pass over all 240 excerpts; second coder with the owner's cards; freeze;
+  only then reveal the communities.
+* Changed: the assistant applies the owner's cards instead of coding freely (agreement needs the same traits). Agreement measures
+  (percentage, Cohen's kappa) are NEW, need approval.
+* Limits noted: 60 comparisons give about 1–2 chance findings; the 95 % interval assumes random draws and only set B is random.
+* Sources read in the text: Hsieh & Shannon 2005 (conventional approach), Braun & Clarke 2021 (kinds of thematic analysis).
+  Glaser 1965: search result only. MacQueen et al. 1998: abstract and a reader's notes only. Not decided; no community opened.

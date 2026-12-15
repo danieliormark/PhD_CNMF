@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–659)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–660)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -15,7 +15,7 @@
   2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
   sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
   family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
-  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (**RL-659, latest output below**). Step 7 postponed (O6).
+  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (**RL-660, latest output below**). Step 7 postponed (O6).
   **Final rerun FINISHED** (03:01; reproduces job 26472982 exactly + new blocks; results in `fit/results/stage4/`,
   old copy in `job26472982/`). Mode origin checks done (RL-653). Draft report paragraph on approach 1's solution landscape written
   (RL-654). Owner returns to the draft later; use "approach", not "specification"; its Calatayud sentence must be corrected (RL-655 §4). **Waiting for the owner:** whether study B / full corpus set the number of fits by the rarest mode to detect, stopping score secondary (RL-655). **FOCUS NOW: reporting** (owner 2026-12-15; results section first; owner would prefer to report approach 1's selected fit of the main mode). Proposed, not decided: order claims → results (community structure first) → methods → appendix (RL-656); owner called the outline very good; the research is EXPLORATIVE (no prior research questions): claims = perceptions of LLMs per community (qualitative), post-hoc links with OpenAlex context, model-related. Order of work APPROVED (owner: "I approve the order you proposed"): qualitative analysis + descriptives, post-hoc, within / between, methods, appendix. Owner: parents and longer child hyperedges are the most valuable material. Descriptives done (`fit/descriptives_rl658.py`, `fit/results/descriptives/`, untracked). **Waiting for the owner:** approval of `plans/ticket107_layer2/qualitative_protocol.md` (RL-658; titles added RL-659 at the owner's suggestion); do not open the reported fit's communities before that. Writing rule (owner 2026-12-15): level-specific
@@ -36,51 +36,81 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 
-## Latest output (2026-12-15, purpose of shuffling; titles as a source; RL-659)
+## Latest output (2026-12-15, how to group codes into traits; RL-660)
 
-## 1. Why shuffle the excerpts and hide the community?
+**In short:** take one question at a time, put together the codes that say the same thing *about the LLM*, write a definition for each group, then go back and check every excerpt against the definitions. The communities stay hidden throughout.
 
-It guards against two problems:
+Three terms first:
+- **Code:** your short note on one excerpt for one question, e.g. "scores essays".
+- **Trait:** a defined statement that covers several codes given to the same question, e.g. "the LLM judges what people produce".
+- **Perception:** the combination of traits found in one community. You only see this after the communities are revealed.
 
-- **Expectation.** Suppose we read twenty excerpts in a row from one community, and most are about therapy. When the next one says "ChatGPT answered the participants' questions", we are likely to code it as *care*. Without that context, we might code it as *a source of information*. The community would then look more uniform than it is, and we would have created that uniformity ourselves.
-- **Drift.** Codes change as we work: the first fifty excerpts are read differently from the last fifty. If we code one community after another, this change looks like a difference between communities. In a shuffled list, it affects all four alike.
+## 1. Example (excerpts invented)
 
-This matters because we want to say that a trait is more frequent in one community than in the others. That comparison is only fair if all excerpts were coded in the same way.
+**Table 1. From excerpts to traits for the question *Role*.** *Code*: the note on the excerpt. *Trait*: the group it ends up in.
 
-**What it costs:** while coding, you lose the sense of each community as a whole. So the protocol has two phases:
-1. **Coding:** shuffled, with communities hidden. This shows what is there and how often.
-2. **Interpretation:** communities revealed, each read as a whole. This shows what it means.
+| | Excerpt | Code | Trait |
+|---|---|---|---|
+| 1 | "ChatGPT scored the essays as strictly as teachers" | scores essays | The LLM judges what people produce |
+| 2 | "GPT-4 rated the empathy of therapists' answers" | rates empathy | The LLM judges what people produce |
+| 3 | "The chatbot comforted users at night" | comforts users | The LLM gives emotional support |
+| 4 | "Users described the chatbot as a friend who listens" | listens like a friend | The LLM gives emotional support |
+| 5 | "We gave GPT-4 a personality questionnaire" | fills in a questionnaire | The LLM is studied like a participant |
 
-**What it cannot do:** the words of an excerpt may still give its topic away. Hiding the community reduces expectation but does not remove it. If we only wanted a rich description of each community, without comparing frequencies, shuffling would not be needed.
+Excerpts 2 and 3 are both about empathy, yet they belong to different traits: in one the LLM judges, in the other it comforts. **We group by what the LLM is, not by the subject or the shared words.**
 
-## 2. Titles
+## 2. Steps
 
-I agree, and they turn out to be a particularly good source:
-- **Complete:** I extracted titles for all 2,136 articles. Of the 1,406 that could be compared with OpenAlex, 1,404 match.
-- **Not seen by the model:** titles were not part of its input. If the titles of a community's articles share a theme, that supports the community with text the model did not use. The support is not fully independent, since title and text come from the same authors.
-- **Compact:** the median title has 14 words.
+1. **Take one question at a time.** Group role codes only with role codes, judgement codes only with judgement codes. Titles are grouped separately.
+2. **Compare each code with the groups you already have.** It joins one or starts a new one. The test is: *if one code replaced the other, would the LLM still be the same kind of thing to the authors?* "Scores essays" and "rates empathy": yes. "Rates empathy" and "comforts users": no.
+3. **Word the trait as a statement, not a topic.** "Accuracy" would join "is accurate" and "is inaccurate", which are opposite judgements. The exception is the title question *Topic*, which does record topics.
+4. **Leave out what another question records.** Essays and therapy are settings, so they stay under *People*.
+5. **Write a card for each trait** (Table 2).
+6. **Check the size.** Aim for 2–4 traits per question, 10–15 in total for the excerpts. A trait found in fewer than 5 articles cannot count as shared in any community, so merge it if the test in step 2 allows, or list it as rare.
+7. **Go back to all 240 excerpts** and mark each trait as present or absent, judging from the excerpt rather than your earlier code. An excerpt can have several traits, or none.
+8. **Second coder, then freeze.** I mark the same excerpts using your cards, without seeing your marks or the communities. If we disagree because a card is unclear, you rewrite it and mark that trait again. Then nothing changes any more, and the communities are revealed.
 
-**One finding changes how we should use them: only 13 % of the titles name an LLM.** About 41 % name an LLM or a broader term such as AI, chatbot or generative (a rough word list). Titles and excerpts therefore answer different questions:
+**Table 2. Example of a trait card.**
 
-| Source | What the authors tell the reader | Question it answers |
+| Field | Content |
+|---|---|
+| Name | The LLM judges what people produce |
+| Definition | The LLM scores, rates or classifies something made or said by people |
+| Include | scoring essays, rating answers, labelling posts |
+| Exclude | people rating the LLM's output; the LLM answering a test itself |
+| Example | "ChatGPT scored the essays as strictly as teachers" |
+
+Step 8 changes my earlier proposal that I code the list separately. Agreement can only be calculated if both of us use the same traits. I suggest reporting, per trait, the percentage of excerpts we marked alike and Cohen's kappa, which corrects that percentage for agreement expected by chance.
+
+## 3. The same idea at each level
+
+**Table 3. What each level is called, and what is lost in moving to it from the level above.**
+
+| Level | Term | Watch out for |
 |---|---|---|
-| Title | what the article is about | In which topic do LLMs appear, and are they the main subject? |
-| Parent and longer child hyperedges | what an LLM does, and with what it is associated | What is an LLM for these authors? |
+| Text | excerpt | one article's wording |
+| Coding | code | your short interpretation of it |
+| Analysis | trait | shared by several articles, but detached from its sentence |
+| Research | perception of LLMs in a community | what authors *write*, not what they think |
+| Theory | shared associations (idea) | similar wording does not show that authors influenced each other |
 
-*Table 1. What titles and hyperedges each contribute.*
+## 4. Limits
 
-The contrast is informative in itself. In an article titled *Mental Health Analysis in Social Media Posts: A Survey*, an LLM may be one method among others. In *Feasibility and user evaluation of HopeBot: An LLM-powered conversational chatbot for depression screening*, it is the main subject.
+- **Chance findings.** 15 traits × 4 communities makes 60 comparisons. Even if the communities did not differ, about 1–2 traits would be called "characteristic" by chance. This is why the list should stay short, and we report the number of comparisons.
+- **The 95 % interval is only a guide.** It assumes random draws, but only one of the three sets (B) is random. The strongest parents (A) and longer child hyperedges (C) are selected.
+- **Context is lost.** Grouping by question separates things said in the same sentence. Step 5 of the protocol, where you read each community as a whole, restores this.
+- **I am a weak second coder.** I am an LLM coding texts about LLMs, and I have seen stage-2 material. Agreement with me shows that your cards can be applied by someone else. It does not replace a second human coder.
 
-## 3. What I changed in the protocol
+## 5. What to call this in the methods section
 
-1. **Titles are coded as well:** those of the same 60 articles per community that supply the excerpts, so we can compare topic and LLM role within the same article.
-2. **Three questions per title:**
-   - What is the topic?
-   - Is the LLM the main subject, a means to something else, or not named?
-   - Does the title promise, warn, ask, compare, or stay neutral?
-3. **Titles come after the excerpts, in their own shuffled list.** Seeing the title first would create the expectation that shuffling is meant to avoid.
-4. **Once the communities are revealed, both are set side by side:** what the articles are about, and what an LLM is within them. We report these as two findings.
+It is closest to **conventional content analysis** (Hsieh & Shannon 2005): codes come from the text, are sorted into categories, and are then defined and given examples. They cite Morse & Field (1995) for ideally 10–15 categories. Step 2 follows the idea of constant comparison (Glaser 1965).
 
-This adds 240 short titles to the 240 excerpts. The updated draft is in [qualitative_protocol.md](plans/ticket107_layer2/qualitative_protocol.md), recorded as RL-659 and pushed. I have still not opened any community of the reported fit.
+I would not call it *reflexive thematic analysis*. Braun & Clarke (2021) reject agreement between coders as a measure of quality for that approach. Their distinction between shared meaning and a mere topic summary is still useful, and step 3 follows it.
 
-Do you approve the protocol with the titles added, including its new measures (trait counts, comparison between communities, title coding, abstract check) and my separate coding after yours, so that I can prepare the two shuffled lists?
+The cards resemble the codebook of MacQueen et al. (1998), but I have only seen the abstract and a reader's notes, so we should read that paper before citing it.
+
+I added all this to the [protocol draft](plans/ticket107_layer2/qualitative_protocol.md) as section 4a (RL-660). It is still a proposal, and no community has been opened.
+
+Sources: [Hsieh & Shannon 2005](https://pubmed.ncbi.nlm.nih.gov/16204405/), [Glaser 1965](https://groundedtheoryreview.com/?p=935), [Braun & Clarke 2021](https://www.sfu.ca/~palys/Braun&Clarke-2021-ReflexiveThematicAnalysis.pdf), [MacQueen et al. 1998](https://journals.sagepub.com/doi/10.1177/1525822X980100020301), [notes on MacQueen et al.](https://kksgandhi.github.io/personal_site/Team_Based_Qualitative_Analysis-Macqueen.html)
+
+Do you approve the qualitative protocol with this grouping procedure, including its new measures (trait counts and their comparison between communities, title coding, abstract check, agreement between coders), so that I can prepare the two shuffled lists of 240 excerpts and 240 titles?

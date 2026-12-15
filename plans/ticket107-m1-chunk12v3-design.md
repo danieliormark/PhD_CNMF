@@ -4079,3 +4079,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-15, RL-658 — Reporting: order of work approved by the owner (qualitative analysis with descriptives alongside, post-hoc analysis, interactions within and between communities, methods, appendix). Descriptive statistics of the Psychology data set computed. Qualitative protocol drafted (`plans/ticket107_layer2/qualitative_protocol.md`), not decided.]*
 
 *[2026-12-15, RL-659 — Qualitative protocol draft extended with article titles (owner's suggestion): available for all 2,136 articles, outside the model's input, 13.5 % name an LLM. Not decided.]*
+
+*[2026-12-15, RL-660 — Qualitative protocol draft: procedure for grouping codes into traits added (§4a), with trait cards, a second pass over all excerpts, and the assistant as second coder using the owner's cards. Not decided.]*

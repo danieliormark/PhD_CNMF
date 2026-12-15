@@ -71,7 +71,7 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
    - *Place of the LLM*: named in the title as the main subject, named as a means to something else, only AI or a chatbot
      named, or neither named? (13 % of all titles name an LLM.)
    - *Framing*: does the title state a promise, a risk, a question or a comparison, or is it neutral?
-3. **Group the codes into traits** over the whole list, still without communities; excerpts and titles separately.
+3. **Group the codes into traits** over the whole list, still without communities; excerpts and titles separately. Procedure: §4a.
 4. **Reveal the communities** and count each trait per community, in excerpts out of 60.
    - A trait is **shared** in a community if it occurs in at least 5 of its articles.
    - It is **characteristic** if its share there is also higher than in the other three communities together, with a 95 % interval of
@@ -90,14 +90,57 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
 8. **Stability note.** After coding, we add how often each hyperedge keeps its main community in the 95 fits of the dominant
    mode. A trait that rests mainly on hyperedges below 50 % is marked as uncertain.
 
+## 4a. How the codes are grouped into traits (step 3; added 2026-12-15, RL-660, PROPOSAL)
+
+- **Code:** a short note on one excerpt for one question ("scores essays").
+- **Trait:** a defined statement that covers several codes given to the same question ("the LLM judges what people produce").
+- **Perception:** the combination of traits found in one community. It is described only after the communities are revealed.
+
+1. **One question at a time.** Role codes are grouped only with role codes, and so on. *Name* and *Place of the LLM* need
+   little grouping, because their answers are already categories.
+2. **Compare each code with the groups made so far.** It joins a group or starts a new one. Test: *if one code replaced the
+   other, would the LLM still be the same kind of thing to the authors?* Yes: same group. No: different groups.
+3. **Word each trait as a statement, not as a topic.** "Accuracy" would join "is accurate" and "is inaccurate", which are
+   opposite judgements. Opposites are always separate traits. (Titles: *Topic* is the exception, it records topics.)
+4. **Leave out what another question records.** "Scores essays" and "rates therapists' answers" are one role in two settings;
+   the setting is kept under *People*.
+5. **Write a card per trait:** name, definition, include, exclude, one example excerpt.
+6. **Check the size.** Aim: 2–4 traits per question, 10–15 for the excerpts in total. A trait found in fewer than 5 articles of the
+   whole list cannot be shared in any community (step 4); it is merged if the test in 2 allows it, otherwise listed as rare. A
+   trait covering more than half of the excerpts is checked for a missed distinction, but not split automatically.
+7. **Return to the excerpts.** All 240 are gone through again with the cards, and each trait is marked present or absent from
+   the excerpt, not from the code. An excerpt can have several traits of one question, or none ("not stated").
+8. **Second coder, then freeze.** The assistant marks the same excerpts with the cards, without seeing the owner's marks or the
+   communities. Agreement is reported as it was before discussion. Where a disagreement shows an unclear card, the owner
+   rewrites the card and re-marks that trait. Then the cards and marks are frozen, and the communities are revealed.
+
+**Literature.** Codes taken from the text, sorted into categories by how they relate, then defined and given examples: conventional
+content analysis (Hsieh & Shannon 2005, who cite Morse & Field 1995 for ideally 10–15 clusters). Comparing each new piece with those
+already in a category: constant comparison (Glaser 1965). Cards with inclusion and exclusion rules: MacQueen et al. 1998 (known to
+us from its abstract and a reader's notes; full text to be read before citing). Statement, not topic: Braun & Clarke (2021)
+distinguish patterns of shared meaning from topic summaries. They also reject agreement between coders as a quality measure *for
+reflexive thematic analysis*; ours is not reflexive thematic analysis and should not be called that.
+
+**Limits.**
+- With 15 traits and 4 communities there are 60 comparisons. If no community differed, about 1–2 would still be called
+  characteristic by chance (2.5 % each, since only higher shares count). Number of comparisons reported beside the result.
+- The 95 % interval assumes random draws. Only set B is random; A and C are chosen by contribution. For them the interval is a
+  guide to the size of a difference, not an inference to all articles.
+- Grouping by question separates things said together in one excerpt. Step 5 brings them back.
+- The second coder is itself an LLM, coding texts about LLMs, and has seen stage-2 material. Agreement with it shows that the
+  cards can be applied by someone else; it does not replace a second human coder.
+
 ## 5. Who does what
 
 - **Owner:** codes the excerpts, groups the traits, writes the descriptions and labels.
-- **Assistant:** prepares the material, counts, and, if the owner wants it, codes the same list separately. Disagreements are
-  discussed and reported; they are not averaged away.
+- **Assistant:** prepares the material, counts, and, if the owner wants it, applies the owner's trait cards to the same list
+  (§4a, 8). Changed in RL-660: not a separate free coding, because agreement can only be calculated on the same traits.
+  Disagreements are discussed and reported; they are not averaged away.
 
 ## 6. Open choices
 
-1. Whether the assistant also codes the list (recommended: yes, after the owner has finished, so neither influences the other).
-2. The numbers in Table 2 and the thresholds in step 4 are proposals; no literature value supports them.
-3. Trait counts per community, step 4's comparison, the title coding and the abstract check are new measures and need the owner's approval.
+1. Whether the assistant is second coder (recommended: yes, with the owner's cards, before the communities are revealed).
+2. The numbers in Table 2 and the thresholds in steps 4 and 4a are proposals; no literature value supports them, except the
+   10–15 categories.
+3. Trait counts per community, step 4's comparison, the title coding, the abstract check, and the agreement between coders
+   (percentage of excerpts marked alike, and Cohen's kappa, per trait) are new measures and need the owner's approval.
