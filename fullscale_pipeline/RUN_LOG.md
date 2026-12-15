@@ -9314,3 +9314,23 @@ article×journal 0.95). **Approach 1 by mode** (second minus main, all others < 
 (0.087 → 0.092; 8.5 seed SD, 22 SE); realised share author×article +0.0053 (4.6 SD); captured share parent×child −0.0014
 (4.1 SD); captured share author×article +0.0059 (3.6 SD). Seed 31: four two-domain communities; community 3 genre share
 0.092.
+
+### RL-644 — 2026-12-15 — owner question: how the degree-only reference works and how far losses of different models can be compared (explanation; two checks)
+Owner: "please remind me how does the degree only benchmark work and how the comparicent with it works on the model and
+research level. to what extent can we compare these losses, given they apparently losses of different models or we still
+can compare them as they compare the reconstructions against the same observed data?" Explanation given (GLOSSARY E11 +
+`d1_analysis.degree_only_loss`): reference cell value s_i s_j / S on each relational matrix's weighted, normalised tie
+values; loss computed by the training loss's own function (generalised KL, β = 1) on the same cells; c_r = 1 − L_r(fit) /
+L_r(degree-only) is a deviance-based R² with the degree model as the null instead of a constant mean (cf. Cameron &
+Windmeijer 1996, JBES 14(2):209–220: proportionate reduction in KL divergence). **Check 1** (scratch, 2-s): the degree-only
+reference equals the best one-community (rank-1) fit under generalised KL when every cell is fitted (random 30 × 20 matrix:
+522.349 both; multiplicative updates from a random start); at stage 4 every cell is fitted except article×article's
+diagonal. **Check 2** (saved fits 97 and 64): the matrices both approaches share are identical — parent×child 231,223 ties,
+Σx 447.64, L_deg 3835.04; child×article 175,086, 383.98, 2236.55; article×journal 2,132, 46.17, 214.49 — so their c_r are
+comparable across approaches. Fitted losses (97 / 64): parent×child 3541.3 / 3538.3, child×article 2033.6 / 2035.7,
+article×journal 209.4 / 208.0; approach-1 only author×article 681.1 (L_deg 747.5), author×affiliation 646.5 (748.6);
+approach-2 only article×affiliation 383.9 (409.7), article×article 218.9 (185.3). Limits stated: raw losses not comparable
+across matrices; c_r is in-sample at stage 4 (no hidden cells), so it describes the fit — held-out evidence is from stages
+2–3; the reference is fitted per matrix with its own totals while the model shares memberships across matrices (hence c_r
+can be negative); descriptive, no likelihood-ratio test (tie values weighted and normalised, models not nested jointly);
+the word-similarity term is not part of L_r.
