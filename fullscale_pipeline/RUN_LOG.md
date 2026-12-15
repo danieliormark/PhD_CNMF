@@ -9635,3 +9635,12 @@ materials there".
 * Moved: the six forms and two lists from `plans/ticket107_layer2/qualitative/`, and `plans/ticket107_layer2/qualitative_protocol.md` →
   `qualitative_analysis/protocol.md` (pointer left at the old place; earlier entries cite the old paths). README with steps added.
 * The owner edits the forms on the GitHub website: fetch before every commit, never force-push, never regenerate forms.
+
+### RL-667 — 2026-12-15 — Trial coding E001–E010 reviewed
+Owner coded the first 10 excerpts on GitHub (commit 4e5fa17) and asked when the trait cards are filled in (answer: step 5, after all
+excerpts and titles).
+* Coded / not stated / empty of 10: Name 10/0/0, Role 10/0/0, People 8/2/0, Judgement 6/4/0, Comparison 4/5/1. All five questions kept.
+* Proposed, not decided: information from the sentence before / after allowed but marked; *People* split into "users" and "applied to";
+  role described with a verb. Questions on cards E003, E006, E010 put to the owner. The owner renamed "People" to "Users" in the guidelines of
+  part 1; keeping "People" proposed.
+* Commenting on codes reduces the assistant's independence as second coder; from now on only completeness is checked unless asked.
