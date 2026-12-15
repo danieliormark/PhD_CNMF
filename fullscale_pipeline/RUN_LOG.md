@@ -9284,3 +9284,33 @@ bin changes more than the .70–.85 bin in both approaches (0.13 vs 0.07; not ex
 99 seeds): articles 0.84–0.93 / 0.78–0.86; organisations 0.58–0.74 / 0.70–0.81; parent 0.73–0.93 / 0.73–0.91; child
 0.53–0.64 / 0.93–0.97 (top-loading child hyperedges are mixed, sharpness 0.42–0.52); journal 0.48–0.53 / 0.76–0.88. Figure
 (provisional, not committed): scratch `s4_within_family_a1_vs_a2.png`.
+
+### RL-643 — 2026-12-15 — step 4 (contents of the reported models) presented, from the RL-638 rerun JSON
+Owner: "yes, present step 4". Read from `fit/results/stage4/stage4_analysis.json` (job 26472982) plus one scratch check (saved
+fits): joint matching of reported model 64 (approach 2) to 97 (approach 1) on article/child/organisation/parent gives the
+identity permutation (normalised purity per community 0.55–0.92; main community same: article 0.735, child 0.849,
+organisation 0.638, parent 0.842, journal 0.719) → community numbers correspond across approaches. All 100 seeds pass the
+vetoes (passing = all; differences 0). Reported models inside the seed 5–95 % range for every seed-summarised quantity.
+**c_r rep (seed mean ± SD) / p_r / s_r rep** — approach 1: parent×child 0.077 (0.076 ± 0.0005) / 0.532 / 0.480;
+child×article 0.091 (0.091 ± 0.001) / 0.310 / 0.332; author×article 0.089 (0.088 ± 0.002) / 0.069 / 0.072;
+author×affiliation 0.136 (0.134 ± 0.004) / 0.069 / 0.111; article×journal 0.024 (0.024 ± 0.003) / 0.020 / 0.006.
+Approach 2: parent×child 0.077 (0.077 ± 0.0004) / 0.580 / 0.597; child×article 0.090 (0.089 ± 0.001) / 0.338 / 0.404;
+article×affiliation 0.063 (0.064 ± 0.002) / 0.041 / 0.035; article×journal 0.030 (0.028 ± 0.003) / 0.022 / 0.009;
+article×article −0.181 (−0.183 ± 0.003) / 0.019 / −0.045 (known, RL-433/614; kept RL-615). **Community mass** (reported,
+c0–c3): approach 1 parent×child .297/.248/.236/.219, child×article .301/.236/.225/.238, author×article .234/.221/.207/.338,
+author×affiliation .309/.226/.165/.300, article×journal .189/.229/.237/.346, mean .266/.232/.214/.288; approach 2
+parent×child .296/.247/.236/.221, child×article .294/.240/.224/.242, article×affiliation .179/.256/.199/.366,
+article×article .141/.284/.167/.409, article×journal .158/.257/.217/.367, mean .213/.257/.209/.321 (per-community seed
+distribution not in the script output). **Domain presence** semantic / social: approach 1 1.20/0.97/0.92/0.91 /
+0.98/0.90/0.81/1.31; approach 2 1.18/0.97/0.92/0.93 / 0.64/1.06/0.78/1.52; four two-domain communities in every seed, both
+approaches. **Off-diagonal share** 0.0000 and **T1 margin** 0.5000 (maximum) in every seed: consequences of the diagonal
+fitted Z (RL-280), not data findings. **Genre share** per community approach 1 0.084–0.087 (seed max 0.087 ± 0.001),
+approach 2 0.082–0.088 (0.088 ± 0.001), corpus 0.085 → no catch-all community. **Journal-shaped** 0 in every seed (both);
+reported models 2 associated communities each (largest journal 0.16 / 0.15); RL-444 contingency not fired.
+**Team-shaped** (approach 2) 0 in every seed; 2 associated, largest co-author group 0.13. **Closure ratio article×article**
+reported 1.000, seeds 1.03 ± 0.07 (0.93–1.17); reported model's other relations: parent×child 1.12, child×article 0.96,
+article×affiliation 1.06, article×journal 0.94 (approach 1: 1.13 / 0.96 / author×article 1.06 / author×affiliation 1.18 /
+article×journal 0.95). **Approach 1 by mode** (second minus main, all others < 3 seed SD): largest genre share +0.0048
+(0.087 → 0.092; 8.5 seed SD, 22 SE); realised share author×article +0.0053 (4.6 SD); captured share parent×child −0.0014
+(4.1 SD); captured share author×article +0.0059 (3.6 SD). Seed 31: four two-domain communities; community 3 genre share
+0.092.
