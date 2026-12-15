@@ -45,6 +45,8 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
 | D. Short child hyperedges (1–2 words) | highest contribution; generic academic phrases (the genre list) left out; shown with their number of articles | 20 | – |
 | E. Articles | 4 with the highest contribution, 4 random with main community k, 4 mixed (largest two memberships within 0.1, k one of them) | 12 | up to 10 sentences |
 
+- **Titles** (added 2026-12-15 after the owner's remark that titles frame what an article is about, RL-659): the titles of the
+  60 articles behind A–C, coded as a separate list. All 2,136 titles are available, and none was part of the model's input.
 - Each hyperedge in A–C is shown with its source sentence and the sentence before and after it.
 - The limit of one per article is needed because a tenth of the articles holds 54 % of the sentences with an LLM term.
 - A–C give 60 excerpts from 60 different articles per community. If a set has too few eligible hyperedges, we report the
@@ -54,14 +56,22 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
 ## 4. Steps
 
 1. **Read without labels.** The excerpts of sets A–C from all four communities are shuffled into one list. Community, set and
-   membership are hidden.
+   membership are hidden. *Purpose:* an excerpt is coded for what it says, not for what we expect of its community; and codes
+   that sharpen or drift during the work affect all communities alike. *Cost:* the sense of each community as a whole is lost
+   during coding; steps 5 and 6 restore it.
 2. **Code each excerpt** with a few words per question; "not stated" is a valid answer.
    - *Name*: what is the LLM called (a model, ChatGPT, AI, a chatbot …)?
    - *Role*: what does it do, or what is done to it?
    - *People*: who uses, meets, builds or studies it, and where?
    - *Comparison*: what is it compared with?
    - *Judgement*: which benefits, risks or doubts are stated, and how firmly?
-3. **Group the codes into traits** over the whole list, still without communities.
+   The article's title is not shown at this point, because it would colour the coding of the excerpt.
+   **Then code the titles**, shuffled again and also without community:
+   - *Topic*: what is the article about?
+   - *Place of the LLM*: named in the title as the main subject, named as a means to something else, only AI or a chatbot
+     named, or neither named? (13 % of all titles name an LLM.)
+   - *Framing*: does the title state a promise, a risk, a question or a comparison, or is it neutral?
+3. **Group the codes into traits** over the whole list, still without communities; excerpts and titles separately.
 4. **Reveal the communities** and count each trait per community, in excerpts out of 60.
    - A trait is **shared** in a community if it occurs in at least 5 of its articles.
    - It is **characteristic** if its share there is also higher than in the other three communities together, with a 95 % interval of
@@ -69,7 +79,9 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
      distinguished from chance.
    - Sets A, B and C are also reported separately: a trait found only in A holds for the strongest hyperedges, not for the
      community in general.
-5. **Describe, then label.** One description per community (up to 200 words) from its shared traits, with at least three
+   - For each community, the titles and the excerpts of the same articles are set side by side: what the articles are about, and
+     what an LLM is within them. These are two different findings and are reported as such.
+5. **Describe, then label.** From here on, each community is read as a whole, with communities and titles visible. One description per community (up to 200 words) from its shared traits, with at least three
    quotations from different articles. Excerpts that contradict it are listed. The label comes last.
 6. **Read the articles (set E)** to check whether the description holds in longer passages, and what mixed articles combine.
 7. **Check in the abstracts.** For 1,916 of the 2,136 articles, the abstract was not part of the model's input. For 15 random
@@ -88,4 +100,4 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
 
 1. Whether the assistant also codes the list (recommended: yes, after the owner has finished, so neither influences the other).
 2. The numbers in Table 2 and the thresholds in step 4 are proposals; no literature value supports them.
-3. Trait counts per community, step 4's comparison and the abstract check are new measures and need the owner's approval.
+3. Trait counts per community, step 4's comparison, the title coding and the abstract check are new measures and need the owner's approval.

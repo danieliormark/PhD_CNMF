@@ -9552,3 +9552,14 @@ will be the parental hyperedges and longer child hyperedges as they have more at
 * Protocol draft `plans/ticket107_layer2/qualitative_protocol.md`: sets A–E per community, one hyperedge per article, community
   hidden while coding, description before label, abstract check. Trait counts, community comparison and abstract check are NEW
   measures: need approval. Not decided.
+
+### RL-659 — 2026-12-15 — Qualitative protocol: purpose of shuffling explained; article titles added (PROPOSAL)
+Owner asked why excerpts are shuffled with the community hidden, and pointed out a missed source: article titles, which "often
+frame perception of article, the authors tried to shape in readers: what the article is about".
+* `fullscale_pipeline/m1/fit/titles_rl659.py` → `fit/results/descriptives/titles.json` (untracked): titles of all 2,136 articles from
+  the raw text headers; 1,404 of 1,406 comparable ones match OpenAlex; all lie above the content start, so outside the model's
+  input; median 14 words. 13.5 % (288) hold an LLM term (pipeline matcher v3.1); 41 % an LLM or a general AI / chatbot term (rough
+  list). A first count of 100 % was a bug (the matcher returns a pair of lists, always true), fixed before reporting.
+* Protocol changed: titles of the 60 articles behind sets A–C per community, coded after the excerpts in a separate shuffled list
+  (topic, place of the LLM, framing); topic and LLM role reported as two findings. Still a proposal; no community of the reported
+  fit opened.
