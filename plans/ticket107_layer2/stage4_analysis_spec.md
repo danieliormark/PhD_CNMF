@@ -266,6 +266,9 @@ Each measure is given for the reported model and as a distribution over the 100 
 
 1. **Captured share per relational matrix:** $c_r = 1 - L_r(\text{fit}) / L_r(\text{degree-only})$, with the pull share
    $p_r$ and the realised share $s_r$ (as stage 3, `d1_analysis.loss_shares`; GLOSSARY E11 for the degree-only reference).
+   *Added (RL-645 approved, implemented RL-648):* the uniform model's loss $L_r(\text{unif})$ (every fitted cell = S /
+   number of fitted cells) and, per relational matrix, (a) $1 - L_\text{deg}/L_\text{unif}$, (b) $1 - L_\text{fit}/L_\text{unif}$,
+   (c) = (b) − (a); block `uniform_model`.
 2. **Community mass:** each community's share of the reconstructed tie weight, per relational matrix and over all of them.
 3. **Domain presence:** each community's presence in the semantic and the social domain; the number of communities
    present (≥ 0.5) in both.
@@ -301,7 +304,8 @@ only if the owner adopts it (O5).
    vs reported model, and over all 10,000 seed pairs (one seed from each approach), against the within-approach seed-pair
    agreement as yardstick (§3.1).
 2. Derived memberships of persons with ≥ 2 articles (stage-3 3a M4, O8 of stage 3: weighted by author×article tie
-   values, unweighted beside): approach 1's author memberships vs approach 2's derived ones.
+   values, unweighted beside): approach 1's author memberships vs approach 2's derived ones. *Added (RL-648):* the SD over
+   pairs (or seeds) of each mean, as its noise yardstick.
 3. People coherence and idea coherence (uniform-null and degree-corrected excess, idea correlation beside; GLOSSARY E9),
    per approach, reported model and seed distribution.
 4. The approved robustness statements (RL-618/619) are restated beside, unchanged.

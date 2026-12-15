@@ -9391,3 +9391,21 @@ Owner: "yes, present step 6". From `fit/results/stage4/stage4_analysis.json` ste
 - Robustness statements RL-618 1 and 3 (approved RL-619) and statement 2 (accepted RL-618) restated unchanged; notation
   U_article only. Stage 4 consistent with statement 2.
 Next offered: finalise the script (uniform-model loss, SD over pairs for person agreement), then one owner-submitted rerun.
+
+### RL-648 — 2026-12-15 — Step-6 questions answered; uniform-model loss and person-agreement SD added to the stage-4 script (no fits)
+Owner's questions on RL-647: (1) derived person memberships use approach 2's fitted article memberships (U_article weighted by
+community mass, fitted on all four approach-2 relational matrices) averaged over each person's articles with the observed
+author×article tie values as weights; no other relational matrix enters the derivation step. (2) "idea correlation … more
+informative" withdrawn (not measured); stated instead: uniform-null excess = (1 − s)(L − M), s = 0.561 the idea pairs' share of
+all article pairs, so linked-minus-unlinked co-membership L − M = 0.066 (approach 1) / 0.041 (approach 2); idea excess and idea
+correlation order approaches and modes the same way. (3) "less alike" = second-mode vs main-mode fits: degree-corrected idea
+excess 0.0162 vs 0.0221 (−7.1 main-mode seed SD); idea correlation 0.139 vs 0.162. (4) "−4 SD" = gap (cross-approach minus
+mean within-approach A_adj) ÷ SD over approach-2 seed pairs of that facet's A_adj (articles −0.083 / 0.021); spread of one pair,
+not an SE. (5) Table 2 has all / main-mode / second-mode rows (9,900 / 9,405 / 495 pairs; same-seed-number pairs skipped, from
+stage 3); the "84 %" is the main-mode row.
+Owner: "you can add the extra reporting as you proposed" → `fit/stage4_analysis.py`: step 4 block `uniform_model` (L_unif per
+relational matrix; (a) 1 − L_deg/L_unif, (b) 1 − L_fit/L_unif per seed and reported, (c) = (b) − (a)) and a summary log line;
+step 6 person agreement with SD over pairs/seeds (`fit/stage3_analysis.py` `author_readings(..., sd=False)`, stage-3 output
+unchanged). Smoke test (12 test fits): (a) equals RL-645, c_r = (c)/(1 − (a)) to 6 decimals, all other output identical.
+Spec §5 item 1 and §7 item 2 noted. Proposed (awaiting approval): linked-minus-unlinked co-membership difference as a step-6
+measure. Final rerun: `fit/slurm/stage4_analysis.sh` (owner submits; current outputs of job 26472982 to be moved first).

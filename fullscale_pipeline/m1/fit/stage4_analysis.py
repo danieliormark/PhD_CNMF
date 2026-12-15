@@ -32,8 +32,10 @@
 #   5 entity certainty (O5 (b)): per facet, each seed matched on its own to the reported model; average membership over
 #     seeds p̄, its SE per community, the share of seeds whose main community equals the reported model's; weighted and
 #     unweighted (C2); by tie-count band; covered and placed shares. Per-entity arrays stay on RDS.
+#     Uniform model (RL-645/648): per relational matrix the loss removed by the degree-only reference and by the fit,
+#     both relative to the uniform model's loss (block "uniform_model").
 #   6 approaches side by side: agreement on the shared facets (reported vs reported; all 10,000 cross pairs; within-
-#     approach yardstick); derived memberships of persons with ≥ 2 articles (stage-3 3a M4); people and idea coherence
+#     approach yardstick); derived memberships of persons with ≥ 2 articles (stage-3 3a M4; with the SD over pairs, RL-648); people and idea coherence
 #     (uniform and degree-corrected excess, idea correlation).
 #   Modes (spec §3.5; owner 2026-12-14: "Yes, add the per-mode measurements to the script"; RL-637): if an approach has
 #     ≥ 2 modes, step 3 also gives each other mode's medoid (same rule as the reported model) with its agreement and
@@ -84,6 +86,19 @@ _G = {}
 
 
 # ============================================================================================== small helpers
+def uniform_model_loss(rd):
+    """Generalised KL (training loss, β 1) of the uniform model: every fitted cell = S / number of fitted cells, the
+    KL-optimal constant (owner-approved 2026-12-15, RL-645; as the RL-645 scratch script)."""
+    import torch
+    from .loss import RelationTensors, relation_loss
+    T_ = lambda v: torch.as_tensor(np.asarray(v, float)[:, None], dtype=torch.float64)
+    n, m = rd.shape
+    rows = int(np.asarray(rd.obs_row_mask).sum())
+    cells = rows * m - (rows if rd.diag_masked else 0) - len(rd.hid_row)
+    c = float(rd.tie_val.sum()) / cells
+    return float(relation_loss(T_(np.full(n, c)), torch.ones(1, 1, dtype=torch.float64), T_(np.ones(m)), RelationTensors(rd), 1))
+
+
 def qd(v):
     v = np.asarray([x for x in v if x is not None and np.isfinite(x)], float)
     if not len(v):
@@ -672,12 +687,13 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     r_, c_, _ = b.ties("article_journal")
     jour = -np.ones(b.sizes["article"], dtype=np.int64); jour[r_] = c_
     _G.update(journal_of_article=jour, team_of_article=co_author_groups(b))
-    _G["ref_loss"], _G["pairsets"], _G["act"], _G["mf"], _G["rds"] = {}, {}, {}, {}, {}
+    _G["ref_loss"], _G["pairsets"], _G["act"], _G["mf"], _G["rds"], _G["unif_loss"] = {}, {}, {}, {}, {}, {}
     for a in (1, 2):
         j0 = conv[a][0]["job"]
         rds = {rd.name: rd for rd in _rds_of(j0)}
         _G["rds"][a] = rds
         _G["ref_loss"][a] = {n: A.degree_only_loss(rd) for n, rd in rds.items()}
+        _G["unif_loss"][a] = {n: uniform_model_loss(rd) for n, rd in rds.items()}
         n_art, S = pair_sets(rds, a); _G["n_art"] = n_art; _G["pairsets"][a] = {e: S[e] for e in S}
         act = {}
         for rd in rds.values():
@@ -948,6 +964,18 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
              "T1_min_margin": two([min(x["T1_margin"]) for x in R], ok),
              "genre_share_max": two([max(x["genre_share"]) for x in R], ok), "genre_share_corpus": R[0]["genre_share_corpus"],
              "journal_shaped_per_seed": two(jsh, ok), "seeds_with_journal_shaped": cnt(jsh)}
+        # RL-645/648 (owner 2026-12-15: uniform model approved; "you can add the extra reporting"): per relational matrix,
+        # (a) 1 − L_deg/L_unif, (b) 1 − L_fit/L_unif, (c) = (b) − (a) = (L_deg − L_fit)/L_unif; c_r = (c)/(1 − (a))
+        e["uniform_model"] = {"note": "L_unif: every fitted cell = S / number of fitted cells (KL-optimal constant); (a) share of "
+                                      "the uniform model's loss removed by the degree-only reference; (b) by the fit; (c) = (b) "
+                                      "− (a), the further reduction from degree-only to fit in units of L_unif (an accounting "
+                                      "along uniform → degree-only → fit, not a split of the fit)"}
+        for r in rels:
+            Lu, Ld = _G["unif_loss"][a][r], _G["ref_loss"][a][r]
+            fb = [1 - x["rel_loss"][r] / Lu for x in R]
+            e["uniform_model"][r] = {"L_uniform": Lu, "L_degree": Ld, "a_degree_vs_uniform": 1 - Ld / Lu,
+                                     "b_fit_vs_uniform": two(fb, ok), "c_fit_beyond_degree": two([v - (1 - Ld / Lu) for v in fb], ok),
+                                     "b_reported": None if ri is None else fb[ri]}
         if a == 2:
             tsh = [T[i]["team_shaped"]["team_shaped"] for i in range(len(R))]
             e["team_shaped_per_seed"] = two(tsh, ok); e["seeds_with_team_shaped"] = cnt(tsh)
@@ -1077,11 +1105,11 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     within = {str(a): {f: step2[str(a)]["agreement"]["A_facet"][f] for f in common if f in step2[str(a)]["agreement"]["A_facet"]}
               for a in (1, 2)}
     rd_aa = _G["rds"][1]["author_article"]
-    auth = {"all": author_readings(W1, W2, raw[1]["seeds"], raw[2]["seeds"], rd_aa, common, np.random.default_rng(4612))}
+    auth = {"all": author_readings(W1, W2, raw[1]["seeds"], raw[2]["seeds"], rd_aa, common, np.random.default_rng(4612), sd=True)}
     i1, i2 = np.nonzero(ok1)[0], np.nonzero(ok2)[0]
     if len(i1) >= 2 and len(i2) >= 1:
         auth["passing"] = author_readings([W1[i] for i in i1], [W2[j] for j in i2], [raw[1]["seeds"][i] for i in i1],
-                                          [raw[2]["seeds"][j] for j in i2], rd_aa, common, np.random.default_rng(4612))
+                                          [raw[2]["seeds"][j] for j in i2], rd_aa, common, np.random.default_rng(4612), sd=True)
     coh = {}
     for a in (1, 2):
         R = rows[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_vetoes"]
@@ -1124,7 +1152,7 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
                 if len(i1s) >= 2:
                     by_mode_x[key]["derived_person_memberships"] = author_readings(
                         [W1[i] for i in i1s], [W2[j] for j in i2s], [raw[1]["seeds"][i] for i in i1s],
-                        [raw[2]["seeds"][j] for j in i2s], rd_aa, common, np.random.default_rng(4612))
+                        [raw[2]["seeds"][j] for j in i2s], rd_aa, common, np.random.default_rng(4612), sd=True)
         for a, G in ((1, G1), (2, G2)):
             if G:
                 Am = raw[a]["Am"]
@@ -1206,6 +1234,11 @@ def summary_lines(rep):
                      + f", within main {om['A_adj_within_main_mode_mean']:.3f}, between {om['A_adj_between_mean']:.3f}"
                      + (f"; loss minus main mode {lv['difference']:.3f} ({_f(lv['difference_in_seed_sd'])} seed SD, "
                         f"{_f(lv['difference_in_se'])} SE)" if lv else ""))
+        um = rep["step4"][a].get("uniform_model")                                             # RL-648
+        if um:
+            L.append("  step 4 uniform model, (a) degree-only / (b) fit / (c) fit beyond degree-only, share of L_unif: " + "; ".join(
+                f"{r} {v['a_degree_vs_uniform']:.3f}/{v['b_fit_vs_uniform']['all']['mean']:.3f}/{v['c_fit_beyond_degree']['all']['mean']:+.3f}"
+                for r, v in um.items() if r != "note"))
         bm = rep["step4"][a].get("by_mode")
         if bm:
             big = []

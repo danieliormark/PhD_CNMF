@@ -430,8 +430,9 @@ def coverage_readings(covs, ents, rds1, rds2, facets):
     return out
 
 
-def author_readings(w1s, w2s, seeds1, seeds2, rd_aa, common, rng):
-    """3a M4 for one group: persons (author facet) with ≥ 2 articles. Only means and counts are returned."""
+def author_readings(w1s, w2s, seeds1, seeds2, rd_aa, common, rng, sd=False):
+    """3a M4 for one group: persons (author facet) with ≥ 2 articles. Only means and counts are returned; with sd=True
+    (stage 4, owner 2026-12-15: "you can add the extra reporting") also the SD over pairs / seeds of each mean."""
     from . import measures as M
     n_auth, n_art = len(w1s[0]["author"]["P"]), len(w1s[0]["article"]["P"])
     persons = np.bincount(rd_aa.tie_row, minlength=n_auth) >= 2
@@ -453,9 +454,16 @@ def author_readings(w1s, w2s, seeds1, seeds2, rd_aa, common, rng):
     seedp = [agreement(w1s[i]["author"]["P"][persons], w1s[j]["author"]["P"][:, M.match(w1s[i], w1s[j], common)][persons])
              for i, j in itertools.combinations(range(len(w1s)), 2) if seeds1[i] != seeds1[j]]
     m = lambda v: float(np.mean(v)) if v else None
-    return {"persons": int(persons.sum()), "cross_pairs": len(cross), "cross": m(cross), "cross_unweighted": m(cross_u),
-            "chance": m(chance), "within_approach_1": m(own), "within_approach_1_unweighted": m(own_u),
-            "approach_1_seed_pairs": m(seedp)}
+    out = {"persons": int(persons.sum()), "cross_pairs": len(cross), "cross": m(cross), "cross_unweighted": m(cross_u),
+           "chance": m(chance), "within_approach_1": m(own), "within_approach_1_unweighted": m(own_u),
+           "approach_1_seed_pairs": m(seedp)}
+    if sd:
+        s_ = lambda v: float(np.std(v, ddof=1)) if len(v) > 1 else None
+        out["sd"] = {"note": "SD over the pairs (cross, chance, approach_1_seed_pairs) or seeds (within_approach_1) the mean "
+                             "is taken over; pairs share seeds, so this is the spread of one pair, not the SE of the mean",
+                     "cross": s_(cross), "chance": s_(chance), "within_approach_1": s_(own),
+                     "approach_1_seed_pairs": s_(seedp), "approach_1_seed_pairs_n": len(seedp)}
+    return out
 
 
 def unit_cross(key):
