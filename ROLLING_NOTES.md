@@ -7,22 +7,25 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–648)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–649)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
 * **Presented so far:** steps 1–2 (RL-636), step 3 (RL-638), owner Q&A on losses/seeds/modes (literature: Calatayud et al.
   2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
   sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
-  family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (**RL-648, latest output below**). Step 7 postponed (O6).
-  **Waiting for the owner:** approve or not the linked-minus-unlinked co-membership difference (L − M); then the owner
-  submits the final rerun `fit/slurm/stage4_analysis.sh` (move job-26472982 outputs to `fit/results/stage4/job26472982/` first).
+  family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
+  opinion (**RL-649, latest output below**). Step 7 postponed (O6).
+  **Final rerun SUBMITTED by the owner (2026-12-15)**, `fit/slurm/stage4_analysis.sh`; job-26472982 outputs copied to
+  `fit/results/stage4/job26472982/`. When it finishes: check it reproduces job 26472982 plus the new blocks; compute L − M from
+  its JSON; then add L − M to the script. **Waiting for the owner:** approve or not the within-approach-1 affiliation check.
 * **Key results:** approach 1 has two modes (95 + 5 seeds; second mode seeds 11/31/72/79/89, medoid 31); reported models seed
   97 (approach 1) and 64 (approach 2); approach 2 one family; approach 2 agrees with approach 1's main mode (A_adj 0.642) not
   the second (0.397); the mode switch moves firmly placed entities (communities 0/2/3 recombined, community 1 shared).
-* **Decided 2026-12-15:** correlation of tie co-membership between two fits (GLOSSARY, RL-640).
+* **Decided 2026-12-15:** correlation of tie co-membership between two fits (GLOSSARY, RL-640); linked-minus-unlinked
+  co-membership difference L − M (GLOSSARY, RL-649).
 * **Script changes not yet run on the stage-4 fits:** `fit/stage4_analysis.py` blocks `modes_compared` (RL-641/642),
-  `uniform_model` and person-agreement SD (RL-648), all smoke-tested; one final rerun pending.
+  `uniform_model` and person-agreement SD (RL-648), all smoke-tested; final rerun submitted (RL-649).
 * **Open questions to the owner:** Holm vs no correction for between-mode comparisons; stage-2/3 check whether the second
   mode existed earlier (offered); swap-fit classification to stage-4 modes (offered, after the swap is fitted).
 * **Graded swap BUILT, not submitted:** `bash fit/slurm/stage4_swap.sh` (80 fits).
@@ -32,107 +35,90 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 
-## Latest output (2026-12-15, reply to the owner's five questions on step 6 + "you can add the extra reporting"; RL-648)
+## Latest output (2026-12-15, reply to the owner's questions on the affiliation component and gap size, approval of L − M, job submitted; RL-649)
 
-## 1. Where the persons' derived memberships come from
+## 4 first: your job, and the approved measure
 
-From neither article×article nor article×affiliation directly. A person's derived membership in approach 2 is the average of the weighted memberships of that person's articles in the approach-2 fit:
+- **Job 26472982's outputs are kept.** Your new job had not yet written anything: every file in `fit/results/stage4/` was still from 14 Dec. I copied the outputs (JSON, logs, pair matrices, figures) to `fit/results/stage4/job26472982/` and checked the JSON byte for byte. I copied rather than moved, so the job is not affected.
+- **L − M is not in the job you submitted.** You approved it after I had written the script, and I did not edit the script while your job may still be waiting to start: a waiting job reads the script only when it starts.
+- **No rerun is needed for it.** L − M is an exact rescaling of numbers the job saves:
+  - $L - M$ = uniform-null excess ÷ (1 − s), with s the same for every seed;
+  - its seed mean and SD rescale the same way.
 
-$$\tilde m_a = \frac{\sum_i x_{ai}\, m_i}{\sum_i x_{ai}}$$
+  I will compute it from the new JSON when the job finishes, and add it to the script after that, so that later runs report it directly.
+- **Recorded as decided** in GLOSSARY (beside the correlation of tie co-membership).
 
-- $m_i$, the article memberships, come from approach 2's fitted U_article, weighted by community mass. Approach 2 fitted U_article on all its relational matrices: child×article, article×article, article×affiliation and article×journal. All four therefore shape $m_i$, but only through the fit.
-- $x_{ai}$, who wrote which article, comes from the observed author×article matrix: the same data matrix that approach 1 fits and approach 2 never sees. Approach 2 has no author facet, so this matrix serves only as the list of each person's articles, with its tie values as weights.
-- The derivation step itself uses no other relational matrix.
+Values from job 26472982 (the rerun reads the same fits and only adds reporting, so it should reproduce them):
 
-## 2. "The idea correlation … is the more informative of the two measures here"
+| Approach | Pair set | (a) s | (b) L | (c) M | (d) L − M, reported model | (e) L − M, seeds mean ± SD |
+|---|---|---|---|---|---|---|
+| 1 | idea | 0.561 | 0.293 | 0.227 | 0.066 | main mode 0.062 ± 0.003 |
+| 2 | idea | 0.561 | 0.294 | 0.253 | 0.041 | 0.036 ± 0.004 |
+| 1 | author | 0.0005 | 0.440 | 0.264 | 0.176 | main mode 0.192 ± 0.015 |
+| 2 | co-author tie | 0.0005 | 0.687 | 0.276 | 0.412 | 0.395 ± 0.018 |
+| 1 | journal | 0.024 | 0.319 | 0.263 | 0.057 | main mode 0.060 ± 0.006 |
+| 2 | journal | 0.024 | 0.332 | 0.275 | 0.057 | 0.069 ± 0.007 |
 
-I withdraw "more informative": I did not measure it. What I can state is why the idea excess is small, and how the two measures differ.
+*Table 1. Linked-minus-unlinked co-membership difference.*
+- *(a): linked pairs ÷ all 2,280,180 article pairs.*
+- *(b) and (c): mean co-membership $C_{ij} = \sum_k p_{ik}p_{jk}$ of linked and of unlinked article pairs, reported model.*
+- *(d) = (b) − (c).*
+- *(e): over the 95 main-mode seeds (approach 1) or the 100 seeds (approach 2).*
 
-**Why the idea excess is small.** The uniform null is the mean of $C_{ij}$ over all article pairs, and 56.1 % of all pairs are themselves idea pairs. Write
-- $L$ for the mean co-membership of linked pairs,
-- $M$ for the mean co-membership of unlinked pairs,
-- $s$ = 0.561 for the linked share of all pairs.
+For idea pairs, articles that share a child hyperedge have a co-membership 0.066 above articles that share none in approach 1's reported model, which is 29 % above M. In approach 2 the difference is 0.041, or 16 % above M. The seed means differ by 0.026, which is 7–8 seed SD. Approach 1's second mode is 0.033 below its main mode (−10.5 main-mode seed SD).
 
-Then
+## 1. An affiliation component in the persons' derived memberships
 
-$$\text{uniform-null excess} = L - \big(sL + (1-s)M\big) = (1-s)(L - M)$$
+**The argument for it.** Approach 1's fitted author row is pulled by two relational matrices: author×article and author×affiliation. Under W1 both carry the same relation weight (1/6). The current derivation uses only the first. That is a likely reason why, even inside one approach-1 fit, a person's fitted membership agrees with the average of their own articles' memberships at only 0.820, not 1. Data exist for it: 772 of the 793 persons with ≥ 2 articles have at least one affiliation (median 1, 90th percentile 3).
 
-So the excess is the linked-minus-unlinked difference shrunk by the factor 0.439.
-- Approach 1, reported model: $L - M$ = 0.0288 / 0.439 = 0.066.
-- Approach 2: $L - M$ = 0.0179 / 0.439 = 0.041.
+**The arguments against using it as the main measure.**
+1. **It answers a different question.** The current derivation asks whether approach 2's article communities place a person where approach 1 places them. With an affiliation part, it asks whether approach 2's whole model reproduces approach 1's author rows. That is closer to a test of the two models' equivalence.
+2. **Approach 2's organisation memberships are averages of all the organisation's articles,** colleagues' included. They add the organisation's profile, not the person's.
+3. **Organisations are the facet on which the approaches agree least** (cross-approach A_adj 0.457, Table 1 of step 6). Adding them imports that disagreement, so a lower agreement would be hard to attribute.
+4. **The mixing weight between the two parts is a free choice.**
+   - The a priori choice is the two relation weights (equal under W1) times the tie values. The tie values of author×article and author×affiliation are on different scales, which I would check first.
+   - Choosing the weight that maximises agreement would inflate the result.
 
-Articles that share a child hyperedge have a co-membership 0.066 (approach 1) or 0.041 (approach 2) higher than articles that share none.
+**My recommendation.** Keep the article-only derivation as the main measure; it was fixed in the spec before the results. Before building any affiliation variant, run one cheap check inside approach 1 alone: does adding approach 1's own organisation memberships to the own derivation raise the 0.820?
+- If it does not, the missing part of the author row is not the affiliation part, and the variant is not worth adding.
+- If it does, the variant can be reported beside the main measure as a sensitivity check, with the a priori weight.
 
-**What the two measures look at.**
-- The idea excess splits pairs in two: sharing at least one child hyperedge, or none. A pair sharing one hyperedge counts the same as a pair sharing twenty.
-- The idea correlation uses the graded similarity (W-extended cosine) of every pair. It asks whether more similar pairs have a higher co-membership.
+The check would be a scratch script on the saved fits, a few minutes, with no fits. It is a new measure, so I am not running it without your approval.
 
-Both order the approaches the same way: approach 1 is higher than approach 2 by 6–7.5 seed SD. Both also order the modes the same way: the second mode is lower than the main mode by 4–7 seed SD. So the conclusions do not depend on which of the two is used.
+## 2. How large the 4–6 SD differences are
 
-## 3. "Less alike in membership", compared to what
+There are four ways to see the size. All values are chance-adjusted Track A agreement (0 = chance, 1 = identical memberships).
 
-Compared with the same articles in approach 1's main-mode fits. Precisely: in the 5 second-mode fits, article pairs that share a child hyperedge have a co-membership that exceeds the degree-corrected null by 0.0162 on average. In the 95 main-mode fits the excess is 0.0221.
-- The difference is −0.0059, which is 7.1 times the SD of this excess over the 95 main-mode seeds (0.0008).
-- The same holds for the idea correlation: 0.139 in the second mode vs 0.162 in the main mode, a difference of −0.023, or 4.4 main-mode seed SD.
+| Facet | (a) Gap | (b) Cross ÷ within | (c) Cross-approach pairs: 5th / 50th / 95th percentile | (d) Within approach 2: 5th / 25th / 50th percentile | (e) Within approach 1: 25th / 50th percentile | (f) Second mode × approach 2 minus main mode × approach 2 |
+|---|---|---|---|---|---|---|
+| article | −0.083 (−4.0 SD) | 0.88 | 0.575 / 0.609 / 0.635 | 0.658 / 0.684 / 0.699 | 0.663 / 0.681 | −0.237 |
+| organisation | −0.138 (−6.3 SD) | 0.77 | 0.427 / 0.457 / 0.486 | 0.591 / 0.616 / 0.631 | 0.541 / 0.559 | −0.194 |
+| child hyperedge (for contrast) | −0.021 (−0.8 SD) | 0.97 | 0.709 / 0.763 / 0.791 | 0.725 / 0.764 / 0.782 | 0.751 / 0.776 | −0.280 |
 
-## 4. What "−4 SD" means
+*Table 2. Size of the cross-approach gap.*
+- *(a): cross-approach mean (approach-1 main mode × approach 2, 9,500 pairs) minus the average of the two within-approach values, as in step 6 Table 1.*
+- *(b): cross-approach mean ÷ that average.*
+- *(c): percentiles over the 9,500 cross-approach pairs.*
+- *(d): percentiles over the 4,950 pairs of approach-2 seeds.*
+- *(e): percentiles over all approach-1 seed pairs. Its 5th percentile is not shown because it falls among between-mode pairs.*
+- *(f): the second mode's cross-approach mean (500 pairs) minus the main mode's.*
 
-It is the size of a gap expressed in units of seed-to-seed spread. Worked example for articles:
+1. **Absolute size: moderate.**
+   - For articles, the cross-approach agreement keeps 88 % of the within-approach agreement and loses 0.083 on a 0–1 scale.
+   - For organisations, it keeps 77 % and loses 0.138.
+2. **Against seed noise: very large.** The two distributions barely overlap.
+   - Articles: even the best 5 % of cross-approach pairs (≤ 0.635) agree less than the worst 5 % of approach-2 seed pairs (≥ 0.658), and less than at least three quarters of approach-1 seed pairs (25th percentile 0.663).
+   - Organisations: the gap is wider (cross 95th percentile 0.486, approach-2 5th percentile 0.591).
+   - So the difference is systematic: it comes from the approaches, not from the seeds.
+   - For child hyperedges, by contrast, the cross-approach median (0.763) equals approach 2's within median (0.764). On hyperedges the two approaches are as interchangeable as two seeds.
+3. **Against the mode difference: smaller.** Approach 2's agreement with approach 1's second mode is lower than with its main mode by 0.237 on articles and 0.194 on organisations.
+   - The approach gap on articles is about a third of that; on organisations about 70 %.
+   - The choice of approach therefore moves article memberships less than a switch to the other solution of approach 1 does.
 
-- Cross-approach agreement of article memberships (chance-adjusted Track A, mean over 9,500 pairs of one approach-1 main-mode fit and one approach-2 fit): 0.607.
-- Within-approach agreement (two fits of the same approach with different seeds): 0.681 in approach 1 (median), 0.697 in approach 2. Their average is 0.690.
-- Gap: 0.607 − 0.690 = −0.083.
-- Unit: how much the agreement between two approach-2 seeds varies from one seed pair to another, SD = 0.021.
-- −0.083 / 0.021 = −4.0.
+In words: the two approaches place articles and organisations in recognisably the same communities, but not interchangeably. The difference is modest in size, entirely systematic, and concentrated on the facets whose relational matrices differ between the approaches.
 
-So the cross-approach agreement on articles falls short of the within-approach agreement by four times the typical pair-to-pair variation of that agreement.
-- **Not a significance test.** The SD is the spread of one pair's value, not the standard error of the mean. Pairs share seeds, so they are not independent. It says how large the gap is relative to the seed noise.
-- **Which SD.** Approach 2's SD is used because approach 1's per-facet SD over all its pairs (0.087 for articles) is inflated by the two modes. For comparison, the SD of the cross-approach agreement itself is 0.018, which gives about the same scale.
-- **Organisations:** −0.138 / 0.022 = −6.3.
+Not yet available, and a possible later addition: the share of articles whose main community differs between the approaches. That measure exists within approach 1 (RL-639/640), but not for cross-approach pairs.
 
-## 5. Which approach-1 seeds the person comparison used
+Recorded as RL-649 and pushed.
 
-Both, in separate rows of Table 2.
-- The "all 100" row pairs every approach-1 seed with every approach-2 seed: 9,900 pairs.
-- The "main mode" row uses only the 95 main-mode seeds: 9,405 pairs.
-- The "second mode" row uses only the 5 second-mode seeds: 495 pairs.
-
-In every row, pairs of two fits with the same seed number are skipped. This is inherited from the stage-3 code, and it removes 1 % of pairs. The "84 %" in the step-6 summary is the main-mode row.
-
-## 6. Extra reporting added to the script (RL-648)
-
-Both additions are cheap reporting extras with no fits. They are recorded as accepted on your words "you can add the extra reporting as you proposed".
-
-- **Uniform model**, in `fit/stage4_analysis.py`, step 4, block `uniform_model`. For every relational matrix:
-  - the uniform model's loss (every fitted cell = S / number of fitted cells);
-  - (a) $1 - L_\text{deg}/L_\text{unif}$;
-  - (b) $1 - L_\text{fit}/L_\text{unif}$, for every seed and the reported model;
-  - (c) = (b) − (a).
-- **SD for person agreement**, in step 6 and in each combination of modes. Each mean in Table 2 gets the SD over the pairs or seeds it averages, as its noise yardstick.
-  - This needed an optional argument in `fit/stage3_analysis.py` (`author_readings(..., sd=False)`). Stage 3's output does not change.
-- **Smoke test** (12 test fits, 45 s):
-  - (a) equals the RL-645 values exactly.
-  - $c_r$ recomputed as (c) / (1 − (a)) equals the script's $c_r$ to 6 decimals.
-  - Every other output is identical to the previous version.
-- **Spec.** Both additions are noted in `plans/ticket107_layer2/stage4_analysis_spec.md` (§5 item 1, §7 item 2).
-
-The script is ready for the final rerun. The job script is unchanged:
-
-```
-sbatch /mnt/hum01-home01/p91688di/PhD_CNMF/fullscale_pipeline/m1/fit/slurm/stage4_analysis.sh
-```
-
-It writes to `fit/results/stage4/` and overwrites the current outputs of job 26472982 there. I would move them to `fit/results/stage4/job26472982/` first, as was done for job 26467629. I have not moved them yet.
-
-## Proposed concepts
-
-- **Linked-minus-unlinked co-membership difference**, $L - M$ = uniform-null excess ÷ (1 − linked share of all article pairs).
-  - Class: a measure on a fitted model's weighted article memberships, per pair set.
-  - Model and research level: it measures whether linked articles share communities more than unlinked ones, without the dilution that comes from linked pairs also being part of the null.
-  - Role: step 6 coherence, beside the two existing excesses.
-  - Cost: it is computable from numbers already saved, so it adds no run time.
-  - It matters most where the pair set is a large share of all pairs: idea pairs (56 %). For author pairs (0.05 %) it is practically equal to the uniform-null excess (factor 1.0005).
-
-Recorded as RL-648 and pushed.
-
-Do you approve the linked-minus-unlinked co-membership difference as an added step-6 measure? If yes, I will add it to the script before you submit the final rerun; if no, the script stays as it is now.
+Shall I run the within-approach-1 check: the own derivation of the 793 persons' memberships with and without approach 1's own organisation memberships, a priori weights, scratch on saved fits, a few minutes?

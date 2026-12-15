@@ -9409,3 +9409,18 @@ step 6 person agreement with SD over pairs/seeds (`fit/stage3_analysis.py` `auth
 unchanged). Smoke test (12 test fits): (a) equals RL-645, c_r = (c)/(1 − (a)) to 6 decimals, all other output identical.
 Spec §5 item 1 and §7 item 2 noted. Proposed (awaiting approval): linked-minus-unlinked co-membership difference as a step-6
 measure. Final rerun: `fit/slurm/stage4_analysis.sh` (owner submits; current outputs of job 26472982 to be moved first).
+
+### RL-649 — 2026-12-15 — L − M decided; final stage-4 analysis rerun submitted; affiliation component discussed; size of the 4–6 SD gaps (no fits)
+Owner: "i approve the proposed concept" → linked-minus-unlinked co-membership difference L − M = uniform-null excess ÷ (1 − s)
+DECIDED (GLOSSARY row beside the correlation of tie co-membership). Owner: "i have submitted the job" (final rerun,
+`fit/slurm/stage4_analysis.sh`); it does not contain L − M (approved after the script was final; the script was not edited
+while the job may be pending) — L − M is an exact rescaling of saved numbers, computed from the JSON after the job and added
+to the script afterwards. Job 26472982 outputs copied (not moved) to `fit/results/stage4/job26472982/` (JSON cmp-identical)
+before the new job wrote anything. L − M from job 26472982: idea approach 1 0.066 (L 0.293, M 0.227; main mode 0.062 ± 0.003),
+approach 2 0.041 (0.036 ± 0.004); second mode − main −0.033 (−10.5 SD); author 0.176 / co-author tie 0.412; journal 0.057 / 0.057.
+Affiliation component in derived person memberships (owner asked opinion): recommended to keep article-only as main measure
+(spec), first a within-approach-1 check whether adding approach 1's own organisation memberships raises the own-derivation
+agreement 0.820 (a priori weights; 772 of 793 persons have ≥ 1 affiliation, median 1; author×article and author×affiliation
+relation weights both 1/6 under W1); proposed, awaiting approval. Size of the gaps: articles −0.083 (cross 88 % of within;
+cross q95 0.635 < approach-2 within q5 0.658), organisations −0.138 (77 %; 0.486 < 0.591), child −0.021 (97 %, medians
+equal); the approach gap is ≈ ⅓ (articles) / 70 % (organisations) of approach 2's drop from approach 1's main to second mode.
