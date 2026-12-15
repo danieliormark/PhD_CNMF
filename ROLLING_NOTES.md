@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–665)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–666)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -15,10 +15,10 @@
   2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
   sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
   family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
-  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (RL-661), material from the core of each community (RL-662), loading vs share + no repetition (RL-663), **protocol APPROVED, lists and trial forms ready in `plans/ticket107_layer2/qualitative/` (RL-664), key on RDS not to be opened before traits are frozen; interface agreed, examples added, forms committed; NEXT: owner codes E001–E010 as a trial, then review the share of "not stated" (RL-665, latest output below)**. Step 7 postponed (O6).
+  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (RL-661), material from the core of each community (RL-662), loading vs share + no repetition (RL-663), **protocol APPROVED, lists and trial forms ready in `qualitative_analysis/` (RL-664), key on RDS not to be opened before traits are frozen; interface agreed, examples added, forms committed; NEXT: owner codes E001–E010 as a trial, then review the share of "not stated" (RL-665); all material now in `qualitative_analysis/`, OWNER FILLS IN THE FORMS ON GITHUB: fetch before every commit, never force-push or regenerate forms (RL-666, latest output below)**. Step 7 postponed (O6).
   **Final rerun FINISHED** (03:01; reproduces job 26472982 exactly + new blocks; results in `fit/results/stage4/`,
   old copy in `job26472982/`). Mode origin checks done (RL-653). Draft report paragraph on approach 1's solution landscape written
-  (RL-654). Owner returns to the draft later; use "approach", not "specification"; its Calatayud sentence must be corrected (RL-655 §4). **Waiting for the owner:** whether study B / full corpus set the number of fits by the rarest mode to detect, stopping score secondary (RL-655). **FOCUS NOW: reporting** (owner 2026-12-15; results section first; owner would prefer to report approach 1's selected fit of the main mode). Proposed, not decided: order claims → results (community structure first) → methods → appendix (RL-656); owner called the outline very good; the research is EXPLORATIVE (no prior research questions): claims = perceptions of LLMs per community (qualitative), post-hoc links with OpenAlex context, model-related. Order of work APPROVED (owner: "I approve the order you proposed"): qualitative analysis + descriptives, post-hoc, within / between, methods, appendix. Owner: parents and longer child hyperedges are the most valuable material. Descriptives done (`fit/descriptives_rl658.py`, `fit/results/descriptives/`, untracked). **Waiting for the owner:** approval of `plans/ticket107_layer2/qualitative_protocol.md` (RL-658; titles added RL-659 at the owner's suggestion); do not open the reported fit's communities before that. Writing rule (owner 2026-12-15): level-specific
+  (RL-654). Owner returns to the draft later; use "approach", not "specification"; its Calatayud sentence must be corrected (RL-655 §4). **Waiting for the owner:** whether study B / full corpus set the number of fits by the rarest mode to detect, stopping score secondary (RL-655). **FOCUS NOW: reporting** (owner 2026-12-15; results section first; owner would prefer to report approach 1's selected fit of the main mode). Proposed, not decided: order claims → results (community structure first) → methods → appendix (RL-656); owner called the outline very good; the research is EXPLORATIVE (no prior research questions): claims = perceptions of LLMs per community (qualitative), post-hoc links with OpenAlex context, model-related. Order of work APPROVED (owner: "I approve the order you proposed"): qualitative analysis + descriptives, post-hoc, within / between, methods, appendix. Owner: parents and longer child hyperedges are the most valuable material. Descriptives done (`fit/descriptives_rl658.py`, `fit/results/descriptives/`, untracked). **Waiting for the owner:** approval of `qualitative_analysis/protocol.md` (RL-658; titles added RL-659 at the owner's suggestion); do not open the reported fit's communities before that. Writing rule (owner 2026-12-15): level-specific
   terms (code/model/research/theory), memory feedback-level-specific-terms. No mode-count veto, no K-6
   stage 4 (opinion RL-652, supported by RL-653).
 * **Key results:** approach 1 has two modes (95 + 5 seeds; second mode seeds 11/31/72/79/89, medoid 31); reported models seed
@@ -36,16 +36,20 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 
-## Latest output (2026-12-15, examples in the coding forms; RL-665)
+## Latest output (2026-12-15, folder qualitative_analysis; RL-666)
 
-Each form now has a made-up example above the first item, clearly marked as not part of the data. You can start coding.
+Everything for the qualitative analysis is now in one folder at the top of your repository: [qualitative_analysis](https://github.com/danieliormark/PhD_CNMF/tree/main/qualitative_analysis) (RL-666, pushed).
 
-- **Excerpts (all four files):** one filled-in card. It shows when to write `-`, how to separate two judgements with `;`, and that information given only before or after the sentence is not coded.
-- **Titles:** three invented titles, with the LLM as the main subject, as a means, and not named at all.
-- **Traits:** three invented rows: a role, a judgement and a title topic.
+- **Start page (README):** GitHub shows it when you open the folder. It lists the steps, who does what, and links to every form.
+- **Forms:** four files with the excerpts, one with the titles, one for the traits.
+- **Protocol:** moved there too. A short pointer remains at its old place.
+- **Plain lists (CSV):** for reference only, nothing to fill in.
 
-All examples except two of the titles are about essay scoring. If your codes start to sound like the example, go back to the wording of the excerpt.
+**To fill in a form on GitHub:**
+1. Open the file and click the pencil at the top right.
+2. Type after the colon, for example `- Name: ChatGPT`.
+3. Click **Commit changes…** and commit directly to `main`. Nothing is saved before this, so commit every 5–10 cards.
 
-I took "looks good" as agreement to the cards and tables, to coding what the sentence says about the LLM, to the trial with 10 excerpts, and to committing the files. The forms and lists, including the article sentences, are now in your GitHub repository (RL-665).
+Please keep the item numbers and field names as they are, because I count the codes by them. While you are coding, I will not edit the form files, and I will fetch your version from GitHub before I save anything there.
 
-**Next step:** please fill in E001–E010 in [coding_excerpts_1.md](plans/ticket107_layer2/qualitative/coding_excerpts_1.md) and tell me when you are done. I will count how many fields are "not stated" per question, and we can decide whether the questions need changing before you code the other 150.
+You can start with [coding_excerpts_1.md](https://github.com/danieliormark/PhD_CNMF/blob/main/qualitative_analysis/coding_excerpts_1.md), E001–E010. Tell me when you are done.

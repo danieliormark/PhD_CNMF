@@ -4091,3 +4091,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-15, RL-664 — Qualitative protocol APPROVED by the owner. The two shuffled lists (160 excerpts, 80 titles) are drawn; the key with the communities is on RDS only. Interface (cards for excerpts, tables for titles and traits) proposed, not decided.]*
 
 *[2026-12-15, RL-665 — Interface for the qualitative coding agreed (cards for excerpts, tables for titles and traits, made-up examples on top); forms in `plans/ticket107_layer2/qualitative/`. Trial coding of E001–E010 is next.]*
+
+*[2026-12-15, RL-666 — Qualitative protocol, forms and lists moved to `qualitative_analysis/`; the owner fills in the forms on GitHub.]*

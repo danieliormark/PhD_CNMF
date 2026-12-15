@@ -9628,3 +9628,10 @@ traits, commit including article sentences).
   before replacing: forms held no codes yet; no excerpt or title line changed.
 * Forms and lists committed in `plans/ticket107_layer2/qualitative/`. Key stays on RDS, unopened.
 * Next: owner codes E001–E010 as a trial; share of "not stated" per question is then reviewed.
+
+### RL-666 — 2026-12-15 — Qualitative material moved to `qualitative_analysis/`
+Owner: "it is more convinient for me to fill it on git. could you please make there a subfolder qualitative analysis and put the relevant
+materials there".
+* Moved: the six forms and two lists from `plans/ticket107_layer2/qualitative/`, and `plans/ticket107_layer2/qualitative_protocol.md` →
+  `qualitative_analysis/protocol.md` (pointer left at the old place; earlier entries cite the old paths). README with steps added.
+* The owner edits the forms on the GitHub website: fetch before every commit, never force-push, never regenerate forms.
