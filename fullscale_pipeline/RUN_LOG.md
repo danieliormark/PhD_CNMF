@@ -9334,3 +9334,26 @@ across matrices; c_r is in-sample at stage 4 (no hidden cells), so it describes 
 2–3; the reference is fitted per matrix with its own totals while the model shares memberships across matrices (hence c_r
 can be negative); descriptive, no likelihood-ratio test (tie values weighted and normalised, models not nested jointly);
 the word-similarity term is not part of L_r.
+
+### RL-645 — 2026-12-15 — uniform-model loss (owner-approved reference) and step 5 (entity certainty) presented
+**Owner** (2026-12-15, verbatim): "yes, compute the uniform-model loss, then present step 5". **Uniform model**: every
+fitted cell = S ÷ number of fitted cells (the generalised-KL-optimal constant); loss by the training loss's own function on
+the same cells as the degree-only reference. Scratch `s4_uniform_loss.py` (not committed; saved fits, seconds). Shares of
+the uniform loss removed (activity = degree-only; fit = reported model; communities = (L_deg − L_fit)/L_unif; seed SD of
+L_fit/L_unif): approach 1 parent×child 0.118 / 0.185 / 0.068 (0.0004); child×article 0.188 / 0.261 / 0.074 (0.0007);
+author×article 0.021 / 0.108 / 0.087 (0.002); author×affiliation 0.092 / 0.216 / 0.124 (0.004); article×journal 0.219 /
+0.238 / 0.018 (0.003). Approach 2 parent×child 0.118 / 0.186 / 0.068; child×article 0.188 / 0.260 / 0.073;
+article×affiliation 0.098 / 0.155 / 0.057 (0.002); article×article 0.288 / 0.159 / −0.129 (0.002); article×journal 0.219 /
+0.243 / 0.024. L_unif: parent×child 4346.8 (3.52e9 cells), child×article 2752.7, author×article 763.3, author×affiliation
+824.6, article×journal 274.8, article×affiliation 454.4 (5,280,633 cells: 2,103 fitted rows), article×article 260.3. Not
+in `fit/stage4_analysis.py`. **Step 5** (RL-638 rerun JSON): entity set = 100 % of entities in every facet. Main share
+(mean; q5 / q25 / median): approach 1 all seeds article 0.775 (0.22/0.66/0.86), author 0.691 (0.17/0.53/0.76),
+organisation 0.695 (0.16/0.54/0.78), journal 0.738 (0.22/0.64/0.80), child 0.836 (0.31/0.76/0.95), parent 0.835
+(0.29/0.76/0.95); main mode only 0.787 / 0.703 / 0.707 / 0.749 / 0.847 / 0.845; approach 2 article 0.801
+(0.21/0.69/0.91), organisation 0.746 (0.16/0.59/0.84), journal 0.760 (0.17/0.64/0.84), child 0.854 (0.32/0.79/0.98),
+parent 0.851 (0.32/0.79/0.97). Largest SE of p̄ 0.014–0.034; largest p̄ 0.70–0.84 (child 0.70/0.72 with main share
+0.84/0.85: mixed but stable). Placed share A1 / A2: article 0.74 / 0.67, author 0.85, organisation 0.98 / 0.60 (not
+comparable, RL-609), journal 0.82 / 0.76, child 0.77 / 0.78, parent 0.44 / 0.46. Weighted vs unweighted main share ≤ 0.02
+apart. By tie-count band: flat except articles with 4–7 ties (0.65 / 0.67 vs 0.78 / 0.81 with 8+). Approach 1 histograms
+for authors/organisations peak just below 1 (second-mode seeds). Between modes (RL-638) main community of p̄ differs
+0.33–0.47 vs draws q95 0.08–0.14.
