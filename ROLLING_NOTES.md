@@ -38,7 +38,7 @@
 
 ## Latest output (2026-12-15, reply to the question on the Calatayud et al. 2019 stopping criterion; RL-655)
 
-**100 fits were far more than the stopping criterion needed, but not more than finding the minor mode needed.** Applied to our fits, the criterion would already have said "stop" at about 16. At 50 fits we would probably have seen the minor mode once or twice, but we would have had only about a 10 % chance of reporting it as a mode.
+**100 fits were far more than the stopping criterion needed, but not more than finding the minor mode needed.** Applied to our fits, the criterion would already have said "stop" at about 16. At 50 fits we would probably have seen the minor mode at least once, but we would have had only about a 10 % chance of reporting it as a mode.
 
 I read the full text of Calatayud et al. (2019) for this answer, which we had not done before. It shows two errors in our records, corrected below. The numbers come from the saved distances between our 100 fits; I ran no new fits.
 
