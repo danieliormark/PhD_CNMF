@@ -9219,3 +9219,43 @@ near-equal fit; robust = what both share (community 1, within-community tie shar
 four two-domain communities); mode-dependent = which social group goes with which topic area in communities 0, 2, 3; the
 independently fitted approach 2 sides with the main mode. Hypothesis, not tested: the ambiguity enters through the
 author/organisation side. Figure (provisional, not committed): scratch `s4_sharpness_stability.png`.
+
+### RL-641 — 2026-12-15 — medoid comparison and sharpness / top-50 breakdown added to fit/stage4_analysis.py; correction of the "parent/child hierarchy robust" wording; cross-approach numbers restated
+**Owner** (2026-12-15, verbatim): "you can add medoid comparison (RL-639) and this sharpness / top-50 breakdown to
+fit/stage4_analysis.py". **Code**: new block `modes_compared` (functions `mc_prepare`, `mc_task`, `modes_compared`;
+constants `TOP_N = 50`, `SHARP_EDGES = (0.40, 0.55, 0.70, 0.85)`); pass 1 now keeps per seed the TOP_N active entities
+with the largest loading per facet and community, and the final loss per relation. Runs only when an approach has ≥ 2
+modes and a reported model. Per other mode: reported model vs the mode's reference seed (medoid) — per facet A_adj (C4
+entity set, as step 2), share whose main community differs (weighted, unweighted), normalised purity (joint and own
+matching), flow, sizes, argmax transitions; community mass, domain presence, total / data / per-relation loss in main-mode
+seed SD; tie-weighted co-membership and the correlation of tie co-membership (DECIDED RL-640); each against the reported
+model vs every other main-mode seed (value, distribution, min, max, difference in seed SD). Sharpness bins and top-50:
+within main mode / between modes / within the other mode, excess in main-mode seed SD and in SE of the difference (as
+by_modes). Figure `stage4_modes_compared_a{a}_{mode}.png`, log lines "modes compared". **Smoke test** (scratch, the 14
+perturbed RL-637 smoke fits, modes 4 + 3 per approach, 45 s): runs; the medoid fields equal the RL-639/640 scratch
+functions exactly on the same pair (main community differs, purity per community, tie co-membership correlation and
+within share, all facets and relations, both approaches); steps 1–6 identical to the RL-637 smoke output (only the output
+path in step 5's note differs). Not yet run on the stage-4 fits: needs a rerun of the analysis job (owner submits;
+estimated + ≈ 1–2 min on the 8-min job). **Answer to owner** (seeds): within each approach seeds 1–100 were each used
+once (jobs_stage4.jsonl, no repeats); no two fits are identical (smallest whole-solution distance d between two seeds
+0.256 approach 1, 0.211 approach 2; largest A_adj 0.714 / 0.751). **Correction** (my reply of RL-640 said "most of the
+parent/child hyperedge hierarchy" is robust between modes — too strong). Measured (RL-639/640): the share of parent×child
+tie weight inside communities is the same (tie-weighted co-membership 0.572 vs 0.564, main-mode 5–95 % 0.566–0.574); the
+correlation of tie co-membership on parent×child ties is the highest of the five relations between modes (0.739; others
+0.28–0.71) but below every main-mode pair (min 0.879); of sharply placed parent hyperedges (≥ 0.85) 0.32 change main
+community between modes vs 0.12 within (+0.20, 14.6 SD), child 0.36 vs 0.14; top-50 parents of communities 2/3 stay 0.82
+vs 0.94–0.95; seed 31 fits parent×child worse (+4.8 main-mode SD). Correct wording: the parent/child side changes least
+between modes and keeps the same within-community tie share, but about a third of firmly placed parent and child
+hyperedges change community. **Cross-approach agreement restated for the owner** (from the RL-638 rerun JSON, step 6 by
+mode; step 6 not yet presented in full): A_adj approach-1 main mode vs approach 2 (9,500 pairs) model 0.642 (SD 0.019),
+article 0.607, child 0.758, organisation 0.457, parent 0.753, journal 0.563; second mode vs approach 2 (500 pairs) 0.397,
+0.370, 0.478, 0.264, 0.480, 0.297; within approach 2: model 0.698 (SD 0.021), article 0.697, child 0.777, organisation
+0.630, parent 0.770; within approach 1 (all seed pairs, modes mixed) article 0.654, child 0.747, organisation 0.532,
+parent 0.737; reported vs reported (97 vs 64) model 0.666. Derived person memberships (793 persons with ≥ 2 articles,
+1 − mean JS): main mode vs approach 2 0.700, second mode 0.593, chance 0.397, approach-1 own derivation 0.820,
+approach-1 seed pairs 0.760. **Owner asked** whether to run the same analysis for other stage-4 arms: stage 4 fitted only
+the two approaches (one arm each, J2, r 0.3); the graded swap arms (stage4_swap.sh) are not yet fitted. Opinion given (not
+decided): approach 2 has one family, so only the within-family part applies (cheap, gives it the same yardstick); the
+swap arms have 10 seeds each, too few to estimate a 5 % mode (P(≥ 1 second-mode seed in 10) ≈ 0.40), so at most
+classify each swap fit to the nearest stage-4 mode; earlier-stage approach-1 fits (stages 2/3) could show whether the
+second mode is a property of the data rather than of the stage-4 settings.

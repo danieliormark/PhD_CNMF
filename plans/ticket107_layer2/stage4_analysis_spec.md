@@ -220,8 +220,11 @@ difference between modes is reported separately (method note §6); the reported 
   and the **correlation of tie co-membership between two fits (DECIDED, owner 2026-12-15: "I approve the proposed concept
   Correlation of tie co-membership between two fits")**; yardstick = the reported model vs each other seed of its mode.
   Breakdown by entity sharpness (largest weighted membership, bins < 0.40 / 0.40–0.55 / 0.55–0.70 / 0.70–0.85 / ≥ 0.85;
-  Gini beside) and for the 50 entities with the largest loading per community and facet (owner request). Not yet in
-  `fit/stage4_analysis.py`.
+  Gini beside) and for the 50 entities with the largest loading per community and facet (owner request). **Implemented
+  (RL-641; owner 2026-12-15: "you can add medoid comparison (RL-639) and this sharpness / top-50 breakdown to
+  fit/stage4_analysis.py")**: block `modes_compared` (only when an approach has ≥ 2 modes and a reported model); figure
+  `stage4_modes_compared_a{a}_{mode}.png`; log lines "modes compared". Entity measures on active entities, A_adj on the C4
+  entity set (as step 2); within-the-other-mode comparisons use that mode's reference seed, its own bins and top lists.
 
 ## 4. Step 3 — the reported model per approach
 
