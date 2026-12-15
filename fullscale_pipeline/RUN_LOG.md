@@ -9497,3 +9497,20 @@ with / without an author facet"), plus a level-translation table with tensions (
 SE over initialisations ≠ inference about the field; idea coherence in-sample; K-6 fits held-out and multimodal). Claim
 "less supported on every criterion" avoided (minor mode reproduces author×article better, +3.6 SD, step 4). Awaiting
 the owner's approval or changes.
+
+### RL-655 — 2026-12-15 — Calatayud et al. (2019) stopping criterion read in full; stopping score vs detection of the minor mode
+Owner asked how the criterion works at model and research level, how many fits would have satisfied it, whether 100 was
+overkill, and how likely the minor mode was to be found with fewer fits. Owner also: "approach" instead of "specification"
+in the draft for now; the level table is useful; returns to the paragraph later. No new fits. Script
+`fullscale_pipeline/m1/fit/stopping_score_subsets_rl655.py` (reads `stage4_pair_matrices.npz`; 4,000 random subsets per size).
+* Paper (arXiv 1905.11230v3): σ = p_c/p_v by repeated random hold-out, p_v = 100 or p/2 if p < 200; stop "when σ is higher
+  than, say, 0.9"; smallest p tested 50. Ours is leave-one-out, an adaptation, more lenient. CORRECTION: the spec said 0.9 was
+  the project's own; the RL-654 draft sentence "the stopping criterion of Calatayud et al. (2019) … was met" is wrong as written.
+* Approach 1 distances: within modes max 0.428, between min 0.655 (same 95 + 5 split for thresholds 0.43–0.65); approach 2 max
+  0.401. Hold-out score mean at n 10/20/30/50/75/100: 0.960/0.968/0.974/0.985/0.993/0.997; > 0.9 in 80 % of subsets at 10 and in
+  all at ≥ 16; leave-one-out ≥ 0.9 in all at ≥ 10. Threshold 0.35 → 0.95 at n 50; 0.30 → 0.61.
+* Detection (binomial, f 0.05; f 0.033 in brackets): n 50: ≥ 1 0.92 (0.81), ≥ 2 0.72 (0.50), ≥ 5 0.10 (0.02); n 100: 0.99 (0.97),
+  0.96 (0.85), 0.56 (0.24). n for 0.95 at f 0.05: 59 / 93 / 181 for ≥ 1 / ≥ 2 / ≥ 5. Frequency 5/100: 95 % interval 1.6–11.3 %.
+  100 fits exclude (95 %) an unseen solution only above ≈ 3 %.
+* Conclusion: 100 exceeded what the criterion needs, not what detection needs. RL-652's suggestion of the score as a flag for
+  study B withdrawn as weak; proposal (NOT decided): set the number of fits by the rarest mode to detect, score secondary.
