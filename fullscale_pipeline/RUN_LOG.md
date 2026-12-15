@@ -9424,3 +9424,15 @@ agreement 0.820 (a priori weights; 772 of 793 persons have ≥ 1 affiliation, me
 relation weights both 1/6 under W1); proposed, awaiting approval. Size of the gaps: articles −0.083 (cross 88 % of within;
 cross q95 0.635 < approach-2 within q5 0.658), organisations −0.138 (77 %; 0.486 < 0.591), child −0.021 (97 %, medians
 equal); the approach gap is ≈ ⅓ (articles) / 70 % (organisations) of approach 2's drop from approach 1's main to second mode.
+
+### RL-650 — 2026-12-15 — Within-approach-1 affiliation check (saved fits only, 4 s)
+Owner: "yes, run the within-approach-1 affiliation check". `fit/affiliation_check_rl650.py` →
+`fit/results/stage4/affiliation_check_rl650.json` (untracked; per-fit means and counts only). 100 approach-1 stage-4 fits, 793
+persons (≥ 2 articles; 772 with ≥ 1 affiliation); fitted weighted author memberships vs derived within the same fit from (A)
+articles only, (F) organisations only, (C) both with the loss's own weights w_r × tie values (w 1/6 each under W1; organisation
+part 38 % of the pull on average), (H) both 50/50. Main mode (95 fits), 1 − mean JS: A 0.820 ± 0.007 (chance-adj 0.699);
+F 0.746 (0.578); C 0.857 ± 0.006 (0.756), C − A +0.036 ± 0.007 (SE 0.0007, higher in 95/95 fits); H 0.845 (0.736). Second
+mode: A 0.820, C 0.850 (+0.030, 5/5). The affiliation part closes 19 % of the unreproduced part (1 − adj 0.301 → 0.244); the
+rest is not explained (not checked). Recommended: report a cross-approach variant (approach-2 article + organisation
+memberships, weights C; yardstick 0.857) beside the article-only main measure; offered as scratch first, then in the script
+after the rerun. Final rerun (owner-submitted) started 02:41, at step 3 by 02:46.
