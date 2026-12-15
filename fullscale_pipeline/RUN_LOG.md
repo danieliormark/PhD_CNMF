@@ -9536,3 +9536,19 @@ RL-462), descriptives alongside, then post-hoc, within / between, methods, appen
 model describe, only unused ones can be tested; no text-only fit found in the records, so no claim of superiority over one.
 CORRECTION to RL-656: K-4 communities were inspected in stage 2 (RL-457 format, `stage2/inspection_K4`, a hold-out fit), so
 "not described yet" holds only for the reported fit. No computation.
+
+### RL-658 — 2026-12-15 — Reporting: order of work APPROVED; descriptive statistics run; qualitative protocol drafted (PROPOSAL)
+Owner: "I approve the order you proposed" (RL-657 Table 3); the outlined qualitative procedure "makes sense"; "the most valuable
+will be the parental hyperedges and longer child hyperedges as they have more atoms together and give more context".
+* `fullscale_pipeline/m1/fit/descriptives_rl658.py` → `fit/results/descriptives/` (JSON + 2 figures, untracked). No fit opened.
+  Articles 2,136; parents 35,983; children 97,850; persons 10,052; organisations 2,511; journals 384. Years (PubMed electronic,
+  else print, else OpenAlex: the only source covering all; agrees with the OpenAlex year on 1,392 of 1,423 comparable) 2019–2026:
+  1/11/41/73/162/321/716/811. Density: parent×child 6.57e-5, child×article 8.38e-4, author×article 5.18e-4, author×affiliation
+  5.26e-4, article×journal 2.60e-3 (missing rows left out). One-sentence articles 29 %; top 10 % of articles hold 54 % of focal
+  sentences; 92 % of persons have one article.
+* Hyperedges: parents in one article 99.1 %, all with a focal atom, median 9 distinct atoms; children ≥ 3 atoms 65,227, 98.0 % in
+  one article, 30.6 % with a focal atom; children 1–2 atoms 32,623, 75.8 %, 7.2 %. Consequence: shared perceptions must be shown
+  by the same trait across articles.
+* Protocol draft `plans/ticket107_layer2/qualitative_protocol.md`: sets A–E per community, one hyperedge per article, community
+  hidden while coding, description before label, abstract check. Trait counts, community comparison and abstract check are NEW
+  measures: need approval. Not decided.

@@ -4075,3 +4075,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-15, RL-654 — Draft report paragraph on approach 1's solution landscape written for owner approval (research-level terms; level-translation table; nothing decided).]*
 
 *[2026-12-15, RL-655 — Calatayud et al. (2019) read in full: our stopping score is a leave-one-out adaptation of their repeated hold-out score; 0.9 is their example value. On subsets of the stage-4 fits it passes from about 16 fits, while a 5 % mode needs 93 fits to be seen at least twice with probability 0.95. Proposal, not decided: size future multi-seed runs by the rarest mode to detect.]*
+
+*[2026-12-15, RL-658 — Reporting: order of work approved by the owner (qualitative analysis with descriptives alongside, post-hoc analysis, interactions within and between communities, methods, appendix). Descriptive statistics of the Psychology data set computed. Qualitative protocol drafted (`plans/ticket107_layer2/qualitative_protocol.md`), not decided.]*
