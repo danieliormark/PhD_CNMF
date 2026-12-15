@@ -9481,3 +9481,19 @@ second 0.957 / between 0.700 (article; child 0.996 / 0.958 / 0.715; independent-
 never induce the same merger. Interpretation: the modes group K-6 communities differently and the K-6 structure agrees with
 the main mode; the second mode is a rarely reached, less supported alternative (loss +0.74 SD, idea coherence −7 SD), to be
 reported, not vetoed. Limits: hold-out fits; one arm; K-6 fits may have small modes; articles and child only.
+
+### RL-654 — 2026-12-15 — draft report paragraph on approach 1's solution landscape (DRAFT, not decided)
+
+Owner: "you can try drafting the paragraph … consider it an exercise in academic writing", with guidance on level-specific
+terms (code/maths, model, research, theory; translate, do not carry a term across levels at face value; saved to memory).
+No computation; numbers re-read from `fit/results/stage4/stage4_analysis.json` and `mode_origin_check_rl653.json`.
+Values used: training loss second − main +0.714 (main-mode seed SD 0.963 → 0.74 SD; SE 0.228 → 3.1 SE), ≈ 0.04 % of the
+total training loss (reported model 1,673.8); L − M idea pairs by mode: main 0.0624 ± 0.0031 (95), second 0.0295 (5),
+difference −10.5 main-mode SD; L − M author / journal / organisation (via authors) differences +0.36 / −0.83 / +1.1 SD;
+model-level cross-approach A_adj main 0.642 vs second 0.397; origin checks as RL-653 (0/50, P 0.08; article nesting 0.613
+vs 0.526, paired −0.087 SD 0.013 → 6.5 SD; merger agreement 0.954 / 0.957 within, 0.700 between, 0.625 reference).
+Draft: three paragraphs (~690 words), research-level terms ("initialisation", "dominant / minor mode", "specification
+with / without an author facet"), plus a level-translation table with tensions (local optimum ≠ second field structure;
+SE over initialisations ≠ inference about the field; idea coherence in-sample; K-6 fits held-out and multimodal). Claim
+"less supported on every criterion" avoided (minor mode reproduces author×article better, +3.6 SD, step 4). Awaiting
+the owner's approval or changes.
