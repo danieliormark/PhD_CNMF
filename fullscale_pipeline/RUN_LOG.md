@@ -9524,3 +9524,15 @@ methods → appendix; new short results section on the selected model; four-ques
 mostly to the appendix. Flagged: community content not described yet (O6 postponed until vetoes read; all seeds passed);
 "no links between communities" must be limited (diagonal cores RL-513; absorption into mixed memberships in planted tests;
 existence test on hold RL-602). Needed from the owner: research questions, type of text, word limit. RL-655 question open.
+
+### RL-657 — 2026-12-15 — Reporting: kinds of claims for an explorative study; next step (PROPOSAL)
+Owner: the outline (RL-656) is "very good"; the research "was originally designed as explorative": CNMF with a soft partition
+to study how scientists perceive LLMs by detecting heterogeneous communities. Data-related claims: (1) qualitative analysis of
+communities (how LLMs are perceived / used; what an LLM is for the authors), (2) post-hoc patterns between perceptions and
+OpenAlex context; beside them, model-related claims. Next step open: descriptives, methods, qualitative analysis or other.
+Proposed, not decided: qualitative analysis first with a protocol fixed beforehand (same questions per community; strongly
+loading + random + mixed articles; description before label; check on abstracts outside the model's input, 1,916 of 2,136,
+RL-462), descriptives alongside, then post-hoc, within / between, methods, appendix. Limits noted: attributes used by the
+model describe, only unused ones can be tested; no text-only fit found in the records, so no claim of superiority over one.
+CORRECTION to RL-656: K-4 communities were inspected in stage 2 (RL-457 format, `stage2/inspection_K4`, a hold-out fit), so
+"not described yet" holds only for the reported fit. No computation.
