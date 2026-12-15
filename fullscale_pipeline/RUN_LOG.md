@@ -9514,3 +9514,13 @@ in the draft for now; the level table is useful; returns to the paragraph later.
   100 fits exclude (95 %) an unseen solution only above ≈ 3 %.
 * Conclusion: 100 exceeded what the criterion needs, not what detection needs. RL-652's suggestion of the score as a flag for
   study B withdrawn as weak; proposal (NOT decided): set the number of fits by the rarest mode to detect, score secondary.
+
+### RL-656 — 2026-12-15 — Reporting: planning order and provisional placement (PROPOSAL)
+Owner: focus moves to reporting (methods, results, appendix), results first; "I would prefer to report approach 1 main mode
+selected seed"; existing manuscript (not in the repo): methods = MetaFac, old Optuna version, model selection principles;
+results = empty sections (descriptives, community structure, between / within interactions). No computation.
+Proposed, not decided: plan claims → placement → community structure → within / between → descriptives → trust in the fit →
+methods → appendix; new short results section on the selected model; four-question placement rule; landscape draft (RL-654)
+mostly to the appendix. Flagged: community content not described yet (O6 postponed until vetoes read; all seeds passed);
+"no links between communities" must be limited (diagonal cores RL-513; absorption into mixed memberships in planted tests;
+existence test on hold RL-602). Needed from the owner: research questions, type of text, word limit. RL-655 question open.
