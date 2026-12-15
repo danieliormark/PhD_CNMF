@@ -9357,3 +9357,14 @@ comparable, RL-609), journal 0.82 / 0.76, child 0.77 / 0.78, parent 0.44 / 0.46.
 apart. By tie-count band: flat except articles with 4–7 ties (0.65 / 0.67 vs 0.78 / 0.81 with 8+). Approach 1 histograms
 for authors/organisations peak just below 1 (second-mode seeds). Between modes (RL-638) main community of p̄ differs
 0.33–0.47 vs draws q95 0.08–0.14.
+
+### RL-646 — 2026-12-15 — RL-645 Table 1 re-explained (owner: columns obscure, "Fit" misleading; no dropped words)
+Owner: "Please reexplain c0lumns in table 1. it is especially obscure and misleading what is behing the Fit … also please do
+not drop words." Re-explanation only, no new numbers: three models predict every fitted cell of a relational matrix
+(uniform: S ÷ number of fitted cells; degree-only: s_i s_j / S; fitted: Σ_k U_row[i,k] · Z_r[k,k] · U_col[j,k]), each scored
+by generalised KL against the same observed cells; the RL-645 columns renamed as (a) reduction of the degree-only model's
+loss relative to the uniform model's loss, (b) reduction of the fitted model's loss relative to the uniform model's loss,
+(c) = (b) − (a), the further reduction from the degree-only to the fitted model in units of the uniform loss, with
+c_r = (c) ÷ (1 − (a)); stated that (a)+(c) is an accounting along the path uniform → degree-only → fitted, not a split of
+the fitted model into an "activity part" and a "community part" (the fitted model does not contain the degree-only model;
+article×article (c) < 0). Writing rule saved for future replies.
