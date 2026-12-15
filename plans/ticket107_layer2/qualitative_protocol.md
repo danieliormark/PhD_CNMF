@@ -183,7 +183,8 @@ reflexive thematic analysis*; ours is not reflexive thematic analysis and should
 - Lists drawn by `fullscale_pipeline/m1/fit/qualitative_lists_rl664.py` (deterministic; order shuffled with seed 658). Key with the
   communities on RDS only: `m1_fits/stage4/_analysis/qualitative_key_rl664/KEY_do_not_open.json`. Not to be opened before the traits are frozen.
 - Forms made by `fit/qualitative_forms_rl664.py` in `plans/ticket107_layer2/qualitative/`: excerpts as cards, titles and traits as
-  tables. **Interface PROPOSED, not decided.**
-- **Proposed clarification of step 2:** coded is what the *sentence* says about the LLM that appears in the hyperedge; the sentences
+  tables, each with a made-up example on top. **Interface DECIDED** (owner 2026-12-15: "Looks good. I would also add a made up
+  example at the top of each files"; RL-665).
+- **Clarification of step 2** (part of the same approval): coded is what the *sentence* says about the LLM that appears in the hyperedge; the sentences
   before and after serve only for understanding.
-- **Proposed:** a trial with E001–E010 before the rest is coded.
+- **Trial first** (part of the same approval): E001–E010 are coded, then the questions are reviewed before the rest is coded.

@@ -29,6 +29,27 @@ G = """# Excerpts {a}–{b} — coding form
 - Do not look up the article, and code the titles only after all 160 excerpts: 37 of the 80 titles belong to one of these articles.
 - Do not group codes yet. Doubts and ideas go into *Note*.
 
+## Example (made up, not part of the data)
+
+**Hyperedge:** chatgpt score student essay · quick · overlook irony
+
+> *Before:* We collected 200 essays from two secondary schools.
+>
+> **Sentence:** ChatGPT scored the students' essays quickly, but it overlooked irony in some texts.
+>
+> *After:* The teachers then discussed the scores in class.
+
+- Name: ChatGPT
+- Role: scores essays
+- People: students (their essays are scored)
+- Comparison: -
+- Judgement: quick, stated as a finding; overlooks irony in some texts, stated as a finding
+- Note: are the teachers users too? Only mentioned after the sentence, so not coded
+
+*Why:* the sentence compares ChatGPT with nothing, so *Comparison* is `-`. It makes two judgements, so they are separated with `;`.
+
+## Excerpts
+
 """
 for q in range(4):
     X = E[q * 40:(q + 1) * 40]; t = G.format(a=X[0]["id"], b=X[-1]["id"])
@@ -47,6 +68,16 @@ Code these after the 160 excerpts. The order is random and the community is hidd
 | Place | Where does the LLM stand in the title? | `subject` (the main subject), `means` (a means to something else), `AI` (only AI or a chatbot is named), `none` |
 | Framing | How is the article presented? | `promise`, `risk`, `question`, `comparison`, `neutral`; several possible, separated by `;` |
 
+## Examples (made up, not part of the data)
+
+| ID | Title | Topic | Place | Framing | Note |
+|---|---|---|---|---|---|
+| example 1 | Can ChatGPT Replace the Teacher? Risks of Automated Essay Scoring | essay scoring in schools | subject | question; risk |  |
+| example 2 | Analysing 10,000 Diary Entries About Sleep With a Large Language Model | sleep in diaries | means | neutral | the LLM is the tool, sleep is the topic |
+| example 3 | Gardening and Well-Being in Older Adults: A Survey | gardening and well-being | none | neutral |  |
+
+## Titles
+
 | ID | Title | Topic | Place | Framing | Note |
 |---|---|---|---|---|---|
 """ + "".join(f"| {t['id']} | {esc(t['title'])} |  |  |  |  |\n" for t in T))
@@ -59,13 +90,21 @@ Fill in after all codes are written (protocol §4a). Excerpts and titles separat
 - Word a trait as a statement, not as a topic. Opposites are separate traits. (Exception: the title question *Topic*.)
 - *ID*: first letter of the question and a number: N (Name), R (Role), P (People), C (Comparison), J (Judgement); titles TT (Topic), TF (Framing).
 
-## Excerpts
+## Examples (made up, not part of the data)
+
+| ID | Name | Definition | Include | Exclude | Example (ID) |
+|---|---|---|---|---|---|
+| example R | The LLM judges what people produce | It scores, rates or classifies something made or said by people | scoring essays; rating answers | people rating the LLM's output; the LLM taking a test itself | "ChatGPT scored the students' essays" |
+| example J | The LLM misses what is meant | It is said to overlook meaning that is not stated literally | overlooks irony; misreads a metaphor | factual errors | "it overlooked irony in some texts" |
+| example TT | School assessment (a topic, so not a statement) | The article is about grading or testing pupils | essay scoring; exams | teaching without assessment | "Can ChatGPT Replace the Teacher? …" |
+
+## Traits of the excerpts
 
 | ID | Name | Definition | Include | Exclude | Example (excerpt ID) |
 |---|---|---|---|---|---|
-| *R0* | *The LLM judges what people produce (invented example, delete)* | *It scores, rates or classifies something made or said by people* | *scoring essays, rating answers* | *people rating the LLM's output* | *–* |
+|  |  |  |  |  |  |
 
-## Titles
+## Traits of the titles
 
 | ID | Name | Definition | Include | Exclude | Example (title ID) |
 |---|---|---|---|---|---|

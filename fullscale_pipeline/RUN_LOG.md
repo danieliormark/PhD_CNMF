@@ -9620,3 +9620,11 @@ table with guidelines above in git. Or maybe 2 tables if we need a table for tra
 * Key with communities only on RDS (read-only), not displayed. No community opened.
 * `fit/qualitative_forms_rl664.py`: cards for excerpts (4 × 40), tables for titles and traits, guidelines on top; refuses to overwrite.
 * Forms and lists NOT committed: they hold article sentences; interface and commit await the owner.
+
+### RL-665 — 2026-12-15 — Coding forms: interface agreed, made-up examples added, forms committed
+Owner: "Looks good. I would also add a made up example at the top of each files" (answer to: cards for excerpts, tables for titles and
+traits, commit including article sentences).
+* Examples added by `fit/qualitative_forms_rl664.py` to all six forms (one card; three titles; three traits), marked as made up. Checked
+  before replacing: forms held no codes yet; no excerpt or title line changed.
+* Forms and lists committed in `plans/ticket107_layer2/qualitative/`. Key stays on RDS, unopened.
+* Next: owner codes E001–E010 as a trial; share of "not stated" per question is then reviewed.
