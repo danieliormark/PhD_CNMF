@@ -9582,3 +9582,17 @@ Owner: "I think 240 titles is too much, so I would probably increase the share o
   half of their membership in k. Coded after the excerpts and counted separately (13.5 % of titles name an LLM).
 * Cost: half-width of the 95 % interval for shares of 30–50 % rises from 13–15 to 16–18 points (excerpts) and 23–25 (titles).
 * Offered: share of titles naming an LLM per community over all 2,136 titles (no coding; NEW measure). Not decided; no community opened.
+
+### RL-662 — 2026-12-15 — Qualitative protocol: material from the core of each community (PROPOSAL)
+Owner: "I propose that titles as well as other hyperedges originate from those strongly associated to each community. We need those
+closer to the "centroid" of each latent space". Random parents (set B) dropped.
+* `fullscale_pipeline/m1/fit/core_selection_rl662.py` (saved fits, numbers only, no words or titles printed; log untracked in
+  `fit/results/descriptives/core_selection_rl662.log`). Reported fit (seed 97), other 94 dominant-mode fits for stability.
+* Share ≥ 0.99: 5,527–7,319 parents and 211–546 articles per community, so share cannot rank. Loading and contribution select nearly the
+  same entities (26–28/30 parents, 9–10/10 children, 18–20/20 articles).
+* Article loading within a community is close to the number of sentences with an LLM term (Spearman 0.87–0.95); 20 strongest articles:
+  median 58–112 such sentences vs 3–6 among eligible ones. The strongest parents are short (median 4–8 words vs 9–10).
+* Without a stability condition one selected parent had the same main community in 5 % of the fits.
+* Proposed rule: share ≥ 0.5; same main community in ≥ 80 % of the other dominant-mode fits; then rank by loading; parents ≥ 6 words,
+  children ≥ 3 words, one hyperedge per article. Per community 30 parents, 10 children, 20 titles. Findings worded "core of the
+  community"; random articles in E and random abstracts kept as the wider check. Not decided; no community opened.

@@ -32,33 +32,51 @@ on an earlier K-4 fit, so the analysis is not fully blind.
 
 ## 3. Material per community
 
-Hyperedges are eligible for community k if at least half of their weighted membership lies in k. *Contribution* = weighted
-membership in k × the hyperedge's total tie weight (stage-4 specification §8).
+Changed in RL-662. Owner (2026-12-15): "titles as well as other hyperedges originate from those strongly associated to each
+community. We need those closer to the 'centroid' of each latent space". The random set B is therefore dropped.
+
+**Selection rule for community k**, the same for hyperedges and articles:
+1. *Belongs mainly to k:* membership share in k of at least 0.5.
+2. *Belongs there reliably:* k is its main community in at least 80 % of the other 94 fits of the dominant mode.
+3. *Ranked by loading:* its value in column k of the factor matrix of its facet, highest first.
+
+Membership share alone cannot rank: in each community thousands of parents and hundreds of articles have a share of 0.99 or more.
+Loading separates them. Ranking by contribution (membership × tie weight, stage-4 specification §8) gives almost the same lists
+(26–28 of 30 parents, 9–10 of 10 children, 18–20 of 20 articles in common).
 
 **Table 2. Material per community.**
 
 | Set | Selection | Number | At most per article |
 |---|---|---|---|
-| A. Parents, strongest | highest contribution | 15 | 1 |
-| B. Parents, random | random among eligible parents outside A, from articles not in A | 15 | 1 |
-| C. Longer child hyperedges with an LLM term (3 or more words) | highest contribution, from articles not in A or B | 10 | 1 |
-| T. Titles | random among articles with at least half of their membership in k, not in A, B or C | 20 | 1 |
-| D. Short child hyperedges (1–2 words) | highest contribution; generic academic phrases (the genre list) left out; shown with their number of articles | 20 | – |
-| E. Articles | 4 with the highest contribution, 4 random with main community k, 4 mixed (largest two memberships within 0.1, k one of them) | 12 | up to 10 sentences |
+| A. Parents | strongest, at least 6 words | 30 | 1 |
+| C. Longer child hyperedges with an LLM term | strongest, at least 3 words | 10 | 1 |
+| T. Titles | titles of the strongest articles | 20 | 1 |
+| D. Short child hyperedges (1–2 words) | strongest; generic academic phrases (the genre list) left out; shown with their number of articles | 20 | – |
+| E. Articles | 4 strongest, 4 random with main community k, 4 mixed (largest two memberships within 0.1, k one of them) | 12 | up to 10 sentences |
 
 - **Titles** (added RL-659 after the owner's remark that titles frame what an article is about; changed RL-661, because the owner
   found 240 separate titles too many): titles now take a third of the 60 items per community, instead of forming a second list of
-  240. They come from other articles than A–C, so every item still stands for a different article. All 2,136 titles are
+  240. They may belong to the same articles as the excerpts (in the test, 7–15 of the 20 per community do). All 2,136 titles are
   available, and none was part of the model's input.
-- Each hyperedge in A–C is shown with its source sentence and the sentence before and after it.
+- **At least 6 words for parents**, because the very strongest parents are short: without the limit the median length of the 30 strongest parents
+  is 4–8 words, against 9–10 among all eligible ones. With the limit it is 9–10, and the parents still come from the top 1–2 %.
+- **The strongest articles are those that write most about LLMs:** within a community, the rank correlation between an article's
+  loading and its number of sentences with an LLM term is 0.87–0.95. The 20 strongest articles have a median of 58–112 such
+  sentences, against 3–6 among all articles belonging mainly to the community.
+- Children are drawn first, then parents from other articles, because children lose more when drawn second.
+- A child hyperedge that occurs in several articles is shown in the sentence of its article with the highest loading in k.
+- Each hyperedge in A and C is shown with its source sentence and the sentence before and after it.
 - The limit of one per article is needed because a tenth of the articles holds 54 % of the sentences with an LLM term.
-- Per community: 40 excerpts (A–C) and 20 titles (T), from 60 different articles. In total: 160 excerpts and 80 titles. If a set has too few eligible hyperedges, we report the
-  smaller number and do not relax the rule.
+- Per community: 40 excerpts (A, C) from 40 different articles, and 20 titles. In total: 160 excerpts and 80 titles. If a set has
+  too few eligible entities, we report the smaller number and do not relax the rule.
+- **What the material stands for:** the most pronounced members of each community, not its average member. Findings are worded
+  "the core of the community". Whether they hold more widely is checked with the random articles in E and the random abstracts
+  in step 7.
 - The random draws use a fixed seed (658).
 
 ## 4. Steps
 
-1. **Read without labels.** The excerpts of sets A–C from all four communities are shuffled into one list. Community, set and
+1. **Read without labels.** The excerpts of sets A and C from all four communities are shuffled into one list. Community, set and
    membership are hidden. *Purpose:* an excerpt is coded for what it says, not for what we expect of its community; and codes
    that sharpen or drift during the work affect all communities alike. *Cost:* the sense of each community as a whole is lost
    during coding; steps 5 and 6 restore it.
@@ -82,19 +100,19 @@ membership in k × the hyperedge's total tie weight (stage-4 specification §8).
    - It is **characteristic** if its share there is also higher than in the other three communities together, with a 95 % interval of
      the difference that excludes 0. Half-width of that interval, for shares of 30–50 %: about 16–18 percentage points for
      excerpts (40 against 120) and 23–25 for titles (20 against 60). Smaller differences cannot be distinguished from chance.
-   - Sets A, B and C are also reported separately: a trait found only in A holds for the strongest hyperedges, not for the
-     community in general.
+   - Because both sides consist of the strongest members, differences between communities will look larger than among all
+     hyperedges. The interval is a guide to size, not an inference to the whole data set.
+   - Sets A and C are also reported separately.
    - For each community, title traits and excerpt traits are reported side by side: what the articles are about, and what an LLM is
-     within them. They come from different articles; titles and text of the same article are compared in step 6.
+     within them. Where title and excerpt come from the same article, they are also compared directly.
 5. **Describe, then label.** From here on, each community is read as a whole, with communities and titles visible. One description per community (up to 200 words) from its shared traits, with at least three
    quotations from different articles. Excerpts that contradict it are listed. The label comes last.
 6. **Read the articles (set E)** to check whether the description holds in longer passages, what mixed articles combine, and
    whether title and text of one article frame the LLM alike.
 7. **Check in the abstracts.** For 1,916 of the 2,136 articles, the abstract was not part of the model's input. For 15 random
-   articles per community, not used in sets A–C, T or E, we note whether the abstract supports, contradicts or does not touch the
+   articles per community, not used in sets A, C, T or E, we note whether the abstract supports, contradicts or does not touch the
    description.
-8. **Stability note.** After coding, we add how often each hyperedge keeps its main community in the 95 fits of the dominant
-   mode. A trait that rests mainly on hyperedges below 50 % is marked as uncertain.
+8. **Stability.** Now part of the selection rule (§3, condition 2), so no separate step is needed for sets A, C, D and T.
 
 ## 4a. How the codes are grouped into traits (step 3; added 2026-12-15, RL-660, PROPOSAL)
 
@@ -130,8 +148,8 @@ reflexive thematic analysis*; ours is not reflexive thematic analysis and should
 **Limits.**
 - With 15 traits and 4 communities there are 60 comparisons. If no community differed, about 1–2 would still be called
   characteristic by chance (2.5 % each, since only higher shares count). Number of comparisons reported beside the result.
-- The 95 % interval assumes random draws. Only set B is random; A and C are chosen by contribution. For them the interval is a
-  guide to the size of a difference, not an inference to all articles.
+- The 95 % interval assumes random draws, and no set is random any more (RL-662). It is a guide to the size of a difference, not
+  an inference to all articles.
 - Grouping by question separates things said together in one excerpt. Step 5 brings them back.
 - The second coder is itself an LLM, coding texts about LLMs, and has seen stage-2 material. Agreement with it shows that the
   cards can be applied by someone else; it does not replace a second human coder.

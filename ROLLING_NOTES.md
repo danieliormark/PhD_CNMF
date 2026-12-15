@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–661)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–662)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -15,7 +15,7 @@
   2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
   sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
   family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
-  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (**RL-661, latest output below**). Step 7 postponed (O6).
+  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (RL-661), material from the core of each community (**RL-662, latest output below**). Step 7 postponed (O6).
   **Final rerun FINISHED** (03:01; reproduces job 26472982 exactly + new blocks; results in `fit/results/stage4/`,
   old copy in `job26472982/`). Mode origin checks done (RL-653). Draft report paragraph on approach 1's solution landscape written
   (RL-654). Owner returns to the draft later; use "approach", not "specification"; its Calatayud sentence must be corrected (RL-655 §4). **Waiting for the owner:** whether study B / full corpus set the number of fits by the rarest mode to detect, stopping score secondary (RL-655). **FOCUS NOW: reporting** (owner 2026-12-15; results section first; owner would prefer to report approach 1's selected fit of the main mode). Proposed, not decided: order claims → results (community structure first) → methods → appendix (RL-656); owner called the outline very good; the research is EXPLORATIVE (no prior research questions): claims = perceptions of LLMs per community (qualitative), post-hoc links with OpenAlex context, model-related. Order of work APPROVED (owner: "I approve the order you proposed"): qualitative analysis + descriptives, post-hoc, within / between, methods, appendix. Owner: parents and longer child hyperedges are the most valuable material. Descriptives done (`fit/descriptives_rl658.py`, `fit/results/descriptives/`, untracked). **Waiting for the owner:** approval of `plans/ticket107_layer2/qualitative_protocol.md` (RL-658; titles added RL-659 at the owner's suggestion); do not open the reported fit's communities before that. Writing rule (owner 2026-12-15): level-specific
@@ -36,40 +36,62 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 
-## Latest output (2026-12-15, fewer items, titles as a third; RL-661)
+## Latest output (2026-12-15, material from the core of each community; RL-662)
 
-Agreed, 480 items would be too many. I understood you as wanting **one set of 240 items, part of them titles**, and changed the draft accordingly.
+I agree for a description of what is distinctive about each community, and I changed the draft: the random parents are gone, and all excerpts and titles now come from the most strongly associated entities. I tested how to select them on the reported fit, looking at numbers only. No words or titles of any community were shown.
 
-**Table 1. Proposed material per community.** *Before* and *now*: number of items you would code. Every item comes from a different article.
+## 1. What "close to the centroid" means in our model
 
-| Set | Before | Now |
+Our communities have no centroid in the strict sense, i.e. the average position of their members. Each community is an axis, and an entity can be close to it in two ways:
+- **Membership share:** how exclusively the entity belongs to the community. This is the direction.
+- **Loading:** its value in the community's column of the factor matrix. This is how far out along the axis it lies.
+
+**Table 1. Invented example with two communities of equal weight.** *Loading*: values in the two columns. *Share*: loading in community 1 divided by the sum of both.
+
+| Parent hyperedge | Loading in 1 | Loading in 2 | Share in 1 | |
+|---|---|---|---|---|
+| P | 0.90 | 0.00 | 1.00 | belongs only to 1 and is strong: **what we want** |
+| Q | 0.10 | 0.00 | 1.00 | belongs only to 1, but hardly shapes it |
+| R | 0.60 | 0.50 | 0.55 | strong, but lies between the two |
+
+Share alone cannot do the selection: in each community, 5,500–7,300 parents and 211–546 articles have a share of 0.99 or more. So I propose to use the share as an entry condition and the loading for ranking.
+
+## 2. Proposed selection rule
+
+An entity is selected for a community if:
+1. its membership share there is at least 0.5;
+2. the community is its main one in at least 80 % of the other 94 fits that found the same main solution;
+3. it has one of the highest loadings among those that remain, with at most one hyperedge per article.
+
+Condition 2 matters. Without it, one test selection included a parent that had the same main community in only 5 % of these fits. Such a hyperedge is not near any centre. With it, the selected entities keep their main community in 95–99 % of the fits on average.
+
+**Table 2. Material per community.** *Place*: median position of the selected entities when all those with a share of at least 0.5 are ranked by loading; range over the four communities.
+
+| Set | Number | Place |
 |---|---|---|
-| A. Strongest parent hyperedges | 20 | 15 |
-| B. Random parent hyperedges | 20 | 15 |
-| C. Longer child hyperedges with an LLM term | 20 | 10 |
-| T. Titles | 60 | 20 |
-| **Per community** | **120** | **60** |
-| **All four communities** | **480** | **240** (160 excerpts, 80 titles) |
+| A. Parent hyperedges, at least 6 words | 30 | top 0.6–1.3 % |
+| C. Longer child hyperedges with an LLM term, at least 3 words | 10 | top 0.1–0.3 % |
+| T. Titles of the strongest articles | 20 | top 1.4–3.2 % |
 
-I reduced the child hyperedges most, because every parent contains an LLM term and shows the whole sentence context.
+The total stays at 160 excerpts and 80 titles. **The minimum of 6 words is my addition:** the 30 strongest parents are short (median 4–8 words, against 9–10 among all that belong mainly to the community), and you wanted hyperedges that give more context.
 
-**Two choices behind this**
-- **Titles come from other articles than the excerpts**, drawn at random from articles with at least half of their membership in the community. This way we still cover 60 articles per community. The cost is that title and excerpt of the same article are no longer compared, except in the 12 articles per community that you read more fully.
-- **Titles are coded after the excerpts and counted separately.** Only 13.5 % of all titles name an LLM. Most would therefore be "not stated" for role and judgement, and counting them together with the excerpts would make every trait look rarer than it is.
+Titles may now belong to the same articles as the excerpts, which is the case for 7–15 of the 20. This lets us compare title and excerpt directly.
 
-**What we lose: only larger differences between communities can be detected**
+## 3. What this choice means for the findings
 
-**Table 2. Smallest difference we can distinguish from chance.** In percentage points, between a trait's share in one community and its share in the other three together, for traits found in 30–50 % of items (95 % interval).
+- **The strongest articles are those that write most about LLMs.** The 20 strongest have a median of 58–112 sentences with an LLM term, against 3–6 among all articles belonging mainly to the community. Within a community, loading and number of such sentences are almost the same ranking (rank correlation 0.87–0.95). So the titles will show what LLM-centred articles are about, not articles that mention LLMs in passing.
+- **We describe the core, not the average member.** The text should say "the core of the community". Differences between communities will also look larger than they are among all hyperedges.
+- **The wider check remains.** The 4 random articles you read and the 15 random abstracts per community show whether the description of the core also holds for more ordinary members. With the random parents gone, I would not drop these.
 
-| | Before | Now |
+**Table 3. "Centroid" at each level.**
+
+| Level | Term | Watch out for |
 |---|---|---|
-| Excerpts | 13–15 (60 against 180) | 16–18 (40 against 120) |
-| Titles | 13–15 (60 against 180) | 23–25 (20 against 60) |
+| Code/maths | largest values in a column of the factor matrix | not an average, so not a centroid as in k-means |
+| Model | highest loading, with a clear and stable main community | for articles, mostly reflects how much they write about LLMs |
+| Research | the core of the community | not its typical member |
+| Theory | associations that most distinguish this way of perceiving LLMs | distinctive does not mean widely shared |
 
-For example, suppose 50 % of the titles in one community state a risk. The share in the other three would have to be about 25 % or lower before we could call this characteristic. I think that is acceptable for an explorative study: the excerpts carry the main findings, and the titles mostly show what the articles are about.
+The 0.5, 80 % and 6-word limits are my proposals, not literature values. The [protocol draft](plans/ticket107_layer2/qualitative_protocol.md) is updated (section 3, RL-662), and the test is in [core_selection_rl662.py](fullscale_pipeline/m1/fit/core_selection_rl662.py).
 
-**A possible addition that needs no coding from you:** I can count how many titles name an LLM in each community, using all 2,136 titles. This would make up for the small number of coded titles on that one point.
-
-The [protocol draft](plans/ticket107_layer2/qualitative_protocol.md) is updated (RL-661). The grouping procedure stays the same.
-
-Do you approve the protocol in this form, with 160 excerpts and 80 titles, the new measures (trait counts and their comparison between communities, title coding, abstract check, agreement between coders) and the automatic count of titles naming an LLM, so that I can prepare the two shuffled lists?
+Do you approve the protocol with this selection rule, 160 excerpts and 80 titles, and the new measures (trait counts and their comparison between communities, title coding, abstract check, agreement between coders, automatic count of titles naming an LLM), so that I can prepare the two shuffled lists?
