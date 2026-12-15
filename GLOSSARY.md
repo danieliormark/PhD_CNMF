@@ -1760,6 +1760,24 @@ is the same fit as one common re-mixing of all its entities (E13). Mixing concen
 is not; that contrast is what the homogeneity measurement (term 12) uses. A mixed entity of such a facet has tie cells in
 both dimensions by construction (its loadings follow its own ties), so that per-entity fact separates nothing.
 
+### E16. What is the difference between an entity's loading and its membership share?
+*(2026-12-15, owner: "what is the difference between the loading and memnership share? I thought that they are the same."; concepts
+only; terms 13 and 14; RL-663.)* The share is calculated from the loadings, but they answer different questions. **Loading** (cell
+u_ik of a factor matrix): how prominent is entity i on dimension k, compared with other entities of its facet? Compare **down a
+column**. **Membership share** p_ik: how is entity i divided between the dimensions? Compare **along a row**; the K shares sum to 1.
+
+$$p_{ik} = \frac{u_{ik}\, w_k}{\sum_{l=1}^{K} u_{il}\, w_l}$$
+
+(u_ik: loading after scaling each column to length 1; w_k: column weight, the same for all entities of the facet.)
+
+**Worked example (made up; equal weights).** Articles P (0.90, 0.00), Q (0.10, 0.00), R (0.42, 0.42), S (0.00, 0.91). Shares in
+community 1: P 0.90/0.90 = 1.00; Q 0.10/0.10 = 1.00; R 0.42/0.84 = 0.50; S 0. P and Q have the same share, but P is far more
+prominent: dividing by the row sum removes the entity's size. R is more prominent in community 1 than Q, yet belongs to it only half.
+
+**When to use which.** Share: does the entity belong to k, and how exclusively? Loading: which of the entities that belong to k
+are most prominent in it? **Limits.** Raw loadings can be compared only within one column (the scale of a column is not
+determined). For articles the loading largely follows how many ties they have; a high loading is therefore not a closer fit.
+
 ## Measures on membership distributions — preferred uses
 
 *Convention recorded 2026-11-18 at the owner's request ("record the preferred measures for how entities' community

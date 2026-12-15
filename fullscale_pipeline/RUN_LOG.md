@@ -9596,3 +9596,15 @@ closer to the "centroid" of each latent space". Random parents (set B) dropped.
 * Proposed rule: share ≥ 0.5; same main community in ≥ 80 % of the other dominant-mode fits; then rank by loading; parents ≥ 6 words,
   children ≥ 3 words, one hyperedge per article. Per community 30 parents, 10 children, 20 titles. Findings worded "core of the
   community"; random articles in E and random abstracts kept as the wider check. Not decided; no community opened.
+
+### RL-663 — 2026-12-15 — Loading vs membership share explained; no repetition between children and parents (PROPOSAL)
+Owner: asked how loading and membership share differ; and "for longer child hyperedges i think its good it they won't be members of
+(longer) parental hyperedges. otherwise we will lose information".
+* GLOSSARY E16 added (loading compared down a column, share along a row). Reported fit: among articles with share ≥ 0.99 loadings differ
+  5- to 11-fold (p90 ÷ p10), parents about 2-fold.
+* `core_selection_rl662.py` extended (nested membership from `raw_parent_child_nested`; a first version matched keys by text, found
+  no member at all and was wrong). Test selection: 0/10 selected children are members of a selected parent (parents come from other
+  articles); by words 0–2/10 lie inside a selected parent and 0–2/10 inside another selected child.
+* Rule drafted: skip a parent that contains all words of a selected child (median parent loading falls ≤ 2 %); of two children keep
+  the longer (cost not tested). Stricter version (children in no parent of ≥ 6 words): 201–378 eligible per community, median loading
+  26–37 % of the present; not proposed. Not decided; no community opened.

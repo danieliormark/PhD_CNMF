@@ -110,3 +110,37 @@ print("articles by sentences with an LLM term: share of all sentences held by th
 from scipy.stats import spearmanr
 for k in range(K):
     o = W["article"]["P"][:, k] >= .5; print(f" k{k} rank correlation article loading with number of LLM sentences {spearmanr(U['article'][o,k], a_sent[o])[0]:.2f}; parent loading with words {spearmanr(U['parent'][W['parent']['P'][:,k]>=.5,k], p_words[W['parent']['P'][:,k]>=.5])[0]:.2f}")
+# ---- RL-663 (owner 2026-12-15): longer child hyperedges should not be members of the (longer) parents; loading vs share
+print("\n== RL-663: children inside parents; loading against share")
+ci = {c: i for i, c in enumerate(CH)}
+c_par = [set() for _ in CH]; c_cous = np.zeros(len(CH), bool); p_kid = [set() for _ in P_]; p_at = [frozenset() for _ in P_]
+for u in units:
+    for pk, kids in u["parents"]:
+        a = frozenset().union(*kids); p_at[pi[pk]] = a
+# nested membership from the build's own matrix (a first version matched keys by text and found none: wrong)
+Xn = load("raw_parent_child_nested"); Xn = Xn if Xn.shape[0] == len(CH) else Xn.T.tocsr(); Xc = load("raw_parent_child_cousin"); Xc = Xc if Xc.shape[0] == len(CH) else Xc.T.tocsr()
+for X_ in (Xn, Xc): X_.eliminate_zeros()
+c_par = [set(Xn.indices[Xn.indptr[i]:Xn.indptr[i + 1]]) for i in range(len(CH))]; c_cous = np.diff(Xc.indptr) > 0
+miss_ = sum(not (frozenset(at[j]) <= p_at[i]) for j in np.nonzero(c_ok)[0][:3000] for i in c_par[j]); print("check: nested child whose words are not all in its parent (first 3,000 children)", miss_)
+np_ = np.array([len(x) for x in c_par]); lng = np.array([any(p_words[i] >= 6 for i in x) for x in c_par])
+same = np.array([any(p_words[i] == c_words[j] for i in c_par[j]) for j in range(len(CH))])
+print(f"longer children with an LLM term {c_ok.sum()}: only as cousin {((np_==0)&c_cous)[c_ok].mean():.3f}; in at least one parent {np.mean(np_[c_ok]>0):.3f}; in a parent of >= 6 words {lng[c_ok].mean():.3f}; only in shorter parents {((np_>0)&~lng)[c_ok].sum()}; some parent has no other word {same[c_ok].mean():.3f}")
+cs = [frozenset(x) for x in at]
+for k in range(K):
+    ok = {x: kind[x][0] & (W[x]["P"][:, k] >= .5) & (H[x] >= .8) for x in kind}; ok["parent"] &= p_words >= 6
+    c, seen = pick(U["child"][:, k], ok["child"], c_art, 10); p, _ = pick(U["parent"][:, k], ok["parent"], p_art, 30, seen)
+    key_in = sum(bool(c_par[j] & set(p)) for j in c); word_in = sum(any(cs[j] <= p_at[i] for i in p) for j in c); cc = sum(any(cs[j] < cs[l] for l in c) for j in c)
+    # without the rule that parents come from other articles than the children
+    p0, _ = pick(U["parent"][:, k], ok["parent"], p_art, 30); key0 = sum(bool(c_par[j] & set(p0)) for j in c); w0 = sum(any(cs[j] <= p_at[i] for i in p0) for j in c)
+    # word rule: no selected child whose words all occur in a selected parent (parents first or children first)
+    bad = lambda i: any(cs[j] <= p_at[i] for j in c)
+    ok2 = ok["parent"] & ~np.array([bool(ok["parent"][i]) and bad(i) for i in range(len(P_))]); p2, _ = pick(U["parent"][:, k], ok2, p_art, 30, seen)
+    ok3 = ok["child"] & ~lng; c3, _ = pick(U["child"][:, k], ok3, c_art, 10)
+    md = lambda x, g: np.median(U[x][g, k]) if len(g) else np.nan
+    print(f" k{k}: selected children that are members of a selected parent {key_in}/10 (without separate articles {key0}); all words inside a selected parent {word_in}/10 (without separate articles {w0}); inside another selected child {cc};"
+          f" word rule: parents n {len(p2)}, loading kept {md('parent',p2)/md('parent',p):.2f}; children only in parents < 6 words: eligible {ok3.sum()}, loading kept {md('child',c3)/md('child',c):.2f}; median words {np.median(c_words[c]):.0f} vs {np.median(c_words[c3]) if c3 else 0:.0f}")
+for x in kind:
+    print(x, "community weights", np.round(W[x]["w"] / W[x]["w"].sum(), 3))
+    for k in range(K):
+        g = kind[x][0] & (W[x]["P"][:, k] >= .99); un = U[x][:, k] / np.linalg.norm(U[x][:, k]); e = kind[x][0] & (W[x]["P"][:, k] >= .5)
+        print(f"  k{k}: share >= .99 n {g.sum()}: normalised loading p10 {np.percentile(un[g],10):.2e} p90 {np.percentile(un[g],90):.2e} max {un[g].max():.2e} ratio p90/p10 {np.percentile(un[g],90)/np.percentile(un[g],10):.0f}; rank correlation share-loading among eligible {spearmanr(W[x]['P'][e,k],un[e])[0]:.2f}")

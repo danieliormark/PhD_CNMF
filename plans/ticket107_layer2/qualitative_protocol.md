@@ -63,7 +63,14 @@ Loading separates them. Ranking by contribution (membership × tie weight, stage
 - **The strongest articles are those that write most about LLMs:** within a community, the rank correlation between an article's
   loading and its number of sentences with an LLM term is 0.87–0.95. The 20 strongest articles have a median of 58–112 such
   sentences, against 3–6 among all articles belonging mainly to the community.
-- Children are drawn first, then parents from other articles, because children lose more when drawn second.
+- Children are drawn first, then parents from articles that contain none of the selected children, because children lose more
+  when drawn second. A selected child is therefore never a member of a selected parent.
+- **No repetition** (RL-663; owner 2026-12-15: longer child hyperedges should not "be members of (longer) parental hyperedges.
+  otherwise we will lose information"). A parent that contains all words of a selected child is skipped and the next strongest
+  taken (in the test 0–2 of 10 children were affected; median loading of the parents falls by at most 2 %). If one child contains
+  all words of another, the longer one is kept. *Not done:* excluding children that belong to any longer parent, selected or not.
+  All longer children with an LLM term belong to a parent, 92 % to one of 6 or more words; the median loading of the selected ones
+  would fall to 26–37 %.
 - A child hyperedge that occurs in several articles is shown in the sentence of its article with the highest loading in k.
 - Each hyperedge in A and C is shown with its source sentence and the sentence before and after it.
 - The limit of one per article is needed because a tenth of the articles holds 54 % of the sentences with an LLM term.

@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–662)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–663)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -15,7 +15,7 @@
   2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
   sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
   family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
-  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (RL-661), material from the core of each community (**RL-662, latest output below**). Step 7 postponed (O6).
+  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (RL-661), material from the core of each community (RL-662), loading vs share + no repetition (**RL-663, latest output below**). Step 7 postponed (O6).
   **Final rerun FINISHED** (03:01; reproduces job 26472982 exactly + new blocks; results in `fit/results/stage4/`,
   old copy in `job26472982/`). Mode origin checks done (RL-653). Draft report paragraph on approach 1's solution landscape written
   (RL-654). Owner returns to the draft later; use "approach", not "specification"; its Calatayud sentence must be corrected (RL-655 §4). **Waiting for the owner:** whether study B / full corpus set the number of fits by the rarest mode to detect, stopping score secondary (RL-655). **FOCUS NOW: reporting** (owner 2026-12-15; results section first; owner would prefer to report approach 1's selected fit of the main mode). Proposed, not decided: order claims → results (community structure first) → methods → appendix (RL-656); owner called the outline very good; the research is EXPLORATIVE (no prior research questions): claims = perceptions of LLMs per community (qualitative), post-hoc links with OpenAlex context, model-related. Order of work APPROVED (owner: "I approve the order you proposed"): qualitative analysis + descriptives, post-hoc, within / between, methods, appendix. Owner: parents and longer child hyperedges are the most valuable material. Descriptives done (`fit/descriptives_rl658.py`, `fit/results/descriptives/`, untracked). **Waiting for the owner:** approval of `plans/ticket107_layer2/qualitative_protocol.md` (RL-658; titles added RL-659 at the owner's suggestion); do not open the reported fit's communities before that. Writing rule (owner 2026-12-15): level-specific
@@ -36,62 +36,53 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 
-## Latest output (2026-12-15, material from the core of each community; RL-662)
+## Latest output (2026-12-15, loading vs share; children outside the selected parents; RL-663)
 
-I agree for a description of what is distinctive about each community, and I changed the draft: the random parents are gone, and all excerpts and titles now come from the most strongly associated entities. I tested how to select them on the reported fit, looking at numbers only. No words or titles of any community were shown.
+## 1. Loading and membership share
 
-## 1. What "close to the centroid" means in our model
+They are closely related, because the share is calculated from the loadings, but they answer different questions:
+- **Loading:** how strongly does this entity stand out *within the community*? You compare entities **down a column** of the factor matrix.
+- **Membership share:** how is this entity *divided between the communities*? You compare communities **along a row**.
 
-Our communities have no centroid in the strict sense, i.e. the average position of their members. Each community is an axis, and an entity can be close to it in two ways:
-- **Membership share:** how exclusively the entity belongs to the community. This is the direction.
-- **Loading:** its value in the community's column of the factor matrix. This is how far out along the axis it lies.
+The share of entity i in community k is its loading there, multiplied by the community's weight, divided by the same products summed over all communities:
 
-**Table 1. Invented example with two communities of equal weight.** *Loading*: values in the two columns. *Share*: loading in community 1 divided by the sum of both.
+$$p_{ik} = \frac{u_{ik}\, w_k}{\sum_{l=1}^{K} u_{il}\, w_l}$$
 
-| Parent hyperedge | Loading in 1 | Loading in 2 | Share in 1 | |
+- $u_{ik}$: the loading of entity i on community k, after scaling each column to length 1.
+- $w_k$: the weight of community k, the same for all entities of one type (e.g. all articles).
+
+**Table 1. Invented example: four articles, two communities with equal weights.** *Share in 1* = loading in 1 ÷ sum of the row.
+
+| Article | Loading in 1 | Loading in 2 | Calculation | Share in 1 |
 |---|---|---|---|---|
-| P | 0.90 | 0.00 | 1.00 | belongs only to 1 and is strong: **what we want** |
-| Q | 0.10 | 0.00 | 1.00 | belongs only to 1, but hardly shapes it |
-| R | 0.60 | 0.50 | 0.55 | strong, but lies between the two |
+| P: 100 sentences about LLMs, all fitting community 1 | 0.90 | 0.00 | 0.90 / 0.90 | 1.00 |
+| Q: 2 such sentences, both fitting community 1 | 0.10 | 0.00 | 0.10 / 0.10 | 1.00 |
+| R: 60 sentences, half fitting each community | 0.42 | 0.42 | 0.42 / 0.84 | 0.50 |
+| S: 100 sentences, all fitting community 2 | 0.00 | 0.91 | 0.00 / 0.91 | 0.00 |
 
-Share alone cannot do the selection: in each community, 5,500–7,300 parents and 211–546 articles have a share of 0.99 or more. So I propose to use the share as an entry condition and the loading for ranking.
+- **P and Q have the same share but very different loadings.** Dividing by the row sum removes the entity's size, so the share no longer shows that P contributes far more to community 1.
+- **R has a higher loading than Q but a lower share.** It is more prominent in community 1, but belongs to it only half.
 
-## 2. Proposed selection rule
+**In the reported fit:** among the articles with a share of at least 0.99, loadings still differ 5- to 11-fold (90th against 10th percentile, depending on the community). For parents the factor is about 2. This is why we need both: the share shows *that* an entity belongs to a community, and the loading *how prominent* it is there.
 
-An entity is selected for a community if:
-1. its membership share there is at least 0.5;
-2. the community is its main one in at least 80 % of the other 94 fits that found the same main solution;
-3. it has one of the highest loadings among those that remain, with at most one hyperedge per article.
+## 2. Longer child hyperedges outside the selected parents
 
-Condition 2 matters. Without it, one test selection included a parent that had the same main community in only 5 % of these fits. Such a hyperedge is not near any centre. With it, the selected entities keep their main community in 95–99 % of the fits on average.
+I agree: a child inside a selected parent would show you the same words twice and waste one of the 40 excerpts. I checked this on the test selection.
 
-**Table 2. Material per community.** *Place*: median position of the selected entities when all those with a share of at least 0.5 are ranked by loading; range over the four communities.
+**Table 2. Overlap among the 10 selected children per community.** *Range*: lowest to highest number over the four communities.
 
-| Set | Number | Place |
-|---|---|---|
-| A. Parent hyperedges, at least 6 words | 30 | top 0.6–1.3 % |
-| C. Longer child hyperedges with an LLM term, at least 3 words | 10 | top 0.1–0.3 % |
-| T. Titles of the strongest articles | 20 | top 1.4–3.2 % |
+| Kind of overlap | Range |
+|---|---|
+| The child is a member of a selected parent | 0 of 10 |
+| All words of the child also occur in a selected parent from another article | 0–2 of 10 |
+| All words of the child also occur in another selected child | 0–2 of 10 |
 
-The total stays at 160 excerpts and 80 titles. **The minimum of 6 words is my addition:** the 30 strongest parents are short (median 4–8 words, against 9–10 among all that belong mainly to the community), and you wanted hyperedges that give more context.
+The first kind cannot occur, because the parents are drawn from articles that do not contain the selected children. The other two can, so I added a **no-repetition rule**:
+- If a parent contains all words of a selected child, we skip that parent and take the next strongest. In the test this costs almost nothing: the typical (median) loading of the selected parents falls by at most 2 %.
+- If one child contains all words of another, we keep the longer one and take the next strongest child. I have not tested the cost of this part.
 
-Titles may now belong to the same articles as the excerpts, which is the case for 7–15 of the 20. This lets us compare title and excerpt directly.
+**A stricter version would not work well.** We could exclude every child that is a member of *any* longer parent, selected or not. But every longer child with an LLM term belongs to at least one parent, and 92 % belong to a parent of 6 or more words. Only 201–378 children per community would remain, and the typical loading of the 10 selected would fall to 26–37 % of its present value. We would move away from the core, which is what you wanted to avoid. I therefore understood your point as "not inside the parents we select".
 
-## 3. What this choice means for the findings
+The [protocol draft](plans/ticket107_layer2/qualitative_protocol.md) now contains the rule, and the explanation of loading and share is in the [glossary](GLOSSARY.md) as E16 (RL-663).
 
-- **The strongest articles are those that write most about LLMs.** The 20 strongest have a median of 58–112 sentences with an LLM term, against 3–6 among all articles belonging mainly to the community. Within a community, loading and number of such sentences are almost the same ranking (rank correlation 0.87–0.95). So the titles will show what LLM-centred articles are about, not articles that mention LLMs in passing.
-- **We describe the core, not the average member.** The text should say "the core of the community". Differences between communities will also look larger than they are among all hyperedges.
-- **The wider check remains.** The 4 random articles you read and the 15 random abstracts per community show whether the description of the core also holds for more ordinary members. With the random parents gone, I would not drop these.
-
-**Table 3. "Centroid" at each level.**
-
-| Level | Term | Watch out for |
-|---|---|---|
-| Code/maths | largest values in a column of the factor matrix | not an average, so not a centroid as in k-means |
-| Model | highest loading, with a clear and stable main community | for articles, mostly reflects how much they write about LLMs |
-| Research | the core of the community | not its typical member |
-| Theory | associations that most distinguish this way of perceiving LLMs | distinctive does not mean widely shared |
-
-The 0.5, 80 % and 6-word limits are my proposals, not literature values. The [protocol draft](plans/ticket107_layer2/qualitative_protocol.md) is updated (section 3, RL-662), and the test is in [core_selection_rl662.py](fullscale_pipeline/m1/fit/core_selection_rl662.py).
-
-Do you approve the protocol with this selection rule, 160 excerpts and 80 titles, and the new measures (trait counts and their comparison between communities, title coding, abstract check, agreement between coders, automatic count of titles naming an LLM), so that I can prepare the two shuffled lists?
+Do you approve the protocol with the selection rule, the no-repetition rule, 160 excerpts and 80 titles, and the new measures (trait counts and their comparison between communities, title coding, abstract check, agreement between coders, automatic count of titles naming an LLM), so that I can prepare the two shuffled lists?
