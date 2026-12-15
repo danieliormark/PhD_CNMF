@@ -9463,3 +9463,21 @@ larger seed noise (TVD 0.34 / 0.35 vs 0.23 / 0.22, RL-478), small modes already 
 no trigger stated for the reserve, so a rule must precede any run. Proposed instead (awaiting approval): on saved stage-3 fits,
 (i) does the second mode appear among K-4 fits at the stage-4 settings; (ii) are the two K-4 modes different mergers of K-6
 communities (nesting, RL-469/470).
+
+### RL-653 — 2026-12-15 — Final stage-4 analysis FINISHED (reproduces job 26472982); origin checks of approach 1's second mode on saved stage-3 fits
+Final rerun (RL-652) finished 03:01: `fit/results/stage4/stage4_analysis.json` identical to job 26472982 outside the new blocks
+(0 differing values; job-26472982 copy in `fit/results/stage4/job26472982/`); new blocks present (modes_compared, uniform_model,
+person-agreement SD, L − M); L − M equals RL-649; person agreement main mode cross 0.700 (SD over pairs 0.016) vs approach-1
+seed pairs 0.760 (0.021).
+Owner: "yes, run the two checks on the saved stage-3 fits". `fit/mode_origin_check_rl653.py` →
+`fit/results/stage4/mode_origin_check_rl653.json` (untracked; 7 min; no fits). (i) 50 stage-3 K-4 J2 fits per approach placed by
+the stage-4 distance d: approach 1 50 / 0 / 0 (main / second / none), nearest main-mode seed d 0.303 / 0.326 / 0.389 (stage-4
+own-mode yardstick 0.256 / 0.278 / 0.321), nearest second-mode seed 0.629 / 0.674 / 0.730 (= stage-4 between-mode 0.655 /
+0.677 / 0.692); approach 2 50 in its family. Not evidence of a new mode: P(0 of 50 | 5 %) = 0.08, Fisher one-sided 0 / 50 vs
+5 / 100 p = 0.13; same fits as stage 2. (ii) 100 stage-4 approach-1 seeds × 50 stage-3 K-6 J2 fits: nesting of K-6 into K-4
+communities, article main 0.613 vs second 0.526 (paired −0.087, SD 0.013, SE 0.002; chance 0.355; adjusted 0.399 / 0.283;
+mixed 0.50 / 0.61), child 0.567 vs 0.523 (−0.044); merger agreement over the 15 K-6 community pairs within main 0.954 / within
+second 0.957 / between 0.700 (article; child 0.996 / 0.958 / 0.715; independent-uniform reference 0.625); medoids 83 and 31
+never induce the same merger. Interpretation: the modes group K-6 communities differently and the K-6 structure agrees with
+the main mode; the second mode is a rarely reached, less supported alternative (loss +0.74 SD, idea coherence −7 SD), to be
+reported, not vetoed. Limits: hold-out fits; one arm; K-6 fits may have small modes; articles and child only.

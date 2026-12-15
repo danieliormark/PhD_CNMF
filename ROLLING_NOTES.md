@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–652)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–653)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -15,20 +15,19 @@
   2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
   sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
   family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
-  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (**RL-652, latest output below**). Step 7 postponed (O6).
-  **Final rerun RESUBMITTED by the owner** (script with L − M; running at 02:59, past step 5). When it finishes:
-  check it reproduces job 26472982 (copy in `fit/results/stage4/job26472982/`) plus the new blocks. Cross-approach person
-  variant left out (recommended RL-651; owner resubmitted). **Waiting for the owner:** approve or not the two saved-fit checks
-  (second mode among stage-3 K-4 fits; K-4 modes as mergers of K-6 communities). No mode-count veto, no K-6 stage 4 (opinion).
+  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (**RL-653, latest output below**). Step 7 postponed (O6).
+  **Final rerun FINISHED** (03:01; reproduces job 26472982 exactly + new blocks; results in `fit/results/stage4/`,
+  old copy in `job26472982/`). Mode origin checks done (RL-653). **Waiting for the owner:** whether I draft the report
+  paragraph on approach 1's solution landscape (minor mode, loss, coherence, origin checks). No mode-count veto, no K-6
+  stage 4 (opinion RL-652, supported by RL-653).
 * **Key results:** approach 1 has two modes (95 + 5 seeds; second mode seeds 11/31/72/79/89, medoid 31); reported models seed
   97 (approach 1) and 64 (approach 2); approach 2 one family; approach 2 agrees with approach 1's main mode (A_adj 0.642) not
   the second (0.397); the mode switch moves firmly placed entities (communities 0/2/3 recombined, community 1 shared).
 * **Decided 2026-12-15:** correlation of tie co-membership between two fits (GLOSSARY, RL-640); linked-minus-unlinked
   co-membership difference L − M (GLOSSARY, RL-649).
-* **Script changes not yet run on the stage-4 fits:** `fit/stage4_analysis.py` blocks `modes_compared` (RL-641/642),
-  `uniform_model` and person-agreement SD (RL-648), L − M (RL-651), all smoke-tested; final rerun resubmitted (RL-652).
-* **Open questions to the owner:** Holm vs no correction for between-mode comparisons; stage-2/3 check whether the second
-  mode existed earlier (offered); swap-fit classification to stage-4 modes (offered, after the swap is fitted).
+* **Script final and run:** `fit/stage4_analysis.py` with `modes_compared` (RL-641/642), `uniform_model`, person-agreement SD
+  (RL-648), L − M (RL-651); final run finished RL-653.
+* **Open questions to the owner:** Holm vs no correction for between-mode comparisons; swap-fit classification to stage-4 modes (offered, after the swap is fitted).
 * **Graded swap BUILT, not submitted:** `bash fit/slurm/stage4_swap.sh` (80 fits).
 * **Still open (older):** O2/O3 parts not agreed; GLOSSARY subscript conversion; K-6 reserve trigger; study B (RL-616);
   paused link work; job-26123985 comparison (outputs not committed); RL-544; α (2.6).
@@ -36,73 +35,98 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 
-## Latest output (2026-12-15, reply to "should the number of modes be a veto / run stage 4 at K 6?"; RL-652)
+## Latest output (2026-12-15, reply to "yes, run the two checks on the saved stage-3 fits"; RL-653)
 
-Your resubmitted job is running: at 02:59 it had passed step 5 and the modes comparison. I will read it when it finishes.
+## First: your rerun has finished and reproduces the earlier results
 
-## Short answer
+- **Timing:** the job finished at 03:01.
+- **Reproduction:** outside the new blocks, its `stage4_analysis.json` is identical to job 26472982's, with 0 differing values.
+- **New blocks, all present:**
+  - modes compared (RL-641/642);
+  - the uniform model (RL-648);
+  - the person-agreement SD (RL-648);
+  - L − M (RL-651).
+- **L − M values** equal those given in RL-649.
+- **The SDs for step 6 Table 2 (main mode):** the cross-approach person agreement (0.700) has an SD over pairs of 0.016, and approach 1's seed-pair agreement (0.760) has 0.021. The gap of 0.060 is therefore about 3–4 times the pair-to-pair spread.
 
-- **Number of modes as a veto: no.** It does not measure instability on its own, and adding it now would change a pre-registered rule after seeing the result.
-- **A stage-4 run at K 6: not for this purpose.** What we already know predicts a more multimodal landscape at K 6, not a cleaner one. There is also no rule saying what a K-6 result would change.
-- **The concern behind both questions is worth a cheaper check on fits we already have** (proposal at the end).
+## The two checks on the saved stage-3 fits (RL-653)
 
-## 1. Should the number of modes be a veto?
+Script: `fit/mode_origin_check_rl653.py`. Output: `fit/results/stage4/mode_origin_check_rl653.json` (untracked like the other stage-4 results). It ran in 7 min and fitted nothing.
 
-**What the stage-4 landscape is.**
-- Approach 1: a main mode of 95 seeds and a second mode of 5 seeds.
-- Approach 2: one family of 100 seeds.
-- **The pre-registered landscape check passed in both approaches.** This is the stopping score of Calatayud et al. (2019): the share of seeds that fall into a mode found among the other seeds. It is 1.0 in both, so the pre-registered top-up of 50 seeds did not fire.
-- **The two modes do not come from a single facet.** Leaving out any one facet still gives two clusters of seeds in approach 1.
-- **The second mode's fits are slightly worse.** Their training loss is 0.71 higher than the main mode's mean. That is 0.74 main-mode seed SD, or 3.1 SE of the difference.
+### (i) Did approach 1's second mode exist before stage 4?
 
-**Why I would not make it a veto.**
-1. **The count depends on how hard we look.** It depends on the number of seeds and on the two clustering settings (distance ≤ 0.5 for the same solution, at least 5 seeds per mode).
-   - Stage 2 saw no mode at K 4 in 50 fits per approach. It could only exclude modes reached by more than about 6 % of seeds.
-   - Stage 4 used 100 seeds precisely to find modes of about 5 %, and found one.
-   - A veto on the count would penalise the more thoroughly sampled model.
-2. **Multiple modes are an expected property of non-convex models like ours.** The methodological literature treats them as something to explore and report, not as grounds for rejecting a model.
-   - Roberts, Stewart & Tingley (2016) on local modes of topic models.
-   - Calatayud et al. (2019), whose stopping score we use, on exploring the solution landscape in community detection.
-   - Kopelman et al. (2015), whose CLUMPAK software groups repeated runs of mixed-membership clustering into major and minor modes and reports both.
-3. **Instability in the worrying sense means noise:** seeds that disagree with each other at random. Approach 1 does not look like that.
-   - 95 % of seeds reach one solution, whose seeds agree with each other (A_adj 0.659 within the main mode).
-   - The 5 other seeds agree with each other at least as well (0.676) on a distinct, reproducible alternative. It reorganises the semantic side: communities 0, 2 and 3 are recombined, community 1 is shared.
-   - This is a structured landscape: one dominant solution and one minor alternative that the data also support. That is a finding about the data, not a failure of the model.
-4. **The vetoes were fixed before stage 4 was read** (RL-631/632). A new veto now would fire only on approach 1, and we would be choosing it knowing that. That is a rule changed after seeing the result.
+**Method.** I took the 50 stage-3 K-4 fits per approach at the stage-4 settings (W1, J2, A0; 10 hold-out groups × 5 seeds).
+- **Distance:** each fit was compared with all 100 stage-4 seeds of its approach by the stage-4 distance between two fits. It is $d$ = 1 − the smallest normalised purity over communities and facets, after joint matching; $d \le 0.5$ means the same solution.
+- **Assignment:** each fit goes to the mode of its nearest stage-4 seed, if that distance is ≤ 0.5.
 
-**What I would do instead.**
-- **Report the landscape as a result:**
-  - the main mode's share of seeds (0.95);
-  - the stopping score (1.0);
-  - a description of the minor mode (lower idea coherence, −7 seed SD; slightly higher loss).
-- **Report the difference between the approaches descriptively.** Approach 2 reaches one solution from every initialisation, approach 1 does not. This fits step 6's "no ranking".
-- **For the next studies** (study B, the full corpus), fix a graded landscape criterion before fitting, as a flag rather than a veto: the main mode's share of seeds and the stopping score, each with a threshold.
+| Approach | (a) Assigned: main mode / second mode / none | (b) Distance to nearest stage-4 seed, min / median / max | (c) Distance to nearest second-mode seed, min / median / max | (d) Stage-4 yardstick: nearest seed of own mode, min / median / max | (e) Stage-4 distance between the modes, min / median / max |
+|---|---|---|---|---|---|
+| 1 | 50 / 0 / 0 | 0.303 / 0.326 / 0.389 | 0.629 / 0.674 / 0.730 | main 0.256 / 0.278 / 0.321; second 0.293 / 0.313 / 0.326 | 0.655 / 0.677 / 0.692 |
+| 2 | 50 / – / 0 | 0.264 / 0.292 / 0.326 | – | 0.211 / 0.237 / 0.267 | – |
 
-## 2. A stage-4 analysis at K 6?
+*Table 1. Stage-3 K-4 fits at the stage-4 settings, placed in the stage-4 landscape.*
+- *Distances are the stage-4 distance $d$ described above.*
+- *(a): fits per mode of their nearest stage-4 seed.*
+- *(b), (c): over the 50 stage-3 fits.*
+- *(d): each stage-4 seed's distance to its nearest other seed in its own mode.*
+- *(e): each second-mode seed's distance to its nearest main-mode seed.*
 
-**What it could show:** the K-6 landscape (one mode or several) and whether K 6 passes the vetoes and criteria on 100 seeds per approach. Cost: 200 fits (about 20–35 CPU-hours, more at K 6), plus the analysis.
+**What Table 1 says.**
+- **None of the 50 stage-3 fits lies in the second mode.** All 50 sit in approach 1's main mode, at a median distance of 0.326 from their nearest main-mode seed.
+  - That is a little farther than two stage-4 main-mode seeds are from each other (median 0.278). This is expected: the stage-3 fits had 10 % of ties hidden.
+  - Their distance to the second mode (median 0.674) equals the distance between the two stage-4 modes (median 0.677).
+- **This is not evidence that the second mode is new.** If the mode is reached by 5 % of seeds, 50 fits miss it entirely with probability 0.95⁵⁰ = 0.08.
+  - Comparing 0 of 50 with 5 of 100 directly (Fisher's exact test, one-sided) gives p = 0.13.
+  - These 50 fits are the same fits whose absence of modes stage 2 already reported (stage 3 reused the stage-2 J2 fits). The check therefore adds a precise placement, not new independent evidence.
+  - Over all 150 fits, the second mode has 5 members (3.3 %).
+- **Approach 2:** all 50 stage-3 fits lie in its single family.
 
-**What we already know about K 6:**
-- **Held-out prediction:** K 6 is the formal best in both approaches, but only 0.86 / 0.82 SE above K 4, which is not distinguishable (RL-453, RL-464).
-- **Seed noise is larger at K 6.** Two seeds differ by a mean per-article total variation distance of 0.34 vs 0.23 (approach 1) and 0.35 vs 0.22 (approach 2) (RL-478).
-- **Stage 2 already found small modes at K 6** (4–6 % of seeds in 50 fits), and none at K 4 (design doc, 2026-12-04).
-- **Stage 3 at K 6** gave the same verdicts as at K 4 on the approach comparison, A1 vs A0 and article×article (RL-608).
+### (ii) Are the two K-4 modes different mergers of K-6 communities?
 
-From this I expect a K-6 stage 4 to show a more multimodal landscape, not a cleaner one. It would most likely confirm K 4 rather than challenge it.
+**Method.** I compared each of the 100 stage-4 approach-1 seeds with each of the 50 stage-3 K-6 fits of approach 1 (arm J2, 10 hold-out groups × 5 seeds).
+- **Nesting** (RL-469): for each K-6 community, the largest share of its membership mass that lies in a single K-4 community, averaged with each K-6 community weighted by its size. 1 means every K-6 community lies inside one K-4 community. Chance: the K-6 fit's rows shuffled.
+- **Merger agreement:** each K-6 community goes to its main K-4 community. For the 15 pairs of K-6 communities, two K-4 fits agree on a pair if both put it together, or both keep it apart. Agreement is the share of the 15 pairs on which they agree.
+  - Rough reference: if each K-6 community were assigned to one of the 4 communities independently and uniformly, the expected agreement would be (1/4)² + (3/4)² = 0.625.
 
-**The rule matters more than the run.** K 4 was chosen in RL-482 on held-out prediction and the other K measurements; K 6 is the reserve, with no trigger stated.
-- Before running K 6 we would need to say what result would change what. For example, would a single-mode K 6 replace K 4?
-- Switching K because K 4 has a 5 % minor mode would mean choosing K by a criterion added after the result. K 6's higher seed noise would also argue against it.
-- Without such a rule, the 200 fits would produce numbers we could not act on.
+| Facet | (a) Nesting, main mode | (b) Nesting, second mode | (c) (b) − (a), paired by K-6 fit | (d) Chance-adjusted nesting, main / second | (e) Mixed share, main / second | (f) Merger agreement within main / within second / between modes |
+|---|---|---|---|---|---|---|
+| article | 0.613 | 0.526 | −0.087 (SD 0.013, SE 0.002) | 0.399 / 0.283 | 0.50 / 0.61 | 0.954 / 0.957 / 0.700 |
+| child hyperedge | 0.567 | 0.523 | −0.044 (SD 0.010, SE 0.001) | 0.357 / 0.248 | 0.62 / 0.63 | 0.996 / 0.958 / 0.715 |
 
-**The informative question behind your concern.** Is the minor mode a sign that 4 communities are too few? If the semantic side has, say, five or six groups, K 4 must merge some of them, and the two modes could be two different ways of merging. The second mode's pattern fits this: three communities are recombined and one stays. This can be checked without new fits:
-- **(i) Did the second mode exist before stage 4?** Look for it among the stage-3 K-4 fits fitted at the stage-4 settings (W1, J2, A0; 50 fits per approach, with 10 % of ties held out). At 5 %, about 2–3 such fits are expected. This is the check offered earlier.
-- **(ii) Are the two modes different mergers of K-6 communities?** Map the communities of both K-4 modes onto the saved K-6 fits of stage 3, using the nesting measure of RL-469/470 (the share of a finer community's membership that lies in one coarser community), with its seed-noise yardstick.
-  - **If yes:** the minor mode is a merger alternative. K 6 then gives the reader the finer structure, as a robustness result beside K 4.
-  - **If no:** the minor mode is an alternative solution that finer structure does not explain. That is also worth reporting.
+*Table 2. How the K-6 communities of stage 3 sit inside the communities of the two K-4 modes.*
+- *(a), (b): mean over the seeds of the mode and the 50 K-6 fits.*
+- *(c): per K-6 fit, the second mode's mean minus the main mode's; mean, SD and SE over the 50 K-6 fits.*
+- *(d): (nesting − chance)/(1 − chance); chance nesting is 0.355 (article) and 0.328 (child).*
+- *(e): the share of K-6 communities whose largest share in one K-4 community is below 0.6.*
+- *(f): mean over seed pairs and K-6 fits.*
+- *The two mode centres (seeds 83 and 31) induce the same merger in none of the 50 K-6 fits.*
 
-Both checks are scratch scripts on saved fits, minutes each, with no new fits. The nesting measure exists (RL-469); applying it to the modes is new, so I would not run it without your approval.
+**What Table 2 says.**
+1. **The two modes group the K-6 communities differently.**
+   - Within each mode, seeds group them almost identically: 0.95–1.00.
+   - Between the modes, agreement is 0.70, only a little above the 0.625 of independent assignment.
+2. **The main mode fits the K-6 structure better.**
+   - Articles: K-6 communities lie more cleanly inside the main mode's communities than inside the second mode's, by 0.087 in nesting. That is 6.5 times its SD over K-6 fits, and chance-adjusted 0.399 vs 0.283.
+   - Child hyperedges show the same direction, smaller (−0.044).
+   - The main mode's nesting (0.613) is close to what RL-469 found for K 4 into K 6 in stage 2 (0.626).
+   - In the second mode, 61 % of K-6 article communities are split across K-4 communities (0.6 threshold), against 50 % in the main mode.
+3. **So the second mode is not simply another way of merging the same finer building blocks.** If it were, the K-6 communities would nest into it as cleanly as into the main mode. It partly cuts across the communities that the K-6 fits find, and the K-6 fits side with the main mode.
 
-Recorded as RL-652 and pushed.
+**Limits.**
+- The stage-3 fits had 10 % of ties hidden.
+- The K-6 fits come from one arm and may themselves contain small modes (stage 2 found 4–6 % at K 6).
+- Nesting was measured on articles and child hyperedges only.
 
-Shall I run the two checks on the saved stage-3 fits: (i) whether approach 1's second mode appears among the K-4 fits at the stage-4 settings, and (ii) whether the two K-4 modes are different mergers of the K-6 communities?
+### What this means for your two questions
+
+- **Number of modes as a veto.** Approach 1's minor mode looks like a rarely reached (3–5 %), less supported alternative:
+  - its fits have slightly higher loss (0.74 main-mode seed SD);
+  - its articles are less idea-coherent (−7 SD);
+  - finer K-6 solutions do not reproduce its structure.
+
+  That is what a minor local mode usually looks like. It supports reporting it, not vetoing the approach.
+- **K 6.** These checks answer the question a K-6 stage 4 would have asked about the modes: the K-6 structure agrees with the main mode, not with the minor one. A K-6 stage 4 would add a K-6 landscape of its own, but not an explanation of the K-4 minor mode.
+
+Recorded as RL-653 and pushed.
+
+Shall I draft, for your approval, the report paragraph on approach 1's solution landscape: the minor mode, its loss and coherence, and these two origin checks?
