@@ -9608,3 +9608,15 @@ Owner: asked how loading and membership share differ; and "for longer child hype
 * Rule drafted: skip a parent that contains all words of a selected child (median parent loading falls ≤ 2 %); of two children keep
   the longer (cost not tested). Stricter version (children in no parent of ≥ 6 words): 201–378 eligible per community, median loading
   26–37 % of the present; not proposed. Not decided; no community opened.
+
+### RL-664 — 2026-12-15 — Qualitative protocol APPROVED; two shuffled lists drawn; interface proposed
+Owner: "yes, I approve the protocol, prepare the two shuffled lists. I think we shuold also consider the interface. One option is a
+table with guidelines above in git. Or maybe 2 tables if we need a table for traits. If you have other alternatives lets discuss".
+* `fullscale_pipeline/m1/fit/qualitative_lists_rl664.py`: 160 excerpts (30 parents + 10 longer child hyperedges per community) and 80
+  titles; all sets full; lowest stability 0.81; 159 articles behind the excerpts (one gives excerpts to two communities); 37 titles
+  share an article with an excerpt; no sentence before / after for 14 / 21 excerpts. Two draws gave identical items and order.
+  First version lacked the context of 28 excerpts (articles added later, other P2 files) and showed hyperedge words
+  alphabetically; both fixed before handing over.
+* Key with communities only on RDS (read-only), not displayed. No community opened.
+* `fit/qualitative_forms_rl664.py`: cards for excerpts (4 × 40), tables for titles and traits, guidelines on top; refuses to overwrite.
+* Forms and lists NOT committed: they hold article sentences; interface and commit await the owner.

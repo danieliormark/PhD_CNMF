@@ -1,6 +1,6 @@
-# Protocol for the qualitative analysis of the communities — PROPOSAL (2026-12-15, RL-658; ticket 107)
+# Protocol for the qualitative analysis of the communities — APPROVED (owner 2026-12-15: "yes, I approve the protocol, prepare the two shuffled lists"; RL-664; ticket 107)
 
-Written before any community of the reported fit is opened. Nothing here is decided until the owner approves it.
+Written before any community of the reported fit is opened. Drafted in RL-658 to RL-663; the word PROPOSAL further down dates from then. Changes after the approval are marked with their RL number.
 
 ## 1. Question and object
 
@@ -177,3 +177,13 @@ reflexive thematic analysis*; ours is not reflexive thematic analysis and should
    article membership. It would make up for the small number of coded titles on this one point. New measure, needs approval.
 4. Trait counts per community, step 4's comparison, the title coding, the abstract check, and the agreement between coders
    (percentage of excerpts marked alike, and Cohen's kappa, per trait) are new measures and need the owner's approval.
+
+## 7. Lists and forms (RL-664)
+
+- Lists drawn by `fullscale_pipeline/m1/fit/qualitative_lists_rl664.py` (deterministic; order shuffled with seed 658). Key with the
+  communities on RDS only: `m1_fits/stage4/_analysis/qualitative_key_rl664/KEY_do_not_open.json`. Not to be opened before the traits are frozen.
+- Forms made by `fit/qualitative_forms_rl664.py` in `plans/ticket107_layer2/qualitative/`: excerpts as cards, titles and traits as
+  tables. **Interface PROPOSED, not decided.**
+- **Proposed clarification of step 2:** coded is what the *sentence* says about the LLM that appears in the hyperedge; the sentences
+  before and after serve only for understanding.
+- **Proposed:** a trial with E001–E010 before the rest is coded.

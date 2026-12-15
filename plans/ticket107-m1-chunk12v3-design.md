@@ -4087,3 +4087,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-15, RL-662 — Qualitative protocol draft: at the owner's proposal, excerpts and titles come from the most strongly associated entities of each community (share ≥ 0.5, stable main community, ranked by loading); random parents dropped. Selection tested on the reported fit with numbers only. Thresholds not decided.]*
 
 *[2026-12-15, RL-663 — Qualitative protocol draft: selected longer child hyperedges must not be repeated in selected parents (owner). Loading vs membership share explained in GLOSSARY E16.]*
+
+*[2026-12-15, RL-664 — Qualitative protocol APPROVED by the owner. The two shuffled lists (160 excerpts, 80 titles) are drawn; the key with the communities is on RDS only. Interface (cards for excerpts, tables for titles and traits) proposed, not decided.]*
