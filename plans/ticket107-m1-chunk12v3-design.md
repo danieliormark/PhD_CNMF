@@ -4095,3 +4095,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-15, RL-666 — Qualitative protocol, forms and lists moved to `qualitative_analysis/`; the owner fills in the forms on GitHub.]*
 
 *[2026-12-15, RL-667 — Trial coding of E001–E010 reviewed: the five questions work (Comparison coded in 4 of 10, Judgement in 6). Three clarifications of the guidelines proposed, not decided.]*
+
+*[2026-12-15, RL-668 — Guidelines for the excerpt coding extended after the trial (owner agreed): marked use of the sentence before / after, People split into users and applied to, role as a verb. Coding of E011–E160 is next.]*

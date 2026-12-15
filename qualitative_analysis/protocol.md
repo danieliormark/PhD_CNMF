@@ -188,3 +188,6 @@ reflexive thematic analysis*; ours is not reflexive thematic analysis and should
 - **Clarification of step 2** (part of the same approval): coded is what the *sentence* says about the LLM that appears in the hyperedge; the sentences
   before and after serve only for understanding.
 - **Trial first** (part of the same approval): E001–E010 are coded, then the questions are reviewed before the rest is coded.
+- **After the trial** (owner 2026-12-15: "yes, I agree, add the three suggestions to the guidelines"; RL-668): (1) information from the sentence
+  before or after may be coded if it is about the same LLM use, marked `(before)` or `(after)`; traits are counted with and without it;
+  (2) *People* has two parts, `users:` and `applied to:`; (3) the role is described with a verb.

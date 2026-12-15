@@ -5,13 +5,15 @@ material. Full rules: [protocol.md](protocol.md).
 
 ## Where we are
 
-**Now: trial coding of E001–E010** in [coding_excerpts_1.md](coding_excerpts_1.md). Afterwards we check whether the questions work.
+**Now: coding the other 150 excerpts**, from E011 in [coding_excerpts_1.md](coding_excerpts_1.md). The trial with E001–E010 is done: the five
+questions are kept, and three points were added to the guidelines (2026-12-15): mark what comes from the sentence before or after; *People*
+has two parts, `users:` and `applied to:`; the role is described with a verb.
 
 ## Steps
 
 | Step | Who | File |
 |---|---|---|
-| 1. Code 10 excerpts as a trial, then review the questions | owner | [coding_excerpts_1.md](coding_excerpts_1.md), E001–E010 |
+| 1. Code 10 excerpts as a trial, then review the questions (done) | owner | [coding_excerpts_1.md](coding_excerpts_1.md), E001–E010 |
 | 2. Code the other 150 excerpts | owner | [part 1](coding_excerpts_1.md) · [part 2](coding_excerpts_2.md) · [part 3](coding_excerpts_3.md) · [part 4](coding_excerpts_4.md) |
 | 3. Code the 80 titles (only after all excerpts) | owner | [coding_titles.md](coding_titles.md) |
 | 4. List all codes per question | assistant | not made yet |

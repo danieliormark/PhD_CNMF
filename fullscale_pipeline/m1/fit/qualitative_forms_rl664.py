@@ -12,13 +12,14 @@ G = """# Excerpts {a}–{b} — coding form
 **What you see.** Each card is one excerpt from one article. *Hyperedge*: the words the model worked with (groups separated by ·).
 *Sentence*: where it comes from. *Before* and *After*: the sentences around it. The order is random and the community is hidden.
 
-**What to code.** What the **sentence** says about the LLM that appears in the hyperedge. Use *before* and *after* only to understand it.
+**What to code.** What the **sentence** says about the LLM that appears in the hyperedge. You may add information from the sentence before or
+after if it is about the same LLM use; mark it `(before)` or `(after)`.
 
 | Field | Question | Example of a code (invented) |
 |---|---|---|
 | Name | What is the LLM called? | ChatGPT; "an AI chatbot" |
-| Role | What does it do, or what is done to it? | scores essays |
-| People | Who uses, meets, builds or studies it, and where? | teachers, secondary school |
+| Role | What does it do, or what is done to it? Use a verb. | scores essays (not: "a scoring tool") |
+| People | `users:` who uses, meets, builds or studies it, and where? `applied to:` whose texts, answers or data does it work on? | users: teachers, secondary school; applied to: students |
 | Comparison | What is it compared with? | human raters |
 | Judgement | Which benefits, risks or doubts are stated, and how firmly? | as strict as teachers, stated as a finding |
 
@@ -26,6 +27,7 @@ G = """# Excerpts {a}–{b} — coding form
 - A few words are enough. Stay close to the wording of the text.
 - If the sentence does not say, write `-` (= not stated). Leave a field empty only if you have not coded it yet.
 - Two different answers to one question: separate them with `;`.
+- *People*: give only the part that is stated, for example only `applied to: patients`. If neither is stated, write `-`.
 - Do not look up the article, and code the titles only after all 160 excerpts: 37 of the 80 titles belong to one of these articles.
 - Do not group codes yet. Doubts and ideas go into *Note*.
 
@@ -41,10 +43,10 @@ G = """# Excerpts {a}–{b} — coding form
 
 - Name: ChatGPT
 - Role: scores essays
-- People: students (their essays are scored)
+- People: users: teachers (after), secondary school (before); applied to: students
 - Comparison: -
 - Judgement: quick, stated as a finding; overlooks irony in some texts, stated as a finding
-- Note: are the teachers users too? Only mentioned after the sentence, so not coded
+- Note: the teachers do not score with it, but they work with its scores
 
 *Why:* the sentence compares ChatGPT with nothing, so *Comparison* is `-`. It makes two judgements, so they are separated with `;`.
 

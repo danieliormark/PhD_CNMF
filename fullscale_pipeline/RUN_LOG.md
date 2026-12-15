@@ -9644,3 +9644,9 @@ excerpts and titles).
   role described with a verb. Questions on cards E003, E006, E010 put to the owner. The owner renamed "People" to "Users" in the guidelines of
   part 1; keeping "People" proposed.
 * Commenting on codes reduces the assistant's independence as second coder; from now on only completeness is checked unless asked.
+
+### RL-668 — 2026-12-15 — Guidelines for the excerpt coding extended after the trial
+Owner: "yes, I agree, add the three suggestions to the guidelines" (RL-667).
+* Added to the four excerpt files, the form script, `protocol.md` and README: information from the sentence before / after allowed but marked;
+  *People* = `users:` + `applied to:`; role described with a verb. Made-up example adapted. "Users" in part 1's table set back to "People".
+* Checked: everything from E001 on is byte-identical to the owner's version in all four files. E001–E010 to be adapted by the owner.
