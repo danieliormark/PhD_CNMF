@@ -9436,3 +9436,15 @@ mode: A 0.820, C 0.850 (+0.030, 5/5). The affiliation part closes 19 % of the un
 rest is not explained (not checked). Recommended: report a cross-approach variant (approach-2 article + organisation
 memberships, weights C; yardstick 0.857) beside the article-only main measure; offered as scratch first, then in the script
 after the rerun. Final rerun (owner-submitted) started 02:41, at step 3 by 02:46.
+
+### RL-651 — 2026-12-15 — Owner cancelled the final rerun; L − M added to the script; purpose of the cross-approach person variant (no fits)
+Owner: "just in case based on your information that by the time of submission the rerun script was incomplete I cancelled it".
+The cancelled job reached step 3 and rewrote only `fit/results/stage4/stage4_analysis_run.log`; all other results are still job
+26472982's (copy in `job26472982/`); RDS per-entity arrays (step 5) untouched. `fit/stage4_analysis.py` step 6 now reports L − M
+(DECIDED RL-649) per pair set for the reported model, the seeds and each mode, with the linked share s; smoke test: equals
+uniform-null excess ÷ (1 − s) exactly, all other output unchanged. Spec §7 item 3 noted. Owner asked the purpose and added
+value of the proposed cross-approach person variant (RL-650): it would mostly re-measure the known organisation disagreement
+(cross A_adj 0.457) for the persons' organisations; it is not needed for fairness because the article-only comparison uses the
+same construction on both sides (0.700 vs 0.820); it cannot rank the approaches (approach 2 has no persons). RL-649's rule
+("report it if organisations raise 0.820") withdrawn as too quick; RL-650 kept as a note to step 6 Table 2 (organisations explain
+19 % of the own-derivation shortfall). Recommended: leave the variant out; the script is then final for resubmission.

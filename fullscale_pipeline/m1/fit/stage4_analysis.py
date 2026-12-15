@@ -36,7 +36,7 @@
 #     both relative to the uniform model's loss (block "uniform_model").
 #   6 approaches side by side: agreement on the shared facets (reported vs reported; all 10,000 cross pairs; within-
 #     approach yardstick); derived memberships of persons with ≥ 2 articles (stage-3 3a M4; with the SD over pairs, RL-648); people and idea coherence
-#     (uniform and degree-corrected excess, idea correlation).
+#     (uniform and degree-corrected excess, idea correlation; linked-minus-unlinked difference L − M, DECIDED RL-649).
 #   Modes (spec §3.5; owner 2026-12-14: "Yes, add the per-mode measurements to the script"; RL-637): if an approach has
 #     ≥ 2 modes, step 3 also gives each other mode's medoid (same rule as the reported model) with its agreement and
 #     distance to the reported model and its loss against the main mode; steps 4–6 give every quantity within each mode
@@ -1114,15 +1114,23 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     for a in (1, 2):
         R = rows[a]; ri = raw[a]["reported"]; ok = step1[str(a)]["passes_vetoes"]
         names = sorted(R[0]["coherence"])
+        # RL-649 (DECIDED, owner 2026-12-15: "i approve the proposed concept"): linked-minus-unlinked co-membership
+        # difference L − M = uniform-null excess ÷ (1 − s), s = linked pairs ÷ all article pairs
+        n_pairs = _G["n_art"] * (_G["n_art"] - 1) / 2
+        lmm = lambda c_: c_["uniform"]["excess"] / (1 - c_["pairs"] / n_pairs)
         coh[str(a)] = {e: {"uniform_excess": two([x["coherence"][e]["uniform"]["excess"] for x in R], ok),
                            "degree_excess": two([x["coherence"][e]["degree"]["excess"] for x in R], ok),
-                           "reported_model": (R[ri]["coherence"][e] if ri is not None else None)} for e in names}
+                           "linked_minus_unlinked": two([lmm(x["coherence"][e]) for x in R], ok),
+                           "reported_model": (dict(R[ri]["coherence"][e], linked_minus_unlinked=lmm(R[ri]["coherence"][e]),
+                                                   linked_share_of_all_pairs=R[ri]["coherence"][e]["pairs"] / n_pairs)
+                                              if ri is not None else None)} for e in names}
         coh[str(a)]["idea_correlation"] = {"seeds": two([x["idea"]["idea_corr_w"] for x in R], ok),
                                            "reported_model": R[ri]["idea"]["idea_corr_w"] if ri is not None else None}
         G = raw[a]["groups"]
         if G:       # spec §3.5 (RL-637): coherence within each mode and each other mode minus the main mode
             coh[str(a)]["by_mode"] = {e: {"uniform_excess": by_modes([x["coherence"][e]["uniform"]["excess"] for x in R], G, ok),
-                                          "degree_excess": by_modes([x["coherence"][e]["degree"]["excess"] for x in R], G, ok)}
+                                          "degree_excess": by_modes([x["coherence"][e]["degree"]["excess"] for x in R], G, ok),
+                                          "linked_minus_unlinked": by_modes([lmm(x["coherence"][e]) for x in R], G, ok)}
                                       for e in names}
             coh[str(a)]["by_mode"]["idea_correlation"] = by_modes([x["idea"]["idea_corr_w"] for x in R], G, ok)
             coh[str(a)]["other_mode_medoids"] = [{"mode": g[0], "seed": R[i]["seed"], "coherence": R[i]["coherence"],

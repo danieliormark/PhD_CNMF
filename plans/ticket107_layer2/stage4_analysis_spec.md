@@ -308,6 +308,8 @@ only if the owner adopts it (O5).
    pairs (or seeds) of each mean, as its noise yardstick.
 3. People coherence and idea coherence (uniform-null and degree-corrected excess, idea correlation beside; GLOSSARY E9),
    per approach, reported model and seed distribution.
+   *Added (DECIDED RL-649, implemented RL-651):* the linked-minus-unlinked co-membership difference L − M = uniform-null
+   excess ÷ (1 − s), s = linked pairs ÷ all article pairs.
 4. The approved robustness statements (RL-618/619) are restated beside, unchanged.
 
 ## 8. Step 7 — what the communities contain
