@@ -9368,3 +9368,26 @@ loss relative to the uniform model's loss, (b) reduction of the fitted model's l
 c_r = (c) ÷ (1 − (a)); stated that (a)+(c) is an accounting along the path uniform → degree-only → fitted, not a split of
 the fitted model into an "activity part" and a "community part" (the fitted model does not contain the degree-only model;
 article×article (c) < 0). Writing rule saved for future replies.
+
+### RL-647 — 2026-12-15 — Step 6 presented: the two approaches side by side (no computation; saved results of job 26472982)
+Owner: "yes, present step 6". From `fit/results/stage4/stage4_analysis.json` step6, K 4, 100 seeds per approach.
+- Cross-approach A_adj (matched on article, child, parent, organisation; journal scored): reported vs reported 0.666; approach-1
+  main mode × approach 2 (9,500 pairs) model 0.642 ± 0.019; per facet child 0.758, parent 0.753, journal 0.563, article 0.607,
+  organisation 0.457. Against within-approach values (approach-1 median over seed pairs / approach-2 mean ± SD): child 0.776 /
+  0.777 ± 0.026, parent 0.766 / 0.770 ± 0.028, journal 0.608 / 0.621 ± 0.027, article 0.681 / 0.697 ± 0.021, organisation
+  0.559 / 0.630 ± 0.022 → gaps −0.8 / −0.6 / −1.9 / −4.0 / −6.3 approach-2 SD (hyperedges reproduce across approaches; articles
+  and organisations, whose relational matrices differ, less). Second mode × approach 2 (500 pairs) 0.397 ± 0.026.
+- Derived person memberships (793 persons ≥ 2 articles; 1 − mean JS): main mode cross 0.700, chance 0.397, approach-1 own
+  derivation 0.820, approach-1 seed pairs 0.760; chance-adjusted 0.503 vs 0.602 (84 %); second mode cross 0.593 (adj 0.346);
+  tie-value weighting changes nothing (≤ 0.001). SD over pairs not stored (noise yardstick n/a).
+- Coherence, reported model, degree-corrected excess (relative): approach 1 author 0.178 (+68 %), journal 0.055, organisation via
+  authors 0.024, idea 0.022 (+8 %); approach 2 co-author tie 0.405 (+143 %; same 1,107 pairs, fitted directly as article×article
+  cells, so not a fair quality comparison), journal 0.058, organisation 0.055, idea 0.017 (+6 %). Seeds: idea main mode 0.0221 ±
+  0.0008 vs approach 2 0.0160 ± 0.0008 (≈ 7.5 SD); idea correlation 0.162 ± 0.005 vs 0.130 ± 0.004 (6–7 SD); journal 0.057 ±
+  0.005 vs 0.069 ± 0.006 (≈ 2 SD). 56 % of all article pairs share a child hyperedge, so idea excesses are small by construction.
+- Approach-1 second minus main mode: idea uniform excess −0.0144 (−10.5 main-mode seed SD), degree −0.0059 (−7.1), idea
+  correlation −0.023 (−4.4); journal −0.8, author +0.5, organisation +0.2 SD. Second mode differs on the semantic side only; its
+  idea coherence equals approach 2's level but it does not reproduce approach 2's memberships.
+- Robustness statements RL-618 1 and 3 (approved RL-619) and statement 2 (accepted RL-618) restated unchanged; notation
+  U_article only. Stage 4 consistent with statement 2.
+Next offered: finalise the script (uniform-model loss, SD over pairs for person agreement), then one owner-submitted rerun.
