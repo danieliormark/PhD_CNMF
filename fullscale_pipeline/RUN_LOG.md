@@ -9448,3 +9448,18 @@ value of the proposed cross-approach person variant (RL-650): it would mostly re
 same construction on both sides (0.700 vs 0.820); it cannot rank the approaches (approach 2 has no persons). RL-649's rule
 ("report it if organisations raise 0.820") withdrawn as too quick; RL-650 kept as a note to step 6 Table 2 (organisations explain
 19 % of the own-derivation shortfall). Recommended: leave the variant out; the script is then final for resubmission.
+
+### RL-652 — 2026-12-15 — Final stage-4 analysis RESUBMITTED by the owner; opinion on a mode-count veto and a K-6 stage 4 (no computation)
+Owner: "I have resumbmitted the job" (`fit/slurm/stage4_analysis.sh`, script with L − M, RL-651); running, past step 5 and the
+modes comparison at 02:59 (log). Owner asked whether the number of modes should have been a veto (instability / sensitivity to
+initialisation) and whether to run the stage-4 analysis at K 6 in both approaches; "No need in making any code or running tests
+now". Opinion given (saved results read only): no mode-count veto — pre-registered stopping score 1.0 in both approaches (no
+top-up), leave-one-facet-out keeps 2 clusters in approach 1, second mode loss +0.71 (0.74 main-mode seed SD, 3.1 SE); the count
+depends on seeds and clustering settings; multimodality is expected and reported in the literature (Roberts, Stewart & Tingley
+2016; Calatayud et al. 2019; Kopelman et al. 2015); approach 1 is a structured landscape (95 + 5, both reproducible), not
+noise; a veto now would be post hoc (vetoes fixed RL-631/632). Instead: report the landscape; for study B / full corpus a
+pre-registered graded landscape flag. K-6 stage 4 not recommended for this purpose: K 6 ≈ K 4 on held-out (0.86 / 0.82 SE),
+larger seed noise (TVD 0.34 / 0.35 vs 0.23 / 0.22, RL-478), small modes already in stage 2, same stage-3 verdicts (RL-608);
+no trigger stated for the reserve, so a rule must precede any run. Proposed instead (awaiting approval): on saved stage-3 fits,
+(i) does the second mode appear among K-4 fits at the stage-4 settings; (ii) are the two K-4 modes different mergers of K-6
+communities (nesting, RL-469/470).
