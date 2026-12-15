@@ -9154,3 +9154,32 @@ No veto rejections, no method-quality flag, no equal largest modes in either app
 (scratch, saved pair matrices): gap between ranks 1 and 2 in mean agreement 0.0015 / 0.0012 vs bootstrap-over-seeds SD
 0.0016 / 0.0013 (rank 1 stays first in 80 % / 85 % of resamples); mutual A_adj of the top five 0.671–0.713 /
 0.721–0.749, above the median pair (0.661 / 0.702).
+
+### RL-639 — 2026-12-15 — approach 1: reported model (seed 97) vs second-mode medoid (seed 31) (scratch, saved fits)
+Owner asked how far the selected main-mode solution and the most central second-mode solution differ. Scratch script
+(`s4_medoid_compare.py`, not committed; ≈ 15 s, 6 workers): weighted memberships (C2), active entities; joint matching
+as the mode rule (journals excluded); yardsticks 97 vs each of the 94 other main-mode seeds and 31 vs the other 4
+second-mode seeds. **Agreement** (A_adj, chance from one row shuffle): model 0.378 (main 0.685, 5–95 % 0.653–0.704,
+min 0.628; second mode 0.676–0.687); article 0.387 (main min 0.654), author 0.276 (0.545), organisation 0.270 (0.515),
+journal 0.366 (0.590), child 0.492 (0.725), parent 0.487 (0.709). **Main community differs** (weighted / unweighted):
+article 0.465 / 0.471 (main median 0.215, max 0.245), author 0.548 / 0.537 (0.298, 0.337), organisation 0.552 / 0.554
+(0.296, 0.329), journal 0.484 / 0.469 (0.254, 0.310), child 0.376 / 0.394 (0.151, 0.211), parent 0.368 / 0.357 (0.154,
+0.207). **Communities** (97 numbering; 31's matched columns): normalised purity article 0.50/0.70/0.43/0.56, author
+0.52/0.67/0.28/0.41, organisation 0.46/0.65/0.28/0.38, journal 0.61/0.76/0.38/0.43, child 0.62/0.79/0.40/0.69, parent
+0.60/0.75/0.54/0.75 (main-mode minima 0.63–0.88). Membership flow (share of 97's community k landing in 31's matched
+communities): community 2 → 0: child 0.49, author 0.43, organisation 0.40, article 0.29; community 3 → 2's partner:
+author 0.49, organisation 0.51, journal 0.49, article 0.40; community 1 stays 0.56–0.67. Sizes (share of membership),
+97 → 31: article c2 0.23 → 0.34, c3 0.35 → 0.25; author c2 0.18 → 0.29, c3 0.31 → 0.22; child c2 0.24 → 0.13, c0 0.33 →
+0.37, c3 0.19 → 0.25 (main-seed SD of each ≈ 0.01). Community mass (mean over relations) 97 0.27/0.23/0.21/0.29, 31
+0.27/0.22/0.26/0.25; 31's partner of community 2: author×article 0.31, author×affiliation 0.29, article×journal 0.33,
+child×article 0.17, parent×child 0.18 (SD over main seeds ≤ 0.01). Domain presence of that community: semantic 0.70 vs
+0.92, social 1.24 vs 0.81 (SD ≈ 0.03). Own-facet matching gives the same permutation except organisation and does not
+lift communities 2/3 above 0.5 → a recombination, not a relabelling. **Ties** (tie-weighted mean co-membership on observed
+ties, 97 / 31 / main 5–95 %): parent×child 0.572 / 0.564 / 0.566–0.574; child×article 0.541 / 0.551 / 0.536–0.546;
+author×article 0.772 / 0.773 / 0.757–0.778; author×affiliation 0.763 / 0.751 / 0.730–0.769; article×journal 0.468 /
+0.457 / 0.454–0.478. Correlation of tie co-membership 97 vs 31 (vs 97 vs main seeds, minimum): 0.739 (0.879), 0.712
+(0.839), 0.282 (0.454), 0.476 (0.527), 0.608 (0.739). **Fit per relation** (unweighted relation loss, 31 − 97, in main
+seed SD): parent×child +6.31 (+4.8), child×article +2.53 (+1.3), author×article −3.33 (−2.7), author×affiliation −0.75
+(−0.3), article×journal −0.49 (−0.7); total loss +1.28, data loss +1.46. Figure (provisional, not committed):
+scratch `s4_medoid_97_vs_31.png`. New combination flagged to the owner: correlation of tie co-membership between two
+fits (proposal, not adopted).
