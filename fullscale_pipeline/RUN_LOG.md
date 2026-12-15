@@ -9183,3 +9183,39 @@ seed SD): parent×child +6.31 (+4.8), child×article +2.53 (+1.3), author×artic
 (−0.3), article×journal −0.49 (−0.7); total loss +1.28, data loss +1.46. Figure (provisional, not committed):
 scratch `s4_medoid_97_vs_31.png`. New combination flagged to the owner: correlation of tie co-membership between two
 fits (proposal, not adopted).
+
+### RL-640 — 2026-12-15 — tie co-membership correlation adopted; change between modes by sharpness and for the top-50 loadings; stability within each mode (scratch, saved fits)
+**Owner decision** (2026-12-15, verbatim): "I approve the proposed concept Correlation of tie co-membership between two
+fits." Recorded in GLOSSARY.md (measures on membership distributions) and in `plans/ticket107_layer2/stage4_analysis_spec.md`
+(§3.5, "Reported model vs another mode's medoid"; not yet in `fit/stage4_analysis.py`).
+**Owner question 2**: does the change between modes concern sharply placed entities or already mixed ones? Scratch script
+`s4_sharpness_stability.py` (not committed; ≈ 9 s; 103 comparisons), approach 1, weighted memberships (C2), active
+entities, joint matching as the mode rule (journals excluded). Sharpness = an entity's largest weighted membership in the
+reference seed (Gini ranks entities the same, Spearman 0.99–1.00). Per sharpness bin: share of entities whose main community
+differs (and mean JS distance), reference 97 vs the 94 other main-mode seeds ("within"), 97 vs the 5 second-mode seeds
+("between"), 31 vs the other 4 second-mode seeds ("second", bins from 31's sharpness). Excess = between − within mean, in
+within-mode seed SD. Articles (n per bin 13/84/179/188/1672 for <.40/.40–.55/.55–.70/.70–.85/≥.85): within 0.54/0.47/0.37/
+0.31/0.17, between 0.68/0.53/0.58/0.62/0.41, excess +0.14 (1.2 SD)/+0.06 (1.3)/+0.20 (7.1)/+0.32 (11.1)/+0.24 (20.6).
+Authors: excess +0.11 (1.9 SD) in <.40 rising to +0.27 (17.6 SD) in ≥.85 (n 7201). Organisations: +0.02 (0.3 SD) to +0.27
+(18.1 SD, n 2106). Journals: +0.05 to +0.26 (0.5–10.7 SD). Child hyperedges: +0.19 to +0.23 in every bin (8–16 SD). Parent
+hyperedges: +0.13 (2.1 SD) to +0.26 (12.5 SD). JS distance excess follows the same pattern. Interpretation: the change
+between modes reaches sharply placed entities at least as much as mixed ones; relative to within-mode seed noise it is
+largest among the sharp entities (mixed entities already change often within a mode). **Top-50 entities by loading
+(column of U) per community in seed 97**: stay = share whose main community in the other seed is the matched one;
+overlap = share in that seed's top-50 for the matched community; between / within (mean). Articles c0 stay 0.71/0.90,
+c1 0.79/0.85, c2 0.24/0.90 (overlap 0.20/0.86), c3 0.93/0.94 (overlap 0.48/0.82). Authors c0 0.46/0.83, c1 0.67/0.74,
+c2 0.35/0.98 (overlap 0.04/0.78), c3 0.48/0.80. Organisations c2 0.28/0.72, c3 0.22/0.68 (c0 0.52/0.68, c1 0.60/0.69).
+Parent c2/c3 0.82/0.94–0.95. Child hyperedges' top loadings are mixed entities (mean sharpness 0.41–0.52); their top-50
+overlap stays 0.87–0.90 between modes (c2 0.68) vs 0.94–0.96 within. Community 2's leading articles and authors are
+replaced in the second mode.
+**Owner question 3** (stability within each mode): second-mode seeds vs 31, by sharpness bin, are as stable as main-mode
+seeds vs 97 (articles ≥.85: 0.19 vs 0.17; child ≥.85 0.12 vs 0.14; authors ≥.85 0.25 vs 0.26). From the RL-638 rerun
+JSON: within-mode A_adj main 0.659 (seed SD 0.022), second 0.676 (10 pairs); approach 2 (one family) 0.702; step-5 main
+share within main / second mode / approach 2: article 0.787/0.811/0.801, author 0.703/0.769/–, organisation
+0.707/0.772/0.746, child 0.847/0.894/0.854, parent 0.845/0.880/0.851 (second-mode values inflated: with 5 seeds the
+reference counts as 1/5). Cross-approach agreement (step 6 by mode): approach-1 main mode vs approach 2 A_adj 0.642 (9,500
+pairs), second mode vs approach 2 0.397 (500 pairs). Reading given to owner: two internally reproducible solutions of
+near-equal fit; robust = what both share (community 1, within-community tie share, most of the parent/child hierarchy,
+four two-domain communities); mode-dependent = which social group goes with which topic area in communities 0, 2, 3; the
+independently fitted approach 2 sides with the main mode. Hypothesis, not tested: the ambiguity enters through the
+author/organisation side. Figure (provisional, not committed): scratch `s4_sharpness_stability.png`.

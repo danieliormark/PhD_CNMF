@@ -214,6 +214,14 @@ difference between modes is reported separately (method note §6); the reported 
   as the mode has, compared with the rest of the main mode. Step 6: cross-approach agreement and derived person
   memberships per combination of modes, with the within-mode agreement as yardstick. Figure
   `stage4_mode_difference_a{a}.png`.
+- **Reported model vs another mode's medoid** (owner questions 2026-12-15; scratch so far, RL-639/640): per facet
+  $A^{\mathrm{adj}}$, share of entities whose main community differs, normalised purity, flow $O_{kl}/\sum_{l'}O_{kl'}$ and
+  community sizes; community mass, domain presence and relation loss; on observed ties the tie-weighted mean co-membership
+  and the **correlation of tie co-membership between two fits (DECIDED, owner 2026-12-15: "I approve the proposed concept
+  Correlation of tie co-membership between two fits")**; yardstick = the reported model vs each other seed of its mode.
+  Breakdown by entity sharpness (largest weighted membership, bins < 0.40 / 0.40–0.55 / 0.55–0.70 / 0.70–0.85 / ≥ 0.85;
+  Gini beside) and for the 50 entities with the largest loading per community and facet (owner request). Not yet in
+  `fit/stage4_analysis.py`.
 
 ## 4. Step 3 — the reported model per approach
 
