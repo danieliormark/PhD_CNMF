@@ -9,7 +9,7 @@
 |---|---|---|
 | Name | What is the LLM called? | ChatGPT; "an AI chatbot" |
 | Role | What does it do, or what is done to it? | scores essays |
-| People | Who uses, meets, builds or studies it, and where? | teachers, secondary school |
+| Users | Who uses, meets, builds or studies it, and where? | teachers, secondary school |
 | Comparison | What is it compared with? | human raters |
 | Judgement | Which benefits, risks or doubts are stated, and how firmly? | as strict as teachers, stated as a finding |
 
@@ -53,11 +53,11 @@
 >
 > *After:* It mirrors traditional rating scales by using a structured set of items, assigning numerical values to responses, and ensuring psychometric evaluation for reliability and validity.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM
+- Role: a proposed tool; NLP tool; measuring latent constructs through the analysis of text data
+- People: authors of article
+- Comparison: traditional rating scales
+- Judgement: a tool being proposed; llm as something which should be used as a tool for solving particular tasks
 - Note: 
 
 ---
@@ -72,12 +72,12 @@
 >
 > *After:* For the STEM, one ChatGPT-generated item illustrates that an individual feels lonely after their colleague transfers to another company branch, and three scenarios from the original STEM also depict changes in a person’s work context (e.g., losing touch with a former colleague).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: Chat-GPT
+- Role: creating scenarios 
+- People: authors of articles, experiment participants interacting with LLM-created scenario
+- Comparison: -
+- Judgement: -
+- Note: LLM used to reach a particular result, not as a part of a tool
 
 ---
 
@@ -91,12 +91,12 @@
 >
 > *After:* We also examined societal implications, including long-term trust, anthropomorphism and attachment, cross-cultural acceptance, and alignment with emerging regulatory frameworks such as the EU AI Act, particularly for vulnerable populations and public-sector deployments.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM; XIA; IAI
+- Role: part of a framework, a type case of a design
+- People: authors of reviewed articles
+- Comparison: -
+- Judgement: interpretable, explainable
+- Note: -
 
 ---
 
@@ -110,12 +110,12 @@
 >
 > *After:* Within this framework, the hypotheses derive from cognitive accounts of language processing, which posit that lexical learning depends on the regulation of attention and the maintenance and updating of linguistic representations during interaction.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT
+- Role: being used by ordinary people; practice related to LLM use is a moderator variable between cognitive resourses and learning outcomes
+- People: analyzed population; LLM users
+- Comparison: - 
+- Judgement: -
+- Note: -
 
 ---
 
@@ -129,11 +129,11 @@
 >
 > *After:* Once validated at scale, automated fidelity rating tools, such as the AI Fidelity Rating System prototype, could provide near–real‐time feedback to clinicians (Lenton‐Brym et al., 2025).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM
+- Role: a research tool; a labeling tool
+- People: scientists; labelled object is psychologists and their clients' interactions
+- Comparison: earlier-generation machine learning-based programs
+- Judgement: focus on affordances LLMs do nor require training with large sets of human coded data (advantage)
 - Note: 
 
 ---
@@ -148,12 +148,12 @@
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT
+- Role: used to retrieve information (googling) about clinical symptoms by a lay person
+- People: research participant
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -167,11 +167,11 @@
 >
 > *After:* Despite the promise of LLMs, there is currently a lack of systematic understanding of how LLM-based CAs are being used, or could be used, in the context of PA and cognitive interventions.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM
+- Role: technology of a conversational agent
+- People: -
+- Comparison: only latent: judgment part supports the conclusion that LLMs-based CAs may be superior to their counterparts (other CAs or non-CA solutions) 
+- Judgement: positive; special relevance in domains where motivation, personalization, sustained engagement are critical
 - Note: 
 
 ---
@@ -186,12 +186,12 @@
 >
 > *After:* These efforts will solidify the model’s standing as a prominent method in affective computing and broaden its suitability for a wider range of scenarios and domains.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: a tool for label generation for an ad-hoc task set by authors 
+- People: authors
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -205,11 +205,11 @@
 >
 > *After:* This close association between the two measures studied shows that an LLM’s depression diagnosis capability may rely heavily on the neurologist assessing whether depression is present or not.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM
+- Role: a tool for inferring mood of patients or respondents
+- People: Authors of article; tool is applied on participants
+- Comparison: clinicians assessment (almost same results)
+- Judgement: almost as accurate as clinicians' assessment
 - Note: 
 
 ---
@@ -224,11 +224,11 @@
 >
 > *After:* The methodology employed here could be straightforwardly applied to semantic dimensions other than valence, which would allow to test for the specific contributions of surface-level, orthographic and semantic processes to different meaning components.
 
-- Name: 
-- Role: 
-- People: 
+- Name: BERT; GPT 
+- Role: used as examples of models
+- People: -
 - Comparison: 
-- Judgement: 
+- Judgement: different models can lead to different results
 - Note: 
 
 ---
