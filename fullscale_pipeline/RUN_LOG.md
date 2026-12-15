@@ -9259,3 +9259,28 @@ decided): approach 2 has one family, so only the within-family part applies (che
 swap arms have 10 seeds each, too few to estimate a 5 % mode (P(≥ 1 second-mode seed in 10) ≈ 0.40), so at most
 classify each swap fit to the nearest stage-4 mode; earlier-stage approach-1 fits (stages 2/3) could show whether the
 second mode is a property of the data rather than of the stage-4 settings.
+
+### RL-642 — 2026-12-15 — sharpness / top-50 breakdown extended to a single family (approach 2); approach-2 numbers from scratch
+**Owner** (2026-12-15, verbatim): "yes, extend sharpness / top-50 breakdown to approach 2's single family". **Code**
+(`fit/stage4_analysis.py`): `modes_compared` now also runs for a one-family approach (all converged seeds as the group,
+the reported model as reference) and always writes `within_main_mode` — per facet and sharpness bin the share whose main
+community differs and the mean JS distance (distribution over the reported model's pairs), per facet and community the
+top-50 stay / overlap, and the correlation of tie co-membership; figure `stage4_within_family_a{a}.png`; log line
+"within <mode>". Skipped when there is no reported model (equal largest modes). Smoke tests (scratch, 14 smoke fits):
+two-mode case identical to RL-641 except the new block (and step 5's output-path note); its within values equal the
+"within main mode" columns of the other-mode block; one-family case (minimum mode size 5 → no mode) runs and draws the
+figure. **Owner asked why a rerun is mentioned**: the stored stage-4 results (job 26472982) were made by the script before
+RL-641/642, so the new blocks are not in `fit/results/stage4/`; the numbers presented so far for them come from scratch
+scripts on the saved fits. Recommendation given: no rerun now; one rerun when the script is final (before the report).
+**Approach 2, scratch** (`s4_sharpness_a2.py`, not committed, 9 s; reported model 64 vs the other 99 seeds; same
+functions as RL-640): share whose main community differs by sharpness bin (< .40 / .40–.55 / .55–.70 / .70–.85 / ≥ .85,
+mean ± seed SD; n of entities): article 0.55±0.12 (12) / 0.46±0.04 (87) / 0.34±0.03 (203) / 0.28±0.03 (191) / 0.16±0.01
+(1643); organisation 0.56 / 0.40 / 0.33 / 0.24 / 0.22 (n 51 / 237 / 308 / 197 / 1718); journal 0.37 / 0.37 / 0.33 / 0.31
+/ 0.19; child 0.34 / 0.20 / 0.12 / 0.07 / 0.13; parent 0.53 / 0.44 / 0.28 / 0.22 / 0.11. Approach 1 main mode (RL-640):
+article 0.54 / 0.47 / 0.37 / 0.31 / 0.17; organisation 0.53 / 0.46 / 0.45 / 0.37 / 0.27; child 0.34 / 0.20 / 0.12 / 0.08
+/ 0.14; parent 0.53 / 0.46 / 0.30 / 0.23 / 0.12. Same pattern in both approaches (mixed entities change most); the two
+approaches differ only for organisations (approach 2 lower by 0.05–0.13 in the bins ≥ .40). Child hyperedges: the ≥ .85
+bin changes more than the .70–.85 bin in both approaches (0.13 vs 0.07; not examined). Top-50 (stay / overlap, mean over
+99 seeds): articles 0.84–0.93 / 0.78–0.86; organisations 0.58–0.74 / 0.70–0.81; parent 0.73–0.93 / 0.73–0.91; child
+0.53–0.64 / 0.93–0.97 (top-loading child hyperedges are mixed, sharpness 0.42–0.52); journal 0.48–0.53 / 0.76–0.88. Figure
+(provisional, not committed): scratch `s4_within_family_a1_vs_a2.png`.

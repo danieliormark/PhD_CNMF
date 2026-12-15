@@ -225,6 +225,9 @@ difference between modes is reported separately (method note §6); the reported 
   fit/stage4_analysis.py")**: block `modes_compared` (only when an approach has ≥ 2 modes and a reported model); figure
   `stage4_modes_compared_a{a}_{mode}.png`; log lines "modes compared". Entity measures on active entities, A_adj on the C4
   entity set (as step 2); within-the-other-mode comparisons use that mode's reference seed, its own bins and top lists.
+  **Extended (RL-642; owner 2026-12-15: "yes, extend sharpness / top-50 breakdown to approach 2's single family")**: the
+  within part (reported model vs every other seed of its mode, or of the single family) for every approach with a
+  reported model (`modes_compared.<a>.within_main_mode`; figure `stage4_within_family_a{a}.png` when there is one family).
 
 ## 4. Step 3 — the reported model per approach
 

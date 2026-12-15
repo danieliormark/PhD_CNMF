@@ -47,6 +47,8 @@
 #     mass, domain presence, relation loss; tie-weighted co-membership and the correlation of tie co-membership, DECIDED
 #     RL-640), each against the reported model vs the other main-mode seeds; change between and within modes by sharpness
 #     bin (SHARP_EDGES) and for the TOP_N entities with the largest loading per community and facet. Block "modes_compared".
+#     RL-642 (owner 2026-12-15: "yes, extend sharpness / top-50 breakdown to approach 2's single family"): the within part
+#     (reported model vs every other seed of its mode, or of the single family) for every approach with a reported model.
 # Graphs (C7): PNG per distribution in the output folder.
 # Usage (fullscale_pipeline/m1):
 #   PYTHONPATH=. python -m fit.stage4_analysis --workers 16 --out-dir fit/results/stage4
@@ -455,6 +457,21 @@ def modes_compared(a, G, GR, ri, R, seeds, ctx, workers):
                                                      for f in FA},
            "reference_tie_within": {n: float((rd.tie_val * pre["comem"][n]).sum() / rd.tie_val.sum()) for n, rd in rds.items()},
            "other_modes": []}
+    # RL-642 (owner 2026-12-15: "yes, extend sharpness / top-50 breakdown to approach 2's single family"): the within part
+    # alone — the reported model vs every other seed of its mode (the single family if there is one), by sharpness bin
+    # and for the top lists; the same values are the 'within' yardstick of the other-mode comparisons below
+    wcol = lambda f, k, c: [w["facet"][f]["bins"][k][c] for w in within]
+    wtop = lambda f, k, key: [w["facet"][f]["top"][k][key] for w in within if "top" in w["facet"][f]]
+    out["within_main_mode"] = {
+        "pairs": len(within),
+        "sharpness": {f: [{"bin": lab_, "entities_reference": within[0]["facet"][f]["bins"][k][0],
+                           "main_differs": qd(wcol(f, k, 1)), "js_mean": qd(wcol(f, k, 2))}
+                          for k, lab_ in enumerate(SHARP_LABELS)] for f in FA},
+        "main_differs_all_entities": {f: qd([w["facet"][f]["main_differs"] for w in within]) for f in FA},
+        "top": {f: [{"community": k, "sharpness_reference": within[0]["facet"][f]["top"][k]["sharpness_ref"],
+                     "stay": qd(wtop(f, k, "stay")), "overlap": qd(wtop(f, k, "overlap")), "js_mean": mean(wtop(f, k, "js"))}
+                    for k in range(K)] for f in FA if "top" in within[0]["facet"][f]},
+        "correlation_of_tie_comembership": {n: qd([w["tie"][n]["corr"] for w in within]) for n in rels}}
     for (glab, idx), gr in zip(G[1:], GR[1:]):
         btw = [res[(ri, j)] for j in idx]; sec = [res[(gr, j)] for j in idx if j != gr]
         pr = res[(ri, gr)]; perm = pr["perm"]
@@ -574,6 +591,30 @@ def graphs(rep, raw, out_dir):
             plt.close(fig); files.append(p)
         mc = (rep.get("modes_compared") or {}).get(str(a))       # RL-639/640: change by sharpness and for the top lists
         nz = lambda v: np.nan if v is None else v
+        if mc and not mc["other_modes"]:          # RL-642: one family — seed-to-seed change by sharpness and for the top lists
+            wm_ = mc["within_main_mode"]; FA = sorted(wm_["sharpness"]); x = np.arange(len(SHARP_LABELS))
+            fig, ax = plt.subplots(2, len(FA), figsize=(3.2 * len(FA), 6.6), squeeze=False)
+            for c, f in enumerate(FA):
+                S_ = wm_["sharpness"][f]; q_ = [s["main_differs"] for s in S_]
+                ax[0, c].fill_between(x, [nz(q and q["q5"]) for q in q_], [nz(q and q["q95"]) for q in q_], color="#4C72B0", alpha=0.25)
+                ax[0, c].plot(x, [nz(q and q["mean"]) for q in q_], "o-", color="#4C72B0", label="reported vs other seeds (5–95 %)")
+                ax[0, c].set_xticks(x)
+                ax[0, c].set_xticklabels([f"{l}\nn={s['entities_reference']}" for l, s in zip(SHARP_LABELS, S_)], fontsize=6)
+                ax[0, c].set_ylim(0, 1); ax[0, c].set_title(f"{f}: share whose main community differs", fontsize=8)
+                ax[0, c].set_xlabel("sharpness in the reported model", fontsize=7)
+                T_ = wm_["top"].get(f)
+                if T_:
+                    k = np.arange(len(T_))
+                    ax[1, c].bar(k, [nz(t["stay"] and t["stay"]["mean"]) for t in T_], 0.6, color="#4C72B0", alpha=0.5, label="stays")
+                    ax[1, c].plot(k, [nz(t["overlap"] and t["overlap"]["mean"]) for t in T_], "k_", ms=18, mew=2,
+                                  label=f"top-{TOP_N} overlap")
+                    ax[1, c].set_xticks(k); ax[1, c].set_xticklabels([f"c{i}" for i in k]); ax[1, c].set_ylim(0, 1.05)
+                    ax[1, c].set_title(f"{f}: {TOP_N} largest loadings per community", fontsize=8)
+            ax[0, 0].legend(fontsize=6); ax[1, 0].legend(fontsize=6)
+            fig.suptitle(f"approach {a}: reported model (seed {mc['reference_seed']}) vs the other {wm_['pairs']} seeds — change "
+                         f"by sharpness (top) and for the {TOP_N} largest loadings (bottom)", fontsize=9)
+            fig.tight_layout(); p = os.path.join(fig_dir, f"stage4_within_family_a{a}.png"); fig.savefig(p, dpi=110)
+            plt.close(fig); files.append(p)
         for om in (mc or {}).get("other_modes", []):
             FA = sorted(om["sharpness"]); x = np.arange(len(SHARP_LABELS))
             fig, ax = plt.subplots(2, len(FA), figsize=(3.2 * len(FA), 6.6), squeeze=False)
@@ -1014,8 +1055,12 @@ def run(root, stage, out_dir, rds_out, workers, test=False):
     rep["modes_compared"] = {}
     for a in (1, 2):
         G, GR, ri = raw[a]["groups"], raw[a]["group_ref"], raw[a]["reported"]
+        if ri is None:                       # equal largest modes: no reported model, the owner decides (step 3)
+            rep["modes_compared"][str(a)] = None; continue
+        if not G:                            # one family (RL-642): the within part only, over all converged seeds
+            G, GR = [("all", list(range(len(rows[a]))))], [ri]
         rep["modes_compared"][str(a)] = (modes_compared(a, G, GR, ri, rows[a], raw[a]["seeds"], ctx, workers)
-                                         if (G and ri is not None) else None)
+                                         if len(G[0][1]) >= 3 else None)
     print(f"modes compared done ({time.time() - t0:.0f} s)", flush=True)
     # ---------------------------------------------------------------- step 6: approaches side by side
     W1, W2 = _G["W"][1], _G["W"][2]
@@ -1183,7 +1228,13 @@ def summary_lines(rep):
                         parts.append(f"{f} {x['main_community_differs_share']:.2f}" + (f" (draws q95 {yq:.2f})" if yq is not None else ""))
         if parts:
             L.append("  step 5 by mode: share of entities whose main community of p̄ differs between modes — " + "; ".join(parts))
-        for om in ((rep.get("modes_compared") or {}).get(a) or {}).get("other_modes", []):     # RL-639/640
+        mc_ = (rep.get("modes_compared") or {}).get(a)
+        if mc_:                                                                                 # RL-642
+            L.append(f"  within {mc_['main_mode']} (reported vs {mc_['within_main_mode']['pairs']} seeds): main community differs "
+                     f"by sharpness {SHARP_LABELS[0]} … {SHARP_LABELS[-1]} — " + "; ".join(
+                         f"{f} " + "/".join(_f(s["main_differs"] and s["main_differs"]["mean"]) for s in S_)
+                         for f, S_ in mc_["within_main_mode"]["sharpness"].items()))
+        for om in (mc_ or {}).get("other_modes", []):                                           # RL-639/640
             mp = om["medoid_comparison"]; am = mp["A_adj_model"]
             L.append(f"  modes compared {om['mode']}: seed {mp['reference_seed_other_mode']} vs reported — A_adj model "
                      f"{am['value']:.3f} (main-mode min {_f(am['main_mode_min'], '.3f')}); main community differs "
