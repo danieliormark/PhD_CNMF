@@ -9660,3 +9660,5 @@ the recommended first step (b) is started, beginning with its stage-4 part; (a) 
 * Runs on incline32, not CSF (no sbatch here; study A's 200 fits took about 7 CPU-h): `fit/slurm/B_stage4_incline.sh`, 12 processes, nice 10,
   same numeric environment. Then post-processing and the unchanged stage-4 analysis → `fit/results/stage4_B/`.
 * Comparison with study A fixed beforehand: `plans/ticket107_layer2/study_B_stage4_spec.md`. No community contents shown while the owner codes.
+* 2026-12-16, before any study-B result was read: comparison script `fit/study_AB_stage4.py` written. Self-test (study A against itself):
+  d 0 and A_adj 1 for the reported pair; largest within-mode distances 0.428 (approach 1) and 0.401 (approach 2), as recorded for stage 4.
