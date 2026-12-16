@@ -55,11 +55,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* ” As media technology evolves, human–AI interactions have also become possible through smartphones, further extending the relational and communicative affordances of smartphones from interpersonal to human–machine interaction.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name:ChatGPT
+- Role: suggesting solutions; being a conversation partner comforting the users; a particular case of conversational AI
+- People: users 
+- Comparison: -
+- Judgement: helpful, can attract users' attention and earn trust
 - Note: 
 
 ---
@@ -74,11 +74,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Due to the opaque and sometimes inconsistent nature of LLM outputs, caution is advised when integrating them into social robots.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM
+- Role: element of LLM-powered robots
+- People:-
+- Comparison:-
+- Judgement: sceptical: can hallucinate, can lead to high computational overheads 
 - Note: 
 
 ---
@@ -93,12 +93,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Beneath this thematic diversity lies a shared theoretical anxiety, namely that the cognitive consequences of GenAI are double-edged.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: being released; fueling scientific curiosity: what does GenAI do to a mind of a learner?; being related to self-efficacy and knowledge construction
+- People: users, learners
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -112,12 +112,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Three OCD experts blinded to the aims of the study then rated each ChatGPT- and expert-generated hierarchy’s appropriateness, specificity, variability, safety/ethics, and overall usefulness or quality.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT
+- Role: generating hierarchies; performing a job 
+- People: expert clinicians (before)
+- Comparison: with expert clinicians' evaluation
+- Judgement: ChatGPT can be used concurrently/as a complement to the coding by experts
+- Note: -
 
 ---
 
@@ -131,11 +131,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Performance evaluation using the AUROC for binary classification yielded insightful comparisons, as shown in Table 6.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: RoBERTa; BERT; OpenAI
+- Role: generating embeddings;being compared with another model
+- People: -
+- Comparison: RoBERTa; BERT; OpenAI: two former models require no monetary cost and storage space, though have higher inference
+- Judgement: models are judged based on costs, storage space and inferencing runtime
 - Note: 
 
 ---
@@ -150,12 +150,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* I’m an epidemiologist working for a local health department in a team building disease surveillance capacity.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT
+- Role: being delegated by students to complete their assignments
+- People: laymen (before); university professor; students
+- Comparison: -
+- Judgement: dangerous: can give laymen a very convincing delusion of competency while actually being confidently and objectively wrong in both nuanced and obvious way (before)
+- Note: -
 
 ---
 
@@ -169,12 +169,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Recently, the DeepSeek r1 model garnered significant attention as an example of a reasoning model which exposed the underlying chain of thought while using minimal computational resources.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: producing output; explaining their output; producing chain of thought; iteratively approaching problems
+- People: -
+- Comparison: recent models which appear to reason—that is, that can produce a self-directed and disclosable ‘chain of thought’ to iteratively approach the user-supplied problem. 
+- Judgement: lack transparency; the output is uninterpretable
+- Note: a meta-level excerpt where general capacities of LLMs in the literature are discussed
 
 ---
 
@@ -188,12 +188,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* ” (Post ID #M10)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GhatGPT
+- Role: preparing for therapy sessions; summarizing topics, tracking emotions, identifying issues
+- People: therapy patients
+- Comparison: -
+- Judgement: positive: are useful for patients in emotional regulation, preparation for sessions, etc.
+- Note: -
 
 ---
 
@@ -207,12 +207,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: extracting textual features; being a part of a larger model pipeline
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -226,12 +226,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Aligned with these expectations, we explore the potential use of LLMs to enhance psychiatric interviews.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: used in clinical psychiatry; summarizing medical records synthesizing information—tasks that psychiatrists believe could significantly improve clinical workflow efficiency; enchancing psychiatric interviews (after)
+- People: psychiatrists
+- Comparison: -
+- Judgement: more research should be undertaken to explore the performance and potential of LLMs
+- Note: after sentence contains explanation of how authors of the article use LLMs (study their potential)
 
 ---
 
@@ -245,12 +245,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* This procedure is similar to previously performed evaluations of measures of word frequency.
 
-- Name: 
-- Role: 
+- Name: LLM
+- Role: word frequency analysis; being compared to another model/programme
 - People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Comparison: childLex word frequency
+- Judgement: -
+- Note: -
 
 ---
 
