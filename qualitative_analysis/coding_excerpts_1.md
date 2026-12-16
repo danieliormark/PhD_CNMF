@@ -229,7 +229,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 - Name: BERT; GPT 
 - Role: used as examples of models
 - People: -
-- Comparison: 
+- Comparison: -
 - Judgement: different models can lead to different results
 - Note: 
 
@@ -340,11 +340,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Many participants mentioned getting valuable advice on other mental health topics such as self-care, reframing, anxiety and exhaustion –
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: ChatGPT
+- Role: interlocutor with a user; answers questions; chatbot
+- People: user
+- Comparison: other people
+- Judgement: very positive; helpful; gave advice and right answer; user could get advice to question for which no advice would be expected from humans
 - Note: 
 
 ---
@@ -359,11 +359,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Recent reviews and meta-analytic work suggest growing evidence for the relevance of chatbot-based and generative AI interventions in mental health, while also highlighting substantial heterogeneity in design, target populations, and evidence quality.
 
-- Name: 
-- Role: 
+- Name: LLM
+- Role: a technology enchasing an already existing tool; LLM-enhanced chatbot; provide psychological support (address gaps); offering scalable interventions, 
 - People: 
-- Comparison: 
-- Judgement: 
+- Comparison: existing services and traditional clinical settings
+- Judgement: positive: can cover gaps, complement existing services and extend care beyond traditional clinical settings
 - Note: 
 
 ---
@@ -378,12 +378,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* In addition to BERT-based classification models, we used BERTopic to visualize what word topics appear in the text data identified as high risk.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT
+- Role: classification; coding 
+- People: Authors of article
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -397,12 +397,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Diagram illustrating a communication system between a patient and a social robot.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GPT
+- Role: an element of a social robot technology; search for relevant answers within the whitelisted web-based data sourses
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -416,11 +416,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* LLMs do not hallucinate in the perceptual sense of the term; rather, they confabulate—producing internally coherent linguistic constructs that lack factual grounding.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLMs
+- Role: source or risks: confabulating, biases, theoretical persuasiveness; one of psychoanalytical tools which should be used along with others (one voice among voices)
+- People: -
+- Comparison: humans: LLMs output should be exposed to human supervision
+- Judgement: skeptical: is a source of risks, should be prompted  with an explicitly stated symbolic function, outputs should be triangulated  with theory and human supervision,
 - Note: 
 
 ---
@@ -435,12 +435,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Existing evaluations often examine single-turn responses, general response quality, usability, and downstream outcomes.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: LLM-based mental health chatbot
+- People: authors of this and other articles
+- Comparison: LLM-based chatbots have rarely been assessed using comparable process measures.
+- Judgement: under accessed, its performance requires more research 
+- Note: -
 
 ---
 
@@ -454,12 +454,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Our stories and tasks are written in the third-person.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: performing in tasks (experiments), measuring mental states
+- People: -
+- Comparison: -
+- Judgement: LLMs which performed in the tasks (presumable well) may perform somehow else in other settings
+- Note: -
 
 ---
 
@@ -473,12 +473,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* For each LLM-human pair, we averaged κ across the 3 LLM annotation runs, yielding a robust estimate of agreement.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: gpt-4o-mini: gpt-5-nano: and llama-4-scout
+- Role: labelling  
+- People: human coders, article authors
+- Comparison: other LLMs, human coder (after)
+- Judgement: can produce stochastic responses (before); require a check (before); produce highly reliable results
+- Note: -
 
 ---
 
@@ -492,12 +492,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* This structured approach allowed the LLM to analyze data consistently and reliably, converting string data into message-based formats that aligned with the nuances of MI.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: evaluating utterances; simulating an interview (before)
+- People: authors of the article
+- Comparison: -
+- Judgement: LLM requires carefully managed input to avoid data leaking
+- Note: -
 
 ---
 
@@ -511,11 +511,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Consequently, when the user subsequently speaks a follow-up query relying on spatial references (e.g. "What is the history behind it?"), the LLM successfully merges this new auditory input with the previously established dialogue context.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM
+- Role: interface to communicate with a user, merging users inputs with previously established dialogue content (after)
+- People: users
+- Comparison: -
+- Judgement: can interact with users; and merge new inputs with dialogue content
 - Note: 
 
 ---
@@ -530,12 +530,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT
+- Role: predicting tokens
+- People: -
+- Comparison: MPNET
+- Judgement: MPNET is superior to BERT as it overcomes its limitation of neglecting dependency among predicted tokens
+- Note: -
 
 ---
 
@@ -549,12 +549,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* 10.7717/peerjcs.2104/fig-3 Figure 3 Architecture of the created ALBERT-based model for dimensional emotion recognition.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: albert
+- Role: pre-trained encoder with hidden layers; a part of model architecture; predicting 3 VAD classes
+- People: -
+- Comparison: -
+- Judgement: can be exposed to overfitting
+- Note: -
 
 ---
 
@@ -568,12 +568,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* GPT‐3's success here may be an example of the so‐called emergent capacities of exhaustively trained LLMs to develop internal representations of commonsense or cultural knowledge.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GPT 3
+- Role: understanding jokes and humor; real-world knowledge
+- People: authors of the article , human users
+- Comparison: with humans
+- Judgement: positive: GPT 3 can understand humor as well as humans do; GPT3 understanding of humor requires a rich real world contextual knowledge
+- Note: -
 
 ---
 
@@ -587,12 +587,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Instead, combining modalities creates a richer and more discriminative feature space, which allows for highly accurate sentiment prediction.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: Wav2Vec2-XLSR; HUBERT
+- Role: detecting emotional miracles in speech; extreme learning machine-based classifier
+- People: -
+- Comparison: Wav2Vec2-XLSR with HUBERT, SVM, random forest, equal-weighting baselines
+- Judgement: positive for Wav2Vec2-XLSR: it outperforms benchmarks because of a superior architecture
+- Note: - 
 
 ---
 
@@ -606,11 +606,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* While healthcare practitioners, including psychiatrists, are increasingly using generative AI for clinical questions and documentation,9 professional organisations like the American Psychiatric Association urge caution in their clinical application.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLM; 
+- Role: clinically meaningful phenotyping of postpartum haemorrhage without annotated training data; 
+- People: - authors of the article; other research authors;
+- Comparison: generative ai on other medical diagnostic tasks
+- Judgement: sentence - positive: can perform clinically meaningful phenotyping of postpartum haemorrhage without annotated training data; after - mixed - generative clinical AI is widely used but requires caution for clinical cpplications
 - Note: 
 
 ---
@@ -625,12 +625,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT
+- Role: being trained; performing unsupervised learning tasks (next word and sentence prediction)
+- People: -
+- Comparison: -
+- Judgement: neutral: BERT can be developed by article authors
+- Note: -
 
 ---
 
@@ -644,12 +644,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Cognitive models of human creativity, such as a12369561r20 triadic model, emphasise the critical role of inhibitory control and metacognitive monitoring in enabling the generation of novel ideas.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT; generative AI
+- Role: is a generative AI tool; producing creative ideas
+- People: ordinary humans
+- Comparison: humans (ability to generate ideas, identify conflicts in task instructions and idea generation
+- Judgement: curiosity: authors ask whether ChatGPT is capable of performing the tasks and/or having similar qualities to humans
+- Note: -
 
 ---
 
@@ -663,12 +663,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* In addition, the robot can be given a “persona” based on prompts that can evolve over time to maintain a believable and interesting character with its own preferences, opinions, and memories, which can help form the basis of a relationship with the user.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: part of a robotic framework; task planning and control
+- People: -
+- Comparison: foundation models
+- Judgement: positive: along with foundation models can be used in robotics for task planning and control
+- Note: -
 
 ---
 
@@ -682,12 +682,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Performance metrics including weighted F1-score, recall, precision, BERTScore, ROUGE, and BLEU were calculated using standard implementations (e.g., sklearn for F1-score, transformers library for BERTScore).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GPT-4
+- Role: rating of interviewing performance
+- People: human experts
+- Comparison: GPT4 vs human experts
+- Judgement: GPT4 was used concurrently with human evaluators
+- Note: -
 
 ---
 
@@ -701,12 +701,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT
+- Role: an object in an experiment answering vignette questions
+- People: psychologists who specializes in suicide risk assessment
+- Comparison: a psychologist who specializes in suicide risk assessment
+- Judgement: -
+- Note: the article studies GPT performance in 8 vignettes on suicide risk assessment 
 
 ---
 
@@ -720,12 +720,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Recent evidence complicates attribution further: in human–AI collaborative problem-solving, the quality of social interaction rather than the perceived cognitive utility of the AI predicted positive affective experiences, and this affective pathway was linked specifically to convergent rather than divergent thinking.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: general tasks; being compared to humans affordances
+- People: ordinary humans
+- Comparison: LLMs vs humand
+- Judgement: LLMs trained on text lack direct experience of the world, limiting output in domains requiring embodied knowledge—novel physical objects, emotionally grounded music, or hypotheses grounded in direct observation of nature.
+- Note: -
 
 ---
 
@@ -739,12 +739,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Integrating BERT with other models through ensemble learning to maximize each model’s strengths has become a research trend in the field of stress detection.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT; BERT-BiLSTM
+- Role: being proposed by a scientist; outperforming benchmarks; integrating advantages of BERT and BERT-BiLSTM
+- People: Zhang et al
+- Comparison: BERT and BERT-BiLSTM; SOTA benchmarks
+- Judgement: very positive: a model takes advantages of existing models and outperforms SOTA benchmarks
+- Note: -
 
 ---
 
@@ -758,11 +758,11 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
+- Name: LLMs
+- Role: clinical reasoning and education
+- People: future researchers
+- Comparison: LLMs, conversational AI (perceived as similar methods)
+- Judgement: opportunistic: LLMs should be explored in the future research
 - Note: 
 
 ---
@@ -777,12 +777,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* To demonstrate the practical implementation of this pipeline, let us look at a representative feasibility walkthrough over synchronized multimodal biosignal streams (e.g., continuous ECG, EDA, and behavioral logs).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: reasoning, reflecting fuzzy primitives; producing output which will be the object of analysis
+- People: future researchers
+- Comparison: -
+- Judgement: LLMs can hallucinate (confabulate); more research on LLMs is needed
+- Note: -
 
 ---
 
@@ -796,10 +796,10 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* This was also true for the context‐free BERTbase embeddings, but to a lesser extent.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT
+- Role: decontextualizing embeddings; research method
+- People: -
+- Comparison: Word2vec
+- Judgement: Optimistic: bertlarge embeddings perform better than Word2Vec
+- Note: -
 
