@@ -14,6 +14,10 @@
 # and same swap draw). 80 fits. Read with the decided swap measures and margins (GLOSSARY E6/E7) in the stage-4 analysis.
 # Usage (fullscale_pipeline/m1): PYTHONPATH=. python -m fit.stage4 jobs --out fit/slurm/jobs_stage4.jsonl
 #                                PYTHONPATH=. python -m fit.stage4 swap --out fit/slurm/jobs_stage4_swap.jsonl
+# Study B (build without the 953 genre hyperedges, RL-293; owner 2026-12-16: "you can run study B"; option (b) of RL-616): the same
+# 200 jobs on study B's build, stage "B_stage4"; only build and λ_child differ. λ_child = the same r* 0.3 × study B's own K-4 basis
+# (plan.basis_at("B", approach, 4), interpolated as in study A): 687.64 / 630.11.
+#                                PYTHONPATH=. python -m fit.stage4 jobsB --out fit/slurm/jobs_B_stage4.jsonl
 import argparse, json
 
 BASE = "fit/slurm/jobs_stage2_K4.jsonl"
@@ -45,13 +49,22 @@ def swap_jobs():
     return out
 
 
+def jobs_B():
+    from . import plan as P
+    out = []
+    for j in jobs(stage="B_stage4"):
+        bas = P.basis_at("B", j["approach"], K)
+        out.append(dict(j, build=P.BUILD_B, arm=dict(j["arm"], basis=round(bas, 4)), terms=dict(j["terms"], lambda_child=R_STAR * bas)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("jobs", "swap"):
+    for c in ("jobs", "swap", "jobsB"):
         p = sub.add_parser(c); p.add_argument("--out", required=True)
     a = ap.parse_args()
-    if a.cmd in ("jobs", "swap"):
-        js = jobs() if a.cmd == "jobs" else swap_jobs()
+    if a.cmd in ("jobs", "swap", "jobsB"):
+        js = {"jobs": jobs, "swap": swap_jobs, "jobsB": jobs_B}[a.cmd]()
         with open(a.out, "w") as fh:
             for j in js:
                 fh.write(json.dumps(j, sort_keys=True) + "\n")

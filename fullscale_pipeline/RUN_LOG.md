@@ -9650,3 +9650,13 @@ Owner: "yes, I agree, add the three suggestions to the guidelines" (RL-667).
 * Added to the four excerpt files, the form script, `protocol.md` and README: information from the sentence before / after allowed but marked;
   *People* = `users:` + `applied to:`; role described with a verb. Made-up example adapted. "Users" in part 1's table set back to "People".
 * Checked: everything from E001 on is byte-identical to the owner's version in all four files. E001–E010 to be adapted by the owner.
+
+### RL-669 — 2026-12-16 — Study B, stage 4 started (incline32)
+Owner: "I am currently doing the labeling which may take a lot of time. Therefore meanwhile you can run study B". No option of RL-616 named;
+the recommended first step (b) is started, beginning with its stage-4 part; (a) and (c) not started.
+* 200 fits on `psych_trial_v3_nogenre` at study A's stage-4 settings; `fit/stage4.py jobsB` → `fit/slurm/jobs_B_stage4.jsonl` (only build,
+  stage and λ_child differ: 687.64 / 630.11 = r* 0.3 × B's K-4 basis). Study A's job file reproduced byte for byte after the code change.
+* Checked: P1–P5 identical in both builds; child×article 152,641 vs 175,086 ties; parent×child 190,472 vs 231,223.
+* Runs on incline32, not CSF (no sbatch here; study A's 200 fits took about 7 CPU-h): `fit/slurm/B_stage4_incline.sh`, 12 processes, nice 10,
+  same numeric environment. Then post-processing and the unchanged stage-4 analysis → `fit/results/stage4_B/`.
+* Comparison with study A fixed beforehand: `plans/ticket107_layer2/study_B_stage4_spec.md`. No community contents shown while the owner codes.
