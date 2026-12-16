@@ -9662,3 +9662,21 @@ the recommended first step (b) is started, beginning with its stage-4 part; (a) 
 * Comparison with study A fixed beforehand: `plans/ticket107_layer2/study_B_stage4_spec.md`. No community contents shown while the owner codes.
 * 2026-12-16, before any study-B result was read: comparison script `fit/study_AB_stage4.py` written. Self-test (study A against itself):
   d 0 and A_adj 1 for the reported pair; largest within-mode distances 0.428 (approach 1) and 0.401 (approach 2), as recorded for stage 4.
+
+### RL-670 — 2026-12-16 — Study B, stage 4 finished and compared with study A
+Run of RL-669 on incline32: fits 18:18–18:49, post-processing to 19:57, analysis to 20:10. 200/200 converged, 0 errors, all pass the five vetoes.
+Comparison as fixed in `study_B_stage4_spec.md` (`fit/study_AB_stage4.py` → `results/stage4_B/study_AB.json`); added after seeing it, same measure d:
+every B fit against A's reference fits (`fit/study_AB_matches.py`). Entities: all articles, authors, organisations, journals; 96,897 child
+hyperedges; only 19,653 of 35,983 parents keep their identity.
+* **Modes** (d ≤ 0.5, ≥ 5 seeds): approach 1 A 95/5 → B 32/20/15/14/12/6 (+ 1 single seed); approach 2 A 100 → B 35/31/13/12/7 (+ a pair). Seed pairs with
+  d ≤ 0.5: 90 % → 27 %; 100 % → 37 %. Random seed orders: B approach 1 5 modes (72 %) or 6 (28 %); approach 2 4 (83 %), 3 (9 %), 5 (8 %); A never changes.
+  Leaving out any one facet: 6 and 5 modes throughout. Mean A_adj over all seed pairs 0.631 → 0.459; 0.698 → 0.510.
+* **Loss** (within B, above its lowest): approach 1 largest mode 0.42–0.78 %, the 14-seed mode 0–0.21 %; approach 2 largest 0.08–0.47 %, the 13-seed
+  mode 0–0.15 %. Total range 1.03 % / 0.97 % (A 0.30 % / 0.22 %). So the largest mode is not the lowest-loss mode in B.
+* **Reported fits** (A 97 / B 12; A 64 / B 72): d 0.618 and 0.455 (A within its main mode, reported vs others: mean 0.301 max 0.370; 0.273 max 0.349);
+  A_adj 0.380 and 0.590 (A 0.681; 0.717); articles with another main community 44 % and 30 % (A 22 %; 20 %). B fits with d ≤ 0.5 to a reference
+  fit of A: approach 1 0/100 (97 or 31; closest 0.527), approach 2 26/100 (64), all in the 35-seed mode. B's reported fit vs A's second mode: mean d 0.585.
+* **L − M**, main-mode seeds, A → B (pooled seed SD): approach 1 idea pairs of B's data 0.0496 → 0.0856 (+8.0), of A's data 0.0624 → 0.0377 (−9.2), author
+  +0.8, organisation 0.0200 → 0.0335 (+4.1), journal −1.0; approach 2 0.0354 → 0.0703 (+6.3), 0.0361 → 0.0220 (−4.1), co-author +1.5, organisation +1.8, journal −0.7.
+* Not separated: the generic hyperedges themselves vs fewer ties (RL-306's open question); K 4 and r* 0.3 were chosen on A (C3).
+* Proposed to the owner, not decided: control B′ (random thinning of A's data to B's tie counts, 3 draws × 200 fits) before B's stage-3 comparisons.
