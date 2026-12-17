@@ -55,12 +55,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Zhang et al. evaluated LLMs’ ability to assess personality from asynchronous video interviews, finding that while LLMs can achieve validity comparable to task-specific AI models, they exhibit uneven performance across different traits.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: llm gpt 3 5 gpt 4; LLM
+- Role: individuals’ Big Five personality traits from social media posts; having a potential to analyze psychological dispositions.
+- People: authors of other article
+- Comparison: -
+- Judgement: can perform certain tasks with high accuracy
+- Note: -
 
 ---
 
@@ -74,12 +74,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Now, since such associations are difficult to extract from the training set of GPT-4, we elicited them directly from humans using a semantic mining framework known as STEP-tag23 whereby participants collaboratively describe stimuli using simple tags and evaluate tags provided by others (see “Methods” and SI).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GPT4 
+- Role: computing color similarity
+- People: authors of article
+- Comparison: -
+- Judgement: -
+- Note: gpt is an element of larger computational pipeline
 
 ---
 
@@ -93,12 +93,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Follow-up work may address such gap.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: having a context windoe
+- People: -
+- Comparison: transformer-based models (indirect); model of reading simulation
+- Judgement: -
+- Note: LLM model as method/tool is compared to its alternatives; different aspects of use are disucssed
 
 ---
 
@@ -112,12 +112,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Our finding of ENR’s superiority over OLS or other machine learning methods in this study aligns with prior comparisons favoring regularized regression in moderate-sized clinical datasets.
 
-- Name: 
-- Role: 
+- Name: LLM
+- Role: being base for chatbot; emerging; use requires regulations and poses risks
 - People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Comparison: iCBT
+- Judgement: LLM-based chatbots as an emerging family of moldels which are an effective alternative to existing ones; their use requires s warrants careful regulatory oversight, given the associated risks
+- Note: -
 
 ---
 
@@ -131,12 +131,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Figure 4 illustrates its front−end interface, and we named it “Mind Guardian” to humanize the AI and reduce psychological distance.
 
-- Name: 
-- Role: 
-- People: 
+- Name: GPT4
+- Role: being called by an API
+- People: -
 - Comparison: 
-- Judgement: 
-- Note: 
+- Judgement: -
+- Note: a part of a larger computational pipeline
 
 ---
 
@@ -150,12 +150,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The interrater agreement between GPT-4 and each clinician also decreased to an average Cohen κ of 0.39 with the additional information of the previous suicide attempts.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GPT-4 
+- Role: performing ML tasks
+- People: -
+- Comparison: with the same model but different input (percision, accuracy, sensitivity, specificity)
+- Judgement: different input iincreased sensitivity but decreased accuracy, specificity, and precision
+- Note: a deep description of input affects model performance
 
 ---
 
@@ -169,12 +169,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* To support transparency and reproducibility of this survey, the next section details our search strategy, screening procedure, and inclusion criteria used to identify and select the studies reviewed in this paper.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: language models
+- Role: being integrated into driver monitoring and assistance pipelines
+- People: authors of article
+- Comparison: -
+- Judgement: MLLM undergo a rapid emergence and development
+- Note: -
 
 ---
 
@@ -188,12 +188,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The Pearson correlation between cloze surprisal and GPT 2 Small word-level surprisal on the Provo items was indicating substantial but far from complete overlap.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: GPT 2; Small surprisal
+- Role: being added to a model (pipeline)
+- People: -
+- Comparison:  GPT 2; Small surprisal; their combination
+- Judgement: adding  GPT 2 changes the output of the larger pipeline
+- Note: LLM as a part of larger computational pipeline
 
 ---
 
@@ -207,12 +207,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Recall for the more depressed class also improves with age similarity (from 0.28 to 0.50), indicating that demographically closer examples may provide more relevant behavioral reference points, though this pattern does not hold for the less depressed class.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: llm
+- Role: recognition of symptom transitions
+- People: -
+- Comparison: recall, precision
+- Judgement: LLMs are better able to recognize symptom transitions when provided with demonstrations that reflect the target class distribution
+- Note: excerpt supplies reach performance data
 
 ---
 
@@ -226,12 +226,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Important limitations constrain immediate clinical application: training data remain modest (1,484 posts) and Reddit-specific, requiring validation across platforms and populations.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: producing outputs; providing sentence-level symptom labels
+- People: experts
+- Comparison: expert-annotated tr
+- Judgement: -
+- Note: -
 
 ---
 
@@ -245,12 +245,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Finally the concatenated features are passed through the fully-connected layers to make predictions; (5) BIMHA mainly consists of two parts: inter-modal interaction and inter-bimodal interaction, where the outer product is first used to represent three pairs of bimodal global features and then the bimodal attention is calculated via an extended multi-head attention mechanism; (6) CMHA where the core is connecting multiple multi-head attention modules in series, to model the interactions between two unimodal feature sequences first and then with the third one.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: late dusion transformer (LF-TRANS)
+- Role: being a benchmark to the model developed by authors
+- People: authors
+- Comparison: several SOTA works
+- Judgement: -
+- Note: -
 
 ---
 
@@ -264,12 +264,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Furthermore, Gogoulou et al., used a different embedding procedure and classifier, which could have improved their results.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERT sym
+- Role: performing some tasks
+- People: - 
+- Comparison: unnamed benchmark: f1 score
+- Judgement: - 
+- Note: the excerpt compares model performance with other benchmarks
 
 ---
 
@@ -283,12 +283,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The resulting embedding sequence is processed by a deep stack of Transformer layers, where multi-head self-attention captures long-range contextual interactions and position-wise feed-forward networks iteratively refine representations, supported by residual connections and normalization for stable optimization.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: transformer; transformer based backbone; Roberta
+- Role: being a base of a model; text encoding;  canonical “embeddings → stacked transformer” paradigm
+- People: -
+- Comparison: Roberta and WavLM
+- Judgement: -
+- Note: transformers are based of a model in a larger computational pipeline; principles of how roberta works are discussed
 
 ---
 
@@ -302,12 +302,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERTopic model
+- Role: NLP
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: the excerpt describes a huge NLP pipeline involving bert transformer
 
 ---
 
@@ -321,12 +321,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* We use this taxonomy throughout the paper, such as research question (RQ) 1 (RQ1) addresses data and processing, RQ2 addresses personalization and monitoring, and RQ3 addresses explainability and clinical integration.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM chatbot aka conversational agebts
+- Role: deliver check-ins or guidance
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: the paper discusses different technologies (after); llm chatbots as one of 6 technologies
 
 ---
 
@@ -340,12 +340,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* By combining quantitative measures of performance, engagement, and user ratings with qualitative analysis of participant perceptions, this study provides a real-world grounded perspective on the opportunities and challenges of SAR deployment in aging care contexts.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: being integrated into robot's dialogue system; potentially improving performance in interactions
+- People: users interacting with robots
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -359,12 +359,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Human mental health providers establish trusting relationships with those with whom they work and are obligated to ensure that the nature of the trusting provider-patient relationship does not lead to exploitation or harm.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: supporting compliance with data protection laws
+- People: -
+- Comparison: -
+- Judgement: normative: authors argue about the necessity of data security policies (before) and list requirements to solutions
+- Note: -
 
 ---
 
@@ -378,12 +378,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Indeed, its scores (IV1:; IV2:) did not correlate well with those of the experimenters, and the correlations were not significantly different from zero correlation (from to 0.14; NS, see Table 4).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: chatgpt
+- Role: judging (evaluation); grading (before)
+- People: -
+- Comparison: with other chatgpt doing the same job
+- Judgement: ghatgpt grading was inconsistent, with each judge being not significantly correlated with the other ChatGPT judges.
+- Note: -
 
 ---
 
@@ -397,12 +397,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: language model
+- Role: predicting the next word
+- People: scientists
+- Comparison: -
+- Judgement: LLMs demonstrate higher predictive abilities than expected
+- Note: -
 
 ---
 
@@ -416,12 +416,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* From this perspective, an “embodied Artificial Intelligence” doesn't strictly need to mimic biological tissue.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: quantum language models; quantum imspired language mdoels 
+- Role: using use interference, superposition, and entanglement for semantic correlations at the algorithmic level
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -435,12 +435,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* We used 2 distinct prompt configurations to generate 2 types of virtual clients: one simulating the experience of depression and the other representing individuals coping with generalized anxiety disorder (GAD).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: llm charbot; conversational platform
+- Role: simulating the behavior of mental health clients
+- People: mental health clients; authors
+- Comparison: -
+- Judgement: -
+- Note: in the article the authors introduce a new LLM tool
 
 ---
 
@@ -454,12 +454,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Joining the rising efforts of ML applications and automatization in the health sector, we tackle the problem of machine-learning-aided decision-making in E-mental health research.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: bert
+- Role: being pre-trained; having a predictive power
+- People: -
+- Comparison: other classification models
+- Judgement: authors expect bert to have higher performance than differently designed older models
+- Note: -
 
 ---
 
@@ -473,12 +473,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* For GPT‐4o, correlations at T 0 ranged from ρ 0.11 (disattenuated ρ 0.15, Neuroticism) to ρ 0.18 (disattenuated ρ 0.28, Openness), while at T −1, they ranged from ρ 0.11 (disattenuated ρ 0.14, Conscientiousness) to ρ 0.21 (disattenuated ρ 0.25, Extraversion).
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: Gemini; gpt4 (after)
+- Role: presumably being the object of research: big 5 of models
+- People: -
+- Comparison: gpt4(after)
+- Judgement: -
+- Note: -
 
 ---
 
@@ -492,12 +492,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* We calculated Spearman's correlation coefficient between the words’ AoA and psychological features and the differences in these coefficients between humans and LLMs.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: rating (before) or being object of study
+- People: human participants
+- Comparison: with human participants
+- Judgement: -
+- Note: difficult to say whether llm was rating human participants or was rating something and being compared to human participants
 
 ---
 
@@ -511,12 +511,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Before correction, differences were significant for Validation and Utility.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: chatgpt
+- Role: generating asnwers
+- People: youth and professional health participants.
+- Comparison: youth and professional health participants.
+- Judgement: -
+- Note: llm answers were rated by humans; llm output as research object
 
 ---
 
@@ -530,12 +530,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Within a CBT framework, we preliminarily examined its short-term intervention effects on academic anxiety among university students.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: being a part of LLM-VR-CBT system
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: LLM is a part of a larger computational pipeline
 
 ---
 
@@ -549,12 +549,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* We expect this challenge to become even greater as LLMs become further anthropomorphic, persuasive, and potentially even deceptive.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: generating inaccurate content; hallucinating
+- People: students
+- Comparison: -
+- Judgement: can be unreliable but distrusting them can also decrease students' performance
+- Note: LLMs perceived trustworthiness is dicussed in the excerpt (before; after)
 
 ---
 
@@ -568,12 +568,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Staff at UNIS told us that they are actively trying to combat these stereotypes, making the student environment more inclusive.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: chatgpt
+- Role: drawing pictures
+- People: teacher; female users
+- Comparison: -
+- Judgement: chatgpt can reproduce gender biases
+- Note: -
 
 ---
 
@@ -587,12 +587,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Intelligent Agent systems, by standardizing human-machine interaction, can solve the output instability problem of LLMs caused by prompt input variations.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: being combined with projective tests; understanding language; performing generation tasks
+- People: -
+- Comparison: SCT
+- Judgement: -
+- Note: -
 
 ---
 
@@ -606,12 +606,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The ‘black box’ nature of LLMs presents another ethical challenge, as the opacity of AI decision-making can make it difficult for clinicians to trust these models or understand their outputs.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLMs
+- Role: being trained on datasets
+- People: -
+- Comparison: -
+- Judgement: LLMs can have a bias and reinforce stereotypes and inequality potentially leading to inequitable mental health assessments​
+- Note: -
 
 ---
 
@@ -625,12 +625,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* These accounts illustrate that participants relied on AI tools as accessible, low-stakes conversational partners, even as they expressed some embarrassment about doing so.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: Chatgpt
+- Role: being an interlocutor, being helpful for a user
+- People: user
+- Comparison: -
+- Judgement: user regards chatgpt helpful
+- Note: research on human-llm interaction/percception in online therapy context
 
 ---
 
@@ -644,12 +644,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Thematic analysis grouped the 16 topics into three major themes.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: BERTopic
+- Role: generating topics
+- People: -
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -663,12 +663,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Its ability to handle complex tasks and generate human-like language marks a breakthrough in artificial intelligence (AI) and natural language processing.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: ChatGPT-based agent
+- Role: being base for an agent; gaining attention of audience; producing human-like text from varied prompts
+- People: -
+- Comparison: -
+- Judgement: authors acknowledge rapid growth of attention by the model
+- Note: -
 
 ---
 
@@ -682,12 +682,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Similarly, others noted that ‘therapists in the real world do their job better as they may have experiences similar to your own, and [are] living life just like you’, highlighting the sentiment that no amount of programming can replace the inherent human ability to empathise based on shared experiences, making AI feel detached and superficial in its support.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: chatgpt
+- Role: psychotherapeutic context use 
+- People: users
+- Comparison: -
+- Judgement: users think that chatgpt may fail to accurately detect human emotions or feelings
+- Note: -
 
 ---
 
@@ -701,12 +701,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Human participants presented with the same stimuli reported nonveridical percepts at a similar rate (56%; from an unpaired t test with unequal variance).Fig.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: avhubert
+- Role: analyzing recordings
+- People: human participants (after)
+- Comparison: with human participants (after)
+- Judgement: the avhubert has similar error rate as human participants
+- Note: -
 
 ---
 
@@ -720,12 +720,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* For more details on the exact choice, and relation to alternative metrics (e.g., GPT-3 or cloze probabilities) see Methods and Discussion.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: gpt2
+- Role: computing lexical surprisal
+- People: authors of the article
+- Comparison: -
+- Judgement: -
+- Note: -
 
 ---
 
@@ -739,12 +739,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* Changes in well-being scores were not significant in any group.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: chatgpt
+- Role: being used by a chatgpt group
+- People: participants
+- Comparison: therapy group: both it and chatgpt group showed significant reductions in depressive symptoms and nonsignificant improvements in anxiety symptoms compared to the AOC
+- Judgement: -
+- Note: -
 
 ---
 
@@ -758,12 +758,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* In contrast, astrology-based facets showed weaker internal consistency, and cluster-level alphas for the four classical elements were lower.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: gpt
+- Role: generating items based on diagnostic descriptions
+- People: -
+- Comparison: -
+- Judgement: positive: items generated by GPT captured meaningful shared variance, particularly at the cluster level.
+- Note: -
 
 ---
 
@@ -777,12 +777,12 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* (none)
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: insufficient mental health care system capacity and provide efficient or personalized treatments.
+- People: -
+- Comparison: -
+- Judgement: llm future potential capacities are discussed; positive expectations
+- Note: -
 
 ---
 
@@ -796,10 +796,10 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 >
 > *After:* The therapist is therefore not simply someone who supervises AI outputs from a distance but an individual who remains centrally involved in judgment, accountability, relationship-based work, and integration of the broader pathway of care.
 
-- Name: 
-- Role: 
-- People: 
-- Comparison: 
-- Judgement: 
-- Note: 
+- Name: LLM
+- Role: liaising with referrers; integrating collateral information; coordinating with general practitioners or psychiatrists; making differential judgments in complex assessments; and deciding when escalation, transfer, or shared care is required.
+- People: -
+- Comparison: -
+- Judgement: sceptical: authors suggest that LLMs do not inherently perform well in such tasks
+- Note: -
 
