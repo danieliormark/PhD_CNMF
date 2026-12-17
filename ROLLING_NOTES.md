@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–678)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–680)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -43,57 +43,28 @@
 * **2026-12-17:** owner queried `risk` (RL-675). 
 * **2026-12-17:** code list made (RL-676). 
 * **2026-12-17:** traits drafted by the assistant (RL-677). 
-* **2026-12-17:** marking design proposed (RL-678, latest output below). **Waiting for the owner:** interface B, 40+20 sample, evaluation rules.
+* **2026-12-17:** marking design proposed (RL-678). 
+* **2026-12-17:** marking form made, assistant marks on RDS (RL-679/680, latest output below). **Waiting for the owner:** marking of 40 excerpts + 20 titles.
 
-## Latest output (2026-12-17, marking design; RL-678)
+## Latest output (2026-12-17, marking ready; RL-680)
 
-Agreed on the number of traits; I have recorded it. Below are my answers on marking, interface and evaluation. No interface is made yet.
+Both parts are done.
 
-## 1. Marking only a fraction
+**Your form:** [marking_owner.md](qualitative_analysis/marking_owner.md). It has 40 excerpts and 20 titles, drawn at random with seed 679 (the list is in `marking_sample.json`).
+- Four sections, one per question (Role, People, Comparison, Judgement), then one for the titles' topics.
+- Each section opens with its 3–5 definitions, followed by the 40 excerpts in the same order every time. Each excerpt shows its sentence with the sentences before and after.
+- Tick by typing `x` between the brackets. Tick `none` when no trait applies, so that a blank always means "not yet marked".
+- Your earlier codes are not shown, so the marks come from the excerpt itself.
+- Name is not marked.
 
-The trait counts per community (step 4) need every excerpt marked, so the work would split:
-- **I mark everything:** all 160 excerpts and the four topic traits of the 80 titles. *Place* and *Framing* need no marking, because the agents' codes are already the traits.
-- **You mark a random fraction**, which serves only to check how well my marking agrees with yours. I propose **40 excerpts (a quarter) and 20 titles**, drawn with a fixed seed before anyone marks.
-- **I mark first and keep my marks off GitHub** until you have finished, so neither of us sees the other's marks.
-- **Name (N1–N3)** follows almost mechanically from your *Name* codes. I suggest you skip it, which leaves you four questions per excerpt.
+**My marks:** done for all 160 excerpts and all 80 titles' topics, from the excerpt texts. They are stored on RDS, not on GitHub. Their SHA-256 checksums are recorded in RL-680, so you can verify later that I did not change them after seeing yours. I am not showing you any counts, so that they cannot steer your marking.
 
-The cost of a fraction is precision. For a trait found in about a third of the excerpts, kappa on 40 excerpts is uncertain by roughly ±0.15. For the rare traits (C3, J2 and J5, at 7–8 %), 40 excerpts hold only about 3 cases, which is too few to judge that trait alone. For those, I would report agreement pooled over the whole question and list the individual disagreements.
+**Two caveats for the methods section:**
+- I marked after reading your codes, so my marks are not fully independent of your coding.
+- I wrote the trait cards myself.
 
-## 2. Interface
+Both raise our agreement somewhat. The comparison therefore shows how far you apply my cards as I meant them, not how a stranger would.
 
-You are right that looking up 19 definitions in another tab is a poor fit for memory. Three options:
+I took your "yes" to also cover the evaluation rules in my last message, including the new presence-only agreement. If you meant only the interface and the sample size, tell me.
 
-| Option | What you see | For | Against |
-|---|---|---|---|
-| A. Card by card | each excerpt once, with tick boxes for all its questions; definitions in a short glossary at the top | each excerpt read once | 16 options per card, definitions out of sight |
-| **B. Question by question** | one section per question. Its 3–5 definitions stand at the top, then the 40 excerpts, each with only that question's boxes, labelled by short name | you hold at most 5 definitions in mind, all just above; one meaning applied across all excerpts, which also counters the drift you noticed between files | each excerpt read four times (they are short, 1–3 sentences) |
-| C. Card by card, definitions inline | as A, but each box carries a one-line definition | definitions always in view | long cards, a lot to scan |
-
-**I recommend B.** It is also how the traits were built (§4a: one question at a time). On GitHub the boxes would be `- [ ] R1 part of the authors' model`, and ticking means typing `x` between the brackets in the editor.
-
-## 3. Evaluation
-
-**Exclusivity.** Within a question, traits are **not mutually exclusive**. An excerpt can have several traits of one question, or none ("not stated"), as the protocol says. Examples: E013 is both a chatbot (R4) and the object of research (R3), and E063 names both Gemma (N1) and RoBERTa (N2). One overlap needs a rule:
-- **J5 vs J1 + J3.** If an excerpt states a success and a failure, both J1 and J3 are marked. J5 ("mixed or open") is marked only when the text itself calls the verdict uncertain, conditional or in need of research, not merely because J1 and J3 both apply.
-
-**False positives and false negatives.** There is no true answer, so I would take you as the reference: you know the field and wrote the codes.
-- *I mark a trait and you do not* = I add it (false positive).
-- *You mark it and I do not* = I miss it (false negative).
-
-Per trait, over your 40 excerpts, I would report a 2×2 table: both mark it, neither marks it, only I mark it, only you mark it. With it go two measures:
-- **Percentage agreement and Cohen's kappa:** already approved.
-- **Agreement on presence only:** both marked, divided by the mean number of marks of the two coders (2a ÷ (2a + b + c)). It is not inflated by the many excerpts that neither of us marks. This is a new measure and needs your approval.
-
-**Why the direction matters:**
-- **If I add a trait too often everywhere,** its share rises in all four communities. The "shared" threshold (at least 5 of 40) is then crossed more easily, but the comparison between communities ("characteristic") is less affected, because the excess is spread over all four.
-- **If my errors concentrate on some kinds of excerpt,** they could create or hide a difference. That is why the disagreements are listed one by one, not only counted.
-
-**What happens with disagreements:**
-1. Agreement is reported as it was before any discussion.
-2. We go through the disagreements. Where one shows an unclear card, you rewrite the card, and I re-mark that trait on all 160 excerpts.
-3. **Proposed:** a trait still below kappa 0.6 after one revision is described in the report, but not used to call a community characteristic.
-4. The counts use my marks for all 160 excerpts, after any revision. On your 40, the value agreed in the discussion is used.
-
-Recorded as RL-678 and pushed.
-
-Do you agree with B, with you marking 40 excerpts and 20 titles drawn at random, and with the evaluation rules above, including the new presence-only agreement?
+Tell me when you have finished marking. I will then compute the agreement and list every disagreement.

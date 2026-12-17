@@ -9760,3 +9760,10 @@ rules; taken as accepting them, incl. the new presence-only agreement 2a/(2a+b+c
 seed 679 (`qualitative_analysis/marking_sample.json`: 40 excerpts incl. E099, 20 titles); form `qualitative_analysis/marking_owner.md` (Role, People,
 Comparison, Judgement, title Topic; definitions on top; tick boxes incl. "none"; owner's codes not shown; Name not marked). J5 rule added to
 traits.md. Assistant marks all 160 excerpts + 80 titles' topics next; marks kept on RDS until the owner is done.
+
+### RL-680 — 2026-12-17 — Assistant's trait marks done (not on GitHub)
+All 160 excerpts (N, R, P, C, J traits) and 80 titles (TT1–TT4) marked by the assistant from the excerpt texts (excerpts.csv: before, sentence,
+after), after the owner's form was published and before any owner mark. Stored on RDS `m1_fits/stage4/_analysis/qualitative_marks_rl679/`:
+`assistant_marks_excerpts.txt` sha256 afe24d8117c988681071cb1254d9907afc5e2e01c405e1637f5a8620505b8933, `assistant_marks_titles.txt` sha256
+de0ea7019ce50b85769781ab6fce1258b7949a0ba61eb77be8b580cdefd1aeab. Counts withheld from the owner until the owner's marking is done. Caveats: the
+assistant marked after reading the owner's codes and wrote the trait cards (agreement is with the card author, not an independent coder).
