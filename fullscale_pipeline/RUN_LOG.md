@@ -9753,3 +9753,10 @@ question per section, its definitions on top, tick boxes); traits not exclusive 
 open (J1 + J3 marked when both stated); owner as reference: 2×2 per trait, percentage agreement + kappa (approved) + positive agreement 2a/(2a+b+c)
 (new, needs approval); rare traits pooled per question; disagreements → card rewrite + re-marking; trait below kappa 0.6 after one revision not
 used for "characteristic".
+
+### RL-679 — 2026-12-17 — Marking design decided; owner's marking form made
+Owner: "yes, question-by-question interface, 40 excerpts and 20 titles" (answer to the RL-678 question, which also asked about the evaluation
+rules; taken as accepting them, incl. the new presence-only agreement 2a/(2a+b+c), unless the owner objects). `fit/marking_form_rl679.py`: sample
+seed 679 (`qualitative_analysis/marking_sample.json`: 40 excerpts incl. E099, 20 titles); form `qualitative_analysis/marking_owner.md` (Role, People,
+Comparison, Judgement, title Topic; definitions on top; tick boxes incl. "none"; owner's codes not shown; Name not marked). J5 rule added to
+traits.md. Assistant marks all 160 excerpts + 80 titles' topics next; marks kept on RDS until the owner is done.
