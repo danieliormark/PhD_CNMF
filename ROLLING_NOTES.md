@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–672)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–673)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -37,41 +37,27 @@
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 * **2026-12-16:** owner is coding the excerpts on GitHub (do not touch the forms); study B stage 4 run and compared with A (RL-669/670). **Waiting for the owner:** random-thinning control (600 fits), yes or no.
 * **2026-12-17:** owner finished coding the excerpts (RL-671). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
-* **2026-12-17:** title coding by Sonnet 5.5 failed the check (RL-672, latest output below); agent outputs in the scratchpad `title_coding/`. **Waiting for the owner:** rules 1–6.
+* **2026-12-17:** title coding by Sonnet 5.5 failed the check (RL-672); agent outputs in the scratchpad `title_coding/`. 
+* **2026-12-17:** owner: no further check titles (RL-673, latest output below). **Waiting for the owner:** third agent run + majority vote (yes/no).
 
-## Latest output (2026-12-17, title-coding check; RL-672)
+## Latest output (2026-12-17, title coding decision; RL-673)
 
-1. **Done.** The seven empty fields now hold `-` (pushed).
+Agreed: no further check titles for you. I have recorded this as your decision. The agents' codes count if they are consistent and make sense to you.
 
-2. The two Sonnet runs finished. Each made exactly one read of the input and one write of its answer, so they stayed blind and ran no code. The runs agree well with each other, but **not with you: kappa is well below 0.6**. Looking at the 19 titles you coded (T78 is still empty), the disagreements are mostly about **what the rules mean**, not careless coding.
+**How consistent the two runs are.** They give the same code in 67 of 80 titles for *Place* (kappa 0.77) and the same set of *Framing* values in 62 of 80. Together, they differ somewhere in 29 of the 80 titles:
+- **Place:** in 8 titles one run says `subject` and the other `means`; in 4, `means` against `none`.
+- **Framing:** most differences concern `neutral` (9 titles), `promise` (8) and `capacity` (7).
 
-**Table 1. Agreement on Place and Framing.** *Agreement*: share of titles with the same code. *Kappa*: Cohen's kappa, which corrects agreement for chance (1 = perfect, 0 = chance level). Framing is compared value by value (present or absent), so the order of codes in a cell does not matter. I normalised "mean" to "means" and "comparicent" to "comparison". Topic is not compared, as you asked.
+**How I would settle these 29 without involving you.** A third run with the same guidelines, then a majority vote:
+- *Place*: the value that at least 2 of the 3 runs give. If all three differ, the title goes to you; I expect very few.
+- *Framing*: a value counts if at least 2 of the 3 runs give it.
 
-| Measure | You vs run 1 (19 titles) | You vs run 2 (19 titles) | Run 1 vs run 2 (80 titles) |
-|---|---|---|---|
-| Place: agreement / kappa (titles where you gave one value) | 0.56 / 0.39 | 0.69 / 0.52 | 0.84 / 0.77 |
-| Framing: identical set, `question` left out | 8 of 19 | 5 of 19 | 62 of 80 |
-| Framing kappa: promise / capacity / neutral | 0.13 / 0.22 / 0.50 | −0.07 / 0.22 / 0.32 | 0.71 / 0.82 / 0.71 |
+It costs as little as the first two runs. Afterwards I put the final codes into a separate file in `qualitative_analysis/`, so you can read them for sense; `coding_titles.md` stays untouched. The titles then join the excerpts in the next step, where I list the codes per question for you to group into traits.
 
-With 19 titles a single kappa is uncertain by about ±0.2, but the gap is far larger than that. By the rule we fixed, the agent's codes cannot be used as they are.
+**For the methods section**, two sentences that should be stated plainly:
+1. The author's own codes agreed less with the agent (Place kappa 0.39–0.52) because the author read more into the titles than their words say.
+2. Agreement between runs shows that the rules are applied consistently. It does not show that they are applied correctly, because all three runs come from the same model and would share any lean it has, for example towards reading "promise". Your sense check is what covers that.
 
-**Where you and the runs read the rules differently.** Each row is a rule I propose to write into the guidelines. The examples are your titles.
+The guidelines the agents received go into the repository with the codes.
 
-| # | Question | What you did | What the runs did | Proposed rule |
-|---|---|---|---|---|
-| 1 | What counts as an LLM for *Place*? | "GenAI", "generative AI" and "AI-powered chatbot" = `subject` (T04, T44, T50); BERT and deep-learning models = `means` (T59, T63, T80) | GenAI and chatbot = `AI`; deep learning = `none` | Generative AI and AI chatbots count as LLMs; BERT-type language models count; other deep-learning models do not. Please correct. |
-| 2 | One *Place* value or several? | two values in 3 titles (e.g. T52 `none; means`) | always one | one value: the strongest role in the title |
-| 3 | `question` | 6 titles, none phrased as a question | only titles that ask a question (4–5 of 80) | drop `question`, or keep it only for titles that ask a question |
-| 4 | `comparison` | not for T16 ("Comparing evaluations from youth and health professionals") or T72 ("Rule-Based Versus LLM-Based Chatbots"); yes for T60 (AI vs humans) | all three | any explicit comparison named in the title |
-| 5 | `capacity` | only when an LLM's capacity is introduced or tested | also for any model being developed (T63, T80) | only for the capacity of an LLM-type model (Place not `none`) |
-| 6 | `promise` | e.g. not for T34 "proficient in solving…" | for words such as "enhancing" or "proficient" | a benefit for people or practice; a model's good performance is `capacity` |
-
-**Proposed next step**
-- You decide the six rules; corrections in your own words are welcome.
-- I update the guidelines and run the two agents again.
-- You code **15 new titles** for the check. The 19 you have already coded cannot serve as a fair check any more, because the rules are now tuned to them. I will draw the 15 at random from the titles you have not coded.
-- If kappa is at least 0.6, the agent's codes are used, and the titles on which the two runs disagree go to you. Otherwise you code the rest yourself.
-
-Recorded as RL-672. The agent codes stay on the cluster.
-
-Do you accept rules 1–6 as proposed (with your corrections), so that I can rerun the two agents and draw the 15 check titles?
+Shall I start the third Sonnet 5.5 run on the 80 titles and settle the 29 differing titles by majority vote?

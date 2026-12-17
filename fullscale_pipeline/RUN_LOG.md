@@ -9703,3 +9703,12 @@ I also think that what the article about should not be evaluated". Taken as the 
   kappa 0.68–0.93. Below the proposed 0.6 → agent codes not used.
 * Disagreements are mostly definitional; six rule questions put to the owner (what counts as an LLM; one Place value; `question`; `comparison`;
   `capacity`; `promise`). Proposed: rules decided → rerun → fresh check on 15 new titles (the 19 are no longer a fair check). Not decided.
+
+### RL-673 — 2026-12-17 — Title coding: owner decides against a further check
+Owner: "I think that if agents coding is consistent and makes sense, we avoid involving me into the coding of 15 new titles. The agents follow the
+rules better because I tend to extrapolate how the LLM could have been used in the article, etc. based on the article title" → **decided:** no fresh
+check titles; the agents' codes are used if consistent between runs and sensible to the owner (owner reads them). Rules stay as given to the agents.
+* Run 1 vs 2: 29/80 titles differ somewhere (Place 13: means/subject 8, means/none 4, AI/none 1; Framing 19: neutral 9, promise 8, capacity 7,
+  comparison 3, risk 1, question 1).
+* Proposed, not decided: a third run, majority of 3 (Place: value of ≥ 2 runs, else owner; Framing: value given by ≥ 2 runs); final codes in a separate
+  file for the owner's sense check; methods to state the low author–agent agreement and that between-run agreement shows consistency, not validity.

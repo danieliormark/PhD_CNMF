@@ -4105,3 +4105,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-17, RL-671 — Qualitative: owner finished coding the 160 excerpts (7 empty fields to fill in; drift between files noted by the owner). Proposed: no re-coding, code list built across fields; titles coded by two Sonnet 5.5 runs, checked against the owner on 20 titles (kappa ≥ 0.6 proposed). Not decided.]*
 
 *[2026-12-17, RL-672 — Title coding by two Sonnet 5.5 runs: the runs agree with each other (Place kappa 0.77) but not with the owner on 19 titles (Place kappa 0.39/0.52; Framing kappa down to −0.07); mostly definitional; six rule questions to the owner; fresh 15-title check proposed.]*
+
+*[2026-12-17, RL-673 — Title coding: owner decided that the agents' codes are used if consistent between runs and sensible to the owner; no fresh check titles. Third run with majority vote proposed for the 29 titles where runs 1 and 2 differ.]*
