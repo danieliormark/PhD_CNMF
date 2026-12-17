@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–674)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–675)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -39,27 +39,55 @@
 * **2026-12-17:** owner finished coding the excerpts (RL-671). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
 * **2026-12-17:** title coding by Sonnet 5.5 failed the check (RL-672); agent outputs in the scratchpad `title_coding/`. 
 * **2026-12-17:** owner: no further check titles (RL-673). 
-* **2026-12-17:** titles coded by majority of 3 runs (RL-674, latest output below). **Waiting for the owner:** sense check of the titles; then the code list per question.
+* **2026-12-17:** titles coded by majority of 3 runs (RL-674). **Waiting for the owner:** sense check of the titles; then the code list per question.
+* **2026-12-17:** owner queried `risk` (RL-675, latest output below). **Waiting for the owner:** which titles; go-ahead for `code_list.md`.
 
-## Latest output (2026-12-17, titles coded; RL-674)
+## Latest output (2026-12-17, risk check + code list explained; RL-675)
 
-Done. The three runs gave a majority for **every title**, so nothing goes to you.
+## 1. `risk` in the title codes
 
-**Table 1. How the majority came about** (80 titles).
+I checked every title carrying `risk`. **The final codes give `risk` to 8 titles, and none of them is a depression-detection title.** Each of the 8 names a harm, bias or limitation of the LLM or AI itself:
 
-| Column | All 3 runs agree | 2 of 3 agree | No majority |
+**Table 1. The titles coded `risk` after the majority vote.** *Votes*: how many of the three runs gave `risk`.
+
+| ID | Title (shortened) | What the risk is about | Votes |
 |---|---|---|---|
-| Place | 65 | 15 | 0 |
-| Framing (same set of values) | 58 | 22 (each value kept if 2 runs give it) | 0 |
+| T24 | Simulating human well-being with LLMs: … validation and **misestimation** … | the LLM misestimates | 3 |
+| T26 | LLMs without grounding recover non-sensorimotor **but not** sensorimotor features … | a limitation of the LLM | 3 |
+| T37 | A scoping review on the mental health **harms** of LLM-based chatbots | harm by the chatbot | 3 |
+| T40 | College students' … awareness of generative-AI **reliance** … attribution **bias** | over-reliance on AI | 3 |
+| T44 | The paradox of creativity in generative AI: … human-like **bias**, **limited** … evaluation | bias and limits of the AI | 3 |
+| T54 | A **critical** analysis of MBTI-based personality profiling with LLMs | doubts about the LLM use | 3 |
+| T55 | Public Health **Risk** Management … in the Use of AI Tools for Mental Health Therapy | risks of the AI tools | 3 |
+| T73 | Between Help and **Harm**: … Crisis Handling by LLMs | harm by the LLM | 3 |
 
-Run 3 agrees with runs 1 and 2 about as well as they agree with each other: Place kappa 0.78 and 0.93, and Framing per-value kappa 0.79–0.95. It used the reader agent that can only read and write files. Its transcript shows only the read of the input and the write of its answer.
+The depression and suicide titles (T12, T21, T25, T31, T38, T42, T46, T70, T75, T76, T80, including "Suicide **Risk** Prediction") got no `risk` vote from any run. Only two titles got a single `risk` vote, which the majority removed: T02 (cognitive impacts of LLM interactions) and T10 (AI in traumatic stress treatment).
 
-**Final codes, counted over the 80 titles:**
-- *Place*: `subject` 31, `means` 21, `AI` 14, `none` 14.
-- *Framing*: `capacity` 46, `neutral` 19, `promise` 16, `comparison` 11, `risk` 8, `question` 5. A title can have several values.
+So I cannot find the case you describe. You may have seen it in a different title, or perhaps you disagree with one of the eight above. Please name the titles you mean. If the problem is systematic, I will sharpen the definition ("`risk` = a harm, bias or limitation **of the LLM or AI**, not a risk that is the topic of the study, such as suicide risk") and rerun the three agents. If it is a few titles, you can correct them in *Note* and I apply the corrections.
 
-**For you:** please read [titles_coded_agents.md](qualitative_analysis/titles_coded_agents.md) for sense. Each row shows the title, the majority codes, the votes, and the three runs' topics. Write any correction into *Note*. `coding_titles.md` is unchanged. The three runs, the guidelines and the exact prompt are in [agent_title_coding/](qualitative_analysis/agent_title_coding/README.md), ready for the methods section.
+## 2. What "the list of codes per question" is
 
-**Next:** once you have read the titles, I list the codes per question across all 160 excerpts, as agreed (each statement under the question it answers, with the field it came from), plus the title codes. You then group them into traits. Tell me when you are done with the titles, or tell me now if I should start the list straight away.
+This is step 3 of the protocol: you group the codes into traits. To do that, you need to see, for each question, every code you wrote, side by side and with the cards it comes from. Right now they are spread over 160 cards in four files. The list puts them together. **I do not merge, rename or interpret your codes; I only sort them.**
 
-Recorded as RL-674 and pushed.
+How it is made:
+1. **One section per question:** Name, Role, People (users / applied to), Comparison, Judgement. For titles: Place, Framing and Topic.
+2. **Each code once, with its cards.** Where you wrote two codes separated by `;`, they become two entries. Identical wording is listed once, with all its card IDs.
+3. **Codes in the wrong field go under their question.** This is the drift you noticed, for example "a tool" written in *Note* in later files. It is listed under *Role*, marked `[Note]`, so that it sits next to the same code from the early files. Notes that answer none of the questions stay in a separate *Notes* section.
+4. **Sorted alphabetically**, so that similar wordings end up next to each other ("generating embeddings", "generating items"). No community is shown, so you are still blind.
+
+**Example with your own codes:**
+
+*Role*
+- a labeling tool — E005
+- a proposed tool — E001
+- a research tool — E005
+- creating scenarios — E002
+- generating embeddings — E045
+- generating items based on diagnostic descriptions — E158
+- …
+
+You then go through a section and decide which codes say the same thing about how LLMs are seen. For example, "a labeling tool", "a research tool" and "a proposed tool" might form a trait "LLM as a tool". You write each trait with its definition in `traits.md`. After that, you and I each mark every trait on every card, separately (step 7), and only then the communities are revealed.
+
+The list would be one file, `qualitative_analysis/code_list.md`; your forms stay untouched. If this is what you expected, I will make it in my next step.
+
+Which titles did you see coded `risk` wrongly?

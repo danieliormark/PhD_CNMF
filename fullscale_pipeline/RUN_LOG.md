@@ -9719,3 +9719,10 @@ transcript: 1 Read + 1 Write (each listed twice in the log, tool count 2). Run 3
 kappa 0.79–0.95. `fit/title_majority_rl674.py` → `qualitative_analysis/titles_coded_agents.md`: Place 3/3 in 65 titles, 2/3 in 15, none
 unresolved; Framing same set 58, majority 22, none unresolved. Final: Place subject 31, means 21, AI 14, none 14; Framing capacity 46, neutral 19,
 promise 16, comparison 11, risk 8, question 5. Runs, input and prompt in `qualitative_analysis/agent_title_coding/`. Owner to read for sense.
+
+### RL-675 — 2026-12-17 — Owner's check of the agent title codes: `risk`
+Owner: "It appears that risk is often misproposed. e.g. article with llm anaysing threat of depression can be identified as risk because of llm and
+threat being next to each other." Checked: final `risk` in 8 titles (T24, T26, T37, T40, T44, T54, T55, T73), all 3/3 votes, each naming a harm, bias
+or limitation of the LLM/AI; no depression/suicide title has any `risk` vote; single `risk` votes removed by the majority in T02 and T10. Owner asked
+which titles were meant; sharper definition + rerun offered if systematic. Owner also asked what the code list per question is: explained (protocol
+step 3 input; one section per question, codes verbatim with card IDs, codes from other fields placed under their question and marked, alphabetical).
