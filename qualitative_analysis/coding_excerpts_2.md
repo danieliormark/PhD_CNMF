@@ -247,7 +247,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 
 - Name: LLM
 - Role: word frequency analysis; being compared to another model/programme
-- People: 
+- People: -
 - Comparison: childLex word frequency
 - Judgement: -
 - Note: -

@@ -266,8 +266,8 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 
 - Name: LLM
 - Role: rapidly evolving
-- People: 
-- Comparison: 
+- People: -
+- Comparison: -
 - Judgement: rapid LLM development requires adjustment: more efficient and evaluation methods
 - Note: -
 
@@ -533,7 +533,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 - Name: Claude aka Claudius
 - Role: managing accounts; restocking; 
 - People: Anthropic
-- Comparison: 
+- Comparison: -
 - Judgement: skeptical: the model did a poor job in management coffee machines 
 - Note: in the excerpt the behavior/output of LLM is the object of description/discussion
 

@@ -361,7 +361,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 
 - Name: LLM
 - Role: a technology enchasing an already existing tool; LLM-enhanced chatbot; provide psychological support (address gaps); offering scalable interventions, 
-- People: 
+- People: -
 - Comparison: existing services and traditional clinical settings
 - Judgement: positive: can cover gaps, complement existing services and extend care beyond traditional clinical settings
 - Note: 

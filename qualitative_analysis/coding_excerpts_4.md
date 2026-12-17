@@ -114,7 +114,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 
 - Name: LLM
 - Role: being base for chatbot; emerging; use requires regulations and poses risks
-- People: 
+- People: -
 - Comparison: iCBT
 - Judgement: LLM-based chatbots as an emerging family of moldels which are an effective alternative to existing ones; their use requires s warrants careful regulatory oversight, given the associated risks
 - Note: -
@@ -134,7 +134,7 @@ after if it is about the same LLM use; mark it `(before)` or `(after)`.
 - Name: GPT4
 - Role: being called by an API
 - People: -
-- Comparison: 
+- Comparison: -
 - Judgement: -
 - Note: a part of a larger computational pipeline
 
