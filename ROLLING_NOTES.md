@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–673)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–674)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -38,26 +38,28 @@
 * **2026-12-16:** owner is coding the excerpts on GitHub (do not touch the forms); study B stage 4 run and compared with A (RL-669/670). **Waiting for the owner:** random-thinning control (600 fits), yes or no.
 * **2026-12-17:** owner finished coding the excerpts (RL-671). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
 * **2026-12-17:** title coding by Sonnet 5.5 failed the check (RL-672); agent outputs in the scratchpad `title_coding/`. 
-* **2026-12-17:** owner: no further check titles (RL-673, latest output below). **Waiting for the owner:** third agent run + majority vote (yes/no).
+* **2026-12-17:** owner: no further check titles (RL-673). 
+* **2026-12-17:** titles coded by majority of 3 runs (RL-674, latest output below). **Waiting for the owner:** sense check of the titles; then the code list per question.
 
-## Latest output (2026-12-17, title coding decision; RL-673)
+## Latest output (2026-12-17, titles coded; RL-674)
 
-Agreed: no further check titles for you. I have recorded this as your decision. The agents' codes count if they are consistent and make sense to you.
+Done. The three runs gave a majority for **every title**, so nothing goes to you.
 
-**How consistent the two runs are.** They give the same code in 67 of 80 titles for *Place* (kappa 0.77) and the same set of *Framing* values in 62 of 80. Together, they differ somewhere in 29 of the 80 titles:
-- **Place:** in 8 titles one run says `subject` and the other `means`; in 4, `means` against `none`.
-- **Framing:** most differences concern `neutral` (9 titles), `promise` (8) and `capacity` (7).
+**Table 1. How the majority came about** (80 titles).
 
-**How I would settle these 29 without involving you.** A third run with the same guidelines, then a majority vote:
-- *Place*: the value that at least 2 of the 3 runs give. If all three differ, the title goes to you; I expect very few.
-- *Framing*: a value counts if at least 2 of the 3 runs give it.
+| Column | All 3 runs agree | 2 of 3 agree | No majority |
+|---|---|---|---|
+| Place | 65 | 15 | 0 |
+| Framing (same set of values) | 58 | 22 (each value kept if 2 runs give it) | 0 |
 
-It costs as little as the first two runs. Afterwards I put the final codes into a separate file in `qualitative_analysis/`, so you can read them for sense; `coding_titles.md` stays untouched. The titles then join the excerpts in the next step, where I list the codes per question for you to group into traits.
+Run 3 agrees with runs 1 and 2 about as well as they agree with each other: Place kappa 0.78 and 0.93, and Framing per-value kappa 0.79–0.95. It used the reader agent that can only read and write files. Its transcript shows only the read of the input and the write of its answer.
 
-**For the methods section**, two sentences that should be stated plainly:
-1. The author's own codes agreed less with the agent (Place kappa 0.39–0.52) because the author read more into the titles than their words say.
-2. Agreement between runs shows that the rules are applied consistently. It does not show that they are applied correctly, because all three runs come from the same model and would share any lean it has, for example towards reading "promise". Your sense check is what covers that.
+**Final codes, counted over the 80 titles:**
+- *Place*: `subject` 31, `means` 21, `AI` 14, `none` 14.
+- *Framing*: `capacity` 46, `neutral` 19, `promise` 16, `comparison` 11, `risk` 8, `question` 5. A title can have several values.
 
-The guidelines the agents received go into the repository with the codes.
+**For you:** please read [titles_coded_agents.md](qualitative_analysis/titles_coded_agents.md) for sense. Each row shows the title, the majority codes, the votes, and the three runs' topics. Write any correction into *Note*. `coding_titles.md` is unchanged. The three runs, the guidelines and the exact prompt are in [agent_title_coding/](qualitative_analysis/agent_title_coding/README.md), ready for the methods section.
 
-Shall I start the third Sonnet 5.5 run on the 80 titles and settle the 29 differing titles by majority vote?
+**Next:** once you have read the titles, I list the codes per question across all 160 excerpts, as agreed (each statement under the question it answers, with the field it came from), plus the title codes. You then group them into traits. Tell me when you are done with the titles, or tell me now if I should start the list straight away.
+
+Recorded as RL-674 and pushed.

@@ -9712,3 +9712,10 @@ check titles; the agents' codes are used if consistent between runs and sensible
   comparison 3, risk 1, question 1).
 * Proposed, not decided: a third run, majority of 3 (Place: value of ≥ 2 runs, else owner; Framing: value given by ≥ 2 runs); final codes in a separate
   file for the owner's sense check; methods to state the low author–agent agreement and that between-run agreement shows consistency, not validity.
+
+### RL-674 — 2026-12-17 — Title coding: third run and majority vote (owner)
+Owner: "yes, run the third agent and take the majority". Run 3: reader agent (Read/Write only, now available), Sonnet 5.5, same prompt and input;
+transcript: 1 Read + 1 Write (each listed twice in the log, tool count 2). Run 3 vs run 1 / run 2: Place kappa 0.78 / 0.93; Framing per-value
+kappa 0.79–0.95. `fit/title_majority_rl674.py` → `qualitative_analysis/titles_coded_agents.md`: Place 3/3 in 65 titles, 2/3 in 15, none
+unresolved; Framing same set 58, majority 22, none unresolved. Final: Place subject 31, means 21, AI 14, none 14; Framing capacity 46, neutral 19,
+promise 16, comparison 11, risk 8, question 5. Runs, input and prompt in `qualitative_analysis/agent_title_coding/`. Owner to read for sense.

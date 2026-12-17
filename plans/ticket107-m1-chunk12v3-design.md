@@ -4107,3 +4107,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-17, RL-672 — Title coding by two Sonnet 5.5 runs: the runs agree with each other (Place kappa 0.77) but not with the owner on 19 titles (Place kappa 0.39/0.52; Framing kappa down to −0.07); mostly definitional; six rule questions to the owner; fresh 15-title check proposed.]*
 
 *[2026-12-17, RL-673 — Title coding: owner decided that the agents' codes are used if consistent between runs and sensible to the owner; no fresh check titles. Third run with majority vote proposed for the 29 titles where runs 1 and 2 differ.]*
+
+*[2026-12-17, RL-674 — Titles coded by majority of three Sonnet 5.5 runs (Place 65 unanimous, 15 by 2 of 3; no title unresolved); `qualitative_analysis/titles_coded_agents.md`, owner reads for sense; next: code list per question.]*
