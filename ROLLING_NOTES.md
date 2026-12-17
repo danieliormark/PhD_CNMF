@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–671)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–672)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -36,40 +36,42 @@
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
 * **2026-12-16:** owner is coding the excerpts on GitHub (do not touch the forms); study B stage 4 run and compared with A (RL-669/670). **Waiting for the owner:** random-thinning control (600 fits), yes or no.
-* **2026-12-17:** owner finished coding the excerpts (RL-671, latest output below). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
+* **2026-12-17:** owner finished coding the excerpts (RL-671). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
+* **2026-12-17:** title coding by Sonnet 5.5 failed the check (RL-672, latest output below); agent outputs in the scratchpad `title_coding/`. **Waiting for the owner:** rules 1–6.
 
-## Latest output (2026-12-17, excerpt coding finished; RL-671)
+## Latest output (2026-12-17, title-coding check; RL-672)
 
-## 1. Your 160 coded excerpts
+1. **Done.** The seven empty fields now hold `-` (pushed).
 
-**Seven fields are still empty.** Please fill them in, or write `-` if the sentence does not say:
-- People: E017, E051, E092, E124
-- Comparison: E092, E106, E125
+2. The two Sonnet runs finished. Each made exactly one read of the input and one write of its answer, so they stayed blind and ran no code. The runs agree well with each other, but **not with you: kappa is well below 0.6**. Looking at the 19 titles you coded (T78 is still empty), the disagreements are mostly about **what the rules mean**, not careless coding.
 
-Everything else is filled in.
+**Table 1. Agreement on Place and Framing.** *Agreement*: share of titles with the same code. *Kappa*: Cohen's kappa, which corrects agreement for chance (1 = perfect, 0 = chance level). Framing is compared value by value (present or absent), so the order of codes in a cell does not matter. I normalised "mean" to "means" and "comparicent" to "comparison". Topic is not compared, as you asked.
 
-**The drift you noticed is visible in the forms.** Partly it follows the rule we added after E010: describe the role with a verb, not a noun.
-- "tool" appears in *Role* in 5, 3, 1 and 0 cards of files 1 to 4, and in *Note* in 1, 1, 6 and 2.
-- *Judgement* is `-` in 8 of 40 cards in file 1, and in 20 of 40 in file 4.
+| Measure | You vs run 1 (19 titles) | You vs run 2 (19 titles) | Run 1 vs run 2 (80 titles) |
+|---|---|---|---|
+| Place: agreement / kappa (titles where you gave one value) | 0.56 / 0.39 | 0.69 / 0.52 | 0.84 / 0.77 |
+| Framing: identical set, `question` left out | 8 of 19 | 5 of 19 | 62 of 80 |
+| Framing kappa: promise / capacity / neutral | 0.13 / 0.22 / 0.50 | −0.07 / 0.22 / 0.32 | 0.71 / 0.82 / 0.71 |
 
-**Why I think no re-coding is needed:**
-- **The drift cannot favour one community.** The cards were shuffled, so the order you coded them in is unrelated to their community. Drift adds noise but no bias between communities. Guarding against this was the purpose of the shuffling.
-- **Traits are marked later on the whole card.** In step 7, you and I each read every card again and mark every trait, whatever field the text sits in.
+With 19 titles a single kappa is uncertain by about ±0.2, but the gap is far larger than that. By the rule we fixed, the agent's codes cannot be used as they are.
 
-**What I would do in the next step**, when I list the codes per question: I read all fields of each card and put each statement under the question it answers. Your wording stays unchanged, and I mark the field it came from. For example, "LLM described as a tool" becomes one entry, with every card that says it, in *Role* or in *Note*. If you would rather correct the forms first, I can instead give you a list of suggested moves to accept or reject. That costs more of your time.
+**Where you and the runs read the rules differently.** Each row is a rule I propose to write into the guidelines. The examples are your titles.
 
-## 2. Title coding by a Sonnet 5.5 agent
+| # | Question | What you did | What the runs did | Proposed rule |
+|---|---|---|---|---|
+| 1 | What counts as an LLM for *Place*? | "GenAI", "generative AI" and "AI-powered chatbot" = `subject` (T04, T44, T50); BERT and deep-learning models = `means` (T59, T63, T80) | GenAI and chatbot = `AI`; deep learning = `none` | Generative AI and AI chatbots count as LLMs; BERT-type language models count; other deep-learning models do not. Please correct. |
+| 2 | One *Place* value or several? | two values in 3 titles (e.g. T52 `none; means`) | always one | one value: the strongest role in the title |
+| 3 | `question` | 6 titles, none phrased as a question | only titles that ask a question (4–5 of 80) | drop `question`, or keep it only for titles that ask a question |
+| 4 | `comparison` | not for T16 ("Comparing evaluations from youth and health professionals") or T72 ("Rule-Based Versus LLM-Based Chatbots"); yes for T60 (AI vs humans) | all three | any explicit comparison named in the title |
+| 5 | `capacity` | only when an LLM's capacity is introduced or tested | also for any model being developed (T63, T80) | only for the capacity of an LLM-type model (Place not `none`) |
+| 6 | `promise` | e.g. not for T34 "proficient in solving…" | for words such as "enhancing" or "proficient" | a benefit for people or practice; a model's good performance is `capacity` |
 
-I agree it is mostly mechanical. *Place* is almost fully determined by the wording, *Framing* mostly, and *Topic* takes a few words. Using a second coder that is itself an LLM is a change to the protocol, though, so I propose four safeguards:
+**Proposed next step**
+- You decide the six rules; corrections in your own words are welcome.
+- I update the guidelines and run the two agents again.
+- You code **15 new titles** for the check. The 19 you have already coded cannot serve as a fair check any more, because the rules are now tuned to them. I will draw the 15 at random from the titles you have not coded.
+- If kappa is at least 0.6, the agent's codes are used, and the titles on which the two runs disagree go to you. Otherwise you code the rest yourself.
 
-1. **A check against you.** You code 20 titles without seeing the agent's codes: T01 (already done), T03, T04, T13, T16, T19, T34, T35, T44, T50, T52, T59, T60, T63, T68, T72, T73, T77, T78, T80. I drew them at random. For *Place* and *Framing* I compute Cohen's kappa, which is already approved; *Topic* is compared by reading.
-   - We fix the threshold now: I propose kappa of at least 0.6.
-   - Below it, you code the remaining titles yourself, or review the agent's codes.
-   - With only 20 titles, kappa is uncertain by about ±0.15 to 0.2. So I will also show where the disagreements lie.
-2. **Two independent runs.** Titles on which the two runs disagree go to you.
-3. **The agent is blind and runs no code.** It sees only the titles and the guidelines, with no community key, no other files and no web. It can only read and write files, which I enforce through a reader-agent definition if this session can use one. Otherwise I use a strict prompt. Either way, I check its tool calls in the transcript before using its codes.
-4. **Reported in the methods.** The titles were coded by Claude Sonnet 5.5 (`claude-sonnet-5-5`), checked against the author on 20 titles. The prompt is kept in the repository. The check matters for a second reason: a model coding how texts frame LLMs may itself lean, for example by reading "promise" more often than you would. The 20 titles measure exactly that.
+Recorded as RL-672. The agent codes stay on the cluster.
 
-Your `coding_titles.md` stays untouched. The agent's codes stay on the cluster, off GitHub, until you have coded your 20 titles. The two runs cost little: 80 short titles each.
-
-Shall I start the two Sonnet 5.5 coding runs on the 80 titles now, with kappa of at least 0.6 on your 20 titles as the check?
+Do you accept rules 1–6 as proposed (with your corrections), so that I can rerun the two agents and draw the 15 check titles?

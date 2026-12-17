@@ -9689,3 +9689,17 @@ note or judgement in the later files)"; "I think that article coding can be done
 * Proposed, not decided: no re-coding; code list per question built across all fields with the source field marked. Title coding by two independent
   Sonnet 5.5 runs (blind, Read/Write only, transcripts checked), checked against the owner on 20 random titles (T01, T03, T04, T13, T16, T19, T34,
   T35, T44, T50, T52, T59, T60, T63, T68, T72, T73, T77, T78, T80; seed 671), Cohen's kappa for Place and Framing, threshold 0.6 proposed.
+
+### RL-672 — 2026-12-17 — Title coding by Sonnet 5.5: first check fails (kappa < 0.6)
+Owner: "please write - where it misses" (done: 7 fields); "I have coded these cases. I also added a new key: capacity - usually for cases when a model is
+introduced or its capacity is tested. Also the order in which multiple codeas are given … should not matter. I am also not sure about question code …
+I also think that what the article about should not be evaluated". Taken as the go-ahead for the agent runs proposed in RL-671.
+* Two Sonnet 5.5 runs (general-purpose agent, model sonnet; a Read/Write-only definition could not be loaded in this session); guidelines with
+  `capacity` added and `question` limited to titles that ask a question (input and outputs in the scratchpad, not on GitHub). Transcripts checked:
+  each run made 1 Read (input) + 1 Write (answer), nothing else.
+* `fit/title_agreement_rl672.py`: owner coded 19 of the 20 check titles (T78 empty). Normalised ("mean" → "means", "comparicent" → "comparison"):
+  Place agreement/kappa (16 single-valued titles) run 1 0.56/0.39, run 2 0.69/0.52; Framing identical sets without `question` 8/19 and 5/19; per-value
+  kappa promise 0.13/−0.07, capacity 0.22/0.22, neutral 0.50/0.32, risk 1.00. Run 1 vs run 2 (80): Place 0.84/0.77; identical sets 62/80; per-value
+  kappa 0.68–0.93. Below the proposed 0.6 → agent codes not used.
+* Disagreements are mostly definitional; six rule questions put to the owner (what counts as an LLM; one Place value; `question`; `comparison`;
+  `capacity`; `promise`). Proposed: rules decided → rerun → fresh check on 15 new titles (the 19 are no longer a fair check). Not decided.
