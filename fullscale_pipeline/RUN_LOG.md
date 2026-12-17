@@ -9743,3 +9743,13 @@ could be opportunistic and vice versa" → **decided:** grouping into traits by 
 Draft written into `qualitative_analysis/traits.md` from all 160 cards, grouped by meaning, not label: excerpts N1–N3, R1–R5, P1–P3, C1–C3, J1–J5
 (19 traits, sizes ≈ 10–65 cards by the assistant's reading of the codes); titles TP (4 Place values), TF (6 Framing values), TT1–TT4 topics.
 Above the 10–15 aim (3 are Name categories); merge candidates offered (P2+P3, J2+J5). Owner to review; who marks in step 7 to be settled after.
+
+### RL-678 — 2026-12-17 — Marking design discussed (no interface yet)
+Owner: "Given we have multiple questions having >10-15 traits is not a problem. Sometimes, several interpretation lines are possible so it is ok"
+(→ decided: 19 excerpt traits kept) and asked for selective marking, a memory-friendly interface, and rules on exclusivity and on false-positive /
+false-negative disagreements; "do not produce interface yet until we agree on it". Proposed, not decided: assistant marks all 160 excerpts and the
+80 titles' topic traits first (marks kept off GitHub), owner marks a seeded random 40 excerpts + 20 titles (Name skipped); interface B (one
+question per section, its definitions on top, tick boxes); traits not exclusive within a question, J5 only when the text calls the verdict
+open (J1 + J3 marked when both stated); owner as reference: 2×2 per trait, percentage agreement + kappa (approved) + positive agreement 2a/(2a+b+c)
+(new, needs approval); rare traits pooled per question; disagreements → card rewrite + re-marking; trait below kappa 0.6 after one revision not
+used for "characteristic".

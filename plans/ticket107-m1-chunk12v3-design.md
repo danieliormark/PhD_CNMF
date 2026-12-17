@@ -4113,3 +4113,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-17, RL-676 — Qualitative: code list per question made (`qualitative_analysis/code_list.md`; notes placed under their question by the assistant, marked); next: owner groups codes into traits.]*
 
 *[2026-12-17, RL-677 — Qualitative: owner delegated the grouping into traits to the assistant (decided). Draft in `qualitative_analysis/traits.md`: 19 excerpt traits (N1–3, R1–5, P1–3, C1–3, J1–5) and title traits (Place, Framing, TT1–4); owner reviews.]*
+
+*[2026-12-17, RL-678 — Owner accepted 19 excerpt traits. Marking design proposed: assistant marks all, owner a random 40 excerpts + 20 titles, question-by-question interface, non-exclusive traits, owner as reference, positive agreement proposed as new measure.]*
