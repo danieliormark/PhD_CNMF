@@ -27,7 +27,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For more details on the exact choice, and relation to alternative metrics (e.g., GPT-3 or cloze probabilities) see Methods and Discussion.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [x] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **2. E137** · *Hyperedge:* datum support compliance relevant protection law health insurance portability accountability act hipaa · pursue · llm
 
@@ -37,7 +37,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Human mental health providers establish trusting relationships with those with whom they work and are obligated to ensure that the nature of the trusting provider-patient relationship does not lead to exploitation or harm.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [x ] R5 a social phenomenon  [x ] none
 
 **3. E099** · *Hyperedge:* language model low perplexity · be necessarily · well match human behavior
 
@@ -47,7 +47,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future work is needed to test whether our results generalize to different language models and conversation corpora, but our findings of significant fixed effects when including word‐ and participant‐level random effects suggest that the results were not driven by a small number of individual speakers or words.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ x] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none / note: here it is difficult to establigh R1 vs R3
 
 **4. E091** · *Hyperedge:* open chatgpt support
 
@@ -57,7 +57,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* H2 predicted substantial behavioral reliance under open ChatGPT support, with the reflection condition showing lower acceptance of incorrect AI advice.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [x ] R4 helps people directly  [] R5 a social phenomenon  [ ] none
 
 **5. E024** · *Hyperedge:* session clear framework understand motivational dynamic · provide · llm
 
@@ -67,7 +67,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* This structured approach allowed the LLM to analyze data consistently and reliably, converting string data into message-based formats that aligned with the nuances of MI.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **6. E136** · *Hyperedge:* system integration llm robot dialogue · follow
 
@@ -77,7 +77,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* By combining quantitative measures of performance, engagement, and user ratings with qualitative analysis of participant perceptions, this study provides a real-world grounded perspective on the opportunities and challenges of SAR deployment in aging care contexts.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none /note: llm as a part of robotic framework
 
 **7. E027** · *Hyperedge:* final model architecture · see · comprise · input layer variable size preprocessing pre trained albert encoder variation
 
@@ -87,7 +87,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* 10.7717/peerjcs.2104/fig-3 Figure 3 Architecture of the created ALBERT-based model for dimensional emotion recognition.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **8. E142** · *Hyperedge:* model bert · pre train general corpus · will have · predictive power
 
@@ -97,7 +97,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Joining the rising efforts of ML applications and automatization in the health sector, we tackle the problem of machine-learning-aided decision-making in E-mental health research.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **9. E094** · *Hyperedge:* llm powered chatbot
 
@@ -107,7 +107,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* One promising application of LLM chatbots in mental health involves enabling goal pursuit, an aspect of functioning compromised in various mental health conditions, including depression, addiction, and schizophrenia.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ x] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **10. E056** · *Hyperedge:* llm · decide · memory usage new movement creation
 
@@ -117,7 +117,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* (b) Comparison of scores with and without feedback.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [x ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none / note: difficult to decide whether this task can be realistically delegated to a human
 
 **11. E138** · *Hyperedge:* chatgpt · chatgpt judge be not significantly correlate · be · inconsistent
 
@@ -127,7 +127,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Indeed, its scores (IV1:; IV2:) did not correlate well with those of the experimenters, and the correlations were not significantly different from zero correlation (from to 0.14; NS, see Table 4).
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [x ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **12. E107** · *Hyperedge:* llm4cbt naive llm
 
@@ -135,7 +135,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Each data sample contains the conversation between the human patient and the human therapist.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **13. E086** · *Hyperedge:* start use · genai tool chatgpt similar application
 
@@ -145,13 +145,13 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Each interview lasted between 35 and 48 min.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [x ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **14. E134** · *Hyperedge:* document minilm l6 v2 sentence transformer model capable capture semantic similarity · use
 
 > **The preprocessed posts were then passed to the BERTopic model following 6 steps: (1) transforming documents into numerical representations using all-MiniLM-L6-v2, a sentence transformer model capable of capturing semantic similarity between documents; (2) using Uniform Manifold Approximation and Projection (UMAP) to reduce the dimensionality of input embeddings, preparing them for topic clustering; (3) applying Hierarchical Density-Based Spatial Clustering of Applications with Noise (HDBSCAN), a hierarchical clustering algorithm, to find the natural groupings or topic structure of the documents; (4) implementing sklearn’s CountVectorizer to convert the collection of documents to a matrix of token counts, namely a bag-of-words representation; (5) adding a c-TF-IDF representation to the BERTopic model, with additional BM-25 weighting to reduce frequent words in topic generation; and (6) fine-tuning the BERTopic representation by adjusting hyperparameters, including n_neighbors, n_components, min_dist, min_cluster_size, and min_samples.**
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **15. E090** · *Hyperedge:* capture · bert · contextual relationship word · word process entire sequence
 
@@ -159,7 +159,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **As mentioned before, CNNs excel at capturing localized patterns in sequential data by making them well suited for text classification, LSTM networks capture long-term dependencies and are effective for modeling sequential data with complex temporal dynamics, and BERT captures contextual relationships between words by processing the entire sequence of words simultaneously.**
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **16. E003** · *Hyperedge:* embed · concrete social robot architecture rule based dialog decision module hybrid xai iai pipeline · architecture needs based self explanatory llm · decision separate explanation layer · knowledge graph intention recognition framework
 
@@ -169,7 +169,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We also examined societal implications, including long-term trust, anthropomorphism and attachment, cross-cultural acceptance, and alignment with emerging regulatory frameworks such as the EU AI Act, particularly for vulnerable populations and public-sector deployments.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **17. E015** · *Hyperedge:* use · llm clinically specialized ml algorithm · assist user complete therapeutic exercise psychoeducation lesson cbt activity
 
@@ -179,7 +179,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The primary aim of the app is to facilitate self-directed engagement with therapeutic materials, enabling patients to independently apply clinically-validated techniques in their daily lives.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [x ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **18. E144** · *Hyperedge:* human participant llm
 
@@ -189,7 +189,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We calculated Spearman's correlation coefficient between the words’ AoA and psychological features and the differences in these coefficients between humans and LLMs.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [x ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none / note: not clear if LLM is studies or if LLM is used 
 
 **19. E146** · *Hyperedge:* llm vr cbt system
 
@@ -199,7 +199,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Within a CBT framework, we preliminarily examined its short-term intervention effects on academic anxiety among university students.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **20. E148** · *Hyperedge:* be ask draw would probably · chatgpt · picture polar scientist · picture · middle aged man big beard
 
@@ -209,7 +209,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Staff at UNIS told us that they are actively trying to combat these stereotypes, making the student environment more inclusive.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [x ] R5 a social phenomenon  [ ] none
 
 **21. E087** · *Hyperedge:* embed process yield · bert based network
 
@@ -219,7 +219,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The result passes through residual blocks, culminating in a BDI-II score prediction.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **22. E111** · *Hyperedge:* german bert model
 
@@ -229,7 +229,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For fine-tuning, a regression head (linear layer) was added on top of the output by implementing BertForSequenceClassification.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **23. E011** · *Hyperedge:* mental health textual datum disorder label task predict subitem · llm different · adapt
 
@@ -237,7 +237,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **This will be achieved by a methodology consisting of the following steps: (1) identify and acquire publicly available mental health datasets that contain textual data and corresponding mental health disorder labels, (2) pre-process and clean the selected dataset to make it suitable for input into LLMs, (3) employ prompt engineering techniques to adapt different LLMs for the task of predicting mental health disorder sub-item labels from textual data, and (4) evaluate the performance of out-of-box LLMs in predicting depression symptoms as marked by individual questionnaire items.**
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **24. E149** · *Hyperedge:* llm core architecture · language understanding generation task · revolve
 
@@ -247,7 +247,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Intelligent Agent systems, by standardizing human-machine interaction, can solve the output instability problem of LLMs caused by prompt input variations.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ x] R1 part of the authors' model  [x ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none /note: the task solved by LLMs is not clear to me here
 
 **25. E150** · *Hyperedge:* bias cultural gender socioeconomic · llm · train dataset lack demographic diversity · may inadvertently reinforce
 
