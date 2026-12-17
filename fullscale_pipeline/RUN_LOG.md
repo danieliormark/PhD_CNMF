@@ -9726,3 +9726,12 @@ threat being next to each other." Checked: final `risk` in 8 titles (T24, T26, T
 or limitation of the LLM/AI; no depression/suicide title has any `risk` vote; single `risk` votes removed by the majority in T02 and T10. Owner asked
 which titles were meant; sharper definition + rerun offered if systematic. Owner also asked what the code list per question is: explained (protocol
 step 3 input; one section per question, codes verbatim with card IDs, codes from other fields placed under their question and marked, alphabetical).
+
+### RL-676 — 2026-12-17 — T10 explained; code list per question made
+Owner: "when risk is coded 3/3 is ok. But in some cases e.g. 10 Artificial intelligence in traumatic stress treatment … it is misplaced". T10's final
+Framing is `promise`; `risk` was one run's vote, dropped by the majority; every final `risk` is 3/3 → no change.
+`fit/code_list_rl676.py` → `qualitative_analysis/code_list.md` (protocol step 3 input; explained in RL-675, no objection): codes verbatim, split at
+`;`, identical wording once with card IDs, alphabetical. Notes placed by hand: 32 → Role, 4 → Comparison, 2 → Judgement (marked [Note]), 13 other;
+10 Judgement codes naming the LLM as tool/method/pipeline/object also listed under Role ([Judgement], keyword rule). Different codes: Name 73, Role
+319, People 65, Comparison 97, Judgement 140; titles Place 4, Framing 6, Topic 77 (run 1). Noted for the owner: E099 marked by the owner as a false
+positive (not about an LLM) — proposed to count as "no LLM content" at the counting step, not decided.

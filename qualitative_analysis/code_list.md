@@ -1,0 +1,850 @@
+# Code list per question (step 3 input) — RL-676
+
+Made by `fullscale_pipeline/m1/fit/code_list_rl676.py`. Your codes, verbatim; two codes separated by `;` are two entries; identical wording is listed once with all its cards. Sorted alphabetically (a leading *a*, *an*, *the* ignored). `-` (not stated) is not listed; the count of `-` per field is at the end.
+
+**Moved or added by the assistant (check them):** notes are placed under the question they answer and marked `[Note]` (my reading); notes that answer no question are under *Other notes*. Judgement codes naming the LLM as a tool, method, instrument, pipeline or object of research are also listed under *Role*, marked `[Judgement]`. Nothing else moved. No community is shown.
+
+**Your next step:** group codes that say the same thing about how LLMs are seen into traits, and write each trait with its definition in `traits.md`. Excerpts and titles are grouped separately.
+
+# Excerpts (160 cards)
+
+## Name
+
+- ai platform — E096
+- albert — E027
+- avhubert — E155
+- BERT — E010, E014, E018, E026, E031, E037, E040, E045, E060, E061, E070, E087, E088, E090, E108, E109, E111, E119, E142
+- BERT bv2 — E108
+- BERT sym — E132
+- bert-based network — E087
+- BERT-BiLSTM — E037
+- BERT-wwm — E100
+- BERTopic — E152
+- BERTopic model — E134
+- Chat-GPT — E002
+- chatgot — E091
+- ChatGPT — E004, E006, E016, E032, E035, E041, E044, E046, E052, E053, E055, E064, E065, E073, E078, E081, E086, E096, E097, E110, E115, E116, E118, E138, E145, E148, E151, E154, E157
+- ChatGPT-based agent — E153
+- Claude aka Claudius — E106
+- conversational platform — E141
+- counselling LLM — E071
+- cross-Modal Bert — E102
+- Deberta — E098
+- DistilBERT — E070
+- EAR-ROBERTA — E054
+- Gemini — E143
+- Gemma3-27b (before) — E063
+- generative AI — E032
+- GhatGPT — E048
+- GPT — E010, E019, E158
+- GPT 2 — E128
+- GPT 3 — E028
+- gpt 5 mini — E084
+- GPT-4 — E034, E059, E126
+- gpt-4o-mini: gpt-5-nano: and llama-4-scout — E023
+- gpt2 — E156
+- GPT4 — E093, E122, E125
+- gpt4 (after) — E143
+- GPT4.110 — E058
+- HUBERT — E029
+- language model — E099, E139
+- language models — E074, E127
+- late dusion transformer (LF-TRANS) — E131
+- llama — E062
+- LLM — E001, E003, E005, E007, E008, E009, E015, E017, E021, E022, E024, E025, E030, E033, E036, E042, E049, E050, E051, E056, E057, E068, E069, E072, E076, E077, E079, E085, E089, E092, E093, E094, E117, E120, E121, E123, E124, E129, E130, E136, E146, E149, E159, E160
+- llm charbot — E141
+- LLM chatbot aka conversational agebts — E135
+- llm gpt 3 5 gpt 4 — E121
+- llm gpt 4 — E082
+- LLM model — E095
+- LLM-based extractor — E072
+- LLM-based SUD chatbots — E083
+- LLM-CB — E105
+- llm-powered chatboy — E094
+- LLM4CBT — E107
+- LLMs — E011, E013, E020, E038, E039, E043, E047, E075, E080, E104, E113, E137, E144, E147, E150
+- MentalRoBERTa — E103
+- MidJourney — E064
+- naive LLM — E107
+- OpenAI — E045
+- quantum imspired language mdoels — E140
+- quantum language models — E140
+- recent LLMs — E109
+- RNN language model — E012
+- RoBERTa — E045, E063, E102, E133
+- RoBERTa and CRF (after) — E070
+- Small surprisal — E128
+- Soundful — E064
+- text-based LLMs — E114
+- transformer — E133
+- transformer based backbone — E133
+- transformer based language model — E112
+- transformer model — E066
+- transformer models, m-BERT, BanglaBERT, and XLM-R, — E101
+- Wav2Vec2-XLSR — E029
+- XLM roberta — E067
+
+*73 different codes.*
+
+## Role
+
+- (presumably LLMs emulating people) — E069
+- acting as a research tool — E056
+- adding  GPT 2 changes the output of the larger pipeline — E128 [Judgement]
+- addressing mental distress — E053
+- after sentence contains explanation of how authors of the article use LLMs (study their potential) — E050 [Note]
+- allocating attention to words related to certain categories — E103
+- allows users to control whether their content is used to train AI, the flexibility in allowing participants to select their preferred AI platform introduces variability in data privacy and security measures — E096
+- analyzing recordings — E155
+- and deciding when escalation, transfer, or shared care is required. — E160
+- annotating unlabelled corpus — E061
+- answer questions — E110
+- answers questions — E016
+- apparently the research either develops/improves an LLM model or studies its classification capasity — E095 [Note]
+- the article studies GPT performance in 8 vignettes on suicide risk assessment — E035 [Note]
+- asking for music to change mood — E073
+- assess and understand mental illness. — E080
+- assisting users in completing therapeutic exercises — E015
+- authors improve the model rather than working with a ready one — E061 [Note]
+- being a base for a network (model) — E087
+- being a base for language model — E112
+- being a base for models used by authors — E070
+- being a base of a model — E133
+- being a basic for the model used by scientists — E061
+- being a benchmark to the model developed by authors — E131
+- being a conversation partner comforting the users — E041
+- being a match to human behaviour — E099
+- being a part of a larger model pipeline — E049
+- being a part of LLM-VR-CBT system — E146
+- being a potential source of failure of a larger pipeline — E072
+- being a threat — E105
+- being a tool of researchers — E067
+- being accessed by an author — E101
+- being added to a model (pipeline) — E128
+- being advanced which creates new opportunities for interpretative and integrative analysis of complex medical data — E089
+- being an example of LLM — E116
+- being an example of omnipresent developing digitalisation — E065
+- being an interlocutor, being helpful for a user — E151
+- being applied in various domains — E118
+- being banned to used to generate text, figures images of graphs in manuscripts — E078
+- being base for an agent — E153
+- being base for chatbot — E124
+- being base for extractor tool — E072
+- being called by an API — E125
+- being classified — E083
+- being combined with projective tests — E149
+- being combined with Resnet for conversational emotion recognition by MIST — E098
+- being combined with robotic affordncces — E085
+- being compared to another model/programme — E051
+- being compared to humans affordances — E036
+- being compared with another model — E045
+- being delegated by students to complete their assignments — E046
+- being evaluated (and potentially developed) by authors of the article — E012
+- being evaluated and compared — E107
+- being fine-tuned — E060, E061, E062, E111
+- being greeted by a user — E073
+- being integrated into application — E082
+- being integrated into driver monitoring and assistance pipelines — E127
+- being integrated into robot's dialogue system — E136
+- being interlocutor to a user — E115
+- being introduced in saudi arabia — E097
+- being multilingual — E067
+- being part of AI counselor — E071
+- being part of overcoming thoughts platform to facilitate cognitive restructuring — E077
+- being played with — E116
+- being pre-trained — E067, E111, E142
+- being pretrained — E100
+- being prompted, coding reports by criteria — E058
+- being proposed by a scientist — E037
+- being regulated — E083
+- being related to self-efficacy and knowledge construction — E043
+- being released — E043
+- being trained — E031, E060, E062, E119
+- being trained on datasets — E150
+- being trusted/distrusted — E086
+- being used — E073, E086
+- being used by a chatgpt group — E157
+- being used by ordinary people — E004
+- being used for mental health — E076
+- being used with tf-ifd and SVM — E088
+- Bert as research instrument within a larger pipeline — E100 [Note]
+- Bert here is likely to be a research tool in a larger pipeline — E088 [Note]
+- canonical “embeddings → stacked transformer” paradigm — E133
+- capturing contextual relationships between words by processing the entire sequence of words simultaneously. — E090
+- changing empathy value — E081
+- a chatbot — E013, E016
+- chatgpt-related practice as independent variable in the research — E091 [Note]
+- classification — E018
+- clinical reasoning and education — E038
+- clinically meaningful phenotyping of postpartum haemorrhage without annotated training data — E030
+- coding — E018
+- computing color similarity — E122
+- computing lexical surprisal — E156
+- converting words into embeddings — E014
+- coordinating with general practitioners or psychiatrists — E160
+- creating music — E064
+- creating safe space, and feelings of being understood, being able to share concerns — E053
+- creating scenarios — E002
+- crisis detection — E104
+- deberta as a part of a larger pipeline — E098 [Note]
+- deciding on memory usage and movement creation — E056
+- decontextualizing embeddings — E040
+- deliver check-ins or guidance — E135
+- deriving features — E079
+- detecting emotional miracles in speech — E029
+- do not encode predefined meanings — E109
+- do produce representations that align with human similarity judgments, predict human behavior in semantic fluency tasks, predict choices in classical decision-making tasks, and capture top-down linguistic features identified by linguists, such as syntax — E109
+- drawing pictures — E148
+- driving interactions (with rehabilitation patients?) — E068
+- element of a method — E085
+- an element of a social robot technology — E019
+- element of LLM-powered robots — E042
+- eliciting judgements for psycholinguistic norms — E093
+- embedding some text into a high-dimensional feature space — E112
+- emerging — E124
+- emotion classification/regocnition — E101
+- emulating personality in age-dependent manner — E069
+- enacting more convincing alternative roles — E094
+- enchancing psychiatric interviews (after) — E050
+- encoding the text — E119
+- enter learn from and contribute to surrounding culture — E114
+- evaluating grammatical correctness and fluency of generated text, ensuring natural language quality. — E074
+- evaluating utterances — E024
+- examining relationships between features in different modalities (after) — E066
+- the excerpt describes a huge NLP pipeline involving bert transformer — E134 [Note]
+- explaining their output — E047
+- extracting sentiments and personmality traits — E079
+- extracting textual features — E049
+- extreme learning machine-based classifier — E029
+- failing to identify relevant cues — E072
+- feature extraction (before) — E100
+- feeds vectors to logistic regression meta-classifier — E054
+- fueling scientific curiosity: what does GenAI do to a mind of a learner? — E043
+- gaining attention of audience — E153
+- general tasks — E036
+- generating asnwers — E145
+- generating embeddings — E045
+- generating emotional connection in support — E052
+- generating hierarchies — E044
+- generating inaccurate content — E147
+- generating items based on diagnostic descriptions — E158
+- generating labels for an ad-hoc task set by authors — E008
+- generating multiple possible outputs — E057
+- generating persinality from role-lay prompts — E069
+- generating text responses — E071
+- generating topics — E152
+- giving feedback, assisting in learning, design tasks assistance, — E055
+- gpt 4 as a research tool — E082 [Note]
+- gpt is an element of larger computational pipeline — E122 [Note]
+- grading (before) — E138
+- guide through structures problem exploration sessions and clinically personalized exersize suggestions — E015
+- hallucinating — E147
+- having a context windoe — E123
+- having a potential to analyze psychological dispositions. — E121
+- having a predictive power — E142
+- having an encoder — E119
+- having encoder layers and attention heads — E111
+- helping in deductive and inductive tasks (before) — E078
+- human-LLM interaction as research object — E076 [Note]
+- improiving user satisfaction and success in cognitive restructureing (after) — E077
+- improving engagement and efficacy of some process — E013
+- improving speech processing accuracy — E082
+- in the article the authors introduce a new LLM tool — E141 [Note]
+- in the excerpt the behavior/output of LLM is the object of description/discussion — E106 [Note]
+- individuals’ Big Five personality traits from social media posts — E121
+- indluencing skill development — E086
+- inferring mood of patients or respondents — E009
+- insufficient mental health care system capacity and provide efficient or personalized treatments. — E159
+- integrating advantages of BERT and BERT-BiLSTM — E037
+- integrating collateral information — E160
+- interface to communicate with a user, merging users inputs with previously established dialogue content (after) — E025
+- interlocutor with a user — E016
+- interpreting and executing textual instructions — E085
+- is a generative AI tool — E032
+- iteratively approaching problems — E047
+- judging (evaluation) — E138
+- a labeling tool — E005
+- labelling — E023
+- lemmatization — E108
+- liaising with referrers — E160
+- LLM - being base for chatbot — E083
+- llm answers were rated by humans; llm output as research object — E145 [Note]
+- LLM as a part of larger computational pipeline — E128 [Note]
+- LLM as research tool in a larger design — E120 [Note]
+- llm as something which should be used as a tool for solving particular tasks — E001 [Judgement]
+- LLM either as research tool or as object of research — E069 [Note]
+- LLM is a part of a larger computational pipeline — E146 [Note]
+- LLM is an element of a larger pipeline — E074 [Judgement]
+- LLM is used as a research tool in a more complex pipeline — E087 [Note]
+- LLM output, reasoning and capacities to solve some tasks as research object — E057 [Note]
+- LLM performance as object of research — E079 [Note]
+- LLM used to reach a particular result, not as a part of a tool — E002 [Note]
+- LLM-based extractor as one of the pipeline elements which can fail. — E072 [Judgement]
+- LLM-based mental health chatbot — E021
+- LLM-enhanced chatbot — E017
+- LLM-related policies as object of sentense; LLM use and LLM-author relations as topic of article/section — E078 [Note]
+- LLM-user interaction aspects as object of research — E055 [Note]
+- LLMs are used as a research tool — E102 [Note]
+- LLMs features as research object — E075 [Note]
+- LLMs performance in procedurally generated environment poses research itnerest — E114 [Note]
+- making differential judgments in complex assessments — E160
+- managing accounts — E106
+- mapping emojis to affective embeddings — E102
+- measuring latent constructs through the analysis of text data — E001
+- mental health support tools — E105
+- misclassifying warning signs — E095
+- the model is used as an explorative tool; findings are contextualized in theory but are not problematized — E103 [Note]
+- model performance as the object of experiments — E062
+- multimodal sentiment analysis — E066
+- multimodal sentiment recognition (before) — E066
+- NLP — E011, E134
+- NLP tool — E001
+- an object in an experiment answering vignette questions — E035
+- object of research — E013
+- offering novel therapeutic approaches beyond traditional digital therapy paradigms — E094
+- offering scalable interventions, — E017
+- one of psychoanalytical tools which should be used along with others (one voice among voices) — E020
+- operate on text-to-text and image-to-image bases — E064
+- outperforming benchmarks — E037
+- outperforming Gemma on simplified binary (classification?) task related to self-harm — E063
+- outperforming human participants — E084
+- part of a framework, a type case of a design — E003
+- a part of a larger computational pipeline — E125 [Note]
+- part of a robotic framework — E033
+- a part of model architecture — E027
+- a particular case of conversational AI — E041
+- perform language modelling and tagging tasks — E012
+- performing a job — E044
+- performing generation tasks — E149
+- performing in tasks (experiments), measuring mental states — E022
+- performing ML tasks — E126
+- performing paraphrase similarity check (detecting paraphrases) in experimental setting — E067
+- performing some tasks — E132
+- performing tasks related to suicide classification or prediction — E060
+- performing unsupervised learning tasks (next word and sentence prediction) — E031
+- posing risks of harm — E105
+- positive: can supplement therapy or can be a standalone tool without therapist involvement — E015 [Judgement]
+- positive: chatGPT as a more useful tool than google — E006 [Judgement]
+- potentially improving performance in interactions — E136
+- powering chatbots — E094
+- practice related to LLM use is a moderator variable between cognitive resourses and learning outcomes — E004
+- pre-trained encoder with hidden layers — E027
+- predict joke funniness perception by different audiences — E075
+- predicting 3 VAD classes — E027
+- predicting mental health disorder sub-item labels from textual data — E011
+- predicting something for — E070
+- predicting the next word — E139
+- predicting tokens — E026, E119
+- predicting warning signs — E095
+- preparing for therapy sessions — E048
+- presumably being the object of research: big 5 of models — E143
+- processing spectrograms by cross-nodal bert — E102
+- processing text — E087
+- produces text specific and metadata specific probability vectors — E054
+- producing chain of thought — E047
+- producing creative ideas — E032
+- producing creativity ratings — E113
+- producing embeddings for the next research stages (after) — E109
+- producing human-like text from varied prompts — E153
+- producing humor — E075
+- producing output — E047
+- producing output which will be the object of analysis — E039
+- producing outputs — E130
+- professional (likely psychotherapy) help (after) — E052
+- a proposed tool — E001
+- provide psychological support (address gaps) — E017
+- provides emotional support — E015
+- providing outputs — E086
+- providing reponses, therauperic explanations, support (before) — E068
+- providing sentence-level symptom labels — E130
+- psychotherapeutic context use — E154
+- pushing benchmark accuracy — E054
+- rapidly evolving — E092
+- rating (before) or being object of study — E144
+- rating of interviewing performance — E034
+- rating questionnaire outcomes — E117
+- reading text — E119
+- real-world knowledge — E028
+- reasoning — E057
+- reasoning, reflecting fuzzy primitives — E039
+- recently gaining significant popularity — E118
+- recognition of symptom transitions — E129
+- requiring input prompts — E064
+- research method — E040
+- research on human-llm interaction/percception in online therapy context — E151 [Note]
+- a research tool — E005
+- restocking — E106
+- score essays applying the definition of spirituality supplied in a prompt within a scale — E059
+- search for relevant answers within the whitelisted web-based data sourses — E019
+- simulating an interview (before) — E024
+- simulating the behavior of mental health clients — E141
+- source or risks: confabulating, biases, theoretical persuasiveness — E020
+- speaking (producing) responses — E081
+- suggesting solutions — E041
+- summarizing medical records synthesizing information—tasks that psychiatrists believe could significantly improve clinical workflow efficiency — E050
+- summarizing topics, tracking emotions, identifying issues — E048
+- support structured reasoning over heterogeneous evidence, synthesize patterns across multiple variable types, and produce domain-aware explanations (after) — E089
+- supporting compliance with data protection laws — E137
+- supporting users which increases confidence relative to independent decision-making — E091
+- task planning and control — E033
+- tasks including (predicting?) celebrity suicide — E088
+- a technology enchasing an already existing tool — E017
+- technology of a conversational agent — E007
+- text encoding — E133
+- tokenizing text — E102
+- a tool being proposed — E001 [Judgement]
+- transformers are based of a model in a larger computational pipeline; principles of how roberta works are discussed — E133 [Note]
+- translating raw logs into everyday narratives — E120
+- understanding humor — E075
+- understanding jokes and humor — E028
+- understanding language — E149
+- use requires regulations and poses risks — E124
+- used as examples of models — E010
+- used as research tool — E074 [Judgement]
+- used in an AI-powered conversational chatbot — E015
+- used in clinical psychiatry — E050
+- used to retrieve and summarize information about clinical symptoms by a lay person — E006
+- using use interference, superposition, and entanglement for semantic correlations at the algorithmic level — E140
+- word frequency analysis — E051
+- XLM roberta is being positively evaluated and selected to act as a tool. No pre-training need is shown as an advantage — E067 [Judgement]
+
+*319 different codes.*
+
+## People
+
+- - authors of the article — E030
+- analyzed population — E004
+- Anthropic — E106
+- article authors — E117
+- author of another article — E085
+- author of research — E093
+- authors — E008, E104, E131, E141
+- authors of a growing body of work — E080
+- authors of article — E001, E009, E011, E014, E015, E018, E061, E067, E069, E071, E100, E122, E127
+- authors of article, indirectly authors of other models — E062
+- authors of articles — E089, E101
+- authors of articles, experiment participants interacting with LLM-created scenario — E002
+- authors of other article — E121
+- authors of reviewed articles — E003
+- authors of the article — E012, E024, E070, E074, E107, E156
+- authors of the article , human users — E028
+- authors of this and other articles — E021
+- average person — E075
+- colleagues, future researchers — E013
+- expert — E117
+- expert clinicians (before) — E044
+- experts — E130
+- female users — E148
+- future researchers — E038, E039
+- human coders — E095
+- human coders, article authors — E023
+- human experts — E034
+- human participants — E084, E144
+- human participants (after) — E155
+- human patient and human therapist (after) — E107
+- human raters — E113
+- human researchers — E078
+- human therapist — E115
+- human therapists — E053
+- humans — E099, E109
+- journals — E078
+- labelled object is psychologists and their clients' interactions — E005
+- laymen (before) — E046
+- LLM users — E004
+- mental health clients — E141
+- ordinary humans — E032, E036
+- other research authors — E030
+- other researchers — E072
+- participants — E053, E055, E069, E082, E157
+- participants of an experiment — E052
+- patients (after) — E057
+- psychiatrists — E050
+- psychologists who specializes in suicide risk assessment — E035
+- rehabilitation patients — E068
+- research participant — E006
+- researchers — E058, E059, E060
+- scientists — E005, E139
+- students — E046, E147
+- teacher — E148
+- therapy patients — E048
+- tool is applied on participants — E009
+- university professor — E046
+- user — E016, E073, E116, E151
+- user-patient — E115
+- users — E015, E025, E041, E064, E076, E077, E081, E086, E091, E096, E154
+- users interacting with robots — E136
+- users, learners — E043
+- users/participants — E110
+- youth and professional health participants. — E145
+- Zhang et al — E037
+
+*65 different codes.*
+
+## Comparison
+
+- BERT — E045
+- BERT and BERT-BiLSTM — E037
+- ChatGPT — E064
+- childLex word frequency — E051
+- clinicians assessment (almost same results) — E009
+- CLIP’s text encoder, Sentence-BERT, GPT-2, and OpenAI Embedding V3-small — E112
+- CMU-MOSEI — E054
+- CNNs and LSTM networks — E090
+- compared over WSM values, loss — E108
+- custom build ai systems (before) — E096
+- earlier-generation machine learning-based programs (before) — E005
+- the excerpt compares model performance with other benchmarks — E132 [Note]
+- existing approaches using rigid, rule-based scripts (before) — E013
+- existing services and traditional clinical settings — E017
+- expert-annotated tr — E130
+- foundation models — E033
+- GC-MMC — E098
+- Gemma vs Roberta — E063
+- generative ai on other medical diagnostic tasks — E030
+- Google — E006
+- GPT 2 — E128
+- GPT4 vs human experts — E034
+- gpt4(after) — E143
+- human expert coders (after) — E057
+- human professional — E015
+- human raters and LLMs — E113
+- human therapist vs chatgpt — E115
+- human therapists — E053
+- humans (ability to generate ideas, identify conflicts in task instructions and idea generation — E032
+- humans vs LLM: to whch extent the norms they produced correlated — E093
+- humans: LLMs output should be exposed to human supervision — E020
+- iCBT — E124
+- LLM advance as particular case of AI advance — E089
+- llm based score vs expert raring — E117
+- LLM model as method/tool is compared to its alternatives; different aspects of use are disucssed — E123 [Note]
+- LLM-based chatbots have rarely been assessed using comparable process measures. — E021
+- LLM4CBT vs naive LLM — E107
+- LLMs are superior to conventional predictive models (after) — E089
+- LLMs vs humand — E036
+- LLMs, conversational AI (perceived as similar methods) — E038
+- mainstream comparison models: DialogRNN, MGAR, CAT, LLaMA-7B-dintuned, ablations version 1 and 2 of the model — E062
+- MidJourney — E064
+- model is compated with its predecessors; progress of models capacities is shown — E066 [Note]
+- model of reading simulation — E123
+- MPNET — E026
+- multi-head attention mechanis models vs prior models: multihead attention models have hgiher performance (after) — E066
+- multitask RNN — E012
+- NLP methods and tools — E080
+- only latent: judgment part supports the conclusion that LLMs-based CAs may be superior to their counterparts (other CAs or non-CA solutions) — E007
+- OpenAI: two former models require no monetary cost and storage space, though have higher inference — E045
+- other classification models — E142
+- other digitalization instantiations — E065
+- other innovative intervention strategies — E077
+- other LLMs, human coder (after) — E023
+- other ML related tools (before) — E118
+- other models (BERT and Electra) — E108
+- other models which can — E109
+- other people — E016
+- other sources of failure (supervised calibration model and cue layer) — E072
+- other unnamed models — E067
+- a psychologist who specializes in suicide risk assessment — E035
+- recall, precision — E129
+- recent models which appear to reason—that is, that can produce a self-directed and disclosable ‘chain of thought’ to iteratively approach the user-supplied problem. — E047
+- research compares human vs llm output — E093 [Note]
+- RoBERTa — E045
+- RoBERTa and CR — E070
+- Roberta and WavLM — E133
+- SCT — E149
+- several SOTA works — E131
+- simple RNN language model — E012
+- Small surprisal — E128
+- SOTA benchmarks — E037
+- SOTA methods: MemoCMT — E098
+- Soundful — E064
+- text LLMs with multimodal reinforcement learning agents — E114
+- their combination — E128
+- therapy group: both it and chatgpt group showed significant reductions in depressive symptoms and nonsignificant improvements in anxiety symptoms compared to the AOC — E157
+- traditional digital paradigm — E094
+- traditional lexicon-based approaches — E079
+- traditional rating scales (after) — E001
+- transformer-based models (indirect) — E123
+- unnamed benchmark: f1 score — E132
+- VHA — E082
+- Wav2Vec2-XLSR with HUBERT, SVM, random forest, equal-weighting baselines — E029
+- Wear-BioNet as a related approach/model/programm — E054
+- with average person humor-related avilities — E075
+- with expert clinicians' evaluation — E044
+- with human coders — E095
+- with human participants — E144
+- with human participants (after) — E155
+- with human participants on PMET and MRMET and plurality voting — E084
+- with human researchers — E078
+- with humans — E028
+- with other chatgpt doing the same job — E138
+- with the same model but different input (percision, accuracy, sensitivity, specificity) — E126
+- Word2vec — E040
+- youth and professional health participants. — E145
+
+*97 different codes.*
+
+## Judgement
+
+- adding  GPT 2 changes the output of the larger pipeline — E128
+- after - mixed - generative clinical AI is widely used but requires caution for clinical cpplications — E030
+- almost as accurate as clinicians' assessment — E009
+- and merge new inputs with dialogue content — E025
+- article using transformer models: m-BERT, BanglaBERT, and XLM-R obtained high f1 scores. — E101
+- authors acknowledge rapid growth of attention by the model — E153
+- authors expect bert to have higher performance than differently designed older models — E142
+- authors indicate a gap between the technical capabilities of state-of-the-art generic LLMs and the specific, high-stakes requirements of appropriate mental health crisis response (before) — E104
+- authors use theory to make sense of the findings by the model — E103
+- the authors' finding suggests that open ChatGPT support would increase final decision confidence relative to independent decision-making. — E091
+- the avhubert has similar error rate as human participants — E155
+- BERT and LLM embeddings can be used on later research stages as a reasonable approximation of meaning to explore the underlying structure of word meanings. — E109 [Note]
+- both models show consistently high prediction success — E070
+- can be exposed to overfitting — E027
+- can be fused with robotic affordances to show better results — E085
+- can be unreliable but distrusting them can also decrease students' performance — E147
+- can interact with users — E025
+- can perform certain tasks with high accuracy — E121
+- can perform tasks if given a prompt and probably can follow the prompt rules — E059
+- can perform the tasks in the role section — E054
+- can produce stochastic responses (before) — E023
+- ChatGPT and MidJourney have less convinient interface than Soundful in creating music from selecting options by users in the interface. — E064
+- ChatGPT can be used concurrently/as a complement to the coding by experts — E044
+- chatgpt can reproduce gender biases — E148
+- ChatGPT was able to do similar things as therapists but in a distinct way from human therapists (after) — E053
+- ChatGPT was perceived as effective — E052
+- Curiosity: authors ask about capacities of LLMs and speculate that being human may not be required to generate or understand humor — E075
+- curiosity: authors ask whether ChatGPT is capable of performing the tasks and/or having similar qualities to humans — E032
+- dangerous: can give laymen a very convincing delusion of competency while actually being confidently and objectively wrong in both nuanced and obvious way (before) — E046
+- different input iincreased sensitivity but decreased accuracy, specificity, and precision — E126
+- different models can lead to different results — E010
+- digitalization requires more research — E065
+- Fatalism: digitalization is here whether we accept or not — E065
+- focus on affordances LLMs do nor require training with large sets of human coded data (advantage) — E005
+- gave advice and right answer — E016
+- ghatgpt grading was inconsistent, with each judge being not significantly correlated with the other ChatGPT judges. — E138
+- GPT3 understanding of humor requires a rich real world contextual knowledge — E028
+- GPT4 was used concurrently with human evaluators — E034
+- has an input limitation (n of characters) which leads to truncating longer sentenses (before) — E014
+- having many limitations — E116
+- helpful — E016
+- helpful, can attract users' attention and earn trust — E041
+- humans and LLMs should be combined — E084
+- humans can select and redine outputs to ensure they align with patients' situations (after) — E057
+- in contrast to it it may be less exposed to systematic biases — E063
+- indicates which links to use — E006
+- inferred limitation: LLMs require preprocessed input — E011
+- lack transparency — E047
+- language models with lower perplexities are not necessarily a better match to human behaviour — E099
+- llm as something which should be used as a tool for solving particular tasks — E001
+- LLM can be trusted to generate personality from role-play prompts and is expected to be able to emulate age — E069
+- llm future potential capacities are discussed — E159
+- LLM is an element of a larger pipeline — E074
+- LLM is being seamlessly delegated to perform some decision-making — E056
+- LLM requires carefully managed input to avoid data leaking — E024
+- LLM-based chatbots as an emerging family of moldels which are an effective alternative to existing ones — E124
+- LLM-based extractor as one of the pipeline elements which can fail. — E072
+- LLMs are better able to recognize symptom transitions when provided with demonstrations that reflect the target class distribution — E129
+- LLMs can hallucinate (confabulate) — E039
+- LLMs can have a bias and reinforce stereotypes and inequality potentially leading to inequitable mental health assessments​ — E150
+- LLMs demonstrate higher predictive abilities than expected — E139
+- LLMs have a potential for improving long-term engagement and efficacy — E013
+- LLMs perceived trustworthiness is dicussed in the excerpt (before; after) — E147 [Note]
+- LLMs provide superior discriminative power to traditional lexicon-based approaches — E079
+- LLMs require prompt-engeneering — E011
+- LLMs trained on text lack direct experience of the world, limiting output in domains requiring embodied knowledge—novel physical objects, emotionally grounded music, or hypotheses grounded in direct observation of nature. — E036
+- LLMs which performed in the tasks (presumable well) may perform somehow else in other settings — E022
+- MLLM undergo a rapid emergence and development — E127
+- models are judged based on costs, storage space and inferencing runtime — E045
+- more regulatory efforts and discussions around LLMs are required — E083
+- more research on LLMs is needed — E039
+- more research should be undertaken to explore the performance and potential of LLMs — E050
+- MPNET is superior to BERT as it overcomes its limitation of neglecting dependency among predicted tokens — E026
+- negative:  feels like talking to a plastic person — E115
+- neutral LLM model can misclassify what was coded by humans — E095
+- neutral: BERT can be developed by article authors — E031
+- normative: authors argue about the necessity of data security policies (before) and list requirements to solutions — E137
+- offering  information to users in accessible way — E110
+- opportunistic — E013
+- opportunistic: BERT and LLMs can do some tasks but are not good for other tasks — E109
+- opportunistic: chatgpt is a developing entity gaining popularity — E118
+- opportunistic: LLM as the developing area of research — E089
+- opportunistic: LLM-powered chatbots are expected to be more useful and have more affordances than earlier tools — E094
+- opportunistic: LLMs can help with some tasks (Familiarizing data, Creating codes, Searching for themes) — E078
+- opportunistic: LLMs should be explored in the future research — E038
+- optimistic - superiority over approaches es using rigid rule-based script — E013
+- Optimistic: bertlarge embeddings perform better than Word2Vec — E040
+- outperforming humans on 2 benchmarks but inferior to humans for aggregating judgements via plurality voting — E084
+- the output is uninterpretable — E047
+- overall- mixed Skeptical: Reviewing themes, Defining and naming themes, Writing up should remain human researchers responsibility (journal policies as source of justification) — E078
+- performs good on benchmarks or even better than other models (pushes them) — E054
+- positive — E007, E013
+- positive expectations — E159
+- positive for Wav2Vec2-XLSR: it outperforms benchmarks because of a superior architecture — E029
+- positive LLMs as an advancing area of research (before) which substantively improves LBAs accuracy (before) — E080
+- positive: accuracy improvement was a presumed property of using gpt4 — E082
+- positive: along with foundation models can be used in robotics for task planning and control — E033
+- positive: are useful for patients in emotional regulation, preparation for sessions, etc. — E048
+- positive: can cover gaps, complement existing services and extend care beyond traditional clinical settings — E017
+- positive: can supplement therapy or can be a standalone tool without therapist involvement — E015
+- positive: chatGPT as a more useful tool than google — E006
+- positive: excelling in deductive tasks — E078
+- positive: GPT 3 can understand humor as well as humans do — E028
+- positive: high performance on the given tasks 80-90% accuracy — E088
+- positive: incorporating LLM into the framework allowed to improve user satisfaction and satisfaction and success in cognitive restructureing (after) — E077
+- positive: items generated by GPT captured meaningful shared variance, particularly at the cluster level. — E158
+- privacy features should be highlighted in the future research (after) — E096
+- produce highly reliable results — E023
+- rapid LLM development requires adjustment: more efficient and evaluation methods — E092
+- rather pessimistic: they are both relevant and pose risks and can inflict harm which attracts WHO and APA attention and warnings (after). technological development does not necessarily lead to higher safety — E105
+- require a check (before) — E023
+- requires fine-tuning and training — E060, E061
+- requires prompting — E059
+- respondents were asked to evaluate their experience with chatgpt — E055
+- Roberta outperforms gemma on task — E063
+- sceptical: authors suggest that LLMs do not inherently perform well in such tasks — E160
+- sceptical: can hallucinate, can lead to high computational overheads — E042
+- sentence - positive: can perform clinically meaningful phenotyping of postpartum haemorrhage without annotated training data — E030
+- skeptical: is a source of risks, should be prompted  with an explicitly stated symbolic function, outputs should be triangulated  with theory and human supervision, — E020
+- skeptical: need for adhering evidenced-based CBT and guard against hallucinating is required — E013
+- skeptical: the model did a poor job in management coffee machines — E106
+- special relevance in domains where motivation, personalization, sustained engagement are critical — E007
+- success rate depends on labels' presence — E070
+- supporting collabnorative coding and enchacing code diversity) — E078
+- their use requires s warrants careful regulatory oversight, given the associated risks — E124
+- therapist new better questions to ask to change patient's perspective — E115
+- there is a set of tasks (see role) for which BERT is more suitable than other models — E090
+- a tool being proposed — E001
+- transformer model with attention mechanism is regarded highly effective in multimodal sentiment analysis — E066
+- under accessed, its performance requires more research — E021
+- used as research tool — E074
+- user could get advice to question for which no advice would be expected from humans — E016
+- user makes somewhat parasocial ties — E073
+- user regards chatgpt helpful — E151
+- users question its reliability and output correctness — E116
+- users think that chatgpt may fail to accurately detect human emotions or feelings — E154
+- very positive — E016
+- very positive: a model takes advantages of existing models and outperforms SOTA benchmarks — E037
+- when professional help was sought Chatgpt was perceived cold and unempathetic by users (after) — E052
+- XLM roberta is being positively evaluated and selected to act as a tool. No pre-training need is shown as an advantage — E067
+
+*140 different codes.*
+
+## Other notes
+
+Notes that answer none of the five questions.
+
+- article authors seek to (1) establish the feasibility of automated, scalable assessments; (2) advance theoretical understanding of linguistic markers underlying body image cognition; and (3) demonstrate practical utility for large‐scale screening and real‐world monitoring in clinical and educational settings. — E117
+- the article gives detailed technical information on the model parameters. — E111
+- the article wonders how AI including LLMs can be integrated into the rehabilitation context/rehabilitation training context — E068
+- chatgpt is as an example of GenAI with which users interact — E086
+- a deep description of input affects model performance — E126
+- difficult to say whether llm was rating human participants or was rating something and being compared to human participants — E144
+- the excerpt describes what transformer based language models can do — E112
+- excerpt supplies reach performance data — E129
+- a meta-level excerpt where general capacities of LLMs in the literature are discussed — E047
+- the paper discusses different technologies (after); llm chatbots as one of 6 technologies — E135
+- perplexity is a false positive here: model quality not name — E099
+- the topic is apparently human-ai interaction and empathy to AI/llm interlocutors — E081
+- a very detailed but not very deep description of how BERT works and what it can do — E119
+
+*13 different codes.*
+
+*Not stated (`-`) per field:* Name 0, Role 0, People 64, Comparison 80, Judgement 53
+
+# Titles (80, codes by majority of three Sonnet 5.5 runs, RL-674)
+
+## Place
+
+- subject (31) — T01, T02, T06, T07, T14, T16, T20, T23, T26, T27, T29, T30, T32, T34, T35, T36, T37, T39, T42, T43, T48, T49, T53, T56, T65, T67, T68, T69, T71, T72, T73
+- means (21) — T03, T05, T08, T09, T11, T13, T15, T17, T18, T24, T28, T31, T51, T54, T57, T58, T59, T62, T64, T76, T78
+- AI (14) — T04, T10, T33, T40, T41, T44, T45, T46, T50, T55, T60, T66, T77, T79
+- none (14) — T12, T19, T21, T22, T25, T38, T47, T52, T61, T63, T70, T74, T75, T80
+
+## Framing
+
+- capacity (46) — T04, T08, T09, T11, T12, T15, T17, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T34, T35, T36, T38, T39, T41, T42, T43, T44, T45, T46, T50, T51, T53, T56, T59, T60, T63, T65, T68, T71, T73, T74, T75, T78, T80
+- neutral (19) — T01, T02, T05, T06, T07, T13, T14, T19, T33, T47, T48, T49, T52, T57, T61, T64, T69, T70, T77
+- promise (16) — T03, T10, T12, T17, T18, T27, T34, T42, T46, T50, T58, T63, T73, T74, T76, T78
+- comparison (11) — T11, T16, T23, T36, T43, T60, T62, T66, T67, T72, T79
+- risk (8) — T24, T26, T37, T40, T44, T54, T55, T73
+- question (5) — T18, T29, T32, T43, T71
+
+## Topic (run 1's wording; the other runs' topics are in titles_coded_agents.md)
+
+- agency in psychotherapy — T79
+- AI in traumatic stress treatment — T10
+- AI mentality — T77
+- AI therapy risk and policy — T55
+- body image assessment — T15
+- chatbot efficacy for depression and anxiety — T72
+- chatbot for substance use recovery — T50
+- ChatGPT as mental health advisor — T16
+- ChatGPT as therapist in social media discourse — T49
+- ChatGPT mental health support — T65
+- co-speech gestures for robots — T63
+- cognitive effects of LLM use — T02
+- color-concept associations — T53
+- companion robots for older adults — T13
+- consciousness and phenomenology — T03
+- creativity of generative AI — T44
+- crisis handling — T73
+- culturally guided mental health dialogue — T68
+- deception detection — T09
+- depression and suicide detection — T38
+- depression and suicide risk prediction — T80
+- depression classification — T21
+- depression detection — T12, T31, T42, T75
+- depression in students — T70
+- depression intervention — T76
+- depression prediction from social media — T46
+- depression severity assessment — T25
+- distracted driving perception — T51
+- driver monitoring — T57
+- emotion concepts and inference — T19
+- emotion interpretation in images — T30
+- emotion recognition and digital health — T41
+- emotion recognition tests — T66
+- emotional intelligence tests — T34
+- emotions in social media — T61
+- engagement with ChatGPT feedback in design education — T07
+- fine-tuning LLMs for therapy — T20
+- generative AI creativity in narratives — T04
+- GPT-4 controlling a humanoid robot — T35
+- harms of LLM chatbots — T37
+- human concepts and grounding — T26
+- human-AI affiliation — T33
+- jokes and distributional semantics — T52
+- LLM agents for physical and cognitive training — T01
+- LLM assistants for distress — T27
+- LLM chatbots for counseling — T14
+- LLM-generated corpora, word frequency — T71
+- LLMs in mental health — T69
+- LLMs promoting physical activity — T58
+- MBTI personality profiling — T54
+- mental health analysis — T17
+- mind-body dualism — T36
+- perceptual prediction — T74
+- personality (openness) prediction — T22
+- personality assessment — T47
+- personality inference from social media — T28
+- personality item correlations — T60
+- prompt framework for mental health chatbots — T39
+- psycholinguistic datasets — T18
+- psychological constructs in transcripts — T78
+- psychopathology detection — T45
+- reading and predictability — T11
+- reading prediction and surprisal — T62
+- responses to LLM-written questionnaires — T67
+- scoring creativity items — T64
+- sensing affective and cognitive states — T05
+- sensory judgments — T56
+- simulating well-being — T24
+- speech emotion recognition — T59
+- stress detection in social media — T08
+- student reliance on generative AI — T40
+- theory of mind — T23
+- theory of mind in ChatGPT — T29
+- university counseling — T32
+- use of LLMs for mental health — T48
+- user experiences of ChatGPT for mental health — T06
+- word concept ratings — T43
+
+*77 different codes.*

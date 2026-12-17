@@ -4109,3 +4109,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-17, RL-673 — Title coding: owner decided that the agents' codes are used if consistent between runs and sensible to the owner; no fresh check titles. Third run with majority vote proposed for the 29 titles where runs 1 and 2 differ.]*
 
 *[2026-12-17, RL-674 — Titles coded by majority of three Sonnet 5.5 runs (Place 65 unanimous, 15 by 2 of 3; no title unresolved); `qualitative_analysis/titles_coded_agents.md`, owner reads for sense; next: code list per question.]*
+
+*[2026-12-17, RL-676 — Qualitative: code list per question made (`qualitative_analysis/code_list.md`; notes placed under their question by the assistant, marked); next: owner groups codes into traits.]*
