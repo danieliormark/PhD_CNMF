@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–676)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–677)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -41,40 +41,42 @@
 * **2026-12-17:** owner: no further check titles (RL-673). 
 * **2026-12-17:** titles coded by majority of 3 runs (RL-674). **Waiting for the owner:** sense check of the titles; then the code list per question.
 * **2026-12-17:** owner queried `risk` (RL-675). 
-* **2026-12-17:** code list made (RL-676, latest output below). **Waiting for the owner:** traits in `traits.md`.
+* **2026-12-17:** code list made (RL-676). 
+* **2026-12-17:** traits drafted by the assistant (RL-677, latest output below). **Waiting for the owner:** review of the trait cards.
 
-## Latest output (2026-12-17, code list; RL-676)
+## Latest output (2026-12-17, traits drafted; RL-677)
 
-## 1. T10 is not coded `risk`
+I have grouped the codes into traits myself, without agents, and written them into [traits.md](qualitative_analysis/traits.md) for you to review. I read all 160 cards, not only the list. Each trait has a card with its name, definition, what it includes and excludes, an example, and an approximate size: the number of cards whose codes fit it, by my reading.
 
-T10's final Framing code is only **`promise`**. The `risk` you saw is in the *Votes* column: one of the three runs gave it, and the majority dropped it ("Framing promise 3, neutral 1, risk 1, capacity 1"). Every title whose final codes include `risk` got it from all three runs. So the majority vote already removed the misplaced single votes, and no change is needed.
+**On your point 2.** I grouped by **what a code says, not by its label**:
+- A judgement goes to *J1 "shown to perform well"* if it states a finding ("almost as accurate as clinicians").
+- It goes to *J2 "promising"* if it states an expectation ("expected to be more useful than earlier tools").
+- This holds whether you called it "positive", "optimistic" or "opportunistic". The same applies to "tool": your early *Role* codes and your later notes land in the same trait.
 
-## 2. The code list is ready
+**Table 1. Traits of the excerpts.** *Size*: approximate number of the 160 cards.
 
-**[code_list.md](qualitative_analysis/code_list.md)** contains your codes, verbatim, one section per question, each code with the cards it comes from.
-
-**Table 1. Contents of the list.** *Different codes*: entries after splitting at `;` and listing identical wording once.
-
-| Section | Different codes |
+| Question | Traits (size) |
 |---|---|
-| Name | 73 |
-| Role | 319 (incl. 32 notes and 10 judgement codes added, see below) |
-| People | 65 |
-| Comparison | 97 (incl. 4 notes) |
-| Judgement | 140 (incl. 2 notes) |
-| Other notes | 13 |
-| Titles: Place / Framing | 4 values / 6 values, with their title IDs |
-| Titles: Topic | 77 (run 1's wording) |
+| Name | N1 named generative model or product (54) · N2 named encoder or other architecture, e.g. BERT (39) · N3 LLMs in general (65) |
+| Role | R1 component of the authors' computational model (45) · R2 does research work in place of a person: labels, codes, rates, generates items (30) · R3 its abilities or behaviour are the object of study (22) · R4 helps people directly: chatbot, support, advice (45) · R5 a social phenomenon: spread, regulation, use in society (14) |
+| People | P1 researchers (47) · P2 lay people: users, participants, patients, students (45) · P3 professionals: clinicians, experts, coders (15) |
+| Comparison | C1 with humans (25) · C2 with other models or benchmarks (40) · C3 with established practice, e.g. rating scales, usual therapy (10) |
+| Judgement | J1 shown to perform well (37) · J2 promising (12) · J3 errs, is limited or does harm (26) · J4 needs human control: prompting, checks, regulation (18) · J5 mixed or open, more research needed (11) |
 
-**What I moved; please check these, they are my reading:**
-- **Notes:** 51 cards have a note. Most say what role the LLM plays in the research, for example "LLM as a research tool in a larger pipeline", "LLM performance as object of research". I placed 32 under *Role*, 4 under *Comparison* and 2 under *Judgement*, each marked `[Note]`. 13 answer none of the questions and stay under *Other notes*.
-- **Judgement:** codes that call the LLM a tool, method, instrument, pipeline element or object of research are also listed under *Role*, marked `[Judgement]` (10 codes). They stay under *Judgement* as well.
-- Nothing else was moved.
+**Titles:** *Place* and *Framing* are already categories, so their values are the traits. *Topic* is grouped into four traits:
+- TT1 mental health care and support (≈ 20 titles)
+- TT2 detecting states and traits from text or speech (≈ 25)
+- TT3 human cognition and language, and the LLM's own mind (≈ 22)
+- TT4 interaction with AI in everyday life, learning and robots (≈ 13)
 
-**What I noticed while sorting.** These are observations, not proposals:
-- **Your notes contrast two roles:** the LLM as a research tool or a part of a larger computational pipeline (about 15 cards), against the LLM, its output or its interaction with people as the object of research (about 12 cards). That contrast may be worth a trait, but grouping is your call.
-- **E099:** your note says "perplexity is a false positive here: model quality not name". So this excerpt is not about an LLM. When the traits are counted, I suggest counting it as "no LLM content" rather than dropping it, so that each community keeps 40 excerpts. We can decide that at the counting step.
+**Points for your review:**
+- **There are 19 excerpt traits, more than the 10–15 the protocol aims at.** Three are *Name* categories, which the protocol says need little grouping. If you want fewer, the closest candidates for merging are P2 with P3 (people outside research) and J2 with J5 (not yet established). I would keep them apart, because each pair differs in what the LLM is to the authors.
+- Every trait reaches 5 cards, so each could be shared in a community, and none covers more than half.
+- **R1 against R2 is the distinction from your notes**: the LLM as a technical part of a model, against the LLM doing work a person would otherwise do. R3, the LLM as the object of study, is your third note type.
+- **E099** gets no trait, because it is not about an LLM.
 
-**Your next step:** group the codes into traits in `traits.md`, excerpts and titles separately (protocol §4a). *Role* is long, because it is the most varied field.
+**Step 7, marking.** Each trait is marked present or absent on every excerpt and title, from the excerpt itself. The plan was that you mark and I mark separately, then we compare. Since I wrote the cards, our agreement would show whether you can apply my cards as I meant them. We can settle who marks once the cards are fixed.
 
-Recorded as RL-676 and pushed.
+Recorded as RL-677 and pushed.
+
+Do you accept these trait cards, or which do you want changed?

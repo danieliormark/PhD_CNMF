@@ -4111,3 +4111,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-17, RL-674 — Titles coded by majority of three Sonnet 5.5 runs (Place 65 unanimous, 15 by 2 of 3; no title unresolved); `qualitative_analysis/titles_coded_agents.md`, owner reads for sense; next: code list per question.]*
 
 *[2026-12-17, RL-676 — Qualitative: code list per question made (`qualitative_analysis/code_list.md`; notes placed under their question by the assistant, marked); next: owner groups codes into traits.]*
+
+*[2026-12-17, RL-677 — Qualitative: owner delegated the grouping into traits to the assistant (decided). Draft in `qualitative_analysis/traits.md`: 19 excerpt traits (N1–3, R1–5, P1–3, C1–3, J1–5) and title traits (Place, Framing, TT1–4); owner reviews.]*

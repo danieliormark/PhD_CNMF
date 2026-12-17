@@ -9735,3 +9735,11 @@ Framing is `promise`; `risk` was one run's vote, dropped by the majority; every 
 10 Judgement codes naming the LLM as tool/method/pipeline/object also listed under Role ([Judgement], keyword rule). Different codes: Name 73, Role
 319, People 65, Comparison 97, Judgement 140; titles Place 4, Framing 6, Topic 77 (run 1). Noted for the owner: E099 marked by the owner as a false
 positive (not about an LLM) — proposed to count as "no LLM content" at the counting step, not decided.
+
+### RL-677 — 2026-12-17 — Traits drafted by the assistant (owner's delegation)
+Owner: "I think that given the number of codes it is better to delegate you at the current effort and model their groupping together maybe even to
+traits. No need in creating agents."; "sometimes I could have changed approach across excerpt files. therefore for example what in one file was positive
+could be opportunistic and vice versa" → **decided:** grouping into traits by the assistant (protocol §5 changed: owner reviews instead of groups).
+Draft written into `qualitative_analysis/traits.md` from all 160 cards, grouped by meaning, not label: excerpts N1–N3, R1–R5, P1–P3, C1–C3, J1–J5
+(19 traits, sizes ≈ 10–65 cards by the assistant's reading of the codes); titles TP (4 Place values), TF (6 Framing values), TT1–TT4 topics.
+Above the 10–15 aim (3 are Name categories); merge candidates offered (P2+P3, J2+J5). Owner to review; who marks in step 7 to be settled after.
