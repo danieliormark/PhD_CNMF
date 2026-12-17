@@ -9680,3 +9680,12 @@ hyperedges; only 19,653 of 35,983 parents keep their identity.
   +0.8, organisation 0.0200 → 0.0335 (+4.1), journal −1.0; approach 2 0.0354 → 0.0703 (+6.3), 0.0361 → 0.0220 (−4.1), co-author +1.5, organisation +1.8, journal −0.7.
 * Not separated: the generic hyperedges themselves vs fewer ties (RL-306's open question); K 4 and r* 0.3 were chosen on A (C3).
 * Proposed to the owner, not decided: control B′ (random thinning of A's data to B's tie counts, 3 draws × 200 fits) before B's stage-3 comparisons.
+
+### RL-671 — 2026-12-17 — Excerpt coding finished (owner); title coding by an agent proposed
+Owner: "I have coded the 160 excerpts. Sometimes coding is not consistent though (e.g. what I described as a tool in first file often is described in
+note or judgement in the later files)"; "I think that article coding can be done by a sonnet 5.5 agent. This is quite an automatic task."
+* Field check: 7 empty fields (People E017, E051, E092, E124; Comparison E092, E106, E125); all others filled. Drift seen: "tool" in Role 5/3/1/0
+  cards in files 1–4, in Note 1/1/6/2; Judgement "-" 8 → 20 of 40 (file 1 → 4).
+* Proposed, not decided: no re-coding; code list per question built across all fields with the source field marked. Title coding by two independent
+  Sonnet 5.5 runs (blind, Read/Write only, transcripts checked), checked against the owner on 20 random titles (T01, T03, T04, T13, T16, T19, T34,
+  T35, T44, T50, T52, T59, T60, T63, T68, T72, T73, T77, T78, T80; seed 671), Cohen's kappa for Place and Framing, threshold 0.6 proposed.

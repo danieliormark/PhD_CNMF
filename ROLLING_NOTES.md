@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–670)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–671)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -35,66 +35,41 @@
 * **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
   scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
   facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
-* **2026-12-16:** owner is coding the excerpts on GitHub (do not touch the forms); study B stage 4 run and compared with A (RL-669/670, latest output below). **Waiting for the owner:** random-thinning control (600 fits), yes or no.
+* **2026-12-16:** owner is coding the excerpts on GitHub (do not touch the forms); study B stage 4 run and compared with A (RL-669/670). **Waiting for the owner:** random-thinning control (600 fits), yes or no.
+* **2026-12-17:** owner finished coding the excerpts (RL-671, latest output below). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
 
-## Latest output (2026-12-16, study B stage 4; RL-670)
+## Latest output (2026-12-17, excerpt coding finished; RL-671)
 
-Study B is finished, and the result matters for your report: **without the 953 generic hyperedges, the model no longer settles on one stable solution** (K 4, study A's settings). All 200 fits converged and passed all five vetoes, so this is not a failure of the fits.
+## 1. Your 160 coded excerpts
 
-## 1. How many solutions there are
+**Seven fields are still empty.** Please fill them in, or write `-` if the sentence does not say:
+- People: E017, E051, E092, E124
+- Comparison: E092, E106, E125
 
-**Table 1. Solutions found by 100 seeds per approach.** *Same-solution pairs*: share of the 4,950 seed pairs with whole-solution distance d of at most 0.5 (d is 0 for identical solutions; unrelated ones are at about 0.8). *Solutions*: number of seeds in each solution reached by at least 5 seeds.
+Everything else is filled in.
 
-| Approach | Study | Same-solution pairs | Solutions (seeds in each) |
-|---|---|---|---|
-| 1 (author facet) | A | 90 % | 2 (95, 5) |
-| 1 | B | 27 % | 6 (32, 20, 15, 14, 12, 6) |
-| 2 (article×article ties) | A | 100 % | 1 (100) |
-| 2 | B | 37 % | 5 (35, 31, 13, 12, 7) |
+**The drift you noticed is visible in the forms.** Partly it follows the rule we added after E010: describe the role with a verb, not a noun.
+- "tool" appears in *Role* in 5, 3, 1 and 0 cards of files 1 to 4, and in *Note* in 1, 1, 6 and 2.
+- *Judgement* is `-` in 8 of 40 cards in file 1, and in 20 of 40 in file 4.
 
-- **The exact number in B is soft.** If the seeds are grouped in another order, approach 1 gives 5 or 6 solutions and approach 2 gives 3 to 5. Study A's numbers never change.
-- **Study B's reported fit is weakly supported.** It stands for 32 and 35 seeds, against 95 and 100 in study A. In both approaches the lowest training loss belongs to a different, smaller solution.
+**Why I think no re-coding is needed:**
+- **The drift cannot favour one community.** The cards were shuffled, so the order you coded them in is unrelated to their community. Drift adds noise but no bias between communities. Guarding against this was the purpose of the shuffling.
+- **Traits are marked later on the whole card.** In step 7, you and I each read every card again and mark every trait, whatever field the text sits in.
 
-The distances are plotted in [distance_A_vs_B.png](fullscale_pipeline/m1/fit/results/stage4_B/figures/distance_A_vs_B.png).
+**What I would do in the next step**, when I list the codes per question: I read all fields of each card and put each statement under the question it answers. Your wording stays unchanged, and I mark the field it came from. For example, "LLM described as a tool" becomes one entry, with every card that says it, in *Role* or in *Note*. If you would rather correct the forms first, I can instead give you a list of suggested moves to accept or reject. That costs more of your time.
 
-## 2. Whether study B finds study A's solution
+## 2. Title coding by a Sonnet 5.5 agent
 
-**Table 2. Study A's reported fit against study B's reported fit.** *Articles that move*: share of the 2,136 articles whose main community differs after matching the communities. *Yardstick*: mean of the same quantity between study A's reported fit and the other seeds of its main solution.
+I agree it is mostly mechanical. *Place* is almost fully determined by the wording, *Framing* mostly, and *Topic* takes a few words. Using a second coder that is itself an LLM is a change to the protocol, though, so I propose four safeguards:
 
-| Approach | d, A against B | Yardstick d | Articles that move | Yardstick | Same solution? |
-|---|---|---|---|---|---|
-| 1 | 0.62 | 0.30 (max 0.37) | 44 % | 22 % | no |
-| 2 | 0.45 | 0.27 (max 0.35) | 30 % | 20 % | yes, but loosely |
+1. **A check against you.** You code 20 titles without seeing the agent's codes: T01 (already done), T03, T04, T13, T16, T19, T34, T35, T44, T50, T52, T59, T60, T63, T68, T72, T73, T77, T78, T80. I drew them at random. For *Place* and *Framing* I compute Cohen's kappa, which is already approved; *Topic* is compared by reading.
+   - We fix the threshold now: I propose kappa of at least 0.6.
+   - Below it, you code the remaining titles yourself, or review the agent's codes.
+   - With only 20 titles, kappa is uncertain by about ±0.15 to 0.2. So I will also show where the disagreements lie.
+2. **Two independent runs.** Titles on which the two runs disagree go to you.
+3. **The agent is blind and runs no code.** It sees only the titles and the guidelines, with no community key, no other files and no web. It can only read and write files, which I enforce through a reader-agent definition if this session can use one. Otherwise I use a strict prompt. Either way, I check its tool calls in the transcript before using its codes.
+4. **Reported in the methods.** The titles were coded by Claude Sonnet 5.5 (`claude-sonnet-5-5`), checked against the author on 20 titles. The prompt is kept in the repository. The check matters for a second reason: a model coding how texts frame LLMs may itself lean, for example by reading "promise" more often than you would. The 20 titles measure exactly that.
 
-- **Approach 1:** none of the 100 study-B fits matches either of study A's two solutions.
-- **Approach 2:** 26 of the 100 study-B fits match study A's reported fit.
+Your `coding_titles.md` stays untouched. The agent's codes stay on the cluster, off GitHub, until you have coded your 20 titles. The two runs cost little: 80 short titles each.
 
-## 3. Whether linked articles are still placed together
-
-**Table 3. Coherence L − M.** L is the mean co-membership of article pairs that share the item, and M that of pairs that do not. Values are means over the seeds of each study's main solution. *Change in SD*: B minus A, divided by the pooled seed SD.
-
-| Pairs of articles sharing | Approach 1: A → B | Change in SD | Approach 2: A → B | Change in SD |
-|---|---|---|---|---|
-| a child hyperedge, generic ones excluded | 0.050 → 0.086 | +8.0 | 0.035 → 0.070 | +6.3 |
-| a child hyperedge, generic ones included | 0.062 → 0.038 | −9.2 | 0.036 → 0.022 | −4.1 |
-| an author (approach 2: co-author tie) | 0.192 → 0.203 | +0.8 | 0.395 → 0.420 | +1.5 |
-| an organisation | 0.020 → 0.034 | +4.1 | 0.056 → 0.064 | +1.8 |
-| a journal | 0.060 → 0.054 | −1.0 | 0.069 → 0.063 | −0.7 |
-
-Study B's communities bring together articles that share *specific* ideas about 1.7 to 2 times as strongly as study A's. Part of this is expected, because each study was fitted to its own ties. So study B gains on specific ideas but loses stability.
-
-## What this means
-- **For the model:** study A's stability is a property of the data *with* the generic hyperedges. Stage 0 already showed lower seed stability in study B (RL-303 to 306); here it is much clearer.
-- **For your report:** study A's communities remain a valid description of study A's data, and your coding is unaffected. The report should say that their stability depends on keeping the generic academic vocabulary.
-- **What we cannot say yet:** whether this is due to the generic hyperedges themselves or simply to having fewer ties. Removing them also removed 13 % of the child×article ties and 18 % of the parent×child ties. K 4 was also chosen on study A, so study B might be more stable at another K.
-
-## Next step
-I recommend a control before study B's stage-3 comparisons, which would be hard to interpret with several competing solutions. The control is the "random thinning" named in RL-306: take study A's data, delete as many ties as study B lost, but at random, and fit again.
-- **If the thinned data stay stable,** the generic hyperedges themselves hold the solution together.
-- **If they also split into several solutions,** the cause is the amount of data.
-
-I would use three random deletions with 200 fits each, 600 fits in total. The fits should take about 1.5 hours on incline32, plus the analysis. I would write down the rules before starting, as I did for study B.
-
-The result is recorded as RL-670 and pushed. I have shown no community contents.
-
-Shall I run the random-thinning control (600 fits on incline32)?
+Shall I start the two Sonnet 5.5 coding runs on the 80 titles now, with kappa of at least 0.6 on your 20 titles as the check?

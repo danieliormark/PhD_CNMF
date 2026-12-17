@@ -4101,3 +4101,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-16, RL-669 — Study B: stage 4 at study A's settings started (owner: "you can run study B"); comparison with study A fixed beforehand in `plans/ticket107_layer2/study_B_stage4_spec.md`. Study B's own K curve not decided.]*
 
 *[2026-12-16, RL-670 — Study B at study A's stage-4 settings: without the genre hyperedges seeds no longer agree on one solution (approach 1: 6 modes, largest 32 of 100 seeds, none matching study A; approach 2: 5 modes, largest 35, 26 fits matching study A). Articles sharing a specific child hyperedge are more coherent (L − M +72 % / +99 %). Cause (genre hyperedges vs fewer ties) open; random-thinning control proposed, not decided.]*
+
+*[2026-12-17, RL-671 — Qualitative: owner finished coding the 160 excerpts (7 empty fields to fill in; drift between files noted by the owner). Proposed: no re-coding, code list built across fields; titles coded by two Sonnet 5.5 runs, checked against the owner on 20 titles (kappa ≥ 0.6 proposed). Not decided.]*
