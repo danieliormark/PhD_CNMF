@@ -20,7 +20,7 @@ Code these after the 160 excerpts. The order is random and the community is hidd
 
 | ID | Title | Topic | Place | Framing | Note |
 |---|---|---|---|---|---|
-| T01 | Large Language Model–Based Agents for Physical Activity and Cognitive Training: Scoping Review |  |  |  |  |
+| T01 | Large Language Model–Based Agents for Physical Activity and Cognitive Training: Scoping Review | Physical Activity and Cognitive Training | subject | neutral |  |
 | T02 | The cognitive impacts of large language model interactions on problem solving and decision making using EEG analysis |  |  |  |  |
 | T03 | Bridging consciousness and AI: ChatGPT-assisted phenomenological analysis |  |  |  |  |
 | T04 | GenAI Creativity in Narrative Tasks: Exploring New Forms of Creativity |  |  |  |  |
