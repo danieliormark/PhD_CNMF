@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–693)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–694)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -56,14 +56,15 @@
 * **2026-12-18:** R7 dropped, cards frozen, final marks hashed (RL-690).
 * **2026-12-18:** key opened; trait profiles per community (RL-691).
 * **2026-12-18:** step-5 reading files per community made (RL-692).
-* **2026-12-18:** ranked lists without sentences per community (RL-693, latest output below). **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
+* **2026-12-18:** ranked lists without sentences per community (RL-693).
+* **2026-12-18:** OpenAlex context: subfields/concepts per community, expectations first (RL-694, latest output below). Key: env var only, never in files. **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
 
-## Latest output (2026-12-18, ranked lists; RL-693)
+## Latest output (2026-12-18, OpenAlex context; RL-694)
 
-Four ranked-list files without sentences, one per community: qualitative_analysis/strongest_community_0.md … _3.md (linked from the README, beside the reading files).
+OpenAlex context (RL-694): expectations pushed first (commits 80360cc, c2e2c5d), then authors and concepts fetched (256 calls; 9,415 of 9,419 author IDs, all 2,136 works; merged IDs resolved), then measures 1–4. Report on RDS: m1_fits/stage4/_analysis/openalex_rl694/patterns_rl694.md.
 
-Each file has three tables of 100 rows: parent hyperedges of at least 6 words, child hyperedges of at least 3 words, and article titles. Same rule as the reading files: membership share ≥ 0.5, same main community in ≥ 80 % of the other 94 fits, ranked by loading (share alone cannot rank: thousands are at 0.99 or more). Columns: loading, share, stability, number of articles the hyperedge occurs in, the article shown, the reading-file ID if the item is one; for children, whether the hyperedge itself contains an LLM term.
-
-Unlike the reading files: no limit of one hyperedge per article (one article gives at most 9 of 100 rows; parents come from 52–82 distinct articles, children from 63–70), children need not contain an LLM term, and a child may be part of a listed parent.
-
-Checks: stability recomputed from the saved fits equals the key's value for all 240 reading-file items; all 240 appear in these lists. Run 1 min 13 s on saved fits; stability cached on RDS.
+- Overall: subfields differ by community far beyond chance. Core articles, primary-topic subfield: Cramér's V 0.236 against 0.061 under shuffled labels (95th percentile 0.080). Flagged subfield comparisons: articles 32 of 86 (2.1 by chance); authors with ≥ 10 works 85 of 369 (9.2).
+- Expectations (core articles): c0 3 of 3 met (Experimental and Cognitive Psychology +7, Language and Linguistics +3, Cognitive Neuroscience +7 points); c3 3 of 4 (Artificial Intelligence +21, Computer Vision +3, Signal Processing +4; Information Systems −5, it is higher in c2); c1 1 of 4 (Health Informatics +13; Clinical Psychology and Psychiatry not higher in articles but higher among c1's authors, +5 each); c2 1 of 3 (Education +4; the other two positive, intervals include 0; both met among authors).
+- Topic level: c3 Mental Health via Writing (+35), Sentiment Analysis (+28), Emotion and Mood Recognition (+25); c1 Digital Mental Health Interventions (+28), Social Robot Interaction (+21), mHealth, speech and dialogue systems, psychotherapy; c2 shares c1's top three, plus AI in Education (+11), Ethics and Social Impacts of AI (+6), Technostress (+4); c0 topic modelling, reading, language and bilingualism, categorisation.
+- Concepts check agrees: 15 of 17 nearest concepts higher in the expected community (articles), 13 with the interval above 0; among authors with ≥ 10 works 16 and 14.
+- Caveats: article topics come from the same articles' titles and abstracts (partly external); author topics are the top 5 over whole careers; field is Psychology for all articles by selection.

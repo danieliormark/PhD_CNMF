@@ -9889,3 +9889,30 @@ LLM term (children). Eligible parents / children / articles: c0 5,843 / 14,810 /
 5,352 / 9,870 / 534. Distinct articles behind the 100 parents 52 / 71 / 56 / 82, children 63 / 65 / 64 / 70; at most 9 rows from one article.
 Checks: recomputed stability = key value for all 240 items (max diff 0.0); all 240 items appear. Saved fits only, 1 min 13 s; stability cached
 RDS `m1_fits/stage4/_analysis/strongest_lists_rl693/stability.npz`. md5: c0 a037a563, c1 afef1707, c2 39810725, c3 e5b38ec0.
+
+### RL-694 — 2026-12-18 — OpenAlex context: subfields and concepts per community (post-hoc step 2)
+Owner: "Now I propose we make an external validation using Openalex data such as topics or concepts associated to articles and authors with
+high attribution to communities" (key given in the dialog, used as an environment variable only); then "yes, approve measures 1–4 and fetch
+the author topics and make the check for concepts as well". Expectations written and pushed BEFORE any per-community count:
+`plans/ticket107_layer2/openalex_expectations_rl694.md` (80360cc; nearest level-1 concepts added after the fetch, before counting, c2e2c5d).
+Fetch `fit/openalex_fetch_rl694.py` + `fit/openalex_fetch_rl694_merged.py` → RDS `m1_fits/stage4/_analysis/openalex_rl694/` (authors.json:
+works_count, top topics (OpenAlex lists 5), x_concepts (5), no names; works_concepts.json). Calls 117 + 139 + 5. Authors 9,419 requested,
+9,280 direct + 135 merged IDs resolved singly, 4 not found (404); works 2,136, 5 merged IDs resolved. A first run of the merged script had a
+comment that disabled `got = 0; fail = []` (crash after the works were written; fixed; log entry for works set from the stored mapping).
+Analysis `fit/openalex_patterns_rl694.py` (reported fit approach 1 seed 97; core = share ≥ 0.5 and stable ≥ 0.8; person stability computed from
+the 94 other fits and cached, article stability = RL-693 cache, asserted equal). Core sizes articles 220 / 243 / 298 / 534, persons 1,463 /
+812 / 798 / 1,425. Article primary field = Psychology for all (selection), so subfields compared.
+Results (core articles, difference vs other three, Newcombe 95 %): c0 Experimental and Cognitive Psychology +7 [+0, +15], Language and
+Linguistics +3 [+1, +7], Cognitive Neuroscience +7 [+3, +13] (3/3 met); c1 Health Informatics +13 [+8, +19] met, Clinical Psychology −2,
+Psychiatry −1 not met (authors ≥ 10 works +5 [+1, +9], +5 [+2, +9]), HCI +1 direction (authors +6 [+3, +9]); c2 Education +4 [+2, +7] met,
+Developmental and Educational +3 [−1, +7], Sociology and Political Science +2 [−0, +6] direction (authors +3 [−0, +6], +6 [+3, +9]); c3 AI
++21 [+16, +26], Computer Vision +3 [+0, +5], Signal Processing +4 [+2, +6] met, Information Systems −5 [−7, −3] not met (c2 +12 [+9, +16];
+c3 authors +5 [+3, +7]). Weighted (measure 2) agrees in sign with measure 1 for all 14. Measure 4: V core articles primary subfield 0.236
+(null mean 0.061, 95th 0.080); authors ≥ 10 works top-topic subfield 0.309 (0.245, 0.255); concepts articles 0.371 (0.207, 0.224); all p 0.001.
+Flagged vs chance: article subfields 32 / 86 shared (2.1 expected), authors ≥ 10 works 85 / 369 (9.2), article concepts 33 / 99 (2.5).
+Topic level (descriptive): c3 Mental Health via Writing +35, Sentiment Analysis +28, Emotion and Mood Recognition +25; c1 Digital Mental
+Health Interventions +28, Social Robot Interaction and HRI +21, AI in Healthcare and Education +13; c2 the same three (+21, +16, +13) plus AI
+in Education +11, Ethics and Social Impacts of AI +6, Technostress +4; c0 Topic Modeling, Reading and Literacy, Neurobiology of Language and
+Bilingualism, Categorization (+5 to +6). Concepts: 15 / 17 nearest concepts positive in core articles, 13 with interval above 0 (authors ≥ 10 works 16 / 17, 14). Expected subfields: core articles 11 / 14 positive, 8 met; core authors ≥ 10 works 14 / 14 positive, 12 met. Report RDS
+`openalex_rl694/patterns_rl694.md` (md5 3c2ab2b6), json beside it. Saved fits only; 15 s. Caveats: article topics from the same articles'
+titles and abstracts; author topics capped at 5, whole careers incl. our articles; c1 and c2 each compared with a rest that contains the other.
