@@ -4151,3 +4151,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-696 — Pre-written OpenAlex expectations dropped (owner); rolling notes condensed. Step-0 decisions (hierarchy version, topic weighting, core thresholds with the stability gate, FDR family) put to the owner.]*
 
 *[2026-12-18, RL-697 — OpenAlex step 0 DECIDED (owner): October hierarchy; score-weighted topics for articles (authors later); core share ≥ 0.5 + stability ≥ 0.8, secondary 0.75 / 0.9; BH q 0.05 two-sided per family, filter weighted count ≥ 10. Stability vs share in seed 97: Spearman 0.51. Open: topics vs subfields.]*
+
+*[2026-12-18, RL-698] OpenAlex step 1 done (owner: "yes, topics as main level; start step 1"). Core articles (share ≥ 0.5 + stability ≥ 0.8); score-weighted topics, 33 tested (80 % of weight): 32 of 132 community × topic differences flagged (BH q 0.05, two-sided; 21 over-, 11 under-represented); primary-only check 26, all among the 32; all flagged keep their sign at θ 0.75 / 0.9. Subfields secondary: 19 of 36. Script fit/openalex_scan_rl698.py; report on RDS _analysis/openalex_rl698/.*

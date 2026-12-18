@@ -9957,3 +9957,21 @@ Owner's side question, stability vs membership share in the main community, seed
 2,136 articles; share ≥ 0.5: 0.50 / 0.34; per community 0.42 / 0.55 / 0.49 / 0.51. Bands (n, median stability, share stable ≥ 0.8): < 0.5 33,
 0.57, 18 %; 0.5–0.75 303, 0.66, 32 %; 0.75–0.9 178, 0.77, 42 %; 0.9–0.99 145, 0.79, 48 %; ≥ 0.99 1,477, 0.94, 71 %. Share ≥ 0.99 but
 stability < 0.8: 425; share < 0.75 but stability ≥ 0.8: 104. Plot in the scratchpad (provisional, not committed).
+
+### RL-698 — 2026-12-18 — OpenAlex step 1: full scan, topics (main) and subfields (secondary), core articles
+Owner: "yes, topics as main level; start step 1". DECIDED: topics main level, subfields secondary summary.
+Script `fullscale_pipeline/m1/fit/openalex_scan_rl698.py` (24 s, cached data and the saved seed-97 fit only); output RDS
+`m1_fits/stage4/_analysis/openalex_rl698/scan_rl698.{json,md}`. Measure: d = mean weight in community k's core − mean weight in the other three
+cores; weight = OpenAlex score of the topic (0 if not among the article's three; subfield = sum of its topics' scores; check: primary topic 0/1).
+Test: two-sided label-shuffle p (20,000 shuffles of community labels among pooled core articles, sizes kept); 95 % percentile bootstrap within
+each core (2,000); BH q 0.05 per family at θ 0.5. Core sizes θ 0.5: 220/243/298/534; 0.75: 183/240/289/485; 0.9: 146/229/280/467.
+Coverage: 33 of 511 topics seen tested (80 % of score weight); 9 of 110 subfields (95 %).
+Results. Topics score-weighted: 32 of 132 flagged (21 over, 11 under); all 32 same sign at θ 0.75 and 0.9 (interval excludes 0: 31 / 29).
+Primary-only check: 26 flagged, all among the 32 (weighted-only: AI in Healthcare and Education in c1/c2/c3, Deception detection c0,
+Human-Automation c3, Psychedelics c3); d correlation 0.998 over 132. Subfields: 19 of 36. Bootstrap interval includes 0 in 2 flagged cases
+(Deception detection c0, General Health Professions c1). Patterns (over + / under −, c0..c3): Digital Mental Health Interventions −++−
+(c1 31.0 % vs 10.5 %, d +20.5 pp [15.1, 25.9]); Social Robot Interaction and HRI .++−; AI in Healthcare and Education .++−; Mental Health via
+Writing .−−+ (c3 30.6 % vs 7.6 %, +23.0 [19.2, 26.9]; c2 0.8 %); Emotion and Mood Recognition .−−+ (c2 0.4 %); Creativity in Education and
+Neuroscience ..+−; Technostress ..+−; Human-Automation .+.−; c0 only: Reading and Literacy +5.4 [2.4, 8.7], Categorization perception and
+language, Personality Traits, Child and Animal Learning, Deception detection; c1 only: Philosophy and Theoretical Science; c2 only: Innovative
+Teaching, Student Stress; c3 only: COVID-19 and Mental Health, Psychedelics. 15 of 33 topics not flagged anywhere.
