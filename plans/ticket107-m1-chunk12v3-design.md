@@ -4149,3 +4149,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-695 — OpenAlex: runner-up topics are alternatives, not extra themes (docs), so RL-694 measures 1–3 overcount; subfield mapping changed since October (86/100 same). Plan for core sensitivity, FDR scan, distribution/CA, runner-up topics, split-sample confirmation, optional embeddings proposed.]*
 
 *[2026-12-18, RL-696 — Pre-written OpenAlex expectations dropped (owner); rolling notes condensed. Step-0 decisions (hierarchy version, topic weighting, core thresholds with the stability gate, FDR family) put to the owner.]*
+
+*[2026-12-18, RL-697 — OpenAlex step 0 DECIDED (owner): October hierarchy; score-weighted topics for articles (authors later); core share ≥ 0.5 + stability ≥ 0.8, secondary 0.75 / 0.9; BH q 0.05 two-sided per family, filter weighted count ≥ 10. Stability vs share in seed 97: Spearman 0.51. Open: topics vs subfields.]*

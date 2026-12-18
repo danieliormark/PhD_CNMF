@@ -9941,3 +9941,19 @@ correct". ROLLING_NOTES: State condensed (day-by-day bullets RL-669–695 remove
 A–C. Removed `plans/ticket107_layer2/openalex_expectations_rl694.md` (git history: 80360cc, c2e2c5d). The expectations test of RL-694 is no
 longer part of the analysis; RL-694's script (`fit/openalex_patterns_rl694.py`, with the EXPECT lists) and RDS outputs stay as the record of
 that run, superseded by the corrected analysis (RL-695 plan). Next: step-0 decisions explained to the owner.
+
+### RL-697 — 2026-12-18 — OpenAlex step 0 DECIDED; stability vs membership share in seed 97
+Owner: "0.1 I agree / 0.2 I agree with the weighted approach for articles. We will return later to authors. More important point is whether
+to work with topics or with higher-level subfields or with both? / 0.3 I approve the stability adjusted articles with loading >0.5 . I also
+approve the stability threshold of 0.8 and secondary membership share thresholds of 0.75 and 0.9 / 0.4 I also approve the proposed correction
+parameters". DECIDED: (0.1) October 2026 topic hierarchy (cache of 2026-10-24); (0.2) articles: topics weighted by score (primary-only as
+check); authors postponed; (0.3) core = membership share ≥ 0.5 (owner wrote "loading"; the rule and the owner's earlier approvals use
+membership share; loadings are ≤ about 0.05) AND stability ≥ 0.8; secondary share thresholds 0.75 and 0.9, both with the gate; (0.4)
+Benjamini–Hochberg q 0.05, two-sided, per family (unit × level, main threshold), pre-filter weighted count ≥ 10 over all 2,136 articles;
+0.75 / 0.9 reported as persistence. Not decided: the weighted all-article version (not in the owner's approval). Open: topics, subfields or both.
+Counts for that question (cache, score-weighted): 106 distinct primary topics; 33 topics with weighted count ≥ 10 (80 % of the weight);
+9 of 109 subfields with weighted count ≥ 10; 91 % of the weight in field Psychology (the primary topic's field by selection).
+Owner's side question, stability vs membership share in the main community, seed 97 (saved fits, scratch): Spearman 0.51, Pearson 0.36 over
+2,136 articles; share ≥ 0.5: 0.50 / 0.34; per community 0.42 / 0.55 / 0.49 / 0.51. Bands (n, median stability, share stable ≥ 0.8): < 0.5 33,
+0.57, 18 %; 0.5–0.75 303, 0.66, 32 %; 0.75–0.9 178, 0.77, 42 %; 0.9–0.99 145, 0.79, 48 %; ≥ 0.99 1,477, 0.94, 71 %. Share ≥ 0.99 but
+stability < 0.8: 425; share < 0.75 but stability ≥ 0.8: 104. Plot in the scratchpad (provisional, not committed).

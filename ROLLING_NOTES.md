@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–696)
+## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–697)
 
 * **Order of reporting work (approved RL-658):** (1) qualitative analysis + descriptives; (2) post-hoc OpenAlex context; (3) interactions
   within and between communities; (4) methods, then appendix. Reported fit: approach 1, seed 97 (dominant mode, 95 of 100 seeds; minor mode
@@ -19,7 +19,9 @@
 * **OpenAlex context:** RL-694 fetched author topics/concepts and work concepts (RDS `m1_fits/stage4/_analysis/openalex_rl694/`) and compared
   subfields per community; RL-695 found two problems (runner-up topics counted as present; topic → subfield mapping changed since the
   October cache), so RL-694 measures 1–3 are to be recomputed. Pre-written expectations dropped (owner, RL-696; file in git history,
-  commits 80360cc / c2e2c5d). **Waiting for the owner:** step-0 decisions of the plan below (latest output).
+  commits 80360cc / c2e2c5d). **Step 0 DECIDED (RL-697):** October hierarchy; score-weighted topics for articles (authors later); core = share ≥ 0.5 and
+  stability ≥ 0.8, secondary share thresholds 0.75 / 0.9; Benjamini–Hochberg q 0.05 two-sided per family, filter weighted count ≥ 10.
+  **Waiting for the owner:** topics, subfields or both (recommended: topics main, subfields secondary); then step 1 of the plan below.
 * **Still open (older):** study B random-thinning control (600 fits, yes/no); landscape paragraph draft (RL-654, Calatayud sentence to fix
   RL-655 §4); Holm vs no correction for between-mode comparisons; graded swap built, not submitted (`bash fit/slurm/stage4_swap.sh`, 80 fits);
   O2/O3; GLOSSARY subscript conversion; K-6 reserve trigger; E099 handling.
