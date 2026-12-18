@@ -1314,7 +1314,7 @@ ntal health assessment practices
 >
 > *After:* (b) Comparison of scores with and without feedback.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **11. E138** · *Hyperedge:* chatgpt · chatgpt judge be not significantly correlate · be · inconsistent
 
@@ -1324,7 +1324,7 @@ ntal health assessment practices
 >
 > *After:* Indeed, its scores (IV1:; IV2:) did not correlate well with those of the experimenters, and the correlations were not significantly different from zero correlation (from to 0.14; NS, see Table 4).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [x ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **12. E107** · *Hyperedge:* llm4cbt naive llm
 
@@ -1332,7 +1332,7 @@ ntal health assessment practices
 >
 > *After:* Each data sample contains the conversation between the human patient and the human therapist.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **13. E086** · *Hyperedge:* start use · genai tool chatgpt similar application
 
@@ -1342,13 +1342,13 @@ ntal health assessment practices
 >
 > *After:* Each interview lasted between 35 and 48 min.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **14. E134** · *Hyperedge:* document minilm l6 v2 sentence transformer model capable capture semantic similarity · use
 
 > **The preprocessed posts were then passed to the BERTopic model following 6 steps: (1) transforming documents into numerical representations using all-MiniLM-L6-v2, a sentence transformer model capable of capturing semantic similarity between documents; (2) using Uniform Manifold Approximation and Projection (UMAP) to reduce the dimensionality of input embeddings, preparing them for topic clustering; (3) applying Hierarchical Density-Based Spatial Clustering of Applications with Noise (HDBSCAN), a hierarchical clustering algorithm, to find the natural groupings or topic structure of the documents; (4) implementing sklearn’s CountVectorizer to convert the collection of documents to a matrix of token counts, namely a bag-of-words representation; (5) adding a c-TF-IDF representation to the BERTopic model, with additional BM-25 weighting to reduce frequent words in topic generation; and (6) fine-tuning the BERTopic representation by adjusting hyperparameters, including n_neighbors, n_components, min_dist, min_cluster_size, and min_samples.**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **15. E090** · *Hyperedge:* capture · bert · contextual relationship word · word process entire sequence
 
@@ -1356,7 +1356,7 @@ ntal health assessment practices
 >
 > **As mentioned before, CNNs excel at capturing localized patterns in sequential data by making them well suited for text classification, LSTM networks capture long-term dependencies and are effective for modeling sequential data with complex temporal dynamics, and BERT captures contextual relationships between words by processing the entire sequence of words simultaneously.**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[x ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **16. E003** · *Hyperedge:* embed · concrete social robot architecture rule based dialog decision module hybrid xai iai pipeline · architecture needs based self explanatory llm · decision separate explanation layer · knowledge graph intention recognition framework
 
@@ -1366,7 +1366,7 @@ ntal health assessment practices
 >
 > *After:* We also examined societal implications, including long-term trust, anthropomorphism and attachment, cross-cultural acceptance, and alignment with emerging regulatory frameworks such as the EU AI Act, particularly for vulnerable populations and public-sector deployments.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **17. E015** · *Hyperedge:* use · llm clinically specialized ml algorithm · assist user complete therapeutic exercise psychoeducation lesson cbt activity
 
@@ -1376,7 +1376,7 @@ ntal health assessment practices
 >
 > *After:* The primary aim of the app is to facilitate self-directed engagement with therapeutic materials, enabling patients to independently apply clinically-validated techniques in their daily lives.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **18. E144** · *Hyperedge:* human participant llm
 
@@ -1386,7 +1386,7 @@ ntal health assessment practices
 >
 > *After:* We calculated Spearman's correlation coefficient between the words’ AoA and psychological features and the differences in these coefficients between humans and LLMs.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **19. E146** · *Hyperedge:* llm vr cbt system
 
@@ -1396,7 +1396,7 @@ ntal health assessment practices
 >
 > *After:* Within a CBT framework, we preliminarily examined its short-term intervention effects on academic anxiety among university students.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **20. E148** · *Hyperedge:* be ask draw would probably · chatgpt · picture polar scientist · picture · middle aged man big beard
 
@@ -1406,7 +1406,7 @@ ntal health assessment practices
 >
 > *After:* Staff at UNIS told us that they are actively trying to combat these stereotypes, making the student environment more inclusive.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [x ] J3 errs, is limited or does harm  [ x] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **21. E087** · *Hyperedge:* embed process yield · bert based network
 
@@ -1416,7 +1416,7 @@ ntal health assessment practices
 >
 > *After:* The result passes through residual blocks, culminating in a BDI-II score prediction.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **22. E111** · *Hyperedge:* german bert model
 
@@ -1426,7 +1426,7 @@ ntal health assessment practices
 >
 > *After:* For fine-tuning, a regression head (linear layer) was added on top of the output by implementing BertForSequenceClassification.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [x ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **23. E011** · *Hyperedge:* mental health textual datum disorder label task predict subitem · llm different · adapt
 
@@ -1434,7 +1434,7 @@ ntal health assessment practices
 >
 > **This will be achieved by a methodology consisting of the following steps: (1) identify and acquire publicly available mental health datasets that contain textual data and corresponding mental health disorder labels, (2) pre-process and clean the selected dataset to make it suitable for input into LLMs, (3) employ prompt engineering techniques to adapt different LLMs for the task of predicting mental health disorder sub-item labels from textual data, and (4) evaluate the performance of out-of-box LLMs in predicting depression symptoms as marked by individual questionnaire items.**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [x ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none / note: promising in the sense of intended use
 
 **24. E149** · *Hyperedge:* llm core architecture · language understanding generation task · revolve
 
@@ -1444,7 +1444,7 @@ ntal health assessment practices
 >
 > *After:* Intelligent Agent systems, by standardizing human-machine interaction, can solve the output instability problem of LLMs caused by prompt input variations.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **25. E150** · *Hyperedge:* bias cultural gender socioeconomic · llm · train dataset lack demographic diversity · may inadvertently reinforce
 
@@ -1454,7 +1454,7 @@ ntal health assessment practices
 >
 > *After:* The ‘black box’ nature of LLMs presents another ethical challenge, as the opacity of AI decision-making can make it difficult for clinicians to trust these models or understand their outputs.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [x ] J3 errs, is limited or does harm  [x ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **26. E075** · *Hyperedge:* llm · llm can produce humor than average person extent · humor · average person · understand
 
@@ -1464,7 +1464,7 @@ ntal health assessment practices
 >
 > *After:* Future research may fruitfully explore this issue.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **27. E012** · *Hyperedge:* two model · be evaluate · simple rnn language model multi task
 
@@ -1474,7 +1474,7 @@ ntal health assessment practices
 >
 > *After:* Overall, results are varied both between tasks and, for a single benchmark, between different lexical items: a result that, as the authors say “would not be expected if its syntactic representations were fully abstract.” The outcome is however perfectly reasonable in a usage-based framework, if we think of abstraction as induced by the association of specific lexical items with grammatical structure and intentions.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **28. E042** · *Hyperedge:* llm powered robot
 
@@ -1484,7 +1484,7 @@ ntal health assessment practices
 >
 > *After:* Due to the opaque and sometimes inconsistent nature of LLM outputs, caution is advised when integrating them into social robots.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [x ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **29. E046** · *Hyperedge:* students · offload · chatgpt · polish result bit get rid em dash
 
@@ -1494,7 +1494,7 @@ ntal health assessment practices
 >
 > *After:* I’m an epidemiologist working for a local health department in a team building disease surveillance capacity.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [x ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **30. E103** · *Hyperedge:* basic mentalroberta model · allocate · large proportion attention · word
 
@@ -1504,7 +1504,7 @@ ntal health assessment practices
 >
 > *After:* The multi-task fusion models generally maintained the same rank order of these categories but exhibited variations in the percentage of attended words compared to the basic model.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **31. E088** · *Hyperedge:* tf idf svm bert
 
@@ -1514,7 +1514,7 @@ ntal health assessment practices
 >
 > *After:* Performance scores for level 2 tasks, which we assumed to rely on detection of a larger and more varied set of keywords, were generally around.75, with some better exceptions.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[x ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **32. E108** · *Hyperedge:* bert bv02 · be report · use dataset normalization 0%2e404
 
@@ -1524,7 +1524,7 @@ ntal health assessment practices
 >
 > *After:* The best overall WSM value is 95.26%, produced by the “BERT-BV02T” model and the “Before Normalization” dataset.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ 1] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **33. E147** · *Hyperedge:* student user · content llm generated · trust
 
@@ -1534,7 +1534,7 @@ ntal health assessment practices
 >
 > *After:* We expect this challenge to become even greater as LLMs become further anthropomorphic, persuasive, and potentially even deceptive.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ 1] J3 errs, is limited or does harm  [ ] J4 needs human control  [x ] J5 mixed or open  [ ] none
 
 **34. E084** · *Hyperedge:* conclusion · gpt 5 mini accuracy · gpt 5 mini accuracy rmet mrmet outperform most human participant ability distribution · accuracy collective · can not match
 
@@ -1544,7 +1544,7 @@ ntal health assessment practices
 >
 > *After:* Our findings show that an augmented intelligence strategy, which combines human and AI predictions independently using plurality voting, achieves a level of accuracy that neither AI nor human crowds can reach alone.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [x ] J5 mixed or open  [ ] none
 
 **35. E082** · *Hyperedge:* subject · ai llm gpt 4 · be integrate · application · improve becalm speech processing accuracy
 
@@ -1554,7 +1554,7 @@ ntal health assessment practices
 >
 > *After:* We found no evidence of any impact of this change on symptom validation, only on the user experience (see BeCalm usability and acceptability results section).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ x] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **36. E069** · *Hyperedge:* age personality llm ability generate role play prompt rather than variation · be could confidently attribute · observe difference
 
@@ -1564,7 +1564,7 @@ ntal health assessment practices
 >
 > *After:* The same rationale applies to country: all ground truth participants were British, and our prompts reflected this.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **37. E129** · *Hyperedge:* distribution target class provide demonstration reflect · suggest able recognize · llm · symptom transition
 
@@ -1574,7 +1574,7 @@ ntal health assessment practices
 >
 > *After:* Recall for the more depressed class also improves with age similarity (from 0.28 to 0.50), indicating that demographically closer examples may provide more relevant behavioral reference points, though this pattern does not hold for the less depressed class.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[x ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **38. E159** · *Hyperedge:* application llm mental health
 
@@ -1582,7 +1582,7 @@ ntal health assessment practices
 >
 > **Therefore, the application of LLMs in mental health is expanding across diverse domains.**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ x] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **39. E095** · *Hyperedge:* percent · percent be misclassifie · be correctly predict · llm model
 
@@ -1592,7 +1592,7 @@ ntal health assessment practices
 >
 > *After:* Among responses scored as 1, 88% (121/138) were correctly predicted as 1, while 12% (17/138) were misclassified as 2.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **40. E057** · *Hyperedge:* llm reasoning process
 
@@ -1602,7 +1602,7 @@ ntal health assessment practices
 >
 > *After:* Humans can select and refine these outputs to ensure they align with the patient’s specific situation.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [x] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 ---
 
@@ -1617,81 +1617,81 @@ ntal health assessment practices
 
 **1. T30** — Evaluating the capacity of large language models to interpret emotions in images
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [x ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **2. T46** — Transforming social media text into predictive tools for depression through AI: A test-case study on the Beck Depression Inventory-II
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [x ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **3. T68** — An Ubuntu-guided large language model framework for cognitive behavioral mental health dialogue
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[x ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ x] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **4. T03** — Bridging consciousness and AI: ChatGPT-assisted phenomenological analysis
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [x] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **5. T12** — Enhancing TextGCN for depression detection on social media with emotion representation
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [x ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **6. T08** — Postgraduate psychological stress detection from social media using BERT-Fused model
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [x] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **7. T23** — Testing theory of mind in large language models and humans
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ x] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **8. T75** — Ensemble transformer with post-hoc explanations for depression emotion and severity detection
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [x ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **9. T51** — Situational perception in distracted driving: an agentic multi-modal LLM framework
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [x ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **10. T37** — A scoping review on the mental health harms of LLM-based chatbots
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[x ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **11. T24** — Simulating human well-being with large language models: Systematic validation and misestimation across 64,000 individuals from 64 countries
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ x] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **12. T62** — Cognitive Processes of Probabilistic Prediction in Reading: Language Model Surprisal Across Model Sizes, Token Granularity, and Reading Paradigms
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ x] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **13. T22** — Using transformers and Bi-LSTM with sentence embeddings for prediction of openness human personality trait
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ x] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **14. T36** — Davinci the Dualist: The Mind–Body Divide in Large Language Models and in Human Learners
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ x] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **15. T44** — The paradox of creativity in generative AI: high performance, human-like bias, and limited differential evaluation
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [x ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **16. T64** — Scoring German Alternate Uses Items Applying Large Language Models
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [x] none
 
 **17. T40** — College students' metacognitive awareness of generative-AI reliance: an experimental study of decision confidence and attribution bias
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [x ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **18. T79** — The paradox of agency in psychotherapy: How people with mental distress experience support from generative AI chatbots and human therapists
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[x ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **19. T66** — Collective and augmented intelligence outperform artificial intelligence on emotion recognition tests
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[ ] TT1 mental health care and support  [ x] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
 **20. T16** — ChatGPT as a mental health advisory service: Comparing evaluations from youth and health professionals
 
-[ ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
+[x ] TT1 mental health care and support  [ ] TT2 detecting states and traits  [ ] TT3 human cognition and language, or the LLM's own mind  [ ] TT4 interaction with AI in everyday life, learning, robots  [ ] none
 
