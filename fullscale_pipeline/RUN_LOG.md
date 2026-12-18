@@ -9933,3 +9933,11 @@ Share thresholds (reported fit, articles; share ≥ θ alone / with stable ≥ 0
 148 229 280 468; 0.99: 211 334 386 546 / 131 219 267 435; none exactly 1. The stability gate removes more than a stricter share threshold.
 Plan proposed to the owner (order, decisions needed): see ROLLING_NOTES latest output. Specificity check of RL-694 withdrawn in favour of the
 full scan with FDR control.
+
+### RL-696 — 2026-12-18 — rolling notes condensed; pre-written OpenAlex expectations dropped
+Owner: "Please put your reply starting from A. Two corrections to RL-694 into rolling notes. If needed you can remove some old irrelevant
+content"; "I think you can remove old expectations data if they are irrelevant and will not be used if we agreed that this approach is not
+correct". ROLLING_NOTES: State condensed (day-by-day bullets RL-669–695 removed; they are in this log), Latest output = RL-695 reply sections
+A–C. Removed `plans/ticket107_layer2/openalex_expectations_rl694.md` (git history: 80360cc, c2e2c5d). The expectations test of RL-694 is no
+longer part of the analysis; RL-694's script (`fit/openalex_patterns_rl694.py`, with the EXPECT lists) and RDS outputs stay as the record of
+that run, superseded by the corrected analysis (RL-695 plan). Next: step-0 decisions explained to the owner.

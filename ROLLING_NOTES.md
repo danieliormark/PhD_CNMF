@@ -7,66 +7,108 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–695)
+## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–696)
 
-* **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
-  results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
-* **Presented so far:** steps 1–2 (RL-636), step 3 (RL-638), owner Q&A on losses/seeds/modes (literature: Calatayud et al.
-  2019 PRE 100:052308; Kopelman et al. 2015 CLUMPAK; Roberts, Stewart & Tingley 2016), 97 vs 31 medoid comparison (RL-639),
-  sharpness / top-50 and within-mode stability (RL-640), corrections + cross-approach numbers (RL-641), approach-2 single
-  family breakdown (RL-642), step 4 (RL-643), degree-only explanation (RL-644), uniform-model loss + step 5 (RL-645), Table 1 re-explained (RL-646), step 6 (RL-647), owner Q&A on step 6 + script extras (RL-648), L − M decided + gap sizes + affiliation
-  opinion (RL-649), within-approach-1 affiliation check (RL-650), rerun cancelled + variant's purpose (RL-651), mode-count veto / K-6 opinion (RL-652), rerun finished + mode origin checks (RL-653), draft landscape paragraph (RL-654), stopping criterion vs mode detection (RL-655), reporting plan (RL-656), claims and next steps (RL-657), descriptives + qualitative protocol draft (RL-658), titles added to the protocol (RL-659), grouping codes into traits (RL-660), protocol reduced to 160 excerpts + 80 titles (RL-661), material from the core of each community (RL-662), loading vs share + no repetition (RL-663), **protocol APPROVED, lists and trial forms ready in `qualitative_analysis/` (RL-664), key on RDS not to be opened before traits are frozen; interface agreed, examples added, forms committed; NEXT: owner codes E001–E010 as a trial, then review the share of "not stated" (RL-665); all material now in `qualitative_analysis/`, OWNER FILLS IN THE FORMS ON GITHUB: fetch before every commit, never force-push or regenerate forms (RL-666); owner coded E001–E010, trial reviewed (RL-667), guidelines extended with the owner's agreement; NEXT: owner adapts E001–E010 and codes E011–E160, assistant only checks for empty fields (RL-668)**. Step 7 postponed (O6).
-  **Final rerun FINISHED** (03:01; reproduces job 26472982 exactly + new blocks; results in `fit/results/stage4/`,
-  old copy in `job26472982/`). Mode origin checks done (RL-653). Draft report paragraph on approach 1's solution landscape written
-  (RL-654). Owner returns to the draft later; use "approach", not "specification"; its Calatayud sentence must be corrected (RL-655 §4). **Waiting for the owner:** whether study B / full corpus set the number of fits by the rarest mode to detect, stopping score secondary (RL-655). **FOCUS NOW: reporting** (owner 2026-12-15; results section first; owner would prefer to report approach 1's selected fit of the main mode). Proposed, not decided: order claims → results (community structure first) → methods → appendix (RL-656); owner called the outline very good; the research is EXPLORATIVE (no prior research questions): claims = perceptions of LLMs per community (qualitative), post-hoc links with OpenAlex context, model-related. Order of work APPROVED (owner: "I approve the order you proposed"): qualitative analysis + descriptives, post-hoc, within / between, methods, appendix. Owner: parents and longer child hyperedges are the most valuable material. Descriptives done (`fit/descriptives_rl658.py`, `fit/results/descriptives/`, untracked). **Waiting for the owner:** approval of `qualitative_analysis/protocol.md` (RL-658; titles added RL-659 at the owner's suggestion); do not open the reported fit's communities before that. Writing rule (owner 2026-12-15): level-specific
-  terms (code/model/research/theory), memory feedback-level-specific-terms. No mode-count veto, no K-6
-  stage 4 (opinion RL-652, supported by RL-653).
-* **Key results:** approach 1 has two modes (95 + 5 seeds; second mode seeds 11/31/72/79/89, medoid 31); reported models seed
-  97 (approach 1) and 64 (approach 2); approach 2 one family; approach 2 agrees with approach 1's main mode (A_adj 0.642) not
-  the second (0.397); the mode switch moves firmly placed entities (communities 0/2/3 recombined, community 1 shared).
-* **Decided 2026-12-15:** correlation of tie co-membership between two fits (GLOSSARY, RL-640); linked-minus-unlinked
-  co-membership difference L − M (GLOSSARY, RL-649).
-* **Script final and run:** `fit/stage4_analysis.py` with `modes_compared` (RL-641/642), `uniform_model`, person-agreement SD
-  (RL-648), L − M (RL-651); final run finished RL-653.
-* **Open questions to the owner:** Holm vs no correction for between-mode comparisons; swap-fit classification to stage-4 modes (offered, after the swap is fitted).
-* **Graded swap BUILT, not submitted:** `bash fit/slurm/stage4_swap.sh` (80 fits).
-* **Still open (older):** O2/O3 parts not agreed; GLOSSARY subscript conversion; K-6 reserve trigger; study B (RL-616);
-  paused link work; job-26123985 comparison (outputs not committed); RL-544; α (2.6).
-* **Standing rules:** OpenAlex key only as an environment variable, never in files; author data stay on RDS; no long
-  scripts or agents without permission; owner submits CSF runs; spell out matrix objects (owner's matrix algebra limited);
-  facet labels as subscripts (U_article); RUN_LOG appended with `>>` only, byte count checked before and after.
-* **2026-12-16:** owner is coding the excerpts on GitHub (do not touch the forms); study B stage 4 run and compared with A (RL-669/670). **Waiting for the owner:** random-thinning control (600 fits), yes or no.
-* **2026-12-17:** owner finished coding the excerpts (RL-671). **Waiting for the owner:** title coding by Sonnet 5.5 (yes/no); random-thinning control for study B (yes/no).
-* **2026-12-17:** title coding by Sonnet 5.5 failed the check (RL-672); agent outputs in the scratchpad `title_coding/`. 
-* **2026-12-17:** owner: no further check titles (RL-673). 
-* **2026-12-17:** titles coded by majority of 3 runs (RL-674). **Waiting for the owner:** sense check of the titles; then the code list per question.
-* **2026-12-17:** owner queried `risk` (RL-675). 
-* **2026-12-17:** code list made (RL-676). 
-* **2026-12-17:** traits drafted by the assistant (RL-677). 
-* **2026-12-17:** marking design proposed (RL-678). 
-* **2026-12-17:** marking form made, assistant marks on RDS (RL-679/680).
-* **2026-12-18:** owner marking done; agreement computed (RL-681).
-* **2026-12-18:** P1 approved; split proposals R6/C4/J6/J7 (RL-682).
-* **2026-12-18:** round-2 cards approved, form published, assistant re-marked 160 (RL-683/684).
-* **2026-12-18:** round-2 agreement computed; P4/R7 + clarifications proposed (RL-685).
-* **2026-12-18:** round-3 cards decided, assistant re-marked 160 (RL-686).
-* **2026-12-18:** J6 split; round-3 form published (RL-687).
-* **2026-12-18:** round-3 agreement; cards frozen (RL-688).
-* **2026-12-18:** owner corrected round-3 oversights; recomputed (RL-689).
-* **2026-12-18:** R7 dropped, cards frozen, final marks hashed (RL-690).
-* **2026-12-18:** key opened; trait profiles per community (RL-691).
-* **2026-12-18:** step-5 reading files per community made (RL-692).
-* **2026-12-18:** ranked lists without sentences per community (RL-693).
-* **2026-12-18:** OpenAlex context: subfields/concepts per community, expectations first (RL-694). Key: env var only, never in files.
-* **2026-12-18:** owner's questions on OpenAlex analysis; two corrections to RL-694; plan proposed (RL-695, latest output below). **Waiting for the owner:** decisions on the plan. **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
+* **Order of reporting work (approved RL-658):** (1) qualitative analysis + descriptives; (2) post-hoc OpenAlex context; (3) interactions
+  within and between communities; (4) methods, then appendix. Reported fit: approach 1, seed 97 (dominant mode, 95 of 100 seeds; minor mode
+  seeds 11/31/72/79/89); approach 2 seed 64. Stage-4 results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked).
+* **Qualitative analysis** (`qualitative_analysis/`, protocol approved RL-664): coding done; traits frozen (`traits.md`, R7 dropped RL-690);
+  agreement over three rounds (RL-681/685/688/689); 0.6 rule approved, key opened, step-4 trait profiles (RL-691). Step-5 reading files
+  `reading_community_0–3.md` (RL-692) and ranked lists `strongest_community_0–3.md` (RL-693) on GitHub. **Waiting for the owner:**
+  descriptions and labels (step 5); choice of Name check (convert owner's Name codes vs 20-excerpt form).
+* **OpenAlex context:** RL-694 fetched author topics/concepts and work concepts (RDS `m1_fits/stage4/_analysis/openalex_rl694/`) and compared
+  subfields per community; RL-695 found two problems (runner-up topics counted as present; topic → subfield mapping changed since the
+  October cache), so RL-694 measures 1–3 are to be recomputed. Pre-written expectations dropped (owner, RL-696; file in git history,
+  commits 80360cc / c2e2c5d). **Waiting for the owner:** step-0 decisions of the plan below (latest output).
+* **Still open (older):** study B random-thinning control (600 fits, yes/no); landscape paragraph draft (RL-654, Calatayud sentence to fix
+  RL-655 §4); Holm vs no correction for between-mode comparisons; graded swap built, not submitted (`bash fit/slurm/stage4_swap.sh`, 80 fits);
+  O2/O3; GLOSSARY subscript conversion; K-6 reserve trigger; E099 handling.
+* **Standing rules:** OpenAlex key only as an environment variable, never in files; person data stay on RDS; no long scripts or agents
+  without permission (ask before ANY Agent call); owner submits CSF runs; the owner edits forms on GitHub (fetch before every commit, never
+  force-push, never regenerate filled forms); RUN_LOG appended with `>>` only, prefix checked; new measures need approval; "decided" only
+  on the owner's words.
 
-## Latest output (2026-12-18, OpenAlex plan; RL-695)
+## Latest output (2026-12-18, OpenAlex corrections and plan; RL-695, recorded RL-696)
 
-RL-695 (no analysis): owner's four points sorted; two corrections to RL-694 from the OpenAlex documentation.
-- Correction 1: OpenAlex's 2nd and 3rd topics are runner-up guesses for the main topic (median scores 0.03 and 0.004), not extra themes; RL-694 measures 1–3 counted them as present. Fix: primary topic, or each topic weighted by its score.
-- Correction 2: topic → subfield mapping changed since the October cache (100-work check: same primary topic 99, same subfield 86). Proposal: freeze the October version (the one that selected the data set).
-- (1) Core is not top 100: share ≥ 0.5 AND same main community in ≥ 80 % of 94 fits (220–534). Shares are sharp (none exactly 1; ≥ 0.99 for 211–546), so a 0.89 threshold changes little; the stability gate matters more. Proposal: thresholds 0.5 / 0.7 / 0.9 with the gate, plus the threshold-free weighted measure.
-- (2) Agreed: full scan is the main analysis; RL-694 expectations stay as a small pre-registered side result; new confirmation by split sample and by authors' career topics.
-- (3) Yes: Benjamini–Hochberg FDR per family, two-sided, prefilter on overall counts.
-- (4) Profile matrix, pattern classes (which communities share / lack a topic), correspondence analysis; runner-up topics as boundary pairs and bordering fields; embeddings optional (data-driven topic themes, Rao–Stirling diversity).
-- Order: decisions → corrected scan → distribution and patterns → runner-up topics → confirmation → optional embeddings. Awaiting owner's decisions.
+## A. Two corrections to RL-694
+
+**A1. I counted OpenAlex's 2nd and 3rd topics as if the article has them. It doesn't.**
+- The documentation defines a topic's score as the probability that it is the work's *main* topic. So the 2nd and 3rd topics are runner-up guesses, not further themes the article also covers.
+- In our data the median score is 0.03 for the 2nd topic and 0.004 for the 3rd.
+- RL-694 counted all three as present, so its measures 1–3 overstate. Measure 4 used only the primary topic and is unaffected.
+- **Fix:** use the primary topic, or weight each topic by its score. The sum of scores is the expected number of articles whose main topic it is.
+
+**A2. OpenAlex has re-filed topics under different subfields since October.**
+- Of 100 works fetched fresh, 99 keep the same primary topic but only 86 keep the same primary subfield.
+- **Proposal:** keep the October version for everything. It is the version that selected the data set (primary field Psychology), and I'd name the date in the methods.
+
+**A3. Where the topics come from.** The documentation says the current classifier was built with Claude Opus 5.5, the same model family as my trait marks and the agents' title codes. It's unclear whether our cached assignments came from the old or the new classifier. Either way, OpenAlex topics are not fully independent of LLM judgement, and the methods should say so.
+
+## B. Your four points
+
+**1. Core articles.**
+- They are not the top 100. The core is every article with membership share ≥ 0.5 **and** the same main community in ≥ 80 % of the other 94 fits: 220 / 243 / 298 / 534 articles in communities 0–3. The top-100 lists were reading material only.
+- No share is exactly 1, but most are close to it.
+
+**Table 1. Articles per community at different share thresholds.** *Share only*: articles with membership share in the community of at least θ. *With stability*: those that also keep this as their main community in ≥ 80 % of the other 94 fits.
+
+| θ | Share only (c0 / c1 / c2 / c3) | With stability |
+|---|---|---|
+| 0.5 | 438 / 448 / 472 / 745 | 220 / 243 / 298 / 534 |
+| 0.89 | 244 / 372 / 414 / 599 | 148 / 229 / 280 / 468 |
+| 0.99 | 211 / 334 / 386 / 546 | 131 / 219 / 267 / 435 |
+
+How to read it:
+- **A stricter share threshold removes little; the stability gate removes much more.** In community 0, 211 articles have a share of at least 0.99 in the reported fit, but only 131 of them keep community 0 across the other fits.
+- **Sharp is not the same as reliably placed.** That is why I'd keep the gate.
+
+**Proposal:** don't pick one threshold. Report θ = 0.5 / 0.7 / 0.9 (each with the gate), next to the measure that needs no threshold at all: all articles, weighted by their share. If the results agree, the threshold doesn't matter.
+
+I'd also check one risk. If very high shares belong mostly to articles with few LLM sentences, a strict threshold would select thin articles.
+
+**2. Expectations chosen by judgement.** I agree with the substance. My translation of traits into subfield names failed in places: for example, OpenAlex files "Digital Mental Health Interventions" under Applied Psychology, not Clinical Psychology.
+- **The main analysis should be the full scan** of all topics and subfields (point 3).
+- **The RL-694 expectations stay** as a small pre-registered side result, reported as it is. It can't be redone blind now that we've seen the results. *[Superseded RL-696: owner dropped the expectations; the file is in git history.]*
+- **For a new confirmatory test, two options that don't depend on anyone's judgement:**
+  - **Split sample:** find the patterns in a random half of the core articles, then test them on the other half.
+  - **Authors as test set:** test the article-based patterns on the career topics of the communities' authors.
+- I withdraw the expectation-swap check I proposed earlier. The full scan answers its question better.
+
+**3. Correction for multiple comparisons.** Yes, once we scan all combinations and name individual ones.
+- I'd use **Benjamini–Hochberg false discovery rate control** (1995) within each family, for example "all subfield × community comparisons in core articles". It keeps the expected share of false findings among the flagged ones at 5 %. Bonferroni would be too strict for hundreds of correlated tests.
+- **Two-sided**, so that absences (under-representation) are found as well.
+- **Pre-filter on a topic's overall count**, not its count within one community. The overall count doesn't depend on the community labels, so the filter doesn't bias the test.
+- Step 4's trait comparison could get the same correction, for consistency.
+
+**4. Beyond specificity.** The difference d asks "is this topic more frequent in this community than in the other three?" Your ideas ask how topics are distributed across all four. They break into three parts:
+
+- **(a) Distributions, shared topics and absences.**
+  - A community × topic table of score-weighted shares.
+  - For each topic, its *pattern*: which communities are above and which below the corpus average. This finds "high in 1 and 2, low in 0 and 3" directly, and absences with it.
+  - A **correspondence analysis**, the standard method for such tables. It draws one map in which a topic lies close to the communities where it is over-represented, between two communities it is shared by, and far from those where it is rare.
+- **(b) Primary and runner-up topics.** Given A1, a runner-up with a real score marks an article on the **boundary** between two topics.
+  - Per community, the most frequent pairs of (primary topic, strong runner-up). For example, are community 3's articles torn between "Mental Health via Writing" and "Sentiment Analysis"?
+  - The **fields** of the runner-ups. Because the primary field is Psychology by selection, these show which neighbouring discipline each community borders. That relates directly to the heterogeneity the study is about.
+- **(c) Similarity and embeddings.** This is worth doing for two specific questions, not for its own sake:
+  - **Data-driven topic themes:** group topics by how often they occur in the same articles, or by text embeddings of the descriptions OpenAlex provides for each topic. This would replace OpenAlex's subfield labels, which A2 and point 2 show to be unreliable.
+  - **Topic breadth per community:** a diversity measure that accounts for how similar the topics are, such as Rao–Stirling diversity from interdisciplinarity research (Stirling 2007; Rafols & Meyer 2010; I'll verify these before they enter the methods). It answers "which community is topically broadest".
+  - Cost: the choice of embedding adds a degree of freedom, and co-occurrence data are thin (2,136 articles).
+
+**My additions:**
+- **Truly external author topics.** OpenAlex's top-5 author topics include our own articles. One call per author could fetch topic counts that leave out the 2,136. For the roughly 4,500 core authors, that fits in one day's quota. Only worth doing if author results become a main claim.
+- **Text-aboutness endpoint.** OpenAlex can classify any text we send it. Classifying each community's strongest hyperedges would show whether the material the model grouped lands in the same topics as the articles themselves. Optional.
+
+## C. Proposed order
+
+**Table 2. Order of work.** *Answers*: which of your points the step addresses.
+
+| Step | What | Answers | Status |
+|---|---|---|---|
+| 0 | Decisions: October hierarchy; primary or score-weighted topics; core thresholds with the gate; FDR family | A1, A2, 1, 3 | needs you |
+| 1 | Recompute the comparison correctly: thresholds + weighted version, FDR, two-sided, subfield and topic level | 1, 3 | new measures |
+| 2 | Distribution view: profile table, pattern classes, correspondence-analysis map | 4a | new measures |
+| 3 | Runner-up topics: boundary pairs and bordering fields | 4b | new measures |
+| 4 | Confirmation: split sample; authors' career topics (optionally the external fetch) | 2 | new measures |
+| 5 | Optional: data-driven topic themes and diversity | 4c | later, if 2–3 raise the question |
+
+All of this uses the cached topics and the saved fits; the only fetch is the optional one in step 4.
