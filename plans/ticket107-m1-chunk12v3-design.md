@@ -4117,3 +4117,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-17, RL-678 — Owner accepted 19 excerpt traits. Marking design proposed: assistant marks all, owner a random 40 excerpts + 20 titles, question-by-question interface, non-exclusive traits, owner as reference, positive agreement proposed as new measure.]*
 
 *[2026-12-17, RL-679/680 — Marking: owner form `qualitative_analysis/marking_owner.md` (40 excerpts + 20 titles, seed 679, question by question); assistant marked all 160 + 80 (RDS, sha256 in RL-680). Next: owner marks, then agreement.]*
+
+*[2026-12-18, RL-681 — Trait agreement, first round: pooled kappa Role 0.51, People 0.54, Comparison 0.65, Judgement 0.45, Titles 0.80; C3, J5, R3, J4, P1 lowest. Card changes for C3, P1, J4, R3 proposed; not yet decided.]*

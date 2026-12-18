@@ -9767,3 +9767,13 @@ after), after the owner's form was published and before any owner mark. Stored o
 `assistant_marks_excerpts.txt` sha256 afe24d8117c988681071cb1254d9907afc5e2e01c405e1637f5a8620505b8933, `assistant_marks_titles.txt` sha256
 de0ea7019ce50b85769781ab6fce1258b7949a0ba61eb77be8b580cdefd1aeab. Counts withheld from the owner until the owner's marking is done. Caveats: the
 assistant marked after reading the owner's codes and wrote the trait cards (agreement is with the card author, not an independent coder).
+
+### RL-681 — 2026-12-18 — Owner vs assistant trait agreement (first round)
+Owner finished `qualitative_analysis/marking_owner.md` (40 excerpts x 4 questions + 20 titles; `1` = `x`; empty brackets = no tick). Parsed by
+`fit/marking_parse_rl681.py`; agreement by `fit/marking_agreement_rl681.py` (outputs and both mark sets on RDS `qualitative_marks_rl679/`).
+Owner's rule (2026-12-18): several ticks with a note = unsure "one of these"; without a note = all apply; trait + none taken as unsure (E137
+assumed). 18 of 160 question marks unsure; my mark inside the owner's alternatives in 15, partly 1, outside 2. Pooled kappa (unsure left out,
+95% item bootstrap): Role 0.51 [0.34, 0.66], People 0.54 [0.31, 0.76], Comparison 0.65 [0.44, 0.84], Judgement 0.45 [0.25, 0.64], Titles 0.80
+[0.60, 0.97]. Lowest traits: C3 −0.05 and J5 −0.08 (no overlap), R3 0.25 (owner-only 10), J4 0.27 (assistant-only 5), P1 0.40 (assistant-only 6).
+Literal scoring changes no kappa by > 0.09 except C2 (0.92 → 0.86). Proposed (awaiting owner): C3 includes no-LLM conditions; P1 only explicit
+researchers; J4 only stated need for control; R3 broad (owner's reading); assistant re-marks all 160 and owner marks 20 fresh excerpts.
