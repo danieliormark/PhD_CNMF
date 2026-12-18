@@ -9987,3 +9987,20 @@ Psychology subfield 33, same subfield 13; 2nd-topic score median 0.25. Filter un
 88 % of articles (adds Phonetics and Phonology, Migration Health and Trauma, Mindfulness and Compassion; drops AI in Healthcare and Education).
 No expected number is needed under primary only (observed counts). Plot: fit/results/stage0/provisional_plots/primary_score_core_rl698.png
 (provisional, not committed).
+
+### RL-700 — 2026-12-18 — OpenAlex step 1 rerun: primary topic only, certain and uncertain main topic separately
+Owner: "yes, rerun step 1. I think we shuold run and report separately for articles with certain and uncertain main topic / I approve an article
+whose OpenAlex primary-topic score is below 0.5. / No need to far in a special term for Candidate interdisciplinary article". DECIDED: two groups
+run and reported separately; APPROVED term "article with an uncertain main topic" (primary-topic score < 0.5); certain = ≥ 0.5; no term for
+the cross-field subgroup (describe it). Filter applied within each group (primary topic of ≥ 10 of the group's articles among all 2,136,
+label-independent). Script `fullscale_pipeline/m1/fit/openalex_scan_rl700.py` (23 s); output RDS `_analysis/openalex_rl700/scan_rl700.{json,md}`
+(first run wrote them as scan_rl698.* in the new folder; renamed, script fixed; RL-698 outputs untouched). Same test as RL-698.
+Certain (1,871 articles; core θ 0.5: 195/209/265/474): 31 topics tested (87 % of the group); 21 of 124 flagged, all same sign with interval
+excluding 0 at θ 0.75 and 0.9 except Philosophy c1 at 0.9 (sign kept). Score-weighted check 25. Subfields 12 of 20. Versus RL-698 all-core
+primary (26): no new flags; dropped Child and Animal Learning c0 (p adj 0.088), Human-Automation c1 (0.064), Innovative Teaching c2 (0.22),
+COVID-19 c3 (0.056), Student Stress c2 (below filter). Largest: c1 Digital Mental Health Interventions 35.9 % vs 12.3 %, +23.6 pp [16.9, 30.4];
+c3 Mental Health via Writing 35.0 vs 8.7, +26.4 [21.5, 31.0]; c2 Emotion and Mood Recognition 0.0 vs 16.7, −16.7 [−19.1, −14.4].
+Uncertain (265 articles; core 25/34/33/60): 6 topics tested (53 % of the group); 4 of 24 flagged: c0 Categorization, perception and language
+24.0 % vs 3.1 %, +20.9 [4.9, 39.3]; c1 Digital Mental Health +17.6 [3.3, 32.8]; c1 Writing −23.3 [−32.7, −13.3]; c3 Writing +25.8 [12.5, 39.1].
+Subfields 0 of 20. Uncertain vs certain d over the 24 shared cells: r 0.73, same sign 20. Differences: c0 Writing 28.0 % (certain 22.1);
+c2 Emotion 9.1 % (certain 0.0); c2 Social Robot 21.2 % (certain 14.3).
