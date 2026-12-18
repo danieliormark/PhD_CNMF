@@ -9785,3 +9785,11 @@ Proposed (awaiting owner): R3 narrowed to own abilities/behaviour + new R6 perfo
 + new C4 with vs without the LLM; J4 narrowed to argued oversight + new J6 people adapt it (prompting, fine-tuning, layers, in-context
 examples, retrieval); J5 narrowed to open + new J7 mixed; P2 includes participants of unstated expertise; C2 needs a named model/benchmark.
 Round 2: assistant re-marks 160, owner marks 20 fresh excerpts.
+
+### RL-683 — 2026-12-18 — Round-2 cards approved; round-2 form published
+Owner: "yes, I approve the new traits and changed cards". `qualitative_analysis/traits.md` updated: new R6 (performance in a task evaluated),
+C4 (compared with no LLM), J6 (people adapt it to the task; a description), J7 (mixed verdict); narrowed R3 (own abilities/behaviour), C3 (named
+non-LLM practice), J4 (argued oversight), J5 (open); clarified P2 (participants of unstated expertise), C2 (named model/benchmark). P1 narrowed
+(RL-682). Form `qualitative_analysis/marking_owner_round2.md` by `fit/marking_form_round2_rl683.py`: 20 excerpts, seed 682, drawn from the 120
+not in round 1 (`marking_sample_round2.json`): E080 E036 E032 E096 E008 E061 E110 E125 E143 E141 E070 E064 E045 E157 E101 E158 E028 E123 E133
+E131. Assistant re-marks all 160 with the revised cards (kept on RDS until the owner is done).
