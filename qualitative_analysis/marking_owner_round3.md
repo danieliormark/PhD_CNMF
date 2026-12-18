@@ -34,7 +34,7 @@ cards are frozen.*
 >
 > *After:* Step 2: For the original text data, we first split the sentence into several words, remove the symbols and text words that are without emotional information, and add four auxiliary tokens for the sentence (PAD for padding, CLS for sentence beginning, SEP for sentence spacing, and MASK for obscuring words).
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[x ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ x] R7 described as a technology  [ ] none
 
 **2. E102** · *Hyperedge:* be transform · audio · spectrogram · cross modal bert
 
@@ -44,7 +44,7 @@ cards are frozen.*
 >
 > *After:* Noise reduction and normalization were used to keep parameters consistent across all modalities.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[1 ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [1 ] R7 described as a technology  [ ] none
 
 **3. E051** · *Hyperedge:* llm word frequency
 
@@ -54,7 +54,7 @@ cards are frozen.*
 >
 > *After:* This procedure is similar to previously performed evaluations of measures of word frequency.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [1 ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [1 ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **4. E128** · *Hyperedge:* reverse increment · add · gpt 2 small surprisal · model
 
@@ -64,7 +64,7 @@ cards are frozen.*
 >
 > *After:* The Pearson correlation between cloze surprisal and GPT 2 Small word-level surprisal on the Provo items was indicating substantial but far from complete overlap.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[1 ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [2 ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [1 ] R6 its performance in a task is evaluated  [2 ] R7 described as a technology  [ ] none
 
 **5. E013** · *Hyperedge:* llm · ensure strictly adhere · evidence based cbt framework · without hallucinate clinical advice
 
@@ -82,7 +82,7 @@ cards are frozen.*
 >
 > *After:* In recent years, the multi-head attention mechanism has further enhanced the model’s ability to examine relationships between features from different modalities, especially when dealing with complex interactions in speech, text, and image data.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [1 ] R7 described as a technology  [ ] none
 
 **7. E076** · *Hyperedge:* user llm mental health
 
@@ -92,7 +92,7 @@ cards are frozen.*
 >
 > *After:* Non-users completed a separate set of questions, including a free-text response to the idea of using LLMs for mental health.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [1 ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [1 ] none
 
 **8. E124** · *Hyperedge:* llm · based chatbot · emerge · efficacious highly alternative icbt%2C40 · use population mental illness warrant careful regulatory oversight associate risk
 
@@ -102,7 +102,7 @@ cards are frozen.*
 >
 > *After:* Our finding of ENR’s superiority over OLS or other machine learning methods in this study aligns with prior comparisons favoring regularized regression in moderate-sized clinical datasets.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[1] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ 1] R7 described as a technology  [ ] none
 
 **9. E083** · *Hyperedge:* llm based sud chatbot · should be regulate · medical device consumer tool
 
@@ -112,7 +112,7 @@ cards are frozen.*
 >
 > *After:* Together, these gaps highlight the need for more SUD-specific regulatory guidance that clarifies expectations around data governance, accountability, and ongoing oversight, while recognizing the role of anonymous digital tools in substance use support.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ 1] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ 1] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **10. E050** · *Hyperedge:* llm · can be · useful clinical psychiatry
 
@@ -122,7 +122,7 @@ cards are frozen.*
 >
 > *After:* Aligned with these expectations, we explore the potential use of LLMs to enhance psychiatric interviews.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [1 ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [1 ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **11. E127** · *Hyperedge:* assistance driver monitoring pipeline · language model · be integrate
 
@@ -132,7 +132,7 @@ cards are frozen.*
 >
 > *After:* To support transparency and reproducibility of this survey, the next section details our search strategy, screening procedure, and inclusion criteria used to identify and select the studies reviewed in this paper.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ 1] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **12. E020** · *Hyperedge:* recognize · epistemic risk llm confabulation variable consistency bias rhetorical persuasiveness
 
@@ -142,7 +142,7 @@ cards are frozen.*
 >
 > *After:* LLMs do not hallucinate in the perceptual sense of the term; rather, they confabulate—producing internally coherent linguistic constructs that lack factual grounding.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [1 ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [1 ] R7 described as a technology  [ ] none
 
 **13. E106** · *Hyperedge:* aberrant case self ascribed state llm · self ascribed state be wildly untethered corresponding behavioural capacity control structure system · llm early appeal folk psychological explanatory role mentalise · fail · straightforward way
 
@@ -152,7 +152,7 @@ cards are frozen.*
 >
 > *After:* The challenge before us, then, is how to justify the utility of interpretation of LLMs in folk psychological terms without thereby committing to the thoroughgoing reality of all their self-ascriptions.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ 1] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [1 ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **14. E145** · *Hyperedge:* chatgpt generated answer
 
@@ -162,7 +162,7 @@ cards are frozen.*
 >
 > *After:* Before correction, differences were significant for Validation and Utility.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ 1] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **15. E160** · *Hyperedge:* llm system · not inherently perform well
 
@@ -172,7 +172,7 @@ cards are frozen.*
 >
 > *After:* The therapist is therefore not simply someone who supervises AI outputs from a distance but an individual who remains centrally involved in judgment, accountability, relationship-based work, and integration of the broader pathway of care.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ 1] R7 described as a technology  [ ] none
 
 **16. E139** · *Hyperedge:* language model · able predict · next word · percent time · natural text corpus
 
@@ -180,7 +180,7 @@ cards are frozen.*
 >
 > **Finally, the fact that the language model was able to predict the next word 31% of the time in a natural text corpus, and that this figure rose to over 60% when the model's top 10 predictions were considered, suggests that natural language may be more predictable than has previously been asserted.**
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ 1] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ 1] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **17. E098** · *Hyperedge:* mist · combine · deberta resnet · conversational emotion recognition
 
@@ -190,7 +190,7 @@ cards are frozen.*
 >
 > *After:* Table 2 summarizes the detailed characteristics of the three datasets used in our evaluation.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[1 ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ 1] R7 described as a technology  [ ] none
 
 **18. E019** · *Hyperedge:* result text string · be send · api · gpt
 
@@ -200,7 +200,7 @@ cards are frozen.*
 >
 > *After:* Diagram illustrating a communication system between a patient and a social robot.
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [1 ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 **19. E039** · *Hyperedge:* llm rationale · accurately reflect · active fuzzy primitive versus ungrounded confabulation · rate symbolic contradiction
 
@@ -210,7 +210,7 @@ cards are frozen.*
 >
 > *After:* To demonstrate the practical implementation of this pipeline, let us look at a representative feasibility walkthrough over synchronized multimodal biosignal streams (e.g., continuous ECG, EDA, and behavioral logs).
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [1 ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ 1] R7 described as a technology  [ ] none
 
 **20. E005** · *Hyperedge:* enable detect · llm · context transition one therapeutic activity
 
@@ -220,7 +220,7 @@ cards are frozen.*
 >
 > *After:* Once validated at scale, automated fidelity rating tools, such as the AI Fidelity Rating System prototype, could provide near–real‐time feedback to clinicians (Lenton‐Brym et al., 2025).
 
-[ ] R1 part of a pipeline, model or research process  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
+[ ] R1 part of a pipeline, model or research process  [ 1] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] R7 described as a technology  [ ] none
 
 ---
 
@@ -241,7 +241,7 @@ cards are frozen.*
 >
 > *After:* Step 2: For the original text data, we first split the sentence into several words, remove the symbols and text words that are without emotional information, and add four auxiliary tokens for the sentence (PAD for padding, CLS for sentence beginning, SEP for sentence spacing, and MASK for obscuring words).
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ 1] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
 
 **2. E102** · *Hyperedge:* be transform · audio · spectrogram · cross modal bert
 
@@ -251,7 +251,7 @@ cards are frozen.*
 >
 > *After:* Noise reduction and normalization were used to keep parameters consistent across all modalities.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ 1] none
 
 **3. E051** · *Hyperedge:* llm word frequency
 
@@ -261,7 +261,7 @@ cards are frozen.*
 >
 > *After:* This procedure is similar to previously performed evaluations of measures of word frequency.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ 1] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
 
 **4. E128** · *Hyperedge:* reverse increment · add · gpt 2 small surprisal · model
 
@@ -271,7 +271,7 @@ cards are frozen.*
 >
 > *After:* The Pearson correlation between cloze surprisal and GPT 2 Small word-level surprisal on the Provo items was indicating substantial but far from complete overlap.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ 1] none
 
 **5. E013** · *Hyperedge:* llm · ensure strictly adhere · evidence based cbt framework · without hallucinate clinical advice
 
@@ -279,7 +279,7 @@ cards are frozen.*
 >
 > **Researchers must design studies to evaluate whether the adaptive, human-like conversational flows of LLMs can improve long-term engagement and efficacy, while ensuring that they strictly adhere to evidence-based CBT frameworks without hallucinating clinical advice. (4) Long-term follow-up: future trials should prioritize extended follow-up periods and test the integration of automated booster sessions to sustain therapeutic gains.**
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ 1] P4 collective entities  [ ] none
 
 **6. E066** · *Hyperedge:* transformer model self attention mechanism
 
@@ -289,7 +289,7 @@ cards are frozen.*
 >
 > *After:* In recent years, the multi-head attention mechanism has further enhanced the model’s ability to examine relationships between features from different modalities, especially when dealing with complex interactions in speech, text, and image data.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [1 ] none
 
 **7. E076** · *Hyperedge:* user llm mental health
 
@@ -299,7 +299,7 @@ cards are frozen.*
 >
 > *After:* Non-users completed a separate set of questions, including a free-text response to the idea of using LLMs for mental health.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ 1] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
 
 **8. E124** · *Hyperedge:* llm · based chatbot · emerge · efficacious highly alternative icbt%2C40 · use population mental illness warrant careful regulatory oversight associate risk
 
@@ -309,7 +309,7 @@ cards are frozen.*
 >
 > *After:* Our finding of ENR’s superiority over OLS or other machine learning methods in this study aligns with prior comparisons favoring regularized regression in moderate-sized clinical datasets.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [1 ] P4 collective entities  [ ] none
 
 **9. E083** · *Hyperedge:* llm based sud chatbot · should be regulate · medical device consumer tool
 
@@ -319,7 +319,7 @@ cards are frozen.*
 >
 > *After:* Together, these gaps highlight the need for more SUD-specific regulatory guidance that clarifies expectations around data governance, accountability, and ongoing oversight, while recognizing the role of anonymous digital tools in substance use support.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ 1] none
 
 **10. E050** · *Hyperedge:* llm · can be · useful clinical psychiatry
 
@@ -329,7 +329,7 @@ cards are frozen.*
 >
 > *After:* Aligned with these expectations, we explore the potential use of LLMs to enhance psychiatric interviews.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [1 ] P4 collective entities  [ ] none
 
 **11. E127** · *Hyperedge:* assistance driver monitoring pipeline · language model · be integrate
 
@@ -339,7 +339,7 @@ cards are frozen.*
 >
 > *After:* To support transparency and reproducibility of this survey, the next section details our search strategy, screening procedure, and inclusion criteria used to identify and select the studies reviewed in this paper.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ 1] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
 
 **12. E020** · *Hyperedge:* recognize · epistemic risk llm confabulation variable consistency bias rhetorical persuasiveness
 
@@ -349,7 +349,7 @@ cards are frozen.*
 >
 > *After:* LLMs do not hallucinate in the perceptual sense of the term; rather, they confabulate—producing internally coherent linguistic constructs that lack factual grounding.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[1 ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
 
 **13. E106** · *Hyperedge:* aberrant case self ascribed state llm · self ascribed state be wildly untethered corresponding behavioural capacity control structure system · llm early appeal folk psychological explanatory role mentalise · fail · straightforward way
 
@@ -359,7 +359,7 @@ cards are frozen.*
 >
 > *After:* The challenge before us, then, is how to justify the utility of interpretation of LLMs in folk psychological terms without thereby committing to the thoroughgoing reality of all their self-ascriptions.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [1 ] none
 
 **14. E145** · *Hyperedge:* chatgpt generated answer
 
@@ -369,7 +369,7 @@ cards are frozen.*
 >
 > *After:* Before correction, differences were significant for Validation and Utility.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ 1] P2 lay people  [ 1] P3 professionals  [ ] P4 collective entities  [ ] none
 
 **15. E160** · *Hyperedge:* llm system · not inherently perform well
 
@@ -379,7 +379,7 @@ cards are frozen.*
 >
 > *After:* The therapist is therefore not simply someone who supervises AI outputs from a distance but an individual who remains centrally involved in judgment, accountability, relationship-based work, and integration of the broader pathway of care.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ 1] P3 professionals  [ 1] P4 collective entities  [ ] none / note: practitioners or psychiatrists can be both particular experts and abstract collective entities
 
 **16. E139** · *Hyperedge:* language model · able predict · next word · percent time · natural text corpus
 
@@ -387,7 +387,7 @@ cards are frozen.*
 >
 > **Finally, the fact that the language model was able to predict the next word 31% of the time in a natural text corpus, and that this figure rose to over 60% when the model's top 10 predictions were considered, suggests that natural language may be more predictable than has previously been asserted.**
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [x ] none
 
 **17. E098** · *Hyperedge:* mist · combine · deberta resnet · conversational emotion recognition
 
@@ -397,7 +397,7 @@ cards are frozen.*
 >
 > *After:* Table 2 summarizes the detailed characteristics of the three datasets used in our evaluation.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ x] none
 
 **18. E019** · *Hyperedge:* result text string · be send · api · gpt
 
@@ -407,7 +407,7 @@ cards are frozen.*
 >
 > *After:* Diagram illustrating a communication system between a patient and a social robot.
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ x] none
 
 **19. E039** · *Hyperedge:* llm rationale · accurately reflect · active fuzzy primitive versus ungrounded confabulation · rate symbolic contradiction
 
@@ -417,7 +417,7 @@ cards are frozen.*
 >
 > *After:* To demonstrate the practical implementation of this pipeline, let us look at a representative feasibility walkthrough over synchronized multimodal biosignal streams (e.g., continuous ECG, EDA, and behavioral logs).
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [x ] none
 
 **20. E005** · *Hyperedge:* enable detect · llm · context transition one therapeutic activity
 
@@ -427,7 +427,7 @@ cards are frozen.*
 >
 > *After:* Once validated at scale, automated fidelity rating tools, such as the AI Fidelity Rating System prototype, could provide near–real‐time feedback to clinicians (Lenton‐Brym et al., 2025).
 
-[ ] P1 the authors act  [ ] P2 lay people  [ ] P3 professionals  [ ] P4 collective entities  [ ] none
+[ ] P1 the authors act  [ ] P2 lay people  [1 ] P3 professionals  [ ] P4 collective entities  [ ] none
 
 ---
 
@@ -448,7 +448,7 @@ cards are frozen.*
 >
 > *After:* Step 2: For the original text data, we first split the sentence into several words, remove the symbols and text words that are without emotional information, and add four auxiliary tokens for the sentence (PAD for padding, CLS for sentence beginning, SEP for sentence spacing, and MASK for obscuring words).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [1 ] none
 
 **2. E102** · *Hyperedge:* be transform · audio · spectrogram · cross modal bert
 
@@ -458,7 +458,7 @@ cards are frozen.*
 >
 > *After:* Noise reduction and normalization were used to keep parameters consistent across all modalities.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ 1] none
 
 **3. E051** · *Hyperedge:* llm word frequency
 
@@ -468,7 +468,7 @@ cards are frozen.*
 >
 > *After:* This procedure is similar to previously performed evaluations of measures of word frequency.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ 1] C2 other models or benchmarks  [ 1] C3 established practice  [ ] C4 no LLM  [ ] none / note: i am not sure if childlex is LLM or not - you can judge better here
 
 **4. E128** · *Hyperedge:* reverse increment · add · gpt 2 small surprisal · model
 
@@ -478,7 +478,7 @@ cards are frozen.*
 >
 > *After:* The Pearson correlation between cloze surprisal and GPT 2 Small word-level surprisal on the Provo items was indicating substantial but far from complete overlap.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [1 ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **5. E013** · *Hyperedge:* llm · ensure strictly adhere · evidence based cbt framework · without hallucinate clinical advice
 
@@ -486,7 +486,7 @@ cards are frozen.*
 >
 > **Researchers must design studies to evaluate whether the adaptive, human-like conversational flows of LLMs can improve long-term engagement and efficacy, while ensuring that they strictly adhere to evidence-based CBT frameworks without hallucinating clinical advice. (4) Long-term follow-up: future trials should prioritize extended follow-up periods and test the integration of automated booster sessions to sustain therapeutic gains.**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [1 ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **6. E066** · *Hyperedge:* transformer model self attention mechanism
 
@@ -496,7 +496,7 @@ cards are frozen.*
 >
 > *After:* In recent years, the multi-head attention mechanism has further enhanced the model’s ability to examine relationships between features from different modalities, especially when dealing with complex interactions in speech, text, and image data.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [1 ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **7. E076** · *Hyperedge:* user llm mental health
 
@@ -506,7 +506,7 @@ cards are frozen.*
 >
 > *After:* Non-users completed a separate set of questions, including a free-text response to the idea of using LLMs for mental health.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [1 ] C4 no LLM  [ ] none
 
 **8. E124** · *Hyperedge:* llm · based chatbot · emerge · efficacious highly alternative icbt%2C40 · use population mental illness warrant careful regulatory oversight associate risk
 
@@ -516,7 +516,7 @@ cards are frozen.*
 >
 > *After:* Our finding of ENR’s superiority over OLS or other machine learning methods in this study aligns with prior comparisons favoring regularized regression in moderate-sized clinical datasets.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ 1] C3 established practice  [1 ] C4 no LLM  [ ] none
 
 **9. E083** · *Hyperedge:* llm based sud chatbot · should be regulate · medical device consumer tool
 
@@ -526,7 +526,7 @@ cards are frozen.*
 >
 > *After:* Together, these gaps highlight the need for more SUD-specific regulatory guidance that clarifies expectations around data governance, accountability, and ongoing oversight, while recognizing the role of anonymous digital tools in substance use support.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **10. E050** · *Hyperedge:* llm · can be · useful clinical psychiatry
 
@@ -536,7 +536,7 @@ cards are frozen.*
 >
 > *After:* Aligned with these expectations, we explore the potential use of LLMs to enhance psychiatric interviews.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ 1] C4 no LLM  [ ] none 
 
 **11. E127** · *Hyperedge:* assistance driver monitoring pipeline · language model · be integrate
 
@@ -546,7 +546,7 @@ cards are frozen.*
 >
 > *After:* To support transparency and reproducibility of this survey, the next section details our search strategy, screening procedure, and inclusion criteria used to identify and select the studies reviewed in this paper.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ 1] none
 
 **12. E020** · *Hyperedge:* recognize · epistemic risk llm confabulation variable consistency bias rhetorical persuasiveness
 
@@ -556,7 +556,7 @@ cards are frozen.*
 >
 > *After:* LLMs do not hallucinate in the perceptual sense of the term; rather, they confabulate—producing internally coherent linguistic constructs that lack factual grounding.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ 1] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **13. E106** · *Hyperedge:* aberrant case self ascribed state llm · self ascribed state be wildly untethered corresponding behavioural capacity control structure system · llm early appeal folk psychological explanatory role mentalise · fail · straightforward way
 
@@ -566,7 +566,7 @@ cards are frozen.*
 >
 > *After:* The challenge before us, then, is how to justify the utility of interpretation of LLMs in folk psychological terms without thereby committing to the thoroughgoing reality of all their self-ascriptions.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [1 ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [] none
 
 **14. E145** · *Hyperedge:* chatgpt generated answer
 
@@ -576,7 +576,7 @@ cards are frozen.*
 >
 > *After:* Before correction, differences were significant for Validation and Utility.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ 1] none
 
 **15. E160** · *Hyperedge:* llm system · not inherently perform well
 
@@ -586,7 +586,7 @@ cards are frozen.*
 >
 > *After:* The therapist is therefore not simply someone who supervises AI outputs from a distance but an individual who remains centrally involved in judgment, accountability, relationship-based work, and integration of the broader pathway of care.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ 1] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ 1] none
 
 **16. E139** · *Hyperedge:* language model · able predict · next word · percent time · natural text corpus
 
@@ -594,7 +594,7 @@ cards are frozen.*
 >
 > **Finally, the fact that the language model was able to predict the next word 31% of the time in a natural text corpus, and that this figure rose to over 60% when the model's top 10 predictions were considered, suggests that natural language may be more predictable than has previously been asserted.**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [1 ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **17. E098** · *Hyperedge:* mist · combine · deberta resnet · conversational emotion recognition
 
@@ -604,7 +604,7 @@ cards are frozen.*
 >
 > *After:* Table 2 summarizes the detailed characteristics of the three datasets used in our evaluation.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [1 ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **18. E019** · *Hyperedge:* result text string · be send · api · gpt
 
@@ -614,7 +614,7 @@ cards are frozen.*
 >
 > *After:* Diagram illustrating a communication system between a patient and a social robot.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [1 ] none
 
 **19. E039** · *Hyperedge:* llm rationale · accurately reflect · active fuzzy primitive versus ungrounded confabulation · rate symbolic contradiction
 
@@ -624,7 +624,7 @@ cards are frozen.*
 >
 > *After:* To demonstrate the practical implementation of this pipeline, let us look at a representative feasibility walkthrough over synchronized multimodal biosignal streams (e.g., continuous ECG, EDA, and behavioral logs).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [1 ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **20. E005** · *Hyperedge:* enable detect · llm · context transition one therapeutic activity
 
@@ -634,7 +634,7 @@ cards are frozen.*
 >
 > *After:* Once validated at scale, automated fidelity rating tools, such as the AI Fidelity Rating System prototype, could provide near–real‐time feedback to clinicians (Lenton‐Brym et al., 2025).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ 1] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 ---
 
@@ -659,7 +659,7 @@ cards are frozen.*
 >
 > *After:* Step 2: For the original text data, we first split the sentence into several words, remove the symbols and text words that are without emotional information, and add four auxiliary tokens for the sentence (PAD for padding, CLS for sentence beginning, SEP for sentence spacing, and MASK for obscuring words).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [1 ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **2. E102** · *Hyperedge:* be transform · audio · spectrogram · cross modal bert
 
@@ -669,7 +669,7 @@ cards are frozen.*
 >
 > *After:* Noise reduction and normalization were used to keep parameters consistent across all modalities.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ 1] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **3. E051** · *Hyperedge:* llm word frequency
 
@@ -679,7 +679,7 @@ cards are frozen.*
 >
 > *After:* This procedure is similar to previously performed evaluations of measures of word frequency.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ 1] none
 
 **4. E128** · *Hyperedge:* reverse increment · add · gpt 2 small surprisal · model
 
@@ -689,7 +689,7 @@ cards are frozen.*
 >
 > *After:* The Pearson correlation between cloze surprisal and GPT 2 Small word-level surprisal on the Provo items was indicating substantial but far from complete overlap.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[1 ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **5. E013** · *Hyperedge:* llm · ensure strictly adhere · evidence based cbt framework · without hallucinate clinical advice
 
@@ -697,7 +697,7 @@ cards are frozen.*
 >
 > **Researchers must design studies to evaluate whether the adaptive, human-like conversational flows of LLMs can improve long-term engagement and efficacy, while ensuring that they strictly adhere to evidence-based CBT frameworks without hallucinating clinical advice. (4) Long-term follow-up: future trials should prioritize extended follow-up periods and test the integration of automated booster sessions to sustain therapeutic gains.**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ 1] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **6. E066** · *Hyperedge:* transformer model self attention mechanism
 
@@ -707,7 +707,7 @@ cards are frozen.*
 >
 > *After:* In recent years, the multi-head attention mechanism has further enhanced the model’s ability to examine relationships between features from different modalities, especially when dealing with complex interactions in speech, text, and image data.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[1 ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **7. E076** · *Hyperedge:* user llm mental health
 
@@ -717,7 +717,7 @@ cards are frozen.*
 >
 > *After:* Non-users completed a separate set of questions, including a free-text response to the idea of using LLMs for mental health.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ 1] none
 
 **8. E124** · *Hyperedge:* llm · based chatbot · emerge · efficacious highly alternative icbt%2C40 · use population mental illness warrant careful regulatory oversight associate risk
 
@@ -727,7 +727,7 @@ cards are frozen.*
 >
 > *After:* Our finding of ENR’s superiority over OLS or other machine learning methods in this study aligns with prior comparisons favoring regularized regression in moderate-sized clinical datasets.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ 2] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ 1] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **9. E083** · *Hyperedge:* llm based sud chatbot · should be regulate · medical device consumer tool
 
@@ -737,7 +737,7 @@ cards are frozen.*
 >
 > *After:* Together, these gaps highlight the need for more SUD-specific regulatory guidance that clarifies expectations around data governance, accountability, and ongoing oversight, while recognizing the role of anonymous digital tools in substance use support.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ 1] J3 errs, is limited or does harm  [1] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **10. E050** · *Hyperedge:* llm · can be · useful clinical psychiatry
 
@@ -747,7 +747,7 @@ cards are frozen.*
 >
 > *After:* Aligned with these expectations, we explore the potential use of LLMs to enhance psychiatric interviews.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[  1] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [1 ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **11. E127** · *Hyperedge:* assistance driver monitoring pipeline · language model · be integrate
 
@@ -757,7 +757,7 @@ cards are frozen.*
 >
 > *After:* To support transparency and reproducibility of this survey, the next section details our search strategy, screening procedure, and inclusion criteria used to identify and select the studies reviewed in this paper.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ 1] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **12. E020** · *Hyperedge:* recognize · epistemic risk llm confabulation variable consistency bias rhetorical persuasiveness
 
@@ -767,7 +767,7 @@ cards are frozen.*
 >
 > *After:* LLMs do not hallucinate in the perceptual sense of the term; rather, they confabulate—producing internally coherent linguistic constructs that lack factual grounding.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ 1] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ 1] J6a people adapt the model  [ 1] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **13. E106** · *Hyperedge:* aberrant case self ascribed state llm · self ascribed state be wildly untethered corresponding behavioural capacity control structure system · llm early appeal folk psychological explanatory role mentalise · fail · straightforward way
 
@@ -777,7 +777,7 @@ cards are frozen.*
 >
 > *After:* The challenge before us, then, is how to justify the utility of interpretation of LLMs in folk psychological terms without thereby committing to the thoroughgoing reality of all their self-ascriptions.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [1 ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **14. E145** · *Hyperedge:* chatgpt generated answer
 
@@ -787,7 +787,7 @@ cards are frozen.*
 >
 > *After:* Before correction, differences were significant for Validation and Utility.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ 1 ] none
 
 **15. E160** · *Hyperedge:* llm system · not inherently perform well
 
@@ -797,7 +797,7 @@ cards are frozen.*
 >
 > *After:* The therapist is therefore not simply someone who supervises AI outputs from a distance but an individual who remains centrally involved in judgment, accountability, relationship-based work, and integration of the broader pathway of care.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [1 ] J3 errs, is limited or does harm  [ 1] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none /note: J4 is concluded from after
 
 **16. E139** · *Hyperedge:* language model · able predict · next word · percent time · natural text corpus
 
@@ -805,7 +805,7 @@ cards are frozen.*
 >
 > **Finally, the fact that the language model was able to predict the next word 31% of the time in a natural text corpus, and that this figure rose to over 60% when the model's top 10 predictions were considered, suggests that natural language may be more predictable than has previously been asserted.**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[1 ] J1 shown to perform well  [ 1] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **17. E098** · *Hyperedge:* mist · combine · deberta resnet · conversational emotion recognition
 
@@ -815,7 +815,7 @@ cards are frozen.*
 >
 > *After:* Table 2 summarizes the detailed characteristics of the three datasets used in our evaluation.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [1 ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **18. E019** · *Hyperedge:* result text string · be send · api · gpt
 
@@ -825,7 +825,7 @@ cards are frozen.*
 >
 > *After:* Diagram illustrating a communication system between a patient and a social robot.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ 1] none
 
 **19. E039** · *Hyperedge:* llm rationale · accurately reflect · active fuzzy primitive versus ungrounded confabulation · rate symbolic contradiction
 
@@ -835,7 +835,7 @@ cards are frozen.*
 >
 > *After:* To demonstrate the practical implementation of this pipeline, let us look at a representative feasibility walkthrough over synchronized multimodal biosignal streams (e.g., continuous ECG, EDA, and behavioral logs).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [1 ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
 **20. E005** · *Hyperedge:* enable detect · llm · context transition one therapeutic activity
 
@@ -845,5 +845,5 @@ cards are frozen.*
 >
 > *After:* Once validated at scale, automated fidelity rating tools, such as the AI Fidelity Rating System prototype, could provide near–real‐time feedback to clinicians (Lenton‐Brym et al., 2025).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ 1] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ 1] J5 open  [ ] J6a people adapt the model  [ ] J6b people build it into a system  [ ] J7 mixed  [ ] none
 
