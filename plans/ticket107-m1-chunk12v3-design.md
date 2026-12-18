@@ -4137,3 +4137,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-689 — Owner corrected acknowledged round-3 oversights; pooled kappa after corrections Role 0.37 (0.45 without R7), People 1.00, Comparison 0.49, Judgement 0.54. Proposed: drop R7; only traits with kappa ≥ 0.6 used for "characteristic". Not yet decided.]*
 
 *[2026-12-18, RL-690 — Owner dropped R7; cards frozen. Final agreement (corrected, owner: attention lapses): Role 0.45, People 1.00, Comparison 0.49, Judgement 0.54. Next: 0.6 rule and opening the key (awaiting owner).]*
+
+*[2026-12-18, RL-691 — Key opened (owner). Characteristic traits: c0 P1, TT3; c1 R4, TT1, TT4; c2 R4, R5, P2, J3; c3 TT2 (10 of 56; 1.4 by chance). Untested Name gives the largest contrasts (c1 N3, c2 N1, c3 N2). Next: step-5 reading file and Name check (awaiting owner).]*

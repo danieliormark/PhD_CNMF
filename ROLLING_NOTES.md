@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–690)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–691)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -53,33 +53,71 @@
 * **2026-12-18:** J6 split; round-3 form published (RL-687).
 * **2026-12-18:** round-3 agreement; cards frozen (RL-688).
 * **2026-12-18:** owner corrected round-3 oversights; recomputed (RL-689).
-* **2026-12-18:** R7 dropped, cards frozen, final marks hashed (RL-690, latest output below). **Waiting for the owner:** 0.6 rule + open key.
+* **2026-12-18:** R7 dropped, cards frozen, final marks hashed (RL-690).
+* **2026-12-18:** key opened; trait profiles per community (RL-691, latest output below). **Waiting for the owner:** step-5 reading file + Name form.
 
-## Latest output (2026-12-18, cards frozen; RL-690)
+## Latest output (2026-12-18, trait profiles; RL-691)
 
-R7 is dropped, and your oversight corrections were already applied.
+The key is open, and the four communities differ clearly.
+- Of the 56 comparisons on reliable traits (14 traits × 4 communities), 10 meet all conditions for "characteristic". About 1.4 would be expected by chance.
+- Each community has at least one characteristic trait.
+- The largest contrasts are in Name, which you never marked, so it has no agreement figure and can't be called characteristic under the 0.6 rule.
 
-**R7:** removed from `qualitative_analysis/traits.md`, which now notes that it was dropped and that the cards are frozen. It is also removed from my marks.
-- **Excerpts left with no Role trait:** seven, where R7 had been the only Role mark (E026, E031, E047, E066, E090, E119, E140). Each only describes how a model works.
-- **Final marks file:** on RDS, with its SHA-256 checksum recorded in RL-690.
+**How to read Tables 1 and 2:**
+- **Counts:** excerpts out of 40 per community, titles out of 20.
+- **Difference:** the community's share minus the share in the other three communities together, in percentage points.
+- **Interval:** a 95% Newcombe score interval for that difference. The protocol's planning numbers assumed a simpler interval that breaks down at 0 or 40 of 40.
+- **Characteristic:** at least 5 articles, interval above 0, and trait kappa ≥ 0.6.
+- **Scope:** all material comes from the strongest members of each community, so the results describe "the core of the community". The interval shows the size of a difference; it is not an inference to all articles.
 
-**Oversight corrections:** RL-689 had already applied all of them, in both layers. I now follow your reasoning: those cases came from lapses of attention, so a more attentive pass would have agreed. The corrected figures are therefore the main agreement result.
+**Table 1. Characteristic traits.**
 
-**Table 1. Final agreement: round 3, final cards without R7, your oversights corrected** (pooled kappa; unsure marks set aside; 95% interval from redrawing the excerpts 2,000 times).
+| Community | Trait | Count | Difference [95% interval] |
+|---|---|---|---|
+| 0 | P1 the authors act ("we", "I") | 21/40 | +30 [+13, +46] |
+| 0 | TT3 human cognition and language, or the LLM's own mind (titles) | 13/20 | +47 [+22, +65] |
+| 1 | R4 helps people directly | 24/40 | +38 [+20, +53] |
+| 1 | TT1 mental health care and support (titles) | 10/20 | +33 [+10, +55] |
+| 1 | TT4 everyday AI, learning, robots (titles) | 6/20 | +20 [+2, +43] |
+| 2 | R4 helps people directly | 24/40 | +38 [+20, +53] |
+| 2 | R5 a social phenomenon | 12/40 | +27 [+14, +42] |
+| 2 | P2 lay people | 26/40 | +41 [+23, +55] |
+| 2 | J3 errs, is limited or does harm | 12/40 | +15 [+1, +31] |
+| 3 | TT2 detecting states and traits (titles) | 18/20 | +77 [+54, +86] |
 
-| Question | kappa [95% interval] | Traits at kappa ≥ 0.6 |
-|---|---|---|
-| Role | 0.45 [0.27, 0.66] | R4 1.00, R5 0.64 |
-| People | 1.00 | P1, P2, P3, P4 (all 1.00) |
-| Comparison | 0.49 [0.14, 0.83] | C3 0.77 |
-| Judgement | 0.54 [0.33, 0.74] | J1 0.68, J3 0.87, J5 0.60 |
+**Table 2. Large contrasts in traits below 0.6** (descriptive only under the rule).
 
-**For the methods section:**
-- **Main result:** the corrected figures, with one sentence on why the corrections were made (lapses of attention the coder acknowledged).
-- **Footnote:** the before-review figures (Role 0.17, People 0.54, Comparison 0.28, Judgement 0.54). A reader can't check the attention explanation, and the footnote lets them see the size of the correction.
+| Community | Trait | Count | Difference [95% interval] |
+|---|---|---|---|
+| 0 | R6 its performance in a task is evaluated | 29/40 | +46 [+28, +59] |
+| 0 | R2 does research work in place of a person | 21/40 | +40 [+23, +55] |
+| 0 | C1 compared with humans | 15/40 | +24 [+9, +40] |
+| 1 | N3 LLMs in general (no name) | 38/40 | +67 [+52, +75] |
+| 1 | J2 promising | 11/40 | +24 [+12, +40] |
+| 1 | J4 needs human oversight | 11/40 | +23 [+11, +39] |
+| 2 | N1 a named generative product (ChatGPT etc.) | 37/40 | +73 [+59, +81] |
+| 2 | C4 compared with no LLM | 7/40 | +16 [+6, +30] |
+| 3 | N2 a named encoder (BERT etc.) | 34/40 | +82 [+67, +90] |
+| 3 | R1 part of a pipeline or model | 22/40 | +38 [+21, +54] |
+| 3 | C2 compared with other models | 19/40 | +33 [+17, +49] |
+| 3 | titles: no LLM named (agents' Place) | 12/20 | +57 [+34, +75] |
 
-**What's still undecided:**
-- **The 0.6 rule:** whether only the traits in the right-hand column (R4, R5, P1–P4, C3, J1, J3, J5) are used to call a community characteristic, with all other traits reported as descriptive counts beside their kappas.
-- **Opening the community key:** once the rule is settled, the cards are frozen and I can open the key. I would then count each trait by community, using my marks for all 160 excerpts and, for the 20 round-3 excerpts, the values corrected or agreed with you. This is the first point at which community contents become visible.
+**Notable absences:** community 3 has R4 in 0 of 40 excerpts, P2 in 2 and P3 in 0. Community 0 has R4 in 3 of 40.
 
-Do you approve the 0.6 rule as stated, and may I then open the community key and compute the trait profiles per community?
+**A first, unlabelled picture of each community's core** (step 5 is yours: description, quotations, then label):
+- **0:** the authors use an LLM as a research instrument and measure it, often against humans, in work on cognition and language.
+- **1:** "LLMs" in general as helpers in mental health care, described as promising but needing oversight.
+- **2:** named products, mainly ChatGPT, met by lay people. Discussed as a social phenomenon, with errors and harms.
+- **3:** BERT-type encoders built into detection models of mental states or traits, compared with other models. The titles usually don't name an LLM.
+
+**Reporting notes:**
+- **Final marks:** mine for all 160 excerpts. On the 20 round-3 excerpts, your corrected marks coincide with mine. Titles use my topic marks and the agents' Place and Framing.
+- **Sets A and C separately** are in the full table on RDS. They point the same way.
+- **A deviation from the protocol:** traits can't be counted "with and without" before/after context, because my marks don't record where the evidence came from.
+- **Number of comparisons:** 56, with 10 characteristic against 1.4 expected by chance.
+
+**Two things could come next:**
+1. **Step-5 reading file per community** on GitHub. It would hold each community's excerpts and titles with their traits, community now shown, for you to write the descriptions and labels.
+2. **A short Name check:** you mark only Name (N1–N3) for 20 excerpts, so Name can be tested against the 0.6 rule. It shows the largest contrasts of all and is almost mechanical to mark.
+
+Shall I prepare the step-5 reading file per community and the 20-excerpt Name form?

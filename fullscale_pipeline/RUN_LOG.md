@@ -9856,3 +9856,13 @@ E140): RDS `qualitative_marks_rl686/assistant_marks_final.txt` sha256 351d3abe5c
 Final agreement (round 3, corrected, without R7): Role 0.45 [0.27, 0.66], People 1.00, Comparison 0.49 [0.14, 0.83], Judgement 0.54 [0.33,
 0.74]; traits ≥ 0.6: R4, R5, P1–P4, C3, J1, J3, J5. Methods plan (proposed): corrected figures as the main result, before-review figures in a
 note. Awaiting owner: 0.6 rule; permission to open the community key for trait profiles.
+
+### RL-691 — 2026-12-18 — 0.6 rule approved; key opened; trait profiles per community (protocol step 4)
+Owner: "yes, approve the 0.6 rule and open the key". Reliable traits (kappa ≥ 0.6 after corrections): R4 R5 P1–P4 C3 J1 J3 J5; titles
+TT1–TT4 (RL-681). `fit/trait_profiles_rl691.py` (key + assistant final marks RL-690 + title TT marks + agents' Place/Framing); output RDS
+`m1_fits/stage4/_analysis/trait_profiles_rl691/`. Interval: Newcombe hybrid score for the difference (protocol planning used Wald).
+Characteristic (≥ 5 articles, interval > 0, reliable): c0 P1 21/40 (+30 [+13, +46]), TT3 13/20 (+47); c1 R4 24/40 (+38), TT1 10/20 (+33),
+TT4 6/20 (+20 [+2, +43]); c2 R4 24/40, R5 12/40 (+27), P2 26/40 (+41), J3 12/40 (+15 [+1, +31]); c3 TT2 18/20 (+77). 10 of 56 comparisons
+(1.4 expected by chance). Largest descriptive contrasts (unreliable or untested): c1 N3 38/40, c2 N1 37/40, c3 N2 34/40, c3 R1 22/40, c3 C2
+19/40, c0 R6 29/40, c0 R2 21/40, c0 C1 15/40. Deviation: with/without before-after counting not possible from the assistant's marks.
+Proposed (awaiting owner): step-5 reading file per community; 20-excerpt Name form to test N against the 0.6 rule.
