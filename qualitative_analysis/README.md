@@ -5,9 +5,10 @@ material. Full rules: [protocol.md](protocol.md).
 
 ## Where we are
 
-**Now: coding the other 150 excerpts**, from E011 in [coding_excerpts_1.md](coding_excerpts_1.md). The trial with E001–E010 is done: the five
-questions are kept, and three points were added to the guidelines (2026-12-15): mark what comes from the sentence before or after; *People*
-has two parts, `users:` and `applied to:`; the role is described with a verb.
+**Now: step 5, describe and then label each community** (protocol §4, step 5). Coding, grouping into traits, three rounds of marking and the
+comparison of communities (step 4, RL-691) are done; the cards in [traits.md](traits.md) are frozen. One reading file per community, with the
+community now shown, and boxes at the top for the description and the label:
+[community 0](reading_community_0.md) · [community 1](reading_community_1.md) · [community 2](reading_community_2.md) · [community 3](reading_community_3.md).
 
 ## Steps
 
@@ -19,7 +20,8 @@ has two parts, `users:` and `applied to:`; the role is described with a verb.
 | 4. List all codes per question | assistant | not made yet |
 | 5. Group the codes into traits | owner | [traits.md](traits.md) |
 | 6. Mark the traits in every excerpt and title, separately | owner and assistant | not made yet |
-| 7. Freeze the traits, then open the key and compare communities | both | key stays on university storage until then |
+| 7. Freeze the traits, then open the key and compare communities (done, RL-691) | both | key stays on university storage |
+| 8. Describe, then label each community (protocol step 5) | owner | [0](reading_community_0.md) · [1](reading_community_1.md) · [2](reading_community_2.md) · [3](reading_community_3.md) |
 
 ## How to fill in a form on GitHub
 

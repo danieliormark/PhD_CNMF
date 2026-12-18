@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–691)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–692)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -54,70 +54,23 @@
 * **2026-12-18:** round-3 agreement; cards frozen (RL-688).
 * **2026-12-18:** owner corrected round-3 oversights; recomputed (RL-689).
 * **2026-12-18:** R7 dropped, cards frozen, final marks hashed (RL-690).
-* **2026-12-18:** key opened; trait profiles per community (RL-691, latest output below). **Waiting for the owner:** step-5 reading file + Name form.
+* **2026-12-18:** key opened; trait profiles per community (RL-691).
+* **2026-12-18:** step-5 reading files per community made (RL-692, latest output below). **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
 
-## Latest output (2026-12-18, trait profiles; RL-691)
+## Latest output (2026-12-18, step-5 reading files; RL-692)
 
-The key is open, and the four communities differ clearly.
-- Of the 56 comparisons on reliable traits (14 traits × 4 communities), 10 meet all conditions for "characteristic". About 1.4 would be expected by chance.
-- Each community has at least one characteristic trait.
-- The largest contrasts are in Name, which you never marked, so it has no agreement figure and can't be called characteristic under the 0.6 rule.
+The four step-5 reading files are ready, one per community: qualitative_analysis/reading_community_0.md … _3.md (linked from the folder's README).
 
-**How to read Tables 1 and 2:**
-- **Counts:** excerpts out of 40 per community, titles out of 20.
-- **Difference:** the community's share minus the share in the other three communities together, in percentage points.
-- **Interval:** a 95% Newcombe score interval for that difference. The protocol's planning numbers assumed a simpler interval that breaks down at 0 or 40 of 40.
-- **Characteristic:** at least 5 articles, interval above 0, and trait kappa ≥ 0.6.
-- **Scope:** all material comes from the strongest members of each community, so the results describe "the core of the community". The interval shows the size of a difference; it is not an inference to all articles.
+What each file contains, top to bottom:
+1. **What this is**: the selection rule (core of the community, not its average member) and the step-5 task.
+2. **Boxes for you**: description (up to 200 words), at least three quotations from different articles, contradicting excerpts, and the label (written last). You edit on GitHub with the pencil, as with the forms.
+3. **Table 1, trait profile**: the step-4 counts for this community against the other three, difference with 95 % interval, and the columns shared / reliable / characteristic. Characteristic traits are in bold.
+4. **The 40 excerpts**: set A then set C, each ranked by loading. Each card shows the article (PMCID and full title, with a pointer if that title is also among the 20), the hyperedge, the sentence with before/after, my final traits (the ones counted), and your original codes from the coding forms.
+5. **Table 2, the 20 titles**: rank, my TT topic, the agents' Place/Framing, your codes (you coded 19 of the 80 titles; the rest say "not coded"), and the excerpt from the same article, if any. Same-article pairs: 13, 8, 12 and 4 in communities 0–3.
 
-**Table 1. Characteristic traits.**
+Choices I made:
+- My unlabelled sketch (RL-691) is left out, so it does not steer your description.
+- Your trait marks from the three rounds are not shown: they covered only 80 of the 160 excerpts, under three card versions. The counts in Table 1 are mine.
+- Name has no agreement figure yet, so it is shown as "not tested" and cannot be characteristic.
 
-| Community | Trait | Count | Difference [95% interval] |
-|---|---|---|---|
-| 0 | P1 the authors act ("we", "I") | 21/40 | +30 [+13, +46] |
-| 0 | TT3 human cognition and language, or the LLM's own mind (titles) | 13/20 | +47 [+22, +65] |
-| 1 | R4 helps people directly | 24/40 | +38 [+20, +53] |
-| 1 | TT1 mental health care and support (titles) | 10/20 | +33 [+10, +55] |
-| 1 | TT4 everyday AI, learning, robots (titles) | 6/20 | +20 [+2, +43] |
-| 2 | R4 helps people directly | 24/40 | +38 [+20, +53] |
-| 2 | R5 a social phenomenon | 12/40 | +27 [+14, +42] |
-| 2 | P2 lay people | 26/40 | +41 [+23, +55] |
-| 2 | J3 errs, is limited or does harm | 12/40 | +15 [+1, +31] |
-| 3 | TT2 detecting states and traits (titles) | 18/20 | +77 [+54, +86] |
-
-**Table 2. Large contrasts in traits below 0.6** (descriptive only under the rule).
-
-| Community | Trait | Count | Difference [95% interval] |
-|---|---|---|---|
-| 0 | R6 its performance in a task is evaluated | 29/40 | +46 [+28, +59] |
-| 0 | R2 does research work in place of a person | 21/40 | +40 [+23, +55] |
-| 0 | C1 compared with humans | 15/40 | +24 [+9, +40] |
-| 1 | N3 LLMs in general (no name) | 38/40 | +67 [+52, +75] |
-| 1 | J2 promising | 11/40 | +24 [+12, +40] |
-| 1 | J4 needs human oversight | 11/40 | +23 [+11, +39] |
-| 2 | N1 a named generative product (ChatGPT etc.) | 37/40 | +73 [+59, +81] |
-| 2 | C4 compared with no LLM | 7/40 | +16 [+6, +30] |
-| 3 | N2 a named encoder (BERT etc.) | 34/40 | +82 [+67, +90] |
-| 3 | R1 part of a pipeline or model | 22/40 | +38 [+21, +54] |
-| 3 | C2 compared with other models | 19/40 | +33 [+17, +49] |
-| 3 | titles: no LLM named (agents' Place) | 12/20 | +57 [+34, +75] |
-
-**Notable absences:** community 3 has R4 in 0 of 40 excerpts, P2 in 2 and P3 in 0. Community 0 has R4 in 3 of 40.
-
-**A first, unlabelled picture of each community's core** (step 5 is yours: description, quotations, then label):
-- **0:** the authors use an LLM as a research instrument and measure it, often against humans, in work on cognition and language.
-- **1:** "LLMs" in general as helpers in mental health care, described as promising but needing oversight.
-- **2:** named products, mainly ChatGPT, met by lay people. Discussed as a social phenomenon, with errors and harms.
-- **3:** BERT-type encoders built into detection models of mental states or traits, compared with other models. The titles usually don't name an LLM.
-
-**Reporting notes:**
-- **Final marks:** mine for all 160 excerpts. On the 20 round-3 excerpts, your corrected marks coincide with mine. Titles use my topic marks and the agents' Place and Framing.
-- **Sets A and C separately** are in the full table on RDS. They point the same way.
-- **A deviation from the protocol:** traits can't be counted "with and without" before/after context, because my marks don't record where the evidence came from.
-- **Number of comparisons:** 56, with 10 characteristic against 1.4 expected by chance.
-
-**Two things could come next:**
-1. **Step-5 reading file per community** on GitHub. It would hold each community's excerpts and titles with their traits, community now shown, for you to write the descriptions and labels.
-2. **A short Name check:** you mark only Name (N1–N3) for 20 excerpts, so Name can be tested against the 0.6 rule. It shows the largest contrasts of all and is almost mechanical to mark.
-
-Shall I prepare the step-5 reading file per community and the 20-excerpt Name form?
+Checks: all 160 excerpts appear once, each in the community the key gives. The Table 1 counts match RL-691. The excerpt texts match excerpts.csv.

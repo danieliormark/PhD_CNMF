@@ -9866,3 +9866,15 @@ TT4 6/20 (+20 [+2, +43]); c2 R4 24/40, R5 12/40 (+27), P2 26/40 (+41), J3 12/40 
 (1.4 expected by chance). Largest descriptive contrasts (unreliable or untested): c1 N3 38/40, c2 N1 37/40, c3 N2 34/40, c3 R1 22/40, c3 C2
 19/40, c0 R6 29/40, c0 R2 21/40, c0 C1 15/40. Deviation: with/without before-after counting not possible from the assistant's marks.
 Proposed (awaiting owner): step-5 reading file per community; 20-excerpt Name form to test N against the 0.6 rule.
+
+### RL-692 — 2026-12-18 — step-5 reading files per community (protocol step 5)
+Owner: "Please prepare the step-5 reading file per community on GitHub. Each community's excerpts and titles with their traits, now with
+the community shown". `fit/reading_files_rl692.py` → `qualitative_analysis/reading_community_{0..3}.md` (arranges material only; no new
+measure). Per file: boxes for the owner (description ≤ 200 words, ≥ 3 quotations from different articles, contradicting excerpts, label last);
+Table 1 = RL-691 profile of the community (here / other three, Newcombe difference, shared / reliable / characteristic; Name, Place, Framing
+"not tested"); 40 excerpt cards, set A then C ranked by loading, with PMCID, full article title (descriptives/titles.json), pointer to the
+same-article title, hyperedge, sentence ± context, assistant's final traits (RL-690), owner's original codes; Table 2 = 20 titles ranked by
+article loading with TT marks, agents' Place/Framing, owner's codes (19 of 80 titles coded by the owner), same-article excerpt (13 / 8 / 12 / 4).
+Left out: assistant's sketch (RL-691; avoids steering), owner's trait marks (80 of 160 excerpts, three card versions). Checks: 160 excerpts once
+each, all in the key's community; Table 1 counts = RL-691; excerpt texts = excerpts.csv. Assistant marks now on GitHub (owner's marking finished).
+README "Where we are" updated. md5: c0 d35eb56c, c1 5a9091b6, c2 a67922c5, c3 9a8f6029.

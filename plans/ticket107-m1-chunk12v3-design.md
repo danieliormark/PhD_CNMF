@@ -4139,3 +4139,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-690 — Owner dropped R7; cards frozen. Final agreement (corrected, owner: attention lapses): Role 0.45, People 1.00, Comparison 0.49, Judgement 0.54. Next: 0.6 rule and opening the key (awaiting owner).]*
 
 *[2026-12-18, RL-691 — Key opened (owner). Characteristic traits: c0 P1, TT3; c1 R4, TT1, TT4; c2 R4, R5, P2, J3; c3 TT2 (10 of 56; 1.4 by chance). Untested Name gives the largest contrasts (c1 N3, c2 N1, c3 N2). Next: step-5 reading file and Name check (awaiting owner).]*
+
+*[2026-12-18, RL-692 — Step-5 reading files made (owner asked): qualitative_analysis/reading_community_0–3.md, one per community, with boxes for the owner's description and label, the step-4 trait profile, 40 excerpts (article title, assistant's final traits, owner's original codes) and 20 titles. Assistant's sketch left out. Owner writes descriptions and labels next; Name check still open.]*
