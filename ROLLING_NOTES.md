@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–681)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–682)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -45,80 +45,51 @@
 * **2026-12-17:** traits drafted by the assistant (RL-677). 
 * **2026-12-17:** marking design proposed (RL-678). 
 * **2026-12-17:** marking form made, assistant marks on RDS (RL-679/680).
-* **2026-12-18:** owner marking done; agreement computed (RL-681, latest output below). **Waiting for the owner:** approve card changes C3/P1/J4/R3 + second round (20 fresh excerpts).
+* **2026-12-18:** owner marking done; agreement computed (RL-681).
+* **2026-12-18:** P1 approved; split proposals R6/C4/J6/J7 (RL-682, latest output below). **Waiting for the owner:** approve new traits + narrowed cards, then round 2.
 
-## Latest output (2026-12-18, trait agreement; RL-681)
+## Latest output (2026-12-18, trait splits; RL-682)
 
-Your form has no empty `[]` ticks: I counted a box only when something (`x` or `1`) was inside the brackets.
+**R3: what I meant by "when it plays another role".** In almost every excerpt the LLM already has a role:
+- R1, a part of the authors' model;
+- R2, doing research work in place of a person;
+- R4, helping people.
 
-**How I read your multiple ticks:**
-- **With a note:** two or more ticks mean "one of these, I'm unsure".
-- **Without a note:** two or more ticks mean all of them apply.
-- **A trait ticked together with `none`** also means unsure, even where there is no note (E137 Role: R5 + none). Tell me if E137 meant something else.
+Often the text also measures how well it does that job. You ticked R3 for this measurement as well; I did not. Three cases from your sample:
+- **E129:** the LLM classifies depression states (R1). Its recall rises from 0.28 to 0.49 with better in-context examples. You ticked R1 + R3; I ticked R3 only.
+- **E082:** ChatGPT is built into a virtual human to process speech (R1/R4), after participants complained about its accuracy. You ticked R3 + R4; I ticked R1 + R4.
+- **E091:** open ChatGPT support for decisions (R4), and the hypothesis is about its effect on confidence. You ticked R3 + R4; I ticked R4.
 
-18 of your 160 question marks are unsure. Table 1 leaves them out, and Table 2 shows them separately. Counting every tick literally instead changes no kappa by more than 0.09, except C2 (0.92 → 0.86).
+The narrow reading of R3 applies only when the LLM's own abilities or behaviour are the topic, not a job it does. An example is **E084**: GPT-5 mini's accuracy in reading emotions from eyes, compared with human crowds. We both ticked R3 there.
 
-**Table 1. Agreement per trait, on the 40 excerpts and 20 titles.** Unsure marks are left out, which leaves Role 32, People 36, Comparison 35 and Judgement 39 excerpts, and all 20 titles.
+So these are two different things, and following your wish for splits, I propose separating them (R3 and a new R6 below).
 
-| Trait | both ticked | you only (I missed) | me only (I added) | kappa [95% interval] | positive agreement |
-|---|---|---|---|---|---|
-| R1 part of the authors' model | 8 | 6 | 1 | 0.54 [0.23, 0.80] | 0.70 |
-| R2 research work for a person | 4 | 2 | 3 | 0.52 [0.06, 0.86] | 0.62 |
-| R3 abilities/behaviour studied | 6 | **10** | 2 | **0.25** [−0.04, 0.55] | 0.50 |
-| R4 helps people directly | 5 | 1 | 4 | 0.57 [0.21, 0.87] | 0.67 |
-| R5 social phenomenon | 4 | 1 | 1 | 0.76 [0.29, 1.00] | 0.80 |
-| *Role pooled* | 27 | 20 | 11 | 0.51 [0.34, 0.66] | 0.64 |
-| P1 researchers | 6 | 3 | **6** | 0.40 [0.06, 0.69] | 0.57 |
-| P2 lay people | 6 | 2 | 4 | 0.56 [0.20, 0.85] | 0.67 |
-| P3 professionals | 3 | 2 | 0 | 0.72 [0.00, 1.00] | 0.75 |
-| *People pooled* | 15 | 7 | 10 | 0.54 [0.31, 0.76] | 0.64 |
-| C1 humans | 4 | 0 | 3 | 0.68 [0.25, 1.00] | 0.73 |
-| C2 other models/benchmarks | 8 | 1 | 0 | 0.92 [0.72, 1.00] | 0.94 |
-| C3 established practice | **0** | 5 | 1 | **−0.05** [−0.13, 0.00] | 0.00 |
-| *Comparison pooled* | 12 | 6 | 4 | 0.65 [0.44, 0.84] | 0.71 |
-| J1 performs well | 4 | 3 | 4 | 0.42 [0.02, 0.75] | 0.53 |
-| J2 promising | 3 | 0 | 2 | 0.72 [0.00, 1.00] | 0.75 |
-| J3 errs/limited/harm | 6 | 1 | 3 | 0.69 [0.33, 0.92] | 0.75 |
-| J4 needs human control | 2 | 2 | **5** | 0.27 [−0.11, 0.65] | 0.36 |
-| J5 mixed or open | **0** | 5 | 2 | **−0.08** [−0.15, 0.00] | 0.00 |
-| *Judgement pooled* | 15 | 11 | 16 | 0.45 [0.25, 0.64] | 0.53 |
-| TT1 mental health care | 4 | 0 | 0 | 1.00 | 1.00 |
-| TT2 detecting states/traits | 6 | 2 | 0 | 0.78 [0.47, 1.00] | 0.86 |
-| TT3 cognition and language | 5 | 0 | 3 | 0.67 [0.34, 1.00] | 0.77 |
-| TT4 everyday AI, learning, robots | 2 | 1 | 0 | 0.77 [0.00, 1.00] | 0.80 |
-| *Titles pooled* | 17 | 3 | 3 | 0.80 [0.60, 0.97] | 0.85 |
+**Proposed cards for round 2.** New traits are marked *new*. Changed traits keep their code, so round-1 marks stay comparable. All new traits need your approval.
 
-*How to read Table 1:*
-- **Columns 2–4** count excerpts: both of us ticked the trait, only you ticked it, or only I did. The remaining excerpts are those where neither of us ticked it.
-- **Kappa** is agreement corrected for chance: 0 is what two people ticking at random with the same frequencies would reach, and 1 is perfect agreement.
-- **The 95% interval** is the noise yardstick. It comes from redrawing the excerpts with replacement 2,000 times. The intervals are wide because there are only 32–40 excerpts, so any two kappas whose intervals overlap should not be ranked against each other.
-- **Positive agreement** is 2 × both / (2 × both + you only + me only). It is the share of all ticks given by either of us that the other also gave, and it ignores the many "neither" cases.
-- **Pooled** counts every excerpt × trait cell of a question together.
+**Table 1. Proposed changes.**
 
-**Table 2. Your 18 unsure marks.** "Inside" means that my mark is one of the alternatives you ticked.
+| Code | Card | Examples from your sample |
+|---|---|---|
+| P1 researchers | Only when researchers appear in the excerpt as actors (we, the authors, researchers, a cited team), not when only implied. **Approved.** | E142, E012, E088 become none |
+| P2 lay people (clarified) | Also: participants or raters whose expertise is not stated. | E084, E082, E144 (your notes) |
+| R3 object of study (narrowed) | Its own abilities, behaviour or inner workings are the topic: what it can do, how it reasons, what biases it shows, what it attends to. | E084, E148, E103 |
+| **R6** its performance in a task is evaluated (*new*) | How well it does a job it is given (classifying, scoring, assisting, helping) is measured or reported. Usually ticked together with R1, R2 or R4. | E129, E095, E088, E108, E082, E091 |
+| C2 other models or benchmarks (clarified) | Only when another model, version or benchmark is named. A performance score alone (recall, F1) is R6, not C2. | E129 (your note) |
+| C3 established practice (narrowed) | Named non-LLM methods, tools or services: rating scales, usual therapy, rule-based systems, projective tests, a search engine. | E011, E149, E015 |
+| **C4** without the LLM (*new*) | The same people or task with vs without the LLM: a no-LLM condition, before vs after adoption, students with vs without AI. | E046, E147, E086, E091, E082 |
+| J4 needs human oversight (narrowed) | The text argues that people must check, supervise, regulate or stay responsible for it. This is a verdict. | E042 ("caution is advised"), E057, E160 |
+| **J6** people adapt it to the task (*new*) | People shape it to work: prompting, fine-tuning, added layers, in-context examples, retrieval. This describes practice and can be ticked without any verdict. | E024, E011, E111, E129 |
+| J5 open (narrowed) | The text calls the verdict uncertain or not yet known, or says research is needed. | E099 ("Future work is needed"), E142 |
+| **J7** mixed (*new*) | The text weighs benefits against limits ("opportunities and challenges", "outperforms most people but cannot match crowds"). Tick J1/J2 and J3 as well where they are stated. | E136, E084 |
 
-| Result | Items |
-|---|---|
-| Inside (15) | Role E137, E099, E056, E144, E149, E088, E108; People E086, E084, E082, E159; Comparison E086, E150, E046, E147 |
-| Partly inside (1) | Role E136: you R1 or R3, me R3 + R4 |
-| Outside (2) | Comparison E156: you C2 or none, me C3; Judgement E011: you J2 or none, me J4 |
+**Why the J5 split:** in round 1 you ticked J5 for mixed verdicts (E136, E084), although the card said J1 + J3. That was a rule I had added; a separate trait fits how you read these excerpts.
 
-**What separates us.** The titles agree well (pooled kappa 0.80), and so do C1, C2, J3 and R5. Five patterns account for most of the excerpt disagreements.
+**Why J6 sits under Judgement:** it separates the two kinds of human involvement you named, adapting the model vs arguing for control, inside the same question. Strictly it is a description, not a verdict. In the report I will treat it as a description.
 
-1. **C3 (no overlap).** You tick C3 when LLM use is compared with no LLM use, for example students with vs without AI (E046, E147, E015, E011, E149, E095). I read C3 only as named services or methods. Your notes show you were unsure about this case too.
-2. **R3 (you tick it 10 times more).** You tick R3 whenever the LLM's performance in its role is tested, for example ChatGPT support raising decision confidence (E091), or recall improving with in-context examples (E129). I ticked R3 only when the LLM's own abilities are the topic.
-3. **P1 (I tick it 6 times more).** I ticked researchers when they are only implied as the ones using the method (E142, E012, E088, E146). You tick P1 only when researchers appear in the text.
-4. **J4 (I tick it 5 times more).** I ticked J4 when the method includes human setup or checks (E024, E042, E057, E084, E129). Under the card, J4 applies only when the text *judges* that people must control the LLM.
-5. **J5 (no overlap).** Here I misapplied our own card. For example, E099's next sentence says "Future work is needed", which the card counts as J5, but I ticked J3. I'll re-check all my J5 marks; the wording itself can stay.
+**Other patterns I checked and found no need for a new trait:**
+- **R1 vs R2/R3:** this was your most frequent doubt (E099, E056, E088, E108, E149). The new R6 settles most of these cases: for example, E088 and E108 (BERT classification scores) become R1 + R6.
+- **E012 and E103 (inner workings analysed):** these fit the narrowed R3.
 
-The boundary between R1 and R2/R3 is the most frequent topic of your notes (E099, E056, E088, E108, E149). There, though, my mark was one of your alternatives every time, so I don't propose to change those cards.
+**Round 2:** I update the cards and re-mark all 160 excerpts with them. You mark 20 fresh random excerpts (none from your first 40) in a new form with all four questions. New traits that are rare among the 20 will be judged on the pooled kappa of their question. Titles stay as they are.
 
-**Proposed card changes, each following your marks:**
-- **C3:** "Practice without the LLM: established methods or services, *or the same people or task without the LLM* (a no-LLM condition, students without AI)."
-- **P1:** "Only when researchers appear in the excerpt as actors (we, the authors, researchers, a cited team), not when implied."
-- **J4:** "Only when the text states that human control is needed, or that the result depends on it. A method that merely includes prompting, fine-tuning or checks is not J4."
-- **R3:** "Its abilities, behaviour or performance are tested or described, *also when it plays another role* (then tick both)." This is your reading. The cost is that R3 then partly overlaps with J1/J3, which already record whether performance was good or poor. The alternative is to keep R3 narrow, and then you would have to change how you read it.
-
-**Next step:** I revise those four cards and re-mark all 160 excerpts. You then mark a fresh random 20 excerpts (none from your first 40), all four questions, in a new form. Earlier I proposed a rule (still yours to approve): a trait whose kappa stays below 0.6 after this one revision is not used to call a community "characteristic". Titles need no second round.
-
-Do you approve the four card changes as worded above (C3, P1, J4, and R3 in your broad reading), followed by my re-marking of all 160 excerpts and a new form with 20 fresh excerpts for you?
+Do you approve the new traits R6, C4, J6 and J7, and the narrowed or clarified cards P2, R3, C2, C3, J4 and J5 as worded in Table 1, so that I can update the cards and start round 2?

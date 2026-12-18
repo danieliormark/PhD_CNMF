@@ -9777,3 +9777,11 @@ assumed). 18 of 160 question marks unsure; my mark inside the owner's alternativ
 [0.60, 0.97]. Lowest traits: C3 −0.05 and J5 −0.08 (no overlap), R3 0.25 (owner-only 10), J4 0.27 (assistant-only 5), P1 0.40 (assistant-only 6).
 Literal scoring changes no kappa by > 0.09 except C2 (0.92 → 0.86). Proposed (awaiting owner): C3 includes no-LLM conditions; P1 only explicit
 researchers; J4 only stated need for control; R3 broad (owner's reading); assistant re-marks all 160 and owner marks 20 fresh excerpts.
+
+### RL-682 — 2026-12-18 — Trait cards: owner decisions and split proposals
+Owner decided: P1 change approved (only researchers appearing as actors); new traits allowed where patterns do not fit; J4 may need a split;
+C3 change only as a split, not a renaming. Owner asked what "R3 when it plays another role" means (answered with E129, E082, E091 vs E084).
+Proposed (awaiting owner): R3 narrowed to own abilities/behaviour + new R6 performance in a task evaluated; C3 narrowed to named non-LLM practice
++ new C4 with vs without the LLM; J4 narrowed to argued oversight + new J6 people adapt it (prompting, fine-tuning, layers, in-context
+examples, retrieval); J5 narrowed to open + new J7 mixed; P2 includes participants of unstated expertise; C2 needs a named model/benchmark.
+Round 2: assistant re-marks 160, owner marks 20 fresh excerpts.
