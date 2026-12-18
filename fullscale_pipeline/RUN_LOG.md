@@ -9975,3 +9975,15 @@ Writing .−−+ (c3 30.6 % vs 7.6 %, +23.0 [19.2, 26.9]; c2 0.8 %); Emotion and
 Neuroscience ..+−; Technostress ..+−; Human-Automation .+.−; c0 only: Reading and Literacy +5.4 [2.4, 8.7], Categorization perception and
 language, Personality Traits, Child and Animal Learning, Deception detection; c1 only: Philosophy and Theoretical Science; c2 only: Innovative
 Teaching, Student Stress; c3 only: COVID-19 and Mental Health, Psychedelics. 15 of 33 topics not flagged anywhere.
+
+### RL-699 — 2026-12-18 — OpenAlex step 1: primary topic only DECIDED; low-score articles; expected number clarified (no rerun yet)
+Owner: "1. I would consider reporting and analyzing such articles with primary topic <0.5 separately as potentially interdisciplinary articles.
+2. please make primary topic only 3. before you start we should be on the same page about the expected n of articles. do we need it under main
+topic only? if yes, what does it mean on the research level?" DECIDED: main measure = primary topic (0/1); score-weighted = check (reverses the
+RL-697 roles). Primary-score distribution, 1,295 core articles (scratch): median 0.94; ≥ 0.99 / 0.9 / 0.7 / 0.5: 33 / 55 / 73 / 88 %; 2nd topic
+≥ 0.1 / 0.3: 34 / 9 %; 87 % of score weight on the primary topic. Primary < 0.5: 152 core (c0–c3 25/220, 34/243, 33/298, 60/534), 265 of 2,136;
+2nd topic in another field 106 / 152 (Computer Science 36, Medicine 21, Social Sciences 16, Arts and Humanities 10, Neuroscience 8), another
+Psychology subfield 33, same subfield 13; 2nd-topic score median 0.25. Filter under primary only: main topic of ≥ 10 of 2,136 articles → 35 topics,
+88 % of articles (adds Phonetics and Phonology, Migration Health and Trauma, Mindfulness and Compassion; drops AI in Healthcare and Education).
+No expected number is needed under primary only (observed counts). Plot: fit/results/stage0/provisional_plots/primary_score_core_rl698.png
+(provisional, not committed).

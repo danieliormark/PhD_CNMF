@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–698)
+## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–699)
 
 * **Order of reporting work (approved RL-658):** (1) qualitative analysis + descriptives; (2) post-hoc OpenAlex context; (3) interactions
   within and between communities; (4) methods, then appendix. Reported fit: approach 1, seed 97 (dominant mode, 95 of 100 seeds; minor mode
@@ -23,7 +23,9 @@
   stability ≥ 0.8, secondary share thresholds 0.75 / 0.9; Benjamini–Hochberg q 0.05 two-sided per family, filter weighted count ≥ 10.
   **Topics main level, subfields secondary (owner, RL-698). Step 1 DONE (RL-698):** script fit/openalex_scan_rl698.py, report RDS
   _analysis/openalex_rl698/scan_rl698.md; 32/132 topic differences flagged (BH), primary-only 26 (all among the 32), all persist at θ 0.75/0.9;
-  subfields 19/36. **Next:** step 2 (distribution view: profile table, pattern classes, correspondence analysis) — needs approval.
+  subfields 19/36. **RL-699: owner DECIDED primary topic only** (score-weighted = check); filter "main topic of ≥ 10 articles" (35 topics);
+  owner proposed analysing primary score < 0.5 articles separately as potentially interdisciplinary (152 core). **Next:** owner to confirm
+  the rerun specification; then rerun step 1; then step 2 (needs approval).
 * **Still open (older):** study B random-thinning control (600 fits, yes/no); landscape paragraph draft (RL-654, Calatayud sentence to fix
   RL-655 §4); Holm vs no correction for between-mode comparisons; graded swap built, not submitted (`bash fit/slurm/stage4_swap.sh`, 80 fits);
   O2/O3; GLOSSARY subscript conversion; K-6 reserve trigger; E099 handling.
