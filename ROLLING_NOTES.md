@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–692)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–693)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -55,22 +55,15 @@
 * **2026-12-18:** owner corrected round-3 oversights; recomputed (RL-689).
 * **2026-12-18:** R7 dropped, cards frozen, final marks hashed (RL-690).
 * **2026-12-18:** key opened; trait profiles per community (RL-691).
-* **2026-12-18:** step-5 reading files per community made (RL-692, latest output below). **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
+* **2026-12-18:** step-5 reading files per community made (RL-692).
+* **2026-12-18:** ranked lists without sentences per community (RL-693, latest output below). **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
 
-## Latest output (2026-12-18, step-5 reading files; RL-692)
+## Latest output (2026-12-18, ranked lists; RL-693)
 
-The four step-5 reading files are ready, one per community: qualitative_analysis/reading_community_0.md … _3.md (linked from the folder's README).
+Four ranked-list files without sentences, one per community: qualitative_analysis/strongest_community_0.md … _3.md (linked from the README, beside the reading files).
 
-What each file contains, top to bottom:
-1. **What this is**: the selection rule (core of the community, not its average member) and the step-5 task.
-2. **Boxes for you**: description (up to 200 words), at least three quotations from different articles, contradicting excerpts, and the label (written last). You edit on GitHub with the pencil, as with the forms.
-3. **Table 1, trait profile**: the step-4 counts for this community against the other three, difference with 95 % interval, and the columns shared / reliable / characteristic. Characteristic traits are in bold.
-4. **The 40 excerpts**: set A then set C, each ranked by loading. Each card shows the article (PMCID and full title, with a pointer if that title is also among the 20), the hyperedge, the sentence with before/after, my final traits (the ones counted), and your original codes from the coding forms.
-5. **Table 2, the 20 titles**: rank, my TT topic, the agents' Place/Framing, your codes (you coded 19 of the 80 titles; the rest say "not coded"), and the excerpt from the same article, if any. Same-article pairs: 13, 8, 12 and 4 in communities 0–3.
+Each file has three tables of 100 rows: parent hyperedges of at least 6 words, child hyperedges of at least 3 words, and article titles. Same rule as the reading files: membership share ≥ 0.5, same main community in ≥ 80 % of the other 94 fits, ranked by loading (share alone cannot rank: thousands are at 0.99 or more). Columns: loading, share, stability, number of articles the hyperedge occurs in, the article shown, the reading-file ID if the item is one; for children, whether the hyperedge itself contains an LLM term.
 
-Choices I made:
-- My unlabelled sketch (RL-691) is left out, so it does not steer your description.
-- Your trait marks from the three rounds are not shown: they covered only 80 of the 160 excerpts, under three card versions. The counts in Table 1 are mine.
-- Name has no agreement figure yet, so it is shown as "not tested" and cannot be characteristic.
+Unlike the reading files: no limit of one hyperedge per article (one article gives at most 9 of 100 rows; parents come from 52–82 distinct articles, children from 63–70), children need not contain an LLM term, and a child may be part of a listed parent.
 
-Checks: all 160 excerpts appear once, each in the community the key gives. The Table 1 counts match RL-691. The excerpt texts match excerpts.csv.
+Checks: stability recomputed from the saved fits equals the key's value for all 240 reading-file items; all 240 appear in these lists. Run 1 min 13 s on saved fits; stability cached on RDS.

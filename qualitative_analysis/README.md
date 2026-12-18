@@ -9,6 +9,8 @@ material. Full rules: [protocol.md](protocol.md).
 comparison of communities (step 4, RL-691) are done; the cards in [traits.md](traits.md) are frozen. One reading file per community, with the
 community now shown, and boxes at the top for the description and the label:
 [community 0](reading_community_0.md) · [community 1](reading_community_1.md) · [community 2](reading_community_2.md) · [community 3](reading_community_3.md).
+Beside them, ranked lists without sentences (the 100 strongest parent hyperedges of at least 6 words, child hyperedges of at least 3 words,
+and article titles): [community 0](strongest_community_0.md) · [community 1](strongest_community_1.md) · [community 2](strongest_community_2.md) · [community 3](strongest_community_3.md).
 
 ## Steps
 

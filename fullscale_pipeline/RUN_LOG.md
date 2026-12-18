@@ -9878,3 +9878,14 @@ article loading with TT marks, agents' Place/Framing, owner's codes (19 of 80 ti
 Left out: assistant's sketch (RL-691; avoids steering), owner's trait marks (80 of 160 excerpts, three card versions). Checks: 160 excerpts once
 each, all in the key's community; Table 1 counts = RL-691; excerpt texts = excerpts.csv. Assistant marks now on GitHub (owner's marking finished).
 README "Where we are" updated. md5: c0 d35eb56c, c1 5a9091b6, c2 a67922c5, c3 9a8f6029.
+
+### RL-693 — 2026-12-18 — ranked lists of the strongest longer hyperedges and titles per community
+Owner: "could you please also produce a separate file/set of files where instead of sentenses of community I could see longer hyperedges
+parental and child with the highest loadings/membership shares for this community and same for article titles". `fit/strongest_lists_rl693.py`
+→ `qualitative_analysis/strongest_community_{0..3}.md`: per community 100 parents (≥ 6 words), 100 children (≥ 3 words), 100 titles; rule of
+protocol §3 (share ≥ 0.5, same main community in ≥ 80 % of the other 94 dominant-mode fits, ranked by loading); NOT applied: one per article,
+LLM term for children, no-repetition. Columns: loading, share, stability, n articles, article shown (highest loading in k), reading-file ID,
+LLM term (children). Eligible parents / children / articles: c0 5,843 / 14,810 / 220; c1 4,484 / 8,926 / 243; c2 4,448 / 9,334 / 298; c3
+5,352 / 9,870 / 534. Distinct articles behind the 100 parents 52 / 71 / 56 / 82, children 63 / 65 / 64 / 70; at most 9 rows from one article.
+Checks: recomputed stability = key value for all 240 items (max diff 0.0); all 240 items appear. Saved fits only, 1 min 13 s; stability cached
+RDS `m1_fits/stage4/_analysis/strongest_lists_rl693/stability.npz`. md5: c0 a037a563, c1 afef1707, c2 39810725, c3 e5b38ec0.
