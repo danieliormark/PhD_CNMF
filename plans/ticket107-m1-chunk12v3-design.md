@@ -4133,3 +4133,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-687 — J6 split into J6a/J6b (owner). Final round-3 form `qualitative_analysis/marking_owner_round3.md` (20 fresh excerpts, seed 686); cards frozen after round 3.]*
 
 *[2026-12-18, RL-688 — Round-3 agreement on final cards: pooled kappa Role 0.17, People 0.54, Comparison 0.28, Judgement 0.54. Cards frozen. Review of round-3 disagreements proposed; not yet decided.]*
+
+*[2026-12-18, RL-689 — Owner corrected acknowledged round-3 oversights; pooled kappa after corrections Role 0.37 (0.45 without R7), People 1.00, Comparison 0.49, Judgement 0.54. Proposed: drop R7; only traits with kappa ≥ 0.6 used for "characteristic". Not yet decided.]*

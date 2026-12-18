@@ -8,6 +8,7 @@ R2=len(sys.argv)>3 and sys.argv[3] in ('round2','round3'); R3=len(sys.argv)>3 an
 Q={'Role':['R1','R2','R3','R4','R5'],'People':['P1','P2','P3'],'Comparison':['C1','C2','C3'],'Judgement':['J1','J2','J3','J4','J5'],'Titles':['TT1','TT2','TT3','TT4']}
 if R2: Q={'Role':['R1','R2','R3','R4','R5','R6'],'People':['P1','P2','P3'],'Comparison':['C1','C2','C3','C4'],'Judgement':['J1','J2','J3','J4','J5','J6','J7']}
 if R3: Q={'Role':['R1','R2','R3','R4','R5','R6','R7'],'People':['P1','P2','P3','P4'],'Comparison':['C1','C2','C3','C4'],'Judgement':['J1','J2','J3','J4','J5','J6a','J6b','J7']}
+if 'dropR7' in sys.argv: Q['Role'].remove('R7')   # RL-689: sensitivity, R7 abandoned
 qi={'Role':1,'People':2,'Comparison':3,'Judgement':4}
 me={}
 for l in open(M+('/assistant_marks_round3.txt' if R3 else '/assistant_marks_round2.txt' if R2 else '/assistant_marks_excerpts.txt')):

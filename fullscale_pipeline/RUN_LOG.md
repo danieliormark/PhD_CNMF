@@ -9837,3 +9837,13 @@ non-tick or E013 Role dropped changes ≤ 0.02. Comparison cards unchanged since
 Patterns: owner C2 for human comparisons (E139, E128) and E106/E039/E066; R4 owner 0 vs assistant 7 (E019, E145 owner R2); R7 owner 9 vs 1
 (beside other roles); People 13/13 assistant-only. Cards frozen (owner agreement RL-686/687). Proposed (awaiting owner): review form for the
 round-3 disagreements; assistant re-applies corrected readings to all 160; methods report pre-review round-3 kappas.
+
+### RL-689 — 2026-12-18 — Owner's corrections to round-3 marks; recomputed agreement
+Owner: E139 "my oversight your choice was correct"; E106/E039/E066 no benchmark named (agrees); E128 "not sure"; "R4 - my oversights, your
+selections were correct"; R7 "we may need to clarify it or abandon it"; People: disregarded before/after context, sentence-level misses
+"likely my oversight"; "for where I made an error/oversight you can correct my evaluation and recompute". `fit/marking_review_rl689.py`
+writes `owner_marks_round3_corr1.json` (Comparison + R4 + People sentence-level, 16 lines) and `_corr2.json` (+ People before/after, 22
+lines) on RDS; `fit/marking_agreement_rl681.py` option dropR7; earlier outputs unchanged. Pooled kappa (95% item bootstrap) before → corr1 →
+corr2: Role 0.17 → 0.37 → 0.37 [0.19, 0.57] (without R7 0.45 [0.27, 0.66]); People 0.54 → 0.73 → 1.00; Comparison 0.28 → 0.49 → 0.49 [0.14,
+0.83]; Judgement 0.54 (no corrections). Traits ≥ 0.6 after corr2: R4, R5, P1–P4, C3, J1, J3, J5. Corrected figures are not independent
+(owner saw the assistant's marks); methods report both. Proposed (awaiting owner): drop R7; use only traits ≥ 0.6 for "characteristic".

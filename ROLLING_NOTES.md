@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–688)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–689)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -51,55 +51,56 @@
 * **2026-12-18:** round-2 agreement computed; P4/R7 + clarifications proposed (RL-685).
 * **2026-12-18:** round-3 cards decided, assistant re-marked 160 (RL-686).
 * **2026-12-18:** J6 split; round-3 form published (RL-687).
-* **2026-12-18:** round-3 agreement; cards frozen (RL-688, latest output below). **Waiting for the owner:** review form for round-3 disagreements yes/no.
+* **2026-12-18:** round-3 agreement; cards frozen (RL-688).
+* **2026-12-18:** owner corrected round-3 oversights; recomputed (RL-689, latest output below). **Waiting for the owner:** drop R7 + 0.6 rule.
 
-## Latest output (2026-12-18, round-3 agreement; RL-688)
+## Latest output (2026-12-18, corrected agreement; RL-689)
 
-Round 3 is scored. Judgement and People agree about as well as before, but Role and Comparison dropped sharply. For Comparison the cards were unchanged since round 2, so the cause is how the cards were applied, not their wording.
+I corrected your round-3 marks only where you said the error was yours, and recomputed. Only People reaches the 0.6 threshold as a whole question. Role, Comparison and Judgement stay below it, though ten single traits reach it.
 
-**Scoring:** your ticks are all under the correct excerpts, so the form is not misaligned. `1` and `x` count as ticks.
-- **Unsure marks:** five lines with a note or a trait ticked together with `none`. They are set aside as before.
-- **Two small oddities change nothing:** three ticks are written as `2` (E128 R3 and R7, E124 J2), and E013 Role is blank. Counting the `2`s as non-ticks, or dropping E013 Role, moves no pooled kappa by more than 0.02.
+**What I corrected:**
+- **Comparison:** E139 C2 → C1; C2 removed from E106, E039 and E066. E128 left as you marked it ("not sure").
+- **Role:** R4 added in the 7 excerpts where I had it (E013, E019, E050, E124, E127, E145, E160). Nothing removed: you said my R4 ticks were right, not that your other ticks were wrong.
+- **People, in two layers:**
+  - Layer 1, evidence in the main sentence (your words: "likely my oversight"): E051 P2, E124 P2, E083 P2, E050 P3, E098 P4.
+  - Layer 2, evidence only in the sentences before or after ("likely I disregarded before and after context"): E013 P2, E124 P3, E050 P1, E106 P4, E139 P2, E019 P2, E039 P1, E005 P4.
 
-**Table 1. Pooled kappa per question, all three rounds** (unsure marks set aside; 95% interval from redrawing the excerpts 2,000 times).
+**Table 1. Round-3 pooled kappa before and after your corrections** (unsure marks set aside; 95% interval from redrawing the excerpts 2,000 times; the threshold is 0.6).
 
-| Question | Round 1 (40) | Round 2 (20) | Round 3, final cards (20) |
-|---|---|---|---|
-| Role | 0.51 [0.34, 0.66] | 0.46 [0.30, 0.59] | **0.17** [−0.03, 0.39] |
-| People | 0.54 [0.31, 0.76] | 0.67 [0.40, 0.86] | 0.54 [0.37, 0.70] |
-| Comparison | 0.65 [0.44, 0.84] | 0.82 [0.59, 1.00] | **0.28** [−0.03, 0.58] |
-| Judgement | 0.45 [0.25, 0.64] | 0.51 [0.32, 0.68] | 0.54 [0.33, 0.74] |
+| Question | Before review | After corrections (layer 1) | After corrections (layers 1+2) | Same, without R7 |
+|---|---|---|---|---|
+| Role | 0.17 [−0.03, 0.39] | 0.37 [0.19, 0.57] | 0.37 [0.19, 0.57] | 0.45 [0.27, 0.66] |
+| People | 0.54 [0.37, 0.70] | **0.73** [0.58, 0.86] | **1.00** | — |
+| Comparison | 0.28 [−0.03, 0.58] | 0.49 [0.14, 0.83] | 0.49 [0.14, 0.83] | — |
+| Judgement | 0.54 [0.33, 0.74] | 0.54 (no corrections) | 0.54 [0.33, 0.74] | — |
 
 *How to read Table 1:*
-- **Pooled** counts every excerpt × trait cell of a question together.
-- **Kappa** is 0 at chance level and 1 when the two of us agree perfectly.
-- **For Comparison, the round-2 and round-3 intervals do not overlap.** The C cards did not change between those rounds, so the drop is larger than noise.
+- **"After corrections" is not an independent reliability figure.** You corrected your marks after seeing mine, which pushes agreement up; People reaches 1.00 because layer 2 accepts all my remaining People ticks.
+- **What it does show:** whether the remaining gaps come from card ambiguity rather than slips.
+- **The methods section should report both:** "before review" as reliability, and "after corrections" as the result of resolving acknowledged errors.
 
-**Where we differ in round 3** (the per-trait table is in the agreement file on RDS):
-1. **Comparison:** you tick C2 (other models or benchmarks) in five excerpts where I tick C1 (humans) or nothing:
-   - E139: the model is "superior in its predictions to almost all individual participants";
-   - E128: cloze norms, which come from people, against GPT-2 surprisal;
-   - E106 (Claudius running a shop), E039 (proposed evaluation criteria), E066: I see no named model or benchmark there.
+**Traits that reach 0.6 after corrections:** R4 1.00, R5 0.64, P1–P4 1.00, C3 0.77, J1 0.68, J3 0.87, J5 0.60. With 20 excerpts, though, most per-trait intervals span about 0 to 1, so a single trait passing or failing is a weak signal.
 
-   In round 2 we agreed on C2 (kappa 0.69).
-2. **R4:** you ticked it in no round-3 excerpt; I ticked it in 7. These include E019 (GPT answers a patient through a social robot) and E145 (ChatGPT as a mental health advisory service, rated by youth and professionals); you marked both R2. In rounds 1–2 you ticked R4 regularly.
-3. **R7:** you ticked it in 9 excerpts, I in 1. You tick R7 *alongside* other roles whenever the excerpt says what the model is or does: E100 pre-training BERT-wwm, E102 its tokenizer, E160 tasks LLMs "do not inherently perform well". I ticked R7 only when the description is the excerpt's whole point.
-4. **People: all 13 differences are ticks I added.**
-   - P2 for patients or participants (E019, E139, E083, E051);
-   - P4 for a company or a cited team (E106 Anthropic, E098);
-   - P1 for "let us look" (E039).
-5. **R3 vs R6:** I tick R6 where you tick R3 (E050, E039).
+**Traits that stay below 0.6, and why:**
+- **R7: 0.12.** You ticked it 8 times where I didn't, alongside other roles (E100, E102, E098, E124, E160, E020, E039, E128). Dropping it raises Role from 0.37 to 0.45.
+- **R1, R3, R6 (0.28, 0.34, 0.24):**
+  - Where I tick R6 (performance measured), you often tick R3 (abilities studied): E051, E050, E039.
+  - You tick R1 where I chose R2 or R6: E128 (GPT-2 surprisal inside a mixed model), E098, E124, E083.
+- **Comparison C1/C2/C4:** 5 cases are left, among them E128 (your "not sure"), E005 (you C1, me C2) and E050 (you C4, me C1).
+- **Judgement:**
+  - J2 at −0.14: I tick "promising" in E013, E050 and E127; you tick it in E124 and E139.
+  - J4 at 0.34: I add "needs human oversight" in E013, E020 and E124.
+  - J6a at 0.50: I add it in E019, E050 and E005.
 
-**Your two notes:**
-- **E051:** the excerpt itself shows that childLex is the non-LLM source. It compares "LLM word frequency" with "childLex word frequency" between "both corpora". That makes it C3, not C2.
-- **E160:** P3 or P4 as an unsure pair is fine.
+All 30 remaining disagreements are listed in the agreement file on RDS, so you can flag any you think are my errors.
 
-**What this means:** the cards are frozen, as we agreed. My marks will be used for all 160 excerpts, so it matters whether each round-3 gap comes from my reading or from a slip; the numbers alone can't say which.
+**On R7, I recommend dropping it.** We read it differently, and no further round can test a clarification, because the cards are frozen. What it records is mostly covered elsewhere: the model as a component (R1), or abilities studied (R3).
 
-**Proposed next step: a review form on GitHub.**
-- **Layout:** the round-3 disagreements grouped by excerpt, about 50 lines across the 20 excerpts. Each line shows your mark, my mark, and my suggested final value with a one-line reason. You tick "accept" or write your own value.
-- **Also included:** the four unsure lines that still need a decision, the `2`s, and the blank E013 Role.
-- **Afterwards:** I re-apply any reading you correct to all 160 excerpts. The card wording stays frozen; only how I apply it changes.
-- **Methods section:** it reports the round-3 kappas from before this review as the reliability figure.
+**Proposed rule for the analysis:** only traits at kappa ≥ 0.6 after corrections are used to call a community "characteristic":
+- R4, R5, P1–P4, C3, J1, J3 and J5.
 
-Do you want me to prepare that review form for the round-3 disagreements (grouped by excerpt, with both marks, my suggested value and reason, and a box to accept or override)?
+The other traits are reported only as descriptive counts, each with its kappa beside it.
+
+The three `2` ticks (E128 R3 and R7, E124 J2) are still counted as ticks. Either way they change nothing (≤ 0.02).
+
+Do you approve dropping R7, and using only the traits with kappa ≥ 0.6 after your corrections (R4, R5, P1–P4, C3, J1, J3, J5) to call a community characteristic, with the other traits reported as descriptive counts beside their kappas?
