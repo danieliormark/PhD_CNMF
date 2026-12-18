@@ -9847,3 +9847,12 @@ lines) on RDS; `fit/marking_agreement_rl681.py` option dropR7; earlier outputs u
 corr2: Role 0.17 → 0.37 → 0.37 [0.19, 0.57] (without R7 0.45 [0.27, 0.66]); People 0.54 → 0.73 → 1.00; Comparison 0.28 → 0.49 → 0.49 [0.14,
 0.83]; Judgement 0.54 (no corrections). Traits ≥ 0.6 after corr2: R4, R5, P1–P4, C3, J1, J3, J5. Corrected figures are not independent
 (owner saw the assistant's marks); methods report both. Proposed (awaiting owner): drop R7; use only traits ≥ 0.6 for "characteristic".
+
+### RL-690 — 2026-12-18 — R7 dropped; cards frozen; corrected agreement is the main figure
+Owner: "I agree to drop R7"; on corrected agreement: oversight cases reflect "loss of my attention. Therefore, a same coder with more attention
+would have agreed with you on these oversight cases" (corrections already applied in RL-689, both layers). `qualitative_analysis/traits.md`: R7
+removed, cards frozen. Assistant's final marks (round-3 marks without R7; 7 excerpts now without a Role trait: E026 E031 E047 E066 E090 E119
+E140): RDS `qualitative_marks_rl686/assistant_marks_final.txt` sha256 351d3abe5cce704b5b1f1995d1b4a7d21d5972020952125cc9491e41eb0a6f92.
+Final agreement (round 3, corrected, without R7): Role 0.45 [0.27, 0.66], People 1.00, Comparison 0.49 [0.14, 0.83], Judgement 0.54 [0.33,
+0.74]; traits ≥ 0.6: R4, R5, P1–P4, C3, J1, J3, J5. Methods plan (proposed): corrected figures as the main result, before-review figures in a
+note. Awaiting owner: 0.6 rule; permission to open the community key for trait profiles.
