@@ -4131,3 +4131,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-686 — Owner approved P4 collective entities, R7, and the P1/P2/R1/R3-R6/J6/J7 clarifications; assistant re-marked all 160. J6a/J6b split and round 3 not yet decided.]*
 
 *[2026-12-18, RL-687 — J6 split into J6a/J6b (owner). Final round-3 form `qualitative_analysis/marking_owner_round3.md` (20 fresh excerpts, seed 686); cards frozen after round 3.]*
+
+*[2026-12-18, RL-688 — Round-3 agreement on final cards: pooled kappa Role 0.17, People 0.54, Comparison 0.28, Judgement 0.54. Cards frozen. Review of round-3 disagreements proposed; not yet decided.]*

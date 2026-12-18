@@ -9827,3 +9827,13 @@ from the 100 not in rounds 1–2 (`marking_sample_round3.json`): E100 E102 E051 
 E098 E019 E039 E005. Card text in the form = traits.md (a first draft's J4 line had unapproved wording "or limits how it may be used";
 removed before publishing). `fit/marking_parse_rl681.py` labels now `[A-Z]\d[ab]?` (J6a/J6b); rounds 1–2 parse byte-identical. Assistant's
 round-3 marks predate the form (RL-686). After round 3 the cards are frozen.
+
+### RL-688 — 2026-12-18 — Round-3 agreement (final cards frozen)
+Owner finished `marking_owner_round3.md`; ticks aligned to excerpts (checked); values `1` 73, `x` 6, `2` 2 lines (E128 Role R3/R7, E124 J2;
+meaning not yet known); E013 Role blank. Notes: E160 People P3/P4 unsure; E051 Comparison "not sure if childlex is LLM" (excerpt: non-LLM
+corpus, C3). `fit/marking_agreement_rl681.py` round3 mode (final traits); rounds 1–2 outputs unchanged. Pooled kappa round 3 (unsure set aside,
+95% item bootstrap): Role 0.17 [−0.03, 0.39], People 0.54 [0.37, 0.70], Comparison 0.28 [−0.03, 0.58], Judgement 0.54 [0.33, 0.74]; `2` as
+non-tick or E013 Role dropped changes ≤ 0.02. Comparison cards unchanged since round 2 (0.82 [0.59, 1.00]); intervals do not overlap.
+Patterns: owner C2 for human comparisons (E139, E128) and E106/E039/E066; R4 owner 0 vs assistant 7 (E019, E145 owner R2); R7 owner 9 vs 1
+(beside other roles); People 13/13 assistant-only. Cards frozen (owner agreement RL-686/687). Proposed (awaiting owner): review form for the
+round-3 disagreements; assistant re-applies corrected readings to all 160; methods report pre-review round-3 kappas.

@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–687)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–688)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -50,16 +50,56 @@
 * **2026-12-18:** round-2 cards approved, form published, assistant re-marked 160 (RL-683/684).
 * **2026-12-18:** round-2 agreement computed; P4/R7 + clarifications proposed (RL-685).
 * **2026-12-18:** round-3 cards decided, assistant re-marked 160 (RL-686).
-* **2026-12-18:** J6 split; round-3 form published (RL-687, latest output below). **Waiting for the owner:** round-3 marking.
+* **2026-12-18:** J6 split; round-3 form published (RL-687).
+* **2026-12-18:** round-3 agreement; cards frozen (RL-688, latest output below). **Waiting for the owner:** review form for round-3 disagreements yes/no.
 
-## Latest output (2026-12-18, round 3 ready; RL-687)
+## Latest output (2026-12-18, round-3 agreement; RL-688)
 
-Round 3 is ready: [marking_owner_round3.md](qualitative_analysis/marking_owner_round3.md).
+Round 3 is scored. Judgement and People agree about as well as before, but Role and Comparison dropped sharply. For Comparison the cards were unchanged since round 2, so the cause is how the cards were applied, not their wording.
 
-- **Sample:** 20 excerpts drawn at random (seed 686) from the 100 you haven't marked in rounds 1–2. The list is in `marking_sample_round3.json`.
-- **Layout:** the same four questions as before. New traits (R7, P4, J6a, J6b) are labelled **NEW**. The note at the top repeats your rules for ticks and notes.
-- **Cards:** [traits.md](qualitative_analysis/traits.md) now has J6 split into J6a "people adapt the model" and J6b "people build it into a system", 23 traits in all. The form uses exactly the card wording.
-- **My marks:** I made my round-3 marks before this form existed. Their fingerprint (SHA-256 checksum) is in RL-686; J6a/J6b were already marked separately.
-- **Parsing:** I fixed the script that reads your form so that J6a and J6b are told apart. Rounds 1–2 still parse identically.
+**Scoring:** your ticks are all under the correct excerpts, so the form is not misaligned. `1` and `x` count as ticks.
+- **Unsure marks:** five lines with a note or a trait ticked together with `none`. They are set aside as before.
+- **Two small oddities change nothing:** three ticks are written as `2` (E128 R3 and R7, E124 J2), and E013 Role is blank. Counting the `2`s as non-ticks, or dropping E013 Role, moves no pooled kappa by more than 0.02.
 
-Tell me when you're done. I'll then compute agreement on the 20 excerpts, list the disagreements, and freeze the cards.
+**Table 1. Pooled kappa per question, all three rounds** (unsure marks set aside; 95% interval from redrawing the excerpts 2,000 times).
+
+| Question | Round 1 (40) | Round 2 (20) | Round 3, final cards (20) |
+|---|---|---|---|
+| Role | 0.51 [0.34, 0.66] | 0.46 [0.30, 0.59] | **0.17** [−0.03, 0.39] |
+| People | 0.54 [0.31, 0.76] | 0.67 [0.40, 0.86] | 0.54 [0.37, 0.70] |
+| Comparison | 0.65 [0.44, 0.84] | 0.82 [0.59, 1.00] | **0.28** [−0.03, 0.58] |
+| Judgement | 0.45 [0.25, 0.64] | 0.51 [0.32, 0.68] | 0.54 [0.33, 0.74] |
+
+*How to read Table 1:*
+- **Pooled** counts every excerpt × trait cell of a question together.
+- **Kappa** is 0 at chance level and 1 when the two of us agree perfectly.
+- **For Comparison, the round-2 and round-3 intervals do not overlap.** The C cards did not change between those rounds, so the drop is larger than noise.
+
+**Where we differ in round 3** (the per-trait table is in the agreement file on RDS):
+1. **Comparison:** you tick C2 (other models or benchmarks) in five excerpts where I tick C1 (humans) or nothing:
+   - E139: the model is "superior in its predictions to almost all individual participants";
+   - E128: cloze norms, which come from people, against GPT-2 surprisal;
+   - E106 (Claudius running a shop), E039 (proposed evaluation criteria), E066: I see no named model or benchmark there.
+
+   In round 2 we agreed on C2 (kappa 0.69).
+2. **R4:** you ticked it in no round-3 excerpt; I ticked it in 7. These include E019 (GPT answers a patient through a social robot) and E145 (ChatGPT as a mental health advisory service, rated by youth and professionals); you marked both R2. In rounds 1–2 you ticked R4 regularly.
+3. **R7:** you ticked it in 9 excerpts, I in 1. You tick R7 *alongside* other roles whenever the excerpt says what the model is or does: E100 pre-training BERT-wwm, E102 its tokenizer, E160 tasks LLMs "do not inherently perform well". I ticked R7 only when the description is the excerpt's whole point.
+4. **People: all 13 differences are ticks I added.**
+   - P2 for patients or participants (E019, E139, E083, E051);
+   - P4 for a company or a cited team (E106 Anthropic, E098);
+   - P1 for "let us look" (E039).
+5. **R3 vs R6:** I tick R6 where you tick R3 (E050, E039).
+
+**Your two notes:**
+- **E051:** the excerpt itself shows that childLex is the non-LLM source. It compares "LLM word frequency" with "childLex word frequency" between "both corpora". That makes it C3, not C2.
+- **E160:** P3 or P4 as an unsure pair is fine.
+
+**What this means:** the cards are frozen, as we agreed. My marks will be used for all 160 excerpts, so it matters whether each round-3 gap comes from my reading or from a slip; the numbers alone can't say which.
+
+**Proposed next step: a review form on GitHub.**
+- **Layout:** the round-3 disagreements grouped by excerpt, about 50 lines across the 20 excerpts. Each line shows your mark, my mark, and my suggested final value with a one-line reason. You tick "accept" or write your own value.
+- **Also included:** the four unsure lines that still need a decision, the `2`s, and the blank E013 Role.
+- **Afterwards:** I re-apply any reading you correct to all 160 excerpts. The card wording stays frozen; only how I apply it changes.
+- **Methods section:** it reports the round-3 kappas from before this review as the reliability figure.
+
+Do you want me to prepare that review form for the round-3 disagreements (grouped by excerpt, with both marks, my suggested value and reason, and a box to accept or override)?
