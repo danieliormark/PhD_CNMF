@@ -122,3 +122,5 @@ empty-column reference.
 - 2026-12-18 RL-699: OpenAlex step 1 switched to primary topic only (owner); low-score (<0.5) articles to be analysed separately; rerun pending agreement.
 
 - 2026-12-18 RL-700: OpenAlex step 1 rerun (primary topic only; certain / uncertain main topic separately): 21/124 and 4/24 flagged. Next: step 2, needs approval.
+
+- 2026-12-18 RL-701: OpenAlex step 2 (distribution view, certain group) run: V 0.453 (null 0.172); CA dims 75/15/10 %; persists. Next: step 3, needs approval.

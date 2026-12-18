@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–700)
+## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–701)
 
 * **Order of reporting work (approved RL-658):** (1) qualitative analysis + descriptives; (2) post-hoc OpenAlex context; (3) interactions
   within and between communities; (4) methods, then appendix. Reported fit: approach 1, seed 97 (dominant mode, 95 of 100 seeds; minor mode
@@ -25,7 +25,9 @@
   _analysis/openalex_rl698/scan_rl698.md; 32/132 topic differences flagged (BH), primary-only 26 (all among the 32), all persist at θ 0.75/0.9;
   subfields 19/36. **RL-699/700: primary topic only (owner); certain (score ≥ 0.5) and uncertain (< 0.5, approved term "article with an
   uncertain main topic") run separately.** Step 1 rerun DONE (fit/openalex_scan_rl700.py; RDS _analysis/openalex_rl700/): certain 21/124 flagged,
-  all persist; uncertain 4/24, same sign as certain in 20/24 cells. **Next:** step 2 (distribution view) — needs approval.
+  all persist; uncertain 4/24, same sign as certain in 20/24 cells. **Step 2 DONE (RL-701, certain group):** V 0.453 vs null 0.172; CA dim 1 75 %
+  (c1/c2 vs c3, c0), dim 2 15 % (c0), dim 3 10 % (c1 vs c2); script fit/openalex_distribution_rl701.py. **Next:** step 3 (runner-up topics:
+  uncertain-group share per community, runner-up fields, primary–runner-up pairs) — needs approval.
 * **Still open (older):** study B random-thinning control (600 fits, yes/no); landscape paragraph draft (RL-654, Calatayud sentence to fix
   RL-655 §4); Holm vs no correction for between-mode comparisons; graded swap built, not submitted (`bash fit/slurm/stage4_swap.sh`, 80 fits);
   O2/O3; GLOSSARY subscript conversion; K-6 reserve trigger; E099 handling.

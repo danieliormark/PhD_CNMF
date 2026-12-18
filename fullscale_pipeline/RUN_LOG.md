@@ -10004,3 +10004,18 @@ Uncertain (265 articles; core 25/34/33/60): 6 topics tested (53 % of the group);
 24.0 % vs 3.1 %, +20.9 [4.9, 39.3]; c1 Digital Mental Health +17.6 [3.3, 32.8]; c1 Writing −23.3 [−32.7, −13.3]; c3 Writing +25.8 [12.5, 39.1].
 Subfields 0 of 20. Uncertain vs certain d over the 24 shared cells: r 0.73, same sign 20. Differences: c0 Writing 28.0 % (certain 22.1);
 c2 Emotion 9.1 % (certain 0.0); c2 Social Robot 21.2 % (certain 14.3).
+
+### RL-701 — 2026-12-18 — OpenAlex step 2: distribution view, core articles with a certain main topic
+Owner: "yes, run step 2 on the certain group". Script `fullscale_pipeline/m1/fit/openalex_distribution_rl701.py` (15 s); output RDS
+`_analysis/openalex_rl701/distribution_rl701.{json,md}`; figures `fit/results/stage0/provisional_plots/openalex_rl701_{profile_heatmap,ca_map}.png`
+(provisional, not committed). Core θ 0.5 + gate, certain group: 195/209/265/474 (1,143; 1,012 with one of the 31 RL-700 topics as primary).
+(a) Profile table: O, chance-expected count E = n_k n_t / n (pooled cores), ratio O/E with 95 % bootstrap interval within cores.
+(b) Pattern per topic = signs of the RL-700 step-1 flags (core vs pooled average is d × (n − n_k)/n, same test); 16 of 31 topics no flagged cell.
+(c) Correspondence analysis (4 × 31 counts): total inertia 0.615 (= 3 V²); Cramér V 0.453, shuffle null mean 0.172, 95th 0.193, p 0.001.
+Dimension shares 74.6 / 15.4 / 10.0 %. Communities (dim 1, 2, 3): c0 (+0.38, −0.63, +0.12), c1 (−0.71, +0.18, +0.41), c2 (−0.91, −0.06, −0.34),
+c3 (+0.62, +0.21, −0.07). Contributions: dim 1 Digital Mental Health Interventions 32 %, Mental Health via Writing 24 %, Emotion and Mood
+Recognition 16 %, Social Robot HRI 12 %; dim 2 Reading and Literacy 32 %, Personality 15 %, Categorization 9 %, Creativity 8 %, Child and Animal
+Learning 8 %; dim 3 Technostress 23 %, Creativity 21 % (c2 side), Social Robot 9 %, Innovative Teaching 7 %, Human-Automation 4 %, Philosophy 4 %.
+Even spread: Suicide and Self-Harm (34 in cores; ratios 0.63–1.21), PTSD, Educational Games. 11 of 31 topics have < 10 articles in the cores
+(positions and ratios noisy; e.g. Sport Psychology 2 articles at the map edge). Persistence: θ 0.75 V 0.465, shares 72.6/17.5/9.9 %, topic
+coordinates r dim 1 0.996, dim 2 0.980; θ 0.9 V 0.484, 71.1/19.4/9.5 %, r 0.988 / 0.841. Citation for CA (Greenacre) to verify before methods.
