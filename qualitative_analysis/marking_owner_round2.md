@@ -32,7 +32,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Within the scope of internalizing symptoms and suicidality, studies have analyzed social media posts, text responses and essays, and text messages and conversations, as well as clinical interview and psychotherapy transcripts, collectively yielding meaningful insight into depression, anxiety, and suicidality symptoms, profiles, and trajectories.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[1 ] R1 part of the authors' model  [1 ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [x ] none / note: here I am unsure as the roles in which LLMs were used is unspecified
 
 **2. E036** · *Hyperedge:* experience direct world · llm · train text · lack
 
@@ -42,7 +42,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Recent evidence complicates attribution further: in human–AI collaborative problem-solving, the quality of social interaction rather than the perceived cognitive utility of the AI predicted positive affective experiences, and this affective pathway was linked specifically to convergent rather than divergent thinking.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ 1] R3 its own abilities or behavior are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ 1] R6 its performance in a task is evaluated  [ 1] none /note: performance is rather discussed than studied
 
 **3. E032** · *Hyperedge:* generative ai tool chatgpt
 
@@ -52,7 +52,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Cognitive models of human creativity, such as a12369561r20 triadic model, emphasise the critical role of inhibitory control and metacognitive monitoring in enabling the generation of novel ideas.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [x ] R6 its performance in a task is evaluated  [] none 
 
 **4. E096** · *Hyperedge:* our ai suggest platform chatgpt · use ai content user be train · allow control · user
 
@@ -62,7 +62,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We recommend future research with general AI platforms specifically highlights tools with this privacy feature to ensure uniformity and enhanced security; (e) We note that, while AI was positioned as a tool to facilitate self-guided CBT, its use should not be misconstrued as equivalent to professional mental health advice where there is unique capacity to provide nuanced, clinical judgment or adapt dynamically to complex psychological needs.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **5. E008** · *Hyperedge:* multimodal advanced technique self supervised pre training confidence aware pseudo label filtering strict threshold iterative refinement integration llm generation feature alignment · integrate
 
@@ -72,7 +72,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These efforts will solidify the model’s standing as a prominent method in affective computing and broaden its suitability for a wider range of scenarios and domains.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[x ] R1 part of the authors' model  [ x] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **6. E061** · *Hyperedge:* use · pre trained bert based ner model biobert bert clinical adverse drug event
 
@@ -82,7 +82,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These models then generate labels and start/end positions for each named entity in the text.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **7. E110** · *Hyperedge:* mother answer want recipe cooking medicine · chatgpt · can easily get
 
@@ -92,7 +92,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This focus on daily integration and emotional reassurance may reflect older adults’ lived experiences with routine, dependency, and the need for emotional continuity in later life.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [x ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **8. E125** · *Hyperedge:* call · gpt 4 · api · python based backend · datum processing
 
@@ -102,7 +102,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Figure 4 illustrates its front−end interface, and we named it “Mind Guardian” to humanize the AI and reduce psychological distance.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **9. E143** · *Hyperedge:* average · gemini inference · year · extraversion 0%2e21 0%2e25 openness 0%2e19 disattenuate 0%2e29
 
@@ -112,7 +112,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For GPT‐4o, correlations at T 0 ranged from ρ   0.11 (disattenuated ρ   0.15, Neuroticism) to ρ   0.18 (disattenuated ρ   0.28, Openness), while at T −1, they ranged from ρ   0.11 (disattenuated ρ   0.14, Conscientiousness) to ρ   0.21 (disattenuated ρ   0.25, Extraversion).
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ x] R1 part of the authors' model  [ x] R2 does research work in place of a person  [ x] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [x ] R6 its performance in a task is evaluated  [ ] none /note: it is difficult to figure out what was the pipeline and what was the exact role done by gemini
 
 **10. E141** · *Hyperedge:* use · llm · chatbot · simulate behavior mental health client
 
@@ -122,7 +122,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We used 2 distinct prompt configurations to generate 2 types of virtual clients: one simulating the experience of depression and the other representing individuals coping with generalized anxiety disorder (GAD).
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its own abilities or behaviour are studied  [] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **11. E070** · *Hyperedge:* observe result see bert based distilbert model show high prediction success label presence dataset top correct option be predict majority time rate decrease less · bert based model · distilbert model do · label bottom · label correct · label · predict only · majority time
 
@@ -132,7 +132,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For the RoBERTa-based and CRF-based approaches, we see that the results are more consistent, with the RoBERTa-based model predicting the correct label the majority of times for 7 out of the 11 least present labels, and the CRF-based approach doing the same for 8 labels.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ x] R6 its performance in a task is evaluated  [ ] none
 
 **12. E064** · *Hyperedge:* chatgpt midjourney · operate · text to text text to image · basis
 
@@ -140,7 +140,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > **ChatGPT and MidJourney operate on text-to-text and text-to-image bases, requiring users to input prompts, while Soundful allowed participants to create music by selecting options from its user interface (the text-to-music functionality was not available in a user-friendly format at the time of conducting this study, although such features have since been developed).**
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [x ] none / a general description of models capacities; maybe require a new trait
 
 **13. E045** · *Hyperedge:* cost storage space no monetary · require · roberta bert
 
@@ -150,7 +150,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Performance evaluation using the AUROC for binary classification yielded insightful comparisons, as shown in Table 6.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [1 ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ 1] R6 its performance in a task is evaluated  [ ] none
 
 **14. E157** · *Hyperedge:* ai therapy group chatgpt
 
@@ -158,7 +158,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Changes in well-being scores were not significant in any group.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ 1] R3 its own abilities or behaviour are studied  [ 1] R4 helps people directly  [ ] R5 a social phenomenon  [ 1] R6 its performance in a task is evaluated  [ ] none
 
 **15. E101** · *Hyperedge:* three transformer model mbert banglabert xlm · be assess · ref002003 · utilize variety dl ml model corpus bemoc
 
@@ -168,7 +168,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This work may not capture the full range of human emotions in the text due to the lower number of classes.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ 1] R6 its performance in a task is evaluated  [ ] none
 
 **16. E158** · *Hyperedge:* gpt generated item · base diagnostic description · capture
 
@@ -178,7 +178,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* In contrast, astrology-based facets showed weaker internal consistency, and cluster-level alphas for the four classical elements were lower.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[1 ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [1 ] R6 its performance in a task is evaluated  [ ] none
 
 **17. E028** · *Hyperedge:* success human be unremarkable · gpt 3 performance · suggest · sensitivity real world knowledge body movement involve self defense diversity opinion vegetarian diet scissor could be use remove stain item clothing
 
@@ -188,7 +188,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* GPT‐3's success here may be an example of the so‐called emergent capacities of exhaustively trained LLMs to develop internal representations of commonsense or cultural knowledge.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ 1] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [1 ] R6 its performance in a task is evaluated  [ ] none
 
 **18. E123** · *Hyperedge:* context window llm
 
@@ -198,7 +198,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Follow-up work may address such gap.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ 1] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **19. E133** · *Hyperedge:* harness large scale self supervised representation · propose system · integrate · two transformer based backbone wavlm audio encoding roberta text
 
@@ -206,7 +206,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* The resulting embedding sequence is processed by a deep stack of Transformer layers, where multi-head self-attention captures long-range contextual interactions and position-wise feed-forward networks iteratively refine representations, supported by residual connections and normalization for stable optimization.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[1 ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
 
 **20. E131** · *Hyperedge:* modality model temporal dependency · use · transformer model · instead lstms
 
@@ -214,7 +214,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Finally the concatenated features are passed through the fully-connected layers to make predictions; (5) BIMHA mainly consists of two parts: inter-modal interaction and inter-bimodal interaction, where the outer product is first used to represent three pairs of bimodal global features and then the bimodal attention is calculated via an extended multi-head attention mechanism; (6) CMHA where the core is connecting multiple multi-head attention modules in series, to model the interactions between two unimodal feature sequences first and then with the third one.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] R6 its performance in a task is evaluated  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its own abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ 1] R6 its performance in a task is evaluated  [ ] none
 
 ---
 
@@ -234,7 +234,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Within the scope of internalizing symptoms and suicidality, studies have analyzed social media posts, text responses and essays, and text messages and conversations, as well as clinical interview and psychotherapy transcripts, collectively yielding meaningful insight into depression, anxiety, and suicidality symptoms, profiles, and trajectories.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none /note: I would consider adding one more trait: collective entities (e.g. other scientists, governments, journals, growing body of work, etc)
 
 **2. E036** · *Hyperedge:* experience direct world · llm · train text · lack
 
@@ -244,7 +244,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Recent evidence complicates attribution further: in human–AI collaborative problem-solving, the quality of social interaction rather than the perceived cognitive utility of the AI predicted positive affective experiences, and this affective pathway was linked specifically to convergent rather than divergent thinking.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **3. E032** · *Hyperedge:* generative ai tool chatgpt
 
@@ -254,7 +254,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Cognitive models of human creativity, such as a12369561r20 triadic model, emphasise the critical role of inhibitory control and metacognitive monitoring in enabling the generation of novel ideas.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **4. E096** · *Hyperedge:* our ai suggest platform chatgpt · use ai content user be train · allow control · user
 
@@ -264,7 +264,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We recommend future research with general AI platforms specifically highlights tools with this privacy feature to ensure uniformity and enhanced security; (e) We note that, while AI was positioned as a tool to facilitate self-guided CBT, its use should not be misconstrued as equivalent to professional mental health advice where there is unique capacity to provide nuanced, clinical judgment or adapt dynamically to complex psychological needs.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ x] P2 lay people  [ ] P3 professionals  [ ] none
 
 **5. E008** · *Hyperedge:* multimodal advanced technique self supervised pre training confidence aware pseudo label filtering strict threshold iterative refinement integration llm generation feature alignment · integrate
 
@@ -274,7 +274,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These efforts will solidify the model’s standing as a prominent method in affective computing and broaden its suitability for a wider range of scenarios and domains.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ x] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **6. E061** · *Hyperedge:* use · pre trained bert based ner model biobert bert clinical adverse drug event
 
@@ -284,7 +284,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These models then generate labels and start/end positions for each named entity in the text.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **7. E110** · *Hyperedge:* mother answer want recipe cooking medicine · chatgpt · can easily get
 
@@ -294,7 +294,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This focus on daily integration and emotional reassurance may reflect older adults’ lived experiences with routine, dependency, and the need for emotional continuity in later life.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ x] P2 lay people  [ ] P3 professionals  [ ] none
 
 **8. E125** · *Hyperedge:* call · gpt 4 · api · python based backend · datum processing
 
@@ -304,7 +304,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Figure 4 illustrates its front−end interface, and we named it “Mind Guardian” to humanize the AI and reduce psychological distance.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **9. E143** · *Hyperedge:* average · gemini inference · year · extraversion 0%2e21 0%2e25 openness 0%2e19 disattenuate 0%2e29
 
@@ -314,7 +314,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For GPT‐4o, correlations at T 0 ranged from ρ   0.11 (disattenuated ρ   0.15, Neuroticism) to ρ   0.18 (disattenuated ρ   0.28, Openness), while at T −1, they ranged from ρ   0.11 (disattenuated ρ   0.14, Conscientiousness) to ρ   0.21 (disattenuated ρ   0.25, Extraversion).
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **10. E141** · *Hyperedge:* use · llm · chatbot · simulate behavior mental health client
 
@@ -324,7 +324,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We used 2 distinct prompt configurations to generate 2 types of virtual clients: one simulating the experience of depression and the other representing individuals coping with generalized anxiety disorder (GAD).
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **11. E070** · *Hyperedge:* observe result see bert based distilbert model show high prediction success label presence dataset top correct option be predict majority time rate decrease less · bert based model · distilbert model do · label bottom · label correct · label · predict only · majority time
 
@@ -334,7 +334,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For the RoBERTa-based and CRF-based approaches, we see that the results are more consistent, with the RoBERTa-based model predicting the correct label the majority of times for 7 out of the 11 least present labels, and the CRF-based approach doing the same for 8 labels.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **12. E064** · *Hyperedge:* chatgpt midjourney · operate · text to text text to image · basis
 
@@ -342,7 +342,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > **ChatGPT and MidJourney operate on text-to-text and text-to-image bases, requiring users to input prompts, while Soundful allowed participants to create music by selecting options from its user interface (the text-to-music functionality was not available in a user-friendly format at the time of conducting this study, although such features have since been developed).**
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **13. E045** · *Hyperedge:* cost storage space no monetary · require · roberta bert
 
@@ -352,7 +352,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Performance evaluation using the AUROC for binary classification yielded insightful comparisons, as shown in Table 6.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **14. E157** · *Hyperedge:* ai therapy group chatgpt
 
@@ -360,7 +360,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Changes in well-being scores were not significant in any group.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ x] P2 lay people  [ ] P3 professionals  [ ] none
 
 **15. E101** · *Hyperedge:* three transformer model mbert banglabert xlm · be assess · ref002003 · utilize variety dl ml model corpus bemoc
 
@@ -370,7 +370,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This work may not capture the full range of human emotions in the text due to the lower number of classes.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **16. E158** · *Hyperedge:* gpt generated item · base diagnostic description · capture
 
@@ -380,7 +380,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* In contrast, astrology-based facets showed weaker internal consistency, and cluster-level alphas for the four classical elements were lower.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **17. E028** · *Hyperedge:* success human be unremarkable · gpt 3 performance · suggest · sensitivity real world knowledge body movement involve self defense diversity opinion vegetarian diet scissor could be use remove stain item clothing
 
@@ -390,7 +390,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* GPT‐3's success here may be an example of the so‐called emergent capacities of exhaustively trained LLMs to develop internal representations of commonsense or cultural knowledge.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **18. E123** · *Hyperedge:* context window llm
 
@@ -400,7 +400,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Follow-up work may address such gap.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **19. E133** · *Hyperedge:* harness large scale self supervised representation · propose system · integrate · two transformer based backbone wavlm audio encoding roberta text
 
@@ -408,7 +408,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* The resulting embedding sequence is processed by a deep stack of Transformer layers, where multi-head self-attention captures long-range contextual interactions and position-wise feed-forward networks iteratively refine representations, supported by residual connections and normalization for stable optimization.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **20. E131** · *Hyperedge:* modality model temporal dependency · use · transformer model · instead lstms
 
@@ -416,7 +416,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Finally the concatenated features are passed through the fully-connected layers to make predictions; (5) BIMHA mainly consists of two parts: inter-modal interaction and inter-bimodal interaction, where the outer product is first used to represent three pairs of bimodal global features and then the bimodal attention is calculated via an extended multi-head attention mechanism; (6) CMHA where the core is connecting multiple multi-head attention modules in series, to model the interactions between two unimodal feature sequences first and then with the third one.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ x] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 ---
 
@@ -437,7 +437,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Within the scope of internalizing symptoms and suicidality, studies have analyzed social media posts, text responses and essays, and text messages and conversations, as well as clinical interview and psychotherapy transcripts, collectively yielding meaningful insight into depression, anxiety, and suicidality symptoms, profiles, and trajectories.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **2. E036** · *Hyperedge:* experience direct world · llm · train text · lack
 
@@ -447,7 +447,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Recent evidence complicates attribution further: in human–AI collaborative problem-solving, the quality of social interaction rather than the perceived cognitive utility of the AI predicted positive affective experiences, and this affective pathway was linked specifically to convergent rather than divergent thinking.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ x] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **3. E032** · *Hyperedge:* generative ai tool chatgpt
 
@@ -457,7 +457,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Cognitive models of human creativity, such as a12369561r20 triadic model, emphasise the critical role of inhibitory control and metacognitive monitoring in enabling the generation of novel ideas.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ x] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **4. E096** · *Hyperedge:* our ai suggest platform chatgpt · use ai content user be train · allow control · user
 
@@ -467,7 +467,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We recommend future research with general AI platforms specifically highlights tools with this privacy feature to ensure uniformity and enhanced security; (e) We note that, while AI was positioned as a tool to facilitate self-guided CBT, its use should not be misconstrued as equivalent to professional mental health advice where there is unique capacity to provide nuanced, clinical judgment or adapt dynamically to complex psychological needs.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ x] none
 
 **5. E008** · *Hyperedge:* multimodal advanced technique self supervised pre training confidence aware pseudo label filtering strict threshold iterative refinement integration llm generation feature alignment · integrate
 
@@ -477,7 +477,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These efforts will solidify the model’s standing as a prominent method in affective computing and broaden its suitability for a wider range of scenarios and domains.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **6. E061** · *Hyperedge:* use · pre trained bert based ner model biobert bert clinical adverse drug event
 
@@ -487,7 +487,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These models then generate labels and start/end positions for each named entity in the text.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **7. E110** · *Hyperedge:* mother answer want recipe cooking medicine · chatgpt · can easily get
 
@@ -497,7 +497,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This focus on daily integration and emotional reassurance may reflect older adults’ lived experiences with routine, dependency, and the need for emotional continuity in later life.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **8. E125** · *Hyperedge:* call · gpt 4 · api · python based backend · datum processing
 
@@ -507,7 +507,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Figure 4 illustrates its front−end interface, and we named it “Mind Guardian” to humanize the AI and reduce psychological distance.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **9. E143** · *Hyperedge:* average · gemini inference · year · extraversion 0%2e21 0%2e25 openness 0%2e19 disattenuate 0%2e29
 
@@ -517,7 +517,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For GPT‐4o, correlations at T 0 ranged from ρ   0.11 (disattenuated ρ   0.15, Neuroticism) to ρ   0.18 (disattenuated ρ   0.28, Openness), while at T −1, they ranged from ρ   0.11 (disattenuated ρ   0.14, Conscientiousness) to ρ   0.21 (disattenuated ρ   0.25, Extraversion).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **10. E141** · *Hyperedge:* use · llm · chatbot · simulate behavior mental health client
 
@@ -527,7 +527,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We used 2 distinct prompt configurations to generate 2 types of virtual clients: one simulating the experience of depression and the other representing individuals coping with generalized anxiety disorder (GAD).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **11. E070** · *Hyperedge:* observe result see bert based distilbert model show high prediction success label presence dataset top correct option be predict majority time rate decrease less · bert based model · distilbert model do · label bottom · label correct · label · predict only · majority time
 
@@ -537,7 +537,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For the RoBERTa-based and CRF-based approaches, we see that the results are more consistent, with the RoBERTa-based model predicting the correct label the majority of times for 7 out of the 11 least present labels, and the CRF-based approach doing the same for 8 labels.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **12. E064** · *Hyperedge:* chatgpt midjourney · operate · text to text text to image · basis
 
@@ -545,7 +545,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > **ChatGPT and MidJourney operate on text-to-text and text-to-image bases, requiring users to input prompts, while Soundful allowed participants to create music by selecting options from its user interface (the text-to-music functionality was not available in a user-friendly format at the time of conducting this study, although such features have since been developed).**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **13. E045** · *Hyperedge:* cost storage space no monetary · require · roberta bert
 
@@ -555,7 +555,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Performance evaluation using the AUROC for binary classification yielded insightful comparisons, as shown in Table 6.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **14. E157** · *Hyperedge:* ai therapy group chatgpt
 
@@ -563,7 +563,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Changes in well-being scores were not significant in any group.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] C4 no LLM  [ ] none
 
 **15. E101** · *Hyperedge:* three transformer model mbert banglabert xlm · be assess · ref002003 · utilize variety dl ml model corpus bemoc
 
@@ -573,7 +573,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This work may not capture the full range of human emotions in the text due to the lower number of classes.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **16. E158** · *Hyperedge:* gpt generated item · base diagnostic description · capture
 
@@ -583,7 +583,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* In contrast, astrology-based facets showed weaker internal consistency, and cluster-level alphas for the four classical elements were lower.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **17. E028** · *Hyperedge:* success human be unremarkable · gpt 3 performance · suggest · sensitivity real world knowledge body movement involve self defense diversity opinion vegetarian diet scissor could be use remove stain item clothing
 
@@ -593,7 +593,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* GPT‐3's success here may be an example of the so‐called emergent capacities of exhaustively trained LLMs to develop internal representations of commonsense or cultural knowledge.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ x] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **18. E123** · *Hyperedge:* context window llm
 
@@ -603,7 +603,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Follow-up work may address such gap.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 **19. E133** · *Hyperedge:* harness large scale self supervised representation · propose system · integrate · two transformer based backbone wavlm audio encoding roberta text
 
@@ -611,7 +611,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* The resulting embedding sequence is processed by a deep stack of Transformer layers, where multi-head self-attention captures long-range contextual interactions and position-wise feed-forward networks iteratively refine representations, supported by residual connections and normalization for stable optimization.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [x ] none
 
 **20. E131** · *Hyperedge:* modality model temporal dependency · use · transformer model · instead lstms
 
@@ -619,7 +619,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Finally the concatenated features are passed through the fully-connected layers to make predictions; (5) BIMHA mainly consists of two parts: inter-modal interaction and inter-bimodal interaction, where the outer product is first used to represent three pairs of bimodal global features and then the bimodal attention is calculated via an extended multi-head attention mechanism; (6) CMHA where the core is connecting multiple multi-head attention modules in series, to model the interactions between two unimodal feature sequences first and then with the third one.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] C4 no LLM  [ ] none
 
 ---
 
@@ -643,7 +643,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Within the scope of internalizing symptoms and suicidality, studies have analyzed social media posts, text responses and essays, and text messages and conversations, as well as clinical interview and psychotherapy transcripts, collectively yielding meaningful insight into depression, anxiety, and suicidality symptoms, profiles, and trajectories.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ x] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [x ] none
 
 **2. E036** · *Hyperedge:* experience direct world · llm · train text · lack
 
@@ -653,7 +653,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Recent evidence complicates attribution further: in human–AI collaborative problem-solving, the quality of social interaction rather than the perceived cognitive utility of the AI predicted positive affective experiences, and this affective pathway was linked specifically to convergent rather than divergent thinking.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ x] J3 errs, is limited or does harm  [x ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **3. E032** · *Hyperedge:* generative ai tool chatgpt
 
@@ -663,7 +663,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Cognitive models of human creativity, such as a12369561r20 triadic model, emphasise the critical role of inhibitory control and metacognitive monitoring in enabling the generation of novel ideas.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [x ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **4. E096** · *Hyperedge:* our ai suggest platform chatgpt · use ai content user be train · allow control · user
 
@@ -673,7 +673,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We recommend future research with general AI platforms specifically highlights tools with this privacy feature to ensure uniformity and enhanced security; (e) We note that, while AI was positioned as a tool to facilitate self-guided CBT, its use should not be misconstrued as equivalent to professional mental health advice where there is unique capacity to provide nuanced, clinical judgment or adapt dynamically to complex psychological needs.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [x ] J4 needs human oversight  [ ] J5 open  [ x] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **5. E008** · *Hyperedge:* multimodal advanced technique self supervised pre training confidence aware pseudo label filtering strict threshold iterative refinement integration llm generation feature alignment · integrate
 
@@ -683,7 +683,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These efforts will solidify the model’s standing as a prominent method in affective computing and broaden its suitability for a wider range of scenarios and domains.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [x ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [x ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **6. E061** · *Hyperedge:* use · pre trained bert based ner model biobert bert clinical adverse drug event
 
@@ -693,7 +693,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* These models then generate labels and start/end positions for each named entity in the text.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ x] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **7. E110** · *Hyperedge:* mother answer want recipe cooking medicine · chatgpt · can easily get
 
@@ -703,7 +703,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This focus on daily integration and emotional reassurance may reflect older adults’ lived experiences with routine, dependency, and the need for emotional continuity in later life.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[x ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **8. E125** · *Hyperedge:* call · gpt 4 · api · python based backend · datum processing
 
@@ -713,7 +713,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Figure 4 illustrates its front−end interface, and we named it “Mind Guardian” to humanize the AI and reduce psychological distance.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ x] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **9. E143** · *Hyperedge:* average · gemini inference · year · extraversion 0%2e21 0%2e25 openness 0%2e19 disattenuate 0%2e29
 
@@ -723,7 +723,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For GPT‐4o, correlations at T 0 ranged from ρ   0.11 (disattenuated ρ   0.15, Neuroticism) to ρ   0.18 (disattenuated ρ   0.28, Openness), while at T −1, they ranged from ρ   0.11 (disattenuated ρ   0.14, Conscientiousness) to ρ   0.21 (disattenuated ρ   0.25, Extraversion).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [x] none / note: authors do not provide any interpretation to the values
 
 **10. E141** · *Hyperedge:* use · llm · chatbot · simulate behavior mental health client
 
@@ -733,7 +733,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* We used 2 distinct prompt configurations to generate 2 types of virtual clients: one simulating the experience of depression and the other representing individuals coping with generalized anxiety disorder (GAD).
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [x ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **11. E070** · *Hyperedge:* observe result see bert based distilbert model show high prediction success label presence dataset top correct option be predict majority time rate decrease less · bert based model · distilbert model do · label bottom · label correct · label · predict only · majority time
 
@@ -743,7 +743,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* For the RoBERTa-based and CRF-based approaches, we see that the results are more consistent, with the RoBERTa-based model predicting the correct label the majority of times for 7 out of the 11 least present labels, and the CRF-based approach doing the same for 8 labels.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [x ] J6 people adapt it to the task  [x ] J7 mixed  [ ] none
 
 **12. E064** · *Hyperedge:* chatgpt midjourney · operate · text to text text to image · basis
 
@@ -751,7 +751,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > **ChatGPT and MidJourney operate on text-to-text and text-to-image bases, requiring users to input prompts, while Soundful allowed participants to create music by selecting options from its user interface (the text-to-music functionality was not available in a user-friendly format at the time of conducting this study, although such features have since been developed).**
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [x ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **13. E045** · *Hyperedge:* cost storage space no monetary · require · roberta bert
 
@@ -761,7 +761,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Performance evaluation using the AUROC for binary classification yielded insightful comparisons, as shown in Table 6.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [x ] J7 mixed  [ ] none
 
 **14. E157** · *Hyperedge:* ai therapy group chatgpt
 
@@ -769,7 +769,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Changes in well-being scores were not significant in any group.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **15. E101** · *Hyperedge:* three transformer model mbert banglabert xlm · be assess · ref002003 · utilize variety dl ml model corpus bemoc
 
@@ -779,7 +779,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* This work may not capture the full range of human emotions in the text due to the lower number of classes.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **16. E158** · *Hyperedge:* gpt generated item · base diagnostic description · capture
 
@@ -789,7 +789,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* In contrast, astrology-based facets showed weaker internal consistency, and cluster-level alphas for the four classical elements were lower.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [x ] J7 mixed  [ ] none
 
 **17. E028** · *Hyperedge:* success human be unremarkable · gpt 3 performance · suggest · sensitivity real world knowledge body movement involve self defense diversity opinion vegetarian diet scissor could be use remove stain item clothing
 
@@ -799,7 +799,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* GPT‐3's success here may be an example of the so‐called emergent capacities of exhaustively trained LLMs to develop internal representations of commonsense or cultural knowledge.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ x] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **18. E123** · *Hyperedge:* context window llm
 
@@ -809,7 +809,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Follow-up work may address such gap.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [x ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **19. E133** · *Hyperedge:* harness large scale self supervised representation · propose system · integrate · two transformer based backbone wavlm audio encoding roberta text
 
@@ -817,7 +817,7 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* The resulting embedding sequence is processed by a deep stack of Transformer layers, where multi-head self-attention captures long-range contextual interactions and position-wise feed-forward networks iteratively refine representations, supported by residual connections and normalization for stable optimization.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ x] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
 **20. E131** · *Hyperedge:* modality model temporal dependency · use · transformer model · instead lstms
 
@@ -825,5 +825,5 @@ marked. Cards changed after round 1 (RL-683): R3, P1, P2, C2, C3, J4, J5; new: R
 >
 > *After:* Finally the concatenated features are passed through the fully-connected layers to make predictions; (5) BIMHA mainly consists of two parts: inter-modal interaction and inter-bimodal interaction, where the outer product is first used to represent three pairs of bimodal global features and then the bimodal attention is calculated via an extended multi-head attention mechanism; (6) CMHA where the core is connecting multiple multi-head attention modules in series, to model the interactions between two unimodal feature sequences first and then with the third one.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [ ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human oversight  [ ] J5 open  [x ] J6 people adapt it to the task  [ ] J7 mixed  [ ] none
 
