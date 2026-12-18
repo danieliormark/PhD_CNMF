@@ -77,7 +77,7 @@ So these are two different things, and following your wish for splits, I propose
 | C2 other models or benchmarks (clarified) | Only when another model, version or benchmark is named. A performance score alone (recall, F1) is R6, not C2. | E129 (your note) |
 | C3 established practice (narrowed) | Named non-LLM methods, tools or services: rating scales, usual therapy, rule-based systems, projective tests, a search engine. | E011, E149, E015 |
 | **C4** without the LLM (*new*) | The same people or task with vs without the LLM: a no-LLM condition, before vs after adoption, students with vs without AI. | E046, E147, E086, E091, E082 |
-| J4 needs human oversight (narrowed) | The text argues that people must check, supervise, regulate or stay responsible for it. This is a verdict. | E042 ("caution is advised"), E057, E160 |
+| J4 needs human oversight (narrowed) | The text argues that people must check, supervise, regulate or stay responsible for it. This is a verdict. | E042 ("caution is advised"), E057 |
 | **J6** people adapt it to the task (*new*) | People shape it to work: prompting, fine-tuning, added layers, in-context examples, retrieval. This describes practice and can be ticked without any verdict. | E024, E011, E111, E129 |
 | J5 open (narrowed) | The text calls the verdict uncertain or not yet known, or says research is needed. | E099 ("Future work is needed"), E142 |
 | **J7** mixed (*new*) | The text weighs benefits against limits ("opportunities and challenges", "outperforms most people but cannot match crowds"). Tick J1/J2 and J3 as well where they are stated. | E136, E084 |
