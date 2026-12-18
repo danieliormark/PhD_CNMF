@@ -25,3 +25,8 @@ otherwise). *Expected higher than in the other three communities*: OpenAlex subf
 the interval includes 0; *not met* otherwise. Subfields that stand out without being expected are reported as exploration, not as confirmation.
 Concepts (OpenAlex's deprecated classification) are a robustness check: the same expectations, read on level-1 concepts with the nearest
 names, without a separate rule.
+
+**Nearest level-1 concepts** (added after the fetch, still before any count per community; chosen from the overall list of level-1 concepts with
+score ≥ 0.3): c0 Cognitive psychology, Linguistics, Cognitive science, Neuroscience; c1 Clinical psychology, Psychiatry, Human–computer
+interaction, Psychotherapist; c2 Developmental psychology, Medical education, Mathematics education, Pedagogy (no level-1 concept for
+sociology: Sociology is level 0); c3 Artificial intelligence, Natural language processing, Speech recognition, Computer vision, Machine learning.
