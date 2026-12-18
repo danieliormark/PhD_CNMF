@@ -4123,3 +4123,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-682 — Owner approved the P1 change and asked for splits rather than renamings. Proposed new traits R6, C4, J6, J7 and narrowed R3, C3, J4, J5; not yet decided.]*
 
 *[2026-12-18, RL-683 — Owner approved round-2 cards (new R6, C4, J6, J7; narrowed R3, C3, J4, J5; clarified P2, C2). Round-2 form `qualitative_analysis/marking_owner_round2.md`, 20 fresh excerpts (seed 682).]*
+
+*[2026-12-18, RL-684 — Assistant re-marked all 160 with round-2 cards (RDS, sha256 in RL-684). Next: owner marks round-2 form, then agreement on the 20 fresh excerpts.]*

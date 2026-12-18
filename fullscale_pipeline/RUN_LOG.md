@@ -9793,3 +9793,9 @@ non-LLM practice), J4 (argued oversight), J5 (open); clarified P2 (participants 
 (RL-682). Form `qualitative_analysis/marking_owner_round2.md` by `fit/marking_form_round2_rl683.py`: 20 excerpts, seed 682, drawn from the 120
 not in round 1 (`marking_sample_round2.json`): E080 E036 E032 E096 E008 E061 E110 E125 E143 E141 E070 E064 E045 E157 E101 E158 E028 E123 E133
 E131. Assistant re-marks all 160 with the revised cards (kept on RDS until the owner is done).
+
+### RL-684 — 2026-12-18 — Assistant's round-2 marks done (not on GitHub)
+All 160 excerpts re-marked with the round-2 cards (RL-683; R1–R6, P1–P3, C1–C4, J1–J7; N unchanged) after the round-2 form was published.
+RDS `m1_fits/stage4/_analysis/qualitative_marks_rl683/assistant_marks_round2.txt` sha256
+ddecffedfceab1956b04df7f492473f31455427a73d544c6d90c8474966177ea. Counts withheld until the owner's round-2 marking is done. Round-2 agreement
+uses only the 20 fresh excerpts (the round-1 40 were re-marked after seeing the owner's round-1 marks).
