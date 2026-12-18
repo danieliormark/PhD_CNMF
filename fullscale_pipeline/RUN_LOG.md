@@ -9916,3 +9916,20 @@ in Education +11, Ethics and Social Impacts of AI +6, Technostress +4; c0 Topic 
 Bilingualism, Categorization (+5 to +6). Concepts: 15 / 17 nearest concepts positive in core articles, 13 with interval above 0 (authors ≥ 10 works 16 / 17, 14). Expected subfields: core articles 11 / 14 positive, 8 met; core authors ≥ 10 works 14 / 14 positive, 12 met. Report RDS
 `openalex_rl694/patterns_rl694.md` (md5 3c2ab2b6), json beside it. Saved fits only; 15 s. Caveats: article topics from the same articles'
 titles and abstracts; author topics capped at 5, whole careers incl. our articles; c1 and c2 each compared with a rest that contains the other.
+
+### RL-695 — 2026-12-18 — OpenAlex context: owner's questions; two corrections to RL-694; plan proposed (no analysis)
+Owner raised: (1) core definition (top 100? share = 1 or > 0.89?); (2) expectations chosen by judgement instead of scanning all topics;
+(3) correction for multiple comparisons; (4) beyond one-vs-three specificity: overall distribution, shared / absent topics, primary vs
+non-primary topics, co-presence and embeddings. Owner: "You do not need to make any analysis now".
+Facts checked (no analysis): OpenAlex documentation (help.openalex.org works attributes, Topics page, read 2026-12-18): `topics` = the three
+most likely topics, score = calibrated probability that the topic is the work's MAIN topic, so 2nd and 3rd are runner-up guesses; concepts
+deprecated (ancestors included, low precision); classifier changed in October 2026 (old: title, abstract, citations, journal; new: title and
+abstract). Our cache (2026-10-24): 2nd-topic score median 0.031 (< 0.05 for 56 %), 3rd 0.004 (81 %). Fresh fetch of 100 random works (1 call):
+primary topic same 99 / 100, primary subfield same 86 / 100 (topic → subfield mapping changed; 14 / 100 now outside Psychology).
+**Correction 1:** RL-694 measures 1–3 counted all three topics as present; runner-up topics should be weighted by score or left out (measure 4
+used the primary topic and is unaffected; author topic counts also include runner-ups). RL-694 measure-1/2/3 figures to be recomputed before use.
+**Correction 2:** subfield results depend on the hierarchy version; the October cache is the version that selected the data set.
+Share thresholds (reported fit, articles; share ≥ θ alone / with stable ≥ 0.8): 0.5: 438 448 472 745 / 220 243 298 534; 0.89: 244 372 414 599 /
+148 229 280 468; 0.99: 211 334 386 546 / 131 219 267 435; none exactly 1. The stability gate removes more than a stricter share threshold.
+Plan proposed to the owner (order, decisions needed): see ROLLING_NOTES latest output. Specificity check of RL-694 withdrawn in favour of the
+full scan with FDR control.

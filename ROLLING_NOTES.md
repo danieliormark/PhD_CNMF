@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–694)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–695)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -57,14 +57,16 @@
 * **2026-12-18:** key opened; trait profiles per community (RL-691).
 * **2026-12-18:** step-5 reading files per community made (RL-692).
 * **2026-12-18:** ranked lists without sentences per community (RL-693).
-* **2026-12-18:** OpenAlex context: subfields/concepts per community, expectations first (RL-694, latest output below). Key: env var only, never in files. **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
+* **2026-12-18:** OpenAlex context: subfields/concepts per community, expectations first (RL-694). Key: env var only, never in files.
+* **2026-12-18:** owner's questions on OpenAlex analysis; two corrections to RL-694; plan proposed (RL-695, latest output below). **Waiting for the owner:** decisions on the plan. **Waiting for the owner:** descriptions and labels; choice of Name check (convert owner's Name codes vs 20-excerpt form).
 
-## Latest output (2026-12-18, OpenAlex context; RL-694)
+## Latest output (2026-12-18, OpenAlex plan; RL-695)
 
-OpenAlex context (RL-694): expectations pushed first (commits 80360cc, c2e2c5d), then authors and concepts fetched (256 calls; 9,415 of 9,419 author IDs, all 2,136 works; merged IDs resolved), then measures 1–4. Report on RDS: m1_fits/stage4/_analysis/openalex_rl694/patterns_rl694.md.
-
-- Overall: subfields differ by community far beyond chance. Core articles, primary-topic subfield: Cramér's V 0.236 against 0.061 under shuffled labels (95th percentile 0.080). Flagged subfield comparisons: articles 32 of 86 (2.1 by chance); authors with ≥ 10 works 85 of 369 (9.2).
-- Expectations (core articles): c0 3 of 3 met (Experimental and Cognitive Psychology +7, Language and Linguistics +3, Cognitive Neuroscience +7 points); c3 3 of 4 (Artificial Intelligence +21, Computer Vision +3, Signal Processing +4; Information Systems −5, it is higher in c2); c1 1 of 4 (Health Informatics +13; Clinical Psychology and Psychiatry not higher in articles but higher among c1's authors, +5 each); c2 1 of 3 (Education +4; the other two positive, intervals include 0; both met among authors).
-- Topic level: c3 Mental Health via Writing (+35), Sentiment Analysis (+28), Emotion and Mood Recognition (+25); c1 Digital Mental Health Interventions (+28), Social Robot Interaction (+21), mHealth, speech and dialogue systems, psychotherapy; c2 shares c1's top three, plus AI in Education (+11), Ethics and Social Impacts of AI (+6), Technostress (+4); c0 topic modelling, reading, language and bilingualism, categorisation.
-- Concepts check agrees: 15 of 17 nearest concepts higher in the expected community (articles), 13 with the interval above 0; among authors with ≥ 10 works 16 and 14.
-- Caveats: article topics come from the same articles' titles and abstracts (partly external); author topics are the top 5 over whole careers; field is Psychology for all articles by selection.
+RL-695 (no analysis): owner's four points sorted; two corrections to RL-694 from the OpenAlex documentation.
+- Correction 1: OpenAlex's 2nd and 3rd topics are runner-up guesses for the main topic (median scores 0.03 and 0.004), not extra themes; RL-694 measures 1–3 counted them as present. Fix: primary topic, or each topic weighted by its score.
+- Correction 2: topic → subfield mapping changed since the October cache (100-work check: same primary topic 99, same subfield 86). Proposal: freeze the October version (the one that selected the data set).
+- (1) Core is not top 100: share ≥ 0.5 AND same main community in ≥ 80 % of 94 fits (220–534). Shares are sharp (none exactly 1; ≥ 0.99 for 211–546), so a 0.89 threshold changes little; the stability gate matters more. Proposal: thresholds 0.5 / 0.7 / 0.9 with the gate, plus the threshold-free weighted measure.
+- (2) Agreed: full scan is the main analysis; RL-694 expectations stay as a small pre-registered side result; new confirmation by split sample and by authors' career topics.
+- (3) Yes: Benjamini–Hochberg FDR per family, two-sided, prefilter on overall counts.
+- (4) Profile matrix, pattern classes (which communities share / lack a topic), correspondence analysis; runner-up topics as boundary pairs and bordering fields; embeddings optional (data-driven topic themes, Rao–Stirling diversity).
+- Order: decisions → corrected scan → distribution and patterns → runner-up topics → confirmation → optional embeddings. Awaiting owner's decisions.
