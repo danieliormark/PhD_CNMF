@@ -9799,3 +9799,14 @@ All 160 excerpts re-marked with the round-2 cards (RL-683; R1–R6, P1–P3, C1�
 RDS `m1_fits/stage4/_analysis/qualitative_marks_rl683/assistant_marks_round2.txt` sha256
 ddecffedfceab1956b04df7f492473f31455427a73d544c6d90c8474966177ea. Counts withheld until the owner's round-2 marking is done. Round-2 agreement
 uses only the 20 fresh excerpts (the round-1 40 were re-marked after seeing the owner's round-1 marks).
+
+### RL-685 — 2026-12-18 — Round-2 agreement; owner proposes collective entities
+Owner finished `marking_owner_round2.md` (20 excerpts); notes on E080 (People: "collective entities (e.g. other scientists, governments,
+journals, growing body of work)"), E064 (Role: "general description of models capacities; maybe require a new trait"), E080/E036/E143 Role
+unsure, E143 Judgement none explained. `fit/marking_parse_rl681.py` (form path argument) and `fit/marking_agreement_rl681.py` (round2 mode;
+n/a when a trait is never ticked) extended; round-1 output byte-identical (md5 76462b2f…). 4 unsure marks; 3 of 4 inside the owner's
+alternatives. Pooled kappa round 1 → round 2 (unsure left out, 95% item bootstrap): Role 0.51 → 0.46 [0.30, 0.59], People 0.54 → 0.67
+[0.40, 0.86], Comparison 0.65 → 0.82 [0.59, 1.00], Judgement 0.45 → 0.51 [0.32, 0.68]; all intervals overlap. Patterns: R1 assistant-only 5
+(results-only excerpts), R3 owner-only 5 (R3 with R6), People 7/7 assistant-only (generic humans, passing "we", cited team), J6 owner-only 5
+(system integration), J3 assistant-only 4 (beside J7; null result). Proposed (awaiting owner): new P4 collective/institutional actors, P1 =
+own authors acting on the LLM; new R7 described as a technology; clarified P2, R1, R3/R6, J6, J7; final round 3 (20 fresh excerpts), then freeze.

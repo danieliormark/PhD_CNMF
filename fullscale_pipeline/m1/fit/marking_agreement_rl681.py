@@ -1,16 +1,18 @@
 """RL-681: owner vs assistant trait agreement. Per trait: 2x2 counts, % agreement, Cohen kappa with 95% bootstrap
 interval (items resampled, 2000 draws, seed 680), positive agreement 2a/(2a+b+c); pooled = all item x trait cells of a question.
 Modes: certain_only drops items the owner marked as unsure (>=2 ticks with a note, or a trait ticked with none); literal keeps all.
-Usage: python fit/marking_agreement_rl681.py OWNER.json MARKS_DIR   (assistant marks stay on RDS)"""
+Usage: python fit/marking_agreement_rl681.py OWNER.json MARKS_DIR [round2]   (RL-685: round2 = revised traits, round-2 marks)   (assistant marks stay on RDS)"""
 import json,random,sys
 own=json.load(open(sys.argv[1])); M=sys.argv[2]
+R2=len(sys.argv)>3 and sys.argv[3]=='round2'
 Q={'Role':['R1','R2','R3','R4','R5'],'People':['P1','P2','P3'],'Comparison':['C1','C2','C3'],'Judgement':['J1','J2','J3','J4','J5'],'Titles':['TT1','TT2','TT3','TT4']}
+if R2: Q={'Role':['R1','R2','R3','R4','R5','R6'],'People':['P1','P2','P3'],'Comparison':['C1','C2','C3','C4'],'Judgement':['J1','J2','J3','J4','J5','J6','J7']}
 qi={'Role':1,'People':2,'Comparison':3,'Judgement':4}
 me={}
-for l in open(M+'/assistant_marks_excerpts.txt'):
+for l in open(M+('/assistant_marks_round2.txt' if R2 else '/assistant_marks_excerpts.txt')):
     e,r=l.split(' ',1); parts=[p.split() for p in r.split('|')]
     for q,i in qi.items(): me[(q,e)]=set(parts[i])-{'-'}
-for l in open(M+'/assistant_marks_titles.txt'):
+for l in (open(M+'/assistant_marks_titles.txt') if not R2 else []):
     t,*r=l.split(); me[('Titles',t)]=set(r)-{'-'}
 def kappa(a,b,c,d):
     n=a+b+c+d; po=(a+d)/n; pe=((a+b)*(a+c)+(c+d)*(b+d))/n/n
@@ -26,6 +28,7 @@ def boot(items,fn,B=2000):
         s=[items[rnd.randrange(len(items))] for _ in items]
         k=fn(s)
         if k==k: v.append(k)
+    if not v: return float("nan"),float("nan")
     v.sort(); return v[int(.025*len(v))],v[int(.975*len(v))-1]
 res={}
 for mode in ['certain_only','literal']:

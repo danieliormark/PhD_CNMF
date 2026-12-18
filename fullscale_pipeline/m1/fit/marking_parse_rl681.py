@@ -1,8 +1,8 @@
 """RL-681: parse the owner's marking form (qualitative_analysis/marking_owner.md) into JSON.
 A box counts as ticked when anything (x or 1) is inside the brackets; [] and [ ] are not ticks.
-Usage: python fit/marking_parse_rl681.py OUT.json   (run from the repo root)"""
+Usage: python fit/marking_parse_rl681.py OUT.json [FORM.md]   (RL-685: optional form path)   (run from the repo root)"""
 import re,json,sys
-L=open('qualitative_analysis/marking_owner.md').read().split('\n')
+L=open(sys.argv[2] if len(sys.argv)>2 else 'qualitative_analysis/marking_owner.md').read().split('\n')
 sec=None; cur=None; out={}; odd=[]
 for i,l in enumerate(L):
     m=re.match(r'^## (\w+)',l)
