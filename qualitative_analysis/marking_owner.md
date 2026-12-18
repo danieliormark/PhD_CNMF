@@ -257,7 +257,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The ‘black box’ nature of LLMs presents another ethical challenge, as the opacity of AI decision-making can make it difficult for clinicians to trust these models or understand their outputs.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [x ] R5 a social phenomenon  [ ] none
 
 **26. E075** · *Hyperedge:* llm · llm can produce humor than average person extent · humor · average person · understand
 
@@ -267,7 +267,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future research may fruitfully explore this issue.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **27. E012** · *Hyperedge:* two model · be evaluate · simple rnn language model multi task
 
@@ -277,7 +277,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Overall, results are varied both between tasks and, for a single benchmark, between different lexical items: a result that, as the authors say “would not be expected if its syntactic representations were fully abstract.” The outcome is however perfectly reasonable in a usage-based framework, if we think of abstraction as induced by the association of specific lexical items with grammatical structure and intentions.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **28. E042** · *Hyperedge:* llm powered robot
 
@@ -287,7 +287,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Due to the opaque and sometimes inconsistent nature of LLM outputs, caution is advised when integrating them into social robots.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **29. E046** · *Hyperedge:* students · offload · chatgpt · polish result bit get rid em dash
 
@@ -297,7 +297,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* I’m an epidemiologist working for a local health department in a team building disease surveillance capacity.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [x ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [] R4 helps people directly  [x ] R5 a social phenomenon  [ ] none
 
 **30. E103** · *Hyperedge:* basic mentalroberta model · allocate · large proportion attention · word
 
@@ -307,7 +307,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The multi-task fusion models generally maintained the same rank order of these categories but exhibited variations in the percentage of attended words compared to the basic model.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **31. E088** · *Hyperedge:* tf idf svm bert
 
@@ -317,7 +317,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Performance scores for level 2 tasks, which we assumed to rely on detection of a larger and more varied set of keywords, were generally around.75, with some better exceptions.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none / note: not clear whether 1 or 3
 
 **32. E108** · *Hyperedge:* bert bv02 · be report · use dataset normalization 0%2e404
 
@@ -327,7 +327,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The best overall WSM value is 95.26%, produced by the “BERT-BV02T” model and the “Before Normalization” dataset.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none / note: not clear whether 1 or 3
 
 **33. E147** · *Hyperedge:* student user · content llm generated · trust
 
@@ -337,7 +337,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We expect this challenge to become even greater as LLMs become further anthropomorphic, persuasive, and potentially even deceptive.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ x] R5 a social phenomenon  [ ] none
 
 **34. E084** · *Hyperedge:* conclusion · gpt 5 mini accuracy · gpt 5 mini accuracy rmet mrmet outperform most human participant ability distribution · accuracy collective · can not match
 
@@ -347,7 +347,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Our findings show that an augmented intelligence strategy, which combines human and AI predictions independently using plurality voting, achieves a level of accuracy that neither AI nor human crowds can reach alone.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ x] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **35. E082** · *Hyperedge:* subject · ai llm gpt 4 · be integrate · application · improve becalm speech processing accuracy
 
@@ -357,7 +357,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We found no evidence of any impact of this change on symptom validation, only on the user experience (see BeCalm usability and acceptability results section).
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [x ] R3 its abilities or behaviour are studied  [ x] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **36. E069** · *Hyperedge:* age personality llm ability generate role play prompt rather than variation · be could confidently attribute · observe difference
 
@@ -367,7 +367,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The same rationale applies to country: all ground truth participants were British, and our prompts reflected this.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ x] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **37. E129** · *Hyperedge:* distribution target class provide demonstration reflect · suggest able recognize · llm · symptom transition
 
@@ -377,7 +377,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Recall for the more depressed class also improves with age similarity (from 0.28 to 0.50), indicating that demographically closer examples may provide more relevant behavioral reference points, though this pattern does not hold for the less depressed class.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[x ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **38. E159** · *Hyperedge:* application llm mental health
 
@@ -385,7 +385,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **Therefore, the application of LLMs in mental health is expanding across diverse domains.**
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [x ] R4 helps people directly  [ x] R5 a social phenomenon  [ ] none
 
 **39. E095** · *Hyperedge:* percent · percent be misclassifie · be correctly predict · llm model
 
@@ -395,7 +395,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Among responses scored as 1, 88% (121/138) were correctly predicted as 1, while 12% (17/138) were misclassified as 2.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ x] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 **40. E057** · *Hyperedge:* llm reasoning process
 
@@ -405,7 +405,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Humans can select and refine these outputs to ensure they align with the patient’s specific situation.
 
-[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ ] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
+[ ] R1 part of the authors' model  [ ] R2 does research work in place of a person  [ x] R3 its abilities or behaviour are studied  [ ] R4 helps people directly  [ ] R5 a social phenomenon  [ ] none
 
 ---
 
@@ -425,7 +425,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For more details on the exact choice, and relation to alternative metrics (e.g., GPT-3 or cloze probabilities) see Methods and Discussion.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **2. E137** · *Hyperedge:* datum support compliance relevant protection law health insurance portability accountability act hipaa · pursue · llm
 
@@ -435,7 +435,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Human mental health providers establish trusting relationships with those with whom they work and are obligated to ensure that the nature of the trusting provider-patient relationship does not lead to exploitation or harm.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **3. E099** · *Hyperedge:* language model low perplexity · be necessarily · well match human behavior
 
@@ -445,7 +445,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future work is needed to test whether our results generalize to different language models and conversation corpora, but our findings of significant fixed effects when including word‐ and participant‐level random effects suggest that the results were not driven by a small number of individual speakers or words.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **4. E091** · *Hyperedge:* open chatgpt support
 
@@ -455,7 +455,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* H2 predicted substantial behavioral reliance under open ChatGPT support, with the reflection condition showing lower acceptance of incorrect AI advice.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **5. E024** · *Hyperedge:* session clear framework understand motivational dynamic · provide · llm
 
@@ -465,7 +465,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* This structured approach allowed the LLM to analyze data consistently and reliably, converting string data into message-based formats that aligned with the nuances of MI.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ x] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **6. E136** · *Hyperedge:* system integration llm robot dialogue · follow
 
@@ -475,7 +475,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* By combining quantitative measures of performance, engagement, and user ratings with qualitative analysis of participant perceptions, this study provides a real-world grounded perspective on the opportunities and challenges of SAR deployment in aging care contexts.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [x ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **7. E027** · *Hyperedge:* final model architecture · see · comprise · input layer variable size preprocessing pre trained albert encoder variation
 
@@ -485,7 +485,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* 10.7717/peerjcs.2104/fig-3 Figure 3 Architecture of the created ALBERT-based model for dimensional emotion recognition.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **8. E142** · *Hyperedge:* model bert · pre train general corpus · will have · predictive power
 
@@ -495,7 +495,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Joining the rising efforts of ML applications and automatization in the health sector, we tackle the problem of machine-learning-aided decision-making in E-mental health research.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **9. E094** · *Hyperedge:* llm powered chatbot
 
@@ -505,7 +505,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* One promising application of LLM chatbots in mental health involves enabling goal pursuit, an aspect of functioning compromised in various mental health conditions, including depression, addiction, and schizophrenia.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **10. E056** · *Hyperedge:* llm · decide · memory usage new movement creation
 
@@ -515,7 +515,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* (b) Comparison of scores with and without feedback.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **11. E138** · *Hyperedge:* chatgpt · chatgpt judge be not significantly correlate · be · inconsistent
 
@@ -525,7 +525,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Indeed, its scores (IV1:; IV2:) did not correlate well with those of the experimenters, and the correlations were not significantly different from zero correlation (from to 0.14; NS, see Table 4).
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [x ] P3 professionals  [ ] none
 
 **12. E107** · *Hyperedge:* llm4cbt naive llm
 
@@ -533,7 +533,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Each data sample contains the conversation between the human patient and the human therapist.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [x ] P2 lay people  [ x] P3 professionals  [ ] none
 
 **13. E086** · *Hyperedge:* start use · genai tool chatgpt similar application
 
@@ -543,13 +543,13 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Each interview lasted between 35 and 48 min.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [x ] P2 lay people  [ ] P3 professionals  [x ] none / note: lay users are assumed as being asked the question, so not sure which to choose
 
 **14. E134** · *Hyperedge:* document minilm l6 v2 sentence transformer model capable capture semantic similarity · use
 
 > **The preprocessed posts were then passed to the BERTopic model following 6 steps: (1) transforming documents into numerical representations using all-MiniLM-L6-v2, a sentence transformer model capable of capturing semantic similarity between documents; (2) using Uniform Manifold Approximation and Projection (UMAP) to reduce the dimensionality of input embeddings, preparing them for topic clustering; (3) applying Hierarchical Density-Based Spatial Clustering of Applications with Noise (HDBSCAN), a hierarchical clustering algorithm, to find the natural groupings or topic structure of the documents; (4) implementing sklearn’s CountVectorizer to convert the collection of documents to a matrix of token counts, namely a bag-of-words representation; (5) adding a c-TF-IDF representation to the BERTopic model, with additional BM-25 weighting to reduce frequent words in topic generation; and (6) fine-tuning the BERTopic representation by adjusting hyperparameters, including n_neighbors, n_components, min_dist, min_cluster_size, and min_samples.**
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **15. E090** · *Hyperedge:* capture · bert · contextual relationship word · word process entire sequence
 
@@ -557,7 +557,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **As mentioned before, CNNs excel at capturing localized patterns in sequential data by making them well suited for text classification, LSTM networks capture long-term dependencies and are effective for modeling sequential data with complex temporal dynamics, and BERT captures contextual relationships between words by processing the entire sequence of words simultaneously.**
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **16. E003** · *Hyperedge:* embed · concrete social robot architecture rule based dialog decision module hybrid xai iai pipeline · architecture needs based self explanatory llm · decision separate explanation layer · knowledge graph intention recognition framework
 
@@ -567,7 +567,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We also examined societal implications, including long-term trust, anthropomorphism and attachment, cross-cultural acceptance, and alignment with emerging regulatory frameworks such as the EU AI Act, particularly for vulnerable populations and public-sector deployments.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **17. E015** · *Hyperedge:* use · llm clinically specialized ml algorithm · assist user complete therapeutic exercise psychoeducation lesson cbt activity
 
@@ -577,7 +577,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The primary aim of the app is to facilitate self-directed engagement with therapeutic materials, enabling patients to independently apply clinically-validated techniques in their daily lives.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ x] P2 lay people  [ ] P3 professionals  [ ] none
 
 **18. E144** · *Hyperedge:* human participant llm
 
@@ -587,7 +587,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We calculated Spearman's correlation coefficient between the words’ AoA and psychological features and the differences in these coefficients between humans and LLMs.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ x] P2 lay people  [] P3 professionals  [ ] none /note: however it is not clear whether human participants were experts or not
 
 **19. E146** · *Hyperedge:* llm vr cbt system
 
@@ -597,7 +597,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Within a CBT framework, we preliminarily examined its short-term intervention effects on academic anxiety among university students.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **20. E148** · *Hyperedge:* be ask draw would probably · chatgpt · picture polar scientist · picture · middle aged man big beard
 
@@ -607,7 +607,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Staff at UNIS told us that they are actively trying to combat these stereotypes, making the student environment more inclusive.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ x] P1 researchers  [ ] P2 lay people  [ x] P3 professionals  [ ] none
 
 **21. E087** · *Hyperedge:* embed process yield · bert based network
 
@@ -617,7 +617,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The result passes through residual blocks, culminating in a BDI-II score prediction.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **22. E111** · *Hyperedge:* german bert model
 
@@ -627,7 +627,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For fine-tuning, a regression head (linear layer) was added on top of the output by implementing BertForSequenceClassification.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **23. E011** · *Hyperedge:* mental health textual datum disorder label task predict subitem · llm different · adapt
 
@@ -635,7 +635,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **This will be achieved by a methodology consisting of the following steps: (1) identify and acquire publicly available mental health datasets that contain textual data and corresponding mental health disorder labels, (2) pre-process and clean the selected dataset to make it suitable for input into LLMs, (3) employ prompt engineering techniques to adapt different LLMs for the task of predicting mental health disorder sub-item labels from textual data, and (4) evaluate the performance of out-of-box LLMs in predicting depression symptoms as marked by individual questionnaire items.**
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **24. E149** · *Hyperedge:* llm core architecture · language understanding generation task · revolve
 
@@ -645,7 +645,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Intelligent Agent systems, by standardizing human-machine interaction, can solve the output instability problem of LLMs caused by prompt input variations.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **25. E150** · *Hyperedge:* bias cultural gender socioeconomic · llm · train dataset lack demographic diversity · may inadvertently reinforce
 
@@ -655,7 +655,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The ‘black box’ nature of LLMs presents another ethical challenge, as the opacity of AI decision-making can make it difficult for clinicians to trust these models or understand their outputs.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ x] P2 lay people  [ ] P3 professionals  [ ] none
 
 **26. E075** · *Hyperedge:* llm · llm can produce humor than average person extent · humor · average person · understand
 
@@ -665,7 +665,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future research may fruitfully explore this issue.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ x] P1 researchers  [x ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **27. E012** · *Hyperedge:* two model · be evaluate · simple rnn language model multi task
 
@@ -675,7 +675,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Overall, results are varied both between tasks and, for a single benchmark, between different lexical items: a result that, as the authors say “would not be expected if its syntactic representations were fully abstract.” The outcome is however perfectly reasonable in a usage-based framework, if we think of abstraction as induced by the association of specific lexical items with grammatical structure and intentions.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **28. E042** · *Hyperedge:* llm powered robot
 
@@ -685,7 +685,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Due to the opaque and sometimes inconsistent nature of LLM outputs, caution is advised when integrating them into social robots.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **29. E046** · *Hyperedge:* students · offload · chatgpt · polish result bit get rid em dash
 
@@ -695,7 +695,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* I’m an epidemiologist working for a local health department in a team building disease surveillance capacity.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [x ] P2 lay people  [ x] P3 professionals  [ ] none
 
 **30. E103** · *Hyperedge:* basic mentalroberta model · allocate · large proportion attention · word
 
@@ -705,7 +705,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The multi-task fusion models generally maintained the same rank order of these categories but exhibited variations in the percentage of attended words compared to the basic model.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **31. E088** · *Hyperedge:* tf idf svm bert
 
@@ -715,7 +715,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Performance scores for level 2 tasks, which we assumed to rely on detection of a larger and more varied set of keywords, were generally around.75, with some better exceptions.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **32. E108** · *Hyperedge:* bert bv02 · be report · use dataset normalization 0%2e404
 
@@ -725,7 +725,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The best overall WSM value is 95.26%, produced by the “BERT-BV02T” model and the “Before Normalization” dataset.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 **33. E147** · *Hyperedge:* student user · content llm generated · trust
 
@@ -735,7 +735,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We expect this challenge to become even greater as LLMs become further anthropomorphic, persuasive, and potentially even deceptive.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ x] P2 lay people  [ ] P3 professionals  [ ] none
 
 **34. E084** · *Hyperedge:* conclusion · gpt 5 mini accuracy · gpt 5 mini accuracy rmet mrmet outperform most human participant ability distribution · accuracy collective · can not match
 
@@ -745,7 +745,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Our findings show that an augmented intelligence strategy, which combines human and AI predictions independently using plurality voting, achieves a level of accuracy that neither AI nor human crowds can reach alone.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [x ] P2 lay people  [x ] P3 professionals  [ ] none /note: it is not clear whether human participants are laymen or experts
 
 **35. E082** · *Hyperedge:* subject · ai llm gpt 4 · be integrate · application · improve becalm speech processing accuracy
 
@@ -755,7 +755,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We found no evidence of any impact of this change on symptom validation, only on the user experience (see BeCalm usability and acceptability results section).
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [x ] P2 lay people  [x ] P3 professionals  [ ] none /note: it is not clear whether human participants are laymen or experts
 
 **36. E069** · *Hyperedge:* age personality llm ability generate role play prompt rather than variation · be could confidently attribute · observe difference
 
@@ -765,7 +765,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The same rationale applies to country: all ground truth participants were British, and our prompts reflected this.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
 
 **37. E129** · *Hyperedge:* distribution target class provide demonstration reflect · suggest able recognize · llm · symptom transition
 
@@ -775,7 +775,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Recall for the more depressed class also improves with age similarity (from 0.28 to 0.50), indicating that demographically closer examples may provide more relevant behavioral reference points, though this pattern does not hold for the less depressed class.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none
 
 **38. E159** · *Hyperedge:* application llm mental health
 
@@ -783,7 +783,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **Therefore, the application of LLMs in mental health is expanding across diverse domains.**
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[x ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ x] none / note: researchers are not directly mentioned but they are those who apply LLMs
 
 **39. E095** · *Hyperedge:* percent · percent be misclassifie · be correctly predict · llm model
 
@@ -793,7 +793,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Among responses scored as 1, 88% (121/138) were correctly predicted as 1, while 12% (17/138) were misclassified as 2.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [x ] P3 professionals  [ ] none
 
 **40. E057** · *Hyperedge:* llm reasoning process
 
@@ -803,7 +803,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Humans can select and refine these outputs to ensure they align with the patient’s specific situation.
 
-[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [ ] none
+[ ] P1 researchers  [ ] P2 lay people  [ ] P3 professionals  [x ] none
 
 ---
 
@@ -823,7 +823,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For more details on the exact choice, and relation to alternative metrics (e.g., GPT-3 or cloze probabilities) see Methods and Discussion.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none / note: not sure if there is any comparison here
 
 **2. E137** · *Hyperedge:* datum support compliance relevant protection law health insurance portability accountability act hipaa · pursue · llm
 
@@ -833,7 +833,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Human mental health providers establish trusting relationships with those with whom they work and are obligated to ensure that the nature of the trusting provider-patient relationship does not lead to exploitation or harm.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **3. E099** · *Hyperedge:* language model low perplexity · be necessarily · well match human behavior
 
@@ -843,7 +843,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future work is needed to test whether our results generalize to different language models and conversation corpora, but our findings of significant fixed effects when including word‐ and participant‐level random effects suggest that the results were not driven by a small number of individual speakers or words.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **4. E091** · *Hyperedge:* open chatgpt support
 
@@ -853,7 +853,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* H2 predicted substantial behavioral reliance under open ChatGPT support, with the reflection condition showing lower acceptance of incorrect AI advice.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **5. E024** · *Hyperedge:* session clear framework understand motivational dynamic · provide · llm
 
@@ -863,7 +863,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* This structured approach allowed the LLM to analyze data consistently and reliably, converting string data into message-based formats that aligned with the nuances of MI.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **6. E136** · *Hyperedge:* system integration llm robot dialogue · follow
 
@@ -873,7 +873,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* By combining quantitative measures of performance, engagement, and user ratings with qualitative analysis of participant perceptions, this study provides a real-world grounded perspective on the opportunities and challenges of SAR deployment in aging care contexts.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **7. E027** · *Hyperedge:* final model architecture · see · comprise · input layer variable size preprocessing pre trained albert encoder variation
 
@@ -883,7 +883,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* 10.7717/peerjcs.2104/fig-3 Figure 3 Architecture of the created ALBERT-based model for dimensional emotion recognition.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **8. E142** · *Hyperedge:* model bert · pre train general corpus · will have · predictive power
 
@@ -893,7 +893,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Joining the rising efforts of ML applications and automatization in the health sector, we tackle the problem of machine-learning-aided decision-making in E-mental health research.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **9. E094** · *Hyperedge:* llm powered chatbot
 
@@ -903,7 +903,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* One promising application of LLM chatbots in mental health involves enabling goal pursuit, an aspect of functioning compromised in various mental health conditions, including depression, addiction, and schizophrenia.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **10. E056** · *Hyperedge:* llm · decide · memory usage new movement creation
 
@@ -913,7 +913,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* (b) Comparison of scores with and without feedback.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **11. E138** · *Hyperedge:* chatgpt · chatgpt judge be not significantly correlate · be · inconsistent
 
@@ -923,7 +923,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Indeed, its scores (IV1:; IV2:) did not correlate well with those of the experimenters, and the correlations were not significantly different from zero correlation (from to 0.14; NS, see Table 4).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ x] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **12. E107** · *Hyperedge:* llm4cbt naive llm
 
@@ -931,7 +931,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Each data sample contains the conversation between the human patient and the human therapist.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **13. E086** · *Hyperedge:* start use · genai tool chatgpt similar application
 
@@ -941,13 +941,13 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Each interview lasted between 35 and 48 min.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [x ] C3 established practice  [x ] none /note: llm use is compared with no llm use so not sure whether to classify it as c3 or none
 
 **14. E134** · *Hyperedge:* document minilm l6 v2 sentence transformer model capable capture semantic similarity · use
 
 > **The preprocessed posts were then passed to the BERTopic model following 6 steps: (1) transforming documents into numerical representations using all-MiniLM-L6-v2, a sentence transformer model capable of capturing semantic similarity between documents; (2) using Uniform Manifold Approximation and Projection (UMAP) to reduce the dimensionality of input embeddings, preparing them for topic clustering; (3) applying Hierarchical Density-Based Spatial Clustering of Applications with Noise (HDBSCAN), a hierarchical clustering algorithm, to find the natural groupings or topic structure of the documents; (4) implementing sklearn’s CountVectorizer to convert the collection of documents to a matrix of token counts, namely a bag-of-words representation; (5) adding a c-TF-IDF representation to the BERTopic model, with additional BM-25 weighting to reduce frequent words in topic generation; and (6) fine-tuning the BERTopic representation by adjusting hyperparameters, including n_neighbors, n_components, min_dist, min_cluster_size, and min_samples.**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **15. E090** · *Hyperedge:* capture · bert · contextual relationship word · word process entire sequence
 
@@ -955,7 +955,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **As mentioned before, CNNs excel at capturing localized patterns in sequential data by making them well suited for text classification, LSTM networks capture long-term dependencies and are effective for modeling sequential data with complex temporal dynamics, and BERT captures contextual relationships between words by processing the entire sequence of words simultaneously.**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **16. E003** · *Hyperedge:* embed · concrete social robot architecture rule based dialog decision module hybrid xai iai pipeline · architecture needs based self explanatory llm · decision separate explanation layer · knowledge graph intention recognition framework
 
@@ -965,7 +965,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We also examined societal implications, including long-term trust, anthropomorphism and attachment, cross-cultural acceptance, and alignment with emerging regulatory frameworks such as the EU AI Act, particularly for vulnerable populations and public-sector deployments.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **17. E015** · *Hyperedge:* use · llm clinically specialized ml algorithm · assist user complete therapeutic exercise psychoeducation lesson cbt activity
 
@@ -975,7 +975,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The primary aim of the app is to facilitate self-directed engagement with therapeutic materials, enabling patients to independently apply clinically-validated techniques in their daily lives.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ x] C3 established practice  [ ] none
 
 **18. E144** · *Hyperedge:* human participant llm
 
@@ -985,7 +985,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We calculated Spearman's correlation coefficient between the words’ AoA and psychological features and the differences in these coefficients between humans and LLMs.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[x ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **19. E146** · *Hyperedge:* llm vr cbt system
 
@@ -995,7 +995,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Within a CBT framework, we preliminarily examined its short-term intervention effects on academic anxiety among university students.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **20. E148** · *Hyperedge:* be ask draw would probably · chatgpt · picture polar scientist · picture · middle aged man big beard
 
@@ -1005,7 +1005,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Staff at UNIS told us that they are actively trying to combat these stereotypes, making the student environment more inclusive.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **21. E087** · *Hyperedge:* embed process yield · bert based network
 
@@ -1015,7 +1015,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The result passes through residual blocks, culminating in a BDI-II score prediction.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **22. E111** · *Hyperedge:* german bert model
 
@@ -1025,7 +1025,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For fine-tuning, a regression head (linear layer) was added on top of the output by implementing BertForSequenceClassification.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **23. E011** · *Hyperedge:* mental health textual datum disorder label task predict subitem · llm different · adapt
 
@@ -1033,7 +1033,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **This will be achieved by a methodology consisting of the following steps: (1) identify and acquire publicly available mental health datasets that contain textual data and corresponding mental health disorder labels, (2) pre-process and clean the selected dataset to make it suitable for input into LLMs, (3) employ prompt engineering techniques to adapt different LLMs for the task of predicting mental health disorder sub-item labels from textual data, and (4) evaluate the performance of out-of-box LLMs in predicting depression symptoms as marked by individual questionnaire items.**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [x ] C3 established practice  [ ] none
 
 **24. E149** · *Hyperedge:* llm core architecture · language understanding generation task · revolve
 
@@ -1043,7 +1043,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Intelligent Agent systems, by standardizing human-machine interaction, can solve the output instability problem of LLMs caused by prompt input variations.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ x] C3 established practice  [ ] none
 
 **25. E150** · *Hyperedge:* bias cultural gender socioeconomic · llm · train dataset lack demographic diversity · may inadvertently reinforce
 
@@ -1053,7 +1053,8 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The ‘black box’ nature of LLMs presents another ethical challenge, as the opacity of AI decision-making can make it difficult for clinicians to trust these models or understand their outputs.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [x ] C3 established practice  [ x] none / note: there is some implicit comparison with meb
+ntal health assessment practices
 
 **26. E075** · *Hyperedge:* llm · llm can produce humor than average person extent · humor · average person · understand
 
@@ -1063,7 +1064,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future research may fruitfully explore this issue.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[x ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **27. E012** · *Hyperedge:* two model · be evaluate · simple rnn language model multi task
 
@@ -1073,7 +1074,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Overall, results are varied both between tasks and, for a single benchmark, between different lexical items: a result that, as the authors say “would not be expected if its syntactic representations were fully abstract.” The outcome is however perfectly reasonable in a usage-based framework, if we think of abstraction as induced by the association of specific lexical items with grammatical structure and intentions.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **28. E042** · *Hyperedge:* llm powered robot
 
@@ -1083,7 +1084,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Due to the opaque and sometimes inconsistent nature of LLM outputs, caution is advised when integrating them into social robots.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **29. E046** · *Hyperedge:* students · offload · chatgpt · polish result bit get rid em dash
 
@@ -1093,7 +1094,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* I’m an epidemiologist working for a local health department in a team building disease surveillance capacity.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ x] C3 established practice  [ x] none / note: practices of studens with ai vs practices students without ai: not sure how to classify
 
 **30. E103** · *Hyperedge:* basic mentalroberta model · allocate · large proportion attention · word
 
@@ -1103,7 +1104,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The multi-task fusion models generally maintained the same rank order of these categories but exhibited variations in the percentage of attended words compared to the basic model.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ x] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **31. E088** · *Hyperedge:* tf idf svm bert
 
@@ -1113,7 +1114,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Performance scores for level 2 tasks, which we assumed to rely on detection of a larger and more varied set of keywords, were generally around.75, with some better exceptions.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **32. E108** · *Hyperedge:* bert bv02 · be report · use dataset normalization 0%2e404
 
@@ -1123,7 +1124,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The best overall WSM value is 95.26%, produced by the “BERT-BV02T” model and the “Before Normalization” dataset.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
 
 **33. E147** · *Hyperedge:* student user · content llm generated · trust
 
@@ -1133,7 +1134,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We expect this challenge to become even greater as LLMs become further anthropomorphic, persuasive, and potentially even deceptive.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ x] C3 established practice  [x ] none / again practices of students with vs without LLMs
 
 **34. E084** · *Hyperedge:* conclusion · gpt 5 mini accuracy · gpt 5 mini accuracy rmet mrmet outperform most human participant ability distribution · accuracy collective · can not match
 
@@ -1143,7 +1144,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Our findings show that an augmented intelligence strategy, which combines human and AI predictions independently using plurality voting, achieves a level of accuracy that neither AI nor human crowds can reach alone.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[x ] C1 humans  [ ] C2 other models or benchmarks  [ x] C3 established practice  [ ] none
 
 **35. E082** · *Hyperedge:* subject · ai llm gpt 4 · be integrate · application · improve becalm speech processing accuracy
 
@@ -1153,7 +1154,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* We found no evidence of any impact of this change on symptom validation, only on the user experience (see BeCalm usability and acceptability results section).
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **36. E069** · *Hyperedge:* age personality llm ability generate role play prompt rather than variation · be could confidently attribute · observe difference
 
@@ -1163,7 +1164,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* The same rationale applies to country: all ground truth participants were British, and our prompts reflected this.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 **37. E129** · *Hyperedge:* distribution target class provide demonstration reflect · suggest able recognize · llm · symptom transition
 
@@ -1173,7 +1174,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Recall for the more depressed class also improves with age similarity (from 0.28 to 0.50), indicating that demographically closer examples may provide more relevant behavioral reference points, though this pattern does not hold for the less depressed class.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [x ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none / note: I have just realised that for me whan model performance indicators are involved, I code it as a model/benchmark comparison but now I am not sure whether this is a ligitimate interpretation.
 
 **38. E159** · *Hyperedge:* application llm mental health
 
@@ -1181,7 +1182,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > **Therefore, the application of LLMs in mental health is expanding across diverse domains.**
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ x] none
 
 **39. E095** · *Hyperedge:* percent · percent be misclassifie · be correctly predict · llm model
 
@@ -1191,7 +1192,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Among responses scored as 1, 88% (121/138) were correctly predicted as 1, while 12% (17/138) were misclassified as 2.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [x ] C3 established practice  [ ] none
 
 **40. E057** · *Hyperedge:* llm reasoning process
 
@@ -1201,7 +1202,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Humans can select and refine these outputs to ensure they align with the patient’s specific situation.
 
-[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [ ] none
+[ ] C1 humans  [ ] C2 other models or benchmarks  [ ] C3 established practice  [x ] none
 
 ---
 
@@ -1223,7 +1224,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* For more details on the exact choice, and relation to alternative metrics (e.g., GPT-3 or cloze probabilities) see Methods and Discussion.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **2. E137** · *Hyperedge:* datum support compliance relevant protection law health insurance portability accountability act hipaa · pursue · llm
 
@@ -1233,7 +1234,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Human mental health providers establish trusting relationships with those with whom they work and are obligated to ensure that the nature of the trusting provider-patient relationship does not lead to exploitation or harm.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [x ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **3. E099** · *Hyperedge:* language model low perplexity · be necessarily · well match human behavior
 
@@ -1243,7 +1244,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Future work is needed to test whether our results generalize to different language models and conversation corpora, but our findings of significant fixed effects when including word‐ and participant‐level random effects suggest that the results were not driven by a small number of individual speakers or words.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ x] J5 mixed or open  [ ] none
 
 **4. E091** · *Hyperedge:* open chatgpt support
 
@@ -1253,7 +1254,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* H2 predicted substantial behavioral reliance under open ChatGPT support, with the reflection condition showing lower acceptance of incorrect AI advice.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[x ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **5. E024** · *Hyperedge:* session clear framework understand motivational dynamic · provide · llm
 
@@ -1263,7 +1264,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* This structured approach allowed the LLM to analyze data consistently and reliably, converting string data into message-based formats that aligned with the nuances of MI.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ x] none
 
 **6. E136** · *Hyperedge:* system integration llm robot dialogue · follow
 
@@ -1273,7 +1274,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* By combining quantitative measures of performance, engagement, and user ratings with qualitative analysis of participant perceptions, this study provides a real-world grounded perspective on the opportunities and challenges of SAR deployment in aging care contexts.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ x] J5 mixed or open  [ ] none
 
 **7. E027** · *Hyperedge:* final model architecture · see · comprise · input layer variable size preprocessing pre trained albert encoder variation
 
@@ -1283,7 +1284,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* 10.7717/peerjcs.2104/fig-3 Figure 3 Architecture of the created ALBERT-based model for dimensional emotion recognition.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [x ] none
 
 **8. E142** · *Hyperedge:* model bert · pre train general corpus · will have · predictive power
 
@@ -1293,7 +1294,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* Joining the rising efforts of ML applications and automatization in the health sector, we tackle the problem of machine-learning-aided decision-making in E-mental health research.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [x ] J5 mixed or open  [ ] none
 
 **9. E094** · *Hyperedge:* llm powered chatbot
 
@@ -1303,7 +1304,7 @@ are in the same order in every section. Do not look at the assistant's marks: th
 >
 > *After:* One promising application of LLM chatbots in mental health involves enabling goal pursuit, an aspect of functioning compromised in various mental health conditions, including depression, addiction, and schizophrenia.
 
-[ ] J1 shown to perform well  [ ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
+[ ] J1 shown to perform well  [x ] J2 promising  [ ] J3 errs, is limited or does harm  [ ] J4 needs human control  [ ] J5 mixed or open  [ ] none
 
 **10. E056** · *Hyperedge:* llm · decide · memory usage new movement creation
 
