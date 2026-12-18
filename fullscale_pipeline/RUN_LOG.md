@@ -10019,3 +10019,20 @@ Learning 8 %; dim 3 Technostress 23 %, Creativity 21 % (c2 side), Social Robot 9
 Even spread: Suicide and Self-Harm (34 in cores; ratios 0.63–1.21), PTSD, Educational Games. 11 of 31 topics have < 10 articles in the cores
 (positions and ratios noisy; e.g. Sport Psychology 2 articles at the map edge). Persistence: θ 0.75 V 0.465, shares 72.6/17.5/9.9 %, topic
 coordinates r dim 1 0.996, dim 2 0.980; θ 0.9 V 0.484, 71.1/19.4/9.5 %, r 0.988 / 0.841. Citation for CA (Greenacre) to verify before methods.
+
+### RL-702 — 2026-12-18 — OpenAlex step 2: answers to the owner's questions on the correspondence analysis; correction on small topics
+
+No new analysis; figures read from the saved RL-701 output (`_analysis/openalex_rl701/distribution_rl701.json`).
+- Input table: rows = 4 communities (core articles with a certain main topic, θ 0.5 + stability gate), columns = the 31 RL-700 topics,
+  cell = number of core articles whose primary topic is that topic. 1,012 of the 1,143 core articles; the 131 whose primary topic is outside
+  the 31 are left out (so they also leave the row masses).
+- Method: simple (classical) correspondence analysis of a two-way count table, SVD of standardised residuals, symmetric map in principal
+  coordinates. Number of dimensions not selected: a 4-row table has at most min(4−1, 31−1) = 3; the three reproduce the table exactly
+  (4th singular value ≈ 1e-33).
+- Correction to the chat summary of RL-701 (not in the RL-701 entry): the 11 topics with < 10 core articles (75 of 1,012 articles, 7.4 % of the
+  mass) are included as full (active) columns and are NOT negligible for dims 2–3: 9.2 % of total inertia, but 2.8 / 30.9 / 23.9 % of the
+  inertia of dims 1 / 2 / 3. Largest: Personality Traits (9 articles) 14.8 % of dim 2; Child and Animal Learning (7) 7.7 % of dim 2; Deception
+  detection (7) 5.9 % of dim 2; Innovative Teaching (7) 7.0 % of dim 3. Dim 1 is not affected; dims 2–3 rest partly on few articles.
+- Also corrected in the reply: in a symmetric map, community–topic closeness is approximate; read a topic by its direction from the origin
+  relative to the community points.
+- Options proposed, not run: small topics as supplementary (projected, not defining the axes); 1–3 and 2–3 maps and an interactive 3D map.

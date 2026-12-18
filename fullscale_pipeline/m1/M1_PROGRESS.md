@@ -124,3 +124,5 @@ empty-column reference.
 - 2026-12-18 RL-700: OpenAlex step 1 rerun (primary topic only; certain / uncertain main topic separately): 21/124 and 4/24 flagged. Next: step 2, needs approval.
 
 - 2026-12-18 RL-701: OpenAlex step 2 (distribution view, certain group) run: V 0.453 (null 0.172); CA dims 75/15/10 %; persists. Next: step 3, needs approval.
+
+- 2026-12-18 RL-702: OpenAlex CA questions answered; correction: small topics (< 10 core articles) carry 31 % / 24 % of dims 2 / 3. Proposed (not run): small topics as supplementary, extra maps.
