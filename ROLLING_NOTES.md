@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–686)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–687)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -49,36 +49,17 @@
 * **2026-12-18:** P1 approved; split proposals R6/C4/J6/J7 (RL-682).
 * **2026-12-18:** round-2 cards approved, form published, assistant re-marked 160 (RL-683/684).
 * **2026-12-18:** round-2 agreement computed; P4/R7 + clarifications proposed (RL-685).
-* **2026-12-18:** round-3 cards decided, assistant re-marked 160 (RL-686, latest output below). **Waiting for the owner:** J6a/J6b split + round 3.
+* **2026-12-18:** round-3 cards decided, assistant re-marked 160 (RL-686).
+* **2026-12-18:** J6 split; round-3 form published (RL-687, latest output below). **Waiting for the owner:** round-3 marking.
 
-## Latest output (2026-12-18, round-3 cards; RL-686)
+## Latest output (2026-12-18, round 3 ready; RL-687)
 
-Your decisions are now in the cards, and I've re-marked all 160 excerpts with them.
+Round 3 is ready: [marking_owner_round3.md](qualitative_analysis/marking_owner_round3.md).
 
-**Recorded as you decided** (`qualitative_analysis/traits.md`, RL-686):
-- **P4 collective entities (new):** the research field, cited teams and other scientists; governments, regulators, journals, companies and professional bodies; and generic "humans" or "people" used as a contrast.
-- **P1:** the authors acting as "we" or "I". Not "our", which refers to an object, not an agent.
-- **P2:** people who use or meet the LLM, or whose data it works on, including study participants.
-- **R7 described as a technology (new).**
-- **R1:** clearly part of a pipeline, model or research process; not ticked when unclear, and not when the excerpt only reports results.
-- **R3 and R6** may be ticked together. You noted they are often evaluated together in a task; in my marks, about half of the R3 excerpts also have R6.
-- **J6 widened** to building it into a system.
-- **J7** ticked alone for a mixed verdict.
-- **A non-significant result is not J3.**
+- **Sample:** 20 excerpts drawn at random (seed 686) from the 100 you haven't marked in rounds 1–2. The list is in `marking_sample_round3.json`.
+- **Layout:** the same four questions as before. New traits (R7, P4, J6a, J6b) are labelled **NEW**. The note at the top repeats your rules for ticks and notes.
+- **Cards:** [traits.md](qualitative_analysis/traits.md) now has J6 split into J6a "people adapt the model" and J6b "people build it into a system", 23 traits in all. The form uses exactly the card wording.
+- **My marks:** I made my round-3 marks before this form existed. Their fingerprint (SHA-256 checksum) is in RL-686; J6a/J6b were already marked separately.
+- **Parsing:** I fixed the script that reads your form so that J6a and J6b are told apart. Rounds 1–2 still parse identically.
 
-**My re-marking:** all 160 excerpts, stored on RDS. The SHA-256 checksum is recorded in RL-686. Wherever J6 applies, I recorded which half of your possible split it falls in, so the marks work either way:
-- **J6a, people adapt the model:** prompting, fine-tuning, in-context examples, added layers, retrieval.
-- **J6b, people build it into a system:** API back end, combined backbones, toolkits, architecture design.
-
-**My view on the J6 split: split it.** The two halves rarely co-occur: of the 50 excerpts with any J6, only 6 have both. They also relate differently to R1, measured as the share of excerpts with each half that also have R1:
-
-| Half | excerpts | of which also R1 |
-|---|---|---|
-| J6a adapt the model | 30 | 15 (50%) |
-| J6b build it into a system | 26 | 20 (77%) |
-
-J6b largely repeats R1 (the LLM as a component). J6a carries something R1 doesn't: people steering what the model does. Merged into one J6, that signal would be mostly an echo of R1. Split, J6a keeps it, and J6b can be read as a refinement of R1.
-
-**Next step:** a round-3 form with 20 fresh excerpts (from the 100 not yet marked by you) and the current cards. Afterwards I compute agreement on those 20, and the cards are frozen.
-
-Do you approve splitting J6 into J6a (adapt the model) and J6b (build it into a system), and a final round 3 of 20 fresh excerpts, after which the cards are frozen?
+Tell me when you're done. I'll then compute agreement on the 20 excerpts, list the disagreements, and freeze the cards.

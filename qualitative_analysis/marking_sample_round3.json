@@ -1,0 +1,26 @@
+{
+ "seed": 686,
+ "drawn_from": "the 100 excerpts not in marking_sample.json or marking_sample_round2.json",
+ "excerpts": [
+  "E100",
+  "E102",
+  "E051",
+  "E128",
+  "E013",
+  "E066",
+  "E076",
+  "E124",
+  "E083",
+  "E050",
+  "E127",
+  "E020",
+  "E106",
+  "E145",
+  "E160",
+  "E139",
+  "E098",
+  "E019",
+  "E039",
+  "E005"
+ ]
+}

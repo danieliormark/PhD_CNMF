@@ -10,7 +10,7 @@ for i,l in enumerate(L):
     m=re.match(r'^\*\*\d+\. ([ET]\d+)\*\*',l)
     if m: cur=m.group(1); continue
     if l.lstrip().startswith('[') and cur:
-        boxes=re.findall(r'\[([^\]]*)\]\s*(TT\d|[A-Z]\d|none)',l)
+        boxes=re.findall(r'\[([^\]]*)\]\s*(TT\d|[A-Z]\d[ab]?|none)',l)
         ticked=[lab for v,lab in boxes if v.strip()!='']
         vals=set(v.strip() for v,lab in boxes if v.strip())
         note=l.split('/',1)[1].strip() if ' / ' in l or '/ note' in l else ''

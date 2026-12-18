@@ -9819,3 +9819,11 @@ J6 widened and J7 rule approved; owner raised a possible J6a/J6b split. `qualita
 re-marked all 160 (J6 recorded as J6a adapt / J6b build in): RDS `m1_fits/stage4/_analysis/qualitative_marks_rl686/assistant_marks_round3.txt`
 sha256 036e73267d6669486ddf9688cae66f5ecb52370e01d1d2b6fb78c44afa12dcc0. J6 split evidence: J6a 30, J6b 26, both 6; with R1: J6a 15/30,
 J6b 20/26. Proposed (awaiting owner): split J6 into J6a/J6b; final round 3 (20 fresh excerpts), then freeze.
+
+### RL-687 — 2026-12-18 — J6 split; round-3 form published
+Owner: "yes, split J6 and prepare round 3". `qualitative_analysis/traits.md`: J6 → J6a (people adapt the model) and J6b (people build it
+into a system); 23 traits. Form `qualitative_analysis/marking_owner_round3.md` by `fit/marking_form_round3_rl687.py`: 20 excerpts, seed 686,
+from the 100 not in rounds 1–2 (`marking_sample_round3.json`): E100 E102 E051 E128 E013 E066 E076 E124 E083 E050 E127 E020 E106 E145 E160 E139
+E098 E019 E039 E005. Card text in the form = traits.md (a first draft's J4 line had unapproved wording "or limits how it may be used";
+removed before publishing). `fit/marking_parse_rl681.py` labels now `[A-Z]\d[ab]?` (J6a/J6b); rounds 1–2 parse byte-identical. Assistant's
+round-3 marks predate the form (RL-686). After round 3 the cards are frozen.
