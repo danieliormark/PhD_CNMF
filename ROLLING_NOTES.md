@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–685)
+## State (2026-12-15, ticket 107 M1 — stage 4 ANALYSED, results presented step by step; RL-634–686)
 
 * **Stage-4 analysis run twice** (owner-submitted): job 26467629, then rerun 26472982 with per-mode measurements (RL-637/638);
   results in `fullscale_pipeline/m1/fit/results/stage4/` (untracked; first run in `job26467629/`).
@@ -48,73 +48,37 @@
 * **2026-12-18:** owner marking done; agreement computed (RL-681).
 * **2026-12-18:** P1 approved; split proposals R6/C4/J6/J7 (RL-682).
 * **2026-12-18:** round-2 cards approved, form published, assistant re-marked 160 (RL-683/684).
-* **2026-12-18:** round-2 agreement computed; P4/R7 + clarifications proposed (RL-685, latest output below). **Waiting for the owner:** approve them + round 3.
+* **2026-12-18:** round-2 agreement computed; P4/R7 + clarifications proposed (RL-685).
+* **2026-12-18:** round-3 cards decided, assistant re-marked 160 (RL-686, latest output below). **Waiting for the owner:** J6a/J6b split + round 3.
 
-## Latest output (2026-12-18, round-2 agreement; RL-685)
+## Latest output (2026-12-18, round-3 cards; RL-686)
 
-Agreement improved for People, Comparison and Judgement. Role stayed about the same. Your collective-entities idea fits a gap in the People cards.
+Your decisions are now in the cards, and I've re-marked all 160 excerpts with them.
 
-**How I scored round 2:** as in round 1, with `1` counted as `x`.
-- **Unsure:** two or more ticks with a note, or a trait ticked together with `none`. There are four such marks (Role E080, E036, E143; Judgement E080), and they are left out below.
-- In three of the four, my mark is one of your alternatives. The exception is Judgement E080: you J2 or none, me J1.
-- Agreement is computed only on the 20 fresh excerpts.
+**Recorded as you decided** (`qualitative_analysis/traits.md`, RL-686):
+- **P4 collective entities (new):** the research field, cited teams and other scientists; governments, regulators, journals, companies and professional bodies; and generic "humans" or "people" used as a contrast.
+- **P1:** the authors acting as "we" or "I". Not "our", which refers to an object, not an agent.
+- **P2:** people who use or meet the LLM, or whose data it works on, including study participants.
+- **R7 described as a technology (new).**
+- **R1:** clearly part of a pipeline, model or research process; not ticked when unclear, and not when the excerpt only reports results.
+- **R3 and R6** may be ticked together. You noted they are often evaluated together in a task; in my marks, about half of the R3 excerpts also have R6.
+- **J6 widened** to building it into a system.
+- **J7** ticked alone for a mixed verdict.
+- **A non-significant result is not J3.**
 
-**Table 1. Pooled kappa per question, round 1 vs round 2** (unsure marks left out; 95% interval from redrawing the excerpts 2,000 times).
+**My re-marking:** all 160 excerpts, stored on RDS. The SHA-256 checksum is recorded in RL-686. Wherever J6 applies, I recorded which half of your possible split it falls in, so the marks work either way:
+- **J6a, people adapt the model:** prompting, fine-tuning, in-context examples, added layers, retrieval.
+- **J6b, people build it into a system:** API back end, combined backbones, toolkits, architecture design.
 
-| Question | Round 1 (old cards, 32–39 excerpts) | Round 2 (new cards, 17–20 excerpts) |
+**My view on the J6 split: split it.** The two halves rarely co-occur: of the 50 excerpts with any J6, only 6 have both. They also relate differently to R1, measured as the share of excerpts with each half that also have R1:
+
+| Half | excerpts | of which also R1 |
 |---|---|---|
-| Role | 0.51 [0.34, 0.66] | 0.46 [0.30, 0.59] |
-| People | 0.54 [0.31, 0.76] | 0.67 [0.40, 0.86] |
-| Comparison | 0.65 [0.44, 0.84] | 0.82 [0.59, 1.00] |
-| Judgement | 0.45 [0.25, 0.64] | 0.51 [0.32, 0.68] |
+| J6a adapt the model | 30 | 15 (50%) |
+| J6b build it into a system | 26 | 20 (77%) |
 
-*How to read Table 1:*
-- "Pooled" counts every excerpt × trait cell of a question together.
-- Kappa is agreement corrected for chance: 0 means chance level, 1 means perfect agreement.
-- The intervals of the two rounds overlap for every question, so none of the changes is clearly larger than noise.
+J6b largely repeats R1 (the LLM as a component). J6a carries something R1 doesn't: people steering what the model does. Merged into one J6, that signal would be mostly an echo of R1. Split, J6a keeps it, and J6b can be read as a refinement of R1.
 
-**Table 2. Round 2 per trait** (columns as in round 1).
+**Next step:** a round-3 form with 20 fresh excerpts (from the 100 not yet marked by you) and the current cards. Afterwards I compute agreement on those 20, and the cards are frozen.
 
-| Trait | both | you only | me only | kappa | | Trait | both | you only | me only | kappa |
-|---|---|---|---|---|---|---|---|---|---|---|
-| R1 | 4 | 1 | **5** | 0.31 | | C1 | 3 | 0 | 0 | 1.00 |
-| R2 | 0 | 1 | 3 | −0.10 | | C2 | 7 | 1 | 2 | 0.69 |
-| R3 | 2 | **5** | 0 | 0.32 | | C3 | 0 | 0 | 1 | 0.00 |
-| R4 | 2 | 0 | 3 | 0.48 | | C4 | 1 | 0 | 0 | 1.00 |
-| R5 | 0 | 0 | 0 | n/a | | J1 | 6 | 0 | 2 | 0.78 |
-| R6 (new) | 6 | 2 | 0 | **0.76** | | J2 | 1 | 0 | 0 | 1.00 |
-| P1 | 7 | 0 | 3 | 0.70 | | J3 | 1 | 1 | **4** | 0.16 |
-| P2 | 3 | 0 | **4** | 0.49 | | J4 | 0 | 2 | 0 | 0.00 |
-| P3 | 0 | 0 | 0 | n/a | | J5 | 1 | 1 | 1 | 0.44 |
-| | | | | | | J6 (new) | 3 | **5** | 0 | 0.41 |
-| | | | | | | J7 (new) | 1 | 2 | 0 | 0.46 |
-
-With 20 excerpts, most traits have 0–3 ticks, so a per-trait kappa can swing by 0.5 when a single excerpt changes. The intervals are in the agreement file on RDS. The patterns below say more than the numbers.
-
-**What separates us now.**
-1. **R1: I tick it more (5 times).** When an excerpt only *reports results* of a model, you tick R6 alone (E070, E101, E131, E045). I also ticked R1, because the model is the authors'.
-2. **R3 with R6: you tick R3 more (5 times).** You tick R3 and R6 together when the LLM's own abilities are measured (E028 jokes, E032 creativity, E045, E157). I treated the two as either/or.
-3. **People: all 7 disagreements are my extra ticks.**
-   - I ticked P2 for humans used as a contrast or as participants (E028, E032, E036, E064).
-   - I ticked P1 for "we see", "our dataset" (E070, E045), and for a cited team (E101).
-   - You tick neither. Your note on E080 points to the missing category: actors that are groups rather than persons.
-4. **J6: you tick it more (5 times).** You include building the model into a system: a GPT-4 API backend (E125), combined backbones (E133), aligning a context window (E123), the SOTA comparison set-up (E131). I ticked J6 only for prompting, fine-tuning, added layers or retrieval.
-5. **J3: I tick it more (4 times).** When you tick J7 (mixed), you don't add J3 (E045, E070). You also don't count a null result as a limitation (E157, non-significant anxiety effect).
-6. **J4: I missed it in E096.** The next sentence says its use "should not be misconstrued as equivalent to professional mental health advice". That is an argued limit on use, so J4 applies.
-
-**Proposed changes** (new traits need your approval):
-- **P4 collective or institutional actors (new):** groups rather than persons, such as:
-  - the research field or other scientists in general ("a growing body of work", "studies have shown", cited teams);
-  - governments, regulators, journals, companies and professional bodies.
-
-  P1 then becomes *the article's own authors only* (we, our, I), and only when they act on the LLM (build, prompt, choose or evaluate it), not in a passing "our dataset".
-- **P2 (clarified):** only people who use or meet the LLM, or whose data it works on. Generic "humans" used as a contrast are not P2.
-- **R7 described as a technology (new; your note on E064):** what the model is or can do is described, without being studied: its architecture, input types, training or features. Examples: E064 (ChatGPT text-to-text vs MidJourney text-to-image), E119 and E031 (how BERT works). R3 then stays for abilities that are *studied*.
-- **R1 (clarified):** tick R1 when the excerpt describes the model being built, trained or used as a component. When it only reports results, tick R6 alone.
-- **R3 and R6 (clarified):** both may be ticked: R3 when its own abilities are the topic, R6 when performance is measured.
-- **J6 (widened to your reading):** also covers building it into a system (API back end, combined backbones, architecture design).
-- **J7 (aligned to your marks):** when the verdict is mixed, tick J7 alone. Tick J1/J3 as well only if a specific success or failure is stated separately. A non-significant result is not J3.
-
-**Next step:** I update the cards and re-mark all 160 excerpts. Then a short round 3 with 20 more fresh excerpts serves as the final check, after which the cards are frozen whatever the result. I'll propose how to treat traits that still agree poorly once round 3 is in, when there are 40 excerpts on near-identical cards.
-
-Do you approve the new traits P4 and R7, the clarifications to P1, P2, R1, R3/R6, J6 and J7 as worded above, and a final round 3 of 20 fresh excerpts after which the cards are frozen?
+Do you approve splitting J6 into J6a (adapt the model) and J6b (build it into a system), and a final round 3 of 20 fresh excerpts, after which the cards are frozen?

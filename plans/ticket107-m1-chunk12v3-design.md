@@ -4127,3 +4127,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-684 — Assistant re-marked all 160 with round-2 cards (RDS, sha256 in RL-684). Next: owner marks round-2 form, then agreement on the 20 fresh excerpts.]*
 
 *[2026-12-18, RL-685 — Round-2 agreement on 20 fresh excerpts: pooled kappa Role 0.46, People 0.67, Comparison 0.82, Judgement 0.51. Owner proposed a collective-entities trait; proposed P4, R7 and clarifications, then a final round 3; not yet decided.]*
+
+*[2026-12-18, RL-686 — Owner approved P4 collective entities, R7, and the P1/P2/R1/R3-R6/J6/J7 clarifications; assistant re-marked all 160. J6a/J6b split and round 3 not yet decided.]*

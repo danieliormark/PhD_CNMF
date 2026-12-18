@@ -9810,3 +9810,12 @@ alternatives. Pooled kappa round 1 → round 2 (unsure left out, 95% item bootst
 (results-only excerpts), R3 owner-only 5 (R3 with R6), People 7/7 assistant-only (generic humans, passing "we", cited team), J6 owner-only 5
 (system integration), J3 assistant-only 4 (beside J7; null result). Proposed (awaiting owner): new P4 collective/institutional actors, P1 =
 own authors acting on the LLM; new R7 described as a technology; clarified P2, R1, R3/R6, J6, J7; final round 3 (20 fresh excerpts), then freeze.
+
+### RL-686 — 2026-12-18 — Round-3 cards decided; assistant's round-3 marks done (not on GitHub)
+Owner decided: P4 collective entities approved (generic humans to P4); P1 = "we"/"I", "not our - the latter refers to object (e.g. our research)
+not to agency (we decided)"; P2 = participants and people who meet it (round-2 P2 misses were "likely my oversight"); R7 approved; R1 approved
+("part of a larger pipeline/model/research process, when it is not clear I do not tick it"); R3 and R6 may co-occur ("highly correlated");
+J6 widened and J7 rule approved; owner raised a possible J6a/J6b split. `qualitative_analysis/traits.md` updated (22 traits). Assistant
+re-marked all 160 (J6 recorded as J6a adapt / J6b build in): RDS `m1_fits/stage4/_analysis/qualitative_marks_rl686/assistant_marks_round3.txt`
+sha256 036e73267d6669486ddf9688cae66f5ecb52370e01d1d2b6fb78c44afa12dcc0. J6 split evidence: J6a 30, J6b 26, both 6; with R1: J6a 15/30,
+J6b 20/26. Proposed (awaiting owner): split J6 into J6a/J6b; final round 3 (20 fresh excerpts), then freeze.
