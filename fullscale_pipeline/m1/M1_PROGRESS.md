@@ -138,3 +138,5 @@ empty-column reference.
 - 2026-12-19 RL-707: owner decided permutation p as main test for topic-size odds ratios; tests/nulls to be discussed before running; dims 2–3 stricter yardstick awaiting approval.
 
 - 2026-12-19 RL-708: simple CA vs NSCA compared on the same 87-topic table (scratch, descriptive); owner to discuss main vs supplementary with colleagues.
+
+- 2026-12-19 RL-709: colleagues' note simple CA vs NSCA on GitHub (reports/openalex_ca_vs_nsca/), 4 figures; owner discussing main vs supplementary.

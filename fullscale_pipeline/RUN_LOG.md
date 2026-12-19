@@ -10160,3 +10160,19 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   61 %, NSCA 0.3 / 7.4 / 22 %.
 - No shuffle yardstick computed for the simple CA dimensions on 87 topics. Script not saved (scratch); numbers reproducible from
   nsca_rl705.json counts.
+
+### RL-709 — 2026-12-19 — note on simple CA vs NSCA for the owner's colleagues (GitHub), with figures
+- Owner: "Yes please put it on githug. You can also put there visualisations for ca and NSCA" + notes: careful model- vs article-level
+  terminology (colleagues cannot ask); NSCA table had no c3 on dim 3; both heatmaps should contain all primary topics; a two-panel
+  simple CA map like the NSCA one.
+- Script `fullscale_pipeline/m1/fit/openalex_ca_vs_nsca_rl709.py` (seconds; reads the RL-705 table; descriptive, no new test).
+  Both methods written as decompositions of the same differences d_kt (row share − overall share), rows weighted by r_k: NSCA cell
+  d_kt, simple CA cell d_kt / √c_t. Topics in both maps placed by the right singular vectors (NSCA standard coordinates; simple CA
+  contribution coordinates, Greenacre 2013, JCGS 22(1) 107–122), so v_td² = topic share of λ_d in both. CA signs aligned to NSCA.
+- Heatmaps: the old RL-701 (31 topics) and RL-705 (87) heatmaps both showed observed ÷ expected, a method-free quantity; drawn on 87 topics
+  they would be identical. Now: fig3 = the cell values each method decomposes (simple CA left, NSCA pp right), fig4 = observed ÷
+  expected with the earlier per-cell test boxes; all 87 topics, same order. Map labels placed in margins with leader lines (no overlap).
+- Outputs: `fullscale_pipeline/m1/reports/openalex_ca_vs_nsca/{README.md, fig1_simple_ca_map.png, fig2_nsca_map.png,
+  fig3_cell_values_heatmap.png, fig4_observed_expected_heatmap.png}`; numbers RDS `_analysis/openalex_rl709/ca_vs_nsca_rl709.json`
+  (identical to RL-708). Corrections while writing: four largest topics hold 58.8 % of the 1,143 articles (not 52 %); the 31 tested
+  topics are those that are the primary topic of ≥ 10 of the 1,871 articles with a certain main topic.
