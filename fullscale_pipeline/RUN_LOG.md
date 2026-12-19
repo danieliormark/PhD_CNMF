@@ -10142,3 +10142,21 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   r_k f_kd² / λ_d (dim 1: c0 4 %, c1 24 %, c2 33 %, c3 39 %).
 - Stricter yardstick for dims 2–3 (parametric bootstrap from the dimension-1 reconstruction) explained at research level; awaits
   owner approval. Not run.
+
+### RL-708 — 2026-12-19 — simple CA vs NSCA on the same 87-topic table (scratch, descriptive, no test)
+- Owner asked whether the count → share step is standard for NSCA and how much simple CA and NSCA differ (colleagues to choose
+  main vs supplementary). Step is standard: NSCA decomposes centred profiles p_ij/p_i. − p_.j of the predictor categories, weighted
+  by their shares (Kroonenberg & Lombardo tutorial: centred profiles "are at the heart of nonsymmetric correspondence analysis").
+- Simple CA rerun in a scratch script on the RL-705 table (1,143 stable main community articles with a certain main topic, 4 main
+  communities × 87 topics; RL-701 used 31 topics). Total inertia 0.712 (expected under independence ≈ df/n = 258/1143 = 0.226).
+  Principal inertias 0.468 / 0.132 / 0.111 = 65.8 / 18.5 / 15.6 % (NSCA 92.7 / 5.2 / 2.1 %; RL-701 simple CA on 31 topics 74.6 % dim 1).
+- Main-community coordinates (signs aligned to NSCA), simple CA / NSCA:
+  dim 1 c0 −0.40/−0.11, c1 +0.64/+0.27, c2 +0.93/+0.28, c3 −0.64/−0.23 (row shares of λ1: 6/16/43/36 % vs 4/24/33/39 %);
+  dim 2 c0 −0.70/−0.09, c1 +0.37/+0.08 (c0 row 62 % vs 42 % of λ2); dim 3 c1 +0.54/+0.04, c2 −0.38/−0.04 (c1 row 47 % vs 24 %).
+- Topics contributing most: dim 1 same four in both (Digital MH 25/37, Writing 23/38, Emotion 15/16, Social Robot 9/8 %).
+  Dim 2 simple CA: Reading 19, Personality Traits (9 articles) 8, Creativity 7, Phonetics (6) 6 %; NSCA: Digital MH 24, Writing 21,
+  Reading 14, Creativity 12.5 %. Dim 3 simple CA: Social Robot 8, Technostress 7, Creativity 5, Visual and Cognitive Learning (4) 4 %;
+  NSCA: Social Robot 26, Reading 13, Technostress 8 %. Share of each dimension from topics with < 10 articles: simple CA 17.5 / 52.5 /
+  61 %, NSCA 0.3 / 7.4 / 22 %.
+- No shuffle yardstick computed for the simple CA dimensions on 87 topics. Script not saved (scratch); numbers reproducible from
+  nsca_rl705.json counts.

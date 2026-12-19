@@ -136,3 +136,5 @@ empty-column reference.
 - 2026-12-19 RL-706: topic-size sensitivity (plain vs log) and p-values; correction: no-clear-main-community lean to large topics not robust.
 
 - 2026-12-19 RL-707: owner decided permutation p as main test for topic-size odds ratios; tests/nulls to be discussed before running; dims 2–3 stricter yardstick awaiting approval.
+
+- 2026-12-19 RL-708: simple CA vs NSCA compared on the same 87-topic table (scratch, descriptive); owner to discuss main vs supplementary with colleagues.
