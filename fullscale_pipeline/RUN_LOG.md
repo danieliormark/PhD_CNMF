@@ -10036,3 +10036,17 @@ No new analysis; figures read from the saved RL-701 output (`_analysis/openalex_
 - Also corrected in the reply: in a symmetric map, community–topic closeness is approximate; read a topic by its direction from the origin
   relative to the community points.
 - Options proposed, not run: small topics as supplementary (projected, not defining the axes); 1–3 and 2–3 maps and an interactive 3D map.
+
+### RL-703 — 2026-12-19 — OpenAlex step 2: owner DECIDED non-symmetric correspondence analysis; rare-topic check being specified
+
+- Context (RL-702 follow-up, chat 2026-12-18): no reason for a cut at 10 articles in CA (the 10 came from step-1 test power). Under no
+  association each topic column adds on average (K−1)(n−n_t)/(n−1) ≈ 3 to the chi-square whatever its size (31 × 3 = 93 → V 0.175 vs
+  shuffle-null mean 0.172), so in simple CA topics with few articles are mostly chance. Without any cut the core table has 87 primary
+  topics (27 with 1 core article, 21 with 2–4, 19 with 5–9, 20 with ≥ 10; 206 of 1,143 core articles on topics with < 10).
+- **Owner DECIDED (2026-12-19): "I approve using the non-symmetric correspondence analysis as you proposed"** — i.e. non-symmetric CA
+  (cell measure = share of community k's core articles on topic t minus that share in all cores, step 1's d up to a constant; overall
+  number Goodman–Kruskal tau; direction community → topic) with all 87 primary topics, no cut, as the main map; simple-CA ratios stay in the
+  heatmap table with intervals. Not run yet (owner: "Do not run CA yet"). Citation Lauro & D'Ambra (1984) to verify.
+- Rare-topic check (owner's proposal: are rare topics typical of articles with uncertain membership?) — measures under discussion, not
+  approved. Topic sizes in the 1,871 certain articles: 101 topics, 1–343 articles, median 5, 90th percentile 26; 4 topics (193, 194, 311,
+  343) hold 55.6 % of the articles.

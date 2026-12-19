@@ -4161,3 +4161,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-701] OpenAlex step 2 (distribution view) on core articles with a certain main topic (owner: "yes, run step 2 on the certain group"): Cramér V 0.453 vs shuffle null 0.172; correspondence analysis dim 1 75 % (c1/c2 interventions + robots vs c3 writing + emotion, c0 on the c3 side), dim 2 15 % (c0: reading, personality, categorisation), dim 3 10 % (c1 robots/automation/philosophy vs c2 technostress/creativity/teaching). Persists at θ 0.75/0.9. Script fit/openalex_distribution_rl701.py.*
 
 *[2026-12-18, RL-702: owner questions on the OpenAlex correspondence analysis answered (input table 4 communities × 31 topics, simple CA, 3 = maximum dimensions, not selected). Correction: topics with < 10 core articles carry 31 % of dim 2 and 24 % of dim 3 inertia (Personality 15 % of dim 2 on 9 articles); supplementary treatment proposed, not run.]*
+
+*[2026-12-19, RL-703: owner DECIDED non-symmetric correspondence analysis with all 87 primary topics (no cut) as the main OpenAlex map; simple-CA ratios kept in the heatmap table. Not yet run. Rare-topic check being specified.]*

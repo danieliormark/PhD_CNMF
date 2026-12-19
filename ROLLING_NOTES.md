@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–702)
+## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–703)
 
 * **Order of reporting work (approved RL-658):** (1) qualitative analysis + descriptives; (2) post-hoc OpenAlex context; (3) interactions
   within and between communities; (4) methods, then appendix. Reported fit: approach 1, seed 97 (dominant mode, 95 of 100 seeds; minor mode
@@ -26,7 +26,7 @@
   subfields 19/36. **RL-699/700: primary topic only (owner); certain (score ≥ 0.5) and uncertain (< 0.5, approved term "article with an
   uncertain main topic") run separately.** Step 1 rerun DONE (fit/openalex_scan_rl700.py; RDS _analysis/openalex_rl700/): certain 21/124 flagged,
   all persist; uncertain 4/24, same sign as certain in 20/24 cells. **Step 2 DONE (RL-701, certain group):** V 0.453 vs null 0.172; CA dim 1 75 %
-  (c1/c2 vs c3, c0), dim 2 15 % (c0), dim 3 10 % (c1 vs c2); script fit/openalex_distribution_rl701.py. RL-702 (owner questions answered): topics with < 10 core articles carry 31 % / 24 % of dims 2 / 3 (Personality 15 % of dim 2 on 9 articles) — supplementary-point rerun and 1–3 / 2–3 / 3D maps proposed, not run. **Next:** step 3 (runner-up topics:
+  (c1/c2 vs c3, c0), dim 2 15 % (c0), dim 3 10 % (c1 vs c2); script fit/openalex_distribution_rl701.py. RL-702 (owner questions answered): topics with < 10 core articles carry 31 % / 24 % of dims 2 / 3 (Personality 15 % of dim 2 on 9 articles) — supplementary-point rerun and 1–3 / 2–3 / 3D maps proposed, not run. **RL-703 DECIDED:** non-symmetric CA, all 87 primary topics, no cut (not yet run; owner will ask). Rare-topic check (topic size vs membership certainty) being specified. **Next:** step 3 (runner-up topics:
   uncertain-group share per community, runner-up fields, primary–runner-up pairs) — needs approval.
 * **Still open (older):** study B random-thinning control (600 fits, yes/no); landscape paragraph draft (RL-654, Calatayud sentence to fix
   RL-655 §4); Holm vs no correction for between-mode comparisons; graded swap built, not submitted (`bash fit/slurm/stage4_swap.sh`, 80 fits);
