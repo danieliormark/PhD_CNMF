@@ -10050,3 +10050,21 @@ No new analysis; figures read from the saved RL-701 output (`_analysis/openalex_
 - Rare-topic check (owner's proposal: are rare topics typical of articles with uncertain membership?) — measures under discussion, not
   approved. Topic sizes in the 1,871 certain articles: 101 topics, 1–343 articles, median 5, 90th percentile 26; 4 topics (193, 194, 311,
   343) hold 55.6 % of the articles.
+
+### RL-704 — 2026-12-19 — Topic-size check specified (owner decisions); non-symmetric CA re-examined against the literature
+
+- **Owner DECIDED:** topic size enters per doubling (log2 of the number of articles with that primary topic); the graph with fitted curve
+  + flexible curve as proposed; measures left unnamed and written out in full: "the odds ratio, per doubling of topic size, that an article
+  with highest membership share ≥ 0.5 has stability ≥ 0.8 rather than < 0.8" and "the odds ratio, per doubling of topic size, that an
+  article has highest membership share < 0.5 rather than ≥ 0.5" (owner wrote > 0.5 / < 0.8; boundaries kept as approved in RL-697).
+- **Owner DECIDED group names:** "stable main community articles" (replaces "core": share ≥ 0.5 and stability ≥ 0.8; 1,143), "unstable
+  main community articles" (share ≥ 0.5, stability < 0.8; 697), "no clear main community articles" (highest share < 0.5; 31).
+- Why 1,871: all 2,136 articles have OpenAlex topics; 265 have primary-topic score < 0.5 (uncertain main topic, reported separately, RL-700).
+- **Non-symmetric CA reopened by owner** (predictor/response assumption). Literature checked (Kroonenberg & Lombardo 1998 tutorial, read in
+  full text; 1999 Multivariate Behavioral Research 34(3) 367–396; Lauro & D'Ambra 1984, Data Analysis and Informatics III, 433–446,
+  North-Holland, via secondary sources): NSCA analyses the predictability of a criterion variable from a predictor, framed as categorical
+  analysis of variance (Light & Margolin 1971); the roles express the question asked; no causal claim found in the sources. Predictor
+  categories are weighted by their share of articles, response categories are not. Derived here (not from the sources): with topic as
+  the response, a topic's chance contribution is proportional to its share of articles; with topic as the predictor it is the same for
+  every topic, as in simple CA — so only community → topic gives topics with few articles little weight. Tau shrinks as the number of
+  response categories grows (Agresti 1990, quoted in the tutorial), so judge it against the shuffle null. Decision pending.

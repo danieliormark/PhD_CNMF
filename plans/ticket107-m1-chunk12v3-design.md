@@ -4163,3 +4163,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-18, RL-702: owner questions on the OpenAlex correspondence analysis answered (input table 4 communities × 31 topics, simple CA, 3 = maximum dimensions, not selected). Correction: topics with < 10 core articles carry 31 % of dim 2 and 24 % of dim 3 inertia (Personality 15 % of dim 2 on 9 articles); supplementary treatment proposed, not run.]*
 
 *[2026-12-19, RL-703: owner DECIDED non-symmetric correspondence analysis with all 87 primary topics (no cut) as the main OpenAlex map; simple-CA ratios kept in the heatmap table. Not yet run. Rare-topic check being specified.]*
+
+*[2026-12-19, RL-704: owner decided log2 topic size, the graph, full-wording measures and group names (stable / unstable / no clear main community articles; "stable main community articles" replaces "core"). Non-symmetric CA reopened over its predictor/response roles; literature checked (roles = question asked, no causal claim); decision pending.]*

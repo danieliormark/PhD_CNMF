@@ -128,3 +128,5 @@ empty-column reference.
 - 2026-12-18 RL-702: OpenAlex CA questions answered; correction: small topics (< 10 core articles) carry 31 % / 24 % of dims 2 / 3. Proposed (not run): small topics as supplementary, extra maps.
 
 - 2026-12-19 RL-703: owner decided non-symmetric CA, all 87 primary topics, no cut (not yet run). Rare-topic check: measures under discussion.
+
+- 2026-12-19 RL-704: topic-size check specified (log2, graph, names); group names decided; non-symmetric CA reopened, literature checked, decision pending.
