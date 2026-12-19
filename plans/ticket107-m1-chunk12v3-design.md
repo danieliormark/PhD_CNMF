@@ -4167,3 +4167,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-19, RL-704: owner decided log2 topic size, the graph, full-wording measures and group names (stable / unstable / no clear main community articles; "stable main community articles" replaces "core"). Non-symmetric CA reopened over its predictor/response roles; literature checked (roles = question asked, no causal claim); decision pending.]*
 
 *[2026-12-19, RL-705: topic-size check — rare topics not detectably more typical of unstable membership (OR per doubling 1.08 [0.98, 1.17]); no clear main community articles lean to the largest topics (1.37 [1.03, 2.07]). NSCA community → topic, 87 topics: tau 0.066 vs chance 0.003; reverse 0.261 vs 0.075; dims 93/5/2 %, all above chance; persists.]*
+
+*[2026-12-19, RL-706: topic-size check with plain size and p-values. Stability: no reliable effect (permutation p 0.19 log / 0.59 plain). Correction to RL-705: the no-clear-main-community lean to large topics is not robust (permutation p 0.058 log / 0.49 plain). Permutation test recommended as primary.]*

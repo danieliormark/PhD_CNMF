@@ -10105,3 +10105,24 @@ size + main community; 95 % intervals from 2,000 bootstrap resamples of topics):
   0.302, shares 90.2/7.6/2.2 %, r 0.999/0.979/0.952.
 - Compared with RL-701 simple CA (31 topics): dim 1 share 93 % vs 75 %; the c0 dimension shrinks from 15 % to 5 % once topics with few
   articles weigh in proportion to their share of articles; the same three contrasts remain.
+
+### RL-706 — 2026-12-19 — Topic-size check: plain vs log size and p-values (owner questions); correction to RL-705
+
+Script `fit/openalex_topicsize_check_rl706.py` (~40 s). Owner asked whether the result changes without the log, and why no significance
+was reported (RL-705 gave odds ratios with bootstrap intervals only).
+
+| Measure | Topic size | OR | Predicted share 5 → 100 | p permutation | p cluster-Wald | p bootstrap | AIC |
+|---|---|---|---|---|---|---|---|
+| stability ≥ 0.8 (share ≥ 0.5) | log2, per doubling | 1.083 [0.979, 1.170] | 55.0 → 63.0 %, +8.0 pp [−2.2, +15.4] | 0.191 | 0.042 | 0.150 | 2380.1 |
+| stability ≥ 0.8 (share ≥ 0.5) | plain, per 100 | 1.114 [0.935, 1.494] | 58.2 → 60.6 %, +2.4 pp [−1.5, +8.7] | 0.590 | 0.189 | 0.277 | 2384.9 |
+| highest share < 0.5 | log2, per doubling | 1.369 [1.027, 2.051] | 0.4 → 1.5 %, +1.1 pp [+0.1, +1.4] | 0.058 | 0.0065 | 0.028 | 309.4 |
+| highest share < 0.5 | plain, per 100 | 1.643 [0.928, 2.594] | 0.6 → 1.0 %, +0.4 pp [−0.1, +0.5] | 0.487 | 0.0003 | 0.076 | 307.3 |
+
+- Permutation test (topic sizes shuffled among topics) makes the fewest assumptions; cluster-Wald is too optimistic here (outcome events
+  concentrated in few topics; for the 31 articles, 21 are on 2 topics). Recommended as the primary test (recommendation, not decided).
+- **Correction to RL-705:** "no clear main community articles lean towards the largest topics" is not robust — borderline under log size
+  (permutation p 0.058) and absent under plain size (0.487). Stability: no reliable topic-size effect under either scale. Conclusion stands
+  that rare topics are not detectably more typical of articles with uncertain membership.
+- Also answered: predicted share = average over the articles of the model's predicted probability with topic size set to 5 / 100 and each
+  article's own main community; the NSCA "null 95th" = 95th percentile of the same-ranked dimension's tau over 1,000 label shuffles, a
+  separate step after the analysis (unconditional null; lenient for dims 2–3). Table 3 of the chat reply omitted c3 on dim 3 (−0.017).

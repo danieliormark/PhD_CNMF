@@ -132,3 +132,5 @@ empty-column reference.
 - 2026-12-19 RL-704: topic-size check specified (log2, graph, names); group names decided; non-symmetric CA reopened, literature checked, decision pending.
 
 - 2026-12-19 RL-705: topic-size check and NSCA (community → topic, 87 topics) run; tau 0.066 (chance 0.003), reverse 0.261 (chance 0.075); dims 93/5/2 %; persists. Next: owner review; step 3 needs approval.
+
+- 2026-12-19 RL-706: topic-size sensitivity (plain vs log) and p-values; correction: no-clear-main-community lean to large topics not robust.
