@@ -130,3 +130,5 @@ empty-column reference.
 - 2026-12-19 RL-703: owner decided non-symmetric CA, all 87 primary topics, no cut (not yet run). Rare-topic check: measures under discussion.
 
 - 2026-12-19 RL-704: topic-size check specified (log2, graph, names); group names decided; non-symmetric CA reopened, literature checked, decision pending.
+
+- 2026-12-19 RL-705: topic-size check and NSCA (community → topic, 87 topics) run; tau 0.066 (chance 0.003), reverse 0.261 (chance 0.075); dims 93/5/2 %; persists. Next: owner review; step 3 needs approval.

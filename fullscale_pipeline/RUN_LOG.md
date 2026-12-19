@@ -10068,3 +10068,40 @@ No new analysis; figures read from the saved RL-701 output (`_analysis/openalex_
   the response, a topic's chance contribution is proportional to its share of articles; with topic as the predictor it is the same for
   every topic, as in simple CA — so only community → topic gives topics with few articles little weight. Tau shrinks as the number of
   response categories grows (Agresti 1990, quoted in the tutorial), so judge it against the shuffle null. Decision pending.
+
+### RL-705 — 2026-12-19 — OpenAlex: topic size and membership certainty check; non-symmetric correspondence analysis (community → topic)
+
+Owner 2026-12-19: "I agree to make the map community → topic, with tau reported in both directions against their shuffle nulls. Now please
+run the analysis". Scripts `fit/openalex_topicsize_rl705.py` (27 s) and `fit/openalex_nsca_rl705.py` (18 s); outputs RDS
+`_analysis/openalex_rl705/{topicsize,nsca}_rl705.{json,md}`; figures (provisional, not committed) `fit/results/stage0/provisional_plots/
+openalex_rl705_{topicsize,nsca_map,heatmap}.png`.
+
+**Part 1, topic size and membership certainty** (1,871 articles with a certain main topic; 101 topics; logistic regression on log2 topic
+size + main community; 95 % intervals from 2,000 bootstrap resamples of topics):
+- Odds ratio per doubling of topic size that an article with highest membership share ≥ 0.5 has stability ≥ 0.8 rather than < 0.8:
+  1.083 [0.979, 1.170] (1,840 articles, 62.1 % stable); average predicted share stable 55.0 % at topic size 5 vs 63.0 % at 100, +8.0 pp
+  [−2.2, +15.4]. Kernel curve follows the log-linear fit. Stable share by main community: c0 51 %, c1 54 %, c2 65 %, c3 72 %.
+- Odds ratio per doubling that an article has highest membership share < 0.5 rather than ≥ 0.5: 1.369 [1.032, 2.071] (31 of 1,871, 1.7 %);
+  0.4 % at size 5 vs 1.5 % at 100, +1.1 pp [+0.1, +1.5]. 21 of the 31 are on the two largest topics (Mental Health via Writing 11,
+  Digital Mental Health Interventions 10).
+- So rare topics are not detectably more typical of articles with uncertain membership; no clear main community articles lean, if
+  anything, towards the largest topics.
+
+**Part 2, NSCA** (stable main community articles with a certain main topic, θ 0.5: 1,143; c0–c3 195/209/265/474; 87 primary topics, no cut):
+- tau(topic | community) 0.0656; shuffle null mean 0.0026 (= formula (K−1)/(n−1)), 95th 0.0039, p 0.001 (minimum attainable).
+- tau(community | topic) 0.2609; shuffle null mean 0.0753 (= (J−1)/(n−1)), 95th 0.0836, p 0.001.
+- Dimensions (tau of dimension; share; null 95th of the d-th dimension): 1: 0.0608, 92.7 %, 0.0024; 2: 0.0034, 5.2 %, 0.0011;
+  3: 0.0014, 2.1 %, 0.0006 — all three above chance.
+- Community principal coordinates (dims 1, 2, 3): c0 (−0.114, −0.087, +0.053); c1 (+0.266, +0.076, +0.041); c2 (+0.281, −0.044, −0.040);
+  c3 (−0.227, +0.027, −0.017).
+- Dim 1 topic contributions: Mental Health via Writing 38 %, Digital Mental Health Interventions 37 %, Emotion and Mood Recognition 16 %,
+  Social Robot HRI 8 % (c3, c0 vs c1, c2). Dim 2: Digital MH 24 %, Writing 21 %, Reading and Literacy 14 %, Creativity in Education 12.5 %,
+  Social Robot 8 % (c0, c2 side: reading, creativity, technostress, categorization, personality; c1, c3 side: the large applied topics).
+  Dim 3: Social Robot 26 %, Reading 13 %, Technostress 8 %, Creativity 6 % (c1, c0 vs c2).
+- Largest differences (pp of community's articles vs all, 95 % bootstrap): Digital MH c1 +19.3 [13.9, 24.8], c2 +15.5 [11.1, 20.2],
+  c0 −12.0, c3 −12.2; Writing c3 +15.4 [12.5, 18.3], c2 −18.8, c1 −13.4; Emotion c3 +9.3, c2 −12.9; Social Robot c1 +11.8 [7.1, 16.6];
+  Reading c0 +5.5 [2.4, 8.9]. c0 Writing +2.5 [−2.6, +7.9], Emotion +3.5 [−0.7, +8.2].
+- Persistence: θ 0.75 (1,057): tau 0.067 / 0.276, shares 91.3/6.5/2.2 %, topic coordinate r 1.000/0.992/0.971; θ 0.9 (989): tau 0.072 /
+  0.302, shares 90.2/7.6/2.2 %, r 0.999/0.979/0.952.
+- Compared with RL-701 simple CA (31 topics): dim 1 share 93 % vs 75 %; the c0 dimension shrinks from 15 % to 5 % once topics with few
+  articles weigh in proportion to their share of articles; the same three contrasts remain.

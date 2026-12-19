@@ -4165,3 +4165,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-19, RL-703: owner DECIDED non-symmetric correspondence analysis with all 87 primary topics (no cut) as the main OpenAlex map; simple-CA ratios kept in the heatmap table. Not yet run. Rare-topic check being specified.]*
 
 *[2026-12-19, RL-704: owner decided log2 topic size, the graph, full-wording measures and group names (stable / unstable / no clear main community articles; "stable main community articles" replaces "core"). Non-symmetric CA reopened over its predictor/response roles; literature checked (roles = question asked, no causal claim); decision pending.]*
+
+*[2026-12-19, RL-705: topic-size check — rare topics not detectably more typical of unstable membership (OR per doubling 1.08 [0.98, 1.17]); no clear main community articles lean to the largest topics (1.37 [1.03, 2.07]). NSCA community → topic, 87 topics: tau 0.066 vs chance 0.003; reverse 0.261 vs 0.075; dims 93/5/2 %, all above chance; persists.]*
