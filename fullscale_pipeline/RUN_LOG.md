@@ -10126,3 +10126,19 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
 - Also answered: predicted share = average over the articles of the model's predicted probability with topic size set to 5 / 100 and each
   article's own main community; the NSCA "null 95th" = 95th percentile of the same-ranked dimension's tau over 1,000 label shuffles, a
   separate step after the analysis (unconditional null; lenient for dims 2–3). Table 3 of the chat reply omitted c3 on dim 3 (−0.017).
+
+### RL-707 — 2026-12-19 — owner decision: permutation p; procedure and terminology corrections (no analysis run)
+- Owner DECIDED: permutation p (log2 topic size shuffled among topics, 2,000 permutations, each topic's articles kept together)
+  is the main significance test for the two topic-size odds ratios of RL-705/706; clustered-Wald and bootstrap p reported beside it.
+  On it neither relation is significant at 0.05 (stability 0.19; no clear main community 0.058).
+- Owner asked that significance tests, shuffle nulls and bootstraps be discussed before running (research question, what is
+  shuffled or simulated, how each outcome would be interpreted). The shuffle nulls of the two taus had been agreed; the
+  per-dimension shuffle yardstick ("null 95th", RL-705) was my addition without that discussion. Re-explained in chat:
+  per-dimension principal inertia λ_d (dims 1–3: 0.05492 / 0.00309 / 0.00127; total 0.05928; λ_d / (1 − Σ c_t²), with
+  Σ c_t² = 0.0968, gives the tau parts 0.0608 / 0.0034 / 0.0014) against the 95th percentile of the same-ranked λ_d over 1,000
+  community-label shuffles.
+- Terminology: rows of the table are article groups (stable main community articles with a certain main topic, grouped by main
+  community), not communities. "Community contribution" → share of dimension d's principal inertia from the article group's row,
+  r_k f_kd² / λ_d (dim 1: c0 4 %, c1 24 %, c2 33 %, c3 39 %).
+- Stricter yardstick for dims 2–3 (parametric bootstrap from the dimension-1 reconstruction) explained at research level; awaits
+  owner approval. Not run.

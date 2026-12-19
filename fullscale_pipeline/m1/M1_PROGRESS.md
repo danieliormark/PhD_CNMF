@@ -134,3 +134,5 @@ empty-column reference.
 - 2026-12-19 RL-705: topic-size check and NSCA (community → topic, 87 topics) run; tau 0.066 (chance 0.003), reverse 0.261 (chance 0.075); dims 93/5/2 %; persists. Next: owner review; step 3 needs approval.
 
 - 2026-12-19 RL-706: topic-size sensitivity (plain vs log) and p-values; correction: no-clear-main-community lean to large topics not robust.
+
+- 2026-12-19 RL-707: owner decided permutation p as main test for topic-size odds ratios; tests/nulls to be discussed before running; dims 2–3 stricter yardstick awaiting approval.
