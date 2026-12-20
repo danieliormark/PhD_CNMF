@@ -142,3 +142,5 @@ empty-column reference.
 - 2026-12-19 RL-709: colleagues' note simple CA vs NSCA on GitHub (reports/openalex_ca_vs_nsca/), 4 figures; owner discussing main vs supplementary.
 
 - 2026-12-20 RL-710: explained row coordinates; dimension-1 spacing difference traced to small/medium topics in simple CA; pairwise topic-distribution tests proposed.
+
+- 2026-12-20 RL-711: six pairwise permutation tests run; all pairs differ (BH p ≤ 0.0083); c1–c2 and c0–c3 differ far less than the rest.

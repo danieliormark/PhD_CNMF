@@ -10193,3 +10193,21 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   −0.062, Writing −0.059, Emotion −0.051, Digital MH +0.047, Creativity (33) −0.042.
 - Proposed (not run, needs approval): permutation tests of whether the primary-topic distributions of articles with two different main
   communities differ (all six pairs, Benjamini–Hochberg), plus the narrower dimension-1 comparison.
+
+### RL-711 — 2026-12-20 — pairwise permutation tests of primary-topic distributions between main communities
+- Owner: "yes, run the six pairwise permutation tests" (design RL-710). Script `fullscale_pipeline/m1/fit/openalex_pairwise_rl711.py` (5 s);
+  output RDS `_analysis/openalex_rl711/pairwise_rl711.{json,md}`; provisional figure `openalex_rl711_null.png` (not committed).
+- Per pair: two-row table of the pair's articles (RL-705 set), topics absent from both dropped; statistics NSCA total inertia and simple CA
+  total inertia (= chi-square / n); main community shuffled among the pair's articles 10,000 times (sizes kept); BH across the six pairs
+  per method. Topic differences in pp with 2,000-resample bootstrap intervals within rows (descriptive; not multiplicity-corrected).
+- Results (NSCA tau / shuffle mean, p, p BH; simple CA inertia / shuffle mean, p, p BH; share of pair inertia from topics with < 10 articles
+  in the pair NSCA / CA):
+  c0–c1 0.0476/0.0025, 0.0001, 0.0001; 0.432/0.137, 0.0001, 0.0001; 3.8/35.6 %.
+  c0–c2 0.0441/0.0022, 0.0001, 0.0001; 0.540/0.152, 0.0001, 0.0001; 3.8/34.6 %.
+  c0–c3 0.0074/0.0015, 0.0002, 0.0002; 0.180/0.100, 0.0001, 0.0001; 9.7/60.6 %.
+  c1–c2 0.0061/0.0021, 0.0083, 0.0083; 0.235/0.142, 0.0001, 0.0001; 13.1/55.1 %.
+  c1–c3 0.0608/0.0015, 0.0001, 0.0001; 0.437/0.094, 0.0001, 0.0001; 0.9/18.4 %.
+  c2–c3 0.0676/0.0013, 0.0001, 0.0001; 0.559/0.107, 0.0001, 0.0001; 1.0/24.9 %.
+- c1–c2 topics (c1 − c2, pp [95 %]): Social Robot +7.2 [+0.5, +13.7]; Creativity −6.3 [−9.4, −3.3]; Writing +5.5 [+2.0, +8.8]; Emotion
+  +4.8 [+1.9, +7.7]; Technostress −4.0 [−6.8, −1.4]; Digital MH +3.8 [−4.8, +12.6]. c0–c3 (c0 − c3): Writing −13.0 [−20.4, −5.8]; Reading
+  +6.4 [+2.8, +10.3]; Emotion −5.7 [−11.9, +0.6]; Social Robot +3.5 [+0.1, +7.5]; Personality Traits +2.9 [+0.8, +5.6].
