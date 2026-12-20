@@ -10403,3 +10403,38 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   * Decision resting on the sampling view: the position measure's sampling-noise correction (RL-714, approved RL-715) treats each group's
     topic profile as a noisy sample of a tendency. No other decision rests on resampling intervals; tests are permutation/shuffle tests.
   * Open for the owner: drop intervals from the OpenAlex records and the note; keep or drop the position correction.
+
+### RL-722 — 2026-12-20 — ψ approved; OpenAlex intervals replaced by ranges over fits; α uncorrected; RL-720 criteria across fits
+- Owner: "4. I approve psi; not sure if we need the subscript k. by size adjusted I mean that it is not 1/K but respects the membership
+  shares aka sizes 5. I approve the changes you proposed. Also let me know if seed-based values change anything in the conclusions we can
+  make". APPROVED: ψ for (w − e)/(1 − e); e = "size-adjusted community share expected by chance" (size-adjusted = based on the
+  community's share of the other facet's tie value, not 1/K). Proposal (open): ψ in text and tables (community named by the column),
+  ψ_k only in the defining formula.
+- APPROVED and done: article-resampling intervals in the OpenAlex results and the CA note replaced by ranges over fits; position α
+  without the sampling-noise correction (RL-715 correction dropped).
+- Script `fullscale_pipeline/m1/fit/openalex_seed_ranges_rl722.py` (80 s): for each of the 95 dominant-mode fits (aligned to seed 97,
+  M.match), the fit is treated as the reported fit: its own memberships, main / second communities, stability against the other 94
+  (labels in the seed-97 frame), alternative main community, article sets; then sections 5, 6, 9 (θ 0.5), 10 repeated (tests with 2,000
+  shuffles per fit). Seed 97 reproduces RL-694 stability and RL-705/711/713/714 values exactly (asserted). Output RDS
+  `_analysis/openalex_rl722/seed_ranges_rl722.{json,md}` + `aligned_article_P.npz`; note Figures 7–8 redrawn (ranges over fits); the
+  RL-714 script no longer writes into the note.
+- Note `fullscale_pipeline/m1/reports/openalex_ca_vs_nsca/README.md` revised: "Range over fits" in Table 1 (not a sampling interval:
+  the articles are the whole data set); section 5 ranges (tau 0.065–0.070; dim-1 share NSCA 91.9–93.5 %, simple CA 64.2–66.9 %);
+  Tables 9, 10, 13, 14, 16–19 with ranges; α formula without v_k, v_j, the pull towards 0.5 explained descriptively; power paragraph
+  without bootstrap widths.
+- Conclusions across fits (owner's question):
+  * Unchanged: section 5; section 6 (all six pairs differ in every fit, adjusted p ≤ 0.02; every listed topic difference keeps its sign;
+    two differences whose bootstrap intervals included 0 are one-signed across fits: c1−c2 Digital MH +2.1 to +7.3, c0−c3 Emotion −6.6
+    to −3.9); section 9 A (p 0.29–1.00) and D (p < 0.05 in 1 of 94 fits, never after BH); section 10 points 1, 3, 4, 5 (unstable tau above
+    chance 4–17 % of stable; α pooled minus reference −0.16 to +0.07; c3 → c1/c2 above reference in 93–94 fits; c1/c2 → c3 below in 94
+    and 87/88).
+  * Changed: section 9 B — unadjusted significance depends on the fit (NSCA p < 0.05 in 19 % of fits, simple CA 81 %; after BH 0 % /
+    21 %); cell directions the same in every fit. Section 10 — unstable c0 row near 0 on dimension 1 (positive in 73/94), so "all four
+    on the c1/c2 side" reworded; c2 Digital MH unstable − stable −12.1 pp (−15.5 to +0.5) fit-dependent; the reported fit sits at the
+    strong end for unstable c3 (dim 1 +0.132, range +0.024 to +0.136; α c3→c1 0.73, range 0.53–0.73; c3 Social Sciences runner-up +9.5,
+    range +6.0 to +9.2).
+  * α uncorrected (seed 97): pooled 0.39 / reference 0.40 (NSCA), 0.50 / 0.53 (simple CA); groups in Table 19 of the note.
+- RL-720 criteria across the 94 other fits (from the RL-720 per-fit cache): (a) holds on all 40 community sides in every fit.
+  (b): holds in every fit except parent×child parents c1 (99 %), child×article articles c1 (88 %), children c0 (85 %) and c1 (89 %),
+  article×journal articles c2 (85 %); fails in every fit on the other six article×journal sides; journals c3 holds in every fit (RL-720
+  text "interval includes 0.5" superseded).

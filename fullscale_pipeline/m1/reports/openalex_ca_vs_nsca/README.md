@@ -2,7 +2,8 @@
 
 *Note for discussion: which of the two methods to report as the main analysis and which as supplementary. Data set: Psychology, 2,136
 articles. Written 2026-12-19; sections 9 and 10 added 2026-12-20 (run log entries RL-705, RL-708, RL-709, RL-711, RL-713, RL-714). Table 2 lists
-which articles each section uses.*
+which articles each section uses. Revised 2026-12-20 (RL-722): the 95 % bootstrap intervals are replaced by ranges over fits (Table 1), and the
+position α is reported without the sampling-noise correction.*
 
 ## 1. Purpose
 
@@ -48,6 +49,7 @@ analysis = the correspondence analysis of the table in section 3.
 | Topic coordinate v_td | analysis | The position of topic t on CA dimension d (scaled so that v_td² is topic t's share of λ_d). |
 | Supplementary row | analysis | A group of articles placed in an existing CA map by the same rule as the table's rows (section 10), without changing the CA dimensions. |
 | Position α | analysis | Where a group's topic profile lies between the profile of stable articles of its main community (0) and of its second community (1) (section 10). |
+| Range over fits | model → analysis | For a number in this note: the 2.5–97.5 % range of the same number when each of the other 94 fits of the dominant solution, in turn, is treated as the reported fit. Each such fit gives its own membership shares, main communities, stabilities (against the other 94 of the 95 fits) and article sets, and the analysis is repeated unchanged. The range shows how much a result depends on which fit is reported. It is not a sampling interval: the 2,136 articles are the whole data set, not a sample from a larger one. |
 
 **Table 2. Article sets and the sections that use them.**
 - Rows: articles by membership certainty in the model (Table 1). Columns: articles by OpenAlex's certainty about the primary topic.
@@ -140,6 +142,8 @@ arbitrary; the simple CA signs are aligned with the NSCA signs.
 - Main community given topic: 0.261, against a 95th percentile of 0.084.
 - Simple CA: if main community and primary topic were unrelated, the expected total inertia would be about (4 − 1)(87 − 1) / 1,143 = 0.226.
   That is **32 % of the observed 0.712**, against 4 % for NSCA (0.0026 / 0.066).
+- Ranges over fits (Table 1): tau (topic given main community) 0.065–0.070; main community given topic 0.255–0.273; dimension 1 carries
+  91.9–93.5 % of the NSCA total inertia and 64.2–66.9 % of the simple CA total inertia.
 
 **Table 5. CA dimensions.**
 *Principal inertia*: part of the total inertia on the CA dimension (the two methods use different units; compare shares, not values).
@@ -206,8 +210,8 @@ main topic of section 3.
 - The main community is shuffled among the pair's articles 10,000 times, keeping both row sizes. p is the share of shuffles that reach
   the observed value; 0.0001 is the smallest possible.
 - p values are adjusted across the six pairs with the Benjamini–Hochberg procedure, separately for each method.
-- For the topics behind each difference: the difference in percentage points between the two rows, with a 95 % bootstrap interval
-  (2,000 resamples of articles within each row). These intervals are descriptive and are not corrected for the number of topics.
+- For the topics behind each difference: the difference in percentage points between the two rows, with its range over fits (Table 1).
+- The tests were also repeated in each of the other 94 fits, with 2,000 shuffles per fit.
 
 **Table 8. Pairwise permutation tests.**
 - *Articles*: number of articles whose main community is the first / the second of the pair.
@@ -235,19 +239,21 @@ main topic of section 3.
 - **Two pairs differ modestly:** c0–c3 (5 times the shuffle mean) and c1–c2 (3 times), with a reduction in wrong guesses of 0.6–0.7 %.
 - For these two pairs, the simple CA statistic comes mostly from topics with fewer than 10 articles (61 % and 55 %). The NSCA statistic
   comes mostly from topics with 10 or more articles (87–90 %). The two methods reach the same verdict but rest on different topics.
+- **The same holds in every fit.** When each of the other 94 fits is treated as the reported fit, all six pairs differ under both methods
+  (adjusted p ≤ 0.02 in every fit), and every topic difference in Tables 9 and 10 keeps its sign.
 
 **Table 9. Articles whose main community is c1 versus c2: the topics with the largest shares of the pair's NSCA inertia.**
-Number of the pair's articles on the topic in brackets. *Difference*: share among c1 minus share among c2, in percentage points, with
-95 % bootstrap interval.
+Number of the pair's articles on the topic in brackets. *Difference*: share among c1 minus share among c2, in percentage points; in
+brackets its range over fits (Table 1).
 
-| Topic | Share among c1 | Share among c2 | Difference (pp) [95 %] |
+| Topic | Share among c1 | Share among c2 | Difference (pp) [range over fits] |
 |---|---|---|---|
-| Social Robot Interaction and HRI (83) | 21.5 % | 14.3 % | +7.2 [+0.5, +13.7] |
-| Creativity in Education and Neuroscience (19) | 0.5 % | 6.8 % | −6.3 [−9.4, −3.3] |
-| Mental Health via Writing (15) | 6.2 % | 0.8 % | +5.5 [+2.0, +8.8] |
-| Emotion and Mood Recognition (10) | 4.8 % | 0.0 % | +4.8 [+1.9, +7.7] |
-| Technostress in Professional Settings (13) | 0.5 % | 4.5 % | −4.0 [−6.8, −1.4] |
-| Digital Mental Health Interventions (160) | 35.9 % | 32.1 % | +3.8 [−4.8, +12.6] |
+| Social Robot Interaction and HRI (83) | 21.5 % | 14.3 % | +7.2 [+5.6, +9.2] |
+| Creativity in Education and Neuroscience (19) | 0.5 % | 6.8 % | −6.3 [−6.6, −5.2] |
+| Mental Health via Writing (15) | 6.2 % | 0.8 % | +5.5 [+4.3, +5.9] |
+| Emotion and Mood Recognition (10) | 4.8 % | 0.0 % | +4.8 [+3.4, +4.9] |
+| Technostress in Professional Settings (13) | 0.5 % | 4.5 % | −4.0 [−4.7, −3.2] |
+| Digital Mental Health Interventions (160) | 35.9 % | 32.1 % | +3.8 [+2.1, +7.3] |
 
 Articles whose main community is c1 have more Social Robot articles but also more Writing and Emotion articles. On CA dimension 1 these
 pull in opposite directions and cancel, which is why the two rows sit close together on dimension 1 in the NSCA map. Creativity and
@@ -257,13 +263,13 @@ differ, but not along the main contrast.
 **Table 10. Articles whose main community is c0 versus c3: the topics with the largest shares of the pair's NSCA inertia.**
 Columns as in Table 9 (share among c0 minus share among c3).
 
-| Topic | Share among c0 | Share among c3 | Difference (pp) [95 %] |
+| Topic | Share among c0 | Share among c3 | Difference (pp) [range over fits] |
 |---|---|---|---|
-| Mental Health via Writing (209) | 22.1 % | 35.0 % | −13.0 [−20.4, −5.8] |
-| Reading and Literacy Development (21) | 7.7 % | 1.3 % | +6.4 [+2.8, +10.3] |
-| Emotion and Mood Recognition (137) | 16.4 % | 22.2 % | −5.7 [−11.9, +0.6] |
-| Social Robot Interaction and HRI (28) | 6.7 % | 3.2 % | +3.5 [+0.1, +7.5] |
-| Personality Traits and Psychology (7) | 3.1 % | 0.2 % | +2.9 [+0.8, +5.6] |
+| Mental Health via Writing (209) | 22.1 % | 35.0 % | −13.0 [−16.3, −11.7] |
+| Reading and Literacy Development (21) | 7.7 % | 1.3 % | +6.4 [+5.5, +7.0] |
+| Emotion and Mood Recognition (137) | 16.4 % | 22.2 % | −5.7 [−6.6, −3.9] |
+| Social Robot Interaction and HRI (28) | 6.7 % | 3.2 % | +3.5 [+3.2, +5.3] |
+| Personality Traits and Psychology (7) | 3.1 % | 0.2 % | +2.9 [+1.9, +3.1] |
 
 **Level of the claim.** This is a statement about articles and their OpenAlex primary topics. It does not test whether two communities
 are distinct in the model, which rests on all the relations the model fits (authors, journals, semantic hyperedges). It shows how
@@ -339,10 +345,10 @@ means stable main community articles of that test's set whose main community is 
 - *Shuffle test.* The row label (main community, or group in D) is shuffled among the articles 10,000 times, keeping the row sizes.
   p = (1 + number of shuffles that reach the observed value) ÷ 10,001.
 - *Correction.* Benjamini–Hochberg across the three tests A, B and D, once with B's NSCA p and once with its simple CA p.
-- *Effect sizes.* The share in a row minus the share among all articles of that analysis, in percentage points, with a 95 % bootstrap
-  interval (2,000 resamples of articles within each row). These intervals are descriptive and are not corrected for the number of cells.
-  For a cell with 0 articles the bootstrap cannot produce an interval that includes 0, so those intervals are not valid and are
-  marked "n/a".
+- *Effect sizes.* The share in a row minus the share among all articles of that analysis, in percentage points, with its range over
+  fits (Table 1). The range shows how much a number depends on the reported fit. Whether a whole table differs more than a random
+  grouping of the same articles would is the question of the shuffle test; single cells are not tested.
+- *Other fits.* A, B and D were also repeated in each of the other 94 fits (θ 0.5, 2,000 shuffles per fit).
 - *Persistence.* A and B are repeated with a stricter definition of stable main community article: highest membership share ≥ 0.75 or
   ≥ 0.9 (stability ≥ 0.8 in all three).
 - *Check for B.* The runner-up topic gets a median score of 0.25 (interquartile range 0.19–0.32), against a median of 0.40 for the
@@ -367,34 +373,34 @@ means stable main community articles of that test's set whose main community is 
 **Table 13. Share of articles with an uncertain main topic (A and D).**
 - *Share*: share of the row's articles with an uncertain main topic, with their number in brackets.
 - *Difference*: the share minus the share among all articles of the analysis (A: 11.7 % of the 1,295 stable main community articles;
-  D: 12.4 % of all 2,136 articles), in percentage points, with a 95 % bootstrap interval.
+  D: 12.4 % of all 2,136 articles), in percentage points; in brackets its range over fits (Table 1).
 
-| Test | Row | Articles | Share | Difference (pp) [95 %] |
+| Test | Row | Articles | Share | Difference (pp) [range over fits] |
 |---|---|---|---|---|
-| A | stable main community articles whose main community is c0 | 220 | 11.4 % (25) | −0.4 [−3.9, +3.5] |
-| A | stable main community articles whose main community is c1 | 243 | 14.0 % (34) | +2.3 [−1.4, +6.3] |
-| A | stable main community articles whose main community is c2 | 298 | 11.1 % (33) | −0.7 [−3.7, +2.5] |
-| A | stable main community articles whose main community is c3 | 534 | 11.2 % (60) | −0.5 [−2.5, +1.6] |
-| D | stable main community articles | 1,295 | 11.7 % (152) | −0.7 [−1.8, +0.5] |
-| D | unstable main community articles | 808 | 13.7 % (111) | +1.3 [−0.5, +3.1] |
-| D | no clear main community articles | 33 | 6.1 % (2) | −6.3 [−13.0, +3.0] |
+| A | stable main community articles whose main community is c0 | 220 | 11.4 % (25) | −0.4 [−1.5, +0.3] |
+| A | stable main community articles whose main community is c1 | 243 | 14.0 % (34) | +2.3 [+0.8, +2.8] |
+| A | stable main community articles whose main community is c2 | 298 | 11.1 % (33) | −0.7 [−1.2, +0.1] |
+| A | stable main community articles whose main community is c3 | 534 | 11.2 % (60) | −0.5 [−1.1, +0.1] |
+| D | stable main community articles | 1,295 | 11.7 % (152) | −0.7 [−1.0, −0.2] |
+| D | unstable main community articles | 808 | 13.7 % (111) | +1.3 [+0.5, +1.7] |
+| D | no clear main community articles | 33 | 6.1 % (2) | −6.3 [−12.4, +7.1] |
 
 **Table 14. Runner-up category by main community (B, highest membership share ≥ 0.5).**
 - Rows: runner-up categories. *All*: share of all 152 articles in the category.
 - Each main community column: share of the stable main community articles with an uncertain main topic whose main community is that
-  one, their number in brackets, and the difference from *All* in percentage points with a 95 % bootstrap interval.
+  one, their number in brackets, and the difference from *All* in percentage points with its range over fits (Table 1).
 
 | Runner-up category | All | c0 (25 articles) | c1 (34) | c2 (33) | c3 (60) |
 |---|---|---|---|---|---|
-| Computer Science | 23.7 % | 32.0 % (8); +8.3 [−7.0, +24.4] | 11.8 % (4); −11.9 [−22.1, −0.8] | 30.3 % (10); +6.6 [−6.2, +20.7] | 23.3 % (14); −0.4 [−8.7, +8.0] |
-| Medicine | 13.8 % | 8.0 % (2); −5.8 [−15.1, +5.5] | 26.5 % (9); +12.7 [+1.2, +25.1] | 18.2 % (6); +4.4 [−6.2, +15.8] | 6.7 % (4); −7.1 [−13.1, −1.2] |
-| Social Sciences | 10.5 % | 0 % (0); −10.5, n/a | 2.9 % (1); −7.6 [−13.5, −0.7] | 9.1 % (3); −1.4 [−9.5, +8.3] | 20.0 % (12); +9.5 [+2.8, +16.5] |
-| Arts and Humanities | 6.6 % | 16.0 % (4); +9.4 [−1.3, +23.4] | 5.9 % (2); −0.7 [−6.9, +6.8] | 3.0 % (1); −3.5 [−8.8, +2.1] | 5.0 % (3); −1.6 [−6.2, +3.4] |
-| Neuroscience | 5.3 % | 12.0 % (3); +6.7 [−3.3, +18.7] | 0 % (0); −5.3, n/a | 3.0 % (1); −2.2 [−7.2, +3.8] | 6.7 % (4); +1.4 [−2.9, +6.1] |
-| Health Professions | 4.6 % | 4.0 % (1); −0.6 [−6.6, +8.1] | 2.9 % (1); −1.7 [−6.6, +4.5] | 0 % (0); −4.6, n/a | 8.3 % (5); +3.7 [−0.6, +8.8] |
-| other fields | 5.3 % | 4.0 % (1); −1.3 [−7.2, +7.4] | 8.8 % (3); +3.6 [−3.3, +12.4] | 3.0 % (1); −2.2 [−7.2, +4.2] | 5.0 % (3); −0.3 [−4.6, +4.1] |
-| same field, other subfield | 21.7 % | 24.0 % (6); +2.3 [−11.7, +16.9] | 26.5 % (9); +4.8 [−7.7, +17.5] | 21.2 % (7); −0.5 [−12.6, +12.0] | 18.3 % (11); −3.4 [−11.1, +4.6] |
-| same subfield | 8.6 % | 0 % (0); −8.6, n/a | 14.7 % (5); +6.2 [−3.0, +16.6] | 12.1 % (4); +3.6 [−5.1, +13.3] | 6.7 % (4); −1.9 [−6.9, +3.8] |
+| Computer Science | 23.7 % | 32.0 % (8); +8.3 [+4.2, +10.8] | 11.8 % (4); −11.9 [−14.1, −9.7] | 30.3 % (10); +6.6 [+3.9, +8.5] | 23.3 % (14); −0.4 [−1.9, +0.9] |
+| Medicine | 13.8 % | 8.0 % (2); −5.8 [−5.7, −0.7] | 26.5 % (9); +12.7 [+7.2, +14.4] | 18.2 % (6); +4.4 [+1.6, +5.4] | 6.7 % (4); −7.1 [−8.4, −5.7] |
+| Social Sciences | 10.5 % | 0 % (0); −10.5 [−11.3, −9.5] | 2.9 % (1); −7.6 [−8.4, −6.6] | 9.1 % (3); −1.4 [−1.6, +3.0] | 20.0 % (12); +9.5 [+6.0, +9.2] |
+| Arts and Humanities | 6.6 % | 16.0 % (4); +9.4 [+5.9, +11.6] | 5.9 % (2); −0.7 [−2.8, +0.9] | 3.0 % (1); −3.5 [−6.0, −2.2] | 5.0 % (3); −1.6 [−2.7, −0.4] |
+| Neuroscience | 5.3 % | 12.0 % (3); +6.7 [+3.6, +8.4] | 0 % (0); −5.3 [−5.5, −4.0] | 3.0 % (1); −2.2 [−4.6, −1.5] | 6.7 % (4); +1.4 [+0.3, +2.1] |
+| Health Professions | 4.6 % | 4.0 % (1); −0.6 [−2.1, −0.5] | 2.9 % (1); −1.7 [−4.2, −1.6] | 0 % (0); −4.6 [−6.1, −4.5] | 8.3 % (5); +3.7 [+3.6, +6.1] |
+| other fields | 5.3 % | 4.0 % (1); −1.3 [−5.3, −0.5] | 8.8 % (3); +3.6 [+1.7, +7.2] | 3.0 % (1); −2.2 [−3.0, −1.1] | 5.0 % (3); −0.3 [−2.0, +0.3] |
+| same field, other subfield | 21.7 % | 24.0 % (6); +2.3 [−1.8, +4.0] | 26.5 % (9); +4.8 [+0.2, +8.5] | 21.2 % (7); −0.5 [−3.8, +1.3] | 18.3 % (11); −3.4 [−4.4, −0.8] |
+| same subfield | 8.6 % | 0 % (0); −8.6 [−8.8, −7.1] | 14.7 % (5); +6.2 [+2.1, +7.9] | 12.1 % (4); +3.6 [+2.3, +5.3] | 6.7 % (4); −1.9 [−3.0, −0.8] |
 
 [Figure 6](fig6_runnerup_heatmap.png) shows Table 14 as a heatmap: each cell gives the share and number of articles; the colour gives the
 difference from all 152 articles.
@@ -427,33 +433,41 @@ uncertain main topic).**
 
 **Results.**
 1. **A: no difference.** Among stable main community articles, the share with an uncertain main topic is 11.1–14.0 % in every
-   main community. All differences from 11.7 % are within ±2.3 pp, and every interval includes 0 (Table 13). The observed chi-square
-   (1.48) is below the shuffle mean (3.01). p = 0.69, and 0.61–0.74 at the stricter thresholds.
+   main community. All differences from 11.7 % are within ±2.3 pp, and within ±2.8 pp in every fit (Table 13). The observed
+   chi-square (1.48) is below the shuffle mean (3.01). p = 0.69, and 0.61–0.74 at the stricter thresholds; in the other 94 fits p is
+   0.29–1.00.
 2. **B: a difference at the unadjusted level that does not survive the correction.** The unadjusted p is 0.047 (NSCA) and 0.025
    (simple CA). After Benjamini–Hochberg across A, B and D it is 0.14 and 0.075, above 0.05. In NSCA terms, knowing an article's main
    community reduces wrong guesses of its runner-up category by 3.2 %, against 2.0 % for shuffled main communities. The direction is
    the same in every check: p 0.016 / 0.007 with the score-weighted second and third topics, and 0.003–0.047 at θ 0.75 and 0.9
-   (all unadjusted; Table 15). The cells behind it (Table 14):
-   - articles whose main community is c1: more runner-up topics in Medicine (26.5 % vs 13.8 % of all, +12.7 pp [+1.2, +25.1]) and
-     fewer in Computer Science (11.8 % vs 23.7 %, −11.9 pp [−22.1, −0.8]);
-   - articles whose main community is c3: more in Social Sciences (20.0 % vs 10.5 %, +9.5 pp [+2.8, +16.5]) and fewer in Medicine
-     (6.7 % vs 13.8 %, −7.1 pp [−13.1, −1.2]);
-   - articles whose main community is c0: more in Arts and Humanities (16.0 %, +9.4 pp [−1.3, +23.4]) and Neuroscience (12.0 %,
-     +6.7 pp [−3.3, +18.7]); both intervals include 0.
+   (all unadjusted; Table 15). **The result depends on the reported fit.** In the other 94 fits, the unadjusted p is below 0.05 in
+   19 % of the fits with NSCA and in 81 % with simple CA; after the correction, in none with NSCA and in 21 % with simple CA. The cells
+   behind it (Table 14), with their ranges over fits:
+   - articles whose main community is c1: more runner-up topics in Medicine (26.5 % vs 13.8 % of all, +12.7 pp [+7.2, +14.4]) and
+     fewer in Computer Science (11.8 % vs 23.7 %, −11.9 pp [−14.1, −9.7]);
+   - articles whose main community is c3: more in Social Sciences (20.0 % vs 10.5 %, +9.5 pp [+6.0, +9.2]; the reported fit lies just
+     above the other fits) and fewer in Medicine (6.7 % vs 13.8 %, −7.1 pp [−8.4, −5.7]);
+   - articles whose main community is c0: more in Arts and Humanities (16.0 %, +9.4 pp [+5.9, +11.6]) and Neuroscience (12.0 %,
+     +6.7 pp [+3.6, +8.4]).
+   - Each of these cells has the same direction in every fit. What varies between fits is whether the table as a whole passes the
+     shuffle test.
 3. **C: the runner-up topics are dispersed.** Almost every combination of primary topic and runner-up topic is unique. Any pattern
    exists at the level of fields, not of individual topics.
 4. **D: no link between an uncertain main topic and membership certainty.** 11.7 % of stable, 13.7 % of unstable and 6.1 % of no
-   clear main community articles have an uncertain main topic. Every interval includes 0; p = 0.22 (p BH 0.33).
+   clear main community articles have an uncertain main topic. p = 0.22 (p BH 0.33). In the other 94 fits p is below 0.05 once (0.042)
+   and never after the correction. Unstable main community articles have a slightly higher share than all articles in every fit
+   (+0.5 to +1.7 pp), a difference the shuffle test does not separate from a random grouping.
 
-**Power.** B rests on 25–60 articles per row and 0–14 articles per cell. The 95 % intervals of single cells in Table 14 span 9–31 pp
-(the 32 valid intervals), so only differences of about that size can be told apart from 0 in a single cell. A, B and D therefore show what is
-detectable at this size; a result that is not significant is not evidence of no difference.
+**Power.** B rests on 25–60 articles per row and 0–14 articles per cell, so the shuffle test can detect only large differences between
+whole rows. A, B and D therefore show what is detectable at this size; a result that is not significant is not evidence of no
+difference.
 
 **Level of the claim.** These are statements about articles and the OpenAlex topic classification. A and D say that the uncertainty
 in OpenAlex's topic assignment is spread evenly across main communities and is unrelated to how stable an article's main community
 is across fits of the model. B suggests that, for articles OpenAlex cannot place clearly within one topic, the second field differs
 between main communities: Medicine for articles whose main community is c1, Social Sciences for c3, Arts and Humanities and
-Neuroscience for c0. This is reported as a pattern that does not reach significance after correction, not as a finding.
+Neuroscience for c0. This is reported as a pattern that does not reach significance after correction, and that reaches unadjusted
+significance in only some fits, not as a finding.
 
 ## 10. Unstable main community articles: their topic profile
 
@@ -474,8 +488,8 @@ main community articles.
 
 **Procedure.** Descriptive; no significance test was run.
 - *Topic shares.* For each main community: the share of unstable main community articles with each primary topic minus the share of
-  stable main community articles with the same main community, in percentage points, with a 95 % bootstrap interval (2,000 resamples
-  of articles within each group). Not corrected for the number of topics.
+  stable main community articles with the same main community, in percentage points, with its range over fits (Table 1). Not
+  corrected for the number of topics.
 - *NSCA tau* (section 4) of the table of unstable main community articles: 4 main communities × all their primary topics. It is
   compared with its chance level, (K − 1)/(n − 1), which is the mean tau when main communities are shuffled among the articles. For
   the stable table this gives 3/1,142 = 0.0026, the shuffle mean of section 5.
@@ -483,132 +497,148 @@ main community articles.
   row. Its profile over the 87 topics of section 3 gives cell values as in section 4 (with the c_t of the 1,143 stable main community
   articles). Its coordinate on CA dimension d is Σ_t cell_t · v_td. Applied to the stable rows, this rule gives exactly their principal
   coordinates in Table 6, so the CA dimensions do not change. 22 unstable articles have a primary topic outside the 87 and are left
-  out of this step (6 / 3 / 8 / 5).
+  out of this step (6 / 3 / 8 / 5). For the ranges over fits, the stable and unstable rows of each other fit are placed on the same
+  maps (the reported fit's CA dimensions and c_t).
 - *Position α.* For unstable main community articles with main community k and second community j:
 
-$$\alpha = \frac{\langle x - s_k,\; s_j - s_k\rangle - v_k}{\lVert s_j - s_k\rVert^2 - v_k - v_j}$$
+$$\alpha = \frac{\langle x - s_k,\; s_j - s_k\rangle}{\lVert s_j - s_k\rVert^2}$$
 
   - x: their primary-topic profile over the 87 topics. s_k, s_j: the profiles of stable main community articles whose main community
     is k and j.
   - ⟨a, b⟩ = Σ_t w_t a_t b_t, with w_t = 1 (the geometry of NSCA) or w_t = 1/c_t (the geometry of simple CA). ‖a‖² = ⟨a, a⟩.
   - α = 0: like stable main community articles of the main community. α = 1: like those of the second community. Values below 0 or
     above 1 are possible.
-  - v_k = Σ_t w_t p_kt (1 − p_kt) / (m_k − 1) estimates the sampling noise in s_k (p_kt its shares, m_k its articles). Without this
-    correction, sampling noise pulls α towards v_k / (v_k + v_j), about 0.5. The pull is strong in the simple CA geometry, because
-    rare topics get large weights 1/c_t. For example, with main community c2 and second community c3 the uncorrected value is 0.34,
-    the corrected 0.20.
-  - *Reference:* α of the profile of all 1,143 stable main community articles, i.e. where a group with an average topic mix would sit.
-  - Only groups with at least 20 articles (652 of the 697). 95 % bootstrap intervals, resampling stable and unstable articles; the
-    correction is applied within each resample.
+  - α is reported as computed, without a correction. Each of the two stable profiles s_k and s_j has topics the other lacks, many of
+    them with only one or a few articles, and a group's profile x usually lacks them too. On a topic that only s_k has, x agrees with
+    s_j; on a topic that only s_j has, x agrees with s_k. Many such topics therefore move α towards the middle (about 0.5). The move is
+    larger in the simple CA geometry, because rare topics get large weights 1/c_t. An earlier version of this note removed this move
+    with a correction that treated the stable profiles as samples; that correction is dropped because the articles are the whole data
+    set, not a sample.
+  - *Reference:* α of the profile of all 1,143 stable main community articles, computed the same way, i.e. where a group with an
+    average topic mix would sit. Each group's α is compared with its reference.
+  - Only groups with at least 20 articles in the reported fit (652 of the 697). The range over fits uses each fit's own groups; in a
+    fit where a group has fewer than 20 articles, that group is left out.
 - *Check.* The same position with the alternative main community (Table 1) in place of the second community. The two are the same
   community for 52 % of the unstable main community articles.
 
 **Table 16. How well the main community predicts the primary topic (NSCA tau).**
-*Chance level*: (K − 1)/(n − 1), the expected tau if main community and primary topic were unrelated.
+*Chance level*: (K − 1)/(n − 1), the expected tau if main community and primary topic were unrelated. *Range over fits*: of the NSCA
+tau (Table 1).
 
-| Articles (certain main topic) | Articles | NSCA tau | Chance level | Tau minus chance level |
-|---|---|---|---|---|
-| Stable main community articles | 1,143 | 0.0656 | 0.0026 | 0.063 |
-| Unstable main community articles | 697 | 0.0095 | 0.0043 | 0.005 |
+| Articles (certain main topic) | Articles | NSCA tau | Range over fits | Chance level | Tau minus chance level |
+|---|---|---|---|---|---|
+| Stable main community articles | 1,143 | 0.0656 | 0.0647–0.0704 | 0.0026 | 0.063 |
+| Unstable main community articles | 697 | 0.0095 | 0.0070–0.0150 | 0.0043 | 0.005 |
 
 **Table 17. Shares of the four largest topics: unstable versus stable main community articles with the same main community.**
 - *Stable* / *Unstable*: share of the stable / unstable main community articles with this main community that have the topic.
-- *Difference*: unstable minus stable, in percentage points, with a 95 % bootstrap interval.
+- *Difference*: unstable minus stable, in percentage points; in brackets its range over fits (Table 1).
 
-| Main community | Topic | Stable | Unstable | Difference (pp) [95 %] |
+| Main community | Topic | Stable | Unstable | Difference (pp) [range over fits] |
 |---|---|---|---|---|
-| c0 (195 stable / 186 unstable) | Mental Health via Writing | 22.1 % | 16.1 % | −5.9 [−13.6, +2.0] |
-| | Digital Mental Health Interventions | 4.6 % | 11.3 % | +6.7 [+1.3, +12.1] |
-| | Emotion and Mood Recognition | 16.4 % | 5.9 % | −10.5 [−16.8, −4.3] |
-| | Social Robot Interaction and HRI | 6.7 % | 7.0 % | +0.3 [−4.8, +5.6] |
-| c1 (209 / 179) | Mental Health via Writing | 6.2 % | 10.6 % | +4.4 [−0.9, +10.1] |
-| | Digital Mental Health Interventions | 35.9 % | 27.9 % | −8.0 [−16.5, +1.6] |
-| | Emotion and Mood Recognition | 4.8 % | 8.9 % | +4.2 [−1.0, +9.3] |
-| | Social Robot Interaction and HRI | 21.5 % | 14.5 % | −7.0 [−15.0, +0.5] |
-| c2 (265 / 145) | Mental Health via Writing | 0.8 % | 6.2 % | +5.5 [+1.7, +9.9] |
-| | Digital Mental Health Interventions | 32.1 % | 20.0 % | −12.1 [−20.5, −3.7] |
-| | Emotion and Mood Recognition | 0.0 % | 3.4 % | +3.4 [+0.7, +6.9] |
-| | Social Robot Interaction and HRI | 14.3 % | 13.1 % | −1.2 [−7.6, +5.7] |
-| c3 (474 / 187) | Mental Health via Writing | 35.0 % | 9.6 % | −25.4 [−31.5, −19.4] |
-| | Digital Mental Health Interventions | 4.4 % | 23.0 % | +18.6 [+12.3, +25.2] |
-| | Emotion and Mood Recognition | 22.2 % | 7.0 % | −15.2 [−20.2, −10.1] |
-| | Social Robot Interaction and HRI | 3.2 % | 11.8 % | +8.6 [+4.0, +13.5] |
+| c0 (195 stable / 186 unstable) | Mental Health via Writing | 22.1 % | 16.1 % | −5.9 [−12.6, −0.5] |
+| | Digital Mental Health Interventions | 4.6 % | 11.3 % | +6.7 [+2.6, +10.4] |
+| | Emotion and Mood Recognition | 16.4 % | 5.9 % | −10.5 [−13.8, −5.9] |
+| | Social Robot Interaction and HRI | 6.7 % | 7.0 % | +0.3 [−1.5, +6.4] |
+| c1 (209 / 179) | Mental Health via Writing | 6.2 % | 10.6 % | +4.4 [+0.6, +9.8] |
+| | Digital Mental Health Interventions | 35.9 % | 27.9 % | −8.0 [−18.8, −4.6] |
+| | Emotion and Mood Recognition | 4.8 % | 8.9 % | +4.2 [−0.6, +6.3] |
+| | Social Robot Interaction and HRI | 21.5 % | 14.5 % | −7.0 [−13.5, −5.3] |
+| c2 (265 / 145) | Mental Health via Writing | 0.8 % | 6.2 % | +5.5 [+3.0, +7.6] |
+| | Digital Mental Health Interventions | 32.1 % | 20.0 % | −12.1 [−15.5, +0.5] |
+| | Emotion and Mood Recognition | 0.0 % | 3.4 % | +3.4 [+1.8, +5.6] |
+| | Social Robot Interaction and HRI | 14.3 % | 13.1 % | −1.2 [−4.8, +3.4] |
+| c3 (474 / 187) | Mental Health via Writing | 35.0 % | 9.6 % | −25.4 [−27.0, −18.0] |
+| | Digital Mental Health Interventions | 4.4 % | 23.0 % | +18.6 [+10.1, +19.8] |
+| | Emotion and Mood Recognition | 22.2 % | 7.0 % | −15.2 [−15.9, −10.0] |
+| | Social Robot Interaction and HRI | 3.2 % | 11.8 % | +8.6 [+4.3, +10.7] |
 
-Among smaller topics, the clearest difference is Creativity in Education and Neuroscience among articles whose main community is c1:
-6.1 % of the unstable against 0.5 % of the stable main community articles (+5.7 pp [+2.2, +9.5]).
+The c3 differences keep their size and sign in every fit. Among the others, the c2 difference on Digital Mental Health Interventions
+depends on the fit (−12.1 pp here, −15.5 to +0.5 across fits). Among smaller topics, the clearest difference is Creativity in Education
+and Neuroscience among articles whose main community is c1: 6.1 % of the unstable against 0.5 % of the stable main community articles
+(+5.7 pp [+2.7, +8.6]).
 
 **Table 18. Coordinates on the CA dimensions: stable main community articles (rows of the table) and unstable main community
 articles (supplementary rows).**
-Principal coordinate on each CA dimension, NSCA / simple CA. For the unstable rows, the 95 % bootstrap interval for dimension 1 is
-given in brackets (intervals for dimensions 2 and 3 are in Figure 7).
+Principal coordinate on each CA dimension, NSCA / simple CA. For the unstable rows, the range over fits for dimension 1 is given in
+brackets (ranges for dimensions 2 and 3, and for the stable rows, are in Figure 7).
 
 | Articles | Main community | Dim 1, NSCA | Dim 1, simple CA | Dim 2, NSCA / simple CA | Dim 3, NSCA / simple CA |
 |---|---|---|---|---|---|
 | Stable | c0 | −0.114 | −0.398 | −0.087 / −0.695 | +0.053 / +0.310 |
-| Unstable | c0 | +0.010 [−0.040, +0.061] | +0.023 [−0.118, +0.176] | −0.080 / −0.229 | −0.012 / +0.028 |
+| Unstable | c0 | +0.010 [−0.045, +0.090] | +0.023 [−0.080, +0.223] | −0.080 / −0.229 | −0.012 / +0.028 |
 | Stable | c1 | +0.266 | +0.635 | +0.076 / +0.370 | +0.041 / +0.535 |
-| Unstable | c1 | +0.156 [+0.098, +0.213] | +0.333 [+0.194, +0.480] | +0.019 / +0.060 | +0.001 / +0.110 |
+| Unstable | c1 | +0.156 [+0.053, +0.206] | +0.333 [+0.118, +0.466] | +0.019 / +0.060 | +0.001 / +0.110 |
 | Stable | c2 | +0.281 | +0.929 | −0.044 / −0.159 | −0.040 / −0.377 |
-| Unstable | c2 | +0.159 [+0.105, +0.212] | +0.420 [+0.261, +0.573] | −0.050 / −0.129 | −0.007 / −0.032 |
+| Unstable | c2 | +0.159 [+0.122, +0.252] | +0.420 [+0.269, +0.575] | −0.050 / −0.129 | −0.007 / −0.032 |
 | Stable | c3 | −0.227 | −0.636 | +0.027 / +0.212 | −0.017 / −0.152 |
-| Unstable | c3 | +0.132 [+0.077, +0.186] | +0.284 [+0.153, +0.430] | −0.015 / +0.017 | −0.001 / +0.024 |
+| Unstable | c3 | +0.132 [+0.024, +0.136] | +0.284 [+0.026, +0.307] | −0.015 / +0.017 | −0.001 / +0.024 |
 
 [Figure 7](fig7_unstable_maps.png) shows both maps (dimensions 1–2 and 2–3): squares are the stable rows, open circles the unstable
-supplementary rows with 95 % bootstrap intervals, and an arrow joins the two with the same main community.
+supplementary rows, and an arrow joins the two with the same main community. Bars show the ranges over fits.
 
 **Table 19. Position α of unstable main community articles between stable main community articles of their main community (0) and of
 their second community (1).**
-- *Articles*: unstable main community articles with this main and second community.
-- *α*: noise-corrected position with 95 % bootstrap interval, in the NSCA and the simple CA geometry.
+- *Articles*: unstable main community articles with this main and second community in the reported fit.
+- *α*: position without correction, with its range over fits (Table 1), in the NSCA and the simple CA geometry.
 - *Reference*: α of the profile of all 1,143 stable main community articles, in the same geometry.
+- *Fits*: number of the other 94 fits in which the group has at least 20 articles.
 
-| Main community | Second community | Articles | α, NSCA [95 %] | Reference, NSCA | α, simple CA [95 %] | Reference, simple CA |
-|---|---|---|---|---|---|---|
-| c0 | c1 | 37 | 0.58 [0.26, 0.93] | 0.33 | 0.70 [0.36, 1.08] | 0.42 |
-| c0 | c2 | 33 | 0.60 [0.34, 0.88] | 0.31 | 0.58 [0.06, 0.91] | 0.42 |
-| c0 | c3 | 116 | −0.34 [−0.83, +0.35] | −0.17 | 0.24 [0.08, 0.86] | 0.48 |
-| c1 | c2 | 30 | 0.37 [−0.53, +1.52] | 0.33 | 0.69 [0.05, 1.23] | 0.49 |
-| c1 | c3 | 131 | 0.28 [0.13, 0.45] | 0.55 | 0.31 [0.20, 0.53] | 0.57 |
-| c2 | c1 | 24 | 0.82 [−0.07, +1.49] | 0.67 | 0.74 [0.14, 1.11] | 0.51 |
-| c2 | c3 | 110 | 0.24 [0.13, 0.37] | 0.55 | 0.20 [0.14, 0.51] | 0.56 |
-| c3 | c1 | 129 | 0.74 [0.59, 0.89] | 0.45 | 0.63 [0.42, 0.73] | 0.43 |
-| c3 | c2 | 42 | 0.90 [0.68, 1.10] | 0.45 | 0.91 [0.52, 0.98] | 0.44 |
-| All nine groups, weighted by articles | | 652 | 0.35 [0.25, 0.51] | 0.37 | 0.45 [0.39, 0.60] | 0.49 |
+| Main community | Second community | Articles | α, NSCA [range over fits] | Reference, NSCA | α, simple CA [range over fits] | Reference, simple CA | Fits |
+|---|---|---|---|---|---|---|---|
+| c0 | c1 | 37 | 0.58 [0.46, 1.05] | 0.34 | 0.67 [0.56, 0.99] | 0.48 | 94 |
+| c0 | c2 | 33 | 0.60 [0.28, 0.74] | 0.32 | 0.54 [0.33, 0.83] | 0.44 | 89 |
+| c0 | c3 | 116 | −0.11 [−0.51, 0.87] | 0.02 | 0.51 [0.18, 0.76] | 0.62 | 94 |
+| c1 | c2 | 30 | 0.43 [0.00, 1.06] | 0.41 | 0.49 [0.19, 0.71] | 0.41 | 88 |
+| c1 | c3 | 131 | 0.29 [0.17, 0.47] | 0.55 | 0.38 [0.28, 0.51] | 0.58 | 94 |
+| c2 | c1 | 24 | 0.69 [0.06, 1.42] | 0.59 | 0.67 [0.44, 0.92] | 0.59 | 59 |
+| c2 | c3 | 110 | 0.25 [0.10, 0.33] | 0.56 | 0.34 [0.28, 0.46] | 0.61 | 88 |
+| c3 | c1 | 129 | 0.73 [0.53, 0.73] | 0.45 | 0.57 [0.42, 0.61] | 0.42 | 94 |
+| c3 | c2 | 42 | 0.89 [0.63, 1.02] | 0.44 | 0.75 [0.51, 0.83] | 0.39 | 94 |
+| All nine groups, weighted by articles | | 652 | 0.39 [0.28, 0.50] | 0.40 | 0.50 [0.42, 0.56] | 0.53 | 94 |
 
 [Figure 8](fig8_unstable_position.png) shows Table 19 (left) and the check with the alternative main community (right).
 
-**Check with the alternative main community.** Weighted over all twelve groups (697 articles): α 0.56 [0.43, 0.68] (NSCA; reference
-0.49) and 0.47 [0.40, 0.58] (simple CA; reference 0.50). Main community c3 with alternative c1 or c2: 0.88 and 0.74 (NSCA); main
-community c1 or c2 with alternative c3: 0.37 and 0.28. The pattern is the same as in Table 19.
+**Check with the alternative main community.** Weighted over all twelve groups (697 articles): α 0.55 [0.43, 0.67] (NSCA; reference
+0.49) and 0.49 [0.43, 0.58] (simple CA; reference 0.50). Main community c3 with alternative c1 or c2: 0.87 and 0.73 (NSCA); main
+community c1 or c2 with alternative c3: 0.38 and 0.29. The pattern is the same as in Table 19, in 92–94 of the 94 fits for each of these
+four groups and both geometries.
 
 **Results.**
 1. **For unstable main community articles, the main community predicts the primary topic only weakly.** Above the chance level, their
-   NSCA tau is 0.005, against 0.063 for stable main community articles: about 8 % (Table 16).
-2. **On the maps, all four unstable rows lie close together on the c1 / c2 side of dimension 1**, in both methods (Table 18, Figure 7).
-   Unstable main community articles whose main community is c3 lie on the opposite side of 0 from the stable ones: NSCA +0.132
-   [+0.077, +0.186] against −0.227. Their topics resemble those of c1 and c2: 23.0 % Digital Mental Health Interventions against 4.4 %
-   among stable main community articles whose main community is c3, and 9.6 % Mental Health via Writing against 35.0 % (Table 17).
-   On dimension 2, unstable articles whose main community is c0 or c2 stay near their stable row (NSCA −0.080 [−0.119, −0.041]
-   against −0.087; −0.050 [−0.093, −0.008] against −0.044), while those with c1 or c3 move to about 0 (+0.019 [−0.020, +0.057]
-   against +0.076; −0.015 [−0.050, +0.022] against +0.027).
+   NSCA tau is 0.005, against 0.063 for stable main community articles: about 8 % (Table 16), and 4–17 % across fits.
+2. **On the maps, the unstable rows lie between the stable rows, near 0 or on the c1 / c2 side of dimension 1**, in both methods
+   (Table 18, Figure 7). Unstable main community articles whose main community is c3 lie on the opposite side of 0 from the stable
+   ones: NSCA +0.132 [+0.024, +0.136] against −0.227, positive in 93 of the 94 other fits; the reported fit is at the upper end of this
+   range. Their topics resemble those of c1 and c2: 23.0 % Digital Mental Health Interventions against 4.4 % among stable main
+   community articles whose main community is c3, and 9.6 % Mental Health via Writing against 35.0 % (Table 17). The unstable row with
+   main community c0 sits near 0 (+0.010 [−0.045, +0.090]; positive in 73 of 94 fits). On dimension 2, unstable articles whose main
+   community is c0 or c2 stay near their stable row (NSCA −0.080 [−0.104, −0.017] against −0.087; −0.050 [−0.069, +0.012] against
+   −0.044), while those with c1 or c3 move to about 0 (+0.019 [−0.045, +0.029] against +0.076; −0.015 [−0.053, +0.002] against +0.027).
 3. **On average, unstable main community articles are not closer to their second community than an article with an average topic mix**
-   (α 0.35 against a reference of 0.37 in the NSCA geometry, 0.45 against 0.49 in the simple CA geometry).
+   (α 0.39 against a reference of 0.40 in the NSCA geometry, 0.50 against 0.53 in the simple CA geometry). Across fits, α minus its
+   reference lies between −0.16 and +0.07 (NSCA) and between −0.11 and +0.04 (simple CA).
 4. **Two groups depart from the reference, in opposite directions** (Table 19):
-   - main community c3, second community c1 or c2: α 0.74 and 0.90 (references 0.45): their topics are close to those of stable main
-     community articles of the second community;
-   - main community c1 or c2, second community c3: α 0.28 and 0.24 (references 0.55): their topics stay closer to those of stable main
-     community articles of their main community than an average topic mix would.
-   - Groups involving c0 have wide intervals, because stable main community articles whose main community is c0 or c3 have similar
+   - main community c3, second community c1 or c2: α 0.73 and 0.89 (references 0.45 and 0.44): their topics are close to those of
+     stable main community articles of the second community. α is above the reference in 93 and in all 94 of the other fits.
+   - main community c1 or c2, second community c3: α 0.29 and 0.25 (references 0.55 and 0.56): their topics stay closer to those of
+     stable main community articles of their main community than an average topic mix would. α is below the reference in all 94 and
+     in 87 of the 88 fits in which the group has at least 20 articles.
+   - Groups involving c0 have wide ranges, because stable main community articles whose main community is c0 or c3 have similar
      topic profiles, so the distance between s_k and s_j is small.
-5. **The simple CA geometry gives the same picture** with wider intervals, except for the groups involving c0, where both geometries
-   are imprecise (for example, main community c0 and second community c3: −0.34 in NSCA, 0.24 in simple CA).
+5. **The simple CA geometry gives the same picture**: main community c3 with second community c1 or c2, α 0.57 and 0.75 (references
+   0.42 and 0.39); main community c1 or c2 with second community c3, 0.38 and 0.34 (references 0.58 and 0.61), in the same direction
+   in 87–94 of the fits. The exception is the groups involving c0, where both geometries vary widely between fits (for example, main
+   community c0 and second community c3: −0.11 in NSCA, 0.51 in simple CA).
 
 **Level of the claim.** These are statements about articles and their OpenAlex primary topics. The topic differences between main
 communities in sections 3–8 are carried almost entirely by stable main community articles. Articles whose main community changes
 between fits of the model are spread over topics much more evenly. There is one asymmetry: unstable articles whose main community is
 c3 tend to have the topics typical of c1 and c2, while unstable articles whose main community is c1 or c2 and whose second community is
-c3 keep the topics typical of c1 and c2. Why articles are unstable is a question about the model (all the relations it fits), not
-answered here. The bootstrap intervals measure only sampling noise and are not corrected for the number of cells or groups.
+c3 keep the topics typical of c1 and c2. Both hold in nearly every fit of the dominant solution; the reported fit shows the first of
+them at the strong end of the other fits. Why articles are unstable is a question about the model (all the relations it fits), not
+answered here. The ranges over fits show how much each number depends on which fit is reported; they are not corrected for the number
+of cells or groups.
 
 ## 11. Reproducing
 
@@ -616,8 +646,10 @@ answered here. The bootstrap intervals measure only sampling noise and are not c
   (section 6, figure 5) take a few seconds each. They read the table saved by
   `fit/openalex_nsca_rl705.py` (RL-705), which also computed the shuffles.
 - Script `fit/openalex_runnerup_rl713.py` (section 9, figure 6) takes about one minute.
-- Script `fit/openalex_unstable_rl714.py` (section 10, figures 7–8) takes about one minute; it aligns the communities of the other 94
+- Script `fit/openalex_unstable_rl714.py` (section 10) takes about one minute; it aligns the communities of the other 94
   fits to the reported fit to find each article's alternative main community. In the script and run log the position α is called lambda.
+- Script `fit/openalex_seed_ranges_rl722.py` (about 1.5 minutes) repeats the analyses of sections 5, 6, 9 and 10 with each of the other
+  94 fits as the reported fit (ranges over fits, uncorrected α; RL-722) and draws Figures 7 and 8.
 - The OpenAlex topics were retrieved with the OpenAlex API (OpenAlex topic classification as of October 2026).
 
 ## References

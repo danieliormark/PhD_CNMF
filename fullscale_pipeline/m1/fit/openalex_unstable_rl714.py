@@ -19,9 +19,11 @@ Check: the alternative main community = the community, other than the main one, 
      main community (check). Also NSCA tau (topic | main community) of the unstable table, with its chance value (K-1)/(n-1).
 Bootstrap: 2,000 resamples of articles within each stable row and each unstable group.
 Usage (fullscale_pipeline/m1): PYTHONPATH=. python fit/openalex_unstable_rl714.py
+  [RL-722: the note's Figures 7-8 now come from fit/openalex_seed_ranges_rl722.py (ranges over fits, uncorrected alpha); this script
+  writes only its provisional figures.]
   -> RDS _analysis/openalex_rl714/unstable_rl714.{json,md} (+ alt_main_counts.npz cache); figures
-     fit/results/stage0/provisional_plots/openalex_rl714_{maps,lambda}.png (provisional) and, for the note (owner 2026-12-20),
-     reports/openalex_ca_vs_nsca/fig7_unstable_maps.png, fig8_unstable_position.png. Position measure approved by the owner 2026-12-20."""
+     fit/results/stage0/provisional_plots/openalex_rl714_{maps,lambda}.png (provisional). Position measure approved by the owner 2026-12-20
+     (RL-715); reported without the sampling-noise correction since RL-722."""
 import os, json, glob
 from collections import Counter
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -181,7 +183,7 @@ fig.suptitle("Squares: stable main community articles with a certain main topic,
              "Open circles: unstable main community articles with a certain main topic and the same main community, placed as supplementary rows "
              "(95 % bootstrap intervals).", fontsize=10.5, x=.02, ha="left")
 plt.tight_layout(rect=(0, 0, 1, .94)); plt.savefig(FIG + "openalex_rl714_maps.png", dpi=110)
-plt.savefig("reports/openalex_ca_vs_nsca/fig7_unstable_maps.png", dpi=110); plt.close()
+plt.close()
 
 fig, axs = plt.subplots(1, 2, figsize=(14, 6.5), gridspec_kw=dict(width_ratios=[9, 12]))
 for ax, lab in zip(axs, ("second", "alt")):
@@ -202,7 +204,7 @@ axs[1].legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(.
 fig.suptitle("Unstable main community articles with a certain main topic: position of their topic profile between the stable profile of their main community (0) and "
              "of the other community (1); groups with ≥ 20 articles", fontsize=10, x=.01, ha="left")
 plt.tight_layout(rect=(0, 0, 1, .95)); plt.savefig(FIG + "openalex_rl714_lambda.png", dpi=110)
-plt.savefig("reports/openalex_ca_vs_nsca/fig8_unstable_position.png", dpi=110); plt.close()
+plt.close()
 
 # report
 L = [f"# RL-714: topic profile of unstable main community articles", "",
