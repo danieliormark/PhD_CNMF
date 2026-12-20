@@ -148,3 +148,5 @@ empty-column reference.
 - 2026-12-20 RL-712: pairwise results added to the colleagues' note (section 6, fig5).
 
 - 2026-12-20 RL-713: OpenAlex step 3 run (A no difference p 0.69; B p 0.047/0.025, BH 0.14/0.075; D p 0.22).
+
+- 2026-12-20 RL-713 addendum: step-3 results added to the CA note as section 9 with Figure 6.

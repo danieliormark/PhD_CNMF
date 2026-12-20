@@ -16,7 +16,8 @@ Benjamini-Hochberg q 0.05 over {A, B, D}, once with B's NSCA statistic and once 
 share among all articles of the analysis, percentage points, 95 % bootstrap (2,000 resamples within groups). Persistence: A and B at theta 0.75
 and 0.9 (D at 0.5 only).
 Usage (fullscale_pipeline/m1): PYTHONPATH=. python fit/openalex_runnerup_rl713.py
-  -> RDS _analysis/openalex_rl713/runnerup_rl713.{json,md}; figure fit/results/stage0/provisional_plots/openalex_rl713_runnerup.png"""
+  -> RDS _analysis/openalex_rl713/runnerup_rl713.{json,md}; figure fit/results/stage0/provisional_plots/openalex_rl713_runnerup.png
+     and reports/openalex_ca_vs_nsca/fig6_runnerup_heatmap.png (owner asked 2026-12-20 to add these results to that note)"""
 import os, json, glob
 from collections import Counter
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -150,7 +151,8 @@ cb = fig.colorbar(im, ax=ax, fraction=.05, pad=.02); cb.set_label("difference fr
 ax.set_title(f"Runner-up topic of stable main community articles\nwith an uncertain main topic (n {B['n']})\n"
              "cell: share of the articles whose main community is c0…c3\n(number of articles); colour: difference from all", fontsize=8.5, loc="left")
 for s_ in ax.spines.values(): s_.set_visible(False)
-plt.tight_layout(); plt.savefig(FIG + "openalex_rl713_runnerup.png", dpi=120); plt.close()
+plt.tight_layout(); plt.savefig(FIG + "openalex_rl713_runnerup.png", dpi=120)
+plt.savefig("reports/openalex_ca_vs_nsca/fig6_runnerup_heatmap.png", dpi=120); plt.close()
 
 # report
 L = ["# OpenAlex step 3: runner-up topics and membership certainty (RL-713)", "",

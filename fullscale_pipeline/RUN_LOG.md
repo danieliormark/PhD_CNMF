@@ -10238,3 +10238,8 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   → Medicine 4; c0 Categorization, perception, and language → Neuroscience 3.
 - D (all 2,136, θ 0.5): uncertain main topic among stable 152/1,295 (11.7 %), unstable 111/808 (13.7 %), no clear 2/33 (6.1 %); chi-square 3.07
   (shuffle mean 2.02, 95th 5.99), p 0.22; BH 0.33.
+- RL-713 addendum (2026-12-20): owner asked to add these results to the CA note. Section 9 (Tables 11–14, Figure 6
+  `reports/openalex_ca_vs_nsca/fig6_runnerup_heatmap.png`, saved by the script; results byte-identical on rerun) added to
+  `fullscale_pipeline/m1/reports/openalex_ca_vs_nsca/README.md`; old section 9 (Reproducing) is now 10; Table 1 gained five article-level
+  terms. Extra facts: all 152 have three topics; "other fields" = Decision Sciences 4, Engineering 2, Business 1, Nursing 1; primary-topic
+  score median 0.40, runner-up 0.25 (IQR 0.19–0.32), third 0.10; B NSCA tau 0.032 (shuffle mean 0.020).
