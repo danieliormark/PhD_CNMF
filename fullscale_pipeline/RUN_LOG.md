@@ -10309,3 +10309,17 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   "from a journal side" to be named as what it says about journals. Re-explained in the reply (contingency table of tie value by the two
   facets' communities; expected share = the other facet's share of all tie value). Expected share and adjusted within-community share
   still await approval. Feedback saved to memory (explanation style).
+
+### RL-718 — 2026-12-20 — Interactions: expected / adjusted within-community shares and homophily names APPROVED; "bridge" not adopted (no analysis)
+- **Owner APPROVED (verbatim):** "I approve the expected and adjusted within community shared, names of homophily variants." →
+  expected within-community share (the community's share on the other facet of the relational matrix) and adjusted within-community
+  share (within − expected) ÷ (1 − expected), reported beside criteria (a) and (b); names "alter membership homophily, per tie" and
+  "alter membership homophily, ego versus alters' average" — owner also called the second name "a bit misleading" (alternative proposed
+  in the reply; open).
+- **Not adopted:** the difference between the two variants as a "bridge indicator". Owner: "bridge presumes that this is the only or one
+  of very few tied connecting communities. However scenario c from the table has some bridging potential." → no "bridge" wording for
+  the difference; a descriptive name is proposed in the reply.
+- Owner asked how 0.44 was obtained (step-by-step arithmetic in the reply) and whether scenario d (entity concentrated in one
+  community, tied to an entity of another) is a between-community relation under-represented in the core matrix (answered in the
+  reply: an observed between-community tie that the fit reconstructs neither through the core matrix nor through memberships; a
+  community-level signal only if such ties accumulate on one community pair, observed vs reconstructed table M).

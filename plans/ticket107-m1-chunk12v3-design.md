@@ -4191,3 +4191,5 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-20, RL-716: reporting point 3 opened — owner agenda: tie alignment per relational matrix, community and side, criteria own > every other / own > 0.5; owner DECIDED soft measures only (hard subgroup versions dropped); name "alter membership homophily" proposed by the owner; expected share and the homophily variant under discussion.]*
 
 *[2026-12-20, RL-717: owner DECIDED the term "within-community share" and to measure alter membership homophily both per tie and as ego vs the average of its alters; expected share re-explained as a contingency table, awaiting approval.]*
+
+*[2026-12-20, RL-718: owner APPROVED expected and adjusted within-community shares and the homophily variant names (second name to be improved); difference between variants not called a bridge indicator.]*
