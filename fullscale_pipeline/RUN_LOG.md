@@ -10381,3 +10381,25 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
     children parent×child ~ child×article 0.67 (partial 0.40).
 - No test, no new measure beyond those approved (entropy comparison and partial correlations used as descriptive aids, reported to
   the owner). Not yet in a colleagues' note.
+
+### RL-721 — 2026-12-20 — Within-community block: report structure, names, uncertainty; audit of resampling intervals (no analysis run)
+- Owner on the block explanation of RL-720: order mixed concepts and pipeline; unintroduced symbols; multi-step procedures to be
+  written as numbered steps (input, operation, output). DECIDED: structure concepts → computation (numbered steps) → results → interpretation
+  and limits; "table total" may be written in words.
+- DECIDED (owner): keep expected and adjusted shares. e_k = "size-adjusted community share expected by chance" (owner's name).
+  (w_k − e_k)/(1 − e_k) is not a membership share (it can be negative): it gets an unused Greek letter, defined by its formula and meaning only
+  (ψ_k proposed; κ avoided because kappa already names coder agreement, RL-681).
+- DECIDED (owner): no margin measure for criterion (a); tables show the second-largest share (= largest share with another community, since
+  (a) holds everywhere) with its community.
+- DECIDED (owner): uncertainty = range over the other 94 dominant-mode seeds (minor-mode fits beside); entity-resampling intervals dropped
+  ("observed values are the population ... we do not have independence here"; same view as RL-551, which I did not apply in RL-698–720).
+- Audit (owner asked whether resampling intervals were misused elsewhere and decisions based on them):
+  * Not affected (resampling of independent replicates, not of the corpus): bootstrap over planted worlds (RL-505, 512, 583); over seeds
+    (RL-417, 623, 638); over coded excerpts for coder agreement (RL-681–689; a sample of excerpts; dependence if excerpts share articles).
+  * Same problem as RL-720 (articles or topics of the corpus resampled, memberships fixed): RL-698 (d intervals; flags decided by shuffle p +
+    BH, intervals secondary), RL-701 (O/E intervals), RL-705 (topic-size OR intervals, conclusion corrected in RL-706, test decided as
+    permutation p in RL-707; NSCA pp differences), RL-711, RL-713, RL-714 (pp differences, position intervals), RL-720; the colleagues' note
+    reports/openalex_ca_vs_nsca/README.md (sections 6, 9, 10; section 9 text cites "every interval includes 0" beside the p values).
+  * Decision resting on the sampling view: the position measure's sampling-noise correction (RL-714, approved RL-715) treats each group's
+    topic profile as a noisy sample of a tendency. No other decision rests on resampling intervals; tests are permutation/shuffle tests.
+  * Open for the owner: drop intervals from the OpenAlex records and the note; keep or drop the position correction.

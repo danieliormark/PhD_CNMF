@@ -158,3 +158,4 @@ empty-column reference.
 - 2026-12-20 RL-719: JS similarity and "pooled alters" name decided; alignment test ordered.
 
 - 2026-12-20 RL-720: tie alignment run (5 matrices × 2 facets, 99 comparison fits; scratch, ~4 min); results in RUN_LOG.
+- 2026-12-20 RL-721: within-community block: names decided (e_k "size-adjusted community share expected by chance"; Greek letter for (w−e)/(1−e)); margin dropped; uncertainty = other seeds only, entity-resampling intervals dropped; audit of earlier intervals (OpenAlex records + CA note; position correction) for owner decision.
