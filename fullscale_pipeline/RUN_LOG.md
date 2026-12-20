@@ -10243,3 +10243,25 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   `fullscale_pipeline/m1/reports/openalex_ca_vs_nsca/README.md`; old section 9 (Reproducing) is now 10; Table 1 gained five article-level
   terms. Extra facts: all 152 have three topics; "other fields" = Decision Sciences 4, Engineering 2, Business 1, Nursing 1; primary-topic
   score median 0.40, runner-up 0.25 (IQR 0.19–0.32), third 0.10; B NSCA tau 0.032 (shuffle mean 0.020).
+
+### RL-714 — 2026-12-20 — OpenAlex: topic profile of unstable main community articles (descriptive)
+- Owner: "yes, run the topic profile of unstable articles" (proposed in the reply after RL-713). Script
+  `fullscale_pipeline/m1/fit/openalex_unstable_rl714.py` (~1 min incl. alignment of the 94 other fits; per-article counts of aligned main
+  communities cached on RDS `_analysis/openalex_rl714/alt_main_counts.npz`, reproduce the stored stability exactly); output
+  `_analysis/openalex_rl714/unstable_rl714.{json,md}`; provisional figures `openalex_rl714_{maps,lambda}.png` (not committed). No test.
+- Articles with a certain main topic: stable 1,143 (195/209/265/474), unstable (share ≥ 0.5, stability < 0.8) 697 (186/179/145/187; 22 on
+  topics outside the 87). Second community (2nd-highest share) = most frequent other main community across fits for 51.6 %.
+- NSCA tau (topic | main community): stable 0.0656 (chance (K−1)/(n−1) 0.0026); unstable 0.0095 (chance 0.0043).
+- Large topics, unstable vs stable (pp, 95 % bootstrap): c3 Writing 9.6 vs 35.0 (−25.4 [−31.5, −19.4]), Digital MH 23.0 vs 4.4 (+18.6 [+12.3,
+  +25.2]), Emotion 7.0 vs 22.2 (−15.2), Social Robot 11.8 vs 3.2 (+8.6); c2 Digital MH 20.0 vs 32.1 (−12.1 [−20.5, −3.7]), Writing 6.2 vs 0.8
+  (+5.5); c1 Digital MH 27.9 vs 35.9 (−8.0 [−16.5, +1.6]), Social Robot 14.5 vs 21.5 (−7.0), Creativity 6.1 vs 0.5 (+5.7 [+2.2, +9.5]); c0
+  Emotion 5.9 vs 16.4 (−10.5 [−16.8, −4.3]), Digital MH 11.3 vs 4.6 (+6.7 [+1.3, +12.1]).
+- Supplementary rows (coordinate = cell · V of RL-709), NSCA dim 1 stable / unstable: c0 −0.114 / +0.010, c1 +0.266 / +0.156, c2 +0.281 /
+  +0.159, c3 −0.227 / +0.132 [+0.077, +0.186]; simple CA dim 1: −0.398 / +0.023, +0.635 / +0.333, +0.929 / +0.420, −0.636 / +0.284.
+- Position λ between stable main (0) and stable second community (1), over the 87 topics, unweighted (NSCA) or 1/c_t (simple CA) inner
+  product, corrected for sampling noise of the stable profiles (uncorrected λ biased towards v_k/(v_k+v_j) ≈ 0.5, strongly in simple CA
+  geometry; found on the first run and fixed); groups ≥ 20 articles (652 of 697). Pooled: NSCA 0.35 [0.25, 0.51], simple CA 0.45 [0.39,
+  0.60]; reference = λ of all 1,143 stable articles 0.37 / 0.49. Main c3 → c1 (129) 0.74 [0.59, 0.89] / 0.63, → c2 (42) 0.90 [0.68, 1.10] /
+  0.91 (reference 0.45 / 0.44); main c1 → c3 (131) 0.28 [0.13, 0.45] / 0.31, main c2 → c3 (110) 0.24 [0.13, 0.37] / 0.20 (reference 0.55 /
+  0.56); c0 groups wide (c0 and c3 stable profiles close). Alternative main community: pooled 0.56 / 0.47 (reference 0.49 / 0.50); c3 → c1 /
+  c2 0.88 / 0.74; c1 / c2 → c3 0.37 / 0.28. λ and its correction are my operationalisation, awaiting owner approval.
