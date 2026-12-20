@@ -144,3 +144,5 @@ empty-column reference.
 - 2026-12-20 RL-710: explained row coordinates; dimension-1 spacing difference traced to small/medium topics in simple CA; pairwise topic-distribution tests proposed.
 
 - 2026-12-20 RL-711: six pairwise permutation tests run; all pairs differ (BH p ≤ 0.0083); c1–c2 and c0–c3 differ far less than the rest.
+
+- 2026-12-20 RL-712: pairwise results added to the colleagues' note (section 6, fig5).

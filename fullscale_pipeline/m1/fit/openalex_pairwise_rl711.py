@@ -11,12 +11,12 @@ shuffle mean; simple CA inertia against its shuffle mean.
 Topics behind each difference: share among k minus share among l in percentage points, 95 % bootstrap interval (2,000 resamples within
 each row); listed by their share of the pair's NSCA inertia and of the pair's simple CA inertia.
 Usage (fullscale_pipeline/m1): PYTHONPATH=. python fit/openalex_pairwise_rl711.py  (about a minute)
-  -> RDS _analysis/openalex_rl711/pairwise_rl711.{json,md}; figure fit/results/stage0/provisional_plots/openalex_rl711_null.png"""
+  -> RDS _analysis/openalex_rl711/pairwise_rl711.{json,md}; figure reports/openalex_ca_vs_nsca/fig5_pairwise_shuffle.png (for the note)"""
 import os, json, itertools
 import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 RA = "/mnt/hum01-rds/Basov/p91688di/m1_fits/stage4/_analysis/"; O = RA + "openalex_rl711/"; os.makedirs(O, exist_ok=True)
-FIG = "fit/results/stage0/provisional_plots/"; NPERM = 10000; NBOOT = 2000; rng = np.random.default_rng(7111)
+FIG = "reports/openalex_ca_vs_nsca/"; NPERM = 10000; NBOOT = 2000; rng = np.random.default_rng(7111)
 S = json.load(open(RA + "openalex_rl705/nsca_rl705.json")); topics = S["topics"]; T = np.array(S["main"]["counts"]).astype(int); K, J = T.shape
 arts = [np.repeat(np.arange(J), T[k]) for k in range(K)]          # primary topic of each article, per row
 
@@ -76,8 +76,9 @@ for i, r in enumerate(res):
         ax.axvline(r[m]["obs"], color="#B2182B", lw=2); ax.set_title(f"{r['pair']}: p {r[m]['p']:.4f}", fontsize=9)
         ax.set_xlabel(lab, fontsize=8); ax.tick_params(labelsize=7)
         if r[m]["obs"] > ax.get_xlim()[1]: ax.set_xlim(right=r[m]["obs"] * 1.05)
-fig.suptitle("Pairwise permutation tests: shuffle distribution (grey, 10,000 shuffles) and observed value (red line)", fontsize=10)
-plt.tight_layout(); plt.savefig(FIG + "openalex_rl711_null.png", dpi=110); plt.close()
+fig.suptitle("Pairwise permutation tests, one column per pair of main communities: total inertia of the two-row table under 10,000 shuffles of the main community\n"
+             "among the pair's articles (grey) and observed (red line). Top: NSCA; bottom: simple CA. p = share of shuffles reaching the observed value (0.0001 = smallest possible).", fontsize=9.5)
+plt.tight_layout(); plt.savefig(FIG + "fig5_pairwise_shuffle.png", dpi=110); plt.close()
 
 L = ["# Pairwise permutation tests of primary-topic distributions (RL-711)", "",
      "| Pair | Articles | Topics | NSCA inertia | null mean / 95th | p | p BH | tau | tau null mean | simple CA inertia | null mean / 95th | p | p BH | small-topic share NSCA / CA |",

@@ -10211,3 +10211,9 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
 - c1–c2 topics (c1 − c2, pp [95 %]): Social Robot +7.2 [+0.5, +13.7]; Creativity −6.3 [−9.4, −3.3]; Writing +5.5 [+2.0, +8.8]; Emotion
   +4.8 [+1.9, +7.7]; Technostress −4.0 [−6.8, −1.4]; Digital MH +3.8 [−4.8, +12.6]. c0–c3 (c0 − c3): Writing −13.0 [−20.4, −5.8]; Reading
   +6.4 [+2.8, +10.3]; Emotion −5.7 [−11.9, +0.6]; Social Robot +3.5 [+0.1, +7.5]; Personality Traits +2.9 [+0.8, +5.6].
+
+### RL-712 — 2026-12-20 — pairwise results added to the colleagues' note
+- Owner: "yes, add the pairwise results to the note". `fullscale_pipeline/m1/reports/openalex_ca_vs_nsca/README.md` new section 6
+  (question, procedure, Table 7 tests, Tables 8–9 topics for c1–c2 and c0–c3, level of the claim); sections 6–8 renumbered 7–9, trade-off
+  table now Table 10. `fit/openalex_pairwise_rl711.py` now writes the figure to the note folder as `fig5_pairwise_shuffle.png` (longer
+  title); rerun gave a byte-identical pairwise_rl711.json.

@@ -1,7 +1,7 @@
 # Primary topics of articles by main community: simple versus non-symmetric correspondence analysis
 
 *Note for discussion: which of the two methods to report as the main analysis and which as supplementary. Data set: Psychology, 2,136
-articles. Written 2026-12-19 (run log entries RL-705, RL-708, RL-709).*
+articles. Written 2026-12-19 (run log entries RL-705, RL-708, RL-709, RL-711).*
 
 ## 1. Purpose
 
@@ -166,7 +166,82 @@ the combined share of all 67 such topics.
   Benjamini–Hochberg correction at q = 0.05. It covered only the 31 topics that are the primary topic of at least 10 of the 1,871
   articles with a certain main topic.
 
-## 6. What is the same and what differs
+## 6. Pairwise comparisons between main communities
+
+**Question.** For each pair of main communities, do the articles whose main community is the first have a different primary-topic
+distribution from the articles whose main community is the second?
+
+**Procedure.**
+- For each of the six pairs, a two-row table of the pair's articles is built; topics absent from both rows are dropped.
+- The statistic is the total inertia of that table, in both versions (section 4). The overall share $c_t$ is now the share among the
+  pair's articles.
+- The main community is shuffled among the pair's articles 10,000 times, keeping both row sizes. p is the share of shuffles that reach
+  the observed value; 0.0001 is the smallest possible.
+- p values are adjusted across the six pairs with the Benjamini–Hochberg procedure, separately for each method.
+- For the topics behind each difference: the difference in percentage points between the two rows, with a 95 % bootstrap interval
+  (2,000 resamples of articles within each row). These intervals are descriptive and are not corrected for the number of topics.
+
+**Table 7. Pairwise permutation tests.**
+- *Articles*: number of articles whose main community is the first / the second of the pair.
+- *NSCA tau*: the pair's NSCA total inertia ÷ (1 − Σ c_t²), i.e. the proportional reduction in wrong guesses of an article's primary
+  topic when the guess uses the topic shares of the article's own main community instead of those of the pair's articles together.
+- *Shuffle mean*: the same quantity averaged over the 10,000 shuffles.
+- *p BH*: Benjamini–Hochberg-adjusted p.
+- *Small-topic share*: share of the pair's total inertia coming from topics with fewer than 10 articles in the pair.
+
+| Pair | Articles | NSCA tau (shuffle mean) | NSCA p / p BH | Simple CA total inertia (shuffle mean) | Simple CA p / p BH | Small-topic share, NSCA / simple CA |
+|---|---|---|---|---|---|---|
+| c0–c1 | 195 + 209 | 0.048 (0.0025) | 0.0001 / 0.0001 | 0.432 (0.137) | 0.0001 / 0.0001 | 4 / 36 % |
+| c0–c2 | 195 + 265 | 0.044 (0.0022) | 0.0001 / 0.0001 | 0.540 (0.152) | 0.0001 / 0.0001 | 4 / 35 % |
+| c0–c3 | 195 + 474 | 0.007 (0.0015) | 0.0002 / 0.0002 | 0.180 (0.100) | 0.0001 / 0.0001 | 10 / 61 % |
+| c1–c2 | 209 + 265 | 0.006 (0.0021) | 0.0083 / 0.0083 | 0.235 (0.142) | 0.0001 / 0.0001 | 13 / 55 % |
+| c1–c3 | 209 + 474 | 0.061 (0.0015) | 0.0001 / 0.0001 | 0.437 (0.094) | 0.0001 / 0.0001 | 1 / 18 % |
+| c2–c3 | 265 + 474 | 0.068 (0.0013) | 0.0001 / 0.0001 | 0.559 (0.107) | 0.0001 / 0.0001 | 1 / 25 % |
+
+[Figure 5](fig5_pairwise_shuffle.png) shows each shuffle distribution with the observed value.
+
+**Results.**
+- **All six pairs differ, under both methods** (adjusted p ≤ 0.0083).
+- **Four pairs differ strongly:** c0–c1, c0–c2, c1–c3 and c2–c3. Their NSCA tau is 19–52 times its shuffle mean. Knowing which of the
+  two main communities an article has removes 4–7 % of wrong guesses of its primary topic, against 0.1–0.3 % by chance.
+- **Two pairs differ modestly:** c0–c3 (5 times the shuffle mean) and c1–c2 (3 times), with a reduction in wrong guesses of 0.6–0.7 %.
+- For these two pairs, the simple CA statistic comes mostly from topics with fewer than 10 articles (61 % and 55 %). The NSCA statistic
+  comes mostly from topics with 10 or more articles (87–90 %). The two methods reach the same verdict but rest on different topics.
+
+**Table 8. Articles whose main community is c1 versus c2: the topics with the largest shares of the pair's NSCA inertia.**
+Number of the pair's articles on the topic in brackets. *Difference*: share among c1 minus share among c2, in percentage points, with
+95 % bootstrap interval.
+
+| Topic | Share among c1 | Share among c2 | Difference (pp) [95 %] |
+|---|---|---|---|
+| Social Robot Interaction and HRI (83) | 21.5 % | 14.3 % | +7.2 [+0.5, +13.7] |
+| Creativity in Education and Neuroscience (19) | 0.5 % | 6.8 % | −6.3 [−9.4, −3.3] |
+| Mental Health via Writing (15) | 6.2 % | 0.8 % | +5.5 [+2.0, +8.8] |
+| Emotion and Mood Recognition (10) | 4.8 % | 0.0 % | +4.8 [+1.9, +7.7] |
+| Technostress in Professional Settings (13) | 0.5 % | 4.5 % | −4.0 [−6.8, −1.4] |
+| Digital Mental Health Interventions (160) | 35.9 % | 32.1 % | +3.8 [−4.8, +12.6] |
+
+Articles whose main community is c1 have more Social Robot articles but also more Writing and Emotion articles. On CA dimension 1 these
+pull in opposite directions and cancel, which is why the two rows sit close together on dimension 1 in the NSCA map. Creativity and
+Technostress, which articles whose main community is c2 have more of, carry almost nothing of NSCA dimension 1. The two rows therefore
+differ, but not along the main contrast.
+
+**Table 9. Articles whose main community is c0 versus c3: the topics with the largest shares of the pair's NSCA inertia.**
+Columns as in Table 8 (share among c0 minus share among c3).
+
+| Topic | Share among c0 | Share among c3 | Difference (pp) [95 %] |
+|---|---|---|---|
+| Mental Health via Writing (209) | 22.1 % | 35.0 % | −13.0 [−20.4, −5.8] |
+| Reading and Literacy Development (21) | 7.7 % | 1.3 % | +6.4 [+2.8, +10.3] |
+| Emotion and Mood Recognition (137) | 16.4 % | 22.2 % | −5.7 [−11.9, +0.6] |
+| Social Robot Interaction and HRI (28) | 6.7 % | 3.2 % | +3.5 [+0.1, +7.5] |
+| Personality Traits and Psychology (7) | 3.1 % | 0.2 % | +2.9 [+0.8, +5.6] |
+
+**Level of the claim.** This is a statement about articles and their OpenAlex primary topics. It does not test whether two communities
+are distinct in the model, which rests on all the relations the model fits (authors, journals, semantic hyperedges). It shows how
+strongly the external topic classification separates the articles of each pair.
+
+## 7. What is the same and what differs
 
 **The same in both methods:**
 - **Dimension 1 is the same contrast, led by the same four topics.** Articles whose main community is c1 or c2 have higher shares on
@@ -190,9 +265,9 @@ the combined share of all 67 such topics.
 3. **Set of topics matters too.** An earlier simple CA, restricted to the 31 topics that are the primary topic of at least 10 of the
    1,871 articles with a certain main topic, gave dimension 1 a share of 74.6 %. On all 87 topics it is 65.8 %.
 
-## 7. Considerations for choosing the main method
+## 8. Considerations for choosing the main method
 
-**Table 7. Trade-offs.**
+**Table 10. Trade-offs.**
 
 | | Simple CA | NSCA |
 |---|---|---|
@@ -207,9 +282,10 @@ the combined share of all 67 such topics.
 
 The two methods could also be reported together, one as main and one as supplementary, with the same table, maps and topic order.
 
-## 8. Reproducing
+## 9. Reproducing
 
-- Script `fullscale_pipeline/m1/fit/openalex_ca_vs_nsca_rl709.py` takes a few seconds. It reads the table saved by
+- Scripts `fullscale_pipeline/m1/fit/openalex_ca_vs_nsca_rl709.py` (sections 3–5, figures 1–4) and `fit/openalex_pairwise_rl711.py`
+  (section 6, figure 5) take a few seconds each. It reads the table saved by
   `fit/openalex_nsca_rl705.py` (RL-705), which also computed the shuffles.
 - The OpenAlex topics were retrieved with the OpenAlex API (OpenAlex topic classification as of October 2026).
 
