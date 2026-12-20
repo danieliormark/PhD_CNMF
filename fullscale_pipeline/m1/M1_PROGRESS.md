@@ -146,3 +146,5 @@ empty-column reference.
 - 2026-12-20 RL-711: six pairwise permutation tests run; all pairs differ (BH p ≤ 0.0083); c1–c2 and c0–c3 differ far less than the rest.
 
 - 2026-12-20 RL-712: pairwise results added to the colleagues' note (section 6, fig5).
+
+- 2026-12-20 RL-713: OpenAlex step 3 run (A no difference p 0.69; B p 0.047/0.025, BH 0.14/0.075; D p 0.22).

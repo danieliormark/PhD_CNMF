@@ -10217,3 +10217,24 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   (question, procedure, Table 7 tests, Tables 8–9 topics for c1–c2 and c0–c3, level of the claim); sections 6–8 renumbered 7–9, trade-off
   table now Table 10. `fit/openalex_pairwise_rl711.py` now writes the figure to the note folder as `fig5_pairwise_shuffle.png` (longer
   title); rerun gave a byte-identical pairwise_rl711.json.
+
+### RL-713 — 2026-12-20 — OpenAlex step 3: runner-up topics of articles with an uncertain main topic; membership certainty
+- Owner: "yes, run runner-up field tests with membership certainty check. Please run a-c" (read as A, B, C and D). Script
+  `fullscale_pipeline/m1/fit/openalex_runnerup_rl713.py` (56 s); output RDS `_analysis/openalex_rl713/runnerup_rl713.{json,md}`; provisional
+  figure `openalex_rl713_runnerup.png` (not committed). October 2026 hierarchy cache; runner-up = 2nd topic; all 265 primaries are Psychology.
+- A (1,295 stable main community articles, θ 0.5): uncertain main topic c0 25 (11.4 %), c1 34 (14.0 %), c2 33 (11.1 %), c3 60 (11.2 %); all 11.7 %;
+  chi-square 1.48 (shuffle mean 3.01), p 0.69. θ 0.75 p 0.74, θ 0.9 p 0.61.
+- B (152 such articles with an uncertain main topic; c0–c3 25/34/33/60; categories: Computer Science 23.7 %, Medicine 13.8, Social Sciences 10.5,
+  Arts and Humanities 6.6, Neuroscience 5.3, Health Professions 4.6, other fields 5.3, same field other subfield 21.7, same subfield 8.6):
+  NSCA inertia 0.0269 (shuffle mean 0.0168, 95th 0.0267) p 0.047; simple CA 0.256 (0.159, 0.236) p 0.025. BH over {A, B, D}: B 0.14 (NSCA) /
+  0.075 (simple CA). Score-weighted 2nd + 3rd check p 0.016 / 0.007; θ 0.75 p 0.047 / 0.016; θ 0.9 p 0.022 / 0.003 (unadjusted). Largest
+  cells: c1 Medicine 26.5 % (+12.7 [+1.2, +25.1]), c1 Computer Science 11.8 % (−11.9 [−22.1, −0.8]), c3 Social Sciences 20.0 % (+9.5 [+2.8,
+  +16.5]), c3 Medicine 6.7 % (−7.1 [−13.1, −1.2]), c0 Arts and Humanities 16.0 % (+9.4 [−1.3, +23.4]), c0 Computer Science 32.0 % (+8.3).
+  Percentile-bootstrap intervals for cells with 0 articles cannot include 0 and are not valid (c0 Social Sciences, c0 same subfield, c1
+  Neuroscience, c2 Health Professions).
+- C: pairs are nearly all distinct (25/25, 31/34, 29/33, 51/60). Most frequent: c3 Mental Health via Writing → Sentiment Analysis and Opinion
+  Mining (5); c1 Digital Mental Health Interventions → AI in Healthcare and Education (4); c2 Social Robot Interaction → AI in Service
+  Interactions (3). Category pairs: c3 Writing → Computer Science 8, → Social Sciences 6; c2 Social Robot → Computer Science 6; c1 Digital MH
+  → Medicine 4; c0 Categorization, perception, and language → Neuroscience 3.
+- D (all 2,136, θ 0.5): uncertain main topic among stable 152/1,295 (11.7 %), unstable 111/808 (13.7 %), no clear 2/33 (6.1 %); chi-square 3.07
+  (shuffle mean 2.02, 95th 5.99), p 0.22; BH 0.33.
