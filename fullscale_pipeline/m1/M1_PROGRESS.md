@@ -152,3 +152,5 @@ empty-column reference.
 - 2026-12-20 RL-713 addendum: step-3 results added to the CA note as section 9 with Figure 6.
 
 - 2026-12-20 RL-714: topic profile of unstable articles run (descriptive; tau 0.0095 vs stable 0.0656; unstable c3 has c1/c2-like topics).
+
+- 2026-12-20 RL-715: position measure approved; section 10 + article-set audit (Table 2) in the CA note.

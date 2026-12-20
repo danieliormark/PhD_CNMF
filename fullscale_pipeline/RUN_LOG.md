@@ -10265,3 +10265,16 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   0.91 (reference 0.45 / 0.44); main c1 → c3 (131) 0.28 [0.13, 0.45] / 0.31, main c2 → c3 (110) 0.24 [0.13, 0.37] / 0.20 (reference 0.55 /
   0.56); c0 groups wide (c0 and c3 stable profiles close). Alternative main community: pooled 0.56 / 0.47 (reference 0.49 / 0.50); c3 → c1 /
   c2 0.88 / 0.74; c1 / c2 → c3 0.37 / 0.28. λ and its correction are my operationalisation, awaiting owner approval.
+
+### RL-715 — 2026-12-20 — owner approval of the position measure; unstable-article results and article-set audit in the CA note
+- Owner: "yes, approve the position measure and add it to the note as well as unstable communities report. Also please check in the git
+  document devoted to CA and NSCA that the reader will understand which articles type (stable, unstable, etc) are used/described when".
+  APPROVED: position between main (0) and second (1) community with the sampling-noise correction and the all-stable-articles reference
+  (RL-714; called α in the note, lambda in the script).
+- `fullscale_pipeline/m1/reports/openalex_ca_vs_nsca/README.md`: new section 10 (unstable main community articles; Tables 16–19; Figures
+  7 `fig7_unstable_maps.png`, 8 `fig8_unstable_position.png`, saved by `fit/openalex_unstable_rl714.py`, numbers byte-identical on rerun);
+  Reproducing is now section 11. Audit: new Table 2 (membership certainty × topic certainty, counts, sections using each set); tables 2–14
+  renumbered 3–15; Table 1 "articles whose main community is c1" redefined as "of the section's set", plus terms second community,
+  alternative main community, supplementary row, position α; set named in section 3 (993 excluded = 265 uncertain + 697 unstable + 31 no
+  clear), Figure 4 caption (same 1,143 articles; topics chosen among all 1,871 certain), section 6 question, section 7 (16.6 % of the
+  1,143; earlier CA on 1,012 of 1,143), section 9 (sets of A/B/C/D stated; Table 13–14 rows and C heading name the set).

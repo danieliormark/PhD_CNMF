@@ -20,7 +20,8 @@ Check: the alternative main community = the community, other than the main one, 
 Bootstrap: 2,000 resamples of articles within each stable row and each unstable group.
 Usage (fullscale_pipeline/m1): PYTHONPATH=. python fit/openalex_unstable_rl714.py
   -> RDS _analysis/openalex_rl714/unstable_rl714.{json,md} (+ alt_main_counts.npz cache); figures
-     fit/results/stage0/provisional_plots/openalex_rl714_{maps,lambda}.png (provisional)"""
+     fit/results/stage0/provisional_plots/openalex_rl714_{maps,lambda}.png (provisional) and, for the note (owner 2026-12-20),
+     reports/openalex_ca_vs_nsca/fig7_unstable_maps.png, fig8_unstable_position.png. Position measure approved by the owner 2026-12-20."""
 import os, json, glob
 from collections import Counter
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -176,10 +177,11 @@ for row, m in enumerate(("NSCA", "CA")):
         ax.set_xlabel(f"dimension {a + 1} ({sh[a]:.1f} % of total inertia)"); ax.set_ylabel(f"dimension {b + 1} ({sh[b]:.1f} %)")
         ax.set_title(f"{'NSCA' if m == 'NSCA' else 'simple CA'}: dimensions {a + 1} and {b + 1}", fontsize=10, loc="left")
         for s_ in ("top", "right"): ax.spines[s_].set_visible(False)
-fig.suptitle("Squares: stable main community articles whose main community is c0…c3 (the RL-709 rows).\n"
-             "Open circles: unstable main community articles with the same main community, placed as supplementary rows "
+fig.suptitle("Squares: stable main community articles with a certain main topic, by main community c0…c3 (the rows of the note's Figures 1–2).\n"
+             "Open circles: unstable main community articles with a certain main topic and the same main community, placed as supplementary rows "
              "(95 % bootstrap intervals).", fontsize=10.5, x=.02, ha="left")
-plt.tight_layout(rect=(0, 0, 1, .94)); plt.savefig(FIG + "openalex_rl714_maps.png", dpi=110); plt.close()
+plt.tight_layout(rect=(0, 0, 1, .94)); plt.savefig(FIG + "openalex_rl714_maps.png", dpi=110)
+plt.savefig("reports/openalex_ca_vs_nsca/fig7_unstable_maps.png", dpi=110); plt.close()
 
 fig, axs = plt.subplots(1, 2, figsize=(14, 6.5), gridspec_kw=dict(width_ratios=[9, 12]))
 for ax, lab in zip(axs, ("second", "alt")):
@@ -197,9 +199,10 @@ for ax, lab in zip(axs, ("second", "alt")):
                  "Other community = most frequent other main community\nin the 94 other fits", fontsize=9.5, loc="left")
     for s_ in ("top", "right"): ax.spines[s_].set_visible(False)
 axs[1].legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(.45, -.16), ncol=2)
-fig.suptitle("Unstable main community articles: position of their topic profile between the stable profile of their main community (0) and "
+fig.suptitle("Unstable main community articles with a certain main topic: position of their topic profile between the stable profile of their main community (0) and "
              "of the other community (1); groups with ≥ 20 articles", fontsize=10, x=.01, ha="left")
-plt.tight_layout(rect=(0, 0, 1, .95)); plt.savefig(FIG + "openalex_rl714_lambda.png", dpi=110); plt.close()
+plt.tight_layout(rect=(0, 0, 1, .95)); plt.savefig(FIG + "openalex_rl714_lambda.png", dpi=110)
+plt.savefig("reports/openalex_ca_vs_nsca/fig8_unstable_position.png", dpi=110); plt.close()
 
 # report
 L = [f"# RL-714: topic profile of unstable main community articles", "",
