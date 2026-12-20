@@ -10296,3 +10296,16 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   "nearly automatic". Wrong for alignment: from a journal's side it measures how concentrated in one community the journal's articles
   are, which is not fixed by the fit. What the fit nearly fixes is the match between a one-matrix entity's membership and the
   tie-weighted mix of its partners' memberships (the ego-vs-alters-average measure).
+
+### RL-717 — 2026-12-20 — Interactions: naming and homophily variants DECIDED; expected share re-explained (no analysis)
+- **Owner DECIDED (verbatim):** "better to use within-community share rather than own-community share" → term **within-community share**
+  (per relational matrix, per community, per facet side: the part of the tie value allocated to that facet's membership in community k
+  whose other end is allocated to k as well).
+- **Owner DECIDED (verbatim):** "I think we can measure both per tie and ego vs average of its alters" → alter membership homophily
+  measured in both variants: (i) per tie (similarity of the two ends' memberships, averaged over an entity's ties, tie-value weighted);
+  (ii) ego vs the tie-value-weighted average membership of its alters. Names of the two variants proposed in the reply (not decided).
+- Owner on my explanation of the expected share: imprecise (facets omitted in intermediate steps; "receiving" implies directed ties;
+  communities neither send nor receive tie weight; "size" must name the facet); the contingency-table framing is clearer; alignment
+  "from a journal side" to be named as what it says about journals. Re-explained in the reply (contingency table of tie value by the two
+  facets' communities; expected share = the other facet's share of all tie value). Expected share and adjusted within-community share
+  still await approval. Feedback saved to memory (explanation style).
