@@ -10278,3 +10278,21 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   alternative main community, supplementary row, position α; set named in section 3 (993 excluded = 265 uncertain + 697 unstable + 31 no
   clear), Figure 4 caption (same 1,143 articles; topics chosen among all 1,871 certain), section 6 question, section 7 (16.6 % of the
   1,143; earlier CA on 1,012 of 1,143), section 9 (sets of A/B/C/D stated; Table 13–14 rows and C heading name the set).
+
+### RL-716 — 2026-12-20 — Reporting point 3 (interactions): tie-alignment agenda discussed; soft measures only DECIDED (no analysis)
+- Owner's agenda: tie alignment for all five relational matrices of approach 1 (parent×child, child×article, author×article,
+  author×organisation, article×journal), every community, both sides; criteria (a) own community above every other single community,
+  (b) own community above the sum of the others (= share > 0.5); measures respecting mixed membership; question whether alignment varies
+  with entities' membership distributions.
+- Proposed by me (RL-715 reply): table M_r[k,l] = Σ x_ij p_ik q_jl (GLOSSARY term 9), row / column shares, criteria on the own-community
+  share; expected share e_l from community sizes beside; entity-level measures. Owner: expected share "a great point", needs a full
+  explanation (given in the reply to this entry, not yet decided).
+- **Owner DECIDED (verbatim):** "I now think we rather use a soft measure. Hard measures rely on arbitrary thresholds and are inferior to
+  the measure respecting the soft memebrship nature of the data." → no main-community / stable-entity subgroup versions.
+- **Owner proposed the name** "alter membership homophily" for the entity-level measure I called profile match ("whether entities with
+  similar membership structures of their alters ties are tied"); which exact variant carries the name is open (reply: pairwise per-tie
+  vs ego vs alters' average).
+- **Correction of my RL-715 reply:** I wrote that alignment in the matrices of one-matrix facets (parents, organisations, journals) is
+  "nearly automatic". Wrong for alignment: from a journal's side it measures how concentrated in one community the journal's articles
+  are, which is not fixed by the fit. What the fit nearly fixes is the match between a one-matrix entity's membership and the
+  tie-weighted mix of its partners' memberships (the ego-vs-alters-average measure).
