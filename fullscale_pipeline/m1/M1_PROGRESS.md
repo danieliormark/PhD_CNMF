@@ -140,3 +140,5 @@ empty-column reference.
 - 2026-12-19 RL-708: simple CA vs NSCA compared on the same 87-topic table (scratch, descriptive); owner to discuss main vs supplementary with colleagues.
 
 - 2026-12-19 RL-709: colleagues' note simple CA vs NSCA on GitHub (reports/openalex_ca_vs_nsca/), 4 figures; owner discussing main vs supplementary.
+
+- 2026-12-20 RL-710: explained row coordinates; dimension-1 spacing difference traced to small/medium topics in simple CA; pairwise topic-distribution tests proposed.

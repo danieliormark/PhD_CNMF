@@ -10176,3 +10176,20 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   fig3_cell_values_heatmap.png, fig4_observed_expected_heatmap.png}`; numbers RDS `_analysis/openalex_rl709/ca_vs_nsca_rl709.json`
   (identical to RL-708). Corrections while writing: four largest topics hold 58.8 % of the 1,143 articles (not 52 %); the 31 tested
   topics are those that are the primary topic of ≥ 10 of the 1,871 articles with a certain main topic.
+
+### RL-710 — 2026-12-20 — how row coordinates are computed; why simple CA and NSCA space c0–c3 and c1–c2 differently on dimension 1
+- Owner asked whether community coordinates are membership-share/stability-weighted aggregates of article topic coordinates, why the
+  two methods space the rows differently on dimension 1 (simple CA: c0–c3 closer than c1–c2; NSCA: c0–c3 apart, c1 ≈ c2), whether c1 vs
+  c2 can be tested on dimension 1, and whether axes have an analysis-level interpretation.
+- Row coordinate f_k1 = Σ_t (T_kt / n_k) g_t1 − Σ_t c_t g_t1: the plain average, over the row's articles, of the dimension-1 value of each
+  article's primary topic, minus the same average over all 1,143 (NSCA g = v, standard coordinate; simple CA g = v / √c_t, standard
+  coordinate, overall average 0). Each article counts once; membership share and stability only select the articles. Topic values and row
+  coordinates come from the same decomposition.
+- Scratch split of f_k1 (saved RL-705 table, seconds, no test): NSCA from the four largest topics / from the other 83: c0 −0.111/−0.004,
+  c1 +0.264/+0.002, c2 +0.274/+0.007, c3 −0.224/−0.003. Simple CA: c0 −0.241/−0.157, c1 +0.578/+0.057, c2 +0.573/+0.356, c3 −0.476/−0.160;
+  from topics with < 10 articles: −0.098 / +0.010 / +0.230 / −0.093. Dimension-1 topic values (NSCA v / simple CA g): Writing −0.616/−1.072,
+  Digital MH +0.606/+1.232, Emotion −0.396/−1.062, Social Robot +0.283/+0.946. Gaps as % of the dimension-1 range: c1–c2 NSCA 2.8 %, simple
+  CA 18.8 %; c0–c3 NSCA 22.3 %, simple CA 15.2 %. Largest simple-CA parts of the c1–c2 gap: Social Robot +0.068, Technostress (15 articles)
+  −0.062, Writing −0.059, Emotion −0.051, Digital MH +0.047, Creativity (33) −0.042.
+- Proposed (not run, needs approval): permutation tests of whether the primary-topic distributions of articles with two different main
+  communities differ (all six pairs, Benjamini–Hochberg), plus the narrower dimension-1 comparison.
