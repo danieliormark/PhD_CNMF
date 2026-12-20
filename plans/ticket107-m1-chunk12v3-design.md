@@ -4193,3 +4193,7 @@ child×article requirement T1, mono-domain. Analysis specification drafted as a 
 *[2026-12-20, RL-717: owner DECIDED the term "within-community share" and to measure alter membership homophily both per tie and as ego vs the average of its alters; expected share re-explained as a contingency table, awaiting approval.]*
 
 *[2026-12-20, RL-718: owner APPROVED expected and adjusted within-community shares and the homophily variant names (second name to be improved); difference between variants not called a bridge indicator.]*
+
+*[2026-12-20, RL-719: owner DECIDED Jensen–Shannon similarity (1 − √(JSD/ln 2)) for both homophily variants and APPROVED the name "alter membership homophily, pooled alters"; "bridging potential" not used as a formal term (bridge direction only if a pattern appears); alignment test ordered (RL-720). Reported fit has no held-out ties (final refit, group None).]*
+
+*[2026-12-20, RL-720: tie alignment run on all five relational matrices (both facets): criteria (a) met for all 40 community sides; (b) met in the four semantic/social-core matrices (semantic narrowly, 51–65 %), failed for 6 of 8 sides of article×journal; all off-diagonal core cells at the floor, between-community tie value reconstructed through mixed memberships (mostly mixed children); main misfit author c0 × article c3 (+1.9 pp of total, reproducible). Homophily per tie rises with the largest membership share; c0 authors least homophilous. Results in RUN_LOG RL-720.]*

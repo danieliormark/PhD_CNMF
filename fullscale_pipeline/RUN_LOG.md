@@ -10323,3 +10323,61 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   community, tied to an entity of another) is a between-community relation under-represented in the core matrix (answered in the
   reply: an observed between-community tie that the fit reconstructs neither through the core matrix nor through memberships; a
   community-level signal only if such ties accumulate on one community pair, observed vs reconstructed table M).
+
+### RL-719 — 2026-12-20 — Interactions: Jensen–Shannon similarity and "pooled alters" name DECIDED; "bridging potential" not a formal term; alignment test ordered
+- **Owner DECIDED (verbatim):** "I think jensen-shannon divergence is more accurate so we can use it." → similarity of two memberships in
+  both homophily variants = 1 − Jensen–Shannon distance, distance = √(JSD / ln 2), JSD with natural logarithms (0 = identical
+  memberships, 1 = no community in common). Overlap Σ min not used.
+- **Owner APPROVED (verbatim):** "I approve alter membership homophily, pooled alters" → the second variant is named **alter membership
+  homophily, pooled alters** (entity compared with the tie-value-weighted average membership of its alters); the first stays **alter
+  membership homophily, per tie**.
+- **Owner (verbatim):** "i would not use term bridging potential formally. but if we discover patternc then we could think in the bridge
+  direction." → no formal term for the difference between the variants; it may be described, and a bridge interpretation (with the
+  concentration of a community pair's between-community tie value over entities) is considered only if a pattern appears.
+- **Owner (verbatim):** "I think now if we have settled everything on the allignment test you can construct and run it" → run as RL-720.
+- Checked: the reported fit (approach 1 seed 97, stage 4) is the final refit on all cells (group None): no held-out ties.
+
+### RL-720 — 2026-12-20 — Tie alignment within and between communities, all five relational matrices (run, descriptive)
+- Ordered by the owner (RL-719). Script `fullscale_pipeline/m1/fit/tie_alignment_rl720.py` (scratch analysis on saved fits, ~4 min);
+  outputs on RDS `m1_fits/stage4/_analysis/interactions_rl720/` (json, md, per-entity npz, per-fit cache); provisional plots
+  `fit/results/stage0/provisional_plots/interactions_rl720_{within,hist,htie,hpool}.png` (not committed). Fit: approach 1 seed 97;
+  weighted memberships; tie values as fitted (no hidden cells). Intervals: 2,000 resamples of the described side's entities (500 for
+  correlations); yardstick: the other 94 dominant-mode fits (2.5–97.5 %) and the 5 minor-mode fits, communities aligned by M.match.
+- **Contingency tables / within-community shares** (criteria (a) diagonal largest in its row or column; (b) > 0.5):
+  - parent×child: parents 52.9–62.6 %, children 54.4–65.0 %; child×article: articles 50.9–55.7 %, children 50.7–63.9 %. Criterion (a)
+    met for all 16 community sides (margins 0.30–0.51); (b) met everywhere, narrowly for c1 (child×article 50.9 % [49.7, 52.2] articles,
+    50.7 % [50.1, 51.3] children). Adjusted 0.32–0.54. c3 is the most aligned community on the child side of both semantic matrices.
+  - author×article: authors 59.9 % (c0) and 78.9–86.3 %, articles 73.8–85.6 %; author×organisation: authors 70.1–79.8 %,
+    organisations 74.1–80.6 %. (a) and (b) met for all; adjusted 0.50–0.82. c0 authors are the exception: 21.5 % of their tie value is
+    with c3 articles.
+  - article×journal: articles 43.5–51.7 %, journals 42.3–54.1 %: (a) met for all 8 community sides (journal side c0/c1 margins 0.14
+    [0.06, 0.25] / 0.14 [0.05, 0.25]); (b) failed for 6 of 8 (only articles c2 51.7 % [49.1, 54.3] and journals c3 54.1 % [49.2, 59.6]
+    reach 0.5, with intervals including it). Adjusted 0.23–0.35.
+  - Tie alignment A_r (observed / reconstructed): parent×child 0.572 / 0.549, child×article 0.541 / 0.543, author×article 0.772 / 0.760,
+    author×organisation 0.763 / 0.746, article×journal 0.468 / 0.473; all inside or at the edge of the other fits' range; minor mode similar.
+  - Every off-diagonal core-matrix cell of seed 97 is at the positivity floor: all reconstructed between-community tie value comes from
+    mixed memberships. Observed − reconstructed cells are within ±1.1 percentage points of the total except author×article: authors c0
+    × articles c3 +1.86 pp (other fits +1.34 to +1.95; observed 6.00 % vs reconstructed 4.14 % of the total), authors c3 × articles c0
+    −1.72 pp (−2.02 to −1.57); author×organisation c3 × c3 +1.20, c0 authors × c3 organisations −1.10. Reproducible across fits.
+- **Alter membership homophily** (similarity 1 − √(JSD/ln 2)): medians per tie / pooled alters: parents 0.57 / 0.57, children
+  (parent×child) 0.63 / 0.67, articles (child×article) 0.55 / 0.54, children (child×article) 0.58 / 0.62, authors (author×article)
+  0.86 / 0.88, articles (author×article) 0.77 / 0.73, authors (author×organisation) 0.86 / 0.88, organisations 0.93 / 0.94, articles
+  (article×journal, one journal each) 0.42 / 0.42, journals 0.84 / 0.95.
+  - Weighted memberships are concentrated for every facet except children: share with largest share ≥ 0.99 = parents 71 %, articles
+    69 %, authors 68–70 %, organisations 81 %, journals 62 %, children 40 % (median 0.84). Parents and articles (child×article) are
+    more concentrated than their children's pooled membership in > 99 % of cases (median entropy 0.002 vs 1.51–1.58 bits): the
+    semantic matrices' between-community tie value lies on mixed children.
+  - Per tie vs largest share (Spearman, 95 % interval): positive everywhere (children 0.79 / 0.69, authors 0.52 / 0.56, journals 0.68,
+    articles 0.36–0.42, parents 0.17) except articles in article×journal (−0.02). Pooled alters vs largest share is negative for parents
+    (−0.36) and articles in child×article (−0.39): concentrated egos differ from the mixed average of many children.
+  - Children with ≥ 6 ties: pooled 0.84 / 0.81 vs per tie 0.42 / 0.38 (parent×child / child×article): mixed children whose alters are
+    each concentrated in different communities. Journals with ≥ 6 articles: pooled 0.85 vs per tie 0.40.
+  - By community (soft means): c0 authors in author×article 0.63 vs 0.79–0.81 for c1–c3 (label view: median 0.53 vs 0.996); c3 highest
+    on the child side of both semantic matrices.
+  - Reproducibility across fits (mean similarity of the entity's membership in seed 97 and in the aligned other fits) correlates
+    positively with per-tie homophily on every side (0.20–0.37) except articles in article×journal (0.03).
+  - Same entity in two matrices (pooled alters; partial on its own largest share): articles child×article ~ author×article −0.17
+    (partial −0.07 [−0.11, −0.02]); articles vs article×journal ≈ 0; authors author×article ~ author×organisation 0.37 (partial 0.14);
+    children parent×child ~ child×article 0.67 (partial 0.40).
+- No test, no new measure beyond those approved (entropy comparison and partial correlations used as descriptive aids, reported to
+  the owner). Not yet in a colleagues' note.
