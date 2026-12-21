@@ -1,14 +1,14 @@
-"""RL-692: protocol step 5 (qualitative_analysis/protocol.md §4, step 5 "Describe, then label") — one reading file per community.
+"""RL-692: protocol step 5 (study_1A_results/qualitative_analysis/protocol.md §4, step 5 "Describe, then label") — one reading file per community.
 Owner 2026-12-18: "Please prepare the step-5 reading file per community on GitHub. Each community's excerpts and titles with their
 traits, now with the community shown".
 Inputs: key (RDS), assistant's final excerpt marks (RL-690) and title topic marks (RL-679/680), agents' Place/Framing majority codes
-(qualitative_analysis/titles_coded_agents.md), step-4 profiles (RDS, trait_profiles_rl691.json), the owner's own free-text codes
+(study_1A_results/qualitative_analysis/titles_coded_agents.md), step-4 profiles (RDS, trait_profiles_rl691.json), the owner's own free-text codes
 (coding_excerpts_1-4.md, coding_titles.md), trait names (traits.md), all article titles (fit/results/descriptives/titles.json).
-Writes qualitative_analysis/reading_community_{0..3}.md. Nothing is computed that RL-691 did not compute; the files only arrange material.
+Writes study_1A_results/qualitative_analysis/reading_community_{0..3}.md. Nothing is computed that RL-691 did not compute; the files only arrange material.
 Usage (PhD_CNMF): python fullscale_pipeline/m1/fit/reading_files_rl692.py"""
 import json, re, glob
 R = '/mnt/hum01-rds/Basov/p91688di/m1_fits/stage4/_analysis/'
-Q = 'qualitative_analysis/'
+Q = 'study_1A_results/qualitative_analysis/'
 key = json.load(open(R + 'qualitative_key_rl664/KEY_do_not_open.json'))['items']
 prof = json.load(open(R + 'trait_profiles_rl691/trait_profiles_rl691.json'))
 alltitles = json.load(open('fullscale_pipeline/m1/fit/results/descriptives/titles.json'))['titles']

@@ -1,4 +1,4 @@
-# The two shuffled lists for the qualitative analysis (protocol qualitative_analysis/protocol.md, approved by the
+# The two shuffled lists for the qualitative analysis (protocol study_1A_results/qualitative_analysis/protocol.md, approved by the
 # owner 2026-12-15; RL-664). Reported fit of approach 1 (seed 97). Per community: 30 parent hyperedges (>= 6 words), 10 longer child
 # hyperedges with an LLM term (>= 3 words), 20 article titles. Rule: membership share >= 0.5; same main community in >= 80 % of the
 # other dominant-mode fits; ranked by loading; one hyperedge per article; no repetition between children and parents.

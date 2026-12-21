@@ -1,8 +1,8 @@
 # RL-687 (owner 2026-12-18: "yes, split J6 and prepare round 3"): final round-3 marking form. 20 excerpts drawn at random (seed 686) from the
-# 100 not in the round-1 or round-2 samples; final cards (qualitative_analysis/traits.md, RL-686/687). Same layout as marking_form_rl679.py.
+# 100 not in the round-1 or round-2 samples; final cards (study_1A_results/qualitative_analysis/traits.md, RL-686/687). Same layout as marking_form_rl679.py.
 # Refuses to overwrite the form. Usage (PhD_CNMF): python fullscale_pipeline/m1/fit/marking_form_round3_rl687.py
 import csv, os, random, json
-Q = "qualitative_analysis/"
+Q = "study_1A_results/qualitative_analysis/"
 OUT = Q + "marking_owner_round3.md"
 if os.path.exists(OUT):
     raise SystemExit("form exists; not overwritten")

@@ -1,8 +1,8 @@
 # RL-683 (owner 2026-12-18: "yes, I approve the new traits and changed cards"): round-2 marking form. 20 excerpts drawn at random (seed 682)
-# from the 120 not in the round-1 sample; revised cards (qualitative_analysis/traits.md). Same layout as marking_form_rl679.py; no titles.
+# from the 120 not in the round-1 sample; revised cards (study_1A_results/qualitative_analysis/traits.md). Same layout as marking_form_rl679.py; no titles.
 # Refuses to overwrite the form. Usage (PhD_CNMF): python fullscale_pipeline/m1/fit/marking_form_round2_rl683.py
 import csv, os, random, json
-Q = "qualitative_analysis/"
+Q = "study_1A_results/qualitative_analysis/"
 OUT = Q + "marking_owner_round2.md"
 if os.path.exists(OUT):
     raise SystemExit("form exists; not overwritten")

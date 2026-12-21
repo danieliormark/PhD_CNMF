@@ -3,9 +3,9 @@
 # Notes (not a question) were placed by the assistant under the question they answer (NOTE_TO below, read by hand, marked [Note]); notes that
 # answer no question stay under "Other notes". Judgement codes naming the LLM as a tool/method/instrument/pipeline/object of research are ALSO
 # listed under Role, marked [Judgement] (keyword rule, they stay under Judgement too). No other code moves between fields.
-# Usage: python fit/code_list_rl676.py  (from PhD_CNMF/fullscale_pipeline/m1/.. ; writes qualitative_analysis/code_list.md)
+# Usage: python fit/code_list_rl676.py  (from PhD_CNMF/fullscale_pipeline/m1/.. ; writes study_1A_results/qualitative_analysis/code_list.md)
 import re, glob, collections
-Q = "qualitative_analysis/"
+Q = "study_1A_results/qualitative_analysis/"
 F = ["Name", "Role", "People", "Comparison", "Judgement"]
 NOTE_TO = {"Role": "E002 E035 E050 E055 E057 E061 E069 E075 E076 E078 E079 E082 E087 E088 E091 E095 E098 E100 E102 E103 E106 E114 E120 E122 "
                    "E125 E128 E133 E134 E141 E145 E146 E151".split(),

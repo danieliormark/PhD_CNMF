@@ -10438,3 +10438,25 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   (b): holds in every fit except parent×child parents c1 (99 %), child×article articles c1 (88 %), children c0 (85 %) and c1 (89 %),
   article×journal articles c2 (85 %); fails in every fit on the other six article×journal sides; journals c3 holds in every fit (RL-720
   text "interval includes 0.5" superseded).
+
+### RL-723 — 2026-12-21 — study_1A_results folder; within-community block saved with owner edits
+
+- Owner: "Make a subfolder study 1A resutls. Put there qualitative analysis folder. Within study 1A results make a folder for within
+  and between community ties analysis. Put there this response you produced."
+- Done: `study_1A_results/` with `README.md`; `qualitative_analysis/` moved to `study_1A_results/qualitative_analysis/` (git mv, history
+  kept; internal links are same-folder, so unaffected). Path constants and docstrings updated in fit/code_list_rl676.py,
+  marking_form_rl679.py, marking_form_round2_rl683.py, marking_form_round3_rl687.py, marking_parse_rl681.py, qualitative_lists_rl664.py,
+  reading_files_rl692.py, strongest_lists_rl693.py, trait_profiles_rl691.py; plans/ticket107_layer2/qualitative_protocol.md redirect
+  updated. Earlier RUN_LOG / design-doc entries keep the old path (append-only).
+- `study_1A_results/within_between_community_ties/within_community_shares.md`: the within-community block (concepts → steps → results →
+  interpretation and limits), with the owner's two edits:
+  (a) Owner asked why "11–20 %" was an interval when observed fits give one number. Answer: it was not an interval for one quantity but
+      a summary across three community sides, and it was also wrong. Per side, the count of the 94 other fits in which criterion (b)
+      fails: child×article articles c1 11, children c0 14, children c1 10; parent×child parents c1 1 (i.e. 11 %, 15 %, 11 %, 1 %). The
+      file now gives one count per side. The [ranges] that remain are ranges over fits of continuous quantities (within share, ψ,
+      second-largest share), as approved RL-721/722.
+  (b) Section 1.1 rewritten: research-level questions per matrix and side first (Table 1, e.g. "Do authors in c0 mostly write articles in
+      c0?" / "Are articles in c0 mostly written by authors in c0?"), "authors in c0" defined as shorthand for "authors, to the extent of
+      their membership share in c0"; a worked contrast of the two sides (author×article c0: 86 % vs 60 %, 21 % to c3); then the
+      model-level formulation (tie value attributed to membership shares).
+- Tables renumbered (1 questions, 2 matrices, 3 contingency table, 4–6 results). Owner: other refinements of the text later.

@@ -1,7 +1,7 @@
-"""RL-691: protocol step 4 (qualitative_analysis/protocol.md §4) — trait counts per community after the key was opened.
+"""RL-691: protocol step 4 (study_1A_results/qualitative_analysis/protocol.md §4) — trait counts per community after the key was opened.
 Owner 2026-12-18: "yes, approve the 0.6 rule and open the key".
 Inputs: key (RDS, KEY_do_not_open.json), assistant's final excerpt marks (RL-690, R7 dropped; owner-corrected round-3 values coincide with
-them), assistant's title topic marks TT1-TT4 (RL-679/680), agents' Place/Framing majority codes (qualitative_analysis/titles_coded_agents.md).
+them), assistant's title topic marks TT1-TT4 (RL-679/680), agents' Place/Framing majority codes (study_1A_results/qualitative_analysis/titles_coded_agents.md).
 Shared: >= 5 articles in the community (excerpts out of 40, titles out of 20). Characteristic: shared, share higher than in the other three
 communities together, 95% interval of the difference excluding 0, and the trait reliable (0.6 rule, RL-691: kappa >= 0.6 after the owner's
 corrections; titles TT1-TT4 kappa from RL-681). Interval: Newcombe (1998) hybrid score interval for a difference of two proportions
@@ -16,7 +16,7 @@ for l in open(R + 'qualitative_marks_rl686/assistant_marks_final.txt'):
     e, r = l.split(' ', 1); marks[e] = set(r.replace('|', ' ').split()) - {'-'}
 for l in open(R + 'qualitative_marks_rl679/assistant_marks_titles.txt'):
     t, *r = l.split(); marks[t] = set(r) - {'-'}
-for l in open('qualitative_analysis/titles_coded_agents.md'):
+for l in open('study_1A_results/qualitative_analysis/titles_coded_agents.md'):
     m = re.match(r'^\| (T\d\d) \|[^|]*\| ([^|]*) \| ([^|]*) \|', l)
     if m:
         marks[m.group(1)] |= {'TP:' + m.group(2).strip()} | {'TF:' + v.strip() for v in m.group(3).split(';')}

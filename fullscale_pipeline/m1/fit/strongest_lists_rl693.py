@@ -5,7 +5,7 @@ Same fit and same rule as the qualitative lists (qualitative_lists_rl664.py, pro
 share in k >= 0.5; k the main community in >= 80 % of the other 94 dominant-mode fits; ranked by loading. Not applied here (unlike the lists):
 one hyperedge per article, the LLM-term condition for children, and the no-repetition rule. Arranges existing quantities; no new measure.
 Stability per entity is cached on RDS (strongest_lists_rl693/stability.npz) after the first run.
-Usage (fullscale_pipeline/m1): PYTHONPATH=. python fit/strongest_lists_rl693.py [N]   -> ../../qualitative_analysis/strongest_community_{k}.md"""
+Usage (fullscale_pipeline/m1): PYTHONPATH=. python fit/strongest_lists_rl693.py [N]   -> ../../study_1A_results/qualitative_analysis/strongest_community_{k}.md"""
 import os, sys, json, glob, collections
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
@@ -14,7 +14,7 @@ from fit import data as D, measures as M
 from fit.aggregate import load_fit, load_UZ
 ROOT = "/mnt/hum01-rds/Basov/p91688di/m1_fits/stage4"; RA = ROOT + "/_analysis/"
 MINOR = {11, 31, 72, 79, 89}; SEED = 97; K = 4; NTOP = int(sys.argv[1]) if len(sys.argv) > 1 else 100
-Q = "../../qualitative_analysis/"; CACHE = RA + "strongest_lists_rl693/stability.npz"
+Q = "../../study_1A_results/qualitative_analysis/"; CACHE = RA + "strongest_lists_rl693/stability.npz"
 dirs = {}
 for d in glob.glob(ROOT + "/*/"):
     if os.path.exists(d + "spec.json"):

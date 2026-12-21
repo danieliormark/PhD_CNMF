@@ -3,7 +3,7 @@
 # Name (N1–N3) is not marked by the owner. The owner's codes are NOT shown (marks are made from the excerpt). Refuses to overwrite the form.
 # Usage (PhD_CNMF): python fullscale_pipeline/m1/fit/marking_form_rl679.py
 import csv, os, random, json
-Q = "qualitative_analysis/"
+Q = "study_1A_results/qualitative_analysis/"
 OUT = Q + "marking_owner.md"
 if os.path.exists(OUT):
     raise SystemExit("form exists; not overwritten")
