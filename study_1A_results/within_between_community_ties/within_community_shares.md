@@ -26,13 +26,13 @@ The within-community share is written within_k. The symbol w_k is not used for i
 
 ### 1.1 The question
 
-**At the research level.** For each kind of relation in the data, this block asks whether the relation mostly stays inside one community or mostly connects different communities. Each question is asked from both ends of the relation. Table 1 states the questions in plain words.
+**At the research level.** For each kind of relation in the data, this block asks whether the relation mostly stays inside one community or mostly connects different communities. Each question is asked from the side of each of the two facets the relation connects. Table 1 states the questions in plain words.
 
 In Table 1, "authors in c0" is short for "authors, to the extent of their membership share in c0". The same applies to every other facet and community. Part 1.3 explains why this is needed.
 
 **Table 1. The questions of this block, by relational matrix.**
-- *First facet's side*: the question asked from the row facet's end of the relation.
-- *Second facet's side*: the same relation, asked from the column facet's end.
+- *First facet's side*: the question asked from the side of the row facet.
+- *Second facet's side*: the same relation, asked from the side of the column facet.
 
 | Matrix | First facet's side | Second facet's side |
 |---|---|---|
@@ -44,14 +44,14 @@ In Table 1, "authors in c0" is short for "authors, to the extent of their member
 
 The same questions are asked for c1, c2 and c3.
 
-**Why both sides.** The two answers can differ.
+**Why both facets.** The two answers can differ.
 - Example from the author×article matrix: 86 % of the authorship of articles in c0 comes from authors in c0.
 - But only 60 % of the authorship of authors in c0 goes to articles in c0. Another 21 % goes to articles in c3.
 - So, from the articles' side, articles in c0 are written almost only by authors in c0. From the authors' side, authors in c0 also write a fair amount in c3.
 
 **At the model level.** No entity belongs to a single community: each holds a share in each of the four (Part 1.3). So the block does not count authors or articles. It counts **tie value**, divided according to membership shares.
 
-The first question in Table 1 becomes: of all authorship tie value attributed to authors' membership in c0, what share is attributed, at the article end, to articles' membership in c0? Parts 1.2–1.5 build this up step by step.
+The first question in Table 1 becomes: of all authorship tie value attributed to authors' membership in c0, what share is attributed, on the articles' side, to articles' membership in c0? Parts 1.2–1.5 build this up step by step.
 
 ### 1.2 Relational matrices and tie values
 
@@ -83,7 +83,7 @@ An entity has one membership, used in every matrix it appears in. For example, a
 
 ### 1.4 How a tie is divided among community pairs
 
-Each tie's value is divided among the 4 × 4 pairs of communities. Each pair gets a part proportional to the product of the two ends' membership shares.
+Each tie's value is divided among the 4 × 4 pairs of communities. Each pair gets a part proportional to the product of the two entities' membership shares.
 
 **Example: one tie.** Author i has shares (0.8, 0.2, 0, 0). Article j has shares (0.5, 0, 0, 0.5). The authorship tie between them has tie value 1. The tie is divided as follows:
 
@@ -102,7 +102,7 @@ Summing the parts of all ties gives the contingency table of the matrix. A row o
 
 From facet f's side, the within-community share of community k is the diagonal cell of row k divided by the row total. From facet g's side, the same diagonal cell is divided by the column total.
 
-The two values differ because the two facets' totals for community k differ. A high value means that most of the tie value attributed to community k on this facet has community k at the other end too: the relation stays mostly within the interaction space. A low value means that the relation connects community k with other communities.
+The two values differ because the two facets' totals for community k differ. A high value means that most of the tie value attributed to community k on this facet is also attributed to community k on the other facet: the relation stays mostly within the interaction space. A low value means that the relation connects community k with other communities.
 
 ### 1.6 Criteria (a) and (b)
 

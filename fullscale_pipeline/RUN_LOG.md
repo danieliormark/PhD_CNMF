@@ -10460,3 +10460,22 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
       their membership share in c0"; a worked contrast of the two sides (author×article c0: 86 % vs 60 %, 21 % to c3); then the
       model-level formulation (tie value attributed to membership shares).
 - Tables renumbered (1 questions, 2 matrices, 3 contingency table, 4–6 results). Owner: other refinements of the text later.
+
+### RL-724 — 2026-12-21 — Second interaction block (reconstruction check): owner decisions and questions (no analysis)
+- Owner on the proposals for the block after the within-community shares:
+  1. "I approve Ar. as regards terminology, I think both ends can be meslieading. both facets is more exact and informative." Block-1
+     file edited accordingly ("from the side of each of the two facets", "Why both facets", "on the other facet").
+     Asked whether block 1's measures have added value if A_r can replace them.
+  2. Asked whether E_r is the chance-adjusted community share at the A_r level, and whether a Greek letter other than ψ is needed.
+  3. "I approve the reconstructed table, but please clarify whether it is a reconstructed relational matrix or something else."
+  4. "we do not observe any above-floor off-diagonal values in the core tensor Z tables. As regards the reasons, I think we can explore
+     them on later stage because apparently this information ratehr belongs to appendix".
+  5. "I approve your misfit approach. Also importantly, you should clearly understand and explain in which units we measure misfit".
+  6. "I approve your proposals" (ranges over the 94 other fits only; minor mode one sentence; new file tie_alignment.md).
+  P1: "the purpose of this block is to check the correctness of tie reconstructions so I am not sure about the added valie of the P1
+  measure, as well as of Ar, Er, local alalogue of psi, etc". "Do not make analysis - rather consider and share your opinion here."
+- Assistant's answers (chat): block 1 keeps value (per community and per facet; A_r averages these away); E_r = tie-value-weighted mean
+  of e_k, the same from both facets; reconstructed contingency table = P_fᵀ X̂_r P_g, a 4 × 4 summary of the reconstructed relational
+  matrix X̂_r = U_f Z_r U_gᵀ (not the matrix itself); misfit unit = percentage points of the table total of (weighted, scaled) tie value;
+  recommendation: block 2 limited to the reconstruction check (observed and reconstructed tables, misfit cells, P2), A_r as a one-line
+  summary in block 1, P1 not reported. Not decided.
