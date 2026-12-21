@@ -163,3 +163,4 @@ empty-column reference.
 - 2026-12-21 RL-723: study_1A_results/ created, qualitative_analysis/ moved into it; within-community block saved (within_between_community_ties/within_community_shares.md) with research-level questions and per-side (b) counts.
 - 2026-12-21 RL-724: block 2 decisions (A_r, reconstructed table, misfit approach, wording on core off-diagonals approved; 'both facets' terminology); purpose question on A_r/P1 answered, not decided.
 - 2026-12-21 RL-725: block 2 scope decided (tables, misfit cells, P2); A_r added to block 1 (§1.9, step 8, Table 7).
+- 2026-12-21 RL-726: block 2 units decided (relative misfit primary, pp parallel; total misfit min/max/mean/distribution); fit/reconstruction_check_rl726.py run (13 s, scratch).

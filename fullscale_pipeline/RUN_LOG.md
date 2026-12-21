@@ -10496,3 +10496,23 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
 - Block 2 (reconstruction check, file `tie_alignment.md`): observed and reconstructed contingency tables (reconstructed = P_fᵀ X̂_r P_g,
   X̂_r = U_f Z_r U_gᵀ), misfit cells in percentage points of the table total with ranges over fits, P2 per matrix; wording "we do not
   observe any above-floor off-diagonal values in the core matrices" (reasons to the appendix). Not yet written.
+
+### RL-726 — 2026-12-21 — Block 2 (reconstruction check): relative misfit and distribution of the total misfit over fits
+- Owner on the block-2 draft (chat): asked why Δ_r is half the sum, why percentage points, and percentage points of what (answered:
+  every misplaced point counted twice in Σ|D|, Δ_r = sum of the positive cells; a difference of two percentages, "1.86 %" could be
+  read as relative; base = the matrix's table total = its total tie value, each table relative to its own total). Then: "I think misfit
+  is better to be reported as relative difference. Because it can highlight missrepresentations of individual cells in relational
+  matrices. persentage points can be reported in parralel." "for the total misgit I think we also better observe percents (min, max,
+  mean and distribution over fits) with persentage points reported as a supplement". "for the dividing by half it makes sense".
+- Script `fullscale_pipeline/m1/fit/reconstruction_check_rl726.py` (13 s on saved fits, scratch): per fit (seed 97, 94 other dominant,
+  5 minor; aligned by M.match) observed and reconstructed contingency tables; relative misfit = (observed share − reconstructed share)
+  / observed share (% of the observed cell; ≤ +100 %, unbounded below); total misfit per fit. Seed 97 reproduces RL-720 tables
+  (asserted); largest off-diagonal core cell 1.0e-7 in all five matrices. Output RDS `_analysis/reconstruction_rl726/`
+  (tables.npz, reconstruction_rl726.json); provisional figure `fit/results/stage0/provisional_plots/reconstruction_rl726_total_misfit.png`.
+- Total misfit (% of table total), seed 97; other 94 fits min / max / mean; minor fits: parent×child 2.40; 2.34 / 2.48 / 2.42; 2.54–2.61
+  (all above the dominant maximum); child×article 1.04; 0.92 / 1.16 / 1.05; 0.97–1.06; author×article 4.62; 3.83 / 6.11 / 4.83;
+  4.50–5.06; author×organisation 2.50; 1.88 / 3.05 / 2.53; 2.13–3.01; article×journal 1.58; 0.68 / 2.27 / 1.48; 0.83–1.16.
+- Relative misfit, largest: author×article authors c3 × articles c0 −164 % [−226, −140] (−1.72 pp), authors c2 × articles c0 −125 %
+  [−156, −72], authors c1 × articles c0 −73 % [−100, −51], authors c2 × articles c1 −46 %, authors c0 × articles c3 +31 % [+25, +31],
+  authors c0 × articles c2 +25 %; author×organisation authors c0 × organisations c3 −51 % [−60, −33]; parent×child within cells +1 to
+  +6 %, off-diagonal −0 to −12 %; child×article within ±8 %; article×journal within ±13 %, most ranges include 0.
