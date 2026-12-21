@@ -1,7 +1,7 @@
-# Within-community shares of tie value
+# Within-community shares of tie value and tie alignment
 
 Study 1A, Psychology data set (2,136 articles), K = 4 communities (c0–c3), approach 1, reported fit: seed 97.
-Draft for discussion (RUN_LOG RL-720 to RL-723). Script: `fullscale_pipeline/m1/fit/tie_alignment_rl720.py`.
+Draft for discussion (RUN_LOG RL-720 to RL-725). Script: `fullscale_pipeline/m1/fit/tie_alignment_rl720.py`.
 
 The within-community share is written within_k. The symbol w_k is not used for it because the glossary already uses w_k for the column weight.
 
@@ -23,6 +23,7 @@ The within-community share is written within_k. The symbol w_k is not used for i
 | within_k | within-community share of community k, from one facet's side |
 | e_k | size-adjusted community share expected by chance |
 | ψ_k | (within_k − e_k) / (1 − e_k) |
+| A_r | tie alignment of X_r: the share of the table total that lies on the diagonal of the contingency table |
 
 ### 1.1 The question
 
@@ -43,6 +44,8 @@ In Table 1, "authors in c0" is short for "authors, to the extent of their member
 | article×journal | Do articles in c0 mostly appear in journals in c0? | Do journals in c0 mostly publish articles in c0? |
 
 The same questions are asked for c1, c2 and c3.
+
+For each relation as a whole, the block also gives one summary number, the tie alignment (Part 1.9).
 
 **Why both facets.** The two answers can differ.
 - Example from the author×article matrix: 86 % of the authorship of articles in c0 comes from authors in c0.
@@ -133,7 +136,31 @@ $$\psi_k = \frac{\text{within}_k - e_k}{1 - e_k}$$
 
 ψ is not a share. It is the quantity to use when comparing communities whose chance levels differ. For example, two communities with the same within-community share of 60 % have ψ = 0.50 if e = 20 %, but ψ = 0.38 if e = 35 %.
 
-### 1.9 Range over fits
+### 1.9 Tie alignment A_r
+
+The within-community shares describe each community separately, from each facet. The **tie alignment** A_r summarises a whole relational matrix in one number:
+
+$$A_r = \frac{\sum_k M_r[k,k]}{\text{table total}}$$
+
+- **Model level.** A_r is the share of the contingency table's total that lies on its diagonal.
+- **Research level.** A_r measures how far a relation as a whole stays within interaction spaces. Of all the relation's tie value, it is the share attributed to the same community in the membership shares of both facets' entities.
+
+**How A_r relates to the within-community shares.** A_r is the average of the four within-community shares, each weighted by that community's share of tie value. It comes out the same from either facet:
+
+$$A_r = \sum_k \frac{R_k}{\text{table total}}\,\text{within}_k\ \text{(facet f's side)} \;=\; \sum_k \frac{C_k}{\text{table total}}\,\text{within}_k\ \text{(facet g's side)}$$
+
+So A_r adds no information beyond the within-community shares: it is their summary. The averaging hides three things that only the within-community shares show:
+- differences between communities;
+- differences between the two facets;
+- which other community takes the rest of a community's tie value.
+
+**How to interpret its size.**
+- A_r = 1 would mean that all of the relation's tie value is within communities.
+- A_r is not compared with 0. Even if communities on the two facets were unrelated, part of the tie value would fall on the diagonal by chance. With four communities of about equal share, that part is about one quarter.
+- A_r is not corrected for chance, and no criterion is attached to it.
+- Its use is to compare the five relations with each other. In all five matrices the communities' shares of tie value lie between 17 % and 36 % (Tables 4–6), so the part expected by chance is similar in all of them, and the comparison is fair.
+
+### 1.10 Range over fits
 
 In addition to the reported fit (seed 97), 94 other fits with different random starts reach the same solution. The **range over fits** is the 2.5–97.5 % range of a quantity across those 94 fits, after each fit's communities are matched to the reported fit's.
 - It shows how much a result depends on which fit is reported.
@@ -204,9 +231,15 @@ $$e_k = \frac{C_k}{\text{table total}}\ \text{(facet f's side)} \qquad e_k = \fr
 - Output: ψ_k.
 - Example: from the authors' side, (0.599 − 0.195) / (1 − 0.195) = 0.50. From the articles' side, (0.856 − 0.279) / (1 − 0.279) = 0.80.
 
-**Step 8. Range over fits.**
+**Step 8. Tie alignment.**
+- Input: the diagonal cells and the table total (steps 2–3).
+- Operation: A_r = sum of the four diagonal cells ÷ table total.
+- Output: one value per relational matrix. It is the same from both facets.
+- Example: (16.70 + 17.74 + 16.17 + 26.61) / 100 = 0.772. The same value as the weighted average of the authors' within-community shares: 0.279 × 0.599 + 0.225 × 0.789 + 0.188 × 0.861 + 0.308 × 0.863 = 0.772.
+
+**Step 9. Range over fits.**
 - Input: the 94 other fits of the dominant solution, with communities matched to the reported fit's by Hungarian matching.
-- Operation: repeat steps 1–7 in each fit.
+- Operation: repeat steps 1–8 in each fit.
 - Output: the 2.5–97.5 % range of each quantity, and the number of fits in which (a) and (b) hold.
 - Example: within_0 ranges from 54.5 % to 61.9 % (authors' side), and ψ_0 from 0.45 to 0.52. Criteria (a) and (b) both hold in all 94 fits.
 
@@ -277,6 +310,20 @@ Criterion (a) holds in the reported fit and in all 94 other fits, for every row 
 | | c2 | 26.1 | 46.1 [43.0, 47.9] | 23.3 | 0.30 [0.26, 0.32] | 24.5 [23.9, 27.4], c3 | 0 |
 | | c3 | 29.7 | 54.1 [53.0, 56.1] | 35.0 | 0.29 [0.28, 0.32] | 16.9 [15.2, 17.8], c1 | 94 |
 
+**Table 7. Tie alignment per relational matrix.**
+- *A_r*: the share of the table total on the diagonal of the matrix's contingency table, reported fit.
+- *Range over fits*: 2.5–97.5 % range of A_r over the 94 other fits.
+
+| Matrix | Group (Tables 4–6) | A_r | Range over fits |
+|---|---|---|---|
+| parent×child | semantic | 0.572 | 0.565–0.574 |
+| child×article | semantic | 0.541 | 0.534–0.546 |
+| author×article | social | 0.772 | 0.752–0.779 |
+| author×organisation | social | 0.763 | 0.726–0.773 |
+| article×journal | article×journal | 0.468 | 0.453–0.482 |
+
+The five fits of the minor solution give values within 0.005 of these ranges.
+
 ## Part 4. Interpretation and limits
 
 1. **Each community is its own most frequent partner in every relation, on both facets, in every fit.** Criterion (a) holds on all 40 community sides in all 95 fits. Even where a relation connects communities strongly, each community's interaction space remains recognisable in it.
@@ -285,6 +332,7 @@ Criterion (a) holds in the reported fit and in all 94 other fits, for every row 
    - ψ is 0.50–0.82 in the two person matrices and 0.32–0.54 in the two semantic matrices.
    - Example: articles in c1 have a within-community share of 77.9 % [74.2, 79.0] in author×article, but 50.9 % [49.6, 53.2] in child×article. The difference of 27 percentage points is far larger than either range.
    - At the research level: people stay more within one interaction space than the semantic material does.
+   - The tie alignment shows the same order for whole relations (Table 7): A_r is 0.76–0.77 in the two social matrices, 0.54–0.57 in the two semantic matrices and 0.47 in article×journal. The ranges over fits of the three groups do not overlap.
 
 3. **In the semantic matrices, about half of the tie value lies between communities.** In the reported fit, criterion (b) holds on all 16 semantic sides, but often narrowly. In some of the 94 other fits it fails on four sides:
    - articles in c1 (child×article): fails in 11 fits;
@@ -315,4 +363,4 @@ Criterion (a) holds in the reported fit and in all 94 other fits, for every row 
 - **Two sources of between-community tie value.** One is mixed entities, each of whose ties is partly between communities (Part 1.4). The other is concentrated entities tied to entities of other communities. The shares do not separate these; the alter membership homophily block does.
 - **Number of ties per entity.** Most authors have one article in the data set (11,131 authorship ties for 10,052 authors). An author's membership can therefore follow their article's closely, which is one reason the shares are high on the authors' side.
 - **What the range over fits does and does not show.** It shows how much a result depends on which fit is reported. It does not show how much a result depends on which articles are in the data set; a split-sample check would.
-- **Not yet covered.** The reconstructed table (the same shares computed from the model's fitted values) and the matrix-level tie alignment belong to the next block.
+- **Not yet covered.** How well the model reproduces these tables (the reconstructed contingency tables and the misfit between observed and reconstructed tables) is the subject of the next block.

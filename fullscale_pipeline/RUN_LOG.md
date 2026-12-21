@@ -10479,3 +10479,20 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   matrix X̂_r = U_f Z_r U_gᵀ (not the matrix itself); misfit unit = percentage points of the table total of (weighted, scaled) tie value;
   recommendation: block 2 limited to the reconstruction check (observed and reconstructed tables, misfit cells, P2), A_r as a one-line
   summary in block 1, P1 not reported. Not decided.
+
+### RL-725 — 2026-12-21 — Block 2 scope decided; A_r added to the within-community block (no new analysis)
+- Owner: "I think it may be nice to expand block 1 to add Ar there and explain how it is computed, what is means and how to interpret
+  it. I do agree to limit block 2 to the observed and reconstructed tables, the misfit cells and P2". P1 (chance-corrected A_r) and E_r
+  not reported.
+- Block-1 file (`study_1A_results/within_between_community_ties/within_community_shares.md`, title now "... and tie alignment"):
+  notation row A_r; §1.9 tie alignment (A_r = diagonal sum / table total; research level; identity A_r = tie-value-weighted mean of the
+  within-community shares, same from both facets; what the averaging hides; interpretation: compare with about one quarter by chance
+  for four communities of similar share, not with 0; no chance correction, no criterion; use = comparison of the five relations, fair
+  because community shares are 17–36 % in all matrices); range over fits renumbered §1.10; Step 8 (example 77.22 / 100 = 0.772 and the
+  weighted-average check), range over fits = Step 9; Table 7 (A_r: parent×child 0.572 [0.565, 0.574], child×article 0.541 [0.534,
+  0.546], author×article 0.772 [0.752, 0.779], author×organisation 0.763 [0.726, 0.773], article×journal 0.468 [0.453, 0.482]; values
+  from the RL-720 per-fit cache, 94 other dominant fits; minor-mode fits within 0.005 of the ranges); interpretation point 2 bullet
+  (groups' ranges do not overlap); limit "not yet covered" now points to the reconstruction check.
+- Block 2 (reconstruction check, file `tie_alignment.md`): observed and reconstructed contingency tables (reconstructed = P_fᵀ X̂_r P_g,
+  X̂_r = U_f Z_r U_gᵀ), misfit cells in percentage points of the table total with ranges over fits, P2 per matrix; wording "we do not
+  observe any above-floor off-diagonal values in the core matrices" (reasons to the appendix). Not yet written.

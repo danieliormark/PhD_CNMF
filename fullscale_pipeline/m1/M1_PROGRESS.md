@@ -162,3 +162,4 @@ empty-column reference.
 - 2026-12-20 RL-722: ψ approved; OpenAlex intervals → ranges over fits (fit/openalex_seed_ranges_rl722.py, 80 s, scratch); CA note revised (α uncorrected, Figures 7–8); conclusions hold except section 9 B (fit-dependent) and two section-10 details; RL-720 (b) across fits recorded.
 - 2026-12-21 RL-723: study_1A_results/ created, qualitative_analysis/ moved into it; within-community block saved (within_between_community_ties/within_community_shares.md) with research-level questions and per-side (b) counts.
 - 2026-12-21 RL-724: block 2 decisions (A_r, reconstructed table, misfit approach, wording on core off-diagonals approved; 'both facets' terminology); purpose question on A_r/P1 answered, not decided.
+- 2026-12-21 RL-725: block 2 scope decided (tables, misfit cells, P2); A_r added to block 1 (§1.9, step 8, Table 7).
