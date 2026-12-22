@@ -10597,3 +10597,10 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   journal grouping +386 %, author grouping +2 % (little social gain); rule R-b: 0.65 / 0.75 / W1 statistically tied. Approach 2 at 0.65:
   semantic gain −29 %, value −9 %, Track A −0.050, Track B −0.062, idea coherence −41 %, co-author excess +42 %, article×affiliation gain
   ×2.9; R-b chose 0.65; owner chose W1 for both (option c, RL-368), 0.65 arm kept for approach 2.
+
+### RL-732 — 2026-12-22 — Owner question: why the domain-equalising relation weights raise the semantic share (explanation)
+- The rule w_r = 0.5 / n_d (L2.2, 2026-11-02) equalises the sum of relation weights per domain, i.e. corrects for the number of matrices
+  (2 semantic, 3 social), assuming each matrix's unweighted loss has the same scale — true under squared error with Frobenius-scaled
+  matrices (‖X‖² = 1). KL was chosen later (2026-11-18); under KL the unweighted scale is Σx, already 76.5 % semantic. The rule then
+  multiplies each semantic matrix by 0.25 and each social one by 1/6 (ratio 1.5): odds 76.5 / 23.5 = 3.26 × 1.5 = 4.88 → 83.0 %.
+  Equal pull under KL would need weights inversely proportional to each domain's total tie value (W2, 0.50; tested, not chosen, RL-368).
