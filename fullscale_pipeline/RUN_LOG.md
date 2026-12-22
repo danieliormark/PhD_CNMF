@@ -10561,3 +10561,16 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
 - Reading (assistant): H1 supported for about half of the over-attributed (au c3, ar c0) cell — articles whose c3 share is backed by
   content and journal more than by their authors (who hold c0 shares) receive predicted authorship through the c3 component; the other
   half comes through the c0 component (authors holding both c0 and c3 shares), not examined further. H2 supported descriptively.
+
+### RL-729 — 2026-12-22 — Owner question: does weak prediction of individual ties affect community detection and loadings? (explanation, no computation)
+- Owner: "Does the poor ability of the model to predict individual ties affect the community detection quality and the correctness of
+  the factor loadings matrices? If poor tie prediction makes detected communities invalid, then we need to rethink the model
+  architecture". Points 0 (H1 "both directions" example) and 2 (why 82.7 % semantic under KL) deferred by the owner until point 1 is settled.
+- Assistant's answer (chat), from existing records only: C1's small fitted share on tie cells is a property of any low-rank model of
+  sparse data (also of the degree-only reference, cf. RL-614: 0.25 % fit vs 0.76 % degree-only), not a measure of tie prediction;
+  tie prediction = ranking of held-out ties (RL-484, stage 2, K 4, approach 1: AP model / degree-only / chance child×article 0.184 /
+  0.147 / 0.111, parent×child 0.070 / 0.050 / 0.021, author×affiliation 0.0034 / 0.0016 / 0.0013; within-community ties far above
+  degree-only, between-community ties below); community-level criteria (block-2 total misfit 1.0–4.6 %; loss reduction beyond the
+  degree-only reference 1.8–12.4 % of the uniform loss, RL-645; 95/100 starts in one solution; planted tests RL-503) vs entity-level
+  limits (few ties per author; article memberships a compromise set by the weighting). Conditions under which the architecture should
+  be rethought listed; no decision.
