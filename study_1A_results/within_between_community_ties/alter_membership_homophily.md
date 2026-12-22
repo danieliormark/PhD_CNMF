@@ -1,7 +1,7 @@
 # Alter membership homophily
 
 Study 1A, Psychology data set (2,136 articles), K = 4 communities (c0–c3), approach 1, reported fit: seed 97.
-Draft for discussion (RUN_LOG RL-716 to RL-719 for the design, RL-737 and RL-738 for this block). Script: `fullscale_pipeline/m1/fit/homophily_rl738.py`.
+Draft for discussion (RUN_LOG RL-716 to RL-719 for the design, RL-737, RL-738 and RL-740 for this block). Script: `fullscale_pipeline/m1/fit/homophily_rl738.py`.
 
 This block follows [the within-community shares and tie alignment](within_community_shares.md) and [the reconstruction check](tie_alignment.md). Symbols defined there (X_r, x_ij, p_ik, q_jl) keep their meaning.
 
@@ -252,7 +252,7 @@ The minor-mode fits fall outside the dominant range in a few cells (for example 
    - *Concentrated entity, alters' average spread:* parents and articles in child×article. Their own membership is almost always less spread than their alters' average (100 % and 99.9 % of tie value; 0.25 / 0.30 bits against 1.48 / 1.60), and pooled ≈ per tie (0.57 / 0.56).
    - Authors, organisations and articles in author×article lie between, closer to the concentrated pattern (own entropy 0.24–0.56 bits).
    - No formal term is attached to the first pattern (owner, RL-719).
-4. **Two community disparities.** The per-tie homophily of authors' c0 share in author×article is 0.63, against 0.77–0.80 for the c1–c3 shares, with non-overlapping ranges (Table 6). This matches the reconstruction check, where the largest misfits of author×article involve authors' c0 and c3 shares. Children's c3 share has higher per-tie homophily than their c0–c2 shares in both semantic matrices (0.62 / 0.61 against 0.53–0.57). Elsewhere the community values differ by at most about 0.07.
+4. **Two community disparities.** The per-tie homophily of authors' c0 share in author×article is 0.63, against 0.77–0.80 for the c1–c3 shares, with non-overlapping ranges (Table 6). This corresponds to the under-attributed cell of the reconstruction check (authors' c0 share × articles' c3 share), which authors with one article and authors with several articles share in proportion to their tie value (reconstruction check, Part 5.5); it is not the over-attribution to authors' c3 share × articles' c0 share, which comes almost entirely from authors with one article. Children's c3 share has higher per-tie homophily than their c0–c2 shares in both semantic matrices (0.62 / 0.61 against 0.53–0.57). Elsewhere the community values differ by at most about 0.07.
 5. **On the social facets the matrix values rest mostly on entities with one tie.** Authors with one article hold 83 % of the authors' tie value in author×article, and authors with one organisation 70 % in author×organisation (Table 4). For these entities, homophily is the similarity with a single alter.
 6. **The conclusions hold across fits.** The ranges over fits are narrow relative to the gaps discussed (at most 0.05 wide for any homophily value in Tables 3–5), and the minor-mode fits do not change any pattern.
 

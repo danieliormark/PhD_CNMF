@@ -1,7 +1,7 @@
 # How well the model reproduces the community-pair tables (reconstruction check)
 
 Study 1A, Psychology data set (2,136 articles), K = 4 communities (c0–c3), approach 1, reported fit: seed 97.
-Draft for discussion (RUN_LOG RL-724 to RL-736). Scripts: `fullscale_pipeline/m1/fit/reconstruction_check_rl726.py` (tables, misfit, ranges over fits) and `fullscale_pipeline/m1/fit/reconstruction_checks_rl728.py` (explanation checks, Part 5).
+Draft for discussion (RUN_LOG RL-724 to RL-740). Scripts: `fullscale_pipeline/m1/fit/reconstruction_check_rl726.py` (tables, misfit, ranges over fits), `fullscale_pipeline/m1/fit/reconstruction_checks_rl728.py` (explanation checks, Part 5.2–5.4) and `fullscale_pipeline/m1/fit/reconstruction_degree_rl739.py` (authors by number of articles, Part 5.5).
 
 This block follows [the within-community shares and tie alignment](within_community_shares.md). Symbols defined there (X_r, x_ij, p_ik, q_jl, M_r[k, l], table total) keep their meaning.
 
@@ -265,6 +265,7 @@ Running example: author×article, cell (authors' c0 share, articles' c3 share).
    - It attributes too little to authors' c0 share paired with articles' c2 and c3 shares (+25 %, +31 %).
    - At the research level: in the observed ties, authorship attributed to articles' c0 share comes almost only from authors' c0 share, while authors' c0 share also connects to articles' c2 and c3 shares. The model blurs both patterns. Part 5 examines why.
    - These cells are small in percentage points (0.4–1.9), so the relative misfits are large while Δ_r stays moderate (4.6 %).
+   - The over-attribution to authors' c3 share × articles' c0 share comes almost entirely from authors with one article in the data set; the under-attribution to authors' c0 share × articles' c3 share comes from authors with one and with several articles alike (Part 5.5).
 
 5. **author×organisation:** the model attributes 1.5 times the observed share to authors' c0 share paired with organisations' c3 share (−51 % [−60, −33]), and too much to authors' c0 share with organisations' c1 and c2 shares (−17 %, −24 %).
 
@@ -364,15 +365,55 @@ Under the generalised KL loss, a matrix's influence on shared loadings (its "pul
 
 The semantic matrices hold 83 % of the pull (76.5 % without relation weights): articles' memberships follow their content three to six times more strongly than their authorship. This is the known consequence of the weighting kept on 2026-11-24 (RL-368, W1): an equal-pull alternative (W2) was tested and gave communities much less coherent in their content. Author×article therefore fits around article memberships shaped mainly by child×article, which is consistent with 5.1–5.3.
 
+### 5.5 Which authors carry the misfit: authors with one article and authors with several
+
+Most authors have one article in the data set (9,259 of 10,052 authors; 83.1 % of the authors' observed tie value in author×article). This part asks whether the author×article misfit comes from them in proportion to that share.
+
+**Decomposition.** Both contingency tables are sums over authors (rows of X_r):
+
+$$M_r = \sum_{i} p_i^{\top}\,(x_i P_{\text{article}}), \qquad \hat M_r = \sum_{i \text{ observed}} p_i^{\top}\,(u_i Z_r U_{\text{article}}^{\top} P_{\text{article}})$$
+
+(p_i: author i's weighted membership, a row of four shares; x_i: author i's row of X_r; u_i: author i's loadings; P_article: the articles' weighted memberships, one row per article.) Splitting the sum into authors with one article (group 1) and authors with two or more (group 2) splits every misfit cell exactly:
+
+$$D_r[k,l] = D_{r,1}[k,l] + D_{r,2}[k,l], \qquad D_{r,g}[k,l] = 100 \times \left(\frac{M_{r,g}[k,l]}{\text{total of } M_r} - \frac{\hat M_{r,g}[k,l]}{\text{total of } \hat M_r}\right)$$
+
+in percentage points of the full table's total. Each group is also compared with itself, in two ways:
+- *own relative misfit* of a cell: D_{r,g}[k, l] as a percentage of the group's observed share of the full table in that cell;
+- *own total misfit*: the group's observed and reconstructed tables, each divided by its own total, compared as in Part 1.7. This is a size-free comparison of how faithfully each group's tie value is spread over community pairs.
+
+**Table 15. Author×article misfit by authors' number of articles** (reported fit; range over the 94 other fits in brackets).
+- *Share of the observed / reconstructed table total*: the group's part of the matrix's total observed / fitted tie value.
+- *Own total misfit*: as defined above, % of the group's own table total.
+- *Part of D*: the group's share of the cell's misfit D_r[k, l] (the two groups add up to 100 %).
+- *Own relative misfit*: as defined above, % of the group's observed share in the cell.
+
+| | Authors with one article | Authors with two or more |
+|---|---|---|
+| Share of the observed table total | 83.1 % | 16.9 % |
+| Share of the reconstructed table total | 87.5 % [87.4, 87.6] | 12.5 % [12.4, 12.6] |
+| Own total misfit | 5.2 % [4.6, 6.2] | 3.2 % [2.6, 4.0] |
+| Cell authors' c3 × articles' c0 (D −1.72, −164 %): part of D | 96 % [93, 98] | 4 % [2, 7] |
+| Same cell: own relative misfit | −245 % [−318, −189] | −17 % [−46, −9] |
+| Cell authors' c0 × articles' c3 (D +1.86, +31 %): part of D | 81 % [72, 83] | 19 % [17, 29] |
+| Same cell: own relative misfit | +30 % [+22, +29] | +37 % [+34, +43] |
+
+**What it shows.**
+1. **The largest over-attribution comes almost entirely from authors with one article.** They carry 96 % of the misfit in the cell authors' c3 share × articles' c0 share, against their 83 % share of the tie value. Within their own tie value the model attributes about 3.5 times the observed share to that cell (−245 %); for authors with several articles, 17 % too much. This is consistent with 5.1: for an author with one article, the observed tie value sits on that single article, while the fitted value is spread over all articles loading on the author's communities, including articles with a c0 share. Another possible channel, organisation ties pulling such authors' memberships away from their article's, was not separated.
+2. **The largest under-attribution is shared by both groups.** Authors with one article carry 81 % of the misfit in authors' c0 share × articles' c3 share, close to their 83 % share, and both groups are under-attributed by a similar relative amount (+30 %, +37 %). In this cell the reported fit lies at the edge of the range.
+3. **Overall, the tie value of authors with one article is spread over community pairs less faithfully** (own total misfit 5.2 % against 3.2 %, ranges not overlapping). This holds in the dominant solution only: in the five minor-mode fits both groups lie near 5 % (4.9–5.6 % and 5.0–5.4 %).
+4. **The model shifts tie value between the groups.** Authors with one article receive 87.5 % of the fitted tie value against 83.1 % of the observed; authors with several articles receive about 26 % less than their observed tie value (12.5 % against 16.9 %), in every fit. The matrix totals agree (within 0.4 %, Part 1.6) because each matrix's core matrix carries a free scale; authors' loadings are shared with author×organisation, so nothing makes each author's fitted total match their observed total. Why the shift runs in this direction was not examined. Because of the shift, a split of the total misfit Δ_r between the groups would mostly measure the shift (it ranges from 2 % to 53 % for authors with one article across fits) and is not used.
+
 ## Limits
 
 - **Fit per community pair, not per tie.** The tables add up tie value by community pair; errors on single ties can cancel within a pair (Part 1.4).
 - **In-sample.** The final refit was fitted to these ties with none held out.
 - **Tie value, not tie counts.** Misfits are in shares of weighted tie value; the weighting is the matrix builder's.
-- **Explanation partial.** Part 5 accounts for about half of the largest over-attribution in author×article; the route through authors holding both c0 and c3 shares was not examined.
+- **Explanation partial.** Part 5 accounts for about half of the largest over-attribution in author×article through component c3, and shows that this cell's misfit comes almost entirely from authors with one article (5.5). The route through authors holding both c0 and c3 shares (5.2), the organisation channel and the reason for the shift of fitted tie value towards authors with one article (5.5) were not examined.
 - **Range over fits** shows reproducibility across fits, not dependence on which articles are in the data set.
 
 ## Proposed concepts
 
 - **Total misfit**, symbol Δ_r: the sum of the positive absolute misfits of a contingency table. It is the share of the table total on which the reconstructed table does not agree with the observed table, cell by cell, and equals half the sum of all absolute misfits (Part 1.7).
 - **Median relative misfit** (Table 1): the median over the 16 community-pair cells of |relative misfit|, as a one-number summary of the relative misfit per matrix.
+- **Own total misfit of a group of entities** (Part 5.5): the total misfit computed from the part of the observed and reconstructed tables contributed by one group of entities, each part divided by its own total.
+- **Own relative misfit of a group in a cell** (Part 5.5): the group's part of the cell's misfit as a percentage of the group's observed share in that cell.

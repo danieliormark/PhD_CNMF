@@ -10728,3 +10728,11 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   two or more articles about 26 % less than observed (12.5 / 16.9). What holds is the matrix level (fitted and observed totals within
   0.4 %), because each matrix's core matrix carries a free scale; author loadings are shared with author×organisation, so no per-author
   match is implied in either matrix.
+
+### RL-741 — 2026-12-22 — RL-739 decomposition added to the reconstruction-check block
+- Owner: "yes, add it to the block".
+- tie_alignment.md: new Part 5.5 (decomposition formulas, own relative / own total misfit defined, Table 15 with ranges, four findings
+  incl. dominant-mode-only qualification and the shift of fitted tie value with the matrix-level vs author-level totals explained);
+  Part 4 point 4 gains one bullet; Limits "Explanation partial" updated; Proposed concepts: own total misfit of a group, own relative
+  misfit of a group in a cell; header lists the RL-739 script. alter_membership_homophily.md point 4 sharpened (authors' c0 share's low
+  homophily ↔ the under-attributed cell shared by both author groups, not the one-article over-attribution).
