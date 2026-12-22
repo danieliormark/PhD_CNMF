@@ -10532,3 +10532,32 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   has less total tie value than child×article and so less influence on article memberships (to check against the loss weights).
   Proposed checks (not run): split of the reconstructed table into tie cells and empty cells; pooled-alter memberships (child×article
   vs author×article) of the articles carrying the misfit cells.
+
+### RL-728 — 2026-12-22 — Checks of H1 / H2 for the author×article misfit (C1, C2; descriptive, saved fits)
+- Owner: "Please check H1 and H2/ run tests C1 and C2"; also asked whether incorrect reconstruction affects memberships and whether
+  memberships could be corrected with ground truth, or whether non-convexity prevents it (answered as opinion in chat).
+- Script `fullscale_pipeline/m1/fit/reconstruction_checks_rl728.py` (13 s; seed 97 + ranges over the 94 other dominant fits);
+  output RDS `_analysis/reconstruction_rl726/checks_rl728.json`.
+- C1 (split of the reconstructed table): fitted value on cells with an observed tie = 0.7 % (parent×child), 5.5 % (child×article),
+  0.2 % (author×article), 0.4 % (author×organisation), 3.2 % (article×journal) of the fitted total (ranges over fits ±0.1–0.2 pp);
+  fitted / observed tie value on tie cells the same numbers (totals match). author×article cells (% of table total): (au c3, ar c0)
+  observed 1.05, reconstructed on tie cells 0.00, on empty cells 2.77; (au c0, ar c3) 6.00 / 0.01 / 4.13; (c0, c0) 16.70 / 0.03 /
+  16.05; (c3, c3) 26.61 / 0.04 / 26.51. The model with K = 4 predicts densities for blocks of entity pairs, not single ties; the
+  reconstructed table is almost entirely fitted value on empty cells in every cell, so C1 does not discriminate H1. The earlier
+  statement "the value placed on empty cells is missing from the real ties" (chat, RL-727) was wrong as stated.
+- H1a (reconstructed author×article cell by core component; off-diagonal core terms 1e-6 of the total): (au c3, ar c0) 47.9 % via c0,
+  49.2 % via c3 (via c3: 42–53 % over fits); (au c0, ar c3) 41.8 % via c0, 56.5 % via c3; diagonal cells ≥ 98.6 % via their own
+  component.
+- C2 (weighted means): articles behind the observed (au c0, ar c3) value: own membership (0.22, 0.01, 0.01, 0.76); children pooled
+  (0.28, 0.12, 0.11, 0.49); authors pooled (0.59, 0.04, 0.02, 0.36); journal (0.22, 0.18, 0.16, 0.44); children's c3 share > authors'
+  for 72 % of the weight (all articles weighted by authorship: 60 %; children pooled c3 0.27, authors c3 0.31). Ranges: children c3
+  0.46–0.50, authors c3 0.33–0.40, authors c0 0.53–0.61. Articles behind the reconstructed (au c3, ar c0) value on empty cells: own
+  (0.69, 0.05, 0.02, 0.25); children pooled (0.51, 0.15, 0.13, 0.21); authors pooled (0.82, 0.06, 0.02, 0.10); journal c3 0.30;
+  children c3 > authors c3 for 84 %.
+- H2 (influence in the loss; loss = Σ_r w_r KL_r): w_r 0.25 (semantic) / 1/6 (social); w_r Σx = parent×child 111.9, child×article
+  96.0, author×article 16.7, author×organisation 18.1, article×journal 7.7. Per article, share of w_r × its tie value: child×article
+  median 66 % (IQR 45–84 %), author×article 22 % (10–36 %), article×journal 11 % (5–17 %). Consistent with RL-368 (semantic 82.7 % of
+  the KL pull in approach 1; W1 kept, owner 2026-11-24).
+- Reading (assistant): H1 supported for about half of the over-attributed (au c3, ar c0) cell — articles whose c3 share is backed by
+  content and journal more than by their authors (who hold c0 shares) receive predicted authorship through the c3 component; the other
+  half comes through the c0 component (authors holding both c0 and c3 shares), not examined further. H2 supported descriptively.
