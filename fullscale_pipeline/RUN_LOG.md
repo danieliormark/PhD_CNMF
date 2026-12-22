@@ -10584,3 +10584,16 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   same sum over all matrices. Equal domain weights (w_r = 0.5 / n_d) equalise Σ_r w_r per domain; generalised KL scales linearly with
   the tie values (KL(cX ‖ cX̂) = c KL(X ‖ X̂)), so a matrix's loss and pull scale with Σx; matrices were scaled to Σx² = 1, so Σx ≈ √(ties)
   for similar values. Final refit: semantic 207.9, social 42.5 → 83.0 % (RL-368's 82.7 % from the pass-3 hold-out builds, T 244.69).
+
+### RL-731 — 2026-12-22 — Owner questions: what w_r is and the pull without it; what was worse under other weightings (explanation from records)
+- w_r = relation weight (GLOSSARY; loss = Σ_r w_r loss_r), rule w_r = 0.5 / n_d (owner 2026-11-02, L2.2): approach 1 semantic 0.25 each,
+  social 1/6 each. Share of w_r Σx (final refit): parent×child 44.7 %, child×article 38.3 %, author×article 6.7 %, author×organisation
+  7.2 %, article×journal 3.1 % (semantic 83.0 %); without w_r (all equal): 41.2 / 35.3 / 9.2 / 10.0 / 4.2 % (semantic 76.5 %); per
+  article pooled, child×article 79.7 % with w_r vs 72.4 % without. "Pull" = scale of a matrix's influence on shared loadings under KL
+  (∝ w_r Σx), not an exact gradient share.
+- Weighting checks (from records): points W2 0.50 / 0.65 / 0.75 / W1 0.827 (semantic share of the KL pull; the owner's "0.66" = 0.65,
+  i.e. 35 % social). Approach 1 at 0.65 vs W1 (RL-361, RL-367): semantic held-out existence gain −9 %, value −2 %, Track A −0.018,
+  Track B −0.035; idea coherence of article groupings −40 %, co-membership excess of article pairs sharing a child hyperedge −56 %;
+  journal grouping +386 %, author grouping +2 % (little social gain); rule R-b: 0.65 / 0.75 / W1 statistically tied. Approach 2 at 0.65:
+  semantic gain −29 %, value −9 %, Track A −0.050, Track B −0.062, idea coherence −41 %, co-author excess +42 %, article×affiliation gain
+  ×2.9; R-b chose 0.65; owner chose W1 for both (option c, RL-368), 0.65 arm kept for approach 2.
