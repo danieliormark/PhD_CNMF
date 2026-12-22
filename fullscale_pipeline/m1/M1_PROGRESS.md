@@ -166,3 +166,4 @@ empty-column reference.
 - 2026-12-21 RL-726: block 2 units decided (relative misfit primary, pp parallel; total misfit min/max/mean/distribution); fit/reconstruction_check_rl726.py run (13 s, scratch).
 - 2026-12-22 RL-727: total misfit = sum of positive misfit cells (owner); owner questions on matrix-level misfit and author×article answered as opinion; two checks proposed.
 - 2026-12-22 RL-728: H1/H2 checks run (fit/reconstruction_checks_rl728.py, 13 s, scratch): reconstructed tables ≈ all empty-cell value; H1 supported for ~half of the author×article over-attribution; H2 consistent with RL-368.
+- 2026-12-22 RL-734: block 2 written (study_1A_results/within_between_community_ties/tie_alignment.md, Figure 1, summary Table 1).

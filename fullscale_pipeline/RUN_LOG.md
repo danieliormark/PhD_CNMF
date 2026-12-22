@@ -10614,3 +10614,13 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   implicit weight ∝ Σx / ‖X‖_F (≈ √ties for similar values). The KL-consistent equaliser is division by Σx (equal pull per matrix);
   with w_r = 0.5 / n_d that is the W2 point (0.50), tested and not chosen (RL-368). Methods text should present W1 as a weighting
   choice justified by the weighting checks, not by the KL loss. No change proposed.
+
+### RL-734 — 2026-12-22 — Block 2 written (tie_alignment.md) with a per-matrix misfit summary table
+- Owner: "yes, write block 2 into tie_alignment.md. Could you also please add there a summary table which would show the misfit
+  (relative and absolute) with intervales per relational matrix".
+- `study_1A_results/within_between_community_ties/tie_alignment.md` + `fig1_total_misfit_over_fits.png` (copy of the RL-726 figure).
+  Table 1 (per matrix, [2.5–97.5 % over the 94 other fits]): total misfit parent×child 2.40 [2.36, 2.47], child×article 1.04 [0.95,
+  1.13], author×article 4.62 [4.10, 5.61], author×organisation 2.50 [2.15, 2.88], article×journal 1.58 [0.81, 2.18]; largest absolute
+  misfit +1.05 / +0.36 / +1.86 / +1.20 / −0.59 pp; median |relative misfit| over 16 cells 5.7 [5.0, 6.3] / 1.5 [1.5, 2.3] / 19.6
+  [12.8, 25.6] / 8.7 [4.2, 9.0] / 2.8 [1.1, 4.8] %; largest relative misfit −12 / +8 / −164 / −51 / −13 %. Median relative misfit is a
+  new one-number summary (cheap reporting extra, listed under proposed concepts). Values from RDS _analysis/reconstruction_rl726/.
