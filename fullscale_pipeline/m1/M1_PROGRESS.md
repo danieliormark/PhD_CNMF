@@ -168,3 +168,4 @@ empty-column reference.
 - 2026-12-22 RL-728: H1/H2 checks run (fit/reconstruction_checks_rl728.py, 13 s, scratch): reconstructed tables ≈ all empty-cell value; H1 supported for ~half of the author×article over-attribution; H2 consistent with RL-368.
 - 2026-12-22 RL-734: block 2 written (study_1A_results/within_between_community_ties/tie_alignment.md, Figure 1, summary Table 1).
 - 2026-12-22 RL-736: total misfit kept as sum of positive cells (owner); §1.7 maths derived and explained with worked example; identities verified on saved tables.
+- 2026-12-22 RL-737: homophily block scope/summary decided (owner); shuffle reference, weighting, distance-vs-divergence, entropy comparison open.

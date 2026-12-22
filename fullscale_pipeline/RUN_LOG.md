@@ -10647,3 +10647,26 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   non-overlap wording: the model fits values, it does not move single units of tie value, so the earlier phrase was imprecise.
 - Check (scratch, saved tables RDS _analysis/reconstruction_rl726/): facts 1–3 hold to ~1e-14 pp in all five matrices, reported fit
   and the 94 other dominant-mode fits (minor-mode tables not saved; not checked).
+
+### RL-737 — 2026-12-22 — Homophily block: scope and summary decisions; open points answered (no new analysis beyond saved values)
+- Owner (verbatim): "1. I approve + add the maths and sequences of computing things as you already did with other blocks 2. ranges
+  over fits - no resampling 3. Main summary imho should aggregate data by relational matrices or by community if interesting
+  disparities are found. ... 8. I approve droping argmax main community."
+  DECIDED: block scope = definitions with maths and numbered steps; distributions and comparison of the two variants; soft community
+  breakdown. Correlations with the largest share → "variation with membership" block; two matrices → own block. Uncertainty = ranges
+  over the 94 other fits only. Main summary aggregated per relational matrix (by community where disparities appear). Main-community
+  (argmax) breakdown dropped.
+- Proposed in reply (open): per-matrix summary = tie-value-weighted means (per tie: one value per matrix, identical from both facets
+  because entity per-tie values weighted by entity tie value = mean over ties; pooled alters: one value per facet).
+- Owner questions answered: (4) effect of degree-1 identity; (5) why the JS distance is not convex in one argument (√ of a convex
+  divergence; example (1,0) vs partners (1,0) 0.8 / (0,1) 0.2: mean distance 0.20, distance to the average 0.33; divergence/ln2: mean
+  0.20 ≥ 0.11); RL-719 owner wording was "divergence", record and RL-720 use the distance — flagged; (7) shuffle reference vs ranges
+  over fits; what the shuffle conditions on; (8a) entropy comparison only reported in RL-720, never discussed or approved; (8b)
+  reformulated per relational matrix.
+- Values from saved RL-720 entity files (scratch): degree-1 share of entities / of tie value: authors (author×article) 92 / 83 %,
+  authors (author×organisation) 78 / 70 %, children 91 / 59 % (child×article), 84 / 47 % (parent×child), journals 56 / 10 %,
+  organisations 37 / 7 %, articles (author×article) 5.5 / 2.5 %, articles (article×journal) 100 %. Median similarity of degree-1
+  entities: journals 1.00, organisations 1.00, authors 0.99 (author×organisation) / 0.92 (author×article), children 0.61 / 0.66,
+  articles (article×journal) 0.42. Tie-value-weighted per tie (same from both facets): parent×child 0.574, child×article 0.551,
+  author×article 0.744, author×organisation 0.750, article×journal 0.480. Entropy (entities with ≥ 2 ties) own / partners' average:
+  parents 0.002 / 1.51 bits (own lower 100 %), articles in child×article 0.001 / 1.58 (99.3 %).
