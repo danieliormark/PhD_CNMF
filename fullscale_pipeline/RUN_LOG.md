@@ -10624,3 +10624,10 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   misfit +1.05 / +0.36 / +1.86 / +1.20 / −0.59 pp; median |relative misfit| over 16 cells 5.7 [5.0, 6.3] / 1.5 [1.5, 2.3] / 19.6
   [12.8, 25.6] / 8.7 [4.2, 9.0] / 2.8 [1.1, 4.8] %; largest relative misfit −12 / +8 / −164 / −51 / −13 %. Median relative misfit is a
   new one-number summary (cheap reporting extra, listed under proposed concepts). Values from RDS _analysis/reconstruction_rl726/.
+
+### RL-735 — 2026-12-22 — Block 2 Table 1 caption clarified (owner: "% of which table"; per-matrix vs per-cell columns)
+- Owner asked which table the total misfit is a percentage of, and whether the absolute / median / largest relative columns are totals
+  or values of single cells of a matrix's 4 × 4 contingency table; asked for clarifying lines next to the table. Caption rewritten:
+  total misfit = per matrix, % of that matrix's contingency-table total (= share of its total tie value); largest absolute and largest
+  relative misfit = single cells of the matrix's 4 × 4 table; median = over its 16 cells; ranges for the "largest" columns are of the
+  named cell across fits.

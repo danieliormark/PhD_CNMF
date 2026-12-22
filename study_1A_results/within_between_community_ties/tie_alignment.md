@@ -127,11 +127,12 @@ Running example: author×article, cell (authors' c0 share, articles' c3 share).
 
 ## Part 3. Results
 
-**Table 1. Summary of misfit per relational matrix.**
-- *Total misfit Δ_r*: sum of the positive absolute misfits, % of the table total; [2.5–97.5 % range over the 94 other fits].
-- *Largest absolute misfit*: the community-pair cell with the largest |D_r[k, l]|, in percentage points of the table total, with its range; cells named as (row facet's community share, column facet's community share).
-- *Median relative misfit*: median over the 16 community-pair cells of |relative misfit|, in % of the observed cell, with its range.
-- *Largest relative misfit*: the cell with the largest |relative misfit|, in % of the observed cell, with its range and its absolute misfit.
+**Table 1. Summary of misfit per relational matrix.** Each row describes one relational matrix through its 4 × 4 contingency table (16 community-pair cells). Before the comparison, the observed table is divided by its own total (the matrix's total observed tie value) and the reconstructed table by its own total (the model's total fitted tie value), so that each sums to 100 %.
+- *Total misfit Δ_r*: one value per matrix — the sum of the positive absolute misfits over the 16 cells. Unit: % of the matrix's contingency-table total, i.e. the share of the matrix's total tie value that the model places in a different community pair than the observed ties do.
+- *Largest absolute misfit*: one cell — the single cell of the matrix's 4 × 4 table with the largest absolute misfit |D_r[k, l]| (not a total). Unit: percentage points of the matrix's table total. The cell is named as (row facet's community share × column facet's community share).
+- *Median relative misfit*: one value per matrix — the median, over the 16 cells of the matrix's table, of the relative misfit without its sign. Unit: % of the observed cell.
+- *Largest relative misfit*: one cell — the single cell of the matrix's table with the largest relative misfit without its sign (sign shown), with that cell's absolute misfit D in brackets. Unit: % of the observed cell.
+- *Ranges* [2.5–97.5 % over the 94 other fits]: for Δ_r and the median, the quantity is recomputed in each fit; for the two "largest" columns, the range is that of the same cell (the one named) across fits, not of whichever cell is largest in each fit.
 
 | Matrix | Total misfit Δ_r | Largest absolute misfit | Median relative misfit | Largest relative misfit |
 |---|---|---|---|---|

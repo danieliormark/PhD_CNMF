@@ -7,7 +7,7 @@
 > CORPUS_STATISTICS.
 
 
-## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–734)
+## State (2026-12-18, ticket 107 M1 — reporting results; RL-634–735)
 
 * **Order of reporting work (approved RL-658):** (1) qualitative analysis + descriptives; (2) post-hoc OpenAlex context; (3) interactions
   within and between communities; (4) methods, then appendix. Reported fit: approach 1, seed 97 (dominant mode, 95 of 100 seeds; minor mode
