@@ -10766,3 +10766,24 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   10,886 = 4.8 %; not ours 4.8 % (10,803 / 224,175); year-weighted 4.45 % (per year 4.0–6.8 %). Our 5.5 % is close to the PMC-ID
   reference, far below all OpenAlex. Why all-OpenAlex Psychology has so many single-author records was not examined.
 - Our data set as a share of OpenAlex Psychology in the window: 0.10 % of all, 0.78 % of those with a PMC ID (1,754 matching).
+
+### RL-744 — 2026-12-22 — Share of authors on only one work of a set: our data set vs OpenAlex Psychology (full PMC-ID set; size-matched random sets)
+- Owner reformulated RL-743's question: "could you please report share of authors who appear on only 1 article in the subset for our
+  pshychology subset; for openalex psychology works subset and openalex psychology work subsetn without out llm psychology subset?"
+  Assistant noted that the share depends on set size and proposed (1) full sets and (2) random sets the size of ours; owner: "yes, run
+  both with parallel streams" (full set for PMC-ID works only; all Psychology ≈ 10,450 calls exceeds the key's 10,000/day).
+- Populations as RL-743 (primary field Psychology, article|review, 2015-01-01–2026-09-23; all / with a PMC ID). Measure: among the
+  distinct OpenAlex author IDs on a set's works, share on exactly one work of the set (bylines without an author ID left out).
+- Script fit/openalex_author_repeat_rl744.py: PMC-ID set downloaded in 12 year streams; 20 random sets per population (OpenAlex
+  sample + seed per year, our year distribution, our works and duplicates dropped); 8 workers, ~8 requests/s; 1,775 calls, 300 s.
+  Output RDS m1_fits/stage4/_analysis/openalex_rl744/{author_repeat_rl744.json, pmc_full_works.jsonl.gz (work → author IDs)}.
+- Ours: 91.9 % (8,731 of 9,499 OpenAlex IDs on our 2,136 works; 689 of 11,256 bylines without ID); project persons 92.1 % (9,259 /
+  10,052). Bylines per work 5.27.
+- Full PMC-ID set (225,929 works; 515,960 author IDs): 65.0 %; without our works (1,748 in the set) 65.0 % (332,735 / 511,991).
+  109 works have truncated author lists (> 100 authors).
+- Random sets of 2,136 works (mean [min, max] over 20): PMC-ID 96.7 % [96.0, 97.2], bylines per work 5.80; all Psychology 99.4 %
+  [98.4, 99.6], bylines per work 3.21.
+- Reading: the full-set share is lower because the set is 100 times larger (more chances to appear twice). Against same-size sets
+  with the same years, our share is 4.8 pp below the PMC-ID sets' mean and below all 20 sets: 8.1 % of our authors are on 2+ works vs
+  3.3 % (about 2.4 times). Authors repeat more within our LLM data set than within random Psychology sets; why (topic focus, team
+  size, ID splitting) not examined.
