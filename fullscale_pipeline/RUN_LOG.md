@@ -10574,3 +10574,13 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   degree-only reference 1.8–12.4 % of the uniform loss, RL-645; 95/100 starts in one solution; planted tests RL-503) vs entity-level
   limits (few ties per author; article memberships a compromise set by the weighting). Conditions under which the architecture should
   be rethought listed; no decision.
+
+### RL-730 — 2026-12-22 — Owner points 0 and 2: the H1 mechanism with a small example; why equal domain weights give 82.7 % semantic pull under KL (explanation)
+- Point 0: "act in both directions" (RL-727 chat) withdrawn as imprecise; meant: an entity's loading on a community is not selective —
+  with diagonal cores, an article's c3 loading creates expected authorship ties with every author who loads on c3, whatever relation
+  supports that loading. Worked example (K 2, two authors, two articles; KL optimum of the two diagonal core values z_A = 2, z_B = 2/3):
+  expected tie 1/3 between the B-author and the article written by the A-author, reconstructed (B, A) cell 0.167 of 2 vs observed 0.
+- Point 2: the semantic share of the KL pull (design doc 2026-11-24, RL-368) = Σ over semantic matrices of w_r Σx divided by the
+  same sum over all matrices. Equal domain weights (w_r = 0.5 / n_d) equalise Σ_r w_r per domain; generalised KL scales linearly with
+  the tie values (KL(cX ‖ cX̂) = c KL(X ‖ X̂)), so a matrix's loss and pull scale with Σx; matrices were scaled to Σx² = 1, so Σx ≈ √(ties)
+  for similar values. Final refit: semantic 207.9, social 42.5 → 83.0 % (RL-368's 82.7 % from the pass-3 hold-out builds, T 244.69).
