@@ -10736,3 +10736,13 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   Part 4 point 4 gains one bullet; Limits "Explanation partial" updated; Proposed concepts: own total misfit of a group, own relative
   misfit of a group in a cell; header lists the RL-739 script. alter_membership_homophily.md point 4 sharpened (authors' c0 share's low
   homophily ↔ the under-attributed cell shared by both author groups, not the one-article over-attribution).
+
+### RL-742 — 2026-12-22 — Research-level briefing on the diagonal core matrices and note on (normalised) purity saved (no analysis)
+- Owner asked for a research-level briefing before meeting colleagues ("What we know / What we don't yet know but should know
+  ... what blocks (e.g. poor no link words generation) / what can be investigated later ... distinguish what applied to our data and
+  in general"), then "please remind me what purity/mormalized purity is", then "yes, save the briefing with the purity note".
+- Saved: study_1A_results/model_notes/core_matrix_diagonality.md (Parts 0–3: core matrices; known in general (R1, R5/R6, R9/R10,
+  planted worlds RL-503/535) and in our data (RL-275/503/504/512/513/583, reconstruction check Part 5); Table 1 open questions with
+  blockers (no-link worlds RL-568/569/597/601/602/603; no approximate-fit theory; identification limit; untested purity conditions;
+  local optimum only); options, none decided; Part 4 purity / normalised purity (RL-625–629) with worked example and naming clash with
+  "pure entity"). README updated. Content drawn from the cited records; nothing new measured or decided.
