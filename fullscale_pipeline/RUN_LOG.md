@@ -10715,3 +10715,16 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   spread over community pairs less faithfully; the largest under-attribution affects both groups alike. Consistent with the
   spreading mechanism (reconstruction check Part 5); the organisation-pull channel was not separated. Why the model gives
   one-article authors 4.4 pp more of the fitted total was not examined.
+
+### RL-740 — 2026-12-22 — RL-739 checked against earlier conclusions; correction of a chat statement (no analysis)
+- Owner: "before you add it to the block let me know if it changes any previous conclusions".
+- Checked against within_community_shares.md, tie_alignment.md (Parts 4, 5, limits) and alter_membership_homophily.md: no conclusion
+  changes. Refinements only: Part 5 gains "who" (the over-attributed cell is 96 % one-article authors), not "why"; the c0-component
+  route of 5.2 stays unexamined; homophily point 4 ("matches the reconstruction check") holds and can be sharpened (authors' c0 share's
+  low homophily corresponds to the under-attributed cell, which both author groups share). The one-article vs two-or-more difference in
+  own total misfit holds in the dominant mode only (minor-mode fits: both ≈ 5 %).
+- Correction (chat only, in no file): before RL-739 I wrote that under the KL loss each author's fitted tie value is close to the
+  observed total. Wrong at author level: one-article authors receive 87.5 % of the fitted value against 83.1 % observed; authors with
+  two or more articles about 26 % less than observed (12.5 / 16.9). What holds is the matrix level (fitted and observed totals within
+  0.4 %), because each matrix's core matrix carries a free scale; author loadings are shared with author×organisation, so no per-author
+  match is implied in either matrix.
