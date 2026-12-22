@@ -10695,3 +10695,23 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
 - File: study_1A_results/within_between_community_ties/alter_membership_homophily.md (concepts with maths, 8 steps, Tables 1–7,
   Figure 1, interpretation, limits, proposed concepts: reference under random alter selection; entropy comparison; pooled ≥ per tie
   share). README updated.
+
+### RL-739 — 2026-12-22 — Author×article misfit decomposed by authors' number of articles
+- Owner: "I wonder if the fact that most authors have one article could have affected high author*article misfit?"; after the
+  proposed check: "yes, run the decomposition".
+- Script `fullscale_pipeline/m1/fit/reconstruction_degree_rl739.py` (scratch, saved fits, < 1 min): observed and reconstructed
+  author×article tables are sums over authors; split into authors with one article (9,259) and with two or more (793); parts of
+  each misfit cell in pp of the full table total (exact: parts sum to D, asserted; seed 97 reproduces RL-726, asserted); each
+  group's own relative misfit per cell and own total misfit (its two tables divided by their own totals). Ranges over the 94 other
+  dominant-mode fits. Output RDS `_analysis/reconstruction_rl726/degree_rl739.json`.
+- Results: (1) shift between groups: one-article authors hold 83.1 % of the observed table total but 87.5 % [87.4, 87.6] of the
+  reconstructed; two-or-more 16.9 % vs 12.5 %. Their parts of D therefore sum to −4.44 / +4.44 pp, and the split of the total misfit
+  (one article 0.97 of 4.62, 21 % [2, 53]) mostly reflects this shift and is unstable across fits — not used as the answer.
+  (2) Own total misfit: one article 5.16 % [4.57, 6.16], two or more 3.21 % [2.62, 4.04] (minor-mode 4.99–5.41).
+  (3) Cell authors' c3 × articles' c0 (D −1.72, −164 %): one-article part −1.66 = 96 % [93, 98]; own relative misfit −245 %
+  [−318, −189] vs −17 % [−46, −9]. (4) Cell authors' c0 × articles' c3 (D +1.86, +31 %): one-article part 81 % [72, 83] ≈ their
+  83 % share; own relative +30 % [+22, +29] (reported fit at the edge) vs +37 % [+34, +43].
+- Reading: the largest over-attribution is almost entirely a one-article-author phenomenon and one-article authors' tie value is
+  spread over community pairs less faithfully; the largest under-attribution affects both groups alike. Consistent with the
+  spreading mechanism (reconstruction check Part 5); the organisation-pull channel was not separated. Why the model gives
+  one-article authors 4.4 pp more of the fitted total was not examined.

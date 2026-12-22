@@ -170,3 +170,4 @@ empty-column reference.
 - 2026-12-22 RL-736: total misfit kept as sum of positive cells (owner); §1.7 maths derived and explained with worked example; identities verified on saved tables.
 - 2026-12-22 RL-737: homophily block scope/summary decided (owner); shuffle reference, weighting, distance-vs-divergence, entropy comparison open.
 - 2026-12-22 RL-738: homophily block computed (fit/homophily_rl738.py, 54 s, scratch) and written (study_1A_results/within_between_community_ties/alter_membership_homophily.md).
+- 2026-12-22 RL-739: author×article misfit decomposed by authors with one vs ≥2 articles (fit/reconstruction_degree_rl739.py, scratch).
