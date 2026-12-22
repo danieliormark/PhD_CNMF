@@ -10746,3 +10746,23 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   blockers (no-link worlds RL-568/569/597/601/602/603; no approximate-fit theory; identification limit; untested purity conditions;
   local optimum only); options, none decided; Part 4 purity / normalised purity (RL-625–629) with worked example and naming clash with
   "pure entity"). README updated. Content drawn from the cited records; nothing new measured or decided.
+
+### RL-743 — 2026-12-22 — Single-author share: our Psychology data set vs OpenAlex Psychology (counts only)
+- Owner: "In our psychology subset 83% of articles as you reported are written by a single author. what is the share of articles of
+  psychology as primary subfield in open alex in total for our timeframe and what is the share of articles written by single authors
+  in psychology as primary subfield in open alex which are not in our subset?"
+- Correction of the premise: 83.1 % (RL-739) is the share of the author×article tie value held by authors with one article in the data
+  set (9,259 of 10,052 authors), not a share of articles. Single-author articles in our data set: 118 of 2,136 = 5.5 % (byline count,
+  subset_candidates_by_article.csv; OpenAlex authorships of the cached works give the same 118); 4 articles have no byline row.
+- Definitions as in the subset selection (RL-193/194): Psychology = OpenAlex primary topic's field (fields/32; seven subfields);
+  window = PMC query window, publication date 2015-01-01 to 2026-09-23; types article and review (2,117 of our 2,136 works);
+  single author = OpenAlex authors_count 1. "Not in our subset" = OpenAlex count minus our works that satisfy the same filter today
+  (queried by ids.openalex): 1,756 of 2,136 do (topic → field mapping changed since October, RL-711; 19 other types; dates not checked).
+- Script fit/openalex_single_author_rl743.py (key from the environment; 182 calls); output RDS
+  m1_fits/stage4/_analysis/openalex_rl743/single_author_rl743.json (with per-year counts).
+- Results, all OpenAlex: 69,931,657 works; Psychology 2,089,303 = 2.99 %; single-author 663,196 = 31.7 %; not ours 31.8 %
+  (663,113 / 2,087,547); weighted to our year distribution 26.8 % (per-year share falls from 43.5 % in 2015 to 25–29 % in 2022–2026).
+- Results, works with a PMC ID (closer to how our corpus was drawn): 7,797,670 works; Psychology 225,929 = 2.90 %; single-author
+  10,886 = 4.8 %; not ours 4.8 % (10,803 / 224,175); year-weighted 4.45 % (per year 4.0–6.8 %). Our 5.5 % is close to the PMC-ID
+  reference, far below all OpenAlex. Why all-OpenAlex Psychology has so many single-author records was not examined.
+- Our data set as a share of OpenAlex Psychology in the window: 0.10 % of all, 0.78 % of those with a PMC ID (1,754 matching).

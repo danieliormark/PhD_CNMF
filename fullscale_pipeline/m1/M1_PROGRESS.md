@@ -174,3 +174,4 @@ empty-column reference.
 - 2026-12-22 RL-740: RL-739 changes no earlier conclusion (refinements listed); chat statement on per-author totals corrected.
 - 2026-12-22 RL-741: Part 5.5 (authors by number of articles) added to the reconstruction-check block.
 - 2026-12-22 RL-742: briefing on diagonal core matrices + purity note saved (study_1A_results/model_notes/core_matrix_diagonality.md).
+- 2026-12-22 RL-743: single-author share vs OpenAlex (ours 5.5 %; OpenAlex Psychology 31.7 %, with PMC ID 4.8 %; script fit/openalex_single_author_rl743.py).
