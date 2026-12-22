@@ -10604,3 +10604,13 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   matrices (‖X‖² = 1). KL was chosen later (2026-11-18); under KL the unweighted scale is Σx, already 76.5 % semantic. The rule then
   multiplies each semantic matrix by 0.25 and each social one by 1/6 (ratio 1.5): odds 76.5 / 23.5 = 3.26 × 1.5 = 4.88 → 83.0 %.
   Equal pull under KL would need weights inversely proportional to each domain's total tie value (W2, 0.50; tested, not chosen, RL-368).
+
+### RL-733 — 2026-12-22 — Owner questions: are matrices still scaled to Σx² = 1, and does it make sense under KL? (explanation; 1 check)
+- Check (seed 97 relation data, seconds): Σx² = 1.0000 in all five matrices (Frobenius scaling over visible cells, L2.1, 2026-11-02);
+  Σx parent×child 447.6, child×article 384.0, author×article 100.2, author×organisation 108.8, article×journal 46.2.
+- Explanation: generalised KL is of degree 1 in the data's scale, so w_r KL(X_r / c ‖ X̂_r / c) = (w_r / c) KL(X_r ‖ X̂_r) and Z_r absorbs
+  c: under KL, dividing a matrix by a constant is the same as dividing its relation weight by that constant (squared error: by c²).
+  The scaling changes no matrix's own optimum, only the matrices' relative pull; Frobenius scaling has no KL rationale and acts as an
+  implicit weight ∝ Σx / ‖X‖_F (≈ √ties for similar values). The KL-consistent equaliser is division by Σx (equal pull per matrix);
+  with w_r = 0.5 / n_d that is the W2 point (0.50), tested and not chosen (RL-368). Methods text should present W1 as a weighting
+  choice justified by the weighting checks, not by the KL loss. No change proposed.
