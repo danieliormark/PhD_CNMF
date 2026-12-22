@@ -1,7 +1,7 @@
 # How well the model reproduces the community-pair tables (reconstruction check)
 
 Study 1A, Psychology data set (2,136 articles), K = 4 communities (c0–c3), approach 1, reported fit: seed 97.
-Draft for discussion (RUN_LOG RL-724 to RL-734). Scripts: `fullscale_pipeline/m1/fit/reconstruction_check_rl726.py` (tables, misfit, ranges over fits) and `fullscale_pipeline/m1/fit/reconstruction_checks_rl728.py` (explanation checks, Part 5).
+Draft for discussion (RUN_LOG RL-724 to RL-736). Scripts: `fullscale_pipeline/m1/fit/reconstruction_check_rl726.py` (tables, misfit, ranges over fits) and `fullscale_pipeline/m1/fit/reconstruction_checks_rl728.py` (explanation checks, Part 5).
 
 This block follows [the within-community shares and tie alignment](within_community_shares.md). Symbols defined there (X_r, x_ij, p_ik, q_jl, M_r[k, l], table total) keep their meaning.
 
@@ -82,12 +82,49 @@ $$D_r[k,l] = \text{observed share} - \text{reconstructed share}\quad\text{(perce
 
 ### 1.7 Total misfit Δ_r
 
-$$\Delta_r = \sum_{k,l:\ D_r[k,l] > 0} D_r[k,l]$$
+**Definition.** Write s_r[k, l] for the observed share of cell (k, l) and ŝ_r[k, l] for the reconstructed share, both in % of their own table's total, so that D_r[k, l] = s_r[k, l] − ŝ_r[k, l]. The total misfit is the sum of the positive absolute misfits over the 16 cells:
 
-- Δ_r is the share of the relation's tie value that the model places in a different community pair than the observed ties do, in % of the table total.
-- It equals half the sum of all absolute misfits, because both tables sum to 100 % and every excess in one cell is matched by deficits elsewhere.
-- Δ_r = 0 means identical tables; the maximum is 100 %.
-- Because Δ_r is a share of the table total (not a difference of two shares), its value in % of the table total and in percentage points is the same number.
+$$\Delta_r = \sum_{(k,l):\ D_r[k,l] > 0} D_r[k,l]$$
+
+**Meaning.** Δ_r is the share of the table total on which the reconstructed table does not agree with the observed table, cell by cell. Equivalently, it is the smallest share of the table total that would have to be moved between cells of the reconstructed table to make it equal to the observed table. Unit: % of the table total.
+
+**Why only the positive cells are summed.** Three facts, each following from the one before.
+
+1. *The positive and negative misfits balance.* Each table is divided by its own total, so each sums to 100 %. Therefore the 16 misfits sum to zero, and the positive ones sum to the size of the negative ones:
+
+$$\sum_{k,l} D_r[k,l] = \sum_{k,l} s_r[k,l] - \sum_{k,l} \hat s_r[k,l] = 100 - 100 = 0 \quad\Rightarrow\quad \sum_{D_r > 0} D_r[k,l] = \sum_{D_r < 0} \bigl|D_r[k,l]\bigr|$$
+
+   In words: the cells where the model attributes less than the observed share (positive D) are short by exactly as much as the cells where it attributes more (negative D) are over.
+
+2. *The sum of all absolute misfits is twice Δ_r.* It adds the positive cells and the sizes of the negative cells, and by fact 1 these two sums are equal:
+
+$$\sum_{k,l} \bigl|D_r[k,l]\bigr| = \sum_{D_r > 0} D_r[k,l] + \sum_{D_r < 0} \bigl|D_r[k,l]\bigr| = 2\,\Delta_r$$
+
+   The full sum therefore counts every disagreement twice: once in the cell that is short and once in the cell that is over. Δ_r counts it once.
+
+3. *Δ_r is the part of the two tables that does not overlap.* In each cell, the two tables agree on the smaller of the two shares, min(s, ŝ). If D > 0 (the observed share is larger), that minimum is ŝ = s − D; if D ≤ 0, it is s. Summing over the 16 cells:
+
+$$\sum_{k,l} \min\bigl(s_r[k,l],\, \hat s_r[k,l]\bigr) = \sum_{k,l} s_r[k,l] - \sum_{D_r > 0} D_r[k,l] = 100 - \Delta_r$$
+
+   So the two tables overlap on 100 − Δ_r % of the table total and disagree on Δ_r %. This is the first sentence under *Meaning*. The second sentence follows from fact 1. Every cell that is short must receive its D, so at least Δ_r must be moved. Moving each over-attributed cell's surplus into the short cells is enough, because the surpluses add up to exactly the shortfalls.
+
+**Worked example** (K = 2, invented round numbers; rows: the row facet's c0 and c1 shares; columns: the column facet's c0 and c1 shares; entries in % of each table's total):
+
+$$\text{observed } s = \begin{pmatrix} 40 & 10 \\ 15 & 35 \end{pmatrix}, \qquad \text{reconstructed } \hat s = \begin{pmatrix} 34 & 14 \\ 12 & 40 \end{pmatrix}, \qquad D = s - \hat s = \begin{pmatrix} +6 & -4 \\ +3 & -5 \end{pmatrix}$$
+
+- Both tables sum to 100, and the misfits sum to 6 − 4 + 3 − 5 = 0 (fact 1).
+- Δ_r = 6 + 3 = 9 %. The negative cells add up to 4 + 5 = 9 as well.
+- The sum of all absolute misfits is 6 + 4 + 3 + 5 = 18 = 2 × 9 (fact 2).
+- Overlap: min(40, 34) + min(10, 14) + min(15, 12) + min(35, 40) = 34 + 10 + 12 + 35 = 91 = 100 − 9 (fact 3).
+- Moving 9 % is enough: move 4 from cell (c0, c1) to (c0, c0), and 5 from (c1, c1), splitting it 2 to (c0, c0) and 3 to (c1, c0). The reconstructed table then equals the observed one. Less than 9 cannot be enough, because the two short cells need 6 + 3 = 9.
+- The simplest case shows the double counting. Take a table of two cells: observed 60 / 40, reconstructed 50 / 50. Then D = +10 / −10, Δ_r = 10 and the sum of absolute misfits is 20. Only 10 % of the table total is in the wrong cell, but the full sum counts it twice.
+
+**Properties.**
+- Δ_r = 0 exactly when the two tables are identical. Δ_r could reach 100 % only if no cell had a positive share in both tables. Here every cell has a positive share in both tables (in the reported fit the smallest share in any of the ten tables is 0.58 %), so Δ_r is far below that bound.
+- Fact 1 needs both tables to sum to 100 %, which is why each is divided by its own total. The difference between the two totals (at most 0.4 %, Part 1.6) is therefore not part of Δ_r.
+- The D_r[k, l] are percentage-point differences between shares of the same total, so their sum is again a share of that total. Δ_r in % of the table total and Δ_r in percentage points are the same number.
+- Checked on the saved tables. In every matrix, in the reported fit and in the 94 other dominant-mode fits, facts 1–3 hold to rounding (largest deviation about 10⁻¹⁴ percentage points).
+- In probability theory this quantity is known as the total variation distance between the two tables, each divided by its own total. The source is to be verified before the methods section.
 
 ### 1.8 Range over fits
 
@@ -119,7 +156,7 @@ Running example: author×article, cell (authors' c0 share, articles' c3 share).
 **Step 5. Total misfit.**
 - Input: the 16 absolute misfits.
 - Operation: sum of the positive ones.
-- Output: Δ_r. Example: in author×article the positive cells sum to 4.62 % (the negative cells sum to −4.62).
+- Output: Δ_r. Example: in author×article the 9 positive cells sum to 4.62 % and the 7 negative cells to −4.62 (fact 1). The 16 absolute misfits sum to 9.24 = 2 × 4.62 (fact 2), and the two tables overlap on 95.38 % of the table total (fact 3).
 
 **Step 6. Range over fits.**
 - Operation: repeat steps 1–5 in each of the 94 other fits.
@@ -128,7 +165,7 @@ Running example: author×article, cell (authors' c0 share, articles' c3 share).
 ## Part 3. Results
 
 **Table 1. Summary of misfit per relational matrix.** Each row describes one relational matrix through its 4 × 4 contingency table (16 community-pair cells). Before the comparison, the observed table is divided by its own total (the matrix's total observed tie value) and the reconstructed table by its own total (the model's total fitted tie value), so that each sums to 100 %.
-- *Total misfit Δ_r*: one value per matrix — the sum of the positive absolute misfits over the 16 cells. Unit: % of the matrix's contingency-table total, i.e. the share of the matrix's total tie value that the model places in a different community pair than the observed ties do.
+- *Total misfit Δ_r*: one value per matrix — the sum of the positive absolute misfits over the 16 cells. Unit: % of the matrix's contingency-table total. It is the share of that total on which the reconstructed table does not agree with the observed table, cell by cell (Part 1.7).
 - *Largest absolute misfit*: one cell — the single cell of the matrix's 4 × 4 table with the largest absolute misfit |D_r[k, l]| (not a total). Unit: percentage points of the matrix's table total. The cell is named as (row facet's community share × column facet's community share).
 - *Median relative misfit*: one value per matrix — the median, over the 16 cells of the matrix's table, of the relative misfit without its sign. Unit: % of the observed cell.
 - *Largest relative misfit*: one cell — the single cell of the matrix's table with the largest relative misfit without its sign (sign shown), with that cell's absolute misfit D in brackets. Unit: % of the observed cell.
@@ -217,7 +254,7 @@ Running example: author×article, cell (authors' c0 share, articles' c3 share).
 
 ## Part 4. Interpretation
 
-1. **The model reproduces the tie value per community pair closely.** It places 1.0–4.6 % of each relation's tie value in a different community pair than the observed ties do (Table 1). The median relative misfit of a community-pair cell is 1.5–8.7 % in four matrices and 19.6 % in author×article.
+1. **The model reproduces the tie value per community pair closely.** In each relational matrix, the reconstructed and the observed contingency tables disagree on 1.0–4.6 % of the table total (total misfit, Table 1). The median relative misfit of a community-pair cell is 1.5–8.7 % in four matrices and 19.6 % in author×article.
 
 2. **child×article fits best** (Δ_r 1.04 %; no cell misfits by more than 8 % of its observed value).
 
@@ -337,5 +374,5 @@ The semantic matrices hold 83 % of the pull (76.5 % without relation weights): a
 
 ## Proposed concepts
 
-- **Total misfit**, symbol Δ_r: the sum of the positive absolute misfits of a contingency table — the share of the relation's tie value that the model places in a different community pair than the observed ties do.
+- **Total misfit**, symbol Δ_r: the sum of the positive absolute misfits of a contingency table. It is the share of the table total on which the reconstructed table does not agree with the observed table, cell by cell, and equals half the sum of all absolute misfits (Part 1.7).
 - **Median relative misfit** (Table 1): the median over the 16 community-pair cells of |relative misfit|, as a one-number summary of the relative misfit per matrix.

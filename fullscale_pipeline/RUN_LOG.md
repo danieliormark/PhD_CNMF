@@ -10631,3 +10631,19 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   total misfit = per matrix, % of that matrix's contingency-table total (= share of its total tie value); largest absolute and largest
   relative misfit = single cells of the matrix's 4 × 4 table; median = over its 16 cells; ranges for the "largest" columns are of the
   named cell across fits.
+
+### RL-736 — 2026-12-22 — Total misfit: sum of positive cells kept; mathematics written out with a worked example
+- Owner asked why the total misfit is the sum of the positive absolute misfits and not the sum of all absolute misfits. Answer: both
+  tables are divided by their own totals, so the 16 misfits sum to 0 and the positive cells sum to the size of the negative cells; the
+  sum of all absolute misfits is therefore exactly 2 Δ_r and counts every disagreement twice (once where short, once where over).
+  RL-727's "drop the half" changed only the presentation (½ Σ|D| → sum of positive cells), never the numbers.
+- Owner: "keep the sum of positives and add the example and make sure the maths behind it is 1. correct 2. properly explained".
+- tie_alignment.md §1.7 rewritten: definition with s_r / ŝ_r; meaning (share of the table total on which the two tables disagree cell
+  by cell = smallest share to move); facts 1–3 with derivations (misfits sum to 0; Σ|D| = 2 Δ_r; Σ min(s, ŝ) = 100 − Δ_r, with the
+  min = s − max(D, 0) step); K = 2 worked example (40/10/15/35 vs 34/14/12/40: Δ = 9, Σ|D| = 18, overlap 91, a 9-point move shown)
+  plus the 2-cell 60/40 vs 50/50 double-counting case; properties (bounds, need for own-total division, units, TVD name with source
+  still to be verified). Step 5 example extended (author×article: 9 positive cells 4.62, 7 negative −4.62, Σ|D| 9.24, overlap 95.38).
+- "Places in a different community pair" wording replaced (Table 1 caption, interpretation point 1, proposed concept) by the
+  non-overlap wording: the model fits values, it does not move single units of tie value, so the earlier phrase was imprecise.
+- Check (scratch, saved tables RDS _analysis/reconstruction_rl726/): facts 1–3 hold to ~1e-14 pp in all five matrices, reported fit
+  and the 94 other dominant-mode fits (minor-mode tables not saved; not checked).
