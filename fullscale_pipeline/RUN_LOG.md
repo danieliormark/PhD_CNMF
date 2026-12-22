@@ -10516,3 +10516,19 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   [−156, −72], authors c1 × articles c0 −73 % [−100, −51], authors c2 × articles c1 −46 %, authors c0 × articles c3 +31 % [+25, +31],
   authors c0 × articles c2 +25 %; author×organisation authors c0 × organisations c3 −51 % [−60, −33]; parent×child within cells +1 to
   +6 %, off-diagonal −0 to −12 %; child×article within ±8 %; article×journal within ±13 %, most ranges include 0.
+
+### RL-727 — 2026-12-22 — Block 2: total misfit without the half; owner's questions on matrix-level misfit and the author×article misfit (no analysis)
+- Owner: "I agree with your proposal to drop half" — total misfit = sum of the positive misfit cells (same value as ½ Σ|D|).
+- Owner: "have we analyzed the misfit on the relational matrices summ of cells level? ... if each of the values is twice smaller than
+  in the observed relational matrix" the ratios are preserved; "what can explain such a strong misfit and underrepresentation in the
+  article*author table?" "Do not produce new tables yet - rather consider these poitns and share your opinion".
+- Assistant's answers (chat): (1) reconstructed / observed total tie value 0.997–1.004 in all five matrices (KL loss: fitted total
+  matches the observed total), and each table is divided by its own total, so a uniform scaling gives zero misfit; not analysed: how
+  the fitted total splits between cells with an observed tie and empty cells (the reconstructed table includes fitted value on empty
+  cells). (2) Candidate explanations for author×article (hypotheses, untested): one article membership serves three matrices; an
+  article whose c3 share comes from its content or journal but whose authors hold c0 shares can only be reproduced through shared
+  communities (diagonal cores), so the model predicts authorship by authors' c3 share that does not occur (−164 % cell) and too little
+  for authors' c0 share (+31 %); authors' memberships are concentrated, so authors cannot take on the article's mixture; author×article
+  has less total tie value than child×article and so less influence on article memberships (to check against the loss weights).
+  Proposed checks (not run): split of the reconstructed table into tie cells and empty cells; pooled-alter memberships (child×article
+  vs author×article) of the articles carrying the misfit cells.

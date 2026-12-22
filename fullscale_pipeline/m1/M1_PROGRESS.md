@@ -164,3 +164,4 @@ empty-column reference.
 - 2026-12-21 RL-724: block 2 decisions (A_r, reconstructed table, misfit approach, wording on core off-diagonals approved; 'both facets' terminology); purpose question on A_r/P1 answered, not decided.
 - 2026-12-21 RL-725: block 2 scope decided (tables, misfit cells, P2); A_r added to block 1 (§1.9, step 8, Table 7).
 - 2026-12-21 RL-726: block 2 units decided (relative misfit primary, pp parallel; total misfit min/max/mean/distribution); fit/reconstruction_check_rl726.py run (13 s, scratch).
+- 2026-12-22 RL-727: total misfit = sum of positive misfit cells (owner); owner questions on matrix-level misfit and author×article answered as opinion; two checks proposed.
