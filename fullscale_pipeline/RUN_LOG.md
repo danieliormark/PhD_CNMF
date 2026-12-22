@@ -10670,3 +10670,28 @@ was reported (RL-705 gave odds ratios with bootstrap intervals only).
   articles (article×journal) 0.42. Tie-value-weighted per tie (same from both facets): parent×child 0.574, child×article 0.551,
   author×article 0.744, author×organisation 0.750, article×journal 0.480. Entropy (entities with ≥ 2 ties) own / partners' average:
   parents 0.002 / 1.51 bits (own lower 100 %), articles in child×article 0.001 / 1.58 (99.3 %).
+
+### RL-738 — 2026-12-22 — Alter membership homophily block computed and written
+- Owner (verbatim): "3 I approve your proposal. If I conclude that I want mroe data to be reported I'll ask separately." → DECIDED:
+  per-matrix summary = tie-value-weighted means (per tie one value per matrix; pooled alters one value per facet).
+  "7. for shuffling I approve and make sure that what by chance means is properly explained. or by chance is replaced with
+  something more specific (e.g. random alter selection)" → DECIDED: random permutation of alters as the reference; named
+  "reference under random alter selection" (wording proposed, owner's example). "8. you can compute entropy-based measure as well"
+  → entropy comparison computed. Owner point 4 (journals / organisations seen only through LLM-related articles; possible reason
+  for weaker reproduction of social ties) → recorded in the block's limits as a hypothesis for later discussion.
+- JS distance (not divergence) kept, as recorded in RL-719; owner did not object to the RL-737 note.
+- Script `fullscale_pipeline/m1/fit/homophily_rl738.py` (54 s, scratch on saved fits): asserts seed 97 reproduces RL-720 entity
+  values and tie-weighted per-tie similarity; random alter selection = permutation of the column end of the tie list (row entity,
+  tie value, both facets' numbers of ties, memberships kept), 100 permutations; duplicate pairs ≤ 3.6 % (child×article), kept;
+  ranges over the 94 other dominant-mode fits (M.match), minor-mode beside. Output RDS `_analysis/homophily_rl738/
+  {homophily_rl738.json, fits/}`; figure copied to study_1A_results/within_between_community_ties/fig1_homophily_distributions.png.
+- Results (reported fit, [range], reference): per tie parent×child 0.574 [0.569, 0.576] 0.277; child×article 0.551 [0.545, 0.553]
+  0.281; author×article 0.744 [0.726, 0.752] 0.254; author×organisation 0.750 [0.723, 0.757] 0.260; article×journal 0.480
+  [0.464, 0.489] 0.281 (same order as A_r). Pooled: children 0.757 / 0.706, journals 0.857, organisations 0.789, authors 0.765 /
+  0.763, articles 0.728 (author×article) / 0.558 (child×article), parents 0.569. Entities ≥ 2 ties: children and journals pooled ≫
+  per tie (0.82 / 0.79 / 0.85 vs 0.47 / 0.42 / 0.44; 89–98 % of tie value pooled ≥ per tie); parents and articles (child×article)
+  own entropy 0.25 / 0.30 bits vs alters' average 1.48 / 1.60, own less spread 100 % / 99.9 %. Community disparities: authors' c0
+  share 0.63 vs 0.77–0.80 (author×article); children's c3 share 0.62 / 0.61 vs 0.53–0.57.
+- File: study_1A_results/within_between_community_ties/alter_membership_homophily.md (concepts with maths, 8 steps, Tables 1–7,
+  Figure 1, interpretation, limits, proposed concepts: reference under random alter selection; entropy comparison; pooled ≥ per tie
+  share). README updated.
